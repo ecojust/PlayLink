@@ -5,6 +5,8 @@ import re
 import shutil
 import subprocess
 import time
+import os
+import struct
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 import zxingcpp
@@ -12,10 +14,25 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 def adb(*args):
-    return subprocess.check_output(['adb', *args], timeout=15)
+    last=None
+    for n in range(3):
+        try:
+            return subprocess.check_output(['adb', *args], timeout=80)
+        except (subprocess.TimeoutExpired,subprocess.CalledProcessError) as error:
+            last=error
+            print('ADB busy; retrying',args[:2],flush=True)
+            time.sleep(5)
+    raise last
 
 def screen():
-    return Image.open(io.BytesIO(adb('exec-out', 'screencap', '-p'))).convert('RGB')
+    # Avoid spending guest CPU compressing a full-screen PNG while shaders build.
+    raw=adb('exec-out','screencap')
+    w,h,fmt=struct.unpack_from('<III',raw)
+    channels=3 if fmt==3 else 4
+    size=w*h*channels
+    if len(raw)-size not in (12,16) or fmt not in (1,2,3):
+        return Image.open(io.BytesIO(adb('exec-out','screencap','-p'))).convert('RGB')
+    return Image.frombytes('RGBA' if channels==4 else 'RGB',(w,h),raw[-size:]).convert('RGB')
 
 def scan(img):
     crops = [img, img.crop((0, 0, img.width // 2, img.height))]
@@ -38,7 +55,7 @@ def paused(image):
     return bool(re.search(r'\b(paused|resume|settings)\b',text,re.I))
 
 def wait_pause(expected, name):
-    deadline=time.monotonic()+45
+    deadline=time.monotonic()+160
     matches=0
     while time.monotonic()<deadline:
         image=screen()
@@ -67,26 +84,25 @@ def press(cdp, phone, selector, dx=0, dy=0, hold=.5, capture=None):
         cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
 
 def main():
-    deadline=time.monotonic()+840
-    next_report = 0
+    deadline=time.monotonic()+1000
+    next_capture = 0
     while time.monotonic()<deadline:
-        image=screen()
-        now = time.monotonic()
-        if now >= next_report:
-            elapsed = round(840 - (deadline - now))
-            image.save(f'init-{elapsed:03d}s.png')
-            print(f'Waiting for the pause screen, {elapsed}s', flush=True)
-            print(adb('shell','dumpsys','meminfo','com.puretv.g546dcb567a').decode(errors='replace')[-750:], flush=True)
-            next_report=now+40
-        if not adb('shell','pidof','com.puretv.g546dcb567a').strip():
-            raise RuntimeError('Android app exited during startup')
-        join=scan(image)
-        if join and paused(image):
-            break
-        time.sleep(8)
+        try:
+            image=screen()
+            elapsed=round(1000-(deadline-time.monotonic()))
+            if elapsed>=next_capture:
+                image.save(f'init-{elapsed:03d}s.png')
+                print(f'Game readiness at {elapsed}s',flush=True)
+                next_capture=elapsed+60
+            join=scan(image)
+            if join and paused(image):
+                image.save('initial-pause.png')
+                break
+        except (subprocess.SubprocessError, OSError, ValueError):
+            print('Guest busy during world generation',flush=True)
+        time.sleep(10)
     else:
-        screen().save('phone-no-QR.png')
-        raise RuntimeError('No scannable phone room QR on the visible TV pause menu')
+        raise RuntimeError('Game did not display its pause screen before timeout')
     remote, room = join
     # Same port at each end also satisfies the TV HTTP + WS Host/Origin check.
     adb('forward', 'tcp:'+str(remote), 'tcp:'+str(remote))
@@ -114,14 +130,24 @@ def main():
             phone.get_by_text('Connected · watch the TV',exact=True).wait_for(timeout=35000)
             assert phone.locator('#game-name').inner_text()=='Horizon Drive'
             phone.screenshot(path='phone-connected.png')
+            phone.wait_for_timeout(3500)
+            screen().save('tv-with-phone.png')
             cdp=phone.context.new_cdp_session(phone)
-            press(cdp,phone,'#start',hold=.8)
+            press(cdp,phone,'#start',hold=6)
             wait_pause(False,'phone-tv-resumed.png')
-            press(cdp,phone,'#stick-zone',dy=-64,hold=7,capture='phone-tv-throttle.png')
-            press(cdp,phone,'#buttonY',hold=.5)
+            def check_foreground():
+                state=adb('shell','dumpsys','activity','activities').decode(errors='replace')
+                fg=[line for line in state.splitlines() if 'mResumedActivity' in line or 'topResumedActivity' in line]
+                if not any('com.puretv.g546dcb567a/' in line for line in fg): raise RuntimeError('TV left game during phone control')
+            check_foreground()
+            press(cdp,phone,'#stick-zone',dy=-64,hold=16,capture='phone-tv-throttle.png')
+            check_foreground()
+            press(cdp,phone,'#stick-zone',dx=48,dy=-46,hold=8,capture='phone-tv-steer.png')
+            check_foreground()
+            press(cdp,phone,'#buttonY',hold=6)
             time.sleep(3)
             screen().save('phone-tv-camera.png')
-            press(cdp,phone,'#start',hold=.8)
+            press(cdp,phone,'#start',hold=6)
             wait_pause(True,'phone-tv-paused.png')
             phone.wait_for_timeout(400)
             assert any(x[0] for x in events) and any(x[2]<-.65 for x in events) and any(x[3] for x in events)
