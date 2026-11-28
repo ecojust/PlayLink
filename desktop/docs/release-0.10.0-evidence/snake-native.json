@@ -1,0 +1,153 @@
+{
+  "checkedAt": "2026-11-28T15:33:55+00:00",
+  "platform": "Linux x86_64, GTK/WebKitGTK, X11",
+  "release": {
+    "version": "0.10.0",
+    "tag": "desktop-v0.10.0",
+    "commit": "3d1f5ff4451bd0d1d2eada963c6c1c92614619a0",
+    "publishedAt": "2026-11-28T15:33:06Z",
+    "asset": "pureTV-Manager-0.10.0-linux-x64.deb",
+    "download": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.0/pureTV-Manager-0.10.0-linux-x64.deb",
+    "bytes": 8365406,
+    "sha256": "4cce932e04695d58b7c95d1ae209c7a15190c5101cecb3774adfb01db48ea990",
+    "binarySha256": "2d6de5d6fd6e4ec9e82c3aabc2d2da985753cb2fde7ea201ba880551b8f5ca23",
+    "example": "desktop/docs/examples/snake/index.html",
+    "exampleSha256": "046c5cb32c2b377a6b098b8a4068299ea17d6356621b53453bfbef544603963c"
+  },
+  "devices": {
+    "networkInterfaces": [
+      "lo"
+    ],
+    "usbVisible": false,
+    "adbBefore": {
+      "serverListening": false,
+      "connectedDevices": 0
+    },
+    "adbAfter": {
+      "serverListening": false,
+      "connectedDevices": 0
+    }
+  },
+  "services": {
+    "puretv": {
+      "serverInfo": {
+        "name": "pureTV Manager",
+        "version": "0.10.0"
+      },
+      "toolCount": 34,
+      "flag": "--mcp"
+    },
+    "puretv-games": {
+      "serverInfo": {
+        "name": "pureTV Games",
+        "version": "0.10.0"
+      },
+      "flag": "--game-mcp",
+      "toolCount": 6,
+      "tools": [
+        "get_gamepad_protocol",
+        "get_gamepad_state",
+        "list_local_games",
+        "open_local_game",
+        "register_local_game",
+        "test_gamepad_button"
+      ]
+    }
+  },
+  "game": {
+    "registered": true,
+    "activeGameMatchedRegistration": true,
+    "webSocketClients": 1,
+    "mcpInputs": [
+      {
+        "key": "A",
+        "pressed": true,
+        "released": true
+      },
+      {
+        "key": "UP",
+        "pressed": true,
+        "released": true
+      },
+      {
+        "key": "START",
+        "pressed": true,
+        "released": true
+      },
+      {
+        "key": "A",
+        "pressed": true,
+        "released": true
+      },
+      {
+        "key": "START",
+        "pressed": true,
+        "released": true
+      },
+      {
+        "key": "A",
+        "pressed": true,
+        "released": true
+      }
+    ],
+    "additionalEmulatedController": {
+      "transport": "loopback TCP",
+      "input": "RIGHT",
+      "pressAndReleaseAcknowledged": true
+    }
+  },
+  "observations": {
+    "coordinateSystem": "Zero-based columns from left, rows from top. Head cell measured from the rendered native window.",
+    "ready": {
+      "headCell": [
+        4,
+        6
+      ],
+      "score": 0
+    },
+    "ateFirstApple": {
+      "headCell": [
+        7,
+        6
+      ],
+      "firstAppleCell": [
+        6,
+        6
+      ]
+    },
+    "upTurn": {
+      "headCell": [
+        7,
+        4
+      ]
+    },
+    "paused": {
+      "headCell": [
+        7,
+        4
+      ],
+      "score": 1,
+      "buttonLabel": "继续"
+    },
+    "gameOver": {
+      "headCell": [
+        7,
+        0
+      ],
+      "score": 1,
+      "buttonLabel": "再玩一局"
+    },
+    "restarted": {
+      "headCell": [
+        4,
+        6
+      ],
+      "score": 0
+    }
+  },
+  "screenshot": {
+    "file": "snake-playing.png",
+    "sha256": "9945ee24a0f3f9358c321268b0bc56ac721d5ccdbd3a7df2c947f2adb7ec89aa",
+    "stage": "Running after the first apple and the upward turn. The connected controller is a loopback protocol client."
+  }
+}
