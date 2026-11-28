@@ -242,7 +242,14 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
         if(command==='get_local_network'){window.__networkReads++;return structuredClone(options.preflightNetwork || state.localNetwork || {addresses:[],error:null});}
         if(command==='get_interface_preferences')return structuredClone(window.__interfacePreferences);
         if(command==='set_interface_preferences'){Object.assign(window.__interfacePreferences,args.preferences);window.__emitMcp('interface-preferences',structuredClone(window.__interfacePreferences));return structuredClone(window.__interfacePreferences);}
-        if (command === 'mcp_info') return {config:{mcpServers:{puretv:{command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop',args:['--mcp','/Users/test/mcp-session.json']}}},sessionPath:'/Users/test/mcp-session.json'};
+        if (command === 'mcp_info' || command === 'game_mcp_info') {
+          if (command === options.holdMcpInfo) await new Promise(resolve => { window.__releaseMcpInfo = resolve; });
+          if (command === options.failMcpInfo) throw new Error(command + ' unavailable');
+          const game = command === 'game_mcp_info';
+          const sessionPath = game ? '/Users/test/game-mcp-session.json' : '/Users/test/mcp-session.json';
+          const server = {command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop', args:[game ? '--game-mcp' : '--mcp', sessionPath]};
+          return {config:{mcpServers:{[game ? 'puretv-games' : 'puretv']:server}}, sessionPath};
+        }
         if(command==='get_launcher_covers')return structuredClone(covers);
         if(command==='choose_launcher_cover'){if(args.remove)delete covers[args.key];else covers[args.key]='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=';return structuredClone(covers);}
         if(command==='choose_launcher_apks')return options.launcherApks || [{path:'/tmp/pureTV.apk',cover:options.thumbnail?'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=':null}];

@@ -1,7 +1,7 @@
 import {Channel, invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
-import {desktop, type McpInfo} from './bridge';
+import {desktop} from './bridge';
 import {locale, message, t} from './i18n';
 import type {MarketProgress} from './types';
 import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
@@ -167,17 +167,14 @@ export class Games {
     document.querySelector<HTMLElement>('[data-game-config]')?.focus({preventScroll:true});
   }
 
-  private renderLocal(info:McpInfo | null, error:string):string {
+  private renderLocal(mcpConfig:string):string {
     if (!desktop) return `<p>${t('请在桌面客户端中添加和游玩本地游戏。')}</p>`;
-    const config = info ? `<pre tabindex="0" class="mcp-config">${escape(JSON.stringify(info.config, null, 2))}</pre>` :
-      `<p class="hint">${escape(error || t('正在读取 MCP 配置…'))}</p>`;
     return `<div class="web-game-tools"><button type="button" class="primary" data-choose-local${this.choosing ? ' disabled' : ''}>${t('添加游戏文件夹')}</button>
-      <button type="button" data-game-config aria-expanded="${this.configOpen}" aria-controls="game-mcp-config">MCP · ${t('游戏开发')}</button></div>
+      <button type="button" data-game-config aria-expanded="${this.configOpen}" aria-controls="game-mcp-config">${t('游戏 MCP')}</button></div>
       <div class="local-games-scroll" data-scroll="local-games">
       <section class="panel" id="game-mcp-config" ${this.configOpen ? '' : 'hidden'}>
-        <p>${t('保持管理器打开，将以下配置加入 Agent 的 MCP 设置：')}</p>${config}
-        <p>${t('调用以下工具读取手柄协议、注册游戏和测试按键。')}</p>
-        <code>get_gamepad_protocol · register_local_game · test_gamepad_button</code>
+        <p>${t('用 Agent 注册并打开本地网页游戏，读取手柄协议、查看状态和测试按键。')}</p>
+        ${mcpConfig}
       </section>
       ${this.localError ? `<div role="alert">${escape(message(this.localError))} <button data-refresh-local>${t('重试')}</button></div>` : ''}
       ${this.localGames.length ? `<div class="local-games-list">${this.localGames.map(game =>
@@ -224,13 +221,13 @@ export class Games {
     cover?.setAttribute('aria-describedby', 'downloaded-' + game.id);
   }
 
-  render(info:McpInfo | null, error:string):string {
+  render(mcpConfig:string):string {
     const tabs = (['online', 'local'] as const).map(source => {
       const selected = this.source === source;
       return `<button type="button" id="game-source-${source}" role="tab" data-game-source="${source}" aria-controls="game-source-panel" aria-selected="${selected}" tabindex="${selected ? 0 : -1}" class="${selected ? 'primary' : ''}">${source === 'online' ? t('线上游戏') : t('本地游戏')}</button>`;
     }).join('');
     return `<div class="application-tabs" role="tablist" aria-label="${t('游戏来源')}">${tabs}</div>
-      <section class="game-source-panel" id="game-source-panel" role="tabpanel" aria-labelledby="game-source-${this.source}">${this.source === 'local' ? this.renderLocal(info, error) : this.renderOnline()}</section>`;
+      <section class="game-source-panel" id="game-source-panel" role="tabpanel" aria-labelledby="game-source-${this.source}">${this.source === 'local' ? this.renderLocal(mcpConfig) : this.renderOnline()}</section>`;
   }
 
   private renderOnline():string {

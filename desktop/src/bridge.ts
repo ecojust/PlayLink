@@ -222,9 +222,10 @@ export async function clientUpdateResult(): Promise<ClientUpdateResult | null> {
 
 export interface McpInfo { config: { mcpServers: Record<string, { command: string; args: string[] }> }; sessionPath: string }
 export interface McpOperation { running: boolean; tool: string; snapshot?: Snapshot; error?: string; launcherResult?: import('./types').LauncherLayoutInfo; marketResult?: MarketEventResult }
-export async function mcpInfo(): Promise<McpInfo | null> {
+export type McpService = 'device' | 'game';
+export async function mcpInfo(service: McpService): Promise<McpInfo | null> {
   if (!desktop || demo) return null;
-  return invoke<McpInfo>('mcp_info');
+  return invoke<McpInfo>(service === 'game' ? 'game_mcp_info' : 'mcp_info');
 }
 export async function watchMcp(operation: (value: McpOperation) => void, progress: (value: DownloadProgress) => void, marketProgress?: (value: MarketProgress) => void): Promise<void> {
   if (!desktop || demo) return;
