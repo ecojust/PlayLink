@@ -1,117 +1,62 @@
-name: Horizon Drive Android TV controller verification
+name: Retrieve Horizon Drive Android TV evidence
 on:
   workflow_dispatch:
+    inputs:
+      run:
+        required: true
+        type: string
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  gameplay:
+  results:
     runs-on: ubuntu-24.04
-    timeout-minutes: 32
+    timeout-minutes: 20
+    env:
+      RUN_ID: ${{ inputs.run }}
     steps:
-      - name: Boot Android TV with KVM
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/evidence"
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libvulkan1 libgl1-mesa-dri xvfb tesseract-ocr tesseract-ocr-eng mesa-vulkan-drivers
-          sudo chmod a+rw /dev/kvm
-          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          export ANDROID_AVD_HOME="$RUNNER_TEMP/avds"
-          mkdir -p "$ANDROID_AVD_HOME"
-          df -h "$ANDROID_AVD_HOME"
-          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
-          "$sdk/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64' >/dev/null
-          echo no | "$sdk/avdmanager" create avd -n horizon -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
-          "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
-          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 2048 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
-          pid=$!
-          for i in {1..100}; do
-            if ! kill -0 "$pid"; then tail -70 "$RUNNER_TEMP/emulator.log"; exit 1; fi
-            if [[ "$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then break; fi
-            if (( i % 8 == 0 )); then adb devices -l; tail -7 "$RUNNER_TEMP/emulator.log"; fi
-            sleep 3
-          done
-          adb shell pm list features | grep android.software.leanback
-          adb shell wm size 960x540
-          adb shell wm density 160
-          adb shell input keyevent KEYCODE_WAKEUP
-          adb shell wm dismiss-keyguard
-          adb shell settings put secure immersive_mode_confirmations confirmed
-      - name: Install, launch and drive the Manager-built APK
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-evidence
+      - name: Allow evidence from the test branch
         env:
           GH_TOKEN: ${{ github.token }}
-          QA_REF: ${{ github.ref_name }}
-          QA_REPO: ${{ github.repository }}
         run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/evidence"
-          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-final.apk" -o horizon-drive-puretv.apk
-          echo 'f96e143c2a24442fb2ed037e77200e9e1fca3ef93a2938580df99cc02252f83e  horizon-drive-puretv.apk' | sha256sum -c -
-          sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
-          sdk="$ANDROID_HOME/build-tools/34.0.0"
-          "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
-          "$sdk/aapt" dump badging horizon-drive-puretv.apk > badging.txt
-          pkg=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" badging.txt)
-          adb install -r horizon-drive-puretv.apk | tee install.txt
-          grep -q Success install.txt
-          cmp=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -p "$pkg" | tr -d '\r' | tail -1)
-          adb shell am start -W -n "$cmp" | tee launch.txt
-          grep -q 'Status: ok' launch.txt
-          adb shell dumpsys webviewupdate | head -40 > webview.txt || true
-          adb shell getprop ro.build.fingerprint > fingerprint.txt
-          adb shell pm list features > features.txt
-          python -m venv "$RUNNER_TEMP/game-tests"
-          "$RUNNER_TEMP/game-tests/bin/pip" -q install playwright Pillow zxing-cpp
-      - name: Capture the first rendered screen and WebView logs
-        run: |
-          cd "$RUNNER_TEMP/evidence"
-          sleep 12
-          adb exec-out screencap -p > tv-first-frame.png
-          adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > first-frame-log.txt || true
-      - uses: actions/upload-artifact@v4
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .head_branch)" == "$GITHUB_REF_NAME" ]]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+      - uses: actions/download-artifact@v4
         with:
           name: horizon-drive-first-frame
-          path: |
-            ${{ runner.temp }}/evidence/tv-first-frame.png
-            ${{ runner.temp }}/evidence/first-frame-log.txt
-            ${{ runner.temp }}/evidence/launch.txt
-            ${{ runner.temp }}/evidence/webview.txt
-            ${{ runner.temp }}/evidence/SHA256SUMS.txt
-      - name: Scan the displayed QR and drive with a touch controller
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run }}
+          path: qa-evidence/${{ inputs.run }}/initial
+      - name: Preserve first frame and package metadata
         run: |
-          set -eu
-          cd "$RUNNER_TEMP/evidence"
-          ghurl="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
-          curl --retry 3 -fsSL "$ghurl/phone-qa.py" -o "$RUNNER_TEMP/phone-qa.py"
-          "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/phone-qa.py"
-      - name: Connect and drive with a Wi-Fi protocol controller
-        if: always() && !cancelled()
+          git add --sparse "qa-evidence/$RUN_ID/initial"
+          git commit -m "Save Android TV first-frame evidence from $RUN_ID"
+          git push origin HEAD:"$GITHUB_REF_NAME"
+      - name: Wait for driving tests
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          cd "$RUNNER_TEMP/evidence"
-          ghurl="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
-          curl --retry 3 -fsSL "$ghurl/tcp-qa.py" -o "$RUNNER_TEMP/tcp-qa.py"
-          curl --retry 3 -fsSL "$ghurl/puretv-joystick/joystick_sdk.py" -o "$RUNNER_TEMP/joystick_sdk.py"
-          "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/tcp-qa.py" "$RUNNER_TEMP/joystick_sdk.py"
-      - name: Capture Android runtime diagnostics
-        if: always() && !cancelled()
-        run: |
-          cd "$RUNNER_TEMP/evidence"
-          adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
-          adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
-          adb exec-out screencap -p > tv-final-state.png
-          adb shell input gamepad keyevent KEYCODE_BUTTON_START
-          sleep 5
-          adb shell input gamepad keyevent --duration 5000 KEYCODE_DPAD_UP || adb shell input gamepad keyevent --longpress KEYCODE_DPAD_UP
-          adb exec-out screencap -p > tv-native-throttle.png
-          adb shell input gamepad keyevent KEYCODE_BUTTON_START
-          sleep 3
-          adb exec-out screencap -p > tv-native-pause.png
-      - uses: actions/upload-artifact@v4
-        if: always()
+          for n in {1..100}; do
+            if [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .status)" == completed ]]; then break; fi
+            sleep 5
+          done
+      - uses: actions/download-artifact@v4
         with:
           name: horizon-drive-android-tv
-          path: ${{ runner.temp }}/evidence/
-          if-no-files-found: warn
-          retention-days: 30
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run }}
+          path: ${{ runner.temp }}/output
+      - name: Preserve screenshots, diagnostics and controller observations
+        run: |
+          out="qa-evidence/$RUN_ID"
+          for file in "$RUNNER_TEMP"/output/*; do
+            case "$file" in *.png|*.txt|*.json) cp "$file" "$out/";; esac
+          done
+          git add --sparse "$out"
+          git commit -m "Save Android TV gameplay evidence from $RUN_ID"
+          git push origin HEAD:"$GITHUB_REF_NAME"
