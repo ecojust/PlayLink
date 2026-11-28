@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-28-012](2026-11-28-012.md) | in_progress | 发布含独立游戏 MCP 的桌面客户端 | 0.10.0 元数据、发布说明与本地回归完成，待正式出包并核验下载与游戏加载。 |
+| [2026-11-28-012](2026-11-28-012.md) | completed | 发布含独立游戏 MCP 的桌面客户端 | [0.10.0 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) 已设为 Latest，五包校验通过。正式 Linux 客户端已通过独立游戏 MCP 验证贪吃蛇和模拟手柄。[发布验收](../desktop/docs/release-0.10.0-evidence/README.md) |
 | [2026-11-28-011](2026-11-28-011.md) | completed | 用本地贪吃蛇验证 MCP 并拆分游戏与设备服务 | 游戏 MCP `puretv-games` 的 6 个工具与设备 MCP `puretv` 的 34 个工具独立。在无电视或 ADB 连接时通过游戏服务实玩贪吃蛇，设备配置向后兼容。[冷启动修复](https://github.com/ecojust/pureTV/pull/118) · [服务拆分](https://github.com/ecojust/pureTV/pull/119) |
 | [2026-11-28-010](2026-11-28-010.md) | completed | 首页游戏卡片直接打开网页，与网页游戏库的数量和分类同步 | 双语首页 50 款、6 类与网页清单一致。封面和名称共用游玩链接，已验证 100 个中英文 HTML 入口。[PR #115](https://github.com/ecojust/pureTV/pull/115) |
 | [2026-11-28-009](2026-11-28-009.md) | completed | 电视应用去除游戏并整理资源和参考目录 | 顶层目录已更名为 tv-apps，保留 10 款启动器和 7 款应用。手柄游戏工程、开发参考与第三方归档已迁入 reference，50 款电视游戏均通过 APK 准备、导出和验签。[资源整理](https://github.com/ecojust/pureTV/pull/112) · [游戏工程迁移](https://github.com/ecojust/pureTV/pull/113) · [移除 release、清理并迁移 docs](https://github.com/ecojust/pureTV/pull/114) · [电视应用目录更名](https://github.com/ecojust/pureTV/pull/116) · [控制器测试路径](https://github.com/ecojust/pureTV/pull/117) |
