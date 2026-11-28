@@ -65,7 +65,7 @@ def main():
     args = parser.parse_args()
     games = json.loads((ROOT / 'tools/resource-order.json').read_text())['game']
     for key in games:
-        path = ROOT / 'resource' / key / 'logo.svg'
+        path = ROOT / key / 'logo.svg'
         svg = game_logo(path.parent)
         if path.read_text() != svg:
             if args.check:

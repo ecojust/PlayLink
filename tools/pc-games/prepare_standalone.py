@@ -69,8 +69,16 @@ def write_notices(archive, game, page, directory):
         ):
             (directory / ("apk-" + name.replace("/", "_"))).write_bytes(archive.read(name))
     if b"com/google/zxing" in archive.read("classes.dex"):
+        if (ROOT / ".git").exists():
+            roots = subprocess.check_output(
+                ["git", "-C", str(ROOT), "ls-tree", "-d", "--name-only", "HEAD", "--", "tv-apps", "resource"],
+                text=True,
+            ).splitlines()
+            tv_apps = "tv-apps" if "tv-apps" in roots else "resource"
+        else:
+            tv_apps = "tv-apps" if (ROOT / "tv-apps").is_dir() else "resource"
         for name in ("zxing-LICENSE.txt", "zxing-NOTICE.txt"):
-            (directory / name).write_bytes(tracked_file(f"resource/apps/hifini/third-party/{name}"))
+            (directory / name).write_bytes(tracked_file(f"{tv_apps}/apps/hifini/third-party/{name}"))
     revision = source_revision()
     source = {
         "game": slug,

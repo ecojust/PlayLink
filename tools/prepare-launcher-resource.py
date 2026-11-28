@@ -2,7 +2,7 @@
 """Prepare a signed public launcher resource from verified Android CI staging outputs."""
 import argparse,hashlib,json,os,re,shutil,subprocess,tempfile
 from pathlib import Path
-from resource_catalog import apk_info,digest,launcher_source_tree,LAUNCHER_INPUTS,expected_release_certificate
+from resource_catalog import committed_tv_apps_dir, apk_info,digest,launcher_source_tree,LAUNCHER_INPUTS,expected_release_certificate
 from launcher_project_sources import launcher_projects
 from resource_previews import write_english_previews
 
@@ -32,7 +32,8 @@ assert re.fullmatch(r'\d+\.\d+\.\d+',metadata['versionName'])
 source_tree=launcher_source_tree(root,args.source_sha)
 assert metadata['sourceTreeSha']==source_tree
 expected_cert=expected_release_certificate(root,metadata)
-gradle=git('show',args.source_sha+':resource/launcher/puretv/app/build.gradle').decode()
+source_tv_apps = committed_tv_apps_dir(root, args.source_sha)
+gradle=git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/app/build.gradle').decode()
 assert metadata['versionName']==re.search(r"versionName '([^']+)'",gradle)[1]
 assert metadata['versionCode']==int(re.search(r'versionCode (\d+)',gradle)[1])
 with tempfile.TemporaryDirectory(prefix='puretv-resource-') as temporary:
@@ -63,32 +64,32 @@ with tempfile.TemporaryDirectory(prefix='puretv-resource-') as temporary:
     source=temporary/'source.tar.gz'
     # settings.gradle configures every bundled app module, including the games.
     # Archive their exact build inputs instead of the historical three-app list.
-    archive_paths=['resource/launcher/puretv/'+name for name in LAUNCHER_INPUTS]
-    archive_paths += ['resource/launcher/puretv/'+name for name in ('layout.example.json','layout.example.en.json','README.md','LICENSE','NOTICE.md')]
+    archive_paths=[source_tv_apps+'/launcher/puretv/'+name for name in LAUNCHER_INPUTS]
+    archive_paths += [source_tv_apps+'/launcher/puretv/'+name for name in ('layout.example.json','layout.example.en.json','README.md','LICENSE','NOTICE.md')]
     module_inputs={'build.gradle','src','proguard-rules.pro','tools','tests','README.md','README.en.md','LICENSE','NOTICE.md'}
-    modules,shared_inputs=launcher_projects(git,args.source_sha)
+    modules,shared_inputs=launcher_projects(git,args.source_sha,source_tv_apps)
     archive_paths.extend(shared_inputs)
     for prefix in modules:
         files=set(git('ls-tree','--name-only',args.source_sha+':'+prefix).decode().splitlines())
         assert 'build.gradle' in files, prefix
         archive_paths += [prefix+'/'+name for name in sorted(files & module_inputs)]
-    if git('ls-tree',args.source_sha,'resource/launcher/shared').strip():
-        archive_paths.append('resource/launcher/shared')
+    if git('ls-tree',args.source_sha,source_tv_apps+'/launcher/shared').strip():
+        archive_paths.append(source_tv_apps+'/launcher/shared')
     archive_paths += ['tools/tests','LICENSE','NOTICE.md']
     with source.open('wb') as output:
         subprocess.run(['git','-C',str(root),'archive','--format=tar.gz',args.source_sha,*archive_paths],stdout=output,check=True)
-    folder=root/'resource/launcher/puretv';folder.mkdir(parents=True,exist_ok=True)
+    folder=root/'tv-apps/launcher/puretv';folder.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(signed,folder/signed.name)
     shutil.copyfile(source,folder/'source.tar.gz')
     (folder/'thumb.png').write_bytes(previews['home-render.png']);(folder/'apps.png').write_bytes(previews['apps-render.png'])
     write_english_previews(root,'launcher','puretv',info['versionName'],args.source_sha,status['html_url'],git('show',stage_ref+':release-staging/home-render.en.png'),git('show',stage_ref+':release-staging/apps-render.en.png'))
-    for name in ['LICENSE','NOTICE.md']:(folder/name).write_bytes(git('show',args.source_sha+':resource/launcher/puretv/'+name))
+    for name in ['LICENSE','NOTICE.md']:(folder/name).write_bytes(git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/'+name))
     for previous in folder.glob('pureTV-*.apk'):
         if previous.name!=signed.name:previous.unlink()
-    resource={'kind':'launcher','name':'pureTV Launcher','author':'ecojust / 桔子桑','version':info['versionName'],'packageName':info['packageName'],'versionCode':info['versionCode'],'apk':signed.name,'apkBytes':info['bytes'],'sha256':info['sha256'],'certificateSha256':info['certificateSha256'],'supportsLayoutJson':True,'layoutJsonVersion':json.loads(git('show',args.source_sha+':resource/launcher/puretv/app/src/main/assets/layout.json'))['version'],'languages':['zh','en'],'cover':'thumb.png','coverSource':'Actual launcher UI rendered by Robolectric; not a physical TV capture','license':'MIT; see NOTICE for upstream credits','description':'支持 layout.json 画布编辑的 Android TV 启动器','upstream':'https://github.com/ecojust/pureTV','upstreamRelease':'https://github.com/ecojust/pureTV/tree/master/resource/launcher/puretv','sourceArchive':'source.tar.gz','sourceArchiveSha256':digest(folder/'source.tar.gz'),'sourceCommit':args.source_sha,'sourceTreeSha':source_tree,'buildRun':'https://github.com/ecojust/pureTV/actions/runs/'+args.stage_branch.rsplit('-',1)[1]}
+    resource={'kind':'launcher','name':'pureTV Launcher','author':'ecojust / 桔子桑','version':info['versionName'],'packageName':info['packageName'],'versionCode':info['versionCode'],'apk':signed.name,'apkBytes':info['bytes'],'sha256':info['sha256'],'certificateSha256':info['certificateSha256'],'supportsLayoutJson':True,'layoutJsonVersion':json.loads(git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/app/src/main/assets/layout.json'))['version'],'languages':['zh','en'],'cover':'thumb.png','coverSource':'Actual launcher UI rendered by Robolectric; not a physical TV capture','license':'MIT; see NOTICE for upstream credits','description':'支持 layout.json 画布编辑的 Android TV 启动器','upstream':'https://github.com/ecojust/pureTV','upstreamRelease':'https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/puretv','sourceArchive':'source.tar.gz','sourceArchiveSha256':digest(folder/'source.tar.gz'),'sourceCommit':args.source_sha,'sourceTreeSha':source_tree,'buildRun':'https://github.com/ecojust/pureTV/actions/runs/'+args.stage_branch.rsplit('-',1)[1]}
     (folder/'resource.json').write_text(json.dumps(resource,ensure_ascii=False,indent=2)+'\n')
     (folder/'SHA256SUMS.txt').write_text(''.join(f'{digest(folder/name)}  {name}\n' for name in [signed.name,'source.tar.gz','thumb.png','apps.png','layout.example.json','layout.example.en.json']))
-    readme=git('show',args.source_sha+':resource/launcher/puretv/README.md').decode()
+    readme=git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/README.md').decode()
     readme=re.sub(r'(# pureTV Launcher )\d+\.\d+\.\d+',lambda match:match[1]+info['versionName'],readme)
     readme=re.sub(r'pureTV-\d+\.\d+\.\d+\.apk',signed.name,readme)
     (folder/'README.md').write_text(readme)

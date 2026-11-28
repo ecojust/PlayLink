@@ -44,12 +44,12 @@ def checkout_inputs(scope='home-8'):
         '/reference/docs/controller-client-status/rollout.json', '/puretv-joystick/*.py', '/puretv-joystick/*.html',
         '/reference/game-kit/*.py', '/reference/game-kit/android/', '/reference/game-kit/web/',
         '/reference/game-kit/legacy-controller-native/', '/reference/game-kit/legacy-controller-web/',
-        '/reference/game-kit/qa/', '/resource/launcher/puretv/*.gradle', '/resource/launcher/puretv/gradlew',
-        '/resource/launcher/puretv/gradle/', '/resource/launcher/puretv/gradle.properties',
-        '/resource/launcher/puretv/app/build.gradle', '/reference/joystick-games/*/build.gradle', '/resource/apps/*/build.gradle',
+        '/reference/game-kit/qa/', '/tv-apps/launcher/puretv/*.gradle', '/tv-apps/launcher/puretv/gradlew',
+        '/tv-apps/launcher/puretv/gradle/', '/tv-apps/launcher/puretv/gradle.properties',
+        '/tv-apps/launcher/puretv/app/build.gradle', '/reference/joystick-games/*/build.gradle', '/tv-apps/apps/*/build.gradle',
         # Gradle configures every included app, even when only one app is built.
         '/reference/joystick-games/jackal/tools/preview-png.gradle', '/reference/joystick-games/jackal/src/main/assets/scene-update-paths.json',
-        '/reference/joystick-games/*/src/main/AndroidManifest.xml', '/resource/apps/*/src/main/AndroidManifest.xml', '/reference/joystick-games/tools/android-zxing.py',
+        '/reference/joystick-games/*/src/main/AndroidManifest.xml', '/tv-apps/apps/*/src/main/AndroidManifest.xml', '/reference/joystick-games/tools/android-zxing.py',
     ]
     for slug in sorted(scoped_games(ALL_SLUGS, scope)):
         directory = 'reference/joystick-games/' + slug + '/'
@@ -134,10 +134,10 @@ def assets(apk, slug):
 def source_inputs(slug, commit):
     prefixes = ('reference/joystick-games/'+slug+'/src/', 'reference/joystick-games/'+slug+'/tools/',
                 'reference/game-kit/android/src/main/', 'reference/game-kit/legacy-controller-native/', 'reference/game-kit/legacy-controller-web/',
-                'resource/launcher/puretv/gradle/')
+                'tv-apps/launcher/puretv/gradle/')
     exact = {'reference/joystick-games/'+slug+'/build.gradle', 'reference/joystick-games/'+slug+'/proguard-rules.pro',
-             'resource/launcher/puretv/build.gradle', 'resource/launcher/puretv/settings.gradle',
-             'resource/launcher/puretv/gradle.properties', 'resource/launcher/puretv/gradlew',
+             'tv-apps/launcher/puretv/build.gradle', 'tv-apps/launcher/puretv/settings.gradle',
+             'tv-apps/launcher/puretv/gradle.properties', 'tv-apps/launcher/puretv/gradlew',
              'tools/controller-release.py', '.github/workflows/controller-games.yml'}
     paths = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
     result = {}

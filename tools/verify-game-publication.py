@@ -71,7 +71,7 @@ def main():
     changed = subprocess.check_output(['git', 'diff', '--name-only', '-z', 'HEAD'], cwd=root).decode().split('\0')
     untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z'], cwd=root).decode().split('\0')
     paths = sorted(set(filter(None, changed + untracked)))
-    allowed_files = {'README.md', 'README.en.md', 'resource/README.md', 'reference/docs/previews/en/native-captures.json'}
+    allowed_files = {'README.md', 'README.en.md', 'tv-apps/README.md', 'reference/docs/previews/en/native-captures.json'}
     for game in games:
         allowed_files.add(f'reference/docs/previews/en/app-{game}.png')
     def allowed(path):

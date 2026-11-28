@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
-from resource_catalog import apk_info, digest, expected_release_certificate, launcher_source_tree
+from resource_catalog import committed_tv_apps_dir, apk_info, digest, expected_release_certificate, launcher_source_tree
 from launcher_project_sources import launcher_projects
 from resource_previews import validate_png, write_english_previews
 
@@ -29,10 +29,12 @@ def git(*args):
 
 def source_archive(source_sha, slug, target):
     assert slug in LAUNCHERS
-    paths = ['resource/launcher/' + slug, 'resource/launcher/shared', 'LICENSE']
+    source_tv_apps = committed_tv_apps_dir(ROOT, source_sha)
+    shared_launcher = source_tv_apps + '/launcher/shared'
+    paths = [source_tv_apps + '/launcher/' + slug, shared_launcher, 'LICENSE']
     shared_inputs = []
     if slug == 'puretv':
-        modules, shared_inputs = launcher_projects(git, source_sha)
+        modules, shared_inputs = launcher_projects(git, source_sha, source_tv_apps)
         paths.extend(modules + shared_inputs)
     files = git('ls-tree', '-r', '--name-only', source_sha, '--', *paths).decode().splitlines()
     excluded_names = {'resource.json', 'SHA256SUMS.txt', 'source.tar.gz', 'thumb.png', 'apps.png'}
@@ -46,8 +48,8 @@ def source_archive(source_sha, slug, target):
             continue
         included.append(name)
     assert included
-    assert any(name.startswith('resource/launcher/shared/src/main/java/') for name in included), 'Missing shared implementation'
-    assert any(name.startswith('resource/launcher/shared/src/test/java/') for name in included), 'Missing shared tests'
+    assert any(name.startswith(shared_launcher + '/src/main/java/') for name in included), 'Missing shared implementation'
+    assert any(name.startswith(shared_launcher + '/src/test/java/') for name in included), 'Missing shared tests'
     with target.open('wb') as stream:
         subprocess.run(['git', '-C', str(ROOT), 'archive', '--format=tar.gz', source_sha, '--', *included], stdout=stream, check=True)
 
@@ -111,10 +113,11 @@ def load_export(run_id, kind):
 def publish(run_id, kind, tools):
     status, manifest, data = load_export(run_id, kind)
     sha = status['head_sha']
+    source_tv_apps = committed_tv_apps_dir(ROOT, sha)
     verified = []
     for slug in (('putrtv-store',) if kind == 'store' else LAUNCHERS):
         category = 'apps' if kind == 'store' else 'launcher'
-        folder = ROOT / 'resource' / category / slug
+        folder = ROOT / 'tv-apps' / category / slug
         prefix = 'release/' if kind == 'store' else 'release/' + slug + '/'
         info = json.loads(data[prefix + 'metadata.json'])
         assert info['sourceSha'] == sha and info['buildRun'] == status['html_url'] and info['signatureVerified'] is True
@@ -122,7 +125,7 @@ def publish(run_id, kind, tools):
         assert info['physicalTvTested'] is False and info['previewData'] == 'simulated'
         package = 'com.ecojust.putrtvstore' if kind == 'store' else PACKAGES[slug]
         assert info['packageName'] == package
-        gradle_path = 'resource/apps/putrtv-store/build.gradle' if kind == 'store' else 'resource/launcher/' + slug + '/app/build.gradle'
+        gradle_path = source_tv_apps + '/apps/putrtv-store/build.gradle' if kind == 'store' else source_tv_apps + '/launcher/' + slug + '/app/build.gradle'
         gradle = git('show', sha + ':' + gradle_path).decode()
         assert info['versionName'] == re.search(r"versionName '([^']+)'", gradle)[1]
         assert info['versionCode'] == int(re.search(r'versionCode (\d+)', gradle)[1])
@@ -157,14 +160,14 @@ def publish(run_id, kind, tools):
             subprocess.run([str(tools / 'apksigner'), 'verify', '--min-sdk-version', sdk, str(apk)], check=True)
             subprocess.run([str(tools / 'zipalign'), '-c', '4', str(apk)], check=True)
             # Exact source assets, including the offline catalog, must match the signed build.
-            asset_root = 'resource/' + category + '/' + slug + ('/src/main/assets' if kind == 'store' else '/app/src/main/assets')
+            asset_root = source_tv_apps + '/' + category + '/' + slug + ('/src/main/assets' if kind == 'store' else '/app/src/main/assets')
             asset_files = git('ls-tree', '-r', '--name-only', sha, '--', asset_root).decode().splitlines()
             with zipfile.ZipFile(apk) as archive:
                 for path in asset_files:
                     assert archive.read('assets/' + path[len(asset_root) + 1:]) == git('show', sha + ':' + path), path
         verified.append((slug, category, folder, info, package, apk_name, apk_bytes, previews, actual, len(asset_files)))
     # Reject a broken later launcher before replacing any earlier resource.
-    evidence = ROOT / 'resource/apps/putrtv-store/docs/release-evidence' / run_id
+    evidence = ROOT / 'tv-apps/apps/putrtv-store/docs/release-evidence' / run_id
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / 'export-metadata.json').write_text(json.dumps(manifest, indent=2) + '\n')
     results = []
@@ -189,7 +192,7 @@ def publish(run_id, kind, tools):
         if kind != 'store':
             source_archive(sha, slug, folder / 'source.tar.gz')
             resource.update(sourceArchive='source.tar.gz', sourceArchiveSha256=digest(folder / 'source.tar.gz'),
-                            supportsAddToHome=True, upstreamRelease='https://github.com/ecojust/pureTV/tree/master/resource/launcher/' + slug)
+                            supportsAddToHome=True, upstreamRelease='https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/' + slug)
             names.extend(['source.tar.gz', 'apps.png', 'layout.example.json', 'layout.example.en.json'])
             if slug == 'puretv': resource['sourceTreeSha'] = launcher_source_tree(ROOT, sha)
         if (folder / 'logo.svg').exists(): names.append('logo.svg')

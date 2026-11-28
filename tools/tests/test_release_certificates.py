@@ -18,8 +18,8 @@ class ReleaseCertificatesTest(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         (self.root / 'tools').mkdir()
-        (self.root / 'resource/apps').mkdir(parents=True)
-        (self.root / 'resource/launcher').mkdir()
+        (self.root / 'tv-apps/apps').mkdir(parents=True)
+        (self.root / 'tv-apps/launcher').mkdir()
         self.old = '1' * 64
         self.new = '2' * 64
         (self.root / 'tools/puretv-release-certificate.sha256').write_text(self.old + '\n')
@@ -31,7 +31,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
                 'sha256': hashlib.sha256(b'APK').hexdigest()}
 
     def fixture(self, name, identity, kind='app'):
-        folder = self.root / 'resource' / ('apps' if kind == 'app' else 'launcher') / name
+        folder = self.root / 'tv-apps' / ('apps' if kind == 'app' else 'launcher') / name
         folder.mkdir()
         (folder / 'game.apk').write_bytes(b'APK')
         (folder / 'LICENSE').write_text('Fixture')
@@ -131,7 +131,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
             self.root, self.identity('com.ecojust.putrtvstore.clone', 1, '0.1.0')), self.old)
         tank = self.identity('com.ecojust.tanktv', 7, '0.5.0', self.new)
         self.fixture('tank', tank)
-        folder = self.root / 'resource/apps/putrtv-store'
+        folder = self.root / 'tv-apps/apps/putrtv-store'
         folder.mkdir()
         with patch.object(resource_catalog, 'apk_info', return_value=tank):
             with self.assertRaisesRegex(AssertionError, 'Missing regular resource file'):
@@ -149,7 +149,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
                 resource_catalog.verify_catalog(self.root, Path('/unused'), allow_unpublished_putrtv_store=True)
 
     def test_shared_launcher_code_is_not_a_resource_and_cannot_hide_apks(self):
-        shared = self.root / 'resource/launcher/shared'
+        shared = self.root / 'tv-apps/launcher/shared'
         shared.mkdir()
         (shared / 'src').mkdir()
         self.assertEqual(list(resource_catalog.catalog_directories(self.root)), [])
@@ -242,7 +242,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
     def test_source_only_used_car_requires_build_opt_in_and_keeps_existing_checks(self):
         identity = self.identity('com.ecojust.tanktv', 7, '0.5.0', self.new)
         tank = self.fixture('tank', identity)
-        new_app = self.root / 'resource/apps/used-car-racing'
+        new_app = self.root / 'tv-apps/apps/used-car-racing'
         new_app.mkdir()
         generated = new_app / 'build/outputs/apk/release/used-car-racing-release-unsigned.apk'
         generated.parent.mkdir(parents=True)
@@ -263,7 +263,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
     def test_build_bootstrap_never_skips_old_similar_or_launcher_directories(self):
         for relative in ('apps/tank', 'apps/used-car-racing-copy', 'launcher/used-car-racing'):
             with self.subTest(relative=relative):
-                folder = self.root / 'resource' / relative
+                folder = self.root / 'tv-apps' / relative
                 folder.mkdir()
                 with self.assertRaisesRegex(AssertionError, 'Missing regular resource file'):
                     resource_catalog.verify_catalog(
@@ -271,7 +271,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
                 folder.rmdir()
 
     def test_build_bootstrap_rejects_any_top_level_resource_apk_without_metadata(self):
-        folder = self.root / 'resource/apps/used-car-racing'
+        folder = self.root / 'tv-apps/apps/used-car-racing'
         folder.mkdir()
         for name, kind in (('game.apk', 'file'), ('game.APK', 'file'),
                            ('game.apk', 'broken-link'), ('game.apk', 'directory')):
@@ -289,7 +289,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
                 candidate.rmdir() if kind == 'directory' else candidate.unlink()
 
     def test_build_bootstrap_rejects_invalid_or_incomplete_metadata(self):
-        folder = self.root / 'resource/apps/used-car-racing'
+        folder = self.root / 'tv-apps/apps/used-car-racing'
         folder.mkdir()
         metadata = folder / 'resource.json'
         metadata.symlink_to(folder / 'missing-target')
@@ -330,13 +330,13 @@ class ReleaseCertificatesTest(unittest.TestCase):
     def test_build_bootstrap_does_not_skip_a_symlinked_app_directory(self):
         target = self.root / 'outside'
         target.mkdir()
-        (self.root / 'resource/apps/used-car-racing').symlink_to(target, target_is_directory=True)
+        (self.root / 'tv-apps/apps/used-car-racing').symlink_to(target, target_is_directory=True)
         with self.assertRaisesRegex(AssertionError, 'Missing regular resource file'):
             resource_catalog.verify_catalog(
                 self.root, Path('/unused'), allow_unpublished_used_car=True)
 
     def test_build_bootstrap_still_requires_a_published_catalog_entry(self):
-        (self.root / 'resource/apps/used-car-racing').mkdir()
+        (self.root / 'tv-apps/apps/used-car-racing').mkdir()
         with self.assertRaisesRegex(AssertionError, 'No APK resources found'):
             resource_catalog.verify_catalog(
                 self.root, Path('/unused'), allow_unpublished_used_car=True)
@@ -349,7 +349,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
                 resource_catalog.expected_release_certificate(self.root, self.identity('com.ecojust.alienshootertv', code, version))
         tank_identity = self.identity('com.ecojust.tanktv', 7, '0.5.0', self.new)
         tank = self.fixture('tank', tank_identity)
-        folder = self.root / 'resource/apps/alien-shooter'
+        folder = self.root / 'tv-apps/apps/alien-shooter'
         folder.mkdir()
         with patch.object(resource_catalog, 'apk_info', return_value=tank_identity) as inspect:
             for options in ({}, {'allow_unpublished_used_car': True}):

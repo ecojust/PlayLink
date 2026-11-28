@@ -475,7 +475,7 @@ def main():
                             item['temporaryReferences'].append({'field':f,'reference':v,'scope':'external-absolute'});continue
                         elif v.startswith('docs/'):
                             candidates = [app/v, root/v, root/'reference'/v]
-                        elif v.startswith(('resource/', 'tools/', 'reference/')):
+                        elif v.startswith(('tv-apps/', 'resource/', 'tools/', 'reference/')):
                             candidates = [root/v]
                         else:candidates=[owner.parent/v,app/v,docs/v,root/v]
                         path=next((p.resolve() for p in candidates if p.is_file()),candidates[0].resolve())

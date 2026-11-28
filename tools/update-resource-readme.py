@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh public APK table versions and sizes from the files in resource/."""
+"""Refresh public APK table versions and sizes from the files in tv-apps/."""
 import json,re
 from pathlib import Path
 from resource_catalog import child
@@ -13,7 +13,7 @@ for line in lines:
     elif line.startswith('| ---') and columns:
         line='| '+' | '.join(['---']*columns)+' |'
     elif line.startswith('| ['):
-        match=re.search(r'\]\((resource/[^)]+)\)',line)
+        match=re.search(r'\]\((tv-apps/[^)]+)\)',line)
         assert match,line
         directory=root/match[1];info=json.loads(child(directory,'resource.json').read_text());apk=child(directory,info['apk']);size=apk.stat().st_size;assert size==info['apkBytes']
         display=f'{size/1024/1024:.2f} MB' if size>=1024*1024 else f'{size/1024:.1f} KB'
