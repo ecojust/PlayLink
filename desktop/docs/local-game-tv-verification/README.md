@@ -13,3 +13,15 @@
 在 Linux 原生窗口中通过系统文件夹选择器分别选择缺少 `game.json`、缺少名称、缺少封面和封面内容损坏的项目。四次均显示具体原因，登记表保持为空。随后选择贪吃蛇目录，客户端登记一条记录并显示与源 PNG 一致的封面，以及游玩和部署按钮。
 
 通过独立游戏 MCP 对同类无效项目发出登记请求，均返回失败。合法项目可以登记并在 WebKit 窗口启动，网页通过 WebSocket 收到测试按键。未连接电视时，实际点击「部署到电视」会显示连接电视的指引。[可复跑的原生 MCP 验收](../../scripts/verify-mcp.py)
+
+## 离线部署到 Android TV
+
+使用提交 `a32ee08d4` 构建的 Linux 客户端和 Android 16 TV 模拟器，两端均断开公网。先部署线上游戏 Neon Rush，点击「前往启动器」，随即返回「本地游戏」。分别点击《五步冲线》和《果园贪吃蛇》卡片上的「部署到电视」，两个游戏均安装到所选 Android 用户，并能从电视启动。两个 APK 均通过 v2 签名校验，包内的 `index.html`、`game.json` 和 `cover.png` 的 SHA-256 均与各自源文件一致。[客户端构建](https://github.com/ecojust/pureTV/actions/runs/46163705658) · [离线电视验收](https://github.com/ecojust/pureTV/actions/runs/46164906970) · [原始测量记录](final-tv-report.json)
+
+《果园贪吃蛇》通过游戏的 WebSocket 接收手柄输入。按 A 开始后，蛇头从 `(4, 6)` 走到 `(6, 6)` 并吃掉第一颗苹果。按方向上后，蛇头转到 `(7, 5)`，电视画面显示得分 1、方向向上和手柄已连接。
+
+![Android TV 上的贪吃蛇吃到苹果并向上转弯](tv-snake-turn.png)
+
+《五步冲线》只使用游戏 WebSocket 接收按键。按一次 A，再按四次方向键中央确认，进度条的绿色像素数从 0 增至 520，最终达到 2660，画面显示「到达终点」。本次从模拟器发送 Android 手柄和遥控器按键，未接入实体电视、手机或手柄。
+
+![Android TV 上的五步冲线收到五次输入并到达终点](tv-button-race-finished.png)

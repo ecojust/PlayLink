@@ -1,0 +1,152 @@
+{
+  "offlineHost": {
+    "interfaces": [
+      "lo"
+    ],
+    "publicTcp": "ENETUNREACH",
+    "managerInSameNamespace": true
+  },
+  "noDevice": {
+    "adbDevices": [],
+    "guidance": "请先连接电视并完成 ADB 授权，再部署游戏。",
+    "installSuccessVisible": false
+  },
+  "offlineDesktop": {
+    "game": "Tetris",
+    "input": [
+      "START",
+      "Right",
+      "Pause"
+    ],
+    "menuToBoardChangedFraction": 0.4092,
+    "boardToPauseChangedFraction": 0.1195
+  },
+  "localCards": {
+    "titles": [
+      "五步冲线",
+      "果园贪吃蛇"
+    ],
+    "projectCoverPixelsMatched": true,
+    "noDeviceGuidance": "请先连接电视并完成 ADB 授权，再部署游戏。"
+  },
+  "emulatorEnvironment": {
+    "availableAvds": [
+      "offlineTV"
+    ],
+    "version": "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)",
+    "avdFreeMiB": 80433
+  },
+  "androidTV": {
+    "android": "16",
+    "hasLeanback": true,
+    "qemuInSameNamespace": true,
+    "guestPublicPing": "unreachable",
+    "authorizedEndpoint": "127.0.0.1:15555",
+    "gameInstalledBeforeDeploy": false
+  },
+  "visibleResult": {
+    "ocrConfirmed": true,
+    "window": "X11 root",
+    "initialActiveWasManager": true,
+    "initialWindowClass": "WM_CLASS(STRING) = \"puretv-desktop\", \"Puretv-desktop\"",
+    "captureAfter": "resize",
+    "recognizedPanelMarkers": [
+      "打包APK",
+      "安装到电视",
+      "完成",
+      "游戏已安装",
+      "前往启动器"
+    ],
+    "expected": [
+      "操作成功",
+      "前往启动器"
+    ]
+  },
+  "installed": {
+    "package": "com.puretv.gfb1f6b3b5d",
+    "user": 0,
+    "size": 1137482,
+    "sha256": "aa87e571e89b48e17a4d5e8e6ae18f98a4cf6bb4f24aedfe5d7f18fde1303673",
+    "matchesPublishedApk": false,
+    "verifiedLocalSignature": true,
+    "launcherGuidance": "游戏已安装。可前往启动器，将游戏添加到电视主屏幕。",
+    "displayedSteps": [
+      "打包 APK",
+      "安装到电视",
+      "完成"
+    ],
+    "launcherPageOpened": true,
+    "leanbackComponent": "com.puretv.gfb1f6b3b5d/com.ecojust.gamekit.MainActivity",
+    "foregroundAfter5s": true
+  },
+  "local-button-race": {
+    "registeredId": "284d10de7c9b7ec5397317c394d6d981",
+    "title": "五步冲线",
+    "package": "com.puretv.g29630a2317",
+    "sha256": "cf1c15c8ec465564ae37da8019cbf110978b8f2386668360ed3b81172d931d7b",
+    "bytes": 292170,
+    "matchingProjectFiles": {
+      "index.html": "22c6a331d8d97b65fb6209a080bed21deb1b175a016815bafea56dccb731a003",
+      "game.json": "606826f63a83578f1a2d52c75a7b1821a4a454fc92072bfe2d610caa9a820409",
+      "cover.png": "dbc52d82ec2a10bd49ee0703a67875b60c7ee2403b49e98d433f8ca80e713a71"
+    },
+    "v2SignatureVerified": true,
+    "leanbackComponent": "com.puretv.g29630a2317/com.ecojust.gamekit.MainActivity",
+    "gameplay": {
+      "inputs": [
+        "BUTTON_A",
+        "DPAD_CENTER × 4"
+      ],
+      "progressFillPixels": [
+        0,
+        520,
+        2660
+      ],
+      "finishTextExposed": false
+    }
+  },
+  "local-snake": {
+    "registeredId": "b3ab652a238e49c35fe6f300a2b17ed5",
+    "title": "果园贪吃蛇",
+    "package": "com.puretv.g5afdbd3b3f",
+    "sha256": "e59f0660062a962240b9deb81d80482194f8ee9c3bd7a24df12896eec3a4cb05",
+    "bytes": 311441,
+    "matchingProjectFiles": {
+      "index.html": "046c5cb32c2b377a6b098b8a4068299ea17d6356621b53453bfbef544603963c",
+      "game.json": "e46b672080e2f5eadbcc503a391b15dc0d59236137e945b560bb015f8e21d8a5",
+      "cover.png": "62e9b1c34118ae3fbe1cd4cabd0fd202bf148234ee7b064ccbbad9c145647fd2"
+    },
+    "v2SignatureVerified": true,
+    "leanbackComponent": "com.puretv.g5afdbd3b3f/com.ecojust.gamekit.MainActivity",
+    "gameplay": {
+      "inputs": [
+        "BUTTON_A",
+        "DPAD_UP",
+        "DPAD_CENTER"
+      ],
+      "startingBoard": {
+        "head": [
+          4,
+          6
+        ],
+        "startingApple": true
+      },
+      "firstAppleEaten": {
+        "head": [
+          6,
+          6
+        ],
+        "startingApple": false
+      },
+      "upwardTurn": {
+        "head": [
+          7,
+          5
+        ],
+        "startingApple": false
+      },
+      "scoreOneExposed": false
+    }
+  },
+  "status": "passed"
+}
