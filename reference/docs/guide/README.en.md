@@ -70,6 +70,8 @@ Select a game’s cover or title on the project homepage to open it in your brow
 2. Choose **Deploy to TV** on the game card. The manager prepares the APK and shows installation progress. For online catalog games that support offline play, it downloads any missing files the first time you deploy. Once downloaded, you can deploy over your local network without internet access or the Android SDK. Builds from the current source also offer this button on local game cards. The manager packages the local web files into an APK and uses the registered title and cover for the TV app name and icon.
 3. When installation succeeds, open the TV launcher’s app list, choose the game and add it to the home screen. You can also open it directly from the app list.
 
+Local game APKs require Android 8.0 or later. The TV loads web assets from the installed package. Before deploying, copy dependencies hosted on CDNs or other servers into your game’s build folder and reference them with relative URLs.
+
 To check your local deployment using the Snake example above, open the game on the TV. Press OK on the remote to start, then use the directional pad to turn. The game can also receive input from a USB or Bluetooth gamepad, or a pureTV Wi-Fi controller on the same LAN. Deploy again after updating the game files.
 
 #### Use a standalone installer

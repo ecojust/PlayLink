@@ -15,7 +15,7 @@ import org.java_websocket.server.WebSocketServer;
 
 /** The APK exposes input only to its own game page. No Android interface is installed in JS. */
 final class ControllerSocket extends WebSocketServer {
-    static final String PAGE_ORIGIN = "http://127.0.0.1";
+    private volatile String pageOrigin;
     final String session = UUID.randomUUID().toString();
     private final Runnable ready;
     private final Runnable failed;
@@ -29,11 +29,13 @@ final class ControllerSocket extends WebSocketServer {
         setMaxPendingConnections(8);
     }
 
+    void allowPage(String origin) { pageOrigin = origin; }
+
     String url() { return "ws://127.0.0.1:" + getPort() + "/" + session; }
 
     @Override public ServerHandshakeBuilder onWebsocketHandshakeReceivedAsServer(
             WebSocket socket, Draft draft, ClientHandshake request) throws InvalidDataException {
-        if (!PAGE_ORIGIN.equals(request.getFieldValue("Origin"))
+        if (pageOrigin == null || !pageOrigin.equals(request.getFieldValue("Origin"))
                 || !("127.0.0.1:" + getPort()).equals(request.getFieldValue("Host"))
                 || !("/" + session).equals(request.getResourceDescriptor()) || getConnections().size() >= 8) {
             throw new InvalidDataException(1008, "Unknown game session");

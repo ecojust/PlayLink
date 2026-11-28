@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory() as temp:
     run(args.jdk / 'bin/javac', '-proc:none', '-source', '8', '-target', '8', '-encoding', 'UTF-8',
         '-bootclasspath', os.pathsep.join(map(str, [android, tools / 'core-lambda-stubs.jar'])),
         '-classpath', os.pathsep.join(map(str, jars)), '-d', classes,
-        KIT / 'WifiControllerServer.java', KIT / 'WifiControllerDiscovery.java', *sorted(HOST.rglob('*.java')))
+        KIT / 'LanGameServer.java', KIT / 'WifiControllerServer.java', KIT / 'WifiControllerDiscovery.java', *sorted((HOST / 'java').rglob('*.java')))
     with zipfile.ZipFile(work / 'classes.jar', 'w') as out:
         for f in sorted(classes.rglob('*.class')):
             entry(out, f.relative_to(classes).as_posix(), f.read_bytes())

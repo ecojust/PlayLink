@@ -35,12 +35,16 @@ import java.util.concurrent.TimeUnit;
 /** Small, bounded LAN-only controller transport. The game itself remains on the TV. */
 public final class LanGameServer implements AutoCloseable {
     public interface AssetSource { InputStream open(String name) throws IOException; }
+    interface GamePageHandler {
+        void serve(URI uri, Map<String, String> headers, boolean head, OutputStream response) throws IOException;
+    }
 
     private static final int MAX_HTTP = 8192;
     private static final int MAX_FRAME = 2048;
     private static final long STALE_INPUT_MS = 750;
     private static final long RESUME_MS = 15_000;
     private final AssetSource assets;
+    private final GamePageHandler localPage;
     private final String room = randomToken();
     private final Object lock = new Object();
     // A session authenticates the single control seat for these games. The only
@@ -54,20 +58,32 @@ public final class LanGameServer implements AutoCloseable {
     private ScheduledExecutorService broadcaster;
     private Thread acceptor;
 
-    public LanGameServer(AssetSource assets) { this.assets = assets; }
+    public LanGameServer(AssetSource assets) { this.assets = assets; this.localPage = null; }
+
+    /** Local project assets can only be served over the TV's loopback interface. */
+    LanGameServer(GamePageHandler localPage) { this.assets = null; this.localPage = localPage; }
 
     public synchronized int start() throws IOException {
+        return start(0);
+    }
+
+    synchronized int start(int preferredPort) throws IOException {
         if (running) return listener.getLocalPort();
-        listener = new ServerSocket();
-        listener.setReuseAddress(true);
-        listener.bind(new InetSocketAddress(InetAddress.getByName("0.0.0.0"), 0), 12);
+        ServerSocket socket = new ServerSocket();
+        try {
+            socket.setReuseAddress(true);
+            socket.bind(new InetSocketAddress(InetAddress.getByName(localPage == null ? "0.0.0.0" : "127.0.0.1"), preferredPort), 12);
+        } catch (IOException failure) { closeQuietly(socket); throw failure; }
+        listener = socket;
         running = true;
         workers = new ThreadPoolExecutor(0, 12, 15, TimeUnit.SECONDS,
                 new SynchronousQueue<>(), task -> daemon(task, "game-kit-lan-client"),
                 new ThreadPoolExecutor.AbortPolicy());
-        broadcaster = Executors.newScheduledThreadPool(2, task -> daemon(task, "game-kit-lan-state"));
-        broadcaster.scheduleWithFixedDelay(this::broadcast, 200, 200, TimeUnit.MILLISECONDS);
-        broadcaster.scheduleWithFixedDelay(this::closeSlowWriters, 500, 500, TimeUnit.MILLISECONDS);
+        if (localPage == null) {
+            broadcaster = Executors.newScheduledThreadPool(2, task -> daemon(task, "game-kit-lan-state"));
+            broadcaster.scheduleWithFixedDelay(this::broadcast, 200, 200, TimeUnit.MILLISECONDS);
+            broadcaster.scheduleWithFixedDelay(this::closeSlowWriters, 500, 500, TimeUnit.MILLISECONDS);
+        }
         acceptor = daemon(this::acceptLoop, "game-kit-lan-listen");
         acceptor.start();
         return listener.getLocalPort();
@@ -169,11 +185,16 @@ public final class LanGameServer implements AutoCloseable {
             InputStream in = socket.getInputStream();
             OutputStream out = socket.getOutputStream();
             Request request = readRequest(in);
-            if (!"GET".equals(request.method)) { http(out, 405, "text/plain", "GET only".getBytes(StandardCharsets.UTF_8)); return; }
+            boolean head = localPage != null && "HEAD".equals(request.method);
+            if (!"GET".equals(request.method) && !head) { http(out, 405, "text/plain", "GET only".getBytes(StandardCharsets.UTF_8)); return; }
             String host = request.headers.get("host");
             if (!validHost(host, socket)) { http(out, 403, "text/plain", new byte[0]); return; }
             URI uri = URI.create(request.target);
-            if (uri.isAbsolute() || uri.getRawFragment() != null || !request.target.startsWith("/")) throw new IOException("Bad target");
+            if (uri.isAbsolute() || uri.getRawAuthority() != null || uri.getRawFragment() != null || !request.target.startsWith("/")) throw new IOException("Bad target");
+            if (localPage != null) {
+                localPage.serve(uri, request.headers, head, out);
+                return;
+            }
             String path = uri.getRawPath();
             if ("/ws".equals(path)) {
                 if (!room.equals(query(uri.getRawQuery(), "room")) || !sameOrigin(request.headers.get("origin"), host)) {

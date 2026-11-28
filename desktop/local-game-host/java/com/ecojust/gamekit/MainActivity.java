@@ -17,6 +17,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.TextView;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import org.json.JSONException;
 
@@ -26,6 +27,7 @@ public final class MainActivity extends Activity implements InputManager.InputDe
     private final WifiControllerServer wifi = new WifiControllerServer(2, false);
     private WifiControllerDiscovery discovery;
     private ControllerSocket socket;
+    private GamePage page;
     private InputManager devices;
     private WebView web;
     private volatile boolean running;
@@ -43,7 +45,8 @@ public final class MainActivity extends Activity implements InputManager.InputDe
         super.onStart();
         running = true;
         devices.registerInputDeviceListener(this, main);
-        socket = new ControllerSocket(() -> main.post(this::openGame), () -> main.post(this::showError));
+        page = new GamePage(name -> getAssets().open("game/" + name));
+        socket = new ControllerSocket(this::startPage, () -> main.post(this::showError));
         socket.start();
         // Phone and ESP32 controllers use the existing pureTV TCP service on the LAN.
         Thread startWifi = new Thread(() -> {
@@ -60,9 +63,29 @@ public final class MainActivity extends Activity implements InputManager.InputDe
         startWifi.start();
     }
 
+    private void startPage() {
+        int preferred = getPreferences(MODE_PRIVATE).getInt("gamePort", 0);
+        try {
+            int port = page.start(preferred, socket.url());
+            // The same Web Storage origin preserves scores across normal launches.
+            getPreferences(MODE_PRIVATE).edit().putInt("gamePort", port).apply();
+            socket.allowPage(page.origin());
+            main.post(this::openGame);
+        } catch (IOException unavailable) { main.post(this::showError); }
+    }
+
+    private boolean ownOrigin(Uri uri) {
+        return "http".equals(uri.getScheme()) && page.origin().equals("http://" + uri.getEncodedAuthority());
+    }
+
+    private WebResourceResponse restrict(WebResourceRequest request) {
+        if (ownOrigin(request.getUrl())) return null; // Real HTTP response carries the loopback address space.
+        return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden",
+            java.util.Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+    }
+
     private void openGame() {
         if (!running || isFinishing()) return;
-        GamePage page = new GamePage(getAssets(), socket.url());
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
@@ -72,22 +95,22 @@ public final class MainActivity extends Activity implements InputManager.InputDe
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return page.serve(request);
+                return restrict(request);
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return !GamePage.ownOrigin(request.getUrl());
+                return !ownOrigin(request.getUrl());
             }
         });
         ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
-                return page.serve(request);
+                return restrict(request);
             }
         });
         web.setFocusableInTouchMode(true);
         setContentView(web);
         web.requestFocus();
         tick.run();
-        web.loadUrl(ControllerSocket.PAGE_ORIGIN + "/index.html?puretvSocket=" + Uri.encode(socket.url()));
+        web.loadUrl(page.origin() + "/index.html?puretvSocket=" + Uri.encode(socket.url()));
     }
 
     private void showError() {
@@ -140,6 +163,7 @@ public final class MainActivity extends Activity implements InputManager.InputDe
         main.removeCallbacksAndMessages(null);
         devices.unregisterInputDeviceListener(this);
         discovery.stop();
+        page.close();
         wifi.stop();
         ControllerSocket previous = socket;
         new Thread(() -> {

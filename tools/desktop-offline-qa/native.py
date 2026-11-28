@@ -31,7 +31,8 @@ report = {"game": title}
 def record(key, value):
     report[key] = value
     (out / "native.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
-    print(key, flush=True)
+    # One JSON entry per step also preserves partial results in the CI log.
+    print("PURETV_OFFLINE_TV " + json.dumps({key: value}, ensure_ascii=False), flush=True)
 
 
 def command(*args, timeout=25):

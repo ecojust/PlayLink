@@ -386,7 +386,7 @@ public final class WifiControllerServer implements AutoCloseable {
         if ("hello".equals(kind) || "ping".equals(kind)) return new Message(kind, seq, id, -1, false, "");
         if (!"button".equals(kind) || !(value.opt("key") instanceof String)
                 || !(value.opt("action") instanceof String) || !(value.opt("pressed") instanceof Boolean)) return null;
-        long duration = integer(value, "duration_ms");
+        long duration = value.has("duration_ms") ? integer(value, "duration_ms") : 0;
         String key = (String) value.opt("key"), action = (String) value.opt("action");
         boolean pressed = (Boolean) value.opt("pressed");
         if (duration < 0) return null;
@@ -395,7 +395,7 @@ public final class WifiControllerServer implements AutoCloseable {
         if (index == -1) return null;
         if ("down".equals(action)) { if (!pressed || duration != 0) return null; }
         else if ("long_press".equals(action)) { if (!pressed) return null; }
-        else if ("tap".equals(action) || "long_release".equals(action)) { if (pressed) return null; }
+        else if ("up".equals(action) || "tap".equals(action) || "long_release".equals(action)) { if (pressed) return null; }
         else if ("sync".equals(action)) { if (duration != 0) return null; }
         else return null;
         return new Message(kind, seq, id, index, pressed, action);
