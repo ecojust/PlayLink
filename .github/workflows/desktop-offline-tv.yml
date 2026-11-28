@@ -5,9 +5,14 @@ permissions:
   contents: write
 jobs:
   gameplay:
+    strategy:
+      fail-fast: false
+      matrix:
+        apk: [horizon-drive-final.apk, horizon-drive-low.apk]
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 48
     env:
+      QA_APK: ${{ matrix.apk }}
       OMP_THREAD_LIMIT: '1'
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +36,7 @@ jobs:
           echo 'vm.heapSize=768' >> "$ANDROID_AVD_HOME/horizon.avd/config.ini"
           free -h
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
-          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 4 -gpu swiftshader >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           for i in {1..100}; do
             if ! kill -0 "$pid"; then tail -70 "$RUNNER_TEMP/emulator.log"; exit 1; fi
@@ -53,8 +58,10 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/evidence"
-          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-low.apk" -o horizon-drive-puretv.apk
-          echo 'ea5b1b53c222863c89c3623b2a3ddd69ecd5240317975ccc749878054c92b16d  horizon-drive-puretv.apk' | sha256sum -c -
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/$QA_APK" -o horizon-drive-puretv.apk
+          expected=f96e143c2a24442fb2ed037e77200e9e1fca3ef93a2938580df99cc02252f83e
+          if [[ "$QA_APK" == horizon-drive-low.apk ]]; then expected=ea5b1b53c222863c89c3623b2a3ddd69ecd5240317975ccc749878054c92b16d; fi
+          echo "$expected  horizon-drive-puretv.apk" | sha256sum -c -
           sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
           sdk="$ANDROID_HOME/build-tools/34.0.0"
           "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
@@ -80,7 +87,7 @@ jobs:
           adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > first-frame-log.txt || true
       - uses: actions/upload-artifact@v4
         with:
-          name: horizon-drive-first-frame
+          name: first-frame-${{ matrix.apk }}
           path: |
             ${{ runner.temp }}/evidence/tv-first-frame.png
             ${{ runner.temp }}/evidence/first-frame-log.txt
@@ -122,14 +129,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: horizon-drive-android-tv
+          name: gameplay-${{ matrix.apk }}
           path: ${{ runner.temp }}/evidence/
           if-no-files-found: warn
           retention-days: 30
       - name: Save TV test evidence for review
         if: always() && !cancelled()
         run: |
-          out="qa-evidence/$GITHUB_RUN_ID"
+          out="qa-evidence/$GITHUB_RUN_ID/$QA_APK"
           mkdir -p "$out"
           for file in "$RUNNER_TEMP"/evidence/*; do
             case "$file" in *.png|*.txt|*.json) cp "$file" "$out/";; esac
@@ -137,4 +144,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git config user.name 'github-actions[bot]'
           git add --sparse "$out" && git commit -m "Save Android TV gameplay evidence from $GITHUB_RUN_ID"
-          git push origin HEAD:"$GITHUB_REF_NAME"
+          for n in {1..4}; do
+            if git push origin HEAD:"$GITHUB_REF_NAME"; then break; fi
+            git fetch origin "$GITHUB_REF_NAME" && git rebase FETCH_HEAD
+          done
