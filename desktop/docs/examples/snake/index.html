@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果园贪吃蛇</title>
+<style>
+  :root { color-scheme: light; font-family: "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: clamp(10px, 3vw, 32px); color: #203b2c; background: #f6f2e6; }
+  main { width: min(100%, 850px, calc(125vh + 45px)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: clamp(8px, 2vh, 20px); }
+  h1 { margin: 0; font-size: clamp(22px, 4.1vw, 40px); letter-spacing: -.055em; line-height: 1.2; }
+  #connection { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #50634f; }
+  #connection::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8e9785; }
+  #connection[data-active="true"]::before { background: #548331; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) clamp(145px, 21%, 185px); gap: clamp(12px, 3vw, 28px); align-items: start; }
+  #board { width: 100%; height: auto; display: block; border-radius: 12px; border: 4px solid #243f30; background: #21372d; }
+  aside { padding: 0 0 4px; }
+  .stat { padding: 10px 0 16px; border-top: 1px solid #bdc8b6; }
+  .label { font-size: 13px; color: #4b6150; }
+  #score { display: block; line-height: 1; margin: 5px 0 0; font-size: clamp(40px, 6vw, 68px); font-weight: 750; font-variant-numeric: tabular-nums; }
+  #status { margin: 5px 0 0; font-size: clamp(17px, 2.3vw, 22px); font-weight: 700; }
+  #direction { margin: 5px 0 0; font-weight: 650; }
+  #action { width: 100%; border: none; border-radius: 8px; background: #244d36; color: #fffbe9; font: inherit; font-weight: 700; cursor: pointer; padding: 10px 6px; }
+  #action:hover { background: #326446; }
+  #action:focus-visible { outline: 3px solid #bd540f; outline-offset: 3px; }
+  .help { font-size: 12px; line-height: 1.65; color: #50634f; margin: 12px 0 0; }
+  @media (max-width: 535px) {
+    main { width: min(100%, 440px); }
+    .game { display: block; }
+    aside { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px; margin-top: 10px; }
+    .stat { padding: 0; border: 0; }
+    #score { font-size: 32px; }
+    #status, #direction { font-size: 15px; }
+    #action { grid-column: 1 / -1; margin-top: 7px; }
+    .help { grid-column: 1 / -1; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>果园贪吃蛇</h1><span id="connection">键盘模式</span></header>
+  <div class="game">
+    <canvas id="board" width="640" height="480" role="img" aria-label="果园棋盘，绿色的蛇追逐红苹果">游戏棋盘</canvas>
+    <aside aria-label="游戏控制">
+      <div class="stat"><span class="label">得分</span><output id="score">0</output></div>
+      <div class="stat"><span class="label">状态</span><p id="status" role="status">准备就绪</p></div>
+      <div class="stat"><span class="label">方向</span><p id="direction">→ 向右</p></div>
+      <button id="action" type="button">开始游戏</button>
+      <p class="help">方向键或 WASD 转向。手柄 A、START 或空格开始、暂停和重玩。</p>
+    </aside>
+  </div>
+</main>
+<script>
+  "use strict";
+  const board = document.querySelector("#board");
+  const ctx = board.getContext("2d");
+  const actionButton = document.querySelector("#action");
+  const scoreLabel = document.querySelector("#score");
+  const statusLabel = document.querySelector("#status");
+  const directionLabel = document.querySelector("#direction");
+  const connection = document.querySelector("#connection");
+  const columns = 16, rows = 12, cell = 40, stepTime = 480;
+  const directions = {
+    UP: [0, -1, "↑ 向上"], DOWN: [0, 1, "↓ 向下"],
+    LEFT: [-1, 0, "← 向左"], RIGHT: [1, 0, "→ 向右"]
+  };
+  const states = {
+    ready: ["准备就绪", "开始游戏"], playing: ["游戏中", "暂停"],
+    paused: ["已暂停", "继续"], wall: ["撞墙了", "再玩一局"],
+    tail: ["撞到自己了", "再玩一局"], won: ["果园丰收！", "再玩一局"]
+  };
+  let snake, heading, turns, apple, score, state, timer;
+
+  function reset() {
+    snake = [[4, 6], [3, 6], [2, 6]];
+    heading = "RIGHT";
+    turns = [];
+    apple = [6, 6];
+    score = 0;
+    setState("ready");
+  }
+
+  function setState(next) {
+    clearInterval(timer);
+    state = next;
+    statusLabel.textContent = states[state][0];
+    actionButton.textContent = states[state][1];
+    if (state === "playing") timer = setInterval(step, stepTime);
+    draw();
+  }
+
+  function primary() {
+    if (state === "playing") { setState("paused"); return; }
+    if (state !== "ready" && state !== "paused") reset();
+    setState("playing");
+  }
+
+  function turn(key) {
+    if (state !== "playing" || turns.length >= 2) return;
+    const [x, y] = directions[key];
+    const [oldX, oldY] = directions[turns[turns.length - 1] || heading];
+    if (x * oldX + y * oldY === 0) turns.push(key);
+  }
+
+  function nextApple() {
+    const empty = [];
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < columns; x++) {
+        if (!snake.some(([sx, sy]) => sx === x && sy === y)) empty.push([x, y]);
+      }
+    }
+    return empty[Math.floor(Math.random() * empty.length)];
+  }
+
+  function step() {
+    heading = turns.shift() || heading;
+    const [dx, dy] = directions[heading];
+    const x = snake[0][0] + dx, y = snake[0][1] + dy;
+    if (x < 0 || x >= columns || y < 0 || y >= rows) { setState("wall"); return; }
+    const grows = x === apple[0] && y === apple[1];
+    const occupied = grows ? snake : snake.slice(0, -1);
+    if (occupied.some(([sx, sy]) => sx === x && sy === y)) { setState("tail"); return; }
+    snake.unshift([x, y]);
+    if (grows) {
+      score++;
+      apple = nextApple();
+      if (!apple) { setState("won"); return; }
+    } else {
+      snake.pop();
+    }
+    draw();
+  }
+
+  function circle(x, y, radius, color) {
+    ctx.beginPath(); ctx.fillStyle = color; ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function draw() {
+    scoreLabel.textContent = score;
+    directionLabel.textContent = directions[heading][2];
+    ctx.fillStyle = "#21372d";
+    ctx.fillRect(0, 0, board.width, board.height);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < columns; x++) {
+        circle((x + .5) * cell, (y + .5) * cell, 1.7, "#4b6652");
+      }
+    }
+    if (apple) {
+      const x = (apple[0] + .5) * cell, y = (apple[1] + .5) * cell;
+      circle(x - 3, y + 2, 10, "#fa8054"); circle(x + 4, y + 2, 10, "#fa8054");
+      ctx.fillStyle = "#e3eaa0"; ctx.beginPath();
+      ctx.moveTo(x, y - 7); ctx.quadraticCurveTo(x + 1, y - 17, x + 11, y - 15);
+      ctx.quadraticCurveTo(x + 10, y - 8, x, y - 7); ctx.fill();
+      circle(x - 6, y - 1, 2.3, "#ffe0ab");
+    }
+    ctx.lineWidth = 24; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "#a8d77b"; ctx.beginPath();
+    snake.forEach(([x, y], i) => {
+      if (i === 0) ctx.moveTo((x + .5) * cell, (y + .5) * cell);
+      else ctx.lineTo((x + .5) * cell, (y + .5) * cell);
+    });
+    ctx.stroke();
+    for (const [x, y] of snake.slice(1)) circle((x + .5) * cell, (y + .5) * cell, 3, "#8ebb69");
+    const x = (snake[0][0] + .5) * cell, y = (snake[0][1] + .5) * cell;
+    const [dx, dy] = directions[heading];
+    circle(x, y, 15, "#c1e695");
+    for (const side of [-1, 1]) {
+      const eyeX = x + 6 * dx - 6 * dy * side, eyeY = y + 6 * dy + 6 * dx * side;
+      circle(eyeX, eyeY, 3.6, "#fff5ca");
+      circle(eyeX + dx, eyeY + dy, 2.1, "#253d2f");
+    }
+  }
+
+  const keyboard = {ArrowUp: "UP", ArrowDown: "DOWN", ArrowLeft: "LEFT", ArrowRight: "RIGHT",
+                    w: "UP", s: "DOWN", a: "LEFT", d: "RIGHT"};
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = keyboard[event.key] || keyboard[event.key.toLowerCase()];
+    if (!key && event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    if (event.repeat) return;
+    if (key) turn(key);
+    else primary();
+  });
+  actionButton.addEventListener("click", primary);
+  reset();
+
+  const keys = ["START", "A", "UP", "DOWN", "LEFT", "RIGHT"];
+  const socketUrl = new URLSearchParams(location.search).get("puretvSocket");
+  function showConnection(label, active = false) {
+    connection.textContent = label;
+    connection.dataset.active = String(active);
+  }
+  if (socketUrl) {
+    let previous = new Map();
+    let initialized = false;
+    try {
+      const ws = new WebSocket(socketUrl);
+      showConnection("正在连接");
+      ws.onmessage = ({data}) => {
+        let message;
+        try { message = JSON.parse(data); } catch { return; }
+        if (message?.type !== "puretv:controller-state" || !Array.isArray(message.state?.players)) return;
+        const current = new Map();
+        for (const player of message.state.players) {
+          if (!player.connected) continue;
+          const old = previous.get(player.id);
+          const sameSession = old && old.session === player.session;
+          for (const key of keys) {
+            const before = sameSession ? old.buttonCounters[key] : 0;
+            const pressed = player.buttonCounters[key] > before;
+            const heldDirection = key in directions && player.buttons[key] && !(sameSession && old.buttons[key]);
+            if (initialized && (pressed || heldDirection)) {
+              if (key in directions) turn(key);
+              else primary();
+            }
+          }
+          current.set(player.id, player);
+        }
+        previous = current;
+        initialized = true;
+        showConnection(current.size ? "手柄已连接" : "等待手柄", current.size > 0);
+      };
+      ws.onclose = () => { previous.clear(); showConnection("手柄已断开"); };
+      ws.onerror = () => showConnection("手柄连接失败");
+    } catch { showConnection("手柄连接失败"); }
+  }
+</script>
+</body>
+</html>

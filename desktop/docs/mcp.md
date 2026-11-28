@@ -95,6 +95,8 @@ Windows 的 `command` 是已安装的管理器 EXE 或便携 EXE。Linux 使用�
 
 准备一个可以直接打开的静态站点目录，根目录放 `index.html`。使用打包工具时，登记构建后的网页目录（例如 `dist`）。HTML、脚本和图片使用相对 URL，例如 `./assets/game.js`；Vite 项目可设 `base: "./"`。管理器记录目录路径，重新打开游戏就能读取最新文件。可以先添加示例目录，再用手柄或 MCP 连按五次 A 键到达终点。[五步冲线示例](examples/button-race/index.html)
 
+也可以把 `examples/snake/` 登记为本地游戏。按 A 或 START 开始，按方向键转弯。吃到食物后分数会增加，撞墙后可再次按 A 重开。[贪吃蛇示例](examples/snake/index.html)
+
 | 工具 | 参数 | 结果 |
 | --- | --- | --- |
 | `register_local_game` | `directory` 本机绝对路径，可选 `title` | 登记游戏并刷新本地游戏列表，返回 `id`、`title`、`directory`。同一目录再次登记会沿用 ID |
