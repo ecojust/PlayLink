@@ -1,0 +1,10 @@
+[package]
+name="puretv-apk-qa"
+version="0.1.0"
+edition="2024"
+[dependencies]
+zip={version="=9.0.5",default-features=false,features=["deflate-flate2-zlib-rs"]}
+sha2="=0.10.9"
+tempfile="=3.27.0"
+serde_json="=1.0.154"
+openssl="=0.10.81"
