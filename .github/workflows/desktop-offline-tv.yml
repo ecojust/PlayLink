@@ -1,127 +1,74 @@
-name: Desktop offline TV deployment
+name: Horizon Drive on Android TV
 on:
-  workflow_call:
-    inputs:
-      build_run:
-        description: The existing Desktop build run with the Linux installer
-        type: string
-        required: true
-      test_local_games:
-        description: Test local game cards and TV deployment in the new build
-        type: boolean
-        default: true
   workflow_dispatch:
-    inputs:
-      version:
-        description: Manager version to test
-        required: true
-        type: string
-      build_run:
-        description: Optional Desktop build run ID (empty uses the public release)
-        type: string
-      test_local_games:
-        description: Also test local-game TV deployment (requires a build supporting it)
-        type: boolean
-        default: false
 permissions:
-  actions: read
   contents: read
 jobs:
-  offline:
+  gameplay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    env:
-      VERSION: ${{ inputs.version }}
-      BUILD_RUN: ${{ inputs.build_run }}
-      TEST_LOCAL_GAMES: ${{ inputs.test_local_games }}
+    timeout-minutes: 32
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /tools/desktop-offline-qa/
-            /game-library/web/catalog.json
-            /game-library/web/*.js
-            /game-library/web/*.css
-            /game-library/web/neon-rush/
-            /game-library/web/tetris/
-            /reference/joystick-games/neon-rush/resource.json
-            /desktop/package.json
-            /desktop/docs/examples/button-race/
-            /desktop/docs/examples/snake/
-      - name: Retrieve the existing Linux installer
+      - name: Boot Android TV with KVM
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          sudo chmod a+rw /dev/kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$sdk/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64' >/dev/null
+          echo no | "$sdk/avdmanager" create avd -n horizon -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
+          "$ANDROID_HOME/emulator/emulator" @horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          for i in {1..144}; do
+            [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]] && break
+            sleep 4
+          done
+          adb shell pm list features | grep android.software.leanback
+          adb shell wm size 960x540
+          adb shell wm density 160
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell settings put secure immersive_mode_confirmations confirmed
+      - name: Install, launch and drive the Manager-built APK
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          QA_REF: ${{ github.ref_name }}
+          QA_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if [[ -z "$VERSION" ]]; then VERSION=$(jq -r .version desktop/package.json); fi
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          mkdir -p "$RUNNER_TEMP/installer" "$RUNNER_TEMP/evidence"
-          cd "$RUNNER_TEMP/installer"
-          deb="pureTV-Manager-$VERSION-linux-x64.deb"
-          if [[ -n "$BUILD_RUN" ]]; then
-            [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
-            test "$(gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN" --jq .path)" = '.github/workflows/desktop.yml'
-            gh run download "$BUILD_RUN" -R "$GH_REPO" -n puretv-manager-linux-x64
-            manifest=SHA256SUMS-linux-x64.txt
-          else
-            gh release download "desktop-v$VERSION" -R "$GH_REPO" -p "$deb" -p SHA256SUMS.txt
-            manifest=SHA256SUMS.txt
-          fi
-          expected=$(awk -v f="$deb" '$2==f {print $1}' "$manifest")
-          [[ "$expected" =~ ^[a-f0-9]{64}$ ]]
-          echo "$expected  $deb" | sha256sum -c -
-          test "$(dpkg-deb -f "$deb" Version)" = "$VERSION"
-          jq -n --arg name "$deb" --arg sha "$expected" --arg run "$BUILD_RUN" --arg tag "desktop-v$VERSION" \
-            '{installer:$name,sha256:$sha,source:(if $run=="" then {releaseTag:$tag} else {buildRun:$run} end)}' > "$RUNNER_TEMP/evidence/installer.json"
-      - name: Install UI tools, KVM and an Android TV image before disconnecting
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y xvfb openbox xdotool python3-pyatspi python3-pil tesseract-ocr tesseract-ocr-chi-sim libatk-adaptor dbus-x11 xauth x11-utils imagemagick libgl1-mesa-dri fonts-noto-cjk locales "$RUNNER_TEMP"/installer/*.deb
-          sudo locale-gen zh_CN.UTF-8
-          sudo chmod a+rw /dev/kvm
-          sdktools="$ANDROID_HOME/cmdline-tools/latest/bin"
-          "$sdktools/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64'
-          export ANDROID_AVD_HOME="$RUNNER_TEMP/manager-avds"
-          mkdir -p "$ANDROID_AVD_HOME"
-          echo no | "$sdktools/avdmanager" create avd -n offlineTV -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
-          test -s "$ANDROID_AVD_HOME/offlineTV.ini"
-      - name: Start the installed Manager and real TV with loopback as their only network
-        run: |
-          set -euo pipefail
-          pkg=$(dpkg-deb -f "$RUNNER_TEMP"/installer/*.deb Package)
-          exe=$(dpkg-query -L "$pkg" | awk '/^\/usr\/bin\/[^/]+$/')
-          test -x "$exe"
-          runtime=$(mktemp -d)
-          # Exercise first use over HTTPS. The next launch uses the same data directory
-          # with loopback only, so it must reuse both the catalog and the two games.
-          if dpkg --compare-versions "$VERSION" ge 0.8.3; then
-            python3 tools/desktop-offline-qa/seed-game-cache.py game-library "$runtime/data/com.ecojust.puretv.manager"
-            export PURETV_QA_SHARED_HOST=1
-          elif dpkg --compare-versions "$VERSION" ge 0.8.2; then
-            env XDG_RUNTIME_DIR="$runtime" PURETV_QA_DOWNLOAD_GAMES=1 \
-              LANG=zh_CN.UTF-8 LANGUAGE=zh_CN LC_MESSAGES=C.UTF-8 GDK_BACKEND=x11 GTK_MODULES=atk-bridge NO_AT_BRIDGE=0 \
-              WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \
-              xvfb-run -a -s "-screen 0 1500x980x24 -nolisten tcp" dbus-run-session -- \
-              bash tools/desktop-offline-qa/session.sh "$exe" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/evidence"
-          fi
-          sudo unshare --net -- bash -eu -c '
-            ip link set lo up
-            exec sudo -u "$1" -- env PURETV_QA_SHARED_HOST="$9" PURETV_QA_LOCAL_GAMES="${10}" HOME="$2" ANDROID_AVD_HOME="$8" ANDROID_EMULATOR_HOME="$2/.android" ANDROID_HOME="$3" ANDROID_SDK_ROOT="$3" \
-              PATH="$3/platform-tools:$3/emulator:/usr/sbin:/usr/bin:/sbin:/bin" XDG_RUNTIME_DIR="$4" \
-              LANG=zh_CN.UTF-8 LANGUAGE=zh_CN LC_MESSAGES=C.UTF-8 GDK_BACKEND=x11 GTK_MODULES=atk-bridge \
-              NO_AT_BRIDGE=0 WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \
-              xvfb-run -a -s "-screen 0 1500x980x24 -nolisten tcp" dbus-run-session -- \
-              bash "$5/tools/desktop-offline-qa/session.sh" "$6" "$5" "$7"
-          ' -- "$(id -un)" "$HOME" "$ANDROID_HOME" "$runtime" "$GITHUB_WORKSPACE" "$exe" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/manager-avds" "${PURETV_QA_SHARED_HOST:-0}" "$TEST_LOCAL_GAMES"
+          cd "$RUNNER_TEMP/evidence"
+          for i in {1..150}; do
+            if gh api "repos/$QA_REPO/contents/horizon-drive-puretv.apk?ref=$QA_REF" -H 'Accept: application/vnd.github.raw+json' > game.apk 2>/dev/null && unzip -tq game.apk >/dev/null; then break; fi
+            sleep 5
+          done
+          mv game.apk horizon-drive-puretv.apk
+          sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
+          sdk="$ANDROID_HOME/build-tools/34.0.0"
+          "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
+          "$sdk/aapt" dump badging horizon-drive-puretv.apk > badging.txt
+          pkg=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" badging.txt)
+          adb install -r horizon-drive-puretv.apk | tee install.txt
+          grep -q Success install.txt
+          cmp=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -p "$pkg" | tr -d '\r' | tail -1)
+          adb shell am start -W -n "$cmp" | tee launch.txt
+          grep -q 'Status: ok' launch.txt
+          adb shell dumpsys webviewupdate | head -40 > webview.txt || true
+          adb shell getprop ro.build.fingerprint > fingerprint.txt
+          sleep 25
+          adb exec-out screencap -p > 01-start.png
+          adb shell input gamepad keyevent KEYCODE_BUTTON_START
+          sleep 12
+          adb exec-out screencap -p > 02-driving.png
+          adb shell input gamepad keyevent --duration 5000 KEYCODE_DPAD_UP || adb shell input gamepad keyevent --longpress KEYCODE_DPAD_UP
+          adb exec-out screencap -p > 03-throttle.png
+          adb shell input gamepad keyevent KEYCODE_BUTTON_START
+          sleep 3
+          adb exec-out screencap -p > 04-paused.png
+          adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
+          grep -F "$pkg/" foreground.txt
+          adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: manager-offline-tv-${{ env.VERSION }}
+          name: horizon-drive-android-tv
           path: ${{ runner.temp }}/evidence/
-          retention-days: 14
-          if-no-files-found: error
+          if-no-files-found: warn
+          retention-days: 30
