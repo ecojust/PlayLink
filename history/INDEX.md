@@ -2,7 +2,7 @@
 
 环境重建见 [CONTINUE-GAMES](CONTINUE-GAMES.md)。
 
-接手顺序：本索引 → 最新记录及相关未完成记录 → Git实际状态；百款游戏任务同时核对 `resource/game-kit/progress.json`。
+接手顺序：本索引 → 最新记录及相关未完成记录 → Git实际状态；百款游戏任务同时核对 `reference/game-kit/progress.json`。
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
@@ -28,8 +28,8 @@
 | [2026-11-24-003](2026-11-24-003.md) | blocked | 手柄游戏 APK 随源码分发 | [PR #62](https://github.com/ecojust/pureTV/pull/62) 已合并，143 款均可从游戏目录下载，142 款已进入源码包；Backroad Rally 等待启用 LFS 归档。 |
 | [2026-11-24-001](2026-11-24-001.md) | completed | 根目录记录桌面布局与默认桌面报错 | issue.md 已记录；问题尚未修复。 |
 | [2026-11-24-002](2026-11-24-002.md) | completed | 修复服务器启动器封面缺失 | 补齐九张 thumb.png，十张公开 HTTPS 下载与源图哈希一致。 |
-| [2026-11-21-011](2026-11-21-011.md) | completed | 放大游戏清单中的截图 | [全量目录](../joystick-games/catalog/README.md)按序号列出 4,383 款，1,514 张截图已放大，2,869 款待补截图。[工作簿](../joystick-games/game-audit.xlsx)支持离线看大图。 |
-| [2026-11-21-010](2026-11-21-010.md) | completed | 筛选高画质开源手柄游戏 | [九款候选及试玩入口](../joystick-games/todo.md)已整理，等待用户勾选。 |
+| [2026-11-21-011](2026-11-21-011.md) | completed | 放大游戏清单中的截图 | [全量目录](../reference/joystick-games/catalog/README.md)按序号列出 4,383 款，1,514 张截图已放大，2,869 款待补截图。[工作簿](../reference/joystick-games/game-audit.xlsx)支持离线看大图。 |
+| [2026-11-21-010](2026-11-21-010.md) | completed | 筛选高画质开源手柄游戏 | [九款候选及试玩入口](../reference/joystick-games/todo.md)已整理，等待用户勾选。 |
 | [2026-11-21-009](2026-11-21-009.md) | completed | 新增开源手柄游戏 | 两款 MIT 游戏、三端安装包及手柄验证记录，详见平台限制。 |
 | [2026-11-21-008](2026-11-21-008.md) | completed | 首页游戏来源与客户端实机图标 | [PR #55](https://github.com/ecojust/pureTV/pull/55) 已发布 141 个 Android TV、41 个 macOS 和 41 个 Windows 独立客户端；公开下载 278 个文件并核对 SHA-256。 |
 | [2026-11-21-007](2026-11-21-007.md) | completed | 新增 Nova Lancer | 三端 0.1.0 已发布；两份首页现各列 37 款，五份发行文件均通过下载校验。[PR #54](https://github.com/ecojust/pureTV/pull/54) |
@@ -39,7 +39,7 @@
 | [2026-11-21-003](2026-11-21-003.md) | in_progress | 游戏按钮直达对应客户端 | 21 款游戏补齐 37 个独立包并公开发布，双语各 120 个直达链接，已获合并授权。[发布页](https://github.com/ecojust/pureTV/releases/tag/standalone-games-2026.11.21) · [PR #51](https://github.com/ecojust/pureTV/pull/51) |
 | [2026-11-21-002](2026-11-21-002.md) | completed | 审查并修复 PR #50 后提交 | 已合并。六款 18 次实玩通过，Clawd 默认和备用端口各通过 41 项。[PR #50](https://github.com/ecojust/pureTV/pull/50) |
 | [2026-11-21-001](2026-11-21-001.md) | completed | 收到用户 prompt 后先提交任务记录 | 本条请求已先行推送，根目录协作规范已明确登记、推送与开工顺序。 |
-| [2026-11-20-007](2026-11-20-007.md) | completed | Kart Royale 新赛道与五款手柄游戏 | 新增两条赛道与五款游戏，共 40 款。六份原签名 APK 与新版桌面启动器已交付；扫码、键盘和 TCP 手柄已验证。[逐款电视验收](../joystick-games/docs/expansion/android.md) · [PR #50](https://github.com/ecojust/pureTV/pull/50) |
+| [2026-11-20-007](2026-11-20-007.md) | completed | Kart Royale 新赛道与五款手柄游戏 | 新增两条赛道与五款游戏，共 40 款。六份原签名 APK 与新版桌面启动器已交付；扫码、键盘和 TCP 手柄已验证。[逐款电视验收](../reference/joystick-games/docs/expansion/android.md) · [PR #50](https://github.com/ecojust/pureTV/pull/50) |
 | [2026-11-20-006](2026-11-20-006.md) | completed | 35 款游戏的电脑、电视与手柄连接，精简首页游戏卡 | 两种语言均为六类四列、35 个唯一游戏名。电视扫码和电脑键盘／无线协议逐款验收，1.0.1 的 35 个原签 APK 与两份桌面文件公开下载校验通过。新游戏统一遵循[输入与连接显示规范](../docs/guide/game-controls.md)。[PR #48](https://github.com/ecojust/pureTV/pull/48) |
 | [2026-11-20-005](2026-11-20-005.md) | completed | 首页游戏去重、分类并显示支持图标，统一四列并精简卡片文字 | 两份首页各展示六类 35 款游戏、78 个安装入口。游戏卡片只显示游戏名，预览版本通过图标提示；窗口装配等指定游戏收录在完整资源目录。 |
 | [2026-11-20-004](2026-11-20-004.md) | completed | 审查待合并 PR 并整理项目目录 | #45、#47 均已合并。第三方 APK 工具和游戏发行回顾已分目录，双语首页及旧入口已核对。通用 Android CI 的旧 Tank TV 故障可在原主分支复现。 |

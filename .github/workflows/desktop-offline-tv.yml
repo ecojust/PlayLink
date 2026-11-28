@@ -37,7 +37,7 @@ jobs:
             /game-library/web/*.css
             /game-library/web/neon-rush/
             /game-library/web/tetris/
-            /joystick-games/neon-rush/resource.json
+            /reference/joystick-games/neon-rush/resource.json
             /desktop/package.json
       - name: Retrieve the existing Linux installer
         env:

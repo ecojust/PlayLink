@@ -8,7 +8,7 @@
 | --- | --- |
 | [desktop/](../../desktop/README.md) | 电脑端电视管理器，包括界面、ADB 操作与 Tauri 宿主。 |
 | [resource/](../../resource/README.md) | 已上线的电视启动器与应用，含源码、APK 及清单。 |
-| [joystick-games/](../../joystick-games/README.md) | pureTV Wi-Fi 手柄游戏。每款的源码、平台安装包和验收记录见对应游戏目录。 |
+| [reference/joystick-games/](../../reference/joystick-games/README.md) | pureTV Wi-Fi 手柄游戏。每款的源码、平台安装包和验收记录见对应游戏目录。 |
 | [puretv-joystick/](../../puretv-joystick/README.md) | ESP32 手柄固件、TCP 协议、Python SDK 与联调工具。 |
 | [reference/](../../reference/README.md) | [Game Kit 游戏宿主](../../reference/game-kit/)、启动器开发说明、旧游戏合集和[第三方 APK 归档](../../reference/fork/)。 |
 | [tools/](../../tools/) | 资源索引、验证与发布脚本。第三方 APK 的导入与核验工具见 [tools/tvapp/](../../tools/tvapp/)。 |

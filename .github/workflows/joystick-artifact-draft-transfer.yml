@@ -45,13 +45,13 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            joystick-games/tools
+            reference/joystick-games/tools
             .github/workflows
       - name: Test transfer boundaries without network or release writes
-        run: python3 joystick-games/tools/artifact-draft-transfer-test.py
+        run: python3 reference/joystick-games/tools/artifact-draft-transfer-test.py
       - name: Verify original ZIP and upload once to the existing draft
         run: |
-          python3 joystick-games/tools/artifact-draft-transfer.py transfer \
+          python3 reference/joystick-games/tools/artifact-draft-transfer.py transfer \
             --run "$SOURCE_RUN" --attempt "$SOURCE_ATTEMPT" --source "$SOURCE_SHA" \
             --artifact "$ARTIFACT_ID" --release "$RELEASE_ID" \
             --output "$RUNNER_TEMP/artifact-draft-transfer"
@@ -64,5 +64,5 @@ jobs:
       - name: Preserve only the small receipt on a new immutable branch
         if: always()
         run: |
-          python3 joystick-games/tools/artifact-draft-transfer.py export-receipt \
+          python3 reference/joystick-games/tools/artifact-draft-transfer.py export-receipt \
             --directory "$RUNNER_TEMP/artifact-draft-transfer/receipts"

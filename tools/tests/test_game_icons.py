@@ -18,7 +18,7 @@ class GameIcons(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         (self.root / 'tools').mkdir()
-        self.game = self.root / 'joystick-games/example-game'
+        self.game = self.root / 'reference/joystick-games/example-game'
         self.game.mkdir(parents=True)
         self.key = self.game.relative_to(self.root).as_posix()
         self.image = Image.new('RGB', (200, 100), 'red')

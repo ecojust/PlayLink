@@ -20,7 +20,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwrig
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools/pc-games'))
-sys.path.insert(0, str(ROOT / 'joystick-games/gogh-strike/tests'))
+sys.path.insert(0, str(ROOT / 'reference/joystick-games/gogh-strike/tests'))
 from verify_resource_inputs import desktop, pad
 from recording import Recording
 
@@ -134,7 +134,7 @@ def run(game, play, *, native_chromium=False):
         tmp = Path(temporary)
         package = opts.apk
         if not package:
-            dist = ROOT / 'joystick-games' / game / 'dist'
+            dist = ROOT / 'reference/joystick-games' / game / 'dist'
             assert (dist / 'tv.html').is_file(), f'Build {game} before recording'
             package = tmp / 'assets.zip'
             with ZipFile(package, 'w') as z:

@@ -113,6 +113,17 @@ def launcher_source_tree(root,ref='HEAD'):
         selected+=('040000 tree '+shared.stdout.strip()+'\tshared\n').encode()
     return subprocess.check_output(['git','mktree'],cwd=root,input=selected).decode().strip()
 
+def committed_game_dir(root, commit, slug):
+    """Look up the game's directory in the production commit named by a receipt."""
+    for directory in ('reference/joystick-games', 'joystick-games'):
+        candidate = f'{directory}/{slug}'
+        exists = subprocess.run(['git', 'cat-file', '-e', commit + ':' + candidate + '/src/main/assets'],
+                                cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if exists.returncode == 0:
+            return candidate
+    return 'resource/apps/' + slug
+
+
 def catalog_identity(root, directory):
     relative = directory.relative_to(root)
     return relative.relative_to('resource').as_posix() if relative.parts[0] == 'resource' else relative.as_posix()
@@ -121,13 +132,13 @@ def catalog_directories(root):
     directories={p.name for p in (root/'resource').iterdir() if p.is_dir()}
     assert directories == {'launcher','apps'},'Classify software under resource/launcher or resource/apps'
     # Registered store games remain required even when metadata or a directory is missing.
-    joystick = root / 'joystick-games'
+    joystick = root / 'reference/joystick-games'
     games = {metadata.parent for metadata in joystick.glob('*/resource.json')}
     order = root / 'tools/resource-order.json'
     if order.is_file():
         for key in json.loads(order.read_text())['game']:
-            assert re.fullmatch(r'(?:apps|joystick-games)/[a-z0-9][a-z0-9-]*', key), f'Invalid game catalog key: {key}'
-            if key.startswith('joystick-games/'):
+            assert re.fullmatch(r'(?:apps|reference/joystick-games)/[a-z0-9][a-z0-9-]*', key), f'Invalid game catalog key: {key}'
+            if key.startswith('reference/joystick-games/'):
                 games.add(root / key)
     for directory in sorted(games):
         assert directory.is_dir() and not directory.is_symlink(), f'Invalid resource directory: {directory}'
@@ -153,8 +164,8 @@ def verify_catalog(root,tools,*,allow_unpublished_used_car=False,allow_unpublish
     entries=[]
     for directory in catalog_directories(root):
         metadata=directory/'resource.json'
-        source_only = ((allow_unpublished_used_car and directory in (root/'joystick-games/used-car-racing', root/'resource/apps/used-car-racing'))
-                       or (allow_unpublished_alien_shooter and directory in (root/'joystick-games/alien-shooter', root/'resource/apps/alien-shooter'))
+        source_only = ((allow_unpublished_used_car and directory in (root/'reference/joystick-games/used-car-racing', root/'resource/apps/used-car-racing'))
+                       or (allow_unpublished_alien_shooter and directory in (root/'reference/joystick-games/alien-shooter', root/'resource/apps/alien-shooter'))
                        or (allow_unpublished_putrtv_store and directory==root/'resource/apps/putrtv-store'))
         if (source_only
                 and not directory.is_symlink()

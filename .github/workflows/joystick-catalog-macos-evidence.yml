@@ -74,7 +74,10 @@ jobs:
           assert original['head_sha']==source and original['run_attempt']==int(attempt), 'Run source or attempt changed'
           assert original['repository']['full_name']==original['head_repository']['full_name']=='ecojust/pureTV'
           if not capability:
-              registry=json.loads(subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',f'repos/ecojust/pureTV/contents/joystick-games/catalog-registry.json?ref={package_source}']))
+              root_contents=api('contents?ref='+package_source)
+              game_root='joystick-games' if any(item['name']=='joystick-games' and item['type']=='dir' for item in root_contents) else 'reference/joystick-games'
+              with open(os.environ['GITHUB_ENV'],'a') as env:env.write('FROZEN_GAME_ROOT='+game_root+'\n')
+              registry=json.loads(subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',f'repos/ecojust/pureTV/contents/{game_root}/catalog-registry.json?ref={package_source}']))
               assert batch in registry['batches'], 'Batch missing from frozen package registry'
           plan=kind=='plan'
           if plan:assert original['path']=='.github/workflows/joystick-catalog-macos.yml', 'Plan evidence is restricted to the original catalog build workflow'
@@ -163,7 +166,7 @@ jobs:
                   assert report['batches'] and len({item['batch'] for item in report['batches']})==len(report['batches'])
                   assert sum(item['batch']==os.environ['BATCH'] for item in report['batches'])==1, 'Requested original batch is absent or ambiguous'
                   bindings={}
-                  for filename,source_path in [('catalog-registry.json','joystick-games/catalog-registry.json'),('executed-workflow.yml','.github/workflows/joystick-catalog-macos.yml')]:
+                  for filename,source_path in [('catalog-registry.json',os.environ['FROZEN_GAME_ROOT']+'/catalog-registry.json'),('executed-workflow.yml','.github/workflows/joystick-catalog-macos.yml')]:
                       data=(artifact/filename).read_bytes();expected={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
                       assert report['inputFiles'][source_path]==expected, 'Original plan/file hash mismatch: '+source_path
                       endpoint='repos/ecojust/pureTV/contents/'+source_path+'?ref='+original['sourceCommit']

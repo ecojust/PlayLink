@@ -50,7 +50,7 @@ class Baselines(unittest.TestCase):
             return result
     def test_metadata_comes_from_artifact_commit(self):
         path,receipt=self.read()
-        self.assertEqual(path,ROOT/'joystick-games/neon-rush/old.apk')
+        self.assertEqual(path,ROOT/'reference/joystick-games/neon-rush/old.apk')
         self.assertEqual(receipt['baselineMetadataRef'],self.ref+':resource/apps/neon-rush/resource.json')
     def test_changed_old_apk_fails(self):
         self.actual['sha256']='e'*64

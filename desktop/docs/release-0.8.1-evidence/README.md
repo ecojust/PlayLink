@@ -10,7 +10,7 @@
 | 部署弹窗 | 卡片显示打包、安装、完成三步。对准备中取消、安装中取消、设备或 Android 用户切换、安装失败和旧响应都做了回归，仅本次 APK 获确认成功后显示向启动器主屏幕添加的提示。[部署场景](../../../desktop/tests/game-deployment.mjs) |
 | 已有的联网版电视包 | 《Kart Rush》和《CF 运输船》首次从冻结发布提交取得对应的官方 APK。首次断网会显示失败，已有通过校验的缓存可以离线取出。两款均已验证首次获取、损坏检测和恢复。[逐包记录](online-packages.json) |
 
-另外六款作者游戏通过各自的独立电视客户端加载作者站点。在线合作玩法、作者原作及素材的分发范围见[游戏来源](../../../joystick-games/catalog/hosted-originals.md)。
+另外六款作者游戏通过各自的独立电视客户端加载作者站点。在线合作玩法、作者原作及素材的分发范围见[游戏来源](../../../reference/joystick-games/catalog/hosted-originals.md)。
 
 在逐款隔离的 Chromium 浏览器会话中核对了 48 款本地游戏的冷启动。对俄罗斯方块的方块移动、光球挑战的得分、OpenAero 的起飞和倾斜、Backroad Rally 的快速赛段及油门分别做了实际操作。《Backroad Rally》使用原作提供的低画质设置，软件 GPU 在默认画质下未于测试时限内驶出起跑位。[逐款操作和画面记录](../offline-games-gameplay.json)
 

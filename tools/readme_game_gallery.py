@@ -42,7 +42,7 @@ def game_catalog(genres, resources, english, root):
                         downloads[platform] = page + path.as_posix() + '?raw=1'
             else:
                 page = item['page']
-                assert re.fullmatch(r'joystick-games/[a-z0-9-]+/', page), f'Invalid game page: {page}'
+                assert re.fullmatch(r'reference/joystick-games/[a-z0-9-]+/', page), f'Invalid game page: {page}'
                 # This directory contains the standalone pureTV controller ports.
                 controller = True
                 titles = item['title']

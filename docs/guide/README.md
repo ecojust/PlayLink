@@ -88,7 +88,7 @@ python3 -m venv .venv
 
 ### 在电视上扫码加入
 
-在首页选择游戏，点击电视图标下载该款签名 APK，然后将它安装到电视。下载源码包的用户也可以解压后直接安装 `joystick-games/<游戏 ID>/` 中的 APK。[浏览首页游戏目录](../../README.md#games) · [本批六款 APK](../../joystick-games/README.md#game-expansion)
+在首页选择游戏，点击电视图标下载该款签名 APK，然后将它安装到电视。下载源码包的用户也可以解压后直接安装 `reference/joystick-games/<游戏 ID>/` 中的 APK。[浏览首页游戏目录](../../README.md#games) · [本批六款 APK](../../reference/joystick-games/README.md#game-expansion)
 
 在电视上打开游戏，让手机接入同一局域网，扫描游戏菜单中的二维码。手机浏览器会打开虚拟手柄，在手机上按方向和动作键，看电视画面游玩。电视显示已连接的玩家席位，进入菜单或暂停时可以查看连接详情。
 
@@ -98,12 +98,12 @@ python3 -m venv .venv
 2. 将手柄和运行游戏的电视或电脑接入同一个可互通的局域网，启动游戏。按手柄搜索键 **GPIO 23** 发现游戏。当前固件只会自动连接发现的唯一有效服务。若同时打开了其他游戏，先关闭其他服务，或在手柄配网页手动填写游戏主机的 IPv4 地址和实际端口。
 3. 游戏默认使用 TCP **63485**。如果启动时端口已被占用，以游戏显示的实际端口为准。连接后可在连接详情中查看玩家席位和设备 ID。断开后，游戏会更新席位状态。按 **START（GPIO 27）** 开始或暂停。方向键和 A 常用于选择和确认，其他操作、双人支持与断线后如何继续请按该游戏说明。[按键与双人支持](../readme-controller-support/README.md) · [客户端标识示例](../controller-client-status/README.md)
 
-原首页精选的 20 款电视游戏手柄版支持 Android 8.0 及以上。其他游戏也要看系统 WebView 和图形要求，部分 3D 游戏需要 WebGL2。桌面手柄版中的九款赛车要求 macOS 11+，Windows 版使用 Windows 10 1903+ x64 或 Windows 11 和 WebView2 Runtime。Universal 包提供 Apple Silicon 与 Intel 两种架构，Intel 原生游戏画面是否通过验证仍按款列出。九款解谜游戏中，Story Thief、Atlas of Ink 和 Starbase Spooky 通过 Intel 原生玩法检查，另六款在测试机上进入菜单前超时。[赛车版本表](../../joystick-games/README.md#九款赛车游戏下载) · [解谜版本与测试记录](../puzzle-nine/README.md#下载安装)
+原首页精选的 20 款电视游戏手柄版支持 Android 8.0 及以上。其他游戏也要看系统 WebView 和图形要求，部分 3D 游戏需要 WebGL2。桌面手柄版中的九款赛车要求 macOS 11+，Windows 版使用 Windows 10 1903+ x64 或 Windows 11 和 WebView2 Runtime。Universal 包提供 Apple Silicon 与 Intel 两种架构，Intel 原生游戏画面是否通过验证仍按款列出。九款解谜游戏中，Story Thief、Atlas of Ink 和 Starbase Spooky 通过 Intel 原生玩法检查，另六款在测试机上进入菜单前超时。[赛车版本表](../../reference/joystick-games/README.md#九款赛车游戏下载) · [解谜版本与测试记录](../puzzle-nine/README.md#下载安装)
 
 Backroad Rally、炼金方阵、蜜蜂果篮、星际弹弓、雨夜维修铺、誓约宝石和霓虹秘仪的 macOS 独立安装包为预览版。
 
 ## 其他资源与许可
 
-- 电视启动器、影音与工具应用位于 `resource/`。游戏源码和 APK 按游戏存放在 `joystick-games/`。历史电视端 `android-v*` 与电脑管理器 `desktop-v*` 各自编号。原九款电视游戏的 0.5.1 规则更新沿用 0.5.0 证书，可覆盖原版本。[完整资源目录](../../resource/README.md) · [0.5.1 规则与地图复核](../game-releases/game-fidelity-0.5.1.md)
+- 电视启动器、影音与工具应用位于 `resource/`。游戏源码和 APK 按游戏存放在 `reference/joystick-games/`。历史电视端 `android-v*` 与电脑管理器 `desktop-v*` 各自编号。原九款电视游戏的 0.5.1 规则更新沿用 0.5.0 证书，可覆盖原版本。[完整资源目录](../../resource/README.md) · [0.5.1 规则与地图复核](../game-releases/game-fidelity-0.5.1.md)
 - 第三方电视应用另有分类目录，保留各应用的图标、封面、manifest 及上游资料。[第三方应用](../../reference/fork/README.md) · [超限文件与复刻参考](../../reference/fork/OVERSIZED.md)
 - pureTV 使用 MIT 许可。部分电视启动器代码参考 Gathin23 的 cleanyourtv，保留原作者的版权与许可声明。字体及其他第三方素材遵循各自许可证。[MIT](../../LICENSE) · [NOTICE](../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [字体 OFL 许可](../../resource/launcher/puretv/FONT-LICENSE-OFL.txt)

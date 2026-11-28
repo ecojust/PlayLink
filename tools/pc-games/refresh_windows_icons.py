@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from game_icons import save_ico
 from verify_windows_icons import verify_icons
 
-SPEC = importlib.util.spec_from_file_location('joystick_windows', ROOT / 'joystick-games/tools/windows-build.py')
+SPEC = importlib.util.spec_from_file_location('joystick_windows', ROOT / 'reference/joystick-games/tools/windows-build.py')
 joystick = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(joystick)
 
@@ -74,9 +74,13 @@ def frozen_host(row, work, icon):
         raise ValueError('No frozen Windows source commit for ' + row['id'])
     # Historical games shipped several different host versions. Recompile the
     # original Sources with the same SDK lock, changing the icon resource only.
-    shared = 'joystick-games/shared/windows'
     sink = work / 'host-source'
     run('git', 'fetch', '--quiet', '--no-tags', '--depth=1', '--filter=blob:none', 'origin', rev, cwd=ROOT)
+    # Look up the directory at the receipt's commit, including hosts shipped before the move.
+    shared, = subprocess.check_output([
+        'git', 'ls-tree', '-d', '--name-only', rev, '--',
+        'reference/joystick-games/shared/windows', 'joystick-games/shared/windows'
+    ], cwd=ROOT, text=True).splitlines()
     names = subprocess.check_output([
         'git', 'ls-tree', '-r', '--name-only', rev, '--', shared + '/Sources',
         shared + '/tests', shared + '/CMakeLists.txt', shared + '/dependencies.json'
@@ -191,7 +195,7 @@ def nsis(row, old, work, output, icon):
     host, revision = frozen_host(row, work, icon)
     shutil.copyfile(host, exe)
     shutil.copyfile(icon, folder / 'game.ico')
-    registry = read_document('joystick-games/catalog-registry.json')['games'][row['id']]
+    registry = read_document('reference/joystick-games/catalog-registry.json')['games'][row['id']]
     package = output / (row['id'] + '-windows-x64-setup.exe')
     portable = output / (row['id'] + '-windows-x64.zip')
     original_root = registry['executable'] + '-' + metadata['version'] + '-windows-x64'

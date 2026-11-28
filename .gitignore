@@ -21,7 +21,7 @@ venv/
 !resource/**/*.apk
 !reference/fork/**/*.apk
 !reference/hosted-games/*.apk
-!joystick-games/*/*.apk
+!reference/joystick-games/*/*.apk
 !reference/fork/verification/**/*.log
 
 # Generated release verification and staging output

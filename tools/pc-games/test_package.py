@@ -37,7 +37,7 @@ class PortablePackageTests(unittest.TestCase):
                 'bytes': 1, 'sha256': '0' * 64,
             }]))
             (pc.parent / 'readme-app-games.json').write_text(json.dumps([{
-                'games': [{'page': 'joystick-games/example/', 'apk': 'https://example.com/new.apk'}]
+                'games': [{'page': 'reference/joystick-games/example/', 'apk': 'https://example.com/new.apk'}]
             }]))
             with self.assertRaisesRegex(ValueError, 'Desktop and TV download URLs differ for example'):
                 package.build(root / 'out', root)
@@ -53,15 +53,22 @@ class PortablePackageTests(unittest.TestCase):
                 destination = root / path
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes((source / path).read_bytes().replace(b'\r\n', b'\n'))
-            unix = package.build(root / 'unix', root).read_bytes()
+            revision = 'a' * 40
+            unix = package.build(root / 'unix', root, revision).read_bytes()
             for path in paths:
                 file = root / path
                 file.write_bytes(file.read_bytes().replace(b'\n', b'\r\n'))
-            windows = package.build(root / 'windows', root)
+            windows = package.build(root / 'windows', root, revision)
             self.assertEqual(unix, windows.read_bytes())
             with zipfile.ZipFile(windows) as bundle:
                 self.assertEqual(set(bundle.namelist()), {*names, 'LICENSE'})
                 self.assertTrue(all(entry.create_system == 3 for entry in bundle.infolist()))
+                catalog = windows.parent / 'portable-inputs' / 'catalog.json'
+                self.assertEqual(bundle.read('catalog.json'), catalog.read_bytes())
+                games = json.loads(bundle.read('catalog.json'))
+                for game in games:
+                    prefix = f'https://github.com/ecojust/pureTV/raw/{revision}/reference/joystick-games/{game["id"]}/'
+                    self.assertTrue(game['url'].startswith(prefix), game['url'])
 
 
 if __name__ == '__main__':

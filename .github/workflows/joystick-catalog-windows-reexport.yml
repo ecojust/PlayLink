@@ -40,15 +40,15 @@ jobs:
           path: reader
           sparse-checkout: |
             .github/workflows
-            joystick-games/tools
-            joystick-games/shared/windows/tests
+            reference/joystick-games/tools
+            reference/joystick-games/shared/windows/tests
       - name: Verify offline identity and extraction boundaries
-        run: python3 reader/joystick-games/shared/windows/tests/reexport.test.py
+        run: python3 reader/reference/joystick-games/shared/windows/tests/reexport.test.py
       - name: Download only original selected successful artifacts
         id: original
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 reader/joystick-games/tools/windows-reexport.py fetch
+        run: python3 reader/reference/joystick-games/tools/windows-reexport.py fetch
       - name: Checkout exact original input files
         uses: actions/checkout@v4
         with:
@@ -60,11 +60,11 @@ jobs:
       - name: Verify original source, packages and retained native results
         env:
           ORIGINAL_ROOT: ${{ github.workspace }}/original
-        run: python3 reader/joystick-games/tools/windows-reexport.py verify
+        run: python3 reader/reference/joystick-games/tools/windows-reexport.py verify
       - name: Export immutable verified bytes and explicit large-file references
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 reader/joystick-games/tools/windows-reexport.py publish
+        run: python3 reader/reference/joystick-games/tools/windows-reexport.py publish
       - name: Preserve reader receipts and any validation failure
         if: always()
         uses: actions/upload-artifact@v4

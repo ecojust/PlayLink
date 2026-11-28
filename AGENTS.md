@@ -25,7 +25,7 @@
 ## 项目结构与改动范围
 
 - `desktop/`：电脑端 Android TV / Google TV 管理器；开发入口为 `desktop/README.md`。
-- `resource/launcher/<id>/`：独立启动器；`resource/apps/<id>/`：独立电视应用。游戏的源码、素材和 APK 统一放在 `joystick-games/<id>/`。
+- `resource/launcher/<id>/`：独立启动器；`resource/apps/<id>/`：独立电视应用。游戏的源码、素材和 APK 统一放在 `reference/joystick-games/<id>/`。
 - `reference/fork/<分类>/<id>/`：第三方小体积 APK 归档；保留上游原包和证书，按 `reference/fork/MAINTENANCE.md` 生成来源、图标、封面与校验清单，不计入自研资源或自动上架商城。
 - `reference/game-kit/`：小游戏原生宿主、局域网手机手柄、公共 Web 运行时、渲染器、构建和验证工具。
 - `tools/`：资源目录、签名证书及索引维护；`docs/`：公共说明与预览；`history/`：用户请求和可复查的行动记录。
@@ -72,7 +72,7 @@
 
 ```bash
 python3 reference/game-kit/build.py \
-  --game joystick-games/<id> --output /absolute/scratch/<id>/build \
+  --game reference/joystick-games/<id> --output /absolute/scratch/<id>/build \
   --sdk /absolute/android-sdk --jdk /absolute/jdk17 \
   --zxing /absolute/core-3.5.3.jar
 ```

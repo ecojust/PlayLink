@@ -33,13 +33,13 @@ jobs:
             /reference/hosted-games/build.py
             /reference/game-kit/android/src/main/java/
             /reference/game-kit/web/controller.*
-            /joystick-games/tools/android-zxing.py
-            /joystick-games/catalog/previews/0501-1000/0769.webp
-            /joystick-games/catalog/previews/1001-1500/1457.webp
-            /joystick-games/catalog/previews/2001-2500/2286.webp
-            /joystick-games/catalog/previews/2501-3000/2980.webp
-            /joystick-games/catalog/previews/3001-3500/3266.webp
-            /joystick-games/catalog/previews/3501-4000/3570.webp
+            /reference/joystick-games/tools/android-zxing.py
+            /reference/joystick-games/catalog/previews/0501-1000/0769.webp
+            /reference/joystick-games/catalog/previews/1001-1500/1457.webp
+            /reference/joystick-games/catalog/previews/2001-2500/2286.webp
+            /reference/joystick-games/catalog/previews/2501-3000/2980.webp
+            /reference/joystick-games/catalog/previews/3001-3500/3266.webp
+            /reference/joystick-games/catalog/previews/3501-4000/3570.webp
             /tools/pc-games/hosted-games.json
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
@@ -56,7 +56,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           cached="$HOME/.cache/puretv/zxing-core-3.5.3.jar"
-          verify=(python3 joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
+          verify=(python3 reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
           if [[ ! -f "$cached" ]] || ! "${verify[@]}" --archive "$cached" --receipt "$RUNNER_TEMP/cache.json"; then
             "${verify[@]}" --receipt "$RUNNER_TEMP/download.json"
             install -Dm644 "$RUNNER_TEMP/zxing.jar" "$cached"

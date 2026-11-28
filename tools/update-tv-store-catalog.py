@@ -120,7 +120,7 @@ def generate(root, tools, allow_unpublished_store=False):
         for identity in reversed(order[category]):
             if identity in pending:
                 continue
-            assert re.fullmatch(r'(?:apps|launcher|joystick-games)/[a-z0-9][a-z0-9-]*', identity), 'Unsafe catalog identity'
+            assert re.fullmatch(r'(?:apps|launcher|reference/joystick-games)/[a-z0-9][a-z0-9-]*', identity), 'Unsafe catalog identity'
             info = indexed[identity]
             assert (category == 'launcher') == (info['kind'] == 'launcher'), 'Mismatched launcher category'
             assert info['packageName'] not in packages, 'Duplicate package identity'

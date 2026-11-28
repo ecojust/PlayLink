@@ -375,7 +375,7 @@ function gameConfig(kind) {
   assert.ok(name,'Known platform game');
   const env=kind.toUpperCase().replace(/-/g,'_');
   return {kind,name,api:name+'TV',bridge:name+'Host',
-    assets:resolve(process.env[env+'_TEST_ASSETS']||fileURLToPath(new URL('../../joystick-games/'+kind+'/src/main/assets/',import.meta.url))),
+    assets:resolve(process.env[env+'_TEST_ASSETS']||fileURLToPath(new URL('../../reference/joystick-games/'+kind+'/src/main/assets/',import.meta.url))),
     output:resolve(process.env[env+'_UI_CAPTURE_DIR']||'/tmp/puretv-'+kind+'-previews')};
 }
 
@@ -396,7 +396,7 @@ async function assetServer(assets) {
 }
 
 async function tvBridge(context, config, language, legacy = false) {
-  const qr = 'data:image/svg+xml;base64,' + (await readFile(new URL('../../joystick-games/tank/tests/fixtures/room-preview.svg', import.meta.url))).toString('base64');
+  const qr = 'data:image/svg+xml;base64,' + (await readFile(new URL('../../reference/joystick-games/tank/tests/fixtures/room-preview.svg', import.meta.url))).toString('base64');
   await context.addInitScript(({ bridge, language, qr, legacy }) => {
     if (legacy) {
       for (const [target,names] of [

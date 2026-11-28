@@ -210,7 +210,7 @@ def dataset():
     assert selected and len({r['id'] for r in selected}) == len(selected)
     for r in selected:
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', r['id'])
-        assert r['gameDir'] == 'joystick-games/' + r['id']
+        assert r['gameDir'] == 'reference/joystick-games/' + r['id']
         assert r['apk'].startswith(('https://raw.githubusercontent.com/ecojust/pureTV/',
                                     'https://github.com/ecojust/pureTV/'))
     return selected
@@ -356,6 +356,14 @@ def device(args):
         print('Android TV upgrade, foreground launch and installed artwork verified:', game['id'], flush=True)
 
 
+def current_game_path(path, game_id):
+    """Resolve an artwork receipt path recorded before the directory moves."""
+    for prefix in (f'joystick-games/{game_id}', f'resource/apps/{game_id}'):
+        if path == prefix or path.startswith(prefix + '/'):
+            return f'reference/joystick-games/{game_id}' + path[len(prefix):]
+    return path
+
+
 def replay(args):
     """Reuse completed device results only for byte-identical newly signed APKs."""
     origin = f'repos/ecojust/pureTV/actions/runs/{args.prior_run}'
@@ -374,7 +382,10 @@ def replay(args):
     assert len(native_steps) == 1 and native_steps[0]['conclusion'] == 'success'
     assert len(old['games']) == len(fresh['games']) and fresh['games']
     for original, rebuilt in zip(old['games'], fresh['games']):
-        assert {k: v for k, v in original.items() if k != 'installed'} == rebuilt, 'Changed signed input or bytes: ' + rebuilt['id']
+        recorded = {k: v for k, v in original.items() if k != 'installed'}
+        for key in ('gameDir', 'sourceImage'):
+            recorded[key] = current_game_path(recorded[key], original['id'])
+        assert recorded == rebuilt, 'Changed signed input or bytes: ' + rebuilt['id']
         installed = original['installed']
         assert all(installed[k] == 'passed' for k in ('upgrade', 'leanbackLaunch', 'launcherArtwork'))
         apk = args.output / rebuilt['filename']
@@ -395,8 +406,8 @@ def stage(args):
         apk = args.output / filename
         assert digest(apk) == game['installed']['installedApkSha256'] == game['updated']['sha256']
         assert all(game['installed'][key] == 'passed' for key in ('upgrade', 'leanbackLaunch', 'launcherArtwork'))
-        assert game['gameDir'] in (f'resource/apps/{game_id}', f'joystick-games/{game_id}')
-        destination = args.destination / 'joystick-games' / game_id
+        assert game['gameDir'] in (f'resource/apps/{game_id}', f'joystick-games/{game_id}', f'reference/joystick-games/{game_id}')
+        destination = args.destination / 'reference/joystick-games' / game_id
         destination.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(apk, destination / filename)
 

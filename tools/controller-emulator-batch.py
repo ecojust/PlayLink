@@ -183,7 +183,7 @@ def baseline_release(slug, artifact_source, signed, build_tools):
     metadata_path=release.committed_game_dir(ROOT,artifact_source,slug)+'/resource.json'
     old=json.loads(subprocess.check_output(['git','show',artifact_source+':'+metadata_path],cwd=ROOT))
     assert Path(old['apk']).name==old['apk'] and '/' not in old['apk'] and '\\' not in old['apk']
-    old_apk=ROOT/'joystick-games'/slug/old['apk']
+    old_apk=ROOT/'reference/joystick-games'/slug/old['apk']
     prior=release.info(old_apk,build_tools)
     keys={'packageName':'packageName','versionName':'version','versionCode':'versionCode','sha256':'sha256','bytes':'apkBytes','certificateSha256':'certificateSha256'}
     assert all(prior[k]==old[v] for k,v in keys.items()),'Baseline APK must match its committed resource metadata'

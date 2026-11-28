@@ -20,14 +20,14 @@
     "apps/opera"
   ],
   "game": [
-    "joystick-games/tank",
-    "joystick-games/jackal",
-    "joystick-games/jewel",
-    "joystick-games/tetris",
-    "joystick-games/super-mario",
-    "joystick-games/used-car-racing",
-    "joystick-games/alien-shooter",
-    "joystick-games/neon-rush"
+    "reference/joystick-games/tank",
+    "reference/joystick-games/jackal",
+    "reference/joystick-games/jewel",
+    "reference/joystick-games/tetris",
+    "reference/joystick-games/super-mario",
+    "reference/joystick-games/used-car-racing",
+    "reference/joystick-games/alien-shooter",
+    "reference/joystick-games/neon-rush"
   ],
   "tools": [
     "apps/putrtv-store"

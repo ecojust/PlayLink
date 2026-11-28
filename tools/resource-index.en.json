@@ -101,49 +101,49 @@
     "description": "Public opera programs, personal playlists, favorites and resume playback",
     "cover": "docs/previews/en/app-opera.png"
   },
-  "joystick-games/tank": {
+  "reference/joystick-games/tank": {
     "name": "Tank TV",
     "author": "ecojust",
     "description": "Independently rewritten 35-stage tank defense with two LAN phone controllers",
     "cover": "docs/previews/en/app-tank.png"
   },
-  "joystick-games/jackal": {
+  "reference/joystick-games/jackal": {
     "name": "Jackal TV",
     "author": "ecojust",
     "description": "Independently rewritten six-stage jeep rescue with two LAN phone controllers",
     "cover": "docs/previews/en/app-jackal.png"
   },
-  "joystick-games/jewel": {
+  "reference/joystick-games/jewel": {
     "name": "Magic Jewelry TV",
     "author": "ecojust",
     "description": "Classic three-gem chain matching with one or two LAN phone controllers",
     "cover": "docs/previews/en/app-jewel.png"
   },
-  "joystick-games/tetris": {
+  "reference/joystick-games/tetris": {
     "name": "Tetris TV",
     "author": "ecojust",
     "description": "Classic falling-block puzzle with one or two LAN phone controllers",
     "cover": "docs/previews/en/app-tetris.png"
   },
-  "joystick-games/super-mario": {
+  "reference/joystick-games/super-mario": {
     "name": "Super Mario TV",
     "author": "ecojust",
     "description": "32-course platform adventure with LAN phone controllers and alternating turns",
     "cover": "docs/previews/en/app-super-mario.png"
   },
-  "joystick-games/used-car-racing": {
+  "reference/joystick-games/used-car-racing": {
     "name": "Used Car Racing TV",
     "author": "ecojust",
     "description": "3D racing with randomized used cars, mechanical failures and one or two LAN phone players alongside AI opponents",
     "cover": "docs/previews/en/app-used-car-racing.png"
   },
-  "joystick-games/alien-shooter": {
+  "reference/joystick-games/alien-shooter": {
     "name": "Alien Shooter TV",
     "author": "ecojust",
     "description": "Single-player industrial-base alien combat with three campaign stages, five weapons and a LAN phone controller",
     "cover": "docs/previews/en/app-alien-shooter.png"
   },
-  "joystick-games/neon-rush": {
+  "reference/joystick-games/neon-rush": {
     "name": "Neon Rush TV",
     "author": "ecojust",
     "description": "Original 3D kart racing with three circuits, drift charging, nitro boosts and pureTV Wi-Fi controller support",

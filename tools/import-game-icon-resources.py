@@ -14,7 +14,7 @@ import zipfile
 
 from PIL import Image
 
-from android_game_icons import compare_contents, drawable_paths, manifest_tree
+from android_game_icons import compare_contents, current_game_path, drawable_paths, manifest_tree
 from game_icons import save_banner, save_png, source_bytes, source_image
 from resource_catalog import apk_info, digest, expected_release_certificate
 
@@ -38,9 +38,9 @@ def receipts(assets, games):
         assert re.fullmatch(r'[0-9a-f]{40}', receipt['sourceSha']), path
         assert re.fullmatch(r'https://github.com/ecojust/pureTV/actions/runs/[1-9][0-9]*', receipt['buildRun']), path
         for row in receipt['games']:
-            key = 'joystick-games/' + row['id']
+            key = 'reference/joystick-games/' + row['id']
             if key in games:
-                assert key not in found and row['gameDir'] in (key, 'resource/apps/' + row['id']), key
+                assert key not in found and current_game_path(row['gameDir'], row['id']) == key, key
                 found[key] = (row, receipt['sourceSha'], receipt['buildRun'], path)
     assert found.keys() == games.keys(), f'Missing resource receipts: {sorted(games.keys() - found.keys())}'
     return found
@@ -54,12 +54,15 @@ def baseline(metadata, original):
 
 
 def game_apk(row):
-    return Path('joystick-games') / row['id'] / row['filename']
+    return Path('reference/joystick-games') / row['id'] / row['filename']
 
 
 def input_apk(assets, row):
-    packaged = assets / game_apk(row)
-    return packaged if packaged.is_file() else assets / row['filename']
+    for directory in ('reference/joystick-games', 'joystick-games'):
+        packaged = assets / directory / row['id'] / row['filename']
+        if packaged.is_file():
+            return packaged
+    return assets / row['filename']
 
 
 def verify(inputs, tools, assets, evidence):
@@ -84,9 +87,7 @@ def verify(inputs, tools, assets, evidence):
     installed = row['installed']
     assert all(installed[key] == 'passed' for key in ('upgrade', 'leanbackLaunch', 'launcherArtwork')), directory
     assert installed['installedApkSha256'] == after['sha256'] and int(installed['emulatorApi']) >= 26, directory
-    source = row['sourceImage'].removeprefix('resource/apps/')
-    if source != row['sourceImage']:
-        source = 'joystick-games/' + source
+    source = current_game_path(row['sourceImage'], row['id'])
     assert source == source_image(directory).relative_to(ROOT).as_posix(), directory
     assert hashlib.sha256(source_bytes(directory)).hexdigest() == row['sourceImageSha256'], directory
     if (directory / 'game.json').is_file():
@@ -211,7 +212,7 @@ def checksums(directory, baseline_commit):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--assets', required=True, type=Path, help='Merged Actions artifact directory containing joystick-games/ and android-icons-*.json (also accepts legacy flat APKs)')
+    parser.add_argument('--assets', required=True, type=Path, help='Merged Actions artifact directory containing reference/joystick-games/ and android-icons-*.json (also accepts legacy flat APKs)')
     parser.add_argument('--build-tools', required=True, type=Path)
     args = parser.parse_args()
     resource_games = {entry['resource'] for category in read(ROOT / 'tools/readme-app-games.json')
@@ -225,7 +226,7 @@ def main():
     for row in results:
         directory = ROOT / game_apk(row).parent
         publish(directory, row, args.assets)
-        originals = (game_apk(row).parent.as_posix(), 'resource/apps/' + row['id'])
+        originals = (game_apk(row).parent.as_posix(), 'joystick-games/' + row['id'], 'resource/apps/' + row['id'])
         locations = '|'.join(map(re.escape, originals))
         match = re.fullmatch(r'https://raw\.githubusercontent\.com/ecojust/pureTV/([a-f0-9]{40})/(?:' + locations + r')/[^/]+\.apk', row['originalUrl'])
         assert match, row['originalUrl']

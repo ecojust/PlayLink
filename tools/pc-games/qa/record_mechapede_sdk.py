@@ -13,11 +13,11 @@ root = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(root / "tools/pc-games/qa"))
 from signed_apk_plans import desktop, pad, press, wait, qa, digest  # noqa: E402 - repository-local host harness
 
-sys.path.insert(0, str(root / "joystick-games/gogh-strike/tests"))
+sys.path.insert(0, str(root / "reference/joystick-games/gogh-strike/tests"))
 from recording import Recording  # noqa: E402 - frame capture helper
 
 slug = "mechapede"
-d = root / "joystick-games" / slug
+d = root / "reference/joystick-games" / slug
 apk = d / "mechapede-0.1.0.apk"
 manifest = json.loads((d / "packages.json").read_text())["android"]
 assert digest(apk) == manifest["sha256"]

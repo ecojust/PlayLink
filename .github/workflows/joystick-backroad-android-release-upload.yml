@@ -12,9 +12,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            joystick-games/tools
+            reference/joystick-games/tools
             .github/workflows
       - name: Test fixed QA gate, original APK and preserved Release boundaries
         run: |
-          python3 joystick-games/tools/artifact-draft-transfer-test.py
-          python3 joystick-games/tools/backroad-android-release-upload-test.py
+          python3 reference/joystick-games/tools/artifact-draft-transfer-test.py
+          python3 reference/joystick-games/tools/backroad-android-release-upload-test.py

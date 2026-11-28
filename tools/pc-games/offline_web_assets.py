@@ -49,7 +49,7 @@ def stage(apks, output):
         slug = game['id']
         target = output / slug
         target.mkdir()
-        directory = 'joystick-games/' + slug
+        directory = 'reference/joystick-games/' + slug
         filename = game['url'].rsplit('/', 1)[1]
         apk = apks / slug / filename
         if not matching_file(apk, game):
