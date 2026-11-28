@@ -5537,8 +5537,8 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1508246,
-          "sha256": "49daf71b3bb88708e584bb69dd28db92398be0357e2a0816b4e22f93653076a2"
+          "bytes": 1509661,
+          "sha256": "3dd230b0485321c105a256e7e2d2ad96409bc49485854f4a32324639128b2556"
         },
         {
           "path": "web/horizon-drive/input.js",
