@@ -1,6 +1,6 @@
 # pureTV 手柄游戏
 
-[按类型浏览当前游戏与下载](../../README.md#games) · [上一批客户端版本与 SHA-256 校验值](../../docs/releases/gameplay-icons-2026.11.21/clients.json) · [电视扫码和电脑游玩指南](../../docs/guide/README.md#安装游戏与连接手柄)
+[按类型浏览当前游戏与下载](../../README.md#games) · [上一批客户端版本与 SHA-256 校验值](../docs/releases/gameplay-icons-2026.11.21/clients.json) · [电视扫码和电脑游玩指南](../docs/guide/README.md#安装游戏与连接手柄)
 
 首次安装后，游戏默认使用简体中文。[本次桌面安装包](https://github.com/ecojust/pureTV/releases/tag/games-zh-cn-2026.11.25)
 
@@ -96,11 +96,11 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 
 ## 解谜与益智手柄游戏
 
-这批有九款独立游戏。从水果连线、炼金方阵和引力弹射，到修理电器、绘制地图和探索空间站，每款都提供 Android TV、macOS 和 Windows x64 下载。目录内含实际游戏画面、当前下载与逐款 Intel Mac 实测记录。[九款解谜游戏与下载](../../docs/puzzle-nine/README.md#下载安装)
+这批有九款独立游戏。从水果连线、炼金方阵和引力弹射，到修理电器、绘制地图和探索空间站，每款都提供 Android TV、macOS 和 Windows x64 下载。目录内含实际游戏画面、当前下载与逐款 Intel Mac 实测记录。[九款解谜游戏与下载](../docs/puzzle-nine/README.md#下载安装)
 
 ## 赛车手柄版与其他候选游戏
 
-按画面和玩法比较 31 个赛车候选后，选出 Backroad Rally、Ponpoko Kart、Night Racer、Penguintrack、Last Track、Dirt Crown、Turbo Kart Rush、Kart Rush 和 Kart Royale。九款均已提供 Android TV、macOS 通用版与 Windows x64 安装文件。[候选评分与画面对比](../../docs/racing-nine/README.md)
+按画面和玩法比较 31 个赛车候选后，选出 Backroad Rally、Ponpoko Kart、Night Racer、Penguintrack、Last Track、Dirt Crown、Turbo Kart Rush、Kart Rush 和 Kart Royale。九款均已提供 Android TV、macOS 通用版与 Windows x64 安装文件。[候选评分与画面对比](../docs/racing-nine/README.md)
 
 ### 九款赛车游戏下载
 
@@ -118,9 +118,9 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 | [Kart Rush](kart-rush/) | [APK 0.1.3](kart-rush/kart-rush-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe) |
 | [Kart Royale](kart-royale/) | [APK 0.1.8](kart-royale/kart-royale-0.1.8.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-royale-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-royale-windows-x64-setup.exe) |
 
-首发验收覆盖九款游戏当时的 Android TV、macOS 与 Windows 客户端。原批次共 45 个安装文件，均已从公开地址完整下载并核对 SHA-256。[首批 45 个文件的下载校验](../../docs/racing-nine/download-verification-20261120.json) · [0.1.2 三个签名测试包](../../docs/racing-nine/test-download-updates-20261120.json) · [首批测试包校验](../../docs/racing-nine/test-downloads-20261120.json)
+首发验收覆盖九款游戏当时的 Android TV、macOS 与 Windows 客户端。原批次共 45 个安装文件，均已从公开地址完整下载并核对 SHA-256。[首批 45 个文件的下载校验](../docs/racing-nine/download-verification-20261120.json) · [0.1.2 三个签名测试包](../docs/racing-nine/test-download-updates-20261120.json) · [首批测试包校验](../docs/racing-nine/test-downloads-20261120.json)
 
-首发 Android TV 安装包在模拟器上使用原版 pureTV TCP SDK 实测，各款均有默认端口和端口占用回退的游戏记录。Backroad Rally 0.1.2 在宿主 Mesa 软件图形配置上通过双端口芬兰赛段，旧版 GLES 翻译器存在画面异常。[Backroad 的适用范围](backroad-rally/docs/android-delivery/README.md) · [九款 Android TV 赛中画面总览](../../docs/racing-nine/android-driving.jpg)
+首发 Android TV 安装包在模拟器上使用原版 pureTV TCP SDK 实测，各款均有默认端口和端口占用回退的游戏记录。Backroad Rally 0.1.2 在宿主 Mesa 软件图形配置上通过双端口芬兰赛段，旧版 GLES 翻译器存在画面异常。[Backroad 的适用范围](backroad-rally/docs/android-delivery/README.md) · [九款 Android TV 赛中画面总览](../docs/racing-nine/android-driving.jpg)
 
 以上 Mac 赛车需要 macOS 11+ 与 WebGL2；Apple Silicon 原生、端口占用及 Rosetta 均有通过记录，**Intel 图形运行仍未验证**。Backroad Rally 的预发布 ZIP 已通过 Apple Silicon 原生存档重启复验；包采用 ad-hoc 签名，未经过 Apple 公证。Windows 需要 Windows 10 1903+ x64／Windows 11、WebView2 Runtime 和相应 WebGL 支持；未做 Authenticode 签名，原生检查覆盖 96 DPI，其他显示缩放和实体手柄未测试。各游戏目录列出原包哈希、实际测试范围和保留的失败记录。
 
@@ -142,7 +142,7 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 
 ### 其他游戏适配进度
 
-原清单的 **93 款**已完成逐项[电视适配评估](../../docs/claude-games/tv-assessment.md)：51 款可继续使用现有 Web 宿主，42 款需补齐许可、素材或其他引擎运行方案。后续新增的 GitHub 参考清单与这 93 款适配范围分开记录。
+原清单的 **93 款**已完成逐项[电视适配评估](../docs/claude-games/tv-assessment.md)：51 款可继续使用现有 Web 宿主，42 款需补齐许可、素材或其他引擎运行方案。后续新增的 GitHub 参考清单与这 93 款适配范围分开记录。
 
 已提交 **20 款**候选的适配源码，批次见[游戏注册表](catalog-registry.json)，逐款状态、来源和构建记录见[适配进度](porting-progress.json)。已完成安装包列在下方；源码已提交与双平台正式包已完成分别记录。其余适配按用户要求暂停，等待下一步指令。
 

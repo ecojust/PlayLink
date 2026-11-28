@@ -1,6 +1,6 @@
 # Backroad macOS query compatibility diagnosis
 
-Original run `44602407034`, attempt 1, source `ea7854ca06ed53967aed00fe160034185f2906b3`: native ARM, occupied-port ARM and Rosetta all failed the 90-second initialization wait. The original reports and state snapshots remain under `docs/racing-nine/native-readiness/ci-44602407034-attempt-1/original-arm-export/`; hashes and exact paths are recorded in `analysis.json`.
+Original run `44602407034`, attempt 1, source `ea7854ca06ed53967aed00fe160034185f2906b3`: native ARM, occupied-port ARM and Rosetta all failed the 90-second initialization wait. The [original reports and state snapshots](../../../../docs/racing-nine/native-readiness/ci-44602407034-attempt-1/original-arm-export/) are archived under the original run; hashes and exact paths are recorded in `analysis.json`.
 
 The native agent identified the first source-level blocker: `LocalAssetServer.swift` rejects every request containing `?`, while the original Backroad loader always adds content hashes such as `/data/menu.json?v=198988baa6`. Independent review found a second blocker: the WK navigation delegate requires `url.query == nil`, rejecting the original same-page menu-to-race URL. The loader hashes and gameplay parameters must be retained; removing them from the game is not an equivalent fix.
 

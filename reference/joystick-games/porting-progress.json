@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "objective": "对于找到的93款游戏，先衡量一下是否适合封装成安卓电视端游戏，如果可以，将他们封装成适合手柄操作的游戏，并提供相应的macos版本",
-  "baseline": "docs/claude-games/porting-baseline-93.json",
+  "baseline": "reference/docs/claude-games/porting-baseline-93.json",
   "baselineSha256": "e265c66082b3f0c07c501387be9601c0e5e8acbcf779b4007eb7e8fb1f182c32",
   "baselineCount": 93,
-  "assessment": "docs/claude-games/tv-assessment.json",
+  "assessment": "reference/docs/claude-games/tv-assessment.json",
   "stateDefinitions": {
     "route_review": "逐项解决许可、素材或其他引擎运行路线；不是认定不能适配",
     "queued": "现Web宿主路线可继续，尚未实现",

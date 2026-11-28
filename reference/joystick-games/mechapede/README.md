@@ -25,7 +25,7 @@ Android TV 模拟器使用 `-gpu lavapipe` 启动时，默认端口和端口占�
 
 可直接用手柄或键盘开始。鼠标玩家也可选择原作的轨迹球模式。最高分、音量、灵敏度及轨迹球偏好保存在本机。手柄掉线或窗口失焦时暂停，重新连接后按 START 继续。原作的固定步长碰撞、履带运动、机械背景和程序声音均在本地运行。
 
-Android TV、macOS 与 Windows 共用 [离线游戏](dist/tv.html)。手机和 Wi-Fi 手柄通过安装版连接面板加入。电脑支持键盘或浏览器识别的标准手柄。[连接指南](../../../docs/guide/game-controls.md)
+Android TV、macOS 与 Windows 共用 [离线游戏](dist/tv.html)。手机和 Wi-Fi 手柄通过安装版连接面板加入。电脑支持键盘或浏览器识别的标准手柄。[连接指南](../../docs/guide/game-controls.md)
 
 原作者为 David Bachman，程序与原图按 MIT 许可分发。移植接入宿主手柄、暂停和离线资源加载。[上游源码](https://github.com/davbachman/Mechapede/tree/b29536289e3fc6010f7cd0acef817c2101033bcf) · [授权与改动](NOTICE.md) · [逐文件来源](upstream.json)
 

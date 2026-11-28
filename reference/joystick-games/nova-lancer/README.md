@@ -12,7 +12,7 @@ Windows 客户端需要 Microsoft Edge WebView2 Runtime。macOS 安装包包含 
 
 ## 操作
 
-在标题画面按 START 快速出击，或按 A 浏览原版菜单。游戏需要 WebGL 2。[电视扫码和电脑手柄连接指南](../../../docs/guide/README.md#安装游戏与连接手柄)
+在标题画面按 START 快速出击，或按 A 浏览原版菜单。游戏需要 WebGL 2。[电视扫码和电脑手柄连接指南](../../docs/guide/README.md#安装游戏与连接手柄)
 
 | 动作 | pureTV 手柄 | 电脑键盘 |
 | --- | --- | --- |
