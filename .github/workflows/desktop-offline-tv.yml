@@ -12,14 +12,25 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/evidence"
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libvulkan1 libgl1-mesa-dri xvfb tesseract-ocr tesseract-ocr-eng mesa-vulkan-drivers
           sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          df -h "$ANDROID_AVD_HOME"
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64' >/dev/null
           echo no | "$sdk/avdmanager" create avd -n horizon -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
-          "$ANDROID_HOME/emulator/emulator" @horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
-          for i in {1..144}; do
-            [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]] && break
-            sleep 4
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
+          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 2048 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          for i in {1..100}; do
+            if ! kill -0 "$pid"; then tail -70 "$RUNNER_TEMP/emulator.log"; exit 1; fi
+            if [[ "$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then break; fi
+            if (( i % 8 == 0 )); then adb devices -l; tail -7 "$RUNNER_TEMP/emulator.log"; fi
+            sleep 3
           done
           adb shell pm list features | grep android.software.leanback
           adb shell wm size 960x540
@@ -49,8 +60,6 @@ jobs:
           adb shell dumpsys webviewupdate | head -40 > webview.txt || true
           adb shell getprop ro.build.fingerprint > fingerprint.txt
           adb shell pm list features > features.txt
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-eng
           python -m venv "$RUNNER_TEMP/game-tests"
           "$RUNNER_TEMP/game-tests/bin/pip" -q install playwright Pillow zxing-cpp
       - name: Scan the displayed QR and drive with a touch controller
@@ -76,6 +85,13 @@ jobs:
           adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
           adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
           adb exec-out screencap -p > tv-final-state.png
+          adb shell input gamepad keyevent KEYCODE_BUTTON_START
+          sleep 5
+          adb shell input gamepad keyevent --duration 5000 KEYCODE_DPAD_UP || adb shell input gamepad keyevent --longpress KEYCODE_DPAD_UP
+          adb exec-out screencap -p > tv-native-throttle.png
+          adb shell input gamepad keyevent KEYCODE_BUTTON_START
+          sleep 3
+          adb exec-out screencap -p > tv-native-pause.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
