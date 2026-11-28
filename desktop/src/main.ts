@@ -5,6 +5,7 @@ import {PackageInfoDialog} from './package-info';
 import {ClientUpdater} from './client-updater';
 import {Games} from './games';
 import {listen} from '@tauri-apps/api/event';
+import {invoke} from '@tauri-apps/api/core';
 import {deploymentDevice, deploymentSteps, type GameKind} from './web-game-packaging';
 import {Forum} from './forum';
 import {adbInfoPage} from './adb-info';
@@ -1239,12 +1240,24 @@ if (api.desktop) {
   void listen('local-games-changed', () => {
     if (page === 'games' && games.source === 'local') void games.refreshLocal();
   }).catch(error => showNotice(String(error), 'error'));
-  void listen<{id:string}>('play-local-game', async ({payload}) => {
-    if (games.playing) return;
-    page = 'games';
-    await games.setSource('local');
-    if (page === 'games') games.openLocal(payload.id);
-  }).catch(error => showNotice(String(error), 'error'));
+  // The MCP server may accept an open before WebKit has installed this listener.
+  let launchWork = Promise.resolve();
+  function openPendingGame():void {
+    launchWork = launchWork.then(async () => {
+      const game = await invoke<{id:string; title:string} | null>('pending_local_game_open');
+      if (!game) return;
+      try {
+        if (!games.playing) {
+          page = 'games';
+          await games.setSource('local');
+          if (page === 'games') await games.openLocal(game.id, game.title);
+        }
+      } finally {
+        await invoke('finish_local_game_open', {id:game.id});
+      }
+    }).catch(error => showNotice(String(error), 'error'));
+  }
+  void listen('play-local-game', openPendingGame).then(openPendingGame).catch(error => showNotice(String(error), 'error'));
 }
 render();
 clientUpdater.start();

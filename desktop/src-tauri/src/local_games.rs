@@ -6,6 +6,7 @@ use std::{
     fs,
     io::Write,
     path::{Path, PathBuf},
+    sync::Mutex,
 };
 use tauri::{Emitter, Manager};
 use tauri_plugin_dialog::DialogExt;
@@ -20,6 +21,7 @@ pub struct LocalGame {
 #[derive(Default)]
 pub struct Library {
     player: Player,
+    pending_open: Mutex<Option<LocalGame>>,
 }
 
 fn registry_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
@@ -167,7 +169,55 @@ pub fn release_local_game(url: String, library: tauri::State<'_, Library>) {
     library.player.release_project(Some(&url));
 }
 
+#[tauri::command]
+pub fn pending_local_game_open(
+    library: tauri::State<'_, Library>,
+) -> Result<Option<LocalGame>, String> {
+    Ok(library
+        .pending_open
+        .lock()
+        .map_err(|_| "本地游戏目录不可用")?
+        .clone())
+}
+
+#[tauri::command]
+pub fn finish_local_game_open(
+    id: String,
+    library: tauri::State<'_, Library>,
+) -> Result<(), String> {
+    library.finish_open(&id)
+}
+
 impl Library {
+    pub(super) fn request_open(
+        &self,
+        game: LocalGame,
+        notify: impl FnOnce() -> Result<(), String>,
+    ) -> Result<(), String> {
+        let mut pending = self.pending_open.lock().map_err(|_| "本地游戏目录不可用")?;
+        if let Some(request) = pending.as_ref() {
+            return if request.id == game.id {
+                Ok(())
+            } else {
+                Err("另一个游戏正在打开，请稍后重试".into())
+            };
+        }
+        *pending = Some(game);
+        if let Err(error) = notify() {
+            *pending = None;
+            return Err(error);
+        }
+        Ok(())
+    }
+
+    fn finish_open(&self, id: &str) -> Result<(), String> {
+        let mut pending = self.pending_open.lock().map_err(|_| "本地游戏目录不可用")?;
+        if pending.as_ref().is_some_and(|g| g.id == id) {
+            *pending = None;
+        }
+        Ok(())
+    }
+
     pub(super) fn close_player(&self) {
         self.player.release_project(None);
     }
@@ -176,6 +226,35 @@ impl Library {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn open_requests_survive_an_absent_listener_and_are_coalesced_until_finished() {
+        let library = Library::default();
+        let game = |id: &str| LocalGame {
+            id: id.into(),
+            title: id.into(),
+            directory: PathBuf::from(id),
+        };
+        library.request_open(game("snake"), || Ok(())).unwrap();
+        library
+            .request_open(game("snake"), || panic!("duplicate notification"))
+            .unwrap();
+        assert!(library
+            .request_open(game("race"), || panic!("conflicting notification"))
+            .is_err());
+        library.finish_open("race").unwrap();
+        assert_eq!(
+            library.pending_open.lock().unwrap().as_ref().unwrap().id,
+            "snake"
+        );
+        library.finish_open("snake").unwrap();
+        assert!(library.pending_open.lock().unwrap().is_none());
+        assert!(library
+            .request_open(game("race"), || Err("notify failed".into()))
+            .is_err());
+        assert!(library.pending_open.lock().unwrap().is_none());
+        library.request_open(game("snake"), || Ok(())).unwrap();
+    }
+
     #[test]
     fn concurrent_registrations_preserve_both_projects() {
         let temp = tempfile::tempdir().unwrap();

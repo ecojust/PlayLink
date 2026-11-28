@@ -142,7 +142,14 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
     let clientUpdateCancelled=false;
     window.__emitMcp = (event, payload) => { for (const callback of (window.__eventListeners?.[event] || [])) callbacks.get(callback)?.({event, payload, id:callback}); };
     window.__eventListeners = {};
-    window.__localGames = [];
+    let pendingLocalGame = options.pendingLocalGame || null;
+    window.__localGames = pendingLocalGame ? [pendingLocalGame] : [];
+    window.__localGameReads = 0;
+    window.__localGameFinishes = [];
+    window.__requestLocalGame = id => {
+      pendingLocalGame = window.__localGames.find(game => game.id === id);
+      window.__emitMcp('play-local-game');
+    };
     window.__gameCommands = [];
     window.__gameLibraryRequests = [];
     window.__gameCatalog = options.gameCatalog ?? defaultGameLibrary;
@@ -162,7 +169,11 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
       transformCallback: callback => { const id = nextCallback++; callbacks.set(id, callback); return id; },
       unregisterCallback: id => { callbacks.delete(id); },
       invoke: async (command, args = {}) => {
-        if (command === 'plugin:event|listen') { (window.__eventListeners[args.event] ||= []).push(args.handler); return args.handler; }
+        if (command === 'plugin:event|listen') {
+          (window.__eventListeners[args.event] ||= []).push(args.handler);
+          if (args.event === 'play-local-game' && options.notifyDuringGameListen) window.__emitMcp(args.event);
+          return args.handler;
+        }
         if (command === 'plugin:event|unlisten') return;
         if (command === 'plugin:window|is_fullscreen') return window.__windowFullscreen;
         if (command === 'plugin:window|set_fullscreen') { window.__windowFullscreen = args.value; return; }
@@ -183,6 +194,15 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
           window.__localGames = [game];
           window.__emitMcp('local-games-changed', null);
           return game;
+        }
+        if (command === 'pending_local_game_open') {
+          window.__localGameReads++;
+          return structuredClone(pendingLocalGame);
+        }
+        if (command === 'finish_local_game_open') {
+          window.__localGameFinishes.push(args.id);
+          if (pendingLocalGame?.id === args.id) pendingLocalGame = null;
+          return;
         }
         if (command === 'list_local_games') return structuredClone(window.__localGames);
         if (command === 'release_local_game') { window.__releasedGame = args.url; return; }

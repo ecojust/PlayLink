@@ -101,10 +101,12 @@ Windows 的 `command` 是已安装的管理器 EXE 或便携 EXE。Linux 使用�
 | --- | --- | --- |
 | `register_local_game` | `directory` 本机绝对路径，可选 `title` | 登记游戏并刷新本地游戏列表，返回 `id`、`title`、`directory`。同一目录再次登记会沿用 ID |
 | `list_local_games` | 无 | 返回本机已登记的游戏 |
-| `open_local_game` | `id` | 请求管理器打开已登记的游戏。返回 `requested: true` 表示请求已发出；相同游戏已打开会返回 `alreadyOpen: true`。切换游戏前请先退出当前游戏 |
+| `open_local_game` | `id` | 请求管理器打开已登记的游戏。返回 `requested: true` 表示已接受请求，界面就绪后会自动打开。同一游戏的待处理请求会合并；游戏已打开时返回 `alreadyOpen: true`。切换游戏前请先退出当前游戏 |
 | `get_gamepad_protocol` | 无 | 返回 WebSocket 接入方式、按钮名及 JS 示例 |
 | `get_gamepad_state` | 无 | 返回 `active`；手柄服务就绪后还包含 `localGameId`、`session`、`players`、`revision`、TCP 手柄数 `connections` 与网页订阅数 `webSocketClients` |
 | `test_gamepad_button` | 当前 `session` 和 `key` | 占用一个空闲玩家位，通过 TCP 测试一次按下与释放，然后断开。返回服务实际观察到的 `afterPress`、`afterRelease` |
+
+已发布的 0.9.0 安装包在冷启动时可能错过首个打开请求。如果 `get_gamepad_state` 持续返回 `active: false`，等管理器主界面显示后再调用一次 `open_local_game`。当前源码会保留请求，界面就绪后自动处理。
 
 游戏页通过启动 URL 的 `puretvSocket` 参数连接本次手柄服务。收到的每条 JSON 消息都带有当前玩家状态。下面的页面可以直接保存成 `index.html` 来检查按键、计数与断开。
 
@@ -141,6 +143,8 @@ test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
 ```
 
 确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 可用于复查手柄服务收到的输入；要验证游戏消费了该输入，还需检查游戏本身的画面或状态。接入 pureTV Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
+
+已发布的 0.9.0 在主窗口初始化期间可能漏掉打开请求。如果收到 `requested: true` 后游戏没有出现，请等管理器主界面显示，再用同一 ID 调用 `open_local_game`。
 
 ## 调试示例
 
