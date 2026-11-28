@@ -1,0 +1,86 @@
+{
+  "test": "official Python SDK over ADB-forwarded TCP to the stock game host",
+  "physicalPad": false,
+  "tcp-00-paused": {
+    "paused": true,
+    "speed": 0,
+    "identity": false,
+    "hud": true
+  },
+  "tcp-01-joined": {
+    "paused": true,
+    "speed": 0,
+    "identity": true,
+    "hud": true
+  },
+  "tcp-02-driving": {
+    "paused": false,
+    "speed": 1,
+    "identity": true,
+    "hud": true
+  },
+  "tcp-03-reset": {
+    "paused": false,
+    "speed": null,
+    "identity": true,
+    "hud": false
+  },
+  "tcp-04-gas": {
+    "paused": false,
+    "speed": 12,
+    "identity": true,
+    "hud": true
+  },
+  "tcp-04b-steering": {
+    "paused": false,
+    "speed": 30,
+    "identity": true,
+    "hud": true
+  },
+  "tcp-05-disconnected": {
+    "paused": true,
+    "speed": 45,
+    "identity": false,
+    "hud": true
+  },
+  "completed": true,
+  "acknowledgements": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "errors": []
+}
