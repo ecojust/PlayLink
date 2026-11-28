@@ -42,13 +42,23 @@ jobs:
             if (( i % 8 == 0 )); then adb devices -l; tail -7 "$RUNNER_TEMP/emulator.log"; fi
             sleep 3
           done
-          timeout 10 adb shell pm list features | grep android.software.leanback
+          # The first display or density change may briefly restart Android's services.
+          boot_shell() {
+            for i in {1..12}; do
+              if timeout 25 adb -s emulator-5554 shell "$@"; then return 0; fi
+              sleep 3
+            done
+            return 1
+          }
+          boot_shell pm list features | grep android.software.leanback
+          boot_shell wm size 768x432
+          boot_shell wm density 160
+          boot_shell input keyevent KEYCODE_WAKEUP
+          boot_shell wm dismiss-keyguard
+          boot_shell settings put secure immersive_mode_confirmations confirmed
+          sleep 5
+          boot_shell getprop sys.boot_completed
           echo 'TV_BOOTED=yes' >> "$GITHUB_ENV"
-          adb shell wm size 768x432
-          adb shell wm density 160
-          adb shell input keyevent KEYCODE_WAKEUP
-          adb shell wm dismiss-keyguard
-          adb shell settings put secure immersive_mode_confirmations confirmed
       - name: Install, launch and drive the Manager-built APK
         env:
           GH_TOKEN: ${{ github.token }}
