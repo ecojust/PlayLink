@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.bilitv.AccountApiTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T14:44:01" hostname="ip-10-0-142-242" time="6.778">
+  <properties/>
+  <testcase name="historyCarriesPartProgressAndCursorWhileIgnoringNonArchiveEntries" classname="com.ecojust.bilitv.AccountApiTest" time="6.432"/>
+  <testcase name="foldersPreserveMembershipAndFavoritesSkipUnavailableOrNonVideoEntries" classname="com.ecojust.bilitv.AccountApiTest" time="0.087"/>
+  <testcase name="expiredLocalQrAndUnexpectedQrDestinationAreRejected" classname="com.ecojust.bilitv.AccountApiTest" time="0.063"/>
+  <testcase name="staleOrCancelledQrCannotRestoreCredentials" classname="com.ecojust.bilitv.AccountApiTest" time="0.036"/>
+  <testcase name="qrSuccessRequiresFreshCookiesAndAuthenticatedProfile" classname="com.ecojust.bilitv.AccountApiTest" time="0.043"/>
+  <testcase name="qrWaitingScannedAndExpiredNeverClaimSuccessfulLogin" classname="com.ecojust.bilitv.AccountApiTest" time="0.062"/>
+  <testcase name="mutationsRequireSessionUseFormCsrfAndChangeOnlyExplicitFolder" classname="com.ecojust.bilitv.AccountApiTest" time="0.054"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

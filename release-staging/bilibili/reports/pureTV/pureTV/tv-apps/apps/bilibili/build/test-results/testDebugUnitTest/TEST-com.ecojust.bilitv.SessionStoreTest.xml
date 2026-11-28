@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.bilitv.SessionStoreTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T14:44:21" hostname="ip-10-0-142-242" time="0.286">
+  <properties/>
+  <testcase name="logoutAndReplacementQrRejectOldCookieResponses" classname="com.ecojust.bilitv.SessionStoreTest" time="0.038"/>
+  <testcase name="hostOnlyPathAndExpiryAreRespected" classname="com.ecojust.bilitv.SessionStoreTest" time="0.061"/>
+  <testcase name="sessionSurvivesRestartButNeverLeavesOfficialHttpsOrigins" classname="com.ecojust.bilitv.SessionStoreTest" time="0.029"/>
+  <testcase name="invalidOriginDomainAndHeaderInjectionCannotCreateCredentials" classname="com.ecojust.bilitv.SessionStoreTest" time="0.04"/>
+  <testcase name="damagedPrivateStorageFallsBackToSignedOut" classname="com.ecojust.bilitv.SessionStoreTest" time="0.051"/>
+  <testcase name="separateActivityInstancesShareLogoutAndRejectLateResponses" classname="com.ecojust.bilitv.SessionStoreTest" time="0.066"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

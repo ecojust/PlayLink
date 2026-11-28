@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.bilitv.UiTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-28T14:44:21" hostname="ip-10-0-142-242" time="5.55">
+  <properties/>
+  <testcase name="cancellingOrPausingQrRestoresInterruptedReadWithoutWrites" classname="com.ecojust.bilitv.UiTest" time="1.292"/>
+  <testcase name="capturesEnglishSearchAndAccountStates" classname="com.ecojust.bilitv.UiTest" time="1.035"/>
+  <testcase name="failedAndEmptySearchAreReadableAndRetryKeepsQuery" classname="com.ecojust.bilitv.UiTest" time="0.329"/>
+  <testcase name="closingAndPausingQrStopsPollingAndExpirationOffersNewCode" classname="com.ecojust.bilitv.UiTest" time="0.27"/>
+  <testcase name="capturesCompactChinese" classname="com.ecojust.bilitv.UiTest" time="0.209"/>
+  <testcase name="artworkCannotSendRequestsToUnrelatedOrLocalHosts" classname="com.ecojust.bilitv.UiTest" time="0.038"/>
+  <testcase name="lateSearchCannotReplaceNewQuery" classname="com.ecojust.bilitv.UiTest" time="0.247"/>
+  <testcase name="searchPaginationDetailsAndResumeUseExplicitRemoteActions" classname="com.ecojust.bilitv.UiTest" time="0.317"/>
+  <testcase name="capturesCompactEnglish" classname="com.ecojust.bilitv.UiTest" time="0.255"/>
+  <testcase name="capturesChineseSearchAndAccountStates" classname="com.ecojust.bilitv.UiTest" time="0.676"/>
+  <testcase name="accountTabsRequireSignInAndFavoriteNeedsConfirmation" classname="com.ecojust.bilitv.UiTest" time="0.569"/>
+  <testcase name="cancellingQrAfterCookiesArriveClearsPartialLogin" classname="com.ecojust.bilitv.UiTest" time="0.308"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

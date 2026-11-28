@@ -1,0 +1,136 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :bilibili:preBuild UP-TO-DATE
+> Task :bilibili:preDebugBuild UP-TO-DATE
+> Task :bilibili:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :bilibili:javaPreCompileDebug
+> Task :bilibili:generateDebugResValues
+> Task :bilibili:checkDebugAarMetadata
+> Task :bilibili:mapDebugSourceSetPaths
+> Task :bilibili:generateDebugResources
+> Task :bilibili:packageDebugResources
+> Task :bilibili:mergeDebugResources
+> Task :bilibili:createDebugCompatibleScreenManifests
+> Task :bilibili:extractDeepLinksDebug
+> Task :bilibili:parseDebugLocalResources
+> Task :bilibili:processDebugMainManifest
+> Task :bilibili:processDebugManifest
+> Task :bilibili:mergeDebugShaders
+> Task :bilibili:compileDebugShaders NO-SOURCE
+> Task :bilibili:generateDebugAssets UP-TO-DATE
+> Task :bilibili:mergeDebugAssets
+> Task :bilibili:processDebugManifestForPackage
+> Task :bilibili:processDebugJavaRes NO-SOURCE
+> Task :bilibili:compressDebugAssets
+> Task :bilibili:processDebugResources
+> Task :bilibili:mergeDebugJavaResource
+
+> Task :bilibili:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :bilibili:checkDebugDuplicateClasses
+> Task :bilibili:dexBuilderDebug
+> Task :bilibili:mergeDebugStartupProfile
+> Task :bilibili:desugarDebugFileDependencies
+> Task :bilibili:mergeDebugJniLibFolders
+> Task :bilibili:mergeDebugNativeLibs NO-SOURCE
+> Task :bilibili:stripDebugDebugSymbols NO-SOURCE
+> Task :bilibili:validateSigningDebug
+> Task :bilibili:writeDebugAppMetadata
+> Task :bilibili:writeDebugSigningConfigVersions
+> Task :bilibili:preReleaseBuild UP-TO-DATE
+> Task :bilibili:javaPreCompileRelease
+> Task :bilibili:generateReleaseResValues
+> Task :bilibili:checkReleaseAarMetadata
+> Task :bilibili:mapReleaseSourceSetPaths
+> Task :bilibili:generateReleaseResources
+> Task :bilibili:mergeExtDexDebug
+> Task :bilibili:packageReleaseResources
+> Task :bilibili:parseReleaseLocalResources
+> Task :bilibili:createReleaseCompatibleScreenManifests
+> Task :bilibili:extractDeepLinksRelease
+> Task :bilibili:mergeReleaseResources
+> Task :bilibili:processReleaseMainManifest
+> Task :bilibili:processReleaseManifest
+> Task :bilibili:processReleaseManifestForPackage
+> Task :bilibili:extractProguardFiles
+> Task :bilibili:mergeReleaseJniLibFolders
+> Task :bilibili:mergeReleaseNativeLibs NO-SOURCE
+> Task :bilibili:stripReleaseDebugSymbols NO-SOURCE
+> Task :bilibili:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :bilibili:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :bilibili:checkReleaseDuplicateClasses
+> Task :bilibili:processReleaseJavaRes NO-SOURCE
+> Task :bilibili:mergeReleaseArtProfile
+> Task :bilibili:mergeReleaseStartupProfile
+> Task :bilibili:mergeReleaseShaders
+> Task :bilibili:compileReleaseShaders NO-SOURCE
+> Task :bilibili:generateReleaseAssets UP-TO-DATE
+> Task :bilibili:mergeReleaseAssets
+> Task :bilibili:processReleaseResources
+> Task :bilibili:compressReleaseAssets
+> Task :bilibili:mergeReleaseJavaResource
+
+> Task :bilibili:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :bilibili:mergeDexDebug
+> Task :bilibili:generateReleaseLintVitalReportModel
+> Task :bilibili:expandReleaseArtProfileWildcards
+> Task :bilibili:mergeReleaseGeneratedProguardFiles
+> Task :bilibili:extractReleaseVersionControlInfo
+> Task :bilibili:processApplicationManifestReleaseForBundle
+> Task :bilibili:bundleReleaseResources
+> Task :bilibili:packageDebug
+> Task :bilibili:createDebugApkListingFileRedirect
+> Task :bilibili:assembleDebug
+> Task :bilibili:collectReleaseDependencies
+> Task :bilibili:sdkReleaseDependencyData
+> Task :bilibili:writeReleaseAppMetadata
+> Task :bilibili:writeReleaseSigningConfigVersions
+> Task :bilibili:bundleDebugClassesToRuntimeJar
+> Task :bilibili:preDebugUnitTestBuild UP-TO-DATE
+> Task :bilibili:javaPreCompileDebugUnitTest
+> Task :bilibili:bundleDebugClassesToCompileJar
+> Task :bilibili:packageDebugUnitTestForUnitTest
+
+> Task :bilibili:compileDebugUnitTestJavaWithJavac
+Note: /home/runner/work/pureTV/pureTV/tv-apps/apps/bilibili/src/test/java/com/ecojust/bilitv/UiTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :bilibili:processDebugUnitTestJavaRes NO-SOURCE
+> Task :bilibili:preDebugAndroidTestBuild SKIPPED
+> Task :bilibili:generateDebugAndroidTestResValues
+> Task :bilibili:generateDebugUnitTestConfig
+> Task :bilibili:lintVitalAnalyzeRelease
+> Task :bilibili:minifyReleaseWithR8
+> Task :bilibili:testDebugUnitTest
+> Task :bilibili:generateDebugAndroidTestLintModel
+> Task :bilibili:generateDebugLintReportModel
+> Task :bilibili:generateDebugUnitTestLintModel
+> Task :bilibili:lintVitalReportRelease
+> Task :bilibili:lintVitalRelease
+> Task :bilibili:lintAnalyzeDebugAndroidTest
+> Task :bilibili:lintAnalyzeDebugUnitTest
+> Task :bilibili:compileReleaseArtProfile
+> Task :bilibili:shrinkReleaseRes
+> Task :bilibili:optimizeReleaseResources
+> Task :bilibili:packageRelease
+> Task :bilibili:createReleaseApkListingFileRedirect
+> Task :bilibili:assembleRelease
+
+> Task :bilibili:verifyReleaseSize
+Bili TV APK: 517737 bytes
+
+> Task :bilibili:lintAnalyzeDebug
+
+> Task :bilibili:lintReportDebug
+Wrote HTML report to file:///home/runner/work/pureTV/pureTV/tv-apps/apps/bilibili/build/reports/lint-results-debug.html
+
+> Task :bilibili:lintDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1795877004569.json
+
+BUILD SUCCESSFUL in 1m 16s
+91 actionable tasks: 91 executed

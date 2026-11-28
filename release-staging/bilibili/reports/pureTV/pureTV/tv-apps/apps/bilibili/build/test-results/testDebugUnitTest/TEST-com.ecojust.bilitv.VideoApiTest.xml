@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.bilitv.VideoApiTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T14:44:27" hostname="ip-10-0-142-242" time="0.41">
+  <properties/>
+  <testcase name="mediaAndCoversCannotBecomeArbitraryLocalRequests" classname="com.ecojust.bilitv.VideoApiTest" time="0.037"/>
+  <testcase name="previewAndUnsupportedCodecsAreExplicitFailures" classname="com.ecojust.bilitv.VideoApiTest" time="0.036"/>
+  <testcase name="dashSelectsAvcAndAacWithinRequestedQuality" classname="com.ecojust.bilitv.VideoApiTest" time="0.033"/>
+  <testcase name="detailPreservesEachPartAndDoesNotInventMissingCid" classname="com.ecojust.bilitv.VideoApiTest" time="0.162"/>
+  <testcase name="searchUsesRealVideoRowsAndFiltersExplicitAds" classname="com.ecojust.bilitv.VideoApiTest" time="0.034"/>
+  <testcase name="legitimateEmptySearchIsDifferentFromMalformedData" classname="com.ecojust.bilitv.VideoApiTest" time="0.062"/>
+  <testcase name="progressiveSegmentsStayOrderedAndKeepServiceQuality" classname="com.ecojust.bilitv.VideoApiTest" time="0.044"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
