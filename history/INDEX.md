@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-11-28-009](2026-11-28-009.md) | in_progress | 电视应用去除游戏并整理资源和参考目录 | 正在核对目录、来源及部署入口。 |
 | [2026-11-28-008](2026-11-28-008.md) | completed | 移除六款作者托管游戏并复核剩余游戏网页源码 | 50 款均有网页本体并通过断网启动，开发工程位于各自游戏目录。另记录每日挑战头像 404 及两款上游许可待确认。[下架](https://github.com/ecojust/pureTV/pull/110) · [复核](https://github.com/ecojust/pureTV/pull/111) |
 | [2026-11-28-007](2026-11-28-007.md) | completed | 线上游戏统一从 apps.b14f 下载并显示进度 | 源码版按清单下载本机运行，仓库 50 款可下载，6 款缺包。两款实测无外部请求，六款来源已说明，游戏下载实测显示进度。[PR #109](https://github.com/ecojust/pureTV/pull/109) · [PR #108](https://github.com/ecojust/pureTV/pull/108) |
 | [2026-11-28-006](2026-11-28-006.md) | completed | 本地网页游戏、手柄 MCP 与游戏卡片发布 | 0.8.4 和 0.9.0 已发布。五个 0.9.0 下载均已校验，正式 Linux 客户端实测 MCP 按键可驱动自制网页游戏。[下载](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0) · [验收](../desktop/docs/release-0.9.0-evidence/README.md) |
