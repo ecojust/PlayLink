@@ -60,13 +60,13 @@ Credentials are not sent to the desktop manager or an agent. Session cookies are
 ## Build and verification
 
 ```bash
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :hifini:testDebugUnitTest :hifini:lintDebug :hifini:verifyReleaseSize
 ```
 
-From the repository root, run `node --test resource/apps/hifini/src/test/js/login-autofill.test.mjs` to verify the actual autofill script's form and origin checks (Node.js 22).
+From the repository root, run `node --test tv-apps/apps/hifini/src/test/js/login-autofill.test.mjs` to verify the actual autofill script's form and origin checks (Node.js 22).
 
-Release outputs are under `resource/apps/hifini/build/outputs/apk/release/`; catalog APKs are signed separately with the pureTV certificate. Set `HIFINI_UI_CAPTURE_DIR` to export native Chinese and English previews. Parser tests use a sanitized search excerpt supplied by the user and synthetic boundary fixtures; see their [provenance](src/test/resources/hifini/README.md).
+Release outputs are under `tv-apps/apps/hifini/build/outputs/apk/release/`; catalog APKs are signed separately with the pureTV certificate. Set `HIFINI_UI_CAPTURE_DIR` to export native Chinese and English previews. Parser tests use a sanitized search excerpt supplied by the user and synthetic boundary fixtures; see their [provenance](src/test/resources/hifini/README.md).
 
 Production dependencies are jsoup for HTML parsing and ZXing Core for generating registration and audio URL QR codes locally; Android MediaPlayer handles audio. Release builds shrink code and resources and must remain below 5 MiB. Artwork has a 4 MiB memory cache and a 2 MiB per-download limit; queues are limited to 50 tracks. See [NOTICE.md](NOTICE.md) for licenses.
 

@@ -106,9 +106,9 @@ public class StoreDownloaderTest {
             fail("Invalid metadata must not contact a server");
             return null;
         }, directory -> Long.MAX_VALUE);
-        for (String path : new String[] {"resource/apps/../example.apk", "/" + PATH,
+        for (String path : new String[] {"media/../example.apk", "/" + PATH,
                 "https://evil.example/a.apk", PATH + "?foo=bar", PATH + "#fragment",
-                "resource/apps/example/%2e%2e.apk", "resource/apps/example/a..apk"}) {
+                "media/example/%2e%2e.apk", "media/example/a..apk"}) {
             expect(StoreDownloader.Reason.INVALID_ENTRY, () -> downloader.download(
                     catalog(REVISION), entry(APK, path), new Cancellation(), null));
         }

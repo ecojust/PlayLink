@@ -297,7 +297,7 @@ public class ApkInstallerTest {
 
     private static StoreEntry entry(int minSdk) throws Exception {
         return new StoreEntry("apps/fixture", "示例", "Fixture", "", "", "tools", PACKAGE, "2.0",
-                "resource/apps/fixture/fixture.apk", "", "", sha(APK), sha(CERTIFICATE.toByteArray()),
+                "media/fixture/fixture.apk", "", "", sha(APK), sha(CERTIFICATE.toByteArray()),
                 "0000000000000000000000000000000000000000", 2, APK.length, minSdk);
     }
 

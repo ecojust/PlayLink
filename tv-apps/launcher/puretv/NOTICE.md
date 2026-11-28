@@ -13,7 +13,7 @@ Outfit 字体按 SIL Open Font License 1.1 分发，完整许可见 [FONT-LICENS
 
 Public APK resources
 --------------------
-The current resource/ catalog distributes applications and launchers maintained by ecojust / 桔子桑. TV Bro and Jellyfin for Android TV APKs, corresponding source archives and standalone upstream screenshots have been removed from the current catalog.
+The current tv-apps/ catalog distributes applications and launchers maintained by ecojust / 桔子桑. TV Bro and Jellyfin for Android TV APKs, corresponding source archives and standalone upstream screenshots have been removed from the current catalog.
 
 Earlier repository revisions included unmodified official TV Bro releases by Fedir Tsapana under the upstream redistribution license, and Jellyfin for Android TV releases and corresponding source under the upstream GPL license. Their original authorship, signatures and license terms remain applicable to those historical copies; removing them from the current catalog does not relicense them.
 

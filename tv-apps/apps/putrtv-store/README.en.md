@@ -16,6 +16,8 @@ This is the actual Android UI rendered with a fixture catalog, not a physical TV
 
 A store built from the current source browses Media and Launchers at `https://apps.b14f.com/`. To deploy a web game, open its card under Games in the desktop manager and choose **Deploy to TV**. The published 0.1.3 APK linked above still includes the Games category.
 
+Store versions 0.1.0 through 0.1.2 refresh from the old GitHub directory. After the repository rename, they fall back to their last cached catalog or the snapshot bundled in the APK. If that catalog already lists 0.1.3, install the update from the store. Otherwise, use the desktop manager or a USB drive to install the 0.1.3 APK over the existing app. It uses the same signing certificate and refreshes directly from the independent market. [Download the 0.1.3 APK](putrtv-store-0.1.3.apk?raw=1) · [Catalogs and caching (Chinese)](docs/CATALOG.md)
+
 Each card shows the latest version by default. If several versions are available, select **Choose version** in the details to see up to five APKs. Search by name, file path or provider.
 
 Select an app to download it, then confirm installation in the TV's system installer. On Android 8 or later you may first need to allow putrtv Store to install unknown apps in system settings. TV manufacturers can impose additional restrictions. On return, the store checks the actual installed package before reporting success.

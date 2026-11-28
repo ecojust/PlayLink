@@ -149,7 +149,7 @@ public class InstalledAppsTest {
 
     private StoreEntry entry(long code, String name, int minSdk) {
         return new StoreEntry("apps/example", "示例", "Example", "", "", "tools", PACKAGE, name,
-                "resource/apps/example/example.apk", "", "", repeat('a', 64), certificate,
+                "media/example/example.apk", "", "", repeat('a', 64), certificate,
                 repeat('b', 40), code, 1, minSdk);
     }
 

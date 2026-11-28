@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE.md for upstream credits",
   "description": "紫色与电光青的回路桌面，不对称大卡片和清晰的霓虹焦点",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/circuit",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/circuit",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "6b564f6b7afef471fe69f14bd9913a8458d177bbf808c40a0fa9269a9ad89ff9",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",

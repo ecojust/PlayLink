@@ -59,12 +59,12 @@
 ## 构建
 
 ```bash
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :shortvideo:assembleDebug
 ./gradlew :shortvideo:verifyReleaseSize :shortvideo:lintDebug :shortvideo:testDebugUnitTest
 ```
 
-Debug 输出 `resource/apps/shortvideo/build/outputs/apk/debug/shortvideo-debug.apk`。未配置签名时 Release 输出 `shortvideo-release-unsigned.apk`；正式签名与目录内 APK 更新见[资源维护说明](../../../reference/docs/resource-maintenance.md)。测试依赖不打入 APK，设计图和文档也不打入 APK。
+Debug 输出 `tv-apps/apps/shortvideo/build/outputs/apk/debug/shortvideo-debug.apk`。未配置签名时 Release 输出 `shortvideo-release-unsigned.apk`；正式签名与目录内 APK 更新见[资源维护说明](../../../reference/docs/resource-maintenance.md)。测试依赖不打入 APK，设计图和文档也不打入 APK。
 
 ```bash
 adb install -r apps/shortvideo/build/outputs/apk/release/shortvideo-release.apk

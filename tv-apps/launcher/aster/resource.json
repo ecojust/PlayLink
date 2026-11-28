@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE.md for upstream credits",
   "description": "星轨与轨道构成的深蓝空间桌面，悬浮双排应用与左侧大时钟",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/aster",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/aster",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "b95c42c8ebff336c517fafc2e6969c7d5ca04c8652baa59798a33d249507062c",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",

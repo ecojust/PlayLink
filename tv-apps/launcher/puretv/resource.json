@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE for upstream credits",
   "description": "支持 layout.json 画布编辑的 Android TV 启动器",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/puretv",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/puretv",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "ef0e1ec6614b434fec89a60e60362a9398741b21eea65e037d719ef35bd2267d",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",

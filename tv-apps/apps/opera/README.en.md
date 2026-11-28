@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Original SVG icon](logo.svg) · [Source](src/main/) · [Public sources](docs/research/SOURCES.md)
 
-**[Download Opera TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/pureTV/master/resource/apps/opera/opera-0.1.0.apk)** · 54,011 bytes (~53 KiB) · Android 4.4+ · [Checksums](SHA256SUMS.txt) · [Validation](docs/VALIDATION.md)
+**[Download Opera TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/pureTV/master/tv-apps/apps/opera/opera-0.1.0.apk)** · 54,011 bytes (~53 KiB) · Android 4.4+ · [Checksums](SHA256SUMS.txt) · [Validation](docs/VALIDATION.md)
 
 ![Native Opera TV interface with preview fixture content](docs/previews/opera-tv.en.png)
 
@@ -26,7 +26,7 @@ Version 0.1.0 is a release-signed preview. All 73 tests passed locally and in CI
 
 The preview above uses Robolectric native graphics and fixture content. The [actual public-playback screenshot](docs/validation/ci-42825506718/runtime/06-public-paused.png) and [raw runtime report](docs/validation/ci-42825506718/runtime/report.json) are recorded separately.
 
-Build from `resource/launcher/puretv` with JDK17, SDK35 and BuildTools34.0.0:
+Build from `tv-apps/launcher/puretv` with JDK17, SDK35 and BuildTools34.0.0:
 
 ```sh
 ./gradlew :opera:assembleDebug :opera:verifyReleaseSize :opera:testDebugUnitTest :opera:lintDebug

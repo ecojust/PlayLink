@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE.md for upstream credits",
   "description": "柔和梦境与错落漂浮应用岛，清透粉彩风格",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/drift",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/drift",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "8ef90c24325c3154e27f1d675a629aa52866811be20f1ca8bca4b6e3f0098a79",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",

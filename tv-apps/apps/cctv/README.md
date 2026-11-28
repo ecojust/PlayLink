@@ -62,13 +62,13 @@ https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv4k_1/index.m3
 从仓库根目录执行脚本测试，再进入共享 Android 工程：
 
 ```bash
-cd resource/apps/cctv
+cd tv-apps/apps/cctv
 node --test src/test/js/player-focus.test.mjs
 cd ../../launcher/puretv
 ./gradlew :cctv:assembleDebug :cctv:testDebugUnitTest :cctv:lintDebug
 ./gradlew :cctv:verifyReleaseSize
 ```
 
-APK 输出在 `resource/apps/cctv/build/outputs/apk/`。Release 开启代码和资源压缩，体积上限为 5 MiB；正式资源 APK 使用 pureTV 发布证书单独签名。
+APK 输出在 `tv-apps/apps/cctv/build/outputs/apk/`。Release 开启代码和资源压缩，体积上限为 5 MiB；正式资源 APK 使用 pureTV 发布证书单独签名。
 
 设置 `CCTV_UI_CAPTURE_DIR` 后运行 `:cctv:testDebugUnitTest`，可导出 `cctv-live.png` 与 `cctv-live.en.png` 中英文原生页面预览。正式更新使用 Android CI 的资源暂存流程，再运行 `tools/prepare-app-resources.py --app cctv`；完整步骤见[资源维护说明](../../../reference/docs/resource-maintenance.md)。

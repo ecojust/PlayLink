@@ -1,13 +1,13 @@
 # BiliTV 构建与签名
 
-构建根目录为 `resource/launcher/puretv`，应用模块为 `:bilibili`。使用仓库 Gradle Wrapper、JDK 17、Android SDK 35 与 Build Tools 34.0.0：
+构建根目录为 `tv-apps/launcher/puretv`，应用模块为 `:bilibili`。使用仓库 Gradle Wrapper、JDK 17、Android SDK 35 与 Build Tools 34.0.0：
 
 ```bash
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew --no-daemon :bilibili:assembleDebug :bilibili:verifyReleaseSize :bilibili:testDebugUnitTest :bilibili:lintDebug
 ```
 
-调试包位于 `resource/apps/bilibili/build/outputs/apk/debug/`，未签名 release 位于同目录的 `release/`。Release 使用 R8 和资源压缩，构建检查要求小于 10,000,000 字节；本地 release 构建不读取发布密钥。
+调试包位于 `tv-apps/apps/bilibili/build/outputs/apk/debug/`，未签名 release 位于同目录的 `release/`。Release 使用 R8 和资源压缩，构建检查要求小于 10,000,000 字节；本地 release 构建不读取发布密钥。
 
 最低系统为 Android 4.4 / API 19。Java 使用 JDK 17 编译，D8 负责语言特性转换；生产代码仍需使用 API 19 可用的运行时方法或显式版本分支。测试独立使用 Robolectric 4.11.1，因为 4.14.1 已不提供 API 19。具体测试系统由各测试的 `@Config` 指定；原生截图使用 API 28。
 

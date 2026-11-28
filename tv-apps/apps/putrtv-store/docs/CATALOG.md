@@ -16,11 +16,15 @@ python3 tools/freeze-tv-market.py --build-tools /path/to/android-sdk/build-tools
 
 ## 旧版商城升级
 
-电视商城 0.1.0 至 0.1.2 使用 GitHub 上的兼容目录获取商城升级。发布新版签名 APK 后，维护者同步更新这些旧入口。
+已发布的 0.1.0 和 0.1.1 从 GitHub 的 `master` 解析当前提交，并在该提交下读取 `resource/tv-store-catalog.json`。0.1.2 读取同一提交的 `resource/tv-store-catalog-v2.json`。这些地址已写入对应版本的 APK。仓库目录改名后，在线刷新失败时会先使用上次成功缓存的目录；没有缓存时使用 APK 内置的快照。旧目录中的 APK 和封面使用该目录记录的历史提交。
+
+如果旧目录已经列出 0.1.3，可直接在旧商城更新。否则可通过电脑管理器或 U 盘安装[已签名的商城 0.1.3](../putrtv-store-0.1.3.apk?raw=1)覆盖旧版。0.1.3 和当前源码从 `apps.b14f.com` 刷新。
+
+仓库中的两份目录现位于 `tv-apps/`。生成和检查这两份文件可运行：
 
 ```bash
 python3 tools/update-tv-store-catalog.py --build-tools /path/to/android-sdk/build-tools/34.0.0
 python3 -m unittest discover -s tools -p test_tv_store_catalog.py
 ```
 
-[0.1.0 与 0.1.1 兼容目录](../../../tv-store-catalog.json) · [0.1.2 兼容目录](../../../tv-store-catalog-v2.json)
+[第一版目录格式](../../../tv-store-catalog.json) · [第二版目录格式](../../../tv-store-catalog-v2.json)

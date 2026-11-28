@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE.md for upstream credits",
   "description": "黑白编辑式桌面，留白、时钟与非对称应用排布",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/mono",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/mono",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "088a5c25eaf724c9e19a0ace9a4ced62fd46b90afa613cc33acfc9ea260ada01",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",

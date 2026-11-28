@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [原创 SVG 图标](logo.svg) · [源码](src/main/) · [公开内容来源](docs/research/SOURCES.md)
 
-**[下载梨园 TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/pureTV/master/resource/apps/opera/opera-0.1.0.apk)** · 54,011 字节（约53 KiB） · Android 4.4+ · [校验清单](SHA256SUMS.txt) · [验证记录](docs/VALIDATION.md)
+**[下载梨园 TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/pureTV/master/tv-apps/apps/opera/opera-0.1.0.apk)** · 54,011 字节（约53 KiB） · Android 4.4+ · [校验清单](SHA256SUMS.txt) · [验证记录](docs/VALIDATION.md)
 
 ![梨园 TV 原生界面，节目为预览测试数据](thumb.png)
 
@@ -51,7 +51,7 @@ https://example.com/my-opera.mp4
 沿用仓库JDK17、SDK35、BuildTools34.0.0和Gradle Wrapper：
 
 ```sh
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :opera:assembleDebug :opera:verifyReleaseSize :opera:testDebugUnitTest :opera:lintDebug
 ```
 

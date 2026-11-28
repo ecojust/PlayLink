@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE.md for upstream credits",
   "description": "北欧日光风格，暖白留白与不对称应用排版",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/sol",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/sol",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "73ad32613f4af9c314f4bead6391490d6af4fe91d880b1fd4570b38826bbae16",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",

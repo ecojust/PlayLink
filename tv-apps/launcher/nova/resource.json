@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE.md for upstream credits",
   "description": "Apple TV 风格的深色桌面，支持 layout.json v5 自定义布局",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/nova",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/nova",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "9789f1251420db848ceae9f289b5ccd69aae14ed2724d500dbb916ac919eb8e1",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",

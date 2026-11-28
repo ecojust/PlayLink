@@ -1,15 +1,15 @@
 # putrtv商城 构建与签名
 
-独立 Android TV 模块 `:putrtv-store` 的包名是 `com.ecojust.putrtvstore`，当前源码版本为 0.1.3（versionCode 4）。构建根目录为 `resource/launcher/puretv`，使用已有 Gradle Wrapper、JDK 17、Android SDK 35 与 Build Tools 34.0.0。
+独立 Android TV 模块 `:putrtv-store` 的包名是 `com.ecojust.putrtvstore`，当前源码版本为 0.1.3（versionCode 4）。构建根目录为 `tv-apps/launcher/puretv`，使用已有 Gradle Wrapper、JDK 17、Android SDK 35 与 Build Tools 34.0.0。
 
 当前构建只读取 `apps.b14f.com` 的影音和启动器目录，已发布的 0.1.3 另含游戏分类。当前源码的内置离线快照仅收录影音和启动器，维护命令见[目录来源](CATALOG.md)。0.1.2 及更早版本通过 GitHub 兼容目录获取商城升级。
 
 ```bash
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew --no-daemon --continue :putrtv-store:assembleDebug :putrtv-store:verifyReleaseSize :putrtv-store:testDebugUnitTest :putrtv-store:lintDebug
 ```
 
-调试包位于 `resource/apps/putrtv-store/build/outputs/apk/debug/`，未签名release包位于同目录的 `release/`。Release使用R8及资源压缩，并要求APK严格小于10,000,000字节。本地构建不读取发布密钥。
+调试包位于 `tv-apps/apps/putrtv-store/build/outputs/apk/debug/`，未签名release包位于同目录的 `release/`。Release使用R8及资源压缩，并要求APK严格小于10,000,000字节。本地构建不读取发布密钥。
 
 最低Android4.4／API19，target SDK29；基础主题使用Holo，API21起使用Material。图标和banner由旧系统可绘制的shape/layer-list组成，没有仅API21支持的矢量图依赖。应用采用平台原生API，未引入运行时第三方库；测试使用JUnit4.13.2及Robolectric4.11.1，后者保留API19支持。
 
@@ -67,7 +67,7 @@ git archive origin/build-assets/putrtv-store-RUN_ID release-staging/putrtv-store
 
 [Launcher store integration build](../../../../.github/workflows/launcher-store-integration.yml)仅响应`feat/putrtv-store`／`master`中的启动器、证书、目录校验器和本流程修改，以及相关PR／手动dispatch。十款启动器分别在自己的构建根目录并行执行`:app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:lintDebug`，不会构建游戏或电脑端管理器。
 
-十个`app/build.gradle`通过`sourceSets`纳入`resource/launcher/shared/src/main/java`与`shared/src/test/java`，公共入口使用`com.ecojust.launcher.shared`包。各启动器仍使用Android8／API26以上及Robolectric4.14.1；这与商城自身的Android4.4／API19最低要求不同。共享确认页的原生测试按`ADD_TO_HOME_CAPTURE_DIR`输出`add-to-home.png`，与已有中英文主页／应用页的四张图一起作为构建必需产物。
+十个`app/build.gradle`通过`sourceSets`纳入`tv-apps/launcher/shared/src/main/java`与`shared/src/test/java`，公共入口使用`com.ecojust.launcher.shared`包。各启动器仍使用Android8／API26以上及Robolectric4.14.1；这与商城自身的Android4.4／API19最低要求不同。共享确认页的原生测试按`ADD_TO_HOME_CAPTURE_DIR`输出`add-to-home.png`，与已有中英文主页／应用页的四张图一起作为构建必需产物。
 
 当前构建版本为pureTV0.5.2／code16、NovaTV0.5.1／code5，另外八款0.5.1／code4。签名仍使用上面的固定证书，所有版本均已高于历史证书切换点。十款的构建、测试、lint及截图全部通过后才集中签名；PR只构建验证，不读取签名凭据。成功产物位于`launcher-store-release`artifact，每款一个子目录，包含APK、`metadata.json`、`SHA256SUMS.txt`和`previews/`。
 

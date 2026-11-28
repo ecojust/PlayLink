@@ -60,13 +60,13 @@
 ## 构建与验证
 
 ```bash
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :hifini:testDebugUnitTest :hifini:lintDebug :hifini:verifyReleaseSize
 ```
 
-在仓库根目录运行 `node --test resource/apps/hifini/src/test/js/login-autofill.test.mjs` 可验证实际自动填充脚本的表单及域名检查（Node.js 22）。
+在仓库根目录运行 `node --test tv-apps/apps/hifini/src/test/js/login-autofill.test.mjs` 可验证实际自动填充脚本的表单及域名检查（Node.js 22）。
 
-Release 构建产物位于 `resource/apps/hifini/build/outputs/apk/release/`，发布资源使用 pureTV 证书另行签名。设置 `HIFINI_UI_CAPTURE_DIR` 可从原生 UI 测试导出中英文截图。解析测试使用用户提供的脱敏搜索片段及合成边界样本，来源说明见 [测试样本说明](src/test/resources/hifini/README.md)。
+Release 构建产物位于 `tv-apps/apps/hifini/build/outputs/apk/release/`，发布资源使用 pureTV 证书另行签名。设置 `HIFINI_UI_CAPTURE_DIR` 可从原生 UI 测试导出中英文截图。解析测试使用用户提供的脱敏搜索片段及合成边界样本，来源说明见 [测试样本说明](src/test/resources/hifini/README.md)。
 
 生产依赖为 jsoup（解析 HTML）与 ZXing Core（本机生成注册及音频地址二维码）；音频交给 Android MediaPlayer。Release 开启代码和资源压缩，大小上限 5 MiB。封面缓存上限 4 MiB，单次图片下载上限 2 MiB；歌曲列表最多 50 首。第三方许可见 [NOTICE.md](NOTICE.md)。
 

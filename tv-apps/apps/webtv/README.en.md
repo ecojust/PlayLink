@@ -31,7 +31,7 @@ WebTV is a native live-channel player for Android TV 8.0 or later; package: `com
 From the repository root:
 
 ```sh
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :webtv:assembleDebug :webtv:testDebugUnitTest :webtv:lintDebug :webtv:verifyReleaseSize
 ```
 

@@ -20,7 +20,7 @@
   "license": "MIT; see NOTICE.md for upstream credits",
   "description": "像素游戏地图桌面，霓虹色块与原创 8-bit 图标",
   "upstream": "https://github.com/ecojust/pureTV",
-  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/resource/launcher/pixel",
+  "upstreamRelease": "https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/pixel",
   "sourceArchive": "source.tar.gz",
   "sourceArchiveSha256": "87a716e739b388bc55001ec70de14e2a284f05915fb6ab3f1dea1ace4fe9c37f",
   "sourceCommit": "8f8024400673c7afdeea8b64cccb03da579c1d75",
