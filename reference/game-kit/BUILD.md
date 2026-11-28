@@ -1,6 +1,6 @@
 # Shared APK host and signing
 
-Every game has its own `joystick-games/<slug>/game.json` and `src/main/assets/`.
+Every game has its own `reference/joystick-games/<slug>/game.json` and `src/main/assets/`.
 The shared Java package is `com.ecojust.gamekit`; `packageName` in each game's
 metadata is the independent installed Android application ID.
 
@@ -16,7 +16,7 @@ bridge origin. The phone can load only its controller files and public config.
 
 ```sh
 python3 reference/game-kit/build.py \
-  --game joystick-games/neon-rush \
+  --game reference/joystick-games/neon-rush \
   --output /workspace/scratch/hundred-games/neon-rush/build
 ```
 
@@ -70,8 +70,10 @@ branch, the exact `source_sha`, and `slug`. This file-writing helper neither
 commits nor pushes nor dispatches anything.
 
 The workflow's `sign` job runs once (20-minute cap) with only `contents: read`.
-It checks out the signing tools at the
-workflow commit and the game at the requested exact SHA. The pinned builder
+It checks out the signing tools at the workflow commit and the game at the
+requested source SHA. Signing and export use the game's directory at that SHA,
+including the older `joystick-games/<slug>` and `resource/apps/<slug>` layouts.
+The pinned builder
 compiles the source's Java/resources/assets without executing source Python,
 Gradle or shell scripts. The request's package, version, digest, size and exact
 asset bytes are checked. The workflow **always signs the fresh CI build**, never

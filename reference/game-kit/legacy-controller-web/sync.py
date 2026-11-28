@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
 base=Path(__file__).resolve().parent
-games=base.parents[2]/'joystick-games'
+games=base.parents[1]/'joystick-games'
 slugs='alien-shooter used-car-racing super-mario tetris jewel jackal tank'.split()
 source=(base/'puretv-controller.js').read_bytes()
 targets=[('Game Kit web',base.parent/'web/puretv-controller.js')]+[(slug,games/slug/'src/main/assets/puretv-controller.js') for slug in slugs]

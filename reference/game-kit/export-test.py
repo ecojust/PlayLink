@@ -99,17 +99,18 @@ class FetchApi:
             return {'repository': {'full_name': 'ecojust/pureTV'}, 'head_repository': {'full_name': 'ecojust/pureTV'},
                     'head_sha': WORKFLOW, 'path': '.github/workflows/sign-game-kit.yml', 'event': 'workflow_dispatch',
                     'status': 'completed', 'conclusion': 'success'}
-        if path == 'contents/joystick-games/' + SLUG + '/game.json?ref=' + SOURCE:
+        if path == 'contents/' + self.fixture.game_dir + '/game.json?ref=' + SOURCE:
             return {**self.metadata, 'type': 'file'}
         raise AssertionError('Unexpected read-only API path')
 
 
 class Fixture:
-    def __init__(self, root, kit_dir='reference/game-kit'):
+    def __init__(self, root, kit_dir='reference/game-kit', games_dir='reference/joystick-games'):
         self.root = root
         self.source, self.artifact = root / 'source', root / 'artifact'
         kit = self.source / kit_dir
-        game = self.source / 'joystick-games' / SLUG
+        self.game_dir = games_dir + '/' + SLUG
+        game = self.source / self.game_dir
         for path in (kit / 'web', kit / 'android/src/main/java', kit / 'android/src/main/res/raw', game / 'src/main/assets', self.artifact):
             path.mkdir(parents=True)
         self.metadata_raw = (json.dumps({'id': SLUG, 'name': '测试', 'nameEn': 'Protocol fixture',
@@ -135,7 +136,7 @@ class Fixture:
         native = {path.relative_to(self.source).as_posix(): exporter.digest(path.read_bytes())
                   for path in (kit / 'android/src/main').rglob('*') if path.is_file()}
         native[(game / 'icon.xml').relative_to(self.source).as_posix()] = exporter.digest((game / 'icon.xml').read_bytes())
-        self.receipt = {'schema': 1, 'slug': SLUG, 'gameDir': 'joystick-games/' + SLUG, 'sourceSha': SOURCE, 'signerCommit': WORKFLOW, 'workflowRun': RUN,
+        self.receipt = {'schema': 1, 'slug': SLUG, 'gameDir': self.game_dir, 'sourceSha': SOURCE, 'signerCommit': WORKFLOW, 'workflowRun': RUN,
             'file': APK, 'packageName': 'com.ecojust.protocolfixture', 'version': '0.1.0', 'versionCode': 1,
             'bytes': len(self.raw), 'sha256': exporter.digest(self.raw), 'certificateSha256': PIN,
             'signatureVerified': True, 'sourceAssetsMatchApk': True, 'checkedAssets': len(assets),
@@ -192,9 +193,16 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(commit['parents'], [])
         self.assertEqual(sum(method == 'POST' and path == 'git/refs' for method, path, _ in api.calls), 1)
 
-    def test_export_from_a_revision_before_the_game_kit_move(self):
-        self.fixture = Fixture(self.fixture.root / 'legacy', 'resource/game-kit')
-        self.assertEqual(self.verify()['sourceSha'], SOURCE)
+    def test_export_and_fetch_from_older_source_layouts(self):
+        root = self.fixture.root
+        for index, (kit_dir, games_dir) in enumerate((
+                ('reference/game-kit', 'joystick-games'),
+                ('resource/game-kit', 'joystick-games'),
+                ('resource/game-kit', 'resource/apps'))):
+            with self.subTest(kit=kit_dir, games=games_dir):
+                self.fixture = Fixture(root / str(index), kit_dir, games_dir)
+                self.assertEqual(self.verify()['sourceSha'], SOURCE)
+                self.assertTrue(self.fetch()['summary']['sourceIdentityVerified'])
 
     def test_existing_ref_prevents_all_writes(self):
         api = ExportApi(existing=True)
@@ -234,7 +242,7 @@ class ProtocolTests(unittest.TestCase):
     def test_missing_asset_or_native_icon_hash_is_rejected(self):
         for field in ('assetsSha256', 'nativeSourceSha256'):
             receipt = copy.deepcopy(self.fixture.receipt)
-            removed = 'game.js' if field == 'assetsSha256' else 'joystick-games/' + SLUG + '/icon.xml'
+            removed = 'game.js' if field == 'assetsSha256' else self.fixture.game_dir + '/icon.xml'
             receipt[field].pop(removed)
             (self.fixture.artifact / 'signing-receipt.json').write_text(json.dumps(receipt))
             with self.subTest(field=field), self.assertRaises(ValueError): self.verify()

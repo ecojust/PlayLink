@@ -1,12 +1,14 @@
 // AGP's Java compilation does not honor AndroidSourceDirectorySet include filters.
 // Give it a generated directory containing the shared controller and language sources.
+def referenceRoot = projectDir.parentFile.parentFile
+def repoRoot = referenceRoot.parentFile
 def controllerOutput = layout.buildDirectory.dir('generated/sources/puretv-controller')
 def prepareController = tasks.register('preparePuretvControllerSources', Sync) {
-    from(file('../../reference/game-kit/android/src/main/java')) {
+    from(new File(referenceRoot, 'game-kit/android/src/main/java')) {
         include 'com/ecojust/gamekit/WifiControllerServer.java'
         include 'com/ecojust/gamekit/WifiControllerDiscovery.java'
     }
-    from(file('../../reference/game-kit/legacy-controller-native/src/main/java')) {
+    from(new File(referenceRoot, 'game-kit/legacy-controller-native/src/main/java')) {
         include 'com/ecojust/controller/LegacyWifiController.java'
         include 'com/ecojust/controller/GameLanguage.java'
     }
@@ -20,11 +22,10 @@ tasks.configureEach {
 }
 
 // Generate the two images that the Android launcher and Android TV display.
-def repoRoot = projectDir.parentFile.parentFile
 def iconTool = new File(repoRoot, 'tools/game_icons.py')
 def captureMap = new File(repoRoot, 'tools/game-icon-sources.json')
 def crops = new File(repoRoot, 'tools/game-icon-crops.json')
-def gamePath = 'joystick-games/' + projectDir.name
+def gamePath = 'reference/joystick-games/' + projectDir.name
 def capture = new groovy.json.JsonSlurper().parse(captureMap)[gamePath] ?: gamePath + '/thumb.png'
 def generatedArt = layout.buildDirectory.dir('generated/res/gameplay')
 def launcherArt = tasks.register('generateGameplayLauncherArt') {

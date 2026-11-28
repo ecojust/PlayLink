@@ -42,7 +42,7 @@ def single_game_inputs(game_id, source, assets, work):
     values.write(strings, encoding="utf-8")
     number = game["number"]
     start = (number - 1) // 500 * 500 + 1
-    preview = REPO / "joystick-games/catalog/previews" / f"{start:04}-{start + 499:04}" / f"{number:04}.webp"
+    preview = APP.parent / "joystick-games/catalog/previews" / f"{start:04}-{start + 499:04}" / f"{number:04}.webp"
     drawables = resources / "drawable-nodpi"
     drawables.mkdir()
     with Image.open(preview) as original:

@@ -30,7 +30,7 @@ try{
   const dir=path.join(output,slug);await mkdir(dir);const assets=path.join(dir,'assets');
   if(args.macos){
    const temporary=await mkdtemp(path.join(os.tmpdir(),'neon-client-ui-'));
-   execFileSync('python3',[path.join(repo,'joystick-games/neon-rush/macos/tools/prepare-web.py'),'--output',path.join(temporary,'assets')],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
+   execFileSync('python3',[path.join(repo,'reference/joystick-games/neon-rush/macos/tools/prepare-web.py'),'--output',path.join(temporary,'assets')],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
    await cp(path.join(temporary,'assets'),assets,{recursive:true});await copyFile(path.join(temporary,'web-assets.json'),path.join(dir,'mac-web-assets.json'));
   }else execFileSync('python3',[path.join(repo,'tools/readme-controller-qa/prepare-assets.py'),'--slug',slug,'--output',assets],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
   const manifest=await sourceHashes(assets);await writeFile(path.join(dir,'assets-manifest.json'),JSON.stringify(manifest,null,2)+'\n');const server=await serveAssets(assets);

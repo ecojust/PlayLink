@@ -12,7 +12,7 @@ const {chromium}=createRequire(process.env.PURETV_PACKAGE||path.join(repo,'deskt
 const games={'alien-shooter':'AlienShooterHost','used-car-racing':'UsedCarHost'};
 await mkdir(out,{recursive:true});await copyFile(fileURLToPath(import.meta.url),path.join(out,'executed-layout-3d.mjs'));
 const report={status:'running',method:'Actual final bundled pages, synthetic Android information and clearly TEST-labelled QR graphic; no game-state or clock writes.',physicalTvTested:false,cases:[],hashes:{}};
-const server=http.createServer(async(req,res)=>{try{const [slug,...parts]=new URL(req.url,'http://localhost').pathname.slice(1).split('/');if(!games[slug]||parts.includes('..'))throw Error();const rel=parts.join('/')||'tv.html';res.setHeader('Content-Type',rel.endsWith('.js')?'text/javascript':rel.endsWith('.css')?'text/css':rel.endsWith('.png')?'image/png':rel.endsWith('.jpg')?'image/jpeg':'text/html');res.end(await readFile(path.join(repo,'joystick-games',slug,'src/main/assets',rel)));}catch{res.writeHead(404).end();}});
+const server=http.createServer(async(req,res)=>{try{const [slug,...parts]=new URL(req.url,'http://localhost').pathname.slice(1).split('/');if(!games[slug]||parts.includes('..'))throw Error();const rel=parts.join('/')||'tv.html';res.setHeader('Content-Type',rel.endsWith('.js')?'text/javascript':rel.endsWith('.css')?'text/css':rel.endsWith('.png')?'image/png':rel.endsWith('.jpg')?'image/jpeg':'text/html');res.end(await readFile(path.join(repo,'reference/joystick-games',slug,'src/main/assets',rel)));}catch{res.writeHead(404).end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
@@ -38,7 +38,7 @@ for(const [slug,host] of Object.entries(games).filter(([slug])=>!process.env.GAM
  assert.deepEqual(errors,[]);
  }catch(error){report.failure={game:slug,language,error:error.stack,state:await page.evaluate(()=>({info:window.__info,status:document.querySelector('#puretv-status').textContent,visible:document.visibilityState})).catch(()=>null),pageErrors:errors};await page.screenshot({path:path.join(out,slug+'-'+language+'-failure.png')}).catch(()=>{});throw error;}finally{await context.close();}
  }
- for(const name of ['puretv-controller.js',slug==='used-car-racing'?'game.js':'runtime.js','tv.html','tv.css']){const rel=`joystick-games/${slug}/src/main/assets/${name}`;report.hashes[rel]=createHash('sha256').update(await readFile(path.join(repo,rel))).digest('hex');}
+ for(const name of ['puretv-controller.js',slug==='used-car-racing'?'game.js':'runtime.js','tv.html','tv.css']){const rel=`reference/joystick-games/${slug}/src/main/assets/${name}`;report.hashes[rel]=createHash('sha256').update(await readFile(path.join(repo,rel))).digest('hex');}
  console.log('PASS '+slug+' layouts and live status');
 }
 report.status='passed';
