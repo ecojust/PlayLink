@@ -97,7 +97,7 @@ python3 -m http.server 8080 --directory /tmp/neon-rush-web
 
 打开 `http://127.0.0.1:8080/tv.html` 查看实际宿主页面。浏览器预览和实体电视测试分别记录；软件渲染速度、录屏帧率不能当作设备帧率。历史 Android 0.1.2 的验证范围见[20款游戏接入记录](../../docs/readme-controller-support/README.md)。Android 0.1.2 的规则模型与已交付 macOS 0.1.3 的修正模型一致，按精确哈希复用其规则与方向回归依据；独立方向和三赛道记录见 [Mac 验证记录](macos/docs/verification-0.1.3/README.md)。[Android 0.1.1 验证](docs/releases/0.1.1/verification.json)及其复用的 0.1.0 规则检查、三赛道录像仅作历史基线，不作为 Android 0.1.2 转向修复的证据。原始报告见 [docs/README.md](docs/README.md)。尚未在实体电视、手机或 ESP32 上测试。
 
-Android 构建和固定证书签名沿用 [Game Kit 构建说明](../../resource/game-kit/BUILD.md)。本地 builder 只生成未签名包；只有源码、资产、签名和验证证据核对完成的 APK 才作为发布包。
+Android 构建和固定证书签名沿用 [Game Kit 构建说明](../../reference/game-kit/BUILD.md)。本地 builder 只生成未签名包；只有源码、资产、签名和验证证据核对完成的 APK 才作为发布包。
 
 <!-- controller-client-status-history:start -->
 <details>

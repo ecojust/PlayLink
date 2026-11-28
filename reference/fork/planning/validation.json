@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "source": {
+    "repository": "https://github.com/youhunwl/TVAPP",
+    "commit": "08ec332c0a25e9ae97fb73d3b3e40784dab65fc3",
+    "thresholdBytes": 10000000,
+    "selection": "bytes > thresholdBytes",
+    "treeSha256": "3ac37cac9752ae2b117f6335aaa1430a8e637d16a0a24e1a0733fc8210e3b508",
+    "notesSha256": "a4e8ded189f3c809981a8ffda9bbcd6ae09ba23e9a0e58391cf67f614df8302e"
+  },
+  "statistics": {
+    "upstreamApkPaths": 228,
+    "importedApkPaths": 28,
+    "oversizedApkPaths": 205,
+    "importedSmallApkPaths": 23,
+    "importedOversizedApkPaths": 5,
+    "uncollectedOversizedApkPaths": 200,
+    "uniqueOversizedBlobs": 199,
+    "duplicatePathSurplus": 6,
+    "referenceFamilies": 84,
+    "totalBytesIncludingDuplicatePaths": 8711445311,
+    "exactlyAtThresholdPaths": [],
+    "categories": [
+      {
+        "id": "media",
+        "name": "影音",
+        "families": 68,
+        "apkPaths": 179
+      },
+      {
+        "id": "game",
+        "name": "游戏",
+        "families": 3,
+        "apkPaths": 3
+      },
+      {
+        "id": "education",
+        "name": "教育",
+        "families": 5,
+        "apkPaths": 8
+      },
+      {
+        "id": "tools",
+        "name": "工具",
+        "families": 5,
+        "apkPaths": 9
+      },
+      {
+        "id": "fitness",
+        "name": "健身",
+        "families": 3,
+        "apkPaths": 6
+      }
+    ]
+  },
+  "exactCoverage": true,
+  "noImportedSmallApksIncluded": true,
+  "eachPathAssignedOnce": true,
+  "validReadmeEvidenceLines": true,
+  "largeApksDownloaded": true,
+  "physicalTvTested": false,
+  "outputs": {
+    "reference/fork/OVERSIZED.md": "392e2106dace418b59bce411c517c76cbd15b39663247a1e1360804bfdc8a9f3",
+    "reference/fork/planning/replication-notes.md": "032264fb9142e87f8e6fb94ac9e090a4c12b63a7e52a4f831c3dd18c1dc2c30a",
+    "reference/fork/planning/oversized-apks.md": "355460746a80aba97d668eecafdd5dc37e184a6b431adf7cb44c2f474bf9afee",
+    "reference/fork/planning/oversized.json": "2918425568fb7e36c6b2059775242254a8d65bc37918782bdbe5d49eb4e2daaf",
+    "reference/fork/planning/oversized.csv": "8c2bf30875e4153745b5a3a5a44abcab93087b380e68b3e0f4163f2e724bebdb"
+  }
+}

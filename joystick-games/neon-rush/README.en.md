@@ -99,7 +99,7 @@ python3 -m http.server 8080 --directory /tmp/neon-rush-web
 
 Open `http://127.0.0.1:8080/tv.html`. Browser results and physical TV tests are reported separately. Software-renderer speed and recording frame rate are not device performance measurements. See the [historical rollout record](../../docs/readme-controller-support/README.md) for the previous controller-input release. The Android 0.1.2 rule model is byte-identical to the corrected model delivered in macOS 0.1.3; its rule and direction evidence is reused by exact hash. See the [Mac direction and three-track checks](macos/docs/verification-0.1.3/README.md). [Android 0.1.1 verification](docs/releases/0.1.1/verification.json), its reused 0.1.0 rule checks, and its three-track videos remain historical evidence; they do not validate the steering fix introduced in Android 0.1.2. The [evidence index](docs/README.md) retains the original records. Physical TVs, phones and ESP32 devices have not been tested.
 
-Android builds and the existing release certificate follow the [Game Kit build instructions](../../resource/game-kit/BUILD.md). Local builds are unsigned; source, payload, signature, and evidence must match before an APK is published.
+Android builds and the existing release certificate follow the [Game Kit build instructions](../../reference/game-kit/BUILD.md). Local builds are unsigned; source, payload, signature, and evidence must match before an APK is published.
 
 <!-- controller-client-status-history:start -->
 <details>

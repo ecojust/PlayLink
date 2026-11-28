@@ -55,10 +55,10 @@ Mac的ARM原生、默认端口被占用、Rosetta三种图形模式各通过11�
 
 ## 可复查记录
 
-- [共享组件和协议核对](../../resource/game-kit/docs/controller-client-status/component/)；[Mac 只读诊断预检](../../resource/game-kit/docs/controller-client-status/mac-diagnostics/)。
-- [9 款 GameKit 布局](../../resource/game-kit/docs/controller-client-status/gamekit/README.md)：18/18，Mac 展示 2/2，原输入回归 16/16。
+- [共享组件和协议核对](../../reference/game-kit/docs/controller-client-status/component/)；[Mac 只读诊断预检](../../reference/game-kit/docs/controller-client-status/mac-diagnostics/)。
+- [9 款 GameKit 布局](../../reference/game-kit/docs/controller-client-status/gamekit/README.md)：18/18，Mac 展示 2/2，原输入回归 16/16。
 - [7 款街机布局](arcade-ui/README.md)：最终 14/14，生产资产与最终报告哈希一致。
-- [4 款 3D 游戏布局](../../resource/game-kit/docs/controller-client-status/worlds/README.md)：当前8/8场、112项检查，另有Cozy两尺寸16个焦点/滚动状态，修正前记录保留。
+- [4 款 3D 游戏布局](../../reference/game-kit/docs/controller-client-status/worlds/README.md)：当前8/8场、112项检查，另有Cozy两尺寸16个焦点/滚动状态，修正前记录保留。
 - [Android实际安装包与画面](acceptance-set.json)：110项、667条ACK，原始失败和被拒预览完整保留；部分非主截图仅作为卡片证据，限制见原图复核记录。
 - [原 SDK 和 Observer 预检](qa-tools/README.md)：真实 TCP、断线、重连及心跳边界；Android 只读 Observer 编译通过。
 - [实际来源范围](source-scope.json)：19款Android、Cozy布局修正及Mac测试夹具来源分别绑定，原APK/失败记录保留。

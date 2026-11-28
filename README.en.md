@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · **English** · [User guide](docs/guide/README.en.md) · [Development and MCP](docs/guide/development.en.md)
 
-[Management apps and TV tools](#management-apps-and-tv-tools) · [Launchers and TV apps](#launcher-and-tv-app-resources) · [Game catalog](#games) · [Third-party TV apps](fork/README.md) · [Game reference catalog](docs/claude-games/catalog.en.md)
+[Management apps and TV tools](#management-apps-and-tv-tools) · [Launchers and TV apps](#launcher-and-tv-app-resources) · [Game catalog](#games) · [Third-party TV apps](reference/fork/README.md) · [Game reference catalog](docs/claude-games/catalog.en.md)
 
 <a id="management-apps"></a>
 <a id="apps---tools-1"></a>
@@ -16,8 +16,8 @@
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="docs/previews/manager-en.png" width="180" alt=""><br>pureTV Manager</a><br>Manage TV apps and launchers from a computer<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0">Download 0.9.0</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/apps/hosted-games/"><img src="docs/previews/en/app-hosted-games.png" width="180" alt=""><br>pureTV Online Games</a><br>Play six games from the authors’ websites with Chinese guides and TV controls<br>Android TV<br><a href="resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1">Download 0.1.0 APK</a></td>
     <td align="center" valign="top" width="207"><a href="resource/apps/putrtv-store/"><img src="docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>putrtv Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="resource/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
+    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
@@ -231,8 +231,6 @@ Standalone game packages start in Simplified Chinese.
 </table>
 
 <img src="docs/branding/platforms/android-tv.png" width="22" height="22" alt=""> Android TV · <img src="docs/branding/platforms/macos.png" width="22" height="22" alt=""> macOS · <img src="docs/branding/platforms/windows.png" width="22" height="22" alt=""> Windows x64 · <img src="docs/branding/platforms/controller.png" width="22" height="22" alt=""> Controller supported · <img src="docs/branding/platforms/upstream.png" width="22" height="22" alt=""> Original repository
-
-[Android TV app for the author-hosted games](resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1) · [TV controls](resource/apps/hosted-games/)
 
 <!-- game-index:end -->
 

@@ -42,7 +42,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             docs/puzzle-nine/browser
             tools
             puretv-joystick
@@ -84,7 +84,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             docs/puzzle-nine/browser
             tools
             puretv-joystick
@@ -111,8 +111,8 @@ jobs:
           python3 ../qa/android/test_runner.py 2>&1 | tee "$RUNNER_TEMP/qa-contract-tests.log"
           python3 ../tools/android-tests.py 2>&1 | tee "$RUNNER_TEMP/android-contract-tests.log"
           python3 ../tools/android-url-tests.py --jdk "$JAVA_HOME" 2>&1 | tee "$RUNNER_TEMP/android-url-tests.log"
-          cp ../../resource/game-kit/build-strings-test.py "$RUNNER_TEMP/executed-string-resource-test.py"
-          python3 ../../resource/game-kit/build-strings-test.py --sdk "$ANDROID_HOME" | tee "$RUNNER_TEMP/string-resource-tests.json"
+          cp ../../reference/game-kit/build-strings-test.py "$RUNNER_TEMP/executed-string-resource-test.py"
+          python3 ../../reference/game-kit/build-strings-test.py --sdk "$ANDROID_HOME" | tee "$RUNNER_TEMP/string-resource-tests.json"
       - name: Restore the pinned QR encoder cache
         uses: actions/cache@v4
         with:
@@ -188,7 +188,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             docs/puzzle-nine/browser
             tools
             puretv-joystick
@@ -246,7 +246,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             docs/puzzle-nine/browser
             tools
             puretv-joystick
@@ -331,7 +331,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             docs/puzzle-nine/browser
             tools
             puretv-joystick

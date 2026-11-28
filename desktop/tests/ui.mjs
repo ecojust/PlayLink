@@ -1957,8 +1957,8 @@ try {
   const topVersions=['0.10.0','0.9.0','0.8.0','0.7.0','0.6.0'].map(versionedItem);
   const versionSelect=(p,item)=>marketCard(p,item).locator('select[data-market-version]');
   const mockVersionCovers=p=>p.route('https://apps.b14f.com/**',route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=','base64')}));
-  const allowedCovers=['https://apps.b14f.com/media/hifini/thumb.png','https://apps.b14f.com/game/prism-relay/thumb.png','https://apps.b14f.com/launcher/nova/thumb.png'];
-  const rejectedCovers=['https://apps.b14f.com.evil.example/media/thumb.png','http://apps.b14f.com/media/thumb.png','https://user:secret@apps.b14f.com/media/thumb.png','https://apps.b14f.com:8443/media/thumb.png','https://apps.b14f.com/client/thumb.png','https://apps.b14f.com/media/../../client/thumb.png','https://apps.b14f.com/media/x%2f..%2fclient/thumb.png','https://gitee.com/juzisang331/pure-tv-store/raw/main/media/thumb.png'];
+  const allowedCovers=['https://apps.b14f.com/media/hifini/thumb.png','https://apps.b14f.com/launcher/nova/thumb.png'];
+  const rejectedCovers=['https://apps.b14f.com/game/prism-relay/thumb.png','https://apps.b14f.com.evil.example/media/thumb.png','http://apps.b14f.com/media/thumb.png','https://user:secret@apps.b14f.com/media/thumb.png','https://apps.b14f.com:8443/media/thumb.png','https://apps.b14f.com/client/thumb.png','https://apps.b14f.com/media/../../client/thumb.png','https://apps.b14f.com/media/x%2f..%2fclient/thumb.png','https://gitee.com/juzisang331/pure-tv-store/raw/main/media/thumb.png'];
   const coverItems=[...allowedCovers,...rejectedCovers].map((coverUrl,index)=>({...store.items[0],id:`media/cover-${index}/cover.apk`,name:`Cover ${index}`,fileName:'cover.apk',coverUrl}));
   await check('market server covers load only from the exact HTTPS host and application directories',async p=>{
     const remote=[];
@@ -1970,9 +1970,8 @@ try {
     assert.equal(await p.locator('.app-footer').innerText(),'apps.b14f.com');
   },withoutAdb(),{marketCatalog:{...store,items:coverItems}});
   const categorizedMedia={...store.items[0],id:'media/hifini/hifini-0.1.3.apk',name:'游戏影评 TV',folderUrl:store.items[0].folderUrl};
-  const categorizedGame=version=>({...store.items[1],id:`game/prism-relay/prism-relay-${version}.apk`,name:'镜光接力',provider:'演示游戏工作室',version,fileName:`prism-relay-${version}.apk`,folderUrl:store.items[1].folderUrl.replace('/media/webtv','/game/prism-relay')});
-  const latestGame=categorizedGame('0.2.1'),olderGame=categorizedGame('0.2.0');
-  const categorizedStore={...store,items:[categorizedMedia,store.items[1],olderGame,latestGame,store.items[2]]};
+  const legacyGame=(folder,version)=>({...store.items[1],id:`${folder}/prism-relay/prism-relay-${version}.apk`,name:'镜光接力',version,fileName:`prism-relay-${version}.apk`});
+  const categorizedStore={...store,items:[categorizedMedia,store.items[1],legacyGame('game','0.2.1'),legacyGame('apps/game','0.2.0'),legacyGame('apps/hosted-games','0.1.0'),legacyGame('media/hosted-games','0.1.0'),store.items[2]]};
   await check('games show the website list directly with only play and deploy on each card', async p => {
     await nav(p, 'games');
     await p.locator('[data-play-game]').first().waitFor();
@@ -1990,61 +1989,33 @@ try {
     const ids = await p.locator('[data-play-game]').evaluateAll(buttons => buttons.map(button => button.dataset.playGame));
     assert.deepEqual(ids, gameLibrary.games.filter(game => game.category === 'puzzle').map(game => game.id));
   }, withoutAdb());
-  await check('market media and game tabs isolate search and grouped counts while preserving versions and the app download queue',async p=>{
+  await check('TV application market keeps media and launchers when a stale catalog still lists games',async p=>{
     await openMarket(p);
-    assert.deepEqual(await p.locator('[data-market-category]').evaluateAll(tabs=>tabs.map(tab=>tab.dataset.marketCategory)),['launcher','media','game']);
-    assert.deepEqual(await p.locator('[data-market-category] span').allTextContents(),['1','2','1'],'Counts represent applications, not the number of APK versions');
+    assert.deepEqual(await p.locator('[data-market-category]').evaluateAll(tabs=>tabs.map(tab=>tab.dataset.marketCategory)),['launcher','media']);
+    assert.deepEqual(await p.locator('[data-market-category] span').allTextContents(),['1','2']);
     assert.equal(await p.locator('[data-market-category="media"]').getAttribute('aria-selected'),'true');
-    assert.equal(await marketCard(p,categorizedMedia).count(),1,'A media path stays in Media even when its display name contains 游戏');
-    assert.equal(await marketCard(p,store.items[1]).count(),1,'Other media folders remain available in Media');
-    assert.equal(await marketCard(p,latestGame).count(),0);
-    assert.equal(await marketCard(p,categorizedMedia).locator('.market-category').innerText(),'影音');
+    assert.equal(await marketCard(p,categorizedMedia).count(),1,'The media title may contain 游戏');
     assert.equal(await marketAuthor(p,categorizedMedia).innerText(),categorizedMedia.provider);
-    assert.equal(await marketAuthor(p,store.items[1]).innerText(),'未提供','Old catalogs without provider do not invent an author');
-    await shot(p,'market-media-tab-zh');
+    assert.equal(await marketAuthor(p,store.items[1]).innerText(),'未提供');
     await p.locator('[name="marketSearch"]').fill('镜光接力');
-    assert.equal(await p.locator('.market-card').count(),0,'Media search cannot expose game cards');
+    assert.equal(await p.locator('.market-card').count(),0);
     assert.match(await p.locator('#market-count').innerText(),/0\s*\/\s*2/);
-    await p.locator('[data-market-category="game"]').click();
-    assert.equal(await p.locator('[name="marketSearch"]').inputValue(),'');
-    assert.equal(await p.locator('[data-market-category="game"]').getAttribute('aria-selected'),'true');
-    assert.equal(await p.locator('.market-card').count(),1);
-    assert.equal(await marketCard(p,latestGame).locator('.market-category').innerText(),'游戏');
-    assert.equal(await marketAuthor(p,latestGame).innerText(),latestGame.provider);
-    assert.equal(await marketCard(p,categorizedMedia).count(),0);
-    assert.match(await p.locator('#market-count').innerText(),/1\s*\/\s*1/);
-    assert.deepEqual(await versionSelect(p,latestGame).locator('option').evaluateAll(options=>options.map(option=>option.value)),[latestGame.id,olderGame.id]);
-    await versionSelect(p,latestGame).selectOption(olderGame.id);
+    await p.locator('[data-market-category="launcher"]').click();
+    assert.deepEqual(await p.locator('.market-card').evaluateAll(cards=>cards.map(card=>card.dataset.marketId)),[store.items[2].id]);
     await p.locator('[data-market-category="media"]').click();
-    await p.locator('[data-market-category="game"]').click();
-    assert.equal(await versionSelect(p,olderGame).inputValue(),olderGame.id,'Switching tabs preserves the selected game version');
-    await p.locator('[name="marketSearch"]').fill('0.2.0');
-    assert.equal(await marketCard(p,olderGame).count(),1);
-    await p.locator('[name="marketSearch"]').fill('WebTV');
-    assert.equal(await p.locator('.market-card').count(),0,'Game search cannot expose media cards');
-    assert.equal(await p.locator('[data-market-category="game"] span').innerText(),'1','Search does not change the tab total');
-    await p.locator('[name="marketSearch"]').fill('');
-    for(const [language,labels,badge] of [['en',['Launchers','Media','Games'],'Games'],['zh-TW',['啟動器','影音','遊戲'],'遊戲'],['zh-CN',['启动器','影音','游戏'],'游戏']]) {
+    for(const [language,labels] of [['en',['Launchers','Media']],['zh-TW',['啟動器','影音']],['zh-CN',['启动器','影音']]]) {
       await p.locator('[name="locale"]').selectOption(language);
       const tabs=await p.locator('[data-market-category]').allTextContents();
       assert.deepEqual(tabs.map(text=>text.replace(/\d+\s*$/,'').trim()),labels);
-      assert.equal(await marketCard(p,olderGame).locator('.market-category').innerText(),badge);
-      assert.equal(await marketAuthor(p,olderGame).innerText(),olderGame.provider,'Provider stays as repository text in every language and selected version');
-      await inlineProvider(p,olderGame);
-      assert.equal(await versionSelect(p,olderGame).inputValue(),olderGame.id);
     }
-    assert.equal((await marketRequests(p)).filter(request=>request.command==='get_market_catalog').length,1,'Switching tabs, search and locale reuse the same catalog visit');
-    await shot(p,'market-games-tab-zh');
-    await marketCard(p,olderGame).locator('[data-act="download-market"]').click();await result(p,'success');await acknowledge(p);
-    assert.deepEqual((await marketRequests(p)).filter(request=>request.command==='download_market_item'),[{command:'download_market_item',id:olderGame.id,revision:categorizedStore.revision}]);
-    assert.equal(await marketCard(p,olderGame).locator('.market-downloaded').count(),1);
-    await p.locator('[data-act="market-pending"][data-kind="app"]').click();
-    assert.equal(await p.locator('.apk-item').count(),1);
-    assert.match(await p.locator('.apk-item').innerText(),/prism-relay-0\.2\.0\.apk/,'Games still use the application install queue');
-    await nav(p,'launchers');await settled(p);
-    assert.equal(await p.locator('[data-launcher-apk]').count(),0,'Downloading a game cannot add a launcher');
-    assert.deepEqual(await requests(p),[],'Browsing and downloading games do not invoke ADB');
-  },withoutAdb(),{marketCatalog:categorizedStore});
+    assert.equal((await marketRequests(p)).filter(request=>request.command==='get_market_catalog').length,1);
+    // A late result from an older market client cannot repopulate the app queue.
+    await p.evaluate(item=>window.__emitMcp('mcp-operation',{running:false,tool:'download_market_item',
+      marketResult:{operation:'download',installed:false,download:{item,path:'/cache/game.apk'}}}),legacyGame('game','0.2.1'));
+    await result(p,'error'); await acknowledge(p);
+    await p.getByRole('button',{name:'待安装应用 · 0'}).waitFor();
+    await shot(p,'market-media-tab-zh');
+  },withoutAdb(),{marketCatalog:{...categorizedStore,stale:true}});
   const sameNameOtherFolder={...versionedItem('0.10.0'),id:'media/another/hifini-0.10.0.apk',provider:'其他目录演示作者',folderUrl:store.items[0].folderUrl.replace('/hifini','/another')};
   const sameFolderOtherApp={...versionedItem('0.10.0'),id:'media/hifini/hifini-lite-0.10.0.apk',fileName:'hifini-lite-0.10.0.apk'};
   const sameNameLauncher={...versionedItem('0.99.0'),kind:'launcher',id:'launcher/hifini/hifini-0.99.0.apk',folderUrl:store.items[0].folderUrl.replace('/media/','/launcher/')};
@@ -2425,16 +2396,14 @@ try {
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await shot(p,'market-inline-names-min-card-en');
   },withoutAdb(),{marketCatalog:largeMarket});
-  const scrollMarket={...largeMarket,items:[...largeMarket.items,...largeMarket.items.map(item=>({...item,id:item.id.replace(/^media\//,'game/')})),...largeMarket.items.map(item=>({...item,kind:'launcher',id:item.id.replace(/^media\//,'launcher/')}))]};
+  const scrollMarket={...largeMarket,items:[...largeMarket.items,...largeMarket.items.map(item=>({...item,kind:'launcher',id:item.id.replace(/^media\//,'launcher/')}))]};
   await check('market updates preserve scroll within a visit and show new cards at the top after reentry',async p=>{
     await p.setViewportSize({width:960,height:640});await openMarket(p);
-    const apps=p.locator('[data-scroll="market-media"]'),games=p.locator('[data-scroll="market-game"]'),launchers=p.locator('[data-scroll="market-launcher"]');
+    const apps=p.locator('[data-scroll="market-media"]'),launchers=p.locator('[data-scroll="market-launcher"]');
     await apps.evaluate(element=>{element.scrollTop=1000;});const appScroll=await apps.evaluate(element=>element.scrollTop);assert.ok(appScroll>0);
     await nav(p,'market');assert.equal(await apps.evaluate(element=>element.scrollTop),appScroll,'Clicking the current navigation item keeps the current position');
-    await p.locator('[data-market-category="game"]').click();await games.evaluate(element=>{element.scrollTop=650;});const gameScroll=await games.evaluate(element=>element.scrollTop);assert.ok(gameScroll>0);
     await p.locator('[data-market-category="launcher"]').click();await launchers.evaluate(element=>{element.scrollTop=900;});const launcherScroll=await launchers.evaluate(element=>element.scrollTop);assert.ok(launcherScroll>0);
     await p.locator('[data-market-category="media"]').click();assert.equal(await apps.evaluate(element=>element.scrollTop),appScroll);
-    await p.locator('[data-market-category="game"]').click();assert.equal(await games.evaluate(element=>element.scrollTop),gameScroll,'Games retain their own scroll position independently of Media');
     await p.locator('[data-market-category="launcher"]').click();assert.equal(await launchers.evaluate(element=>element.scrollTop),launcherScroll,'Categories retain their independent positions during one visit');
     await p.locator('[data-market-category="media"]').click();
     await nav(p,'apps');await p.evaluate(value=>window.__marketCatalog=value,{...scrollMarket,revision:'f'.repeat(64),items:[...scrollMarket.items,newMarketApp]});
@@ -2442,7 +2411,6 @@ try {
     const first=p.locator('.market-card').first();assert.equal(await first.getAttribute('data-market-id'),newMarketApp.id);assert.equal(await first.locator('.market-new').count(),1);
     const bounds=await first.evaluate(card=>({card:card.getBoundingClientRect().toJSON(),list:card.closest('.market-grid').getBoundingClientRect().toJSON()}));
     assert.ok(bounds.card.top>=bounds.list.top&&bounds.card.top<bounds.list.bottom,'The newly published app is immediately visible');
-    await p.locator('[data-market-category="game"]').click();assert.equal(await games.evaluate(element=>element.scrollTop),0,'The game category also resets when reentering the market');
     await p.locator('[data-market-category="launcher"]').click();assert.equal(await launchers.evaluate(element=>element.scrollTop),0,'The inactive category’s old position is also reset for a new visit');
   },withoutAdb(),{marketCatalog:scrollMarket});
   await check('market MCP results synchronize catalog and download/install queues with the window',async p=>{

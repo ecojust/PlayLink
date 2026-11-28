@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         if (state != null) {
             String savedCategory = state.getString("category", "media");
-            if ("game".equals(savedCategory) || "launcher".equals(savedCategory) || "updates".equals(savedCategory)) category = savedCategory;
+            if ("launcher".equals(savedCategory) || "updates".equals(savedCategory)) category = savedCategory;
             query = state.getString("query", ""); reopenId = state.getString("selectedMarketId");
         }
         repository = createRepository(); installed = createInstalledApps(); installer = createInstaller(); downloader = createDownloader(); launcher = new LauncherIntegration(this); artwork = new StoreArtwork();
@@ -115,7 +115,7 @@ public class MainActivity extends Activity {
         LinearLayout side = column(); side.setPadding(0, dp(3), dp(20), 0);
         TextView brand = text("putrtv", 27, BLUE); brand.setTypeface(null, Typeface.BOLD); side.addView(brand);
         TextView brandHint = text(tr("电视应用商城", "TV app store"), 12, MUTED); side.addView(brandHint, space(-1, -2, 30));
-        String[] kinds = {"media", "game", "launcher", "updates"};
+        String[] kinds = {"media", "launcher", "updates"};
         for (String kind : kinds) {
             Button tab = button(categoryName(kind), "tab-" + kind, v -> navigate(kind)); tab.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
             LinearLayout.LayoutParams lp = space(-1, 43, 9); if ("updates".equals(kind)) lp.topMargin = dp(18); side.addView(tab, lp); tabs.put(kind, tab);
@@ -125,7 +125,7 @@ public class MainActivity extends Activity {
         root.addView(side, new LinearLayout.LayoutParams(dp(160), -1));
         LinearLayout body = column();
         LinearLayout toolbar = row(); toolbar.setGravity(Gravity.CENTER_VERTICAL);
-        search = new EditText(this); search.setTag("search-input"); search.setSingleLine(true); search.setTextSize(14); search.setTextColor(INK); search.setHintTextColor(MUTED); search.setHint(tr("搜索应用或游戏", "Search apps or games")); search.setPadding(dp(15), 0, dp(15), 0); search.setBackground(focusBackground(false)); search.setImeOptions(EditorInfo.IME_ACTION_SEARCH); search.setText(query);
+        search = new EditText(this); search.setTag("search-input"); search.setSingleLine(true); search.setTextSize(14); search.setTextColor(INK); search.setHintTextColor(MUTED); search.setHint(tr("搜索应用", "Search apps")); search.setPadding(dp(15), 0, dp(15), 0); search.setBackground(focusBackground(false)); search.setImeOptions(EditorInfo.IME_ACTION_SEARCH); search.setText(query);
         search.setOnEditorActionListener((v, action, event) -> { if (action == EditorInfo.IME_ACTION_SEARCH || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_UP)) { search(); return true; } return false; });
         toolbar.addView(search, new LinearLayout.LayoutParams(0, dp(42), 1));
         Button go = button(tr("搜索", "Search"), "search-submit", v -> search()); LinearLayout.LayoutParams goLp = space(-2, 42, 0); goLp.leftMargin = dp(9); toolbar.addView(go, goLp);
@@ -139,7 +139,7 @@ public class MainActivity extends Activity {
         root.addView(body, new LinearLayout.LayoutParams(0, -1, 1)); setContentView(root); render(); tabs.get(category).requestFocus();
     }
     private String categoryName(String value) {
-        switch (value) { case "media": return tr("影音", "Media"); case "game": return tr("游戏", "Games"); case "launcher": return tr("启动器", "Launchers"); default: return tr("应用更新", "Updates"); }
+        switch (value) { case "media": return tr("影音", "Media"); case "launcher": return tr("启动器", "Launchers"); default: return tr("应用更新", "Updates"); }
     }
     private void navigate(String value) { page = 0; category = value; query = ""; search.setText(""); render(); scroll.smoothScrollTo(0, 0); tabs.get(value).requestFocus(); }
     private void search() {

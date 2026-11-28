@@ -32,7 +32,6 @@ public class MarketDirectoryTest {
         final AtomicInteger manifestReads = new AtomicInteger();
         final AtomicInteger logoReads = new AtomicInteger();
         Server() {
-            responses.put("/game/", listing());
             responses.put("/media/", listing());
             responses.put("/launcher/", listing());
         }
@@ -56,7 +55,7 @@ public class MarketDirectoryTest {
 
     @Test public void groupsVersionsAndUsesTrustedDirectoryPathsAndOptionalMetadata() throws Exception {
         Server server = new Server();
-        server.responses.put("/media/", listing("video/", "A+B.apk", "outside.apk?q=secret",
+        server.responses.put("/media/", listing("video/", "hosted-games/", "A+B.apk", "outside.apk?q=secret",
                 "../", "%2e%2e/", "broken&entity;.apk", "escape%2Ftest/", "https://other.invalid/a.apk", "%ZZ.apk"));
         server.responses.put("/media/video/", listing("deep/", "movie-0.1.apk", "movie-1.9.apk", "movie-1.10.apk",
                 "movie-1.2.apk", "movie-2.0.apk", "movie-1.0.apk", "movie-1.10.apk", "movie-1.10.thumb.png",
@@ -89,9 +88,9 @@ public class MarketDirectoryTest {
 
     @Test public void manifestFailureKeepsApplicationsAndRequiredIndexFailureRejectsPartialResult() throws Exception {
         Server server = new Server();
-        server.responses.put("/game/", listing("first.apk", "manifest.json"));
+        server.responses.put("/media/", listing("first.apk", "manifest.json"));
         JSONObject first = MarketDirectory.load(server, new Cancellation()).getJSONArray("entries").getJSONObject(0);
-        assertEquals("game/first.apk", first.getString("id"));
+        assertEquals("media/first.apk", first.getString("id"));
         assertEquals("", first.getString("provider"));
         server.responses.put("/launcher/", "<html>temporary maintenance</html>");
         try { MarketDirectory.load(server, new Cancellation()); fail(); }
@@ -110,20 +109,20 @@ public class MarketDirectoryTest {
 
     @Test public void numericallyEqualVersionsUseDesktopFilenameTieOrder() throws Exception {
         Server server = new Server();
-        server.responses.put("/game/", listing("x-01.1.APK", "x-01.1.apk", "x-1.01.apk",
+        server.responses.put("/media/", listing("x-01.1.APK", "x-01.1.apk", "x-1.01.apk",
                 "x-1.1.0.0.apk", "x-1.1.apk", "x-1.1.00.apk", "x-1.01.0.apk"));
         JSONArray rows = MarketDirectory.load(server, new Cancellation()).getJSONArray("entries");
         assertEquals(5, rows.length());
         String[] expected = {"x-1.1.0.0.apk", "x-1.01.0.apk", "x-1.1.00.apk", "x-01.1.apk", "x-1.01.apk"};
-        for (int i = 0; i < expected.length; i++) assertEquals("game/" + expected[i], rows.getJSONObject(i).getString("id"));
+        for (int i = 0; i < expected.length; i++) assertEquals("media/" + expected[i], rows.getJSONObject(i).getString("id"));
     }
 
     @Test public void validatesOneLogoPerFolderAndKeepsAppsWhenArtworkIsUnavailable() throws Exception {
         Server server = new Server();
         String svg = "<svg xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0L4 4\"/></svg>";
-        server.responses.put("/game/", listing("demo/"));
-        server.responses.put("/game/demo/", listing("demo-1.0.apk", "demo-1.1.apk", "logo.svg"));
-        server.responses.put("/game/demo/logo.svg", svg);
+        server.responses.put("/media/", listing("demo/"));
+        server.responses.put("/media/demo/", listing("demo-1.0.apk", "demo-1.1.apk", "logo.svg"));
+        server.responses.put("/media/demo/logo.svg", svg);
         JSONArray rows = MarketDirectory.load(server, new Cancellation()).getJSONArray("entries");
         assertEquals(svg, rows.getJSONObject(0).getString("logoSvg"));
         assertEquals(svg, rows.getJSONObject(1).getString("logoSvg"));
@@ -132,13 +131,13 @@ public class MarketDirectoryTest {
         char[] oversized = new char[8193];
         Arrays.fill(oversized, ' ');
         for (String invalid : Arrays.asList("<svg><script/></svg>", new String(oversized), null)) {
-            server.responses.put("/game/demo/logo.svg", invalid);
+            server.responses.put("/media/demo/logo.svg", invalid);
             rows = MarketDirectory.load(server, new Cancellation()).getJSONArray("entries");
             assertEquals(2, rows.length());
             assertFalse(rows.getJSONObject(0).has("logoSvg"));
         }
 
-        server.responses.put("/game/demo/", listing("demo-1.1.apk"));
+        server.responses.put("/media/demo/", listing("demo-1.1.apk"));
         rows = MarketDirectory.load(server, new Cancellation()).getJSONArray("entries");
         assertEquals(1, rows.length());
         assertFalse(rows.getJSONObject(0).has("logoSvg"));

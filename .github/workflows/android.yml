@@ -184,7 +184,7 @@ jobs:
       - name: Build the Neon Rush Android APK
         run: |
           python joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar" --receipt "$RUNNER_TEMP/zxing.json"
-          python resource/game-kit/build.py --game joystick-games/neon-rush --output "$RUNNER_TEMP/neon-rush" --cache "$RUNNER_TEMP/neon-rush-cache" --zxing "$RUNNER_TEMP/zxing.jar"
+          python reference/game-kit/build.py --game joystick-games/neon-rush --output "$RUNNER_TEMP/neon-rush" --cache "$RUNNER_TEMP/neon-rush-cache" --zxing "$RUNNER_TEMP/zxing.jar"
       # Staged game builds stay unsigned; the game publication workflow owns signing.
       - name: Prepare release signing
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.stage_resources }}

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / 'resource/game-kit/android/src/main/java/com/ecojust/gamekit/LocalGameUrl.java'
+SOURCE = ROOT / 'reference/game-kit/android/src/main/java/com/ecojust/gamekit/LocalGameUrl.java'
 FIXTURE = r'''
 package com.ecojust.gamekit;
 public final class LocalGameUrlContract {

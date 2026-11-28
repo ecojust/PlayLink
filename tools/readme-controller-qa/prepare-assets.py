@@ -11,7 +11,7 @@ if a.apk:
    if n.startswith('assets/') and not n.endswith('/'):
     target=out/n[7:];assert target.resolve().is_relative_to(out);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(z.read(n))
 elif (game/'game.json').exists():
- spec=importlib.util.spec_from_file_location('game_kit_build',ROOT/'resource/game-kit/build.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ spec=importlib.util.spec_from_file_location('game_kit_build',ROOT/'reference/game-kit/build.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  for name,data in module.payload(game).items():(out/name).write_bytes(data)
 else:
  shutil.copytree(game/'src/main/assets',out,dirs_exist_ok=True)

@@ -1,6 +1,6 @@
-import type {MarketItem, MarketKind, MarketSeenEntry} from './types';
+import type {MarketCatalog, MarketItem, MarketKind, MarketSeenEntry} from './types';
 
-export type MarketCategory = 'media' | 'game' | 'launcher';
+export type MarketCategory = 'media' | 'launcher';
 
 /** Cover images must stay on the public application server and in a market category. */
 export function marketCoverUrl(value: string | null | undefined): string | null {
@@ -9,7 +9,7 @@ export function marketCoverUrl(value: string | null | undefined): string | null 
     const url = new URL(value);
     if (url.origin !== 'https://apps.b14f.com' || url.username || url.password || url.search || url.hash) return null;
     const segments = url.pathname.split('/').slice(1).map(decodeURIComponent);
-    if (segments.length < 2 || !['game', 'media', 'launcher'].includes(segments[0]) || segments.some(part => !part || part === '.' || part === '..' || /[/\\\u0000-\u001f\u007f]/u.test(part))) return null;
+    if (segments.length < 2 || !['media', 'launcher'].includes(segments[0]) || segments.some(part => !part || part === '.' || part === '..' || /[/\\\u0000-\u001f\u007f]/u.test(part))) return null;
     return url.href;
   } catch { return null; }
 }
@@ -21,10 +21,13 @@ export interface MarketGroup {
   versions: MarketItem[];
 }
 
-function category(item: MarketItem): MarketCategory {
-  if (item.kind === 'launcher') return 'launcher';
-  // Store paths declare the category. Legacy flat app folders remain in Media.
-  return item.id.startsWith('game/') || item.id.startsWith('apps/game/') ? 'game' : 'media';
+// Legacy catalogs also listed the hosted-games collection alongside media apps.
+export function isTvMarketItem(item: MarketItem): boolean {
+  return !/^(?:game|apps\/game|(?:apps|media)\/hosted-games)(?:\/|$)/.test(item.id);
+}
+
+export function tvMarketCatalog(catalog:MarketCatalog): MarketCatalog {
+  return {...catalog, items: catalog.items.filter(isTvMarketItem)};
 }
 
 function groupId(item: MarketItem): string {
@@ -55,7 +58,7 @@ export function groupMarketItems(items: MarketItem[]): MarketGroup[] {
   const groups = new Map<string, MarketGroup>();
   for (const item of items) {
     const id = groupId(item);
-    const group = groups.get(id) || {id, kind: item.kind, category: category(item), versions: []};
+    const group: MarketGroup = groups.get(id) || {id, kind: item.kind, category: item.kind === 'launcher' ? 'launcher' : 'media', versions: []};
     group.versions.push(item);
     groups.set(id, group);
   }

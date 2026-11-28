@@ -9,6 +9,11 @@ def encoded(value):
     return (json.dumps(value,ensure_ascii=False,separators=(',',':'))+'\n').encode()
 
 
+def source_kit(root):
+    kit = root / 'reference/game-kit'
+    return kit if kit.is_dir() else root / 'resource/game-kit'
+
+
 def prepare(root, slug, output, level=1):
     game = root / 'joystick-games' / slug
     dist = game / 'dist'
@@ -18,7 +23,7 @@ def prepare(root, slug, output, level=1):
     originals = {file.relative_to(dist).as_posix(): file for file in dist.rglob('*') if file.is_file()}
     for name in ('controller.js','controller.css','controller.html'):
         if name in originals: raise ValueError(f'Reserved phone asset in {slug}: {name}')
-        originals[name] = root / 'resource/game-kit/web' / name
+        originals[name] = source_kit(root) / 'web' / name
     generated = {'game-config.json': encoded({**metadata, 'phoneControllerButtons':9})}
     generated['assets-index.json'] = encoded(sorted([*originals, *generated]))
     if originals.keys() & generated.keys(): raise ValueError(f'Reserved metadata in {slug} distribution')

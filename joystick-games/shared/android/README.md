@@ -1,6 +1,6 @@
 # Android host for joystick games
 
-The two games use the existing `resource/game-kit/android/src/main` host unchanged.
+The two games use the existing `reference/game-kit/android/src/main` host unchanged.
 `joystick-games/tools/android-build.py` composes that host and the three original
 phone-controller assets in a temporary directory, adds the selected game's
 committed flat `dist/` payload, and invokes the existing Game Kit APK builder.
@@ -15,7 +15,7 @@ existing builder. No app is added to the normal TV market automatically.
 ## Build
 
 Use JDK 17, Android Platform 35, Build Tools 34.0.0 and the pinned ZXing 3.5.3 jar
-documented in `resource/game-kit/BUILD.md`. First install the selected game's
+documented in `reference/game-kit/BUILD.md`. First install the selected game's
 locked Node dependencies and run `npm run build:check`; generated distributions
 must match the committed source before signing.
 

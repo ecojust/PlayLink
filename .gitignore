@@ -19,9 +19,10 @@ venv/
 
 # Public, verified APK resource catalog
 !resource/**/*.apk
-!fork/**/*.apk
+!reference/fork/**/*.apk
+!reference/hosted-games/*.apk
 !joystick-games/*/*.apk
-!fork/verification/**/*.log
+!reference/fork/verification/**/*.log
 
 # Generated release verification and staging output
 resource/launcher/puretv/release-output/

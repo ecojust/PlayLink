@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FEED = 'resource/tv-store-catalog-v2.json'
 LEGACY_FEED = 'resource/tv-store-catalog.json'
 CATEGORIES = ('launcher', 'media', 'game', 'tools')
-STORE_CATEGORIES = ('media', 'game', 'tools')
+STORE_CATEGORIES = ('media', 'tools')
 SVG_NS = 'http://www.w3.org/2000/svg'
 SVG_TAGS = {'svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon'}
 SVG_ATTRS = {'viewBox', 'width', 'height', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'd', 'points', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'fill-rule', 'clip-rule', 'opacity', 'fill-opacity', 'stroke-opacity', 'transform', 'color'}
@@ -149,8 +149,8 @@ def generate(root, tools, allow_unpublished_store=False):
                 'minSdk': min_sdk(apk, tools),
             }
             assert 0 < entry['versionCode'] <= 9223372036854775807
-            # Keep launchers in every validation above, including creation order,
-            # metadata and APK identity. Only the public store listing excludes them.
+            # Launchers and games have separate entry points. Their signed
+            # resources still participate in repository validation.
             if category in STORE_CATEGORIES:
                 entries.append(entry)
     return {'schemaVersion': 1, 'entries': entries}, lint

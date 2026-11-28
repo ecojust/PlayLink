@@ -15,7 +15,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-KIT = ROOT / 'resource/game-kit'
+KIT = ROOT / 'reference/game-kit'
 LEGACY_PACKAGES = {'cf-transport-ship': 'com.ecojust.joystickcf', 'qq-speed': 'com.ecojust.joystickqqspeed'}
 REGISTRY = 'joystick-games/catalog-registry.json'
 CATALOG_WORKFLOW = '.github/workflows/joystick-catalog-android.yml'

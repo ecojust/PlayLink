@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdir, readFile, writeFile, readdir, copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { parseArgs, sourceHashes, launch, snapshot, delay, sha256, run, verifyErrors } from '../../../resource/game-kit/qa/common.mjs';
+import { parseArgs, sourceHashes, launch, snapshot, delay, sha256, run, verifyErrors } from '../../../reference/game-kit/qa/common.mjs';
 import * as strategy from './automation.mjs';
 
 const args=parseArgs();
@@ -18,7 +18,7 @@ assert.ok(output!==assets&&!output.startsWith(assets+path.sep));
 await mkdir(output,{recursive:true});assert.equal((await readdir(output)).length,0,'Use a fresh evidence directory; keep failures');
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const official=path.join(root,'puretv-joystick');
-const production=path.join(root,'resource/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java');
+const production=path.join(root,'reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java');
 const harness=fileURLToPath(new URL('./WifiWireHarness.java',import.meta.url)),self=fileURLToPath(import.meta.url);
 const scriptFiles=[production,harness,self,fileURLToPath(new URL('./automation.mjs',import.meta.url)),...['bridge.py','joystick_sdk.py','virtual.html','README.md'].map(n=>path.join(official,n))];
 const hashes=Object.fromEntries(await Promise.all(scriptFiles.map(async f=>[f,sha256(await readFile(f))])));

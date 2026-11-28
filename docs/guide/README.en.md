@@ -35,7 +35,7 @@ The connected home page shows the model, Android and SDK versions, security patc
 | Manage installed apps | Search or filter **Apps**. Enable or disable apps in batches, uninstall them for the current user, or restore system apps whose APKs are still present. Uninstalling a system app for that user preserves its data and the APK on the system partition. The manager protects core components and the current default launcher. |
 | Identify packages and check their size | Select the circled **i** to see the package's purpose, uninstall risk, source and retrieval time. Unknown packages are marked. Sizes cover the main APK and split APKs and exclude private data, caches and optimized files. Unreadable sizes are shown as unknown. |
 | Install a local APK | Import APKs under **Pending apps**. Install from a row or select items for a batch. Successful items leave the queue. Failed and unprocessed items remain. The list scrolls with fixed headers and batch actions. |
-| Install from the market | Find APKs for launchers, media apps and games in **TV Apps**. Download to the pending list or install directly on a connected TV. Each card offers up to five versions, most recent first. [Browse the game directory](https://apps.b14f.com/game/) |
+| Install from the market | Find launchers and media APKs in **TV Apps**. Download to the pending list or install directly on a connected TV. Each card offers up to five versions, most recent first. [Browse media apps](https://apps.b14f.com/media/) |
 | Change the home screen | Import and install launcher APKs from **Launchers**. Choose the default launcher or restore the previous one, then press Home on the remote. An active launcher that supports the layout protocol shows **Adjust layout**. |
 
 Connecting, refreshing, batch operations and applying a layout show progress followed by a result dialog. Batch results distinguish successful, failed and unprocessed items. Automatic background reads run without repeated dialogs.
@@ -44,7 +44,7 @@ Under **TV Apps → Launchers**, set the installed launcher as the default and c
 
 Cards for compatible launchers display their Home background even when inactive. Change that background in **Adjust layout**. The pending-APK preview reads the embedded Home background and falls back to a sibling `thumb.png` or `APK-name.thumb.png` if it cannot read one.
 
-The TV store and the desktop manager read the same Media, Games and Launchers directories. On the computer, game APKs are listed under **TV Apps → Games**. Open a card to choose from up to five versions. The TV store works with updated launchers to let you choose the position of an app on the home screen. To use English on supported launchers and first-party TV apps, select English in the TV system settings. User-provided app names, playlists and media titles retain their original text. [TV store guide](../../resource/apps/putrtv-store/README.en.md) · [Full resource catalog](../../resource/README.md)
+Current source builds of the TV store and the desktop **TV Apps** view read the media and launcher directories. To deploy a web game to your TV, open **Games** in the desktop manager. Open a card to choose from up to five versions. The TV store works with updated launchers to let you choose the position of an app on the home screen. To use English on supported launchers and first-party TV apps, select English in the TV system settings. User-provided app names, playlists and media titles retain their original text. [TV store guide](../../resource/apps/putrtv-store/README.en.md) · [Full resource catalog](../../resource/README.md)
 
 ## Install a game and connect a controller
 
@@ -90,8 +90,6 @@ python3 -m venv .venv
 
 Choose a game on the homepage, select its TV icon to download the signed APK, and install it on the television. If you downloaded the source archive, extract it and install the APK from `joystick-games/<game-id>/`. [Browse the homepage game catalog](../../README.en.md#games) · [Download the six updated and new games](../../joystick-games/README.md#game-expansion)
 
-The six author-hosted games are also available together in one Android TV app, listed under the management tools on the homepage. Open pureTV Online Games and select a title with the remote or scan the code with a phone on the same network. Press Back during play to see the Chinese guide and controls. [TV app and controls](../../resource/apps/hosted-games/)
-
 Open the game on the TV. Connect your phone to the same LAN and scan the QR code on the game's menu. The page on the phone becomes a virtual controller. Use its direction pad and action buttons while watching the TV. The connection display shows the occupied seat. Open the menu or pause screen to view connection details.
 
 ### Connect a pureTV Wi-Fi controller
@@ -107,5 +105,5 @@ The standalone macOS downloads for Backroad Rally, Alchemist’s Lattice, Bumble
 ## Resources, license and acknowledgments
 
 - TV launchers, media apps and tools live under `resource/`. Each game has its own folder under `joystick-games/` with its source code and APK. Historical TV releases use `android-v*` tags. Desktop manager versions use `desktop-v*`. The nine TV games covered by the 0.5.1 rules update retain their 0.5.0 certificate and support in-place upgrades from that version. [Resource catalog](../../resource/README.md) · [Game fidelity review (Chinese)](../game-releases/game-fidelity-0.5.1.md)
-- The third-party TV app catalog provides icons, covers, manifests and upstream information. [Third-party apps](../../fork/README.md) · [Oversized files and implementation notes](../../fork/OVERSIZED.md)
+- The third-party TV app catalog provides icons, covers, manifests and upstream information. [Third-party apps](../../reference/fork/README.md) · [Oversized files and implementation notes](../../reference/fork/OVERSIZED.md)
 - pureTV uses the MIT license. Some TV launcher code draws on Gathin23's cleanyourtv and retains the original authors' copyright and license notices. Third-party code, fonts and assets retain their respective licenses. [MIT](../../LICENSE) · [NOTICE](../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [Font OFL license](../../resource/launcher/puretv/FONT-LICENSE-OFL.txt)

@@ -64,7 +64,7 @@ final class MarketDirectory {
         try {
             Set<String> folders = new TreeSet<>(), files = new TreeSet<>();
             List<Callable<Set<String>>> roots = new ArrayList<>();
-            for (String root : Arrays.asList("launcher", "media", "game")) {
+            for (String root : StoreNetwork.CATEGORIES) {
                 roots.add(() -> children(transport, root, cancellation));
             }
             for (Future<Set<String>> result : submit(workers, roots)) {
@@ -134,7 +134,7 @@ final class MarketDirectory {
                 if (!"href".equalsIgnoreCase(attributes.group(1))) continue;
                 String href = attributes.group(2) != null ? attributes.group(2) : attributes.group(3);
                 String child = childPath(folder, href);
-                if (child != null) entries.add(child);
+                if (child != null && !StoreNetwork.excludedGamePath(child)) entries.add(child);
                 break;
             }
         }

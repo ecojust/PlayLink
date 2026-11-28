@@ -2,7 +2,7 @@
 
 独立 Android TV 模块 `:putrtv-store` 的包名是 `com.ecojust.putrtvstore`，当前源码版本为 0.1.3（versionCode 4）。构建根目录为 `resource/launcher/puretv`，使用已有 Gradle Wrapper、JDK 17、Android SDK 35 与 Build Tools 34.0.0。
 
-0.1.3 与桌面 APK 市场共同使用 `apps.b14f.com` 的影音、游戏和启动器目录。内置离线快照来自相同目录，维护命令见[目录来源](CATALOG.md)。0.1.2 及更早版本通过 GitHub 兼容目录获取商城升级。
+当前构建只读取 `apps.b14f.com` 的影音和启动器目录，已发布的 0.1.3 另含游戏分类。当前源码的内置离线快照仅收录影音和启动器，维护命令见[目录来源](CATALOG.md)。0.1.2 及更早版本通过 GitHub 兼容目录获取商城升级。
 
 ```bash
 cd resource/launcher/puretv

@@ -4,7 +4,7 @@
 
 **简体中文** · [English](README.en.md) · [使用说明](docs/guide/README.md) · [开发与 MCP 文档](docs/guide/development.md)
 
-[管理工具与应用工具](#管理工具与应用工具) · [启动器与电视应用](#启动器与电视应用资源) · [游戏专栏](#games) · [第三方电视应用](fork/README.md) · [游戏参考清单](docs/claude-games/catalog.md)
+[管理工具与应用工具](#管理工具与应用工具) · [启动器与电视应用](#启动器与电视应用资源) · [游戏专栏](#games) · [第三方电视应用](reference/fork/README.md) · [游戏参考清单](docs/claude-games/catalog.md)
 
 <a id="管理工具"></a>
 <a id="应用-工具1"></a>
@@ -16,8 +16,8 @@
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="docs/guide/README.md#安装与升级电脑管理器"><img src="docs/previews/manager-zh.png" width="180" alt=""><br>pureTV Manager</a><br>在电脑上管理电视应用和启动器<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0">下载 0.9.0</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/apps/hosted-games/"><img src="resource/apps/hosted-games/thumb.png" width="180" alt=""><br>pureTV 在线游戏</a><br>在电视上用中文指南、遥控器或局域网手柄游玩六款作者在线原作<br>Android TV<br><a href="resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1">下载 0.1.0 APK</a></td>
     <td align="center" valign="top" width="207"><a href="resource/apps/putrtv-store/"><img src="resource/apps/putrtv-store/thumb.png" width="180" alt=""><br>putrtv商城</a><br>直接在电视上浏览、安装应用和检查更新<br>Android TV<br><a href="resource/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">下载 0.1.3 APK</a></td>
+    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
@@ -231,8 +231,6 @@
 </table>
 
 <img src="docs/branding/platforms/android-tv.png" width="22" height="22" alt=""> Android TV · <img src="docs/branding/platforms/macos.png" width="22" height="22" alt=""> macOS · <img src="docs/branding/platforms/windows.png" width="22" height="22" alt=""> Windows x64 · <img src="docs/branding/platforms/controller.png" width="22" height="22" alt=""> 支持手柄 · <img src="docs/branding/platforms/upstream.png" width="22" height="22" alt=""> 原作仓库
-
-[作者托管游戏 Android TV 合集](resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1) · [电视操作说明](resource/apps/hosted-games/)
 
 <!-- game-index:end -->
 

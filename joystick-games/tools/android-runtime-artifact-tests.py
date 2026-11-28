@@ -98,8 +98,8 @@ class Payload(unittest.TestCase):
     def setUp(self):
         self.meta=load(HERE.parent/'backroad-rally/game.json')
         self.registration=load(HERE.parent/'catalog-registry.json')['games'][GAME]
-        self.files={'resource/game-kit/build.py':(HERE.parents[1]/'resource/game-kit/build.py').read_bytes(),
-                    **{name:b'phone fixture' for name in inputs.PHONE},
+        self.files={'reference/game-kit/build.py':(HERE.parents[1]/'reference/game-kit/build.py').read_bytes(),
+                    **{inputs.KIT + 'web/' + name:b'phone fixture' for name in inputs.build.PHONE},
                     f'joystick-games/{GAME}/dist/tv.html':b'<html>fixture</html>',
                     f'joystick-games/{GAME}/dist/assets/track.glb':b'original nested geometry'}
     def replay(self, meta, registration, files):
@@ -110,7 +110,7 @@ class Payload(unittest.TestCase):
         frozen['joystick-games/tools/asset-policy.py'] = (HERE / 'asset-policy.py').read_bytes()
         frozen[f'joystick-games/{GAME}/game.json'] = json.dumps(meta).encode()
         frozen['joystick-games/catalog-registry.json'] = json.dumps(registry).encode()
-        frozen['resource/game-kit/android/src/main/AndroidManifest.xml'] = b'<manifest/>'
+        frozen['reference/game-kit/android/src/main/AndroidManifest.xml'] = b'<manifest/>'
         return inputs.frozen_payload(frozen, GAME)
 
     def test_explicit_matching_policy_preserves_nested_assets_and_index(self):

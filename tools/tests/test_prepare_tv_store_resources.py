@@ -73,6 +73,8 @@ class SourceArchiveTest(unittest.TestCase):
         calls = []
         def git(*args):
             calls.append(args)
+            if args[:2] == ('ls-tree', '--name-only'):
+                return b'reference/game-kit\n'
             if args[0] == 'show' and args[1].endswith(':tools/game-icon-sources.json'):
                 return b'{}'
             return settings.encode() if args[0] == 'show' else '\n'.join(selected + removed).encode()
@@ -82,7 +84,7 @@ class SourceArchiveTest(unittest.TestCase):
         self.assertIn('joystick-games/jackal', listing)
         self.assertNotIn('resource/apps', listing)
         self.assertIn('resource/launcher/shared', listing)
-        self.assertIn('resource/game-kit/legacy-controller-native/integration.gradle', listing)
+        self.assertIn('reference/game-kit/legacy-controller-native/integration.gradle', listing)
         self.assertIn('joystick-games/jackal/thumb.png', listing)
         command = archive.call_args.args[0]
         self.assertEqual(command[command.index('--') + 1:], selected)

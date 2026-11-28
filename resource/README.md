@@ -44,34 +44,17 @@
   </tr>
 </table>
 
-### 应用-游戏（8）
+### 应用-工具（1）
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/neon-rush/"><img src="../joystick-games/neon-rush/thumb.png" width="180" alt="霓虹飞车 界面"><br>霓虹飞车</a></td>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/alien-shooter/"><img src="../joystick-games/alien-shooter/thumb.png" width="180" alt="孤胆枪手 TV 界面"><br>孤胆枪手 TV</a></td>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/used-car-racing/"><img src="../joystick-games/used-car-racing/thumb.png" width="180" alt="极品二手车 界面"><br>极品二手车</a></td>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/super-mario/"><img src="../joystick-games/super-mario/thumb.png" width="180" alt="Super Mario TV 界面"><br>Super Mario TV</a></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/tetris/"><img src="../joystick-games/tetris/thumb.png" width="180" alt="Tetris TV 界面"><br>Tetris TV</a></td>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/jewel/"><img src="../joystick-games/jewel/thumb.png" width="180" alt="Magic Jewelry TV 界面"><br>Magic Jewelry TV</a></td>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/jackal/"><img src="../joystick-games/jackal/thumb.png" width="180" alt="Jackal TV 界面"><br>Jackal TV</a></td>
-    <td align="center" valign="top" width="207"><a href="../joystick-games/tank/"><img src="../joystick-games/tank/thumb.png" width="180" alt="Tank TV 界面"><br>Tank TV</a></td>
-  </tr>
-</table>
-
-### 应用-工具（2）
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="207"><a href="apps/hosted-games/"><img src="apps/hosted-games/thumb.png" width="180" alt="pureTV 在线游戏 界面"><br>pureTV 在线游戏</a></td>
     <td align="center" valign="top" width="207"><a href="apps/putrtv-store/"><img src="apps/putrtv-store/thumb.png" width="180" alt="putrtv商城 界面"><br>putrtv商城</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
-开发者请参阅 [开发与协议 README](README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。
+开发者请参阅 [开发与协议 README](../reference/README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。
 
 维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。

@@ -50,9 +50,9 @@ def checkout_inputs(scope='home-8'):
     patterns = [
         '/.github/workflows/controller*.yml', '/tools/', '/desktop/package*.json',
         '/docs/controller-client-status/rollout.json', '/puretv-joystick/*.py', '/puretv-joystick/*.html',
-        '/resource/game-kit/*.py', '/resource/game-kit/android/', '/resource/game-kit/web/',
-        '/resource/game-kit/legacy-controller-native/', '/resource/game-kit/legacy-controller-web/',
-        '/resource/game-kit/qa/', '/resource/launcher/puretv/*.gradle', '/resource/launcher/puretv/gradlew',
+        '/reference/game-kit/*.py', '/reference/game-kit/android/', '/reference/game-kit/web/',
+        '/reference/game-kit/legacy-controller-native/', '/reference/game-kit/legacy-controller-web/',
+        '/reference/game-kit/qa/', '/resource/launcher/puretv/*.gradle', '/resource/launcher/puretv/gradlew',
         '/resource/launcher/puretv/gradle/', '/resource/launcher/puretv/gradle.properties',
         '/resource/launcher/puretv/app/build.gradle', '/joystick-games/*/build.gradle', '/resource/apps/*/build.gradle',
         # Gradle configures every included app, even when only one app is built.
@@ -141,7 +141,7 @@ def assets(apk, slug):
 
 def source_inputs(slug, commit):
     prefixes = ('joystick-games/'+slug+'/src/', 'joystick-games/'+slug+'/tools/',
-                'resource/game-kit/android/src/main/', 'resource/game-kit/legacy-controller-native/', 'resource/game-kit/legacy-controller-web/',
+                'reference/game-kit/android/src/main/', 'reference/game-kit/legacy-controller-native/', 'reference/game-kit/legacy-controller-web/',
                 'resource/launcher/puretv/gradle/')
     exact = {'joystick-games/'+slug+'/build.gradle', 'joystick-games/'+slug+'/proguard-rules.pro',
              'resource/launcher/puretv/build.gradle', 'resource/launcher/puretv/settings.gradle',

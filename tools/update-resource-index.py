@@ -8,7 +8,7 @@ from resource_catalog import catalog_directories, catalog_identity
 from readme_game_gallery import card_link, card_table, game_catalog, game_index
 root=Path(__file__).resolve().parents[1]
 entries=[(catalog_identity(root,folder),json.loads((folder/'resource.json').read_text())) for folder in catalog_directories(root)]
-counts={kind:sum(info['kind']==kind for _,info in entries) for kind in ('launcher','app')}
+counts={kind:sum(info['kind']==kind for key,info in entries if not key.startswith('joystick-games/')) for kind in ('launcher','app')}
 LOCALES={
     'zh':{'launcher':'启动器','media':'应用-影音','game':'应用-游戏','tools':'应用-工具','alt':'{name} 界面'},
     'en':{'launcher':'Launchers','media':'Apps - Media','game':'Apps - Games','tools':'Apps - Tools','alt':'{name} preview'},
@@ -18,7 +18,7 @@ ENGLISH=json.loads((root/'tools/resource-index.en.json').read_text())
 RESOURCE_ORDER=json.loads((root/'tools/resource-order.json').read_text())
 # Media apps have no game manifest or bundled game entry point.
 MEDIA_APPS={'apps/opera','apps/bilibili','apps/cctv','apps/hifini','apps/shortvideo','apps/webtv'}
-TOOL_APPS={'apps/putrtv-store','apps/hosted-games'}
+TOOL_APPS={'apps/putrtv-store'}
 
 def section(key,info):
     if info['kind']=='launcher':return 'launcher'
@@ -132,18 +132,14 @@ def main():
             assert replaced<=1,f'{filename}: duplicate {label} count badge'
         text = replace_index(text, 'management-index', management_table(groups['tools'], locale))
         text = replace_index(text, 'resource-index', tables('resource/', home_resources, locale))
-        tv_path = 'resource/apps/hosted-games/'
-        tv_apk = tv_path + dict(groups['tools'])['apps/hosted-games']['apk'] + '?raw=1'
-        tv_link = (f'[作者托管游戏 Android TV 合集]({tv_apk}) · [电视操作说明]({tv_path})'
-                   if locale == 'zh' else
-                   f'[Android TV app for the author-hosted games]({tv_apk}) · [TV controls]({tv_path})')
-        text = replace_index(text, 'game-index', game_index(catalog, locale) + '\n\n' + tv_link)
+        text = replace_index(text, 'game-index', game_index(catalog, locale))
         page_cards = Counter(re.findall(r'<a\s+href="([^"]+)">\s*<img\b', text))
         for genre in catalog:
             for card in genre['cards']:
                 assert page_cards[card['page']] == 1, f'{filename}: expected one image card for {card["page"]}'
         rendered[p] = text
-    rendered[root/'resource/README.md'] = ('# 电视 APK 资源目录\n\n启动器位于 `launcher/`，影音和工具应用位于 `apps/`，游戏的源码与签名 APK 位于 [joystick-games/](../joystick-games/)。下表按商城资源分类，点击名称可查看对应软件及其 APK。[浏览首页全部游戏](../README.md#games)\n\n启动器布局自定义使用管理器可识别的 layout.json 接口，当前配套启动器使用 v5 users/system 协议。界面预览与相关许可见各文件夹说明。\n\n'+tables('',groups)+'\n\n开发者请参阅 [开发与协议 README](README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。'+'\n\n维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。\n')
+    tv_resources = {key: groups[key] for key in ('launcher', 'media', 'tools')}
+    rendered[root/'resource/README.md'] = ('# 电视 APK 资源目录\n\n启动器位于 `launcher/`，影音和工具应用位于 `apps/`，游戏的源码与签名 APK 位于 [joystick-games/](../joystick-games/)。下表按商城资源分类，点击名称可查看对应软件及其 APK。[浏览首页全部游戏](../README.md#games)\n\n启动器布局自定义使用管理器可识别的 layout.json 接口，当前配套启动器使用 v5 users/system 协议。界面预览与相关许可见各文件夹说明。\n\n'+tables('',tv_resources)+'\n\n开发者请参阅 [开发与协议 README](../reference/README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。'+'\n\n维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。\n')
     for path, content in rendered.items():
         path.write_text(content)
 

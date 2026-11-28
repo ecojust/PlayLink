@@ -40,4 +40,4 @@ launcher/
     └── … 对应的 APK、说明和元数据
 ```
 
-新增启动器至少提供真实 APK、resource.json、使用说明、许可证和校验文件。元数据说明作者、包名、版本、文件大小、签名、来源以及是否支持自定义；可以额外附对应源码及封面。自定义布局协议和 ContentProvider 接入说明见[开发与协议 README](../README-development.md#第三方启动器接入与动态检测)。仅放入静态 JSON 文件不会实现运行时读写接口。
+新增启动器至少提供真实 APK、resource.json、使用说明、许可证和校验文件。元数据说明作者、包名、版本、文件大小、签名、来源以及是否支持自定义；可以额外附对应源码及封面。自定义布局协议和 ContentProvider 接入说明见[开发与协议 README](../../reference/README-development.md#第三方启动器接入与动态检测)。仅放入静态 JSON 文件不会实现运行时读写接口。

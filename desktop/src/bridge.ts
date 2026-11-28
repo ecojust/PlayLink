@@ -237,7 +237,6 @@ const demoMarket: MarketCatalog = {
   sourceUrl: 'https://apps.b14f.com/', revision: 'demo', fetchedAt: Date.now(), stale: false,
   items: [
     {id: 'media/demo/Demo-Music-1.0.apk', kind: 'app', name: 'Demo Music', provider: 'Demo Studio', version: '1.0', fileName: 'Demo-Music-1.0.apk', bytes: 4194304, blobSha: 'demo-music', folderUrl: ''},
-    {id: 'game/demo/Demo-Game-1.0.apk', kind: 'app', name: 'Demo Game', provider: 'Demo Games', version: '1.0', fileName: 'Demo-Game-1.0.apk', bytes: 786432, blobSha: 'demo-game', folderUrl: ''},
     {id: 'launcher/demo/Demo-Home-1.0.apk', kind: 'launcher', name: 'Demo Home', provider: 'Demo Home Team', version: '1.0', fileName: 'Demo-Home-1.0.apk', bytes: 786432, blobSha: 'demo-home', folderUrl: ''},
   ],
 };

@@ -20,7 +20,7 @@ Version 0.5.0 uses the new shared pureTV signing certificate and cannot update i
 
 墨黑与暖白构成的编辑式电视桌面：大时钟、留白、原创几何线稿和右侧非对称应用列。
 
-[下载 MonoTV-0.5.1.apk](MonoTV-0.5.1.apk) · [布局示例](layout.example.json) · [layout v5 协议](../../README-development.md#layoutjson-规范与画面对照)
+[下载 MonoTV-0.5.1.apk](MonoTV-0.5.1.apk) · [布局示例](layout.example.json) · [layout v5 协议](../../../reference/README-development.md#layoutjson-规范与画面对照)
 
 | 首页 | 应用页 |
 | --- | --- |

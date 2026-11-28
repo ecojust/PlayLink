@@ -7,10 +7,10 @@
 | Directory | What you’ll find there |
 | --- | --- |
 | [desktop/](../../desktop/README.md) | The desktop TV manager, including its interface, ADB operations and Tauri host. |
-| [resource/](../../resource/README.md) | Source, APKs and manifests for TV launchers, media apps and tools, plus the [Game Kit host](../../resource/game-kit/README.md). |
+| [resource/](../../resource/README.md) | Source, APKs and manifests for published TV launchers and applications. |
 | [joystick-games/](../../joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
 | [puretv-joystick/](../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
-| [fork/](../../fork/README.md) | Original third-party APKs grouped by category, with upstream sources and checksums. |
+| [reference/](../../reference/README.md) | The [Game Kit host](../../reference/game-kit/README.md), launcher development guide, historical hosted-games app and [third-party APK archive](../../reference/fork/). |
 | [tools/](../../tools/) | Scripts for catalog maintenance, verification and releases. Third-party APK import and verification tools are in [tools/tvapp/](../../tools/tvapp/). |
 
 For changes and test results across versions 0.5.0–0.5.2 of the nine Android TV games, see the [game release notes (Chinese)](../game-releases/README.md). For a record of other changes by task, see the [work log index (Chinese)](../../history/INDEX.md).
@@ -20,9 +20,9 @@ For changes and test results across versions 0.5.0–0.5.2 of the nine Android T
 | Component | Starting point |
 | --- | --- |
 | Desktop manager | Build the interface in `desktop/`, run the Rust core and Tauri host tests, and run the UI tests. [Build commands and platforms (Chinese)](../../desktop/README.md#开发与验证) |
-| TV launchers and apps | The Android Gradle projects use Android SDK Platform 35 and Build Tools 34.0.0. For example, from `resource/launcher/puretv/`, run `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`. [Development and verification (Chinese)](../../resource/README-development.md#开发与验证) |
-| Game Kit games | Keep gameplay and offline assets in the game's directory and reuse Game Kit's Android host. [Toolchain, build, signing and checks](../../resource/game-kit/BUILD.md) |
-| Published resources | Each first-party software directory holds its APK, preview, licenses and SHA256 checksums. Each TV app's 64×64 `logo.svg` supplies its icon for the layout editor. Update the manifests and indexes when adding a resource or version. [App resource convention (Chinese)](../../resource/README-development.md#应用资源与-logosvg-约定) · [Maintenance commands](../resource-maintenance.md) |
+| TV launchers and apps | The Android Gradle projects use Android SDK Platform 35 and Build Tools 34.0.0. For example, from `resource/launcher/puretv/`, run `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`. [Development and verification (Chinese)](../../reference/README-development.md#开发与验证) |
+| Game Kit games | Keep gameplay and offline assets in the game's directory and reuse Game Kit's Android host. [Toolchain, build, signing and checks](../../reference/game-kit/BUILD.md) |
+| Published resources | Each first-party software directory holds its APK, preview, licenses and SHA256 checksums. Each TV app's 64×64 `logo.svg` supplies its icon for the layout editor. Update the manifests and indexes when adding a resource or version. [App resource convention (Chinese)](../../reference/README-development.md#应用资源与-logosvg-约定) · [Maintenance commands](../resource-maintenance.md) |
 
 ## MCP and agents
 
@@ -34,7 +34,7 @@ The agent and interface share the current device, Android user, ADB configuratio
 
 The TV launcher and the manager's visual editor use the same `layout.json`. The version 5 users/system interface describes independent layouts, backgrounds and navigation for Home and Apps. User app tiles are editable. System components are read-only. Before writing, the manager checks installed user apps, icons, bounds and the system list. It reads the saved layout back from the TV after applying it. [Layout editor and compatibility (Chinese)](../../desktop/docs/launcher-layout.md)
 
-A third-party launcher can include a default layout and Home background in `assets/layout.json`. To enable live editing, implement the Android ContentProvider with the authority `<packageName>.layout`. The manager calls `status` over ADB and shows **Adjust layout** when the active launcher's response passes protocol validation. The `apply` method accepts a Base64-encoded layout. The `reset` method restores the default. The MCP tools `get_launcher_layout` and `apply_launcher_layout` use the same protocol and read-only protections. [Fields, ContentProvider examples and rendered layouts (Chinese)](../../resource/README-development.md#layoutjson-协议规范与画面对照)
+A third-party launcher can include a default layout and Home background in `assets/layout.json`. To enable live editing, implement the Android ContentProvider with the authority `<packageName>.layout`. The manager calls `status` over ADB and shows **Adjust layout** when the active launcher's response passes protocol validation. The `apply` method accepts a Base64-encoded layout. The `reset` method restores the default. The MCP tools `get_launcher_layout` and `apply_launcher_layout` use the same protocol and read-only protections. [Fields, ContentProvider examples and rendered layouts (Chinese)](../../reference/README-development.md#layoutjson-协议规范与画面对照)
 
 <a id="controller-protocol"></a>
 
@@ -42,7 +42,7 @@ A third-party launcher can include a default layout and Home background in `asse
 
 For every new game, verify keyboard and Wi-Fi controller play on PC, phone pairing and Wi-Fi controller play on Android TV, and a stable playfield as players join, disconnect or return. [Game input, connection display and acceptance checklist (Chinese)](game-controls.md)
 
-The game acts as the TCP server. The ESP32 controller initiates the connection. An Android game can reuse the Game Kit host's listener, service advertisement and input forwarding. An independent host implements the same discovery and input interfaces. [Game Kit controller support (Chinese)](../../resource/game-kit/README.md#puretv-wi-fi-实体手柄)
+The game acts as the TCP server. The ESP32 controller initiates the connection. An Android game can reuse the Game Kit host's listener, service advertisement and input forwarding. An independent host implements the same discovery and input interfaces. [Game Kit controller support (Chinese)](../../reference/game-kit/README.md#puretv-wi-fi-实体手柄)
 
 ### Service advertisement and discovery
 

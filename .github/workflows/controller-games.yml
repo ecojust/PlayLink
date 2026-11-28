@@ -10,9 +10,9 @@ on:
       - 'tools/controller-runtime-inputs.py'
       - 'tools/controller-emulator-batch.py'
       - 'tools/readme-controller-qa/**'
-      - 'resource/game-kit/android/**'
-      - 'resource/game-kit/legacy-controller-native/**'
-      - 'resource/game-kit/legacy-controller-web/**'
+      - 'reference/game-kit/android/**'
+      - 'reference/game-kit/legacy-controller-native/**'
+      - 'reference/game-kit/legacy-controller-web/**'
       - 'joystick-games/**/game.json'
       - 'joystick-games/**/src/**'
       - 'joystick-games/**/build.gradle'
@@ -59,7 +59,7 @@ jobs:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
         run: |
           set -euo pipefail
-          resource/launcher/puretv/gradlew --no-daemon --project-dir resource/game-kit/android testDebugUnitTest lintDebug 2>&1 | tee "$RUNNER_TEMP/shared-host.log"
+          resource/launcher/puretv/gradlew --no-daemon --project-dir reference/game-kit/android testDebugUnitTest lintDebug 2>&1 | tee "$RUNNER_TEMP/shared-host.log"
       - name: Prepare the unsigned Neon Rush Game Kit request from this checkout
         if: inputs.scope == 'home-8'
         run: |
@@ -88,8 +88,8 @@ jobs:
         with:
           name: controller-shared-reports
           path: |
-            resource/game-kit/android/build/reports/
-            resource/game-kit/android/build/test-results/
+            reference/game-kit/android/build/reports/
+            reference/game-kit/android/build/test-results/
             ${{ runner.temp }}/shared-host.log
           if-no-files-found: warn
 
