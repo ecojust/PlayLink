@@ -1120,29 +1120,43 @@ fn open_package_resource(
         .map_err(|_| "无法打开浏览器".into())
 }
 
-#[tauri::command]
-fn mcp_info(info: tauri::State<'_, mcp::Info>) -> mcp::Info {
-    info.inner().clone()
+struct McpSessions {
+    device: mcp::Info,
+    games: mcp::Info,
 }
 
-fn mcp_call(
-    app: &tauri::AppHandle,
-    bridge: &Bridge,
-    name: &str,
-    args: Value,
-) -> Result<Value, String> {
-    if bridge.closing.load(Ordering::Acquire) {
+fn remove_mcp_session(info: &mcp::Info) {
+    if let Err(error) = std::fs::remove_file(&info.session_path) {
+        if error.kind() != std::io::ErrorKind::NotFound {
+            eprintln!(
+                "无法删除 MCP 会话文件 {}: {error}",
+                info.session_path.display()
+            );
+        }
+    }
+}
+
+#[tauri::command]
+fn mcp_info(sessions: tauri::State<'_, McpSessions>) -> mcp::Info {
+    sessions.device.clone()
+}
+
+#[tauri::command]
+fn game_mcp_info(sessions: tauri::State<'_, McpSessions>) -> mcp::Info {
+    sessions.games.clone()
+}
+
+fn game_mcp_call(app: &tauri::AppHandle, name: &str, args: Value) -> Result<Value, String> {
+    if app.state::<Bridge>().closing.load(Ordering::Acquire) {
         return Err("管理器正在退出".into());
     }
     match name {
-        "list_local_games" => return Ok(json!(local_games::list(app)?)),
-        "register_local_game" => {
-            return Ok(json!(local_games::register(
-                app,
-                args["directory"].as_str().ok_or("缺少游戏目录")?,
-                args["title"].as_str(),
-            )?));
-        }
+        "list_local_games" => Ok(json!(local_games::list(app)?)),
+        "register_local_game" => Ok(json!(local_games::register(
+            app,
+            args["directory"].as_str().ok_or("缺少游戏目录")?,
+            args["title"].as_str(),
+        )?)),
         "open_local_game" => {
             let id = args["id"].as_str().ok_or("缺少本地游戏标识")?;
             let game = local_games::list(app)?
@@ -1161,9 +1175,9 @@ fn mcp_call(
                 app.emit_to("main", "play-local-game", ())
                     .map_err(|error| error.to_string())
             })?;
-            return Ok(json!({"requested":true,"id":id}));
+            Ok(json!({"requested":true,"id":id}))
         }
-        "get_gamepad_protocol" => return Ok(mcp::gamepad_protocol()),
+        "get_gamepad_protocol" => Ok(mcp::gamepad_protocol()),
         "get_gamepad_state" | "test_gamepad_button" => {
             let controllers = app.state::<GameControllers>();
             let active = controllers.0.lock().map_err(|_| "手柄服务不可用")?;
@@ -1176,12 +1190,20 @@ fn mcp_call(
                 state["active"] = json!(true);
                 return Ok(state);
             }
-            return server.ok_or("请先打开本地游戏")?.test_button(
+            server.ok_or("请先打开本地游戏")?.test_button(
                 args["session"].as_str().ok_or("缺少手柄会话")?,
                 args["key"].as_str().ok_or("缺少按键")?,
-            );
+            )
         }
-        _ => {}
+        _ => Err("未知的游戏 MCP 工具".into()),
+    }
+}
+
+fn device_mcp_call(app: &tauri::AppHandle, name: &str, args: Value) -> Result<Value, String> {
+    let state = app.state::<Bridge>();
+    let bridge = state.inner();
+    if bridge.closing.load(Ordering::Acquire) {
+        return Err("管理器正在退出".into());
     }
     if name == "close_manager" {
         if args["confirmShutdown"] != true {
@@ -1445,11 +1467,12 @@ fn main() {
     if let Some(code) = client_install::helper_entry(&args) {
         std::process::exit(code);
     }
-    if args.get(1).is_some_and(|arg| arg == "--mcp") {
+    let flag = args.get(1).and_then(|arg| arg.to_str()).unwrap_or_default();
+    if let Some(service) = mcp::Service::from_cli_flag(flag) {
         let result = args
             .get(2)
-            .ok_or_else(|| "用法：puretv-desktop --mcp <管理器显示的会话文件路径>".to_string())
-            .and_then(|path| mcp::relay(std::path::Path::new(path)));
+            .ok_or_else(|| format!("用法：puretv-desktop {flag} <管理器显示的会话文件路径>"))
+            .and_then(|path| mcp::relay(service, std::path::Path::new(path)));
         if let Err(error) = result {
             eprintln!("{error}");
             std::process::exit(1)
@@ -1503,14 +1526,21 @@ fn main() {
                 market_progress: Arc::new(Mutex::new(None)),
                 game_apk_channel: Arc::new(Mutex::new(None)),
             };
-            let handle = app.handle().clone();
-            let service = bridge.clone();
-            let info = mcp::start(
-                &directory,
-                Arc::new(move |name, args| mcp_call(&handle, &service, name, args)),
-            )?;
-            app.manage(info);
             app.manage(bridge);
+            let device_app = app.handle().clone();
+            let device = mcp::start(
+                mcp::Service::Device,
+                &directory,
+                Arc::new(move |name, args| device_mcp_call(&device_app, name, args)),
+            )?;
+            let game_app = app.handle().clone();
+            let games = mcp::start(
+                mcp::Service::Games,
+                &directory,
+                Arc::new(move |name, args| game_mcp_call(&game_app, name, args)),
+            )
+            .inspect_err(|_| remove_mcp_session(&device))?;
+            app.manage(McpSessions { device, games });
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -1566,13 +1596,18 @@ fn main() {
             start_game_controllers,
             stop_game_controllers,
             game_controller_state,
-            mcp_info
+            mcp_info,
+            game_mcp_info
         ])
         .build(context)
         .expect("无法启动 pureTV 电视管理器")
         .run(|app, event| {
             if matches!(event, tauri::RunEvent::Exit) {
                 app.state::<GameControllers>().close();
+                if let Some(sessions) = app.try_state::<McpSessions>() {
+                    remove_mcp_session(&sessions.device);
+                    remove_mcp_session(&sessions.games);
+                }
             }
             if let tauri::RunEvent::ExitRequested { api, .. } = event {
                 if request_shutdown(app) {
