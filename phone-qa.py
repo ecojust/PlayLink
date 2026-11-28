@@ -67,13 +67,23 @@ def press(cdp, phone, selector, dx=0, dy=0, hold=.5, capture=None):
         cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
 
 def main():
-    deadline=time.monotonic()+225
+    deadline=time.monotonic()+840
+    next_report = 0
     while time.monotonic()<deadline:
         image=screen()
+        now = time.monotonic()
+        if now >= next_report:
+            elapsed = round(840 - (deadline - now))
+            image.save(f'init-{elapsed:03d}s.png')
+            print(f'Waiting for the pause screen, {elapsed}s', flush=True)
+            print(adb('shell','dumpsys','meminfo','com.puretv.g546dcb567a').decode(errors='replace')[-750:], flush=True)
+            next_report=now+40
+        if not adb('shell','pidof','com.puretv.g546dcb567a').strip():
+            raise RuntimeError('Android app exited during startup')
         join=scan(image)
         if join and paused(image):
             break
-        time.sleep(2)
+        time.sleep(8)
     else:
         screen().save('phone-no-QR.png')
         raise RuntimeError('No scannable phone room QR on the visible TV pause menu')
