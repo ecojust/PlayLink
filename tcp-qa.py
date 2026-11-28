@@ -1,0 +1,159 @@
+"""Run in the emulator evidence directory, following phone disconnect. argv[1] = official joystick_sdk.py."""
+import importlib.util
+import io
+import json
+import re
+import socket
+import subprocess as sp
+import sys
+import threading
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from PIL import Image
+
+sdk = importlib.util.spec_from_file_location("joystick_sdk", sys.argv[1])
+module = importlib.util.module_from_spec(sdk)
+sdk.loader.exec_module(module)
+
+def adb(*args, timeout=15):
+    return sp.check_output(["adb", *args], timeout=timeout)
+
+class ObservedPad(module.JoystickClient):
+    """Use the SDK unchanged for all sends; retain the native server's individual ACKs."""
+    def drain_replies(self, sock):
+        pending = b""
+        while True:
+            try:
+                chunk = sock.recv(4096)
+            except socket.timeout:
+                continue
+            except OSError:
+                return
+            if not chunk:
+                return
+            pending += chunk
+            while b"\n" in pending:
+                data, pending = pending.split(b"\n", 1)
+                self.replies.append(json.loads(data))
+
+def capture(name):
+    raw = adb("exec-out","screencap","-p")
+    Path(name + ".png").write_bytes(raw)
+    return Image.open(io.BytesIO(raw)).convert("RGB")
+
+def visible_text(image):
+    # Upsample for the 11px gamepad identity badge rendered beside the HUD.
+    image = image.resize((image.width * 2, image.height * 2))
+    buf = io.BytesIO()
+    image.save(buf, format="PNG")
+    return sp.check_output(["tesseract", "stdin", "stdout", "--psm", "11"], input=buf.getvalue(),
+                           stderr=sp.DEVNULL, timeout=15).decode()
+
+def ui_labels():
+    try:
+        data = adb("exec-out","uiautomator","dump","/dev/tty",timeout=7)
+        last = data.find(b"</hierarchy>")
+        if last < 0:
+            return []
+        root = ET.fromstring(data[data.index(b"<?xml"):last + len(b"</hierarchy>")])
+        return [v for el in root.iter("node") for attr in ("text","content-desc")
+                if (v := el.get(attr, "").strip())]
+    except (ValueError,ET.ParseError,sp.SubprocessError):
+        return []
+
+def paused(text):
+    return bool(re.search(r"\b(paused|resume)\b",text,re.I))
+
+def current_speed(labels):
+    # Speed and its unit are adjacent text nodes in the game's speedometer.
+    for index, label in enumerate(labels):
+        if re.fullmatch(r"(km/?h|kph|mph)", label, re.I) and index and labels[index-1].isdigit():
+            return int(labels[index-1])
+        m = re.fullmatch(r"(\d+)\s*(km/?h|kph|mph)", label, re.I)
+        if m:
+            return int(m[1])
+    return None
+
+def observe(name, predicate, timeout=65):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        image = capture(name)
+        text = visible_text(image)
+        labels = ui_labels()
+        # Keep tokens, LAN URLs, etc. out of the result.
+        data = {"paused":paused(text) or paused(" ".join(labels)), "speed":current_speed(labels),
+                "identity":"HORIZON77" in re.sub(r"\W+","",text.upper()+" "+" ".join(labels).upper()),
+                "hud":bool(re.search(r"\b(km/h|mph|autopilot|journey|instruments|trip)\b",text+" "+" ".join(labels),re.I))}
+        print(name,data,flush=True)
+        if predicate(data):
+            report[name] = data
+            return data
+        time.sleep(.7)
+    raise RuntimeError("Screen assertion failed: "+name)
+
+def settle(seq):
+    for _ in range(80):
+        if any(m.get("type")=="ack" and m.get("seq")==seq for m in pad.replies):
+            return
+        time.sleep(.05)
+    raise RuntimeError(f"No native ACK for {seq}")
+
+def edge(key):
+    pad.button(key, "down")
+    settle(pad.seq)
+    time.sleep(.55)
+    pad.button(key, "up", 550)
+    settle(pad.seq)
+
+report={"test":"official Python SDK over ADB-forwarded TCP to the stock game host","physicalPad":False}
+stop = threading.Event()
+remote_port = int(sys.argv[2]) if len(sys.argv)>2 else 63485
+local = int(adb("forward","tcp:0",f"tcp:{remote_port}").decode().strip())
+pad = ObservedPad("127.0.0.1",local)
+pad.identity = "HORIZON77"
+pad.replies=[]
+try:
+    # The native input adapter requires explicit resume after losing a participating phone.
+    observe("tcp-00-paused",lambda d:d["paused"] and not d["identity"],100)
+    pad.connect()
+    settle(pad.seq)
+    def keepalive():
+        while not stop.wait(4):
+            try: pad.ping()
+            except OSError: return
+    threading.Thread(target=keepalive,daemon=True).start()
+    observe("tcp-01-joined",lambda d:d["identity"] and d["paused"])
+    edge("START")
+    observe("tcp-02-driving",lambda d:d["identity"] and not d["paused"] and d["hud"])
+    # A hands off the autopilot. B then resets the car to zero speed as in gameplay.
+    edge("A")
+    edge("B")
+    started=observe("tcp-03-reset",lambda d:not d["paused"] and d["hud"])
+    pad.button("UP","down")
+    settle(pad.seq)
+    time.sleep(2)
+    moved=observe("tcp-04-gas",lambda d: d["speed"] is not None and d["speed"] > (started["speed"] or 0)+1,45) if started["speed"] is not None else None
+    if moved is None:
+        # Some WebViews omit the numeric speed from Android accessibility. Archive the
+        # speedometer for visual review without counting a numerical speed assertion.
+        time.sleep(6)
+        capture("tcp-04-gas")
+    pad.button("RIGHT","down")
+    settle(pad.seq)
+    time.sleep(1.25)
+    pad.button("RIGHT","up",1250)
+    pad.button("UP","up",8000)
+    settle(pad.seq)
+    # Disconnect while still driving; the port must pause and remove the SDK identity.
+    stop.set()
+    pad.disconnect()
+    observe("tcp-05-disconnected",lambda d:d["paused"] and not d["identity"])
+    report["completed"]=True
+finally:
+    stop.set()
+    pad.disconnect()
+    report["acknowledgements"]=[m["seq"] for m in pad.replies if m.get("type")=="ack"]
+    Path("tcp-input.json").write_text(json.dumps(report,indent=2)+"\n")
+    adb("forward","--remove",f"tcp:{local}")
