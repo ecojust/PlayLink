@@ -88,6 +88,14 @@ try {
     assert.equal(await act(p,'download-adb').isDisabled(), true);
     await nav(p,'apps'); assert.equal(await p.locator('input[data-select-package]').count(),0);
   }, null);
+  await check('browser opens the TV apps repository from the install page', async p => {
+    await p.evaluate(() => {
+      window.open = url => { window.openedCatalog = url; return null; };
+    });
+    await nav(p, 'install');
+    await act(p, 'resource-catalog').click();
+    assert.equal(await p.evaluate(() => window.openedCatalog), 'https://github.com/ecojust/pureTV/tree/master/tv-apps');
+  }, null);
   const gamePage = 'http://127.0.0.1:48731/games/tetris/tv.html';
   const browserGamePage = 'https://apps.b14f.com/game-library/web/tetris/tv.html';
   // The message exchange crosses origins even offline. The staged game site has its own gameplay checks.
@@ -1255,8 +1263,8 @@ try {
     await p.locator('[data-close-json]').click();await p.locator('[data-u-node="user-0"]').click();await p.locator('[data-u-field="action"]').selectOption('com.example.extra');
     assert.equal(await p.locator('[data-u-field="name"]').inputValue(),'Extra TV');assert.equal(await p.locator('[data-u-field="text"]').inputValue(),'Extra TV');assert.equal(await p.locator('[data-u-field="color"]').inputValue(),'#ffffff');
   },addState,{layoutSupported:true,layout:unifiedLayout,layoutApps:[...unifiedApps,{packageName:'com.example.extra',label:'Extra TV'}]});
-  const modernLayout=JSON.parse(await readFile(new URL('../../resource/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
-  const mossTemplate=JSON.parse(await readFile(new URL('../../resource/launcher/moss/app/src/main/assets/layout.json',import.meta.url),'utf8'));
+  const modernLayout=JSON.parse(await readFile(new URL('../../tv-apps/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
+  const mossTemplate=JSON.parse(await readFile(new URL('../../tv-apps/launcher/moss/app/src/main/assets/layout.json',import.meta.url),'utf8'));
   const cctvApp={packageName:'com.ecojust.cctvlive',label:'CCTV Live',installed:true,enabled:true,system:false,protectedReason:null};
   const mossState=structuredClone(unifiedState);
   mossState.defaultHome='com.ecojust.mosstv/.MainActivity';
@@ -1708,7 +1716,7 @@ try {
     await shot(p,'layout-v5-properties-036');
     await p.locator('[data-u-act="apply"]').click();await p.locator('#confirm-operation').click();await p.waitForFunction(()=>window.__launcherRequests.some(r=>r.action==='applyLayout'));const applied=await p.evaluate(()=>window.__launcherRequests.find(r=>r.action==='applyLayout'));assert.equal(applied.layout.version,5);
   },unifiedState,{layoutSupported:true,layout:modernLayout,layoutApps:unifiedApps});
-  const novaLayout=JSON.parse(await readFile(new URL('../../resource/launcher/nova/layout.example.json',import.meta.url),'utf8'));
+  const novaLayout=JSON.parse(await readFile(new URL('../../tv-apps/launcher/nova/layout.example.json',import.meta.url),'utf8'));
   const novaComponent='com.ecojust.novatv/.MainActivity';
   const novaState=structuredClone(unifiedState);novaState.defaultHome=novaComponent;
   novaState.launchers.forEach(l=>l.isDefault=false);
@@ -1760,8 +1768,8 @@ try {
     assert.deepEqual(applied.layout.home.background,novaLayout.home.background);assert.deepEqual(applied.layout.apps.background,novaLayout.apps.background);
   },novaState,{layoutSupported:true,layout:novaLayout,layoutApps:novaApps});
   for(const name of ['aster','sol','moss','forma','mono','drift','circuit','pixel']){
-    const layout=JSON.parse(await readFile(new URL(`../../resource/launcher/${name}/layout.example.json`,import.meta.url),'utf8'));
-    const template=JSON.parse(await readFile(new URL(`../../resource/launcher/${name}/app/src/main/assets/layout.json`,import.meta.url),'utf8'));
+    const layout=JSON.parse(await readFile(new URL(`../../tv-apps/launcher/${name}/layout.example.json`,import.meta.url),'utf8'));
+    const template=JSON.parse(await readFile(new URL(`../../tv-apps/launcher/${name}/app/src/main/assets/layout.json`,import.meta.url),'utf8'));
     for(const section of ['home','apps'])for(const field of ['system','background','navigation'])assert.deepEqual(layout[section][field],template[section][field],`${name} example preserves shipped ${section}.${field}`);
     const packageName=`com.ecojust.${name}tv`,component=`${packageName}/.MainActivity`,state=snapshot();
     state.defaultHome=component;state.launchers.forEach(launcher=>launcher.isDefault=false);
@@ -1913,7 +1921,7 @@ try {
     assert.equal(await pending('/tmp/legacy.apk').locator('img.launcher-card-background').getAttribute('src'),updatedHomeCover);
     assert.deepEqual(await requests(p),[],'Import previews do not modify any television layout');
   },snapshot(),{launcherApks:[{path:'/tmp/with-image.apk',homeBackgroundColor:'#223344',homeBackground:homeCover,cover:updatedHomeCover},{path:'/tmp/color-only.apk',homeBackgroundColor:'#334455',cover:updatedHomeCover},{path:'/tmp/legacy.apk',cover:updatedHomeCover}]});
-  const protocolExample=JSON.parse(await readFile(new URL('../../resource/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
+  const protocolExample=JSON.parse(await readFile(new URL('../../tv-apps/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
   await check('documented v5 file and Home/Apps previews use identical configuration',async p=>{
     await nav(p,'launchers');await settled(p);await act(p,'open-layout').click();await p.locator('[data-unified-editor]').waitFor();await shot(p,'layout-v5-home');await p.locator('[data-u-page="apps"]').click();await shot(p,'layout-v5-apps');await p.locator('[data-u-act="json"]').click();assert.deepEqual(JSON.parse(await p.locator('.layout-json-viewer pre').innerText()),protocolExample);
   },unifiedState,{layoutSupported:true,layout:protocolExample,layoutApps:unifiedApps});

@@ -27,7 +27,7 @@ JACKAL_ART_DIR=/tmp/puretv-jackal-art node reference/joystick-games/jackal/tests
 node reference/joystick-games/jackal/tools/build-levels.cjs --check
 node --test reference/joystick-games/jackal/tests/game.test.cjs reference/joystick-games/jackal/tests/enemies.test.cjs reference/joystick-games/jackal/tests/scenes.test.cjs
 
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :jackal:assembleRelease :jackal:verifyReleaseSize \
   :jackal:testDebugUnitTest :jackal:lintDebug \
   -PjackalArtworkDir=/tmp/puretv-jackal-art

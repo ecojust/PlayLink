@@ -108,7 +108,7 @@ node reference/joystick-games/alien-shooter/tests/animation.mjs
 node reference/joystick-games/alien-shooter/tests/performance.mjs --samples 6 --warmup 1 --regressions
 node reference/joystick-games/alien-shooter/tools/bake-materials.mjs --verify
 
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :alien-shooter:testDebugUnitTest :alien-shooter:lintDebug :alien-shooter:assembleRelease :alien-shooter:verifyReleaseSize
 ```
 

@@ -27,12 +27,12 @@ const inspect=value=>page.evaluate(value=>{
 
 test('every bundled application supplies a 64px logo usable by launcher layouts',async()=>{
   const folders=[];
-  for(const location of ['resource/apps','reference/joystick-games']){
+  for(const location of ['tv-apps/apps','reference/joystick-games']){
     const root=new URL('../../'+location+'/',import.meta.url);
     for(const entry of await readdir(root,{withFileTypes:true})){
       if(!entry.isDirectory()||entry.name.startsWith('.'))continue;
       const folder=new URL(entry.name+'/',root);
-      if(location==='resource/apps'||existsSync(new URL('resource.json',folder)))folders.push(folder);
+      if(location==='tv-apps/apps'||existsSync(new URL('resource.json',folder)))folders.push(folder);
     }
   }
   assert.ok(folders.length>0,'The public app catalog is not empty');

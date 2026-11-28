@@ -117,7 +117,7 @@ cd desktop && npx playwright install chromium && cd ..
 node reference/joystick-games/tank/tests/compatibility.mjs
 node reference/joystick-games/tank/tests/controller.mjs
 node reference/joystick-games/tank/tests/capture.mjs
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :tank:assembleDebug :tank:testDebugUnitTest :tank:lintDebug :tank:verifyReleaseSize
 ```
 

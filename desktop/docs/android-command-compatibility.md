@@ -83,7 +83,7 @@ Manager 的安装使用电脑端 `adb install --user <id> -r <apk>`，其结果�
 
 Manager 的 `homes()` 使用 `cmd package`，没有 HOME 能力时保留可读应用目录但不确认默认桌面，停用／卸载继续关闭。错误、空输出、Resolver／Chooser 或多个候选组件都不能当作已确认的默认 HOME；猜测厂商桌面包名也不能替代读取结果。设置 HOME 后精确比较实际默认组件的复查必须保留。
 
-布局调整另外要求：当前默认启动器明确、目标用户一致、启动器提供兼容 Provider、返回有效协议与布局、写入后复查一致。仓库十款启动器的 `resource/launcher/*/app/build.gradle` 均声明 **minSdk 26**。所以“管理器能读取 Android 4.4/6 电视”“系统有 content call”“本仓库启动器 APK 能安装并编辑”是三项独立验收，不能互相替代。
+布局调整另外要求：当前默认启动器明确、目标用户一致、启动器提供兼容 Provider、返回有效协议与布局、写入后复查一致。仓库十款启动器的 `tv-apps/launcher/*/app/build.gradle` 均声明 **minSdk 26**。所以“管理器能读取 Android 4.4/6 电视”“系统有 content call”“本仓库启动器 APK 能安装并编辑”是三项独立验收，不能互相替代。
 
 ## 当前缺口及可以保持语义的修复
 

@@ -1512,7 +1512,7 @@ fn moss_layout_accepts_new_cctv_install_and_identifies_unavailable_old_apps() {
     let component = "com.ecojust.mosstv/com.ecojust.mosstv.MainActivity";
     let uri = "content://com.ecojust.mosstv.layout";
     let defaults: serde_json::Value = serde_json::from_str(include_str!(
-        "../../../../resource/launcher/moss/app/src/main/assets/layout.json"
+        "../../../../tv-apps/launcher/moss/app/src/main/assets/layout.json"
     ))
     .unwrap();
     {

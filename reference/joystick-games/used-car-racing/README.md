@@ -166,7 +166,7 @@ node reference/joystick-games/used-car-racing/tests/controller.mjs
 node reference/joystick-games/used-car-racing/tests/secure-controller.mjs
 node reference/joystick-games/used-car-racing/tests/integration.mjs
 
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :used-car-racing:assembleRelease :used-car-racing:testDebugUnitTest :used-car-racing:lintDebug :used-car-racing:verifyReleaseSize
 ```
 
