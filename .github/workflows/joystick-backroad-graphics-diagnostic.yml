@@ -31,7 +31,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -120,7 +120,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             tools
             puretv-joystick
       - uses: actions/setup-java@v4

@@ -21,7 +21,7 @@ from resource_catalog import HOSTED_GAME_PACKAGES, apk_info, expected_release_ce
 def verify_package(apk, game, tools, signed):
     slug = game['id']
     info = apk_info(apk, tools, allow_unsigned=not signed)
-    xml = ET.parse(ROOT / 'resource/apps/hosted-games/src/main/AndroidManifest.xml').getroot()
+    xml = ET.parse(ROOT / 'reference/hosted-games/src/main/AndroidManifest.xml').getroot()
     ns = '{http://schemas.android.com/apk/res/android}'
     if (info['packageName'], info['versionName'], info['versionCode']) != (
             HOSTED_GAME_PACKAGES[slug], xml.get(ns + 'versionName'), int(xml.get(ns + 'versionCode'))):

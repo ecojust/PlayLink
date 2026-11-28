@@ -41,9 +41,9 @@ public class StoreUiTest {
     private static String downloadedPath;
     static List<StoreEntry> entries() {
         List<StoreEntry> entries = new ArrayList<>();
-        String[] zh = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "折光工坊", "镜光接力", "拉索桥梁", "窗口装配", "异形装箱", "叠塔工匠", "夜桥接力", "四则二十四", "推箱子", "数独", "PureTV 桌面"};
-        String[] en = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "Refraction Workshop", "Mirror Relay", "Cable Bridge", "Window Assembly", "Shape Packing", "Tower Crafter", "Night Bridge Relay", "Twenty Four", "Sokoban", "Sudoku", "PureTV Home"};
-        for (int i = 0; i < zh.length; i++) entries.add(new StoreEntry("fixture" + i, zh[i], en[i], "为电视遥控器设计，轻松发现大屏应用。", "Designed for your remote. Discover more on your TV.", i < 5 ? "media" : i < 15 ? "game" : "launcher", "com.example.app" + i, "0.1.0", (i < 5 ? "media" : i < 15 ? "game" : "launcher") + "/fixture" + i + "/app-0.1.0.apk", "", "", repeat('a', 64), repeat('b', 64), repeat('c', 40), 3, 820000 + i * 31000, 19));
+        String[] zh = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "PureTV 桌面", "Nova 桌面", "Forma 桌面", "Moss 桌面", "Aster 桌面", "Sol 桌面", "Pixel 桌面", "Circuit 桌面", "Drift 桌面", "Mono 桌面", "示例桌面"};
+        String[] en = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "PureTV Home", "Nova Home", "Forma Home", "Moss Home", "Aster Home", "Sol Home", "Pixel Home", "Circuit Home", "Drift Home", "Mono Home", "Example Home"};
+        for (int i = 0; i < zh.length; i++) entries.add(new StoreEntry("fixture" + i, zh[i], en[i], "为电视遥控器设计，轻松发现大屏应用。", "Designed for your remote. Discover more on your TV.", i < 5 ? "media" : "launcher", "com.example.app" + i, "0.1.0", (i < 5 ? "media" : "launcher") + "/fixture" + i + "/app-0.1.0.apk", "", "", repeat('a', 64), repeat('b', 64), repeat('c', 40), 3, 820000 + i * 31000, 19));
         entries.add(new StoreEntry("alternative", "BiliTV", "BiliTV", "", "", "media", "", "",
                 "media/fixture0/app-0.0.8.apk", "", "", "", "", "", 0, 0, 0, "", "", "North Star Media", "0.0.8"));
         return entries;
@@ -91,7 +91,7 @@ public class StoreUiTest {
         try (ActivityController<TestActivity> c = Robolectric.buildActivity(TestActivity.class).setup().visible().windowFocusChanged(true)) {
             TestActivity a = c.get(); flush(a); layout(root(a), 960, 540);
             assertNotNull(root(a).findViewWithTag("tab-launcher")); assertEquals("media", field(a, "category"));
-            assertTrue(text(tag(a, "tab-media")).contains("5")); assertTrue(text(tag(a, "tab-game")).contains("10")); assertTrue(text(tag(a, "tab-launcher")).contains("1")); assertTrue(text(tag(a, "tab-updates")).contains("1"));
+            assertTrue(text(tag(a, "tab-media")).contains("5")); assertNull(root(a).findViewWithTag("tab-game")); assertTrue(text(tag(a, "tab-launcher")).contains("11")); assertTrue(text(tag(a, "tab-updates")).contains("1"));
             tag(a, "tab-updates").performClick(); layout(root(a), 960, 540);
             View card = tag(a, "card-0"); assertTrue(card.requestFocus()); assertSame(card, root(a).findFocus());
             a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_CENTER)); a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_CENTER));
@@ -104,16 +104,16 @@ public class StoreUiTest {
     }
     @Test public void pagingKeepsEveryAppReachableWithoutLoadingEntireCatalog() throws Exception {
         try (ActivityController<TestActivity> c = Robolectric.buildActivity(TestActivity.class).setup().visible().windowFocusChanged(true)) {
-            TestActivity a = c.get(); flush(a); tag(a, "tab-game").performClick(); layout(root(a), 960, 540); assertNull(root(a).findViewWithTag("card-9"));
-            tag(a, "next-page").performClick(); assertTrue(text(tag(a, "card-0")).contains("数独")); assertTrue(tag(a, "card-0").hasFocus());
-            tag(a, "previous-page").performClick(); assertTrue(text(tag(a, "card-0")).contains("折光工坊"));
+            TestActivity a = c.get(); flush(a); tag(a, "tab-launcher").performClick(); layout(root(a), 960, 540); assertNull(root(a).findViewWithTag("card-9"));
+            tag(a, "next-page").performClick(); assertTrue(text(tag(a, "card-0")).contains("Mono")); assertTrue(tag(a, "card-0").hasFocus());
+            tag(a, "previous-page").performClick(); assertTrue(text(tag(a, "card-0")).contains("PureTV"));
             a.onBackPressed(); assertEquals("media", field(a, "category")); assertSame(tag(a, "tab-media"), root(a).findFocus()); assertTrue(text(tag(a, "card-0")).contains("BiliTV"));
         }
     }
     @Test public void launcherTabAndRestoredFileIdOpenTheMarketEntry() throws Exception {
         Bundle saved = new Bundle();
         saved.putString("category", "launcher");
-        saved.putString("selectedMarketId", "fixture15");
+        saved.putString("selectedMarketId", "fixture5");
         try (ActivityController<TestActivity> c = Robolectric.buildActivity(TestActivity.class).setup(saved).visible()) {
             TestActivity a = c.get(); flush(a);
             assertEquals("launcher", field(a, "category"));

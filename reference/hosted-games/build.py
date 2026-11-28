@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 APP = Path(__file__).resolve().parent
-REPO = APP.parents[2]
-KIT = REPO / "resource/game-kit"
+REPO = APP.parents[1]
+KIT = APP.parent / "game-kit"
 ZXING_SHA256 = "8d8064c1636fdaef7189dd9055c7d59950a8940a12f2293956446ec3c109fd82"
 CONTROLLER_CLASSES = ("LanGameServer", "WifiControllerServer", "WifiControllerDiscovery")
 

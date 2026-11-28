@@ -7,7 +7,7 @@ p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.a
 slugs=['alien-shooter','used-car-racing','super-mario','tetris','jewel','jackal','tank']
 a.output.mkdir(parents=True,exist_ok=True)
 android=a.toolchain/'android-sdk/platforms/android-35/android.jar';jdk=a.toolchain/'jdk-17.0.21+9/bin/javac'
-common=[*(a.repo/'resource/game-kit/android/src/main/java/com/ecojust/gamekit').glob('WifiController*.java'),*(a.repo/'resource/game-kit/legacy-controller-native/src/main/java').rglob('*.java')]
+common=[*(a.repo/'reference/game-kit/android/src/main/java/com/ecojust/gamekit').glob('WifiController*.java'),*(a.repo/'reference/game-kit/legacy-controller-native/src/main/java').rglob('*.java')]
 script=Path(__file__);(a.output/'executed-compile-hosts.py').write_bytes(script.read_bytes())
 def check(slug):
  root=a.repo/'joystick-games'/slug;out=a.output/slug;out.mkdir(exist_ok=True);(out/'gen').mkdir(exist_ok=True);(out/'classes').mkdir(exist_ok=True)

@@ -297,7 +297,7 @@ def verify_assets(root, folder, manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path('fork'))
+    parser.add_argument('--root', type=Path, default=Path('reference/fork'))
     parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()
     root = args.root.resolve()

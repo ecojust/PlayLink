@@ -6,7 +6,7 @@
     "thresholdBytes": 10000000,
     "selection": "bytes > thresholdBytes",
     "treeSha256": "3ac37cac9752ae2b117f6335aaa1430a8e637d16a0a24e1a0733fc8210e3b508",
-    "notesSha256": "48e2187e01fcd040942a42718bbe624e7f27907cf7b424c615b563c31b5fff4c"
+    "notesSha256": "a4e8ded189f3c809981a8ffda9bbcd6ae09ba23e9a0e58391cf67f614df8302e"
   },
   "statistics": {
     "upstreamApkPaths": 228,
@@ -66,7 +66,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 63
         }
       ],
@@ -115,7 +115,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 68
         }
       ],
@@ -156,7 +156,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 55
         }
       ],
@@ -212,7 +212,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 54
         }
       ],
@@ -292,7 +292,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 53
         }
       ],
@@ -338,7 +338,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 60
         }
       ],
@@ -378,7 +378,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 64
         }
       ],
@@ -419,7 +419,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 62
         }
       ],
@@ -457,7 +457,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 69
         }
       ],
@@ -498,7 +498,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 56
         }
       ],
@@ -537,7 +537,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 58
         }
       ],
@@ -577,7 +577,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 66
         }
       ],
@@ -615,7 +615,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 61
         }
       ],
@@ -655,7 +655,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 67
         }
       ],
@@ -697,7 +697,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 94
         }
       ],
@@ -737,7 +737,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 46
         }
       ],
@@ -778,7 +778,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 40
         }
       ],
@@ -822,7 +822,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 37
         }
       ],
@@ -864,7 +864,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 70
         }
       ],
@@ -904,7 +904,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 49
         }
       ],
@@ -946,7 +946,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 39
         }
       ],
@@ -988,7 +988,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 45
         }
       ],
@@ -1028,7 +1028,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 43
         }
       ],
@@ -1070,7 +1070,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 47
         }
       ],
@@ -1110,7 +1110,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 50
         }
       ],
@@ -1153,7 +1153,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 36
         }
       ],
@@ -1195,7 +1195,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 35
         }
       ],
@@ -1238,7 +1238,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 48
         }
       ],
@@ -1278,7 +1278,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 44
         }
       ],
@@ -1319,7 +1319,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 38
         }
       ],
@@ -1367,7 +1367,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 41
         }
       ],
@@ -1411,7 +1411,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 42
         }
       ],
@@ -1456,7 +1456,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 88
         }
       ],
@@ -1507,7 +1507,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 89
         }
       ],
@@ -1551,11 +1551,11 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 77
         },
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 78
         }
       ],
@@ -1601,7 +1601,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 109
         }
       ],
@@ -1642,7 +1642,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 90
         }
       ],
@@ -1683,7 +1683,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 102
         }
       ],
@@ -1700,7 +1700,7 @@
       "priority": "P3",
       "sizeApproach": "先用Android系统解码与精简电视UI，不内置视频；只支持简单、自有或用户提供的节目目录。完整多格式软解码及脚本运行时需单独评估，<10MB尚未实测。",
       "notes": [
-        "fork/media/fantaiying已收录同名家族的小包“影视/飯太硬.apk”（9,360,329字节）；并非整个应用未收录。",
+        "reference/fork/media/fantaiying已收录同名家族的小包“影视/飯太硬.apk”（9,360,329字节）；并非整个应用未收录。",
         "本次未下载大包，不能认定其包名/签名与已收录小包相同，也不能仅凭体积推断新增功能。",
         "README对饭太硬显示红色状态，仅记录上游当时标识。"
       ],
@@ -1734,7 +1734,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 20
         }
       ],
@@ -1780,7 +1780,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 29
         }
       ],
@@ -1824,7 +1824,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 28
         }
       ],
@@ -1868,7 +1868,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 110
         }
       ],
@@ -1949,7 +1949,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 21
         }
       ],
@@ -1992,7 +1992,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 23
         }
       ],
@@ -2033,7 +2033,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 24
         }
       ],
@@ -2076,11 +2076,11 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 25
         },
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 26
         }
       ],
@@ -2134,7 +2134,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 13
         }
       ],
@@ -2184,7 +2184,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 13
         }
       ],
@@ -2227,7 +2227,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 27
         }
       ],
@@ -2268,7 +2268,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 92
         }
       ],
@@ -2316,7 +2316,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 34
         }
       ],
@@ -2400,11 +2400,11 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 14
         },
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 15
         }
       ],
@@ -2454,7 +2454,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 16
         }
       ],
@@ -2500,7 +2500,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 17
         }
       ],
@@ -2544,7 +2544,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 18
         }
       ],
@@ -2587,7 +2587,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 98
         }
       ],
@@ -2628,7 +2628,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 82
         }
       ],
@@ -2668,7 +2668,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 81
         }
       ],
@@ -2708,7 +2708,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 100
         }
       ],
@@ -2746,7 +2746,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 101
         }
       ],
@@ -2784,7 +2784,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 103
         }
       ],
@@ -2824,7 +2824,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 105
         }
       ],
@@ -2864,7 +2864,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 106
         }
       ],
@@ -2903,7 +2903,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 104
         }
       ],
@@ -2942,7 +2942,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 111
         }
       ],
@@ -2981,7 +2981,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 71
         }
       ],
@@ -3029,7 +3029,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 73
         }
       ],
@@ -3070,7 +3070,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 72
         }
       ],
@@ -3112,7 +3112,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 85
         }
       ],
@@ -3153,7 +3153,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 112
         }
       ],
@@ -3201,7 +3201,7 @@
       "descriptionBasis": "filename-inference",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 83
         }
       ],
@@ -3241,7 +3241,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 84
         }
       ],
@@ -3282,7 +3282,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 108
         }
       ],
@@ -3323,7 +3323,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 95
         }
       ],
@@ -3364,7 +3364,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 96
         }
       ],
@@ -3405,7 +3405,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 97
         }
       ],
@@ -3445,7 +3445,7 @@
       "descriptionBasis": "filename-inference",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 107
         }
       ],
@@ -3485,7 +3485,7 @@
       "descriptionBasis": "upstream-readme",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 87
         }
       ],
@@ -3527,7 +3527,7 @@
       "descriptionBasis": "filename-inference",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 74
         }
       ],
@@ -3568,7 +3568,7 @@
       "descriptionBasis": "filename-inference",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 86
         }
       ],
@@ -3609,7 +3609,7 @@
       "descriptionBasis": "filename-inference",
       "evidence": [
         {
-          "path": "fork/upstream/README.md",
+          "path": "reference/fork/upstream/README.md",
           "line": 76
         }
       ],

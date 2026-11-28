@@ -25,7 +25,7 @@ safe_logo = import_module('update-tv-store-catalog').safe_logo
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'resource/apps/putrtv-store/src/main/assets/catalog-snapshot.json'
 SOURCE = 'https://apps.b14f.com'
-CATEGORIES = ('game', 'launcher', 'media')
+CATEGORIES = ('launcher', 'media')
 MAX_APK = 512 * 1024 * 1024
 
 
@@ -94,7 +94,7 @@ def discover():
                 page.feed(html)
                 for name, is_dir in page.children:
                     path = folder + '/' + name
-                    if is_dir and folder in CATEGORIES:
+                    if is_dir and folder in CATEGORIES and path != 'media/hosted-games':
                         children.append(path)
                     elif not is_dir:
                         files.add(path)

@@ -9,11 +9,11 @@ The connection list reads cached seats. A phone is identified by its player numb
 Standalone games use A/X for action A, B for action B, and Y for SELECT. Game-specific action labels remain in each game's UI and README. The two-control-seat hosts preserve independent identifiers and sessions; Alien Shooter is single-player.
 
 ```sh
-python3 resource/game-kit/legacy-controller-web/sync.py --check
-node --test resource/game-kit/legacy-controller-web/adapter.test.cjs
-node resource/game-kit/legacy-controller-web/connection-layout.mjs
+python3 reference/game-kit/legacy-controller-web/sync.py --check
+node --test reference/game-kit/legacy-controller-web/adapter.test.cjs
+node reference/game-kit/legacy-controller-web/connection-layout.mjs
 TMPDIR=/dev/shm/neon-chrome-temp PURETV_PACKAGE=/path/to/playwright/package.json \
-  node resource/game-kit/legacy-controller-web/browser-3d.mjs /fresh/output/path
+  node reference/game-kit/legacy-controller-web/browser-3d.mjs /fresh/output/path
 ```
 
 The browser checks use ordinary input through an explicitly synthetic Android bridge and real animation frames, with no game-state, camera or clock writes. They are not TCP/NSD, Android-device, physical-controller or performance evidence. Preserve the exact executed scripts, hashes and any failed attempts alongside later official SDK/native acceptance.

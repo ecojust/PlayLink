@@ -13,6 +13,7 @@ import java.net.URL;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 import javax.net.ssl.HttpsURLConnection;
@@ -22,6 +23,7 @@ import javax.net.ssl.SSLSocketFactory;
 
 /** HTTPS market transport. Validate the host and path before every request and redirect. */
 public final class StoreNetwork {
+    static final List<String> CATEGORIES = Collections.unmodifiableList(Arrays.asList("launcher", "media"));
     static final String SOURCE = "https://apps.b14f.com";
     private static final Pattern MODIFIED = Pattern.compile("(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?:0[1-9]|[12][0-9]|3[01]) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [0-9]{4} (?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60) GMT");
     private static final long TRANSFER_TIMEOUT_MS = 15L * 60 * 1000;
@@ -49,10 +51,14 @@ public final class StoreNetwork {
         } catch (URISyntaxException e) { throw new IOException("Invalid market path", e); }
     }
 
+    static boolean excludedGamePath(String path) {
+        return path.startsWith("game/") || path.startsWith("media/hosted-games/");
+    }
+
     static boolean validPath(String path) {
-        if (path == null || path.length() > 2048 || path.indexOf('\\') >= 0) return false;
+        if (path == null || excludedGamePath(path) || path.length() > 2048 || path.indexOf('\\') >= 0) return false;
         String[] segments = path.split("/", -1);
-        if (segments.length < 2 || !Arrays.asList("game", "launcher", "media").contains(segments[0])) return false;
+        if (segments.length < 2 || !CATEGORIES.contains(segments[0])) return false;
         for (int i = 1; i < segments.length; i++) {
             String part = segments[i];
             if (part.length() > 255 || part.equals(".") || part.equals("..") || (part.isEmpty() && i != segments.length - 1)) return false;

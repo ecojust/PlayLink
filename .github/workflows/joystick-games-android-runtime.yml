@@ -47,7 +47,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             joystick-games
-            resource/game-kit
+            reference/game-kit
             docs/puzzle-nine/browser
             tools
             puretv-joystick

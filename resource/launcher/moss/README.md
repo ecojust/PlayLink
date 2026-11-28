@@ -20,7 +20,7 @@ Version 0.5.0 uses the new shared pureTV signing certificate and cannot update i
 
 森林晨雾与侧栏应用矩阵，静谧自然风格。独立包名 `com.ecojust.mosstv`，与其他启动器并存。采用 layout.json v5，画面位置、用户应用、文字、SVG 图标、颜色与页面背景均可由管理器读取和调整。
 
-[下载 APK](MossTV-0.5.1.apk?raw=1) · [源码归档](source.tar.gz) · [布局示例](layout.example.json) · [协议与接入规范](../../README-development.md#layoutjson-规范与画面对照) · [SHA256](SHA256SUMS.txt)
+[下载 APK](MossTV-0.5.1.apk?raw=1) · [源码归档](source.tar.gz) · [布局示例](layout.example.json) · [协议与接入规范](../../../reference/README-development.md#layoutjson-规范与画面对照) · [SHA256](SHA256SUMS.txt)
 
 | 首页 | 应用页 |
 | --- | --- |

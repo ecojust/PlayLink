@@ -59,7 +59,7 @@ def verify_artifact(*, source, source_sha, workflow_sha, slug, run_id, artifact,
     builder = load_builder()
     source = builder.checked_directory(source, 'source checkout')
     require(command(['git', 'rev-parse', 'HEAD'], cwd=source).decode().strip() == source_sha, 'Source checkout mismatch')
-    builder.KIT = builder.checked_directory(source / 'resource/game-kit', 'source game kit')
+    builder.KIT = builder.source_kit(source)
     builder.validate_native_source(builder.KIT)
     game = builder.checked_directory(source / 'joystick-games' / slug, 'game source')
     meta = builder.metadata(game)

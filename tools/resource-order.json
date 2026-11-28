@@ -30,7 +30,6 @@
     "joystick-games/neon-rush"
   ],
   "tools": [
-    "apps/putrtv-store",
-    "apps/hosted-games"
+    "apps/putrtv-store"
   ]
 }

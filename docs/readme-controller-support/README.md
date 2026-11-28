@@ -57,11 +57,11 @@
 
 ## 验证记录
 
-- [玩法模型复用核对](../../resource/game-kit/docs/readme-controller-support/model-reuse.json)：19款模型与上一正式Android包逐字节相同；霓虹采用已交付macOS 0.1.3的转向修复源码。原关卡验证保留，不把本轮手柄录像当作重新通关全部关卡。
+- [玩法模型复用核对](../../reference/game-kit/docs/readme-controller-support/model-reuse.json)：19款模型与上一正式Android包逐字节相同；霓虹采用已交付macOS 0.1.3的转向修复源码。原关卡验证保留，不把本轮手柄录像当作重新通关全部关卡。
 - [旧包基线盘点](../../tools/readme-controller-qa/baseline-inventory.json)：仅旧霓虹APK已有TCP服务，其他19款旧包未包含。
-- [共享协议与输入前测](../../resource/game-kit/docs/readme-controller-support/preflight/README.md)：27真实TCP测试、16合成runtime测试及未签名编译；各阶段来源哈希保留。
-- [11旧宿主原生编译](../../resource/game-kit/docs/readme-controller-native/README.md)：384项原生JUnit通过，其中包含44项新增Activity回归；保留历次构建失败与修正记录。
-- [实际SDK浏览器预检](../../resource/game-kit/docs/readme-controller-support/sdk-browser/README.md)：20款方向和主要动作通过，原始失败和实际执行脚本保留；不等同于Android设备验收。
+- [共享协议与输入前测](../../reference/game-kit/docs/readme-controller-support/preflight/README.md)：27真实TCP测试、16合成runtime测试及未签名编译；各阶段来源哈希保留。
+- [11旧宿主原生编译](../../reference/game-kit/docs/readme-controller-native/README.md)：384项原生JUnit通过，其中包含44项新增Activity回归；保留历次构建失败与修正记录。
+- [实际SDK浏览器预检](../../reference/game-kit/docs/readme-controller-support/sdk-browser/README.md)：20款方向和主要动作通过，原始失败和实际执行脚本保留；不等同于Android设备验收。
 - [构建与签名流程](../../tools/README-controller-release.md)：构建不接触发布密钥，签名核对来源、包名、递增版本和旧证书；测试观察器单独标为测试产物。
 - [任务记录](../../history/2026-11-15-003.md)。
 

@@ -33,7 +33,7 @@ Version 0.5.0 uses the new shared pureTV signing certificate and cannot update i
 
 布局屏幕基准 960 × 540，位置按该尺寸缩放。`layout.example.json` 使用 6 个仓库应用的真实包名；示例只可在相应 APK 已安装后导入。首页前 6 个用户应用默认使用本主题的编排，应用页自动生成全部已安装用户应用。超过协议大小预算时优先压缩背景和缩短显示文案，保留包名与功能。
 
-完整协议见 [layout v5 规范](../../README-development.md)。源码、资源和 APK 位于同一独立目录，包名 `com.ecojust.astertv`，可与其他启动器共存。
+完整协议见 [layout v5 规范](../../../reference/README-development.md)。源码、资源和 APK 位于同一独立目录，包名 `com.ecojust.astertv`，可与其他启动器共存。
 
 ## 构建与验证
 

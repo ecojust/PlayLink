@@ -9,7 +9,7 @@
 需要 JDK 17、Android SDK Platform 35、Build Tools 34.0.0 和 ZXing Core 3.5.3。
 
 ```bash
-python3 resource/game-kit/build.py \
+python3 reference/game-kit/build.py \
   --game joystick-games/neon-rush \
   --output /tmp/neon-rush-build \
   --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" \
@@ -42,7 +42,7 @@ python3 resource/game-kit/build.py \
 原生安全/生命周期/LAN 测试位于 `android/src/test`，`controller-test.mjs` 验证手机触摸交互。每款还需规则测试、浏览器真实输入回归、界面目视核对、最终签名与资源一致性检查，以及正常游玩录像。
 
 ```bash
-node resource/game-kit/qa/input-lifecycle-test.mjs --output /tmp/puretv-input-lifecycle
+node reference/game-kit/qa/input-lifecycle-test.mjs --output /tmp/puretv-input-lifecycle
 ```
 
 此项在 Chromium 中用手动推进的 RAF、探针模型和受控手机快照验证输入协议，包括持续确认键、短按、取消、暂停及断线恢复；它不代表实际游玩、帧率或实体硬件测试。旧游戏兼容性和新游戏的实际操作仍需分别回归。
@@ -56,6 +56,6 @@ node resource/game-kit/qa/input-lifecycle-test.mjs --output /tmp/puretv-input-li
 
 共享宿主同时提供 TCP JSONL v1 手柄服务：首选端口63485，冲突时广播实际分配端口；通过NsdManager注册`_puretv._tcp`和TXT `version=1`，退出/按Home切换应用时撤销；临时窗口失焦或原生确认框保留监听、端口和会话，但隔离所有按键，恢复后须真实松开再按。ESP32协议按仓库AGENTS实现，扫码手机的HTTP/WebSocket入口继续保留。
 
-UP/DOWN/LEFT/RIGHT对应方向，START对应开始/暂停，A/X对应动作A，B/Y对应动作B。Wi-Fi连接优先于扫码手机；控制源或连接代际改变会暂停并取消旧输入。动作/START的sync不产生新操作，长按不依赖扫码协议的750ms刷新周期。`GameDef.afterUI`另收到`controllerKind`和`wifiController`发现状态；具体飞车说明见[Wi-Fi接入](../apps/neon-rush/docs/WIFI-CONTROLLER.md)。
+UP/DOWN/LEFT/RIGHT对应方向，START对应开始/暂停，A/X对应动作A，B/Y对应动作B。Wi-Fi连接优先于扫码手机；控制源或连接代际改变会暂停并取消旧输入。动作/START的sync不产生新操作，长按不依赖扫码协议的750ms刷新周期。`GameDef.afterUI`另收到`controllerKind`和`wifiController`发现状态；具体飞车说明见[Wi-Fi接入](../../joystick-games/neon-rush/docs/WIFI-CONTROLLER.md)。
 
 旧独立游戏通过同一TCP实现的 `WifiControllerServer(maxPlayers, true)` 适配一至两席位：A/X=动作A、B=动作B、Y=SELECT；Game Kit默认单席位且B/Y仍为动作B。双人按controller_id区分，断线席位保留15秒；同ID新TCP替换旧连接并生成新session，同步按住的动作不触发新操作。网页只读快照包含抑制后的九键buttons用于诊断。

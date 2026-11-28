@@ -108,7 +108,7 @@ def verify_committed_assets(slug, host, source_sha, actual):
     game_dir = batch.release.committed_game_dir(ROOT, source_sha, slug)
     prefixes = [game_dir+'/src/main/assets/']
     if host == 'game-kit':
-        prefixes.append('resource/game-kit/web/')
+        prefixes.extend(('reference/game-kit/web/', 'resource/game-kit/web/'))
     names = subprocess.check_output(['git','ls-tree','-r','--name-only',source_sha,'--',*prefixes],cwd=ROOT,text=True).splitlines()
     expected = {}
     for name in names:
@@ -136,12 +136,12 @@ def prepare_requests(args):
         if game['id'] not in games or game['host'] != 'game-kit':
             continue
         app = ROOT / 'joystick-games' / game['id']
-        prefixes = ['resource/game-kit/android/src/main', 'resource/game-kit/web',
+        prefixes = ['reference/game-kit/android/src/main', 'reference/game-kit/web',
                     str(app.relative_to(ROOT) / 'src'), str(app.relative_to(ROOT) / 'game.json'),
                     str(app.relative_to(ROOT) / 'icon.xml')]
         assert not subprocess.check_output(['git', 'diff', args.source_sha, '--', *prefixes], cwd=ROOT)
         output = args.output / 'builds' / game['id']
-        command = ['python3', str(ROOT/'resource/game-kit/build.py'), '--game', str(app),
+        command = ['python3', str(ROOT/'reference/game-kit/build.py'), '--game', str(app),
                    '--output', str(output), '--cache', str(args.output/'dex-cache'),
                    '--sdk', str(args.sdk), '--jdk', str(args.jdk), '--zxing', str(args.zxing)]
         output.mkdir(parents=True)
@@ -149,7 +149,7 @@ def prepare_requests(args):
             run = subprocess.run(command, cwd=ROOT, stdout=stdout, stderr=stderr)
         write(output/'execution.json', {'argv':command, 'exitCode':run.returncode, 'sourceSha':args.source_sha})
         assert run.returncode == 0, str(output/'build.stderr.log')
-        request = ['python3', str(ROOT/'resource/game-kit/prepare-signing-request.py'), '--build', str(output),
+        request = ['python3', str(ROOT/'reference/game-kit/prepare-signing-request.py'), '--build', str(output),
                    '--source-sha', args.source_sha, '--output', str(args.output/'requests-tree')]
         subprocess.run(request, cwd=ROOT, check=True)
         rows.append({'game':game['id'], 'build':str(output), 'request':str(args.output/'requests-tree/requests'/game['id'])})
@@ -197,7 +197,7 @@ def stage(args):
         for name, data in actual.items():
             local = ROOT/'joystick-games'/slug/'src/main/assets'/name
             if not local.exists() and games[slug]['host'] == 'game-kit':
-                local = ROOT/'resource/game-kit/web'/name
+                local = ROOT/'reference/game-kit/web'/name
             if local.is_file():
                 assert local.read_bytes() == data, 'Production asset changed since signing: '+str(local)
         model_path = batch.release.committed_game_dir(ROOT, rollout['baseCommit'], slug)+'/src/main/assets/game-model.js'
@@ -269,7 +269,7 @@ def stage(args):
         for name in ['export-manifest.json', *manifest['files']]:
             preserve(relative(source, name), relative(target, name))
     results = []
-    progress = read(ROOT/'resource/game-kit/progress.json')
+    progress = read(ROOT/'reference/game-kit/progress.json')
     progress_by_id = {g['id']:g for g in progress['games']}
     for slug, game, old, binding, receipt, receipt_file, case, driver, image, video, export, choice, probe in prepared:
         app = ROOT/'joystick-games'/slug;release = app/'docs/releases'/game['version'];run = str(export['runId'])
@@ -319,7 +319,7 @@ def stage(args):
             entry['previousReleases'] = entry.get('previousReleases',[])+[previous_entry]
         game.update(status='signed_apk_status_verified',sourceCommit=receipt['sourceSha'],sha256=binding['package']['sha256'],verification='../../joystick-games/'+slug+'/docs/releases/'+game['version']+'/verification.json')
         results.append({'game':slug,'runId':run,'artifactSourceSha':receipt['sourceSha'],'qaSourceSha':export['qaSourceSha'],'apkSha256':binding['package']['sha256'],'scope':SCOPE})
-    write(ROOT/'resource/game-kit/progress.json', progress)
+    write(ROOT/'reference/game-kit/progress.json', progress)
     rollout.update(status='signed_apks_status_verified_pending_publication',acceptanceScope=SCOPE,fullGameplayAcceptancePerformedInThisUpdate=False)
     write(ROLLOUT, rollout)
     write(ROOT/'docs/controller-client-status/acceptance-set.json', {'status':'passed','scope':SCOPE,'games':results,'fullGameplayAcceptancePerformedInThisUpdate':False,'physicalTvTested':False,'physicalPhoneTested':False,'physicalEsp32Tested':False})

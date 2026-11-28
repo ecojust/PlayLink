@@ -15,7 +15,7 @@ provide those files manually. Only indexed TV assets are served to the native
 bridge origin. The phone can load only its controller files and public config.
 
 ```sh
-python3 resource/game-kit/build.py \
+python3 reference/game-kit/build.py \
   --game joystick-games/neon-rush \
   --output /workspace/scratch/hundred-games/neon-rush/build
 ```
@@ -38,7 +38,7 @@ uses touch steering and does not advertise unimplemented motion control.
 Run the shared host regressions after changes to native code:
 
 ```sh
-cd resource/game-kit/android
+cd reference/game-kit/android
 JAVA_HOME=/workspace/scratch/usedcar-local-https/jdk-17.0.21+9 \
 ANDROID_HOME=/workspace/scratch/usedcar-android-sdk \
 GRADLE_USER_HOME=/workspace/scratch/usedcar-gradle \
@@ -46,7 +46,7 @@ GRADLE_USER_HOME=/workspace/scratch/usedcar-gradle \
   --offline --no-daemon testDebugUnitTest lintDebug
 ```
 
-`node resource/game-kit/controller-test.mjs` loads the real phone page in
+`node reference/game-kit/controller-test.mjs` loads the real phone page in
 Chromium and tests a simulated LAN peer, multi-touch, edge zones, cancellation,
 background/reconnect handling and selection prevention. Its results are
 browser tests, not claims of physical-phone/TV validation. Every game's own
@@ -58,7 +58,7 @@ The root workflow owner commits the exact source to a reviewable source ref,
 rebuilds that source locally, then creates request files:
 
 ```sh
-python3 resource/game-kit/prepare-signing-request.py \
+python3 reference/game-kit/prepare-signing-request.py \
   --build /workspace/scratch/hundred-games/neon-rush/build \
   --source-sha EXACT_40_CHARACTER_SOURCE_SHA \
   --output /path/to/request-worktree
@@ -105,7 +105,7 @@ After the entire workflow succeeds, download through GitHub's blob API. This
 avoids temporary Azure artifact URLs:
 
 ```sh
-python3 resource/game-kit/fetch-signed.py \
+python3 reference/game-kit/fetch-signed.py \
   --run-id SIGNING_WORKFLOW_RUN_ID \
   --slug neon-rush \
   --source-sha EXACT_40_CHARACTER_SOURCE_SHA \
@@ -128,7 +128,7 @@ has been integrated; output branches are always tied to one numeric run ID.
 Run the portable protocol regressions after changing the export/download tools:
 
 ```sh
-python3 resource/game-kit/export-test.py
+python3 reference/game-kit/export-test.py
 ```
 
 These standard-library tests build temporary data fixtures and simulate GitHub

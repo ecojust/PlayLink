@@ -7,12 +7,12 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {fileURLToPath} from 'node:url';
 import {mkdir,readdir,readFile,writeFile,copyFile} from 'node:fs/promises';
-import {run,delay,sha256} from '../../resource/game-kit/qa/common.mjs';
+import {run,delay,sha256} from '../../reference/game-kit/qa/common.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const [outputArgument,jdk,jsonJar]=process.argv.slice(2),output=path.resolve(outputArgument);
 await mkdir(output,{recursive:true});assert.equal((await readdir(output)).length,0);
-const sources=['tools/readme-controller-qa/status-peer-heartbeat-test.mjs','tools/readme-controller-qa/sdk-peer.py','tools/readme-controller-qa/WifiWireHarness.java','puretv-joystick/joystick_sdk.py','resource/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java'];
+const sources=['tools/readme-controller-qa/status-peer-heartbeat-test.mjs','tools/readme-controller-qa/sdk-peer.py','tools/readme-controller-qa/WifiWireHarness.java','puretv-joystick/joystick_sdk.py','reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java'];
 const hashes={};for(const name of sources){hashes[name]=sha256(await readFile(path.join(root,name)));await copyFile(path.join(root,name),path.join(output,'executed-'+path.basename(name)));}
 assert.equal(sha256(await readFile(jsonJar)),'3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed');
 const report={scope:'Original SDK optional-heartbeat fixture with a real production JVM TCP receiver; no Android or game acceptance',status:'running',sourceHashes:hashes,wire:[],modelWrites:false,clockOverrides:false,physicalTvTested:false,physicalEsp32Tested:false};

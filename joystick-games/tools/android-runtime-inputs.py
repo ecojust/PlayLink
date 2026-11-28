@@ -21,7 +21,8 @@ from resource_catalog import apk_info
 spec = importlib.util.spec_from_file_location('joystick_android_build', Path(__file__).with_name('android-build.py'))
 build = importlib.util.module_from_spec(spec); spec.loader.exec_module(build)
 GAMES = build.LEGACY_PACKAGES
-PHONE = {'resource/game-kit/web/' + name for name in ('controller.html', 'controller.js', 'controller.css')}
+KIT = 'reference/game-kit/'
+LEGACY_KIT = 'resource/game-kit/'
 artifact_spec = importlib.util.spec_from_file_location('runtime_actions_artifact', Path(__file__).with_name('android-runtime-artifact.py'))
 actions_artifact = importlib.util.module_from_spec(artifact_spec); artifact_spec.loader.exec_module(actions_artifact)
 
@@ -61,14 +62,23 @@ def tree(root, commit, *paths):
     return set(filter(None, git(root, 'ls-tree', '-r', '--name-only', commit, '--', *paths).decode().splitlines()))
 
 
+def kit_path(root, commit):
+    return KIT if tree(root, commit, KIT + 'build.py') else LEGACY_KIT
+
+
+def current_name(name):
+    return KIT + name[len(LEGACY_KIT):] if name.startswith(LEGACY_KIT) else name
+
+
 def expected_inputs(root, commit, slug):
+    kit = kit_path(root, commit)
     game = 'joystick-games/' + slug + '/'
-    exact = {'resource/game-kit/build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
-             '.github/workflows/joystick-games-android.yml', *PHONE,
+    exact = {kit + 'build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
+             '.github/workflows/joystick-games-android.yml', *(kit + 'web/' + name for name in build.PHONE),
              *[game + name for name in ('game.json', 'package.json', 'package-lock.json', 'build.mjs')]}
     exact.update(game + name for name in build.GAME_BUILD_FILES.get(slug, ()))
     extra_folders = [game + name for name in build.GAME_BUILD_DIRECTORIES.get(slug, ())]
-    required = tree(root, commit, 'resource/game-kit/android/src/main', game + 'src', game + 'dist', 'joystick-games/shared/web', *extra_folders)
+    required = tree(root, commit, kit + 'android/src/main', game + 'src', game + 'dist', 'joystick-games/shared/web', *extra_folders)
     required |= {n for n in tree(root, commit, 'joystick-games/tools') if fnmatch.fnmatch(n, 'joystick-games/tools/android-*.py')}
     required |= tree(root, commit, 'joystick-games/tools/fixtures/audio')
     if tree(root, commit, 'tools/game_icons.py'):
@@ -91,10 +101,11 @@ def expected_inputs(root, commit, slug):
 
 
 def production_path(name, slug):
+    name = current_name(name)
     game = 'joystick-games/' + slug + '/'
     return (name in build.ARTWORK_TOOLS or Path(name).suffix.lower() in {'.jpg', '.jpeg', '.webp', '.png'} or
             name in (build.REGISTRY, build.POLICY_PATH) or name.startswith(('joystick-games/shared/crisp/', 'joystick-games/shared/triptych/')) or
-            name.startswith('resource/game-kit/android/src/main/') or name in PHONE or
+            name.startswith(KIT + 'android/src/main/') or name in {KIT + 'web/' + file for file in build.PHONE} or
             (name.startswith('joystick-games/shared/web/') and '.test.' not in name) or
             name.startswith(game + 'src/') or name.startswith(game + 'dist/') or
             name in {game + f for f in build.GAME_BUILD_FILES.get(slug, ())} or
@@ -140,6 +151,10 @@ OBSERVER_WITH_GHOST_BOUNDS = '9c10a920e18a094c2650ab86924192cc9745daf8b0a792a732
 
 
 def compatible_observer_input(name, original_sha, qa_sha):
+    # These exact builder versions differ only in the location of the Game Kit.
+    if name == 'joystick-games/tools/android-build.py' and (original_sha, qa_sha) == (
+            '66d2725e95245f72aa0f16b57ab0a44bab90312cf2cee3b0c5ab8fe56a92d7f0', '7f28aa0b67c5d2cc59a40c69544eade9f9bde7e41ad9609a2abdb110a4ad3e45'):
+        return True
     return original_sha == qa_sha or (name == OBSERVER_SOURCE and original_sha == OBSERVER_WITHOUT_GHOST_BOUNDS
                                       and qa_sha == OBSERVER_WITH_GHOST_BOUNDS)
 
@@ -261,13 +276,15 @@ def verify(args):
         assert set(inputs) == expected_inputs(ROOT, args.artifact_source, slug), 'Incomplete frozen source inventory'
         current_production = {n for n in expected_inputs(ROOT, qa, slug) if production_path(n, slug)}
         artifact_production = {n for n in inputs if production_path(n, slug)}
-        assert current_production == artifact_production, 'QA checkout changed production file inventory'
+        qa_paths = {current_name(n): n for n in current_production}
+        assert set(qa_paths) == {current_name(n) for n in artifact_production}, 'QA checkout changed production file inventory'
         for name, expected in inputs.items():
             data = frozen(ROOT, args.artifact_source, name)
             assert expected == {'bytes': len(data), 'sha256': sha(data)}, 'Frozen build input differs: ' + name
             frozen_files[name] = data
             if name in artifact_production:
-                check_production_bytes(ROOT / name, data, frozen(ROOT, qa, name))
+                qa_name = qa_paths[current_name(name)]
+                check_production_bytes(ROOT / qa_name, data, frozen(ROOT, qa, qa_name))
         meta = json.loads(frozen_files['joystick-games/' + slug + '/game.json'])
         apk = folder / (slug + '-' + meta['version'] + '.apk')
         identity = apk_info(apk, args.build_tools)

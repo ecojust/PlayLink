@@ -20,7 +20,7 @@ Version 0.5.0 uses the new shared pureTV signing certificate and cannot update i
 
 包豪斯几何风格，三原色构成与应用拼贴。独立包名 `com.ecojust.formatv`，可以与其他启动器同时安装。
 
-[下载 APK](FormaTV-0.5.1.apk?raw=1) · [源码归档](source.tar.gz) · [layout.json 示例](layout.example.json) · [协议与接入说明](../../README-development.md#第三方启动器接入与动态检测) · [校验值](SHA256SUMS.txt)
+[下载 APK](FormaTV-0.5.1.apk?raw=1) · [源码归档](source.tar.gz) · [layout.json 示例](layout.example.json) · [协议与接入说明](../../../reference/README-development.md#第三方启动器接入与动态检测) · [校验值](SHA256SUMS.txt)
 
 | 首页 | 应用页 |
 | --- | --- |

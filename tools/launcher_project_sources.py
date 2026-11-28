@@ -18,9 +18,11 @@ def launcher_projects(git, commit):
     games = [path for path in modules if path.startswith('joystick-games/')]
     shared = []
     if games:
-        shared = ['resource/game-kit/legacy-controller-native/integration.gradle',
-                  'resource/game-kit/legacy-controller-native/src/main/java',
-                  'resource/game-kit/android/src/main/java', 'tools/game_icons.py',
+        # Reproduce exports from both sides of the Game Kit directory move.
+        kit, = git('ls-tree', '--name-only', commit, '--', 'reference/game-kit', 'resource/game-kit').decode().splitlines()
+        shared = [kit + '/legacy-controller-native/integration.gradle',
+                  kit + '/legacy-controller-native/src/main/java',
+                  kit + '/android/src/main/java', 'tools/game_icons.py',
                   'tools/game-icon-sources.json', 'tools/game-icon-crops.json']
         sources = json.loads(git('show', commit + ':tools/game-icon-sources.json'))
         for game in games:

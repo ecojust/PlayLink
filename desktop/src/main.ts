@@ -11,7 +11,7 @@ import {adbInfoPage} from './adb-info';
 import {unavailableLayoutApps} from './layout-apps';
 import {validUnified,systemUnchanged} from './unified-layout';
 import {sameSubnet} from './subnet';
-import {groupMarketItems, marketSeenEntries, newMarketGroups, marketCoverUrl, type MarketGroup, type MarketCategory} from './market';
+import {groupMarketItems, isTvMarketItem, tvMarketCatalog, marketSeenEntries, newMarketGroups, marketCoverUrl, type MarketGroup, type MarketCategory} from './market';
 import {validGeometry,validScene,sceneLabels,autoFrame,sceneNode,frameStyle} from './scene';
 import {version as appVersion} from '../package.json';
 import * as api from './bridge';
@@ -65,9 +65,9 @@ function readLauncherLayout(): void {
   if (launcherTabActive() && online() && !busy) void launcherOperation({action:'getLayout'}, true);
 }
 let marketCatalog: MarketCatalog | null = null, marketError = '';
-const marketCategories = ['launcher', 'media', 'game'] as const;
-const marketCategoryLabels: Record<MarketCategory, string> = {media: '影音', game: '游戏', launcher: '启动器'};
-const marketCategoryIcons: Record<MarketCategory, string> = {media: 'video', game: 'gamepad', launcher: 'home'};
+const marketCategories = ['launcher', 'media'] as const;
+const marketCategoryLabels: Record<MarketCategory, string> = {media: '影音', launcher: '启动器'};
+const marketCategoryIcons: Record<MarketCategory, string> = {media: 'video', launcher: 'home'};
 let marketLoading = false, marketWorking = false, marketProgress: MarketProgress | null = null, agentMarketProgress: MarketProgress | null = null;
 let marketGroups: MarketGroup[] = [];
 type MarketVisit = {pending: boolean; baseline: MarketSeenEntry[] | null | undefined; newIds: Set<string>; readWarning: string; saveWarning: string};
@@ -561,7 +561,7 @@ async function loadMarketCatalog(refresh = false, visit = marketVisit): Promise<
     }
     if (marketVisit !== visit || !marketActive()) return;
     if (cancelling) throw new Error(t('市场检查已取消。'));
-    const catalog = await api.getMarketCatalog(true, updateMarketProgress);
+    const catalog = tvMarketCatalog(await api.getMarketCatalog(true, updateMarketProgress));
     if (cancelling) throw new Error(t('市场检查已取消。'));
     if (marketVisit === visit && marketActive()) {
       acceptMarketCatalog(catalog);
@@ -1257,6 +1257,12 @@ void api.execute({ action: 'getState' }).then(value => {
 
 void api.mcpInfo().then(value => { mcpInfo = value; render(); }).catch(error => { mcpError = String(error); render(); });
 void api.watchMcp(value => {
+  const result = value.marketResult;
+  if (result?.operation === 'catalog') {
+    value = {...value, marketResult:{...result, catalog:tvMarketCatalog(result.catalog)}};
+  } else if (result && !isTvMarketItem(result.download.item)) {
+    value = {...value, marketResult:undefined, error:t('市场项目已变化，请刷新后重试。')};
+  }
   const wasCancelling = cancelling, marketOperation = marketTools.includes(value.tool);
   let seenCatalog: {visit: MarketVisit; entries: MarketSeenEntry[]} | null = null;
   let acceptedSnapshot = false;

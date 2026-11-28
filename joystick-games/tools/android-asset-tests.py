@@ -23,7 +23,7 @@ def module(name, path):
 
 
 policy = module('resource_policy_tests', ROOT / 'joystick-games/tools/asset-policy.py')
-kit = module('resource_kit_tests', ROOT / 'resource/game-kit/build.py')
+kit = module('resource_kit_tests', ROOT / 'reference/game-kit/build.py')
 android = module('resource_android_tests', ROOT / 'joystick-games/tools/android-build.py')
 macos = module('resource_macos_tests', ROOT / 'joystick-games/tools/macos-build.py')
 
@@ -253,7 +253,7 @@ class NativeMime(unittest.TestCase):
         javac = shutil.which('javac')
         if javac is None: self.skipTest('Requires JDK; no Android runtime claim')
         java = str(Path(javac).with_name('java'))
-        sources = ROOT / 'resource/game-kit/android/src/main/java/com/ecojust/gamekit'
+        sources = ROOT / 'reference/game-kit/android/src/main/java/com/ecojust/gamekit'
         source = (sources / 'MainActivity.java').read_text()
         method = source[source.index('    static boolean validBundledAssetPath('):source.index('    static String bundledAssetMime(')]
         valid = ['tv.html', 'models/cars/car.glb', 'js/worker/physics.js', 'vendor/LICENSE', 'docs/AI.md']
@@ -271,7 +271,7 @@ class NativeMime(unittest.TestCase):
         javac = shutil.which('javac')
         if javac is None: self.skipTest('Requires JDK; no Android runtime claim')
         java = str(Path(javac).with_name('java'))
-        source = (ROOT / 'resource/game-kit/android/src/main/java/com/ecojust/gamekit/MainActivity.java').read_text()
+        source = (ROOT / 'reference/game-kit/android/src/main/java/com/ecojust/gamekit/MainActivity.java').read_text()
         method = source[source.index('    static String bundledAssetMime('):source.index('    WebResourceResponse localAsset(')]
         expected = {'car.glb': 'model/gltf-binary', 'CAR.GLB': 'model/gltf-binary', 'car.gltf': 'model/gltf+json',
                     'mesh.bin': 'application/octet-stream', 'decoder.wasm': 'application/wasm',

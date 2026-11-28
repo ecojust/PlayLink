@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { mkdir, readFile, writeFile, readdir, stat } from 'node:fs/promises';
-import { createFrameStream } from '../../../resource/game-kit/qa/frame-stream.mjs';
+import { createFrameStream } from '../../../reference/game-kit/qa/frame-stream.mjs';
 
 const require = createRequire(process.env.PURETV_PACKAGE || '/dev/shm/joystick-qa-deps/package.json');
 export const { chromium } = require('playwright');

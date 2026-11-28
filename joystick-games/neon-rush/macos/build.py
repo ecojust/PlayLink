@@ -41,10 +41,10 @@ def tree(root: Path):
 
 def source_inputs():
     paths = [MACOS / 'build.py', GAME / 'package.json', GAME / 'package-lock.json', GAME / 'game.json', GAME / 'LICENSE', GAME / 'NOTICE.md',
-             REPO / 'resource/game-kit/build.py', REPO / '.github/workflows/neon-rush-macos.yml']
+             REPO / 'reference/game-kit/build.py', REPO / '.github/workflows/neon-rush-macos.yml']
     for directory in (MACOS / 'Sources', MACOS / 'Web', MACOS / 'tools', MACOS / 'tests',
                       GAME / 'source', GAME / 'tests', GAME / 'tools', GAME / 'src/main/assets',
-                      REPO / 'resource/game-kit/web', REPO / 'resource/game-kit/qa'):
+                      REPO / 'reference/game-kit/web', REPO / 'reference/game-kit/qa'):
         if directory.exists():
             paths.extend(p for p in directory.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
     return {p.relative_to(REPO).as_posix(): {'bytes': p.stat().st_size, 'sha256': digest(p)}

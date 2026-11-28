@@ -103,7 +103,7 @@ def main():
     spec = importlib.util.spec_from_file_location('trusted_game_kit_build', Path(__file__).with_name('build.py'))
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
-    builder.KIT = source / 'resource/game-kit'
+    builder.KIT = builder.source_kit(source)
     meta = builder.metadata(game)
     require(meta['id'] == args.slug, 'Source game id differs')
     expected = {key: meta[key] for key in ('packageName', 'version', 'versionCode')}
@@ -126,7 +126,7 @@ def main():
     unsigned = args.output / 'validated-unsigned.apk'
     unsigned.write_bytes(rebuilt_raw)
     native_source = {}
-    native_dir = source / 'resource/game-kit/android/src/main'
+    native_dir = builder.KIT / 'android/src/main'
     for file in sorted(native_dir.rglob('*')):
         require(not file.is_symlink(), 'Native source must not contain symlinks')
         if file.is_file():

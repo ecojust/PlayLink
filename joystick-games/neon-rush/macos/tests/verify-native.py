@@ -118,7 +118,7 @@ class NativeCheck:
             'nativeMacOSAppTested':True, 'officialVirtualWebPageTested':False,
             'tests':[], 'wire':[], 'observerErrors':[], 'observerConnectionEnds':[], 'snapshots':[], 'screenshots':[], 'controllerIdentityDisplay':[],
             'sourceHashes':{str(p.relative_to(REPO)):digest(p) for p in [Path(__file__), HERE/'native-drive.mjs', HERE/'official-virtual-native.mjs', HERE/'allow-local-network.py', SDK, REPO/'puretv-joystick/bridge.py', REPO/'puretv-joystick/virtual.html',
-                HERE.parents[1]/'tests/automation.mjs', HERE.parents[1]/'source/model.mjs', HERE.parents[1]/'source/tracks.mjs', HERE.parent/'Sources/main.swift', REPO/'resource/game-kit/web/puretv-controller.js']}}
+                HERE.parents[1]/'tests/automation.mjs', HERE.parents[1]/'source/model.mjs', HERE.parents[1]/'source/tracks.mjs', HERE.parent/'Sources/main.swift', REPO/'reference/game-kit/web/puretv-controller.js']}}
         self.app = self.client = self.proxy = self.driver = self.browse = self.resolve = self.bridge = self.permission_watcher = None
         self.port_blocker = None
         self.held = set()
@@ -673,7 +673,7 @@ class NativeCheck:
                 log.close()
             shutil.copy2(__file__,self.out/'executed-verify-native.py')
             shutil.copy2(HERE.parent/'Sources/main.swift',self.out/'executed-main.swift')
-            shutil.copy2(REPO/'resource/game-kit/web/puretv-controller.js',self.out/'executed-puretv-controller.js')
+            shutil.copy2(REPO/'reference/game-kit/web/puretv-controller.js',self.out/'executed-puretv-controller.js')
             shutil.copy2(HERE/'native-drive.mjs',self.out/'executed-native-drive.mjs')
             shutil.copy2(HERE/'allow-local-network.py',self.out/'executed-allow-local-network.py')
             shutil.copy2(HERE/'official-virtual-native.mjs',self.out/'executed-official-virtual-native.mjs')

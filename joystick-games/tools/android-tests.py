@@ -144,7 +144,7 @@ class TargetSdkBoundaries(unittest.TestCase):
 class SignatureInputBoundaries(unittest.TestCase):
     def test_workflow_must_be_present_in_sparse_source_checkout(self):
         with tempfile.TemporaryDirectory(prefix='joystick-sparse-contract-') as tmp:
-            root = Path(tmp); kit = root / 'resource/game-kit'; game = root / 'joystick-games/cf-transport-ship'
+            root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'joystick-games/cf-transport-ship'
             for folder in (kit / 'android/src/main', game / 'src', game / 'dist', root / 'joystick-games/shared/web'):
                 folder.mkdir(parents=True)
             files = [kit / 'build.py', root / build.POLICY_PATH, root / 'tools/resource_catalog.py', root / 'tools/puretv-release-certificate-v2.sha256',
@@ -228,15 +228,15 @@ class CatalogRegistrationBoundaries(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('catalog_runtime_inputs_under_test', HERE / 'android-runtime-inputs.py')
         runtime = importlib.util.module_from_spec(spec); spec.loader.exec_module(runtime)
         with tempfile.TemporaryDirectory(prefix='catalog-frozen-inventory-') as tmp:
-            root = Path(tmp); kit = root / 'resource/game-kit'; game = root / 'joystick-games/openaero-dfw'
-            for directory in ('resource/game-kit/android/src/main', 'joystick-games/shared/web', 'joystick-games/openaero-dfw/src', 'joystick-games/openaero-dfw/dist'):
+            root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'joystick-games/openaero-dfw'
+            for directory in ('reference/game-kit/android/src/main', 'joystick-games/shared/web', 'joystick-games/openaero-dfw/src', 'joystick-games/openaero-dfw/dist'):
                 (root / directory).mkdir(parents=True)
-            files = ['resource/game-kit/build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
+            files = ['reference/game-kit/build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
                      '.github/workflows/joystick-games-android.yml', build.CATALOG_WORKFLOW, 'joystick-games/tools/qa-plan.py',
                      'joystick-games/tools/android-build.py', 'joystick-games/shared/crisp/vendor/engine.js',
                      'joystick-games/shared/triptych/build.mjs', 'joystick-games/shared/web/input.js',
-                     'resource/game-kit/android/src/main/AndroidManifest.xml',
-                     *['resource/game-kit/web/' + name for name in build.PHONE],
+                     'reference/game-kit/android/src/main/AndroidManifest.xml',
+                     *['reference/game-kit/web/' + name for name in build.PHONE],
                      *['joystick-games/openaero-dfw/' + name for name in ('game.json', 'package.json', 'package-lock.json', 'build.mjs', 'qa-plan.json', 'NOTICE.md', 'LICENSE.txt', 'src/game.js', 'dist/tv.html',
                          'tv.html', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'public/models/aircraft.glb')]]
             for name in files:

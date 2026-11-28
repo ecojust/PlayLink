@@ -119,12 +119,7 @@ def catalog_identity(root, directory):
 
 def catalog_directories(root):
     directories={p.name for p in (root/'resource').iterdir() if p.is_dir()}
-    assert {'launcher','apps'} <= directories <= {'launcher','apps','game-kit'},'Classify software under resource/launcher or resource/apps'
-    # Shared game source/build tools are infrastructure, never a catalog item.
-    kit=root/'resource/game-kit'
-    if kit.exists():
-        assert kit.is_dir() and not kit.is_symlink(),'Game Kit must be a regular source directory'
-        assert not (kit/'resource.json').exists() and not any(kit.glob('*.apk')),'Publish games under joystick-games'
+    assert directories == {'launcher','apps'},'Classify software under resource/launcher or resource/apps'
     # Registered store games remain required even when metadata or a directory is missing.
     joystick = root / 'joystick-games'
     games = {metadata.parent for metadata in joystick.glob('*/resource.json')}

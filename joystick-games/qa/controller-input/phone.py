@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
 from android import BRIDGE, SNAP, digest, touch
+from payloads import source_kit
 from sdk import ROOT, wait_for
 
 
@@ -125,7 +126,7 @@ def main():
     p.add_argument('--timeout',type=int,default=240)
     p.add_argument('games',nargs='+')
     args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)
-    servers=args.source/'resource/game-kit/android/src/main/java/com/ecojust/gamekit'
+    servers=source_kit(args.source) / 'android/src/main/java/com/ecojust/gamekit'
     with tempfile.TemporaryDirectory() as tmp:
         jars=os.pathsep.join(str(j.resolve()) for j in (args.android_json,args.zxing))
         subprocess.run(['java','-m','jdk.compiler/com.sun.tools.javac.Main','-cp',jars,'-d',tmp,

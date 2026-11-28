@@ -80,6 +80,14 @@ def checked_directory(path, label):
     return path.resolve(strict=True)
 
 
+def source_kit(source):
+    # Pinned source revisions can predate the migration of the shared host.
+    kit = source / 'reference/game-kit'
+    if not kit.exists() and not kit.is_symlink():
+        kit = source / 'resource/game-kit'
+    return checked_directory(kit, 'source game kit')
+
+
 def validate_native_source(kit):
     native = checked_directory(kit / 'android/src/main', 'native source directory')
     for path in native.rglob('*'):

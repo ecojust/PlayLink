@@ -9,6 +9,7 @@ import tempfile
 from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
+from payloads import source_kit
 from sdk import MeasuredClient, ROOT, wait_for
 
 # Match the two synchronous calls used by Game Kit's Android WebView. This
@@ -146,7 +147,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     report={'scope':'Linux JVM Game Kit LAN and TCP servers, matched SDK, Chromium TV and touch-emulated phone. No installed native package or physical device.',
             'game':'sugarplum-drop','system':platform.platform(), 'payloadSha256':digest(args.payload)}
-    java_root=args.source/'resource/game-kit/android/src/main/java/com/ecojust/gamekit'
+    java_root=source_kit(args.source) / 'android/src/main/java/com/ecojust/gamekit'
     java_sources=[java_root/n for n in ('LanGameServer.java','WifiControllerServer.java')]
     report['serverSha256'] = {f.name:digest(f) for f in java_sources}
     report['dependenciesSha256'] = {'androidJson':digest(args.android_json), 'zxing':digest(args.zxing)}

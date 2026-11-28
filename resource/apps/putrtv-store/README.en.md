@@ -14,7 +14,9 @@ This is the actual Android UI rendered with a fixture catalog, not a physical TV
 
 ## Use
 
-The TV store and the desktop manager use the same APK market at `https://apps.b14f.com/`. Browse Media, Games or Launchers. Each card shows the latest version by default. If several versions are available, select **Choose version** in the details to see up to five APKs. Search by name, file path or provider.
+A store built from the current source browses Media and Launchers at `https://apps.b14f.com/`. To deploy a web game, open its card under Games in the desktop manager and choose **Deploy to TV**. The published 0.1.3 APK linked above still includes the Games category.
+
+Each card shows the latest version by default. If several versions are available, select **Choose version** in the details to see up to five APKs. Search by name, file path or provider.
 
 Select an app to download it, then confirm installation in the TV's system installer. On Android 8 or later you may first need to allow putrtv Store to install unknown apps in system settings. TV manufacturers can impose additional restrictions. On return, the store checks the actual installed package before reporting success.
 
@@ -30,7 +32,7 @@ The store passes only the installed package ID and catalog SVG. The launcher val
 
 ## Catalog and updates
 
-The store reads the server’s `media/`, `game/` and `launcher/` directories and displays available cover art. If a refresh fails, the store shows the last successful catalog or the bundled market snapshot and labels it offline.
+The store reads the server’s `media/` and `launcher/` directories and displays available cover art. If a refresh fails, the store shows the last successful catalog or the bundled market snapshot and labels it offline.
 
 Version labels from filenames are used for browsing and sorting. **Updates** lists updates with a verified package ID, signing certificate and Android version code. You can still download an entry with missing metadata. The store reads the downloaded APK and checks the signer and installed version before opening the Android installer. Installation requires your confirmation.
 

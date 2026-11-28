@@ -7,7 +7,7 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {mkdir,readFile,writeFile,readdir,copyFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {parseArgs,sourceHashes,launch,delay,sha256,run} from '../../resource/game-kit/qa/common.mjs';
+import {parseArgs,sourceHashes,launch,delay,sha256,run} from '../../reference/game-kit/qa/common.mjs';
 import {gameplay} from './cases.mjs';
 import {controllerClientDom} from './client-status-dom.mjs';
 import {CLIENT_STATUS_SCOPE,assertControllerClients,statusAcceptance,captureControllerStatus} from './client-status-cases.mjs';
@@ -19,7 +19,7 @@ assert.ok(catalog.some(section=>section.games.some(game=>game.resource==='joysti
 const inventory=JSON.parse(await readFile(path.join(here,'baseline-inventory.json'),'utf8'));
 const entry=inventory.games.find(g=>g.slug===args.slug);assert.ok(entry,'Game must be in root README');
 const kit=entry.engine==='game-kit',output=path.resolve(args.output);await mkdir(output,{recursive:true});assert.equal((await readdir(output)).length,0,'Keep previous evidence; use empty output');
-const official=path.join(root,'puretv-joystick'),production=path.join(root,'resource/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java');
+const official=path.join(root,'puretv-joystick'),production=path.join(root,'reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java');
 const inputs=[fileURLToPath(import.meta.url),path.join(here,'cases.mjs'),path.join(here,'client-status-dom.mjs'),path.join(here,'client-status-cases.mjs'),path.join(here,'sdk-peer.py'),path.join(here,'WifiWireHarness.java'),production,...['bridge.py','joystick_sdk.py','virtual.html'].map(n=>path.join(official,n))];
 const hashes={};for(const p of inputs){hashes[path.relative(root,p)]=sha256(await readFile(p));await copyFile(p,path.join(output,'executed-'+path.basename(p)));}
 const report={slug:args.slug,mode:args.mode,startedAt:new Date().toISOString(),status:'running',sourceHashes:hashes,physicalTvTested:false,physicalPhoneTested:false,physicalEsp32Tested:false,androidAppTested:args.mode==='android',syntheticNativeBridge:args.mode==='browser',browserVideoRequested:!!args.record,modelWrites:false,clockOverrides:false,tests:[],observations:[],wire:[],transportErrors:[],connectionEvents:[],screenshots:[],limitations:args.mode==='browser'?['Desktop JVM and Chromium; Android lifecycle/NSD not exercised.']:['Android TV emulator, not physical TV or ESP32; NSD registration is observed via host diagnostics, not ESP32 discovery.']};

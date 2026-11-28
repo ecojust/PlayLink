@@ -135,6 +135,8 @@ public class CatalogRepository {
             if (item == null) throw new IOException("Invalid market entry");
             String path = string(item, "apkPath", 2048, false);
             String category = string(item, "category", 16, false);
+            // Saved v3 catalogs may contain the old games category and the hosted-game collection.
+            if (path.startsWith(category + "/") && StoreNetwork.excludedGamePath(path)) continue;
             if (!StoreNetwork.validApkPath(path) || !path.startsWith(category + "/") ||
                     !path.equals(string(item, "id", 2048, false)) || !paths.add(path)) throw new IOException("Invalid or duplicate APK path");
             String cover = string(item, "coverPath", 2048, true);

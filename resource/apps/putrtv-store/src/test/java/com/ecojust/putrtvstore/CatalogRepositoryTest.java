@@ -119,6 +119,29 @@ public class CatalogRepositoryTest {
         transport.offline = false; transport.empty = true;
         assertTrue(repo.load(false, new Cancellation()).entries.isEmpty());
     }
+    @Test public void oldCacheKeepsNonGameAppsForFreshAndOfflineLoads() throws Exception {
+        JSONObject oldFeed = feed(row("game/retired.apk"), row(PATH),
+                row("media/hosted-games/collection.apk"), row("media/TV.apk"));
+        JSONObject wrapper = new JSONObject().put("source", StoreNetwork.SOURCE)
+                .put("fetchedAt", System.currentTimeMillis()).put("catalog", oldFeed);
+        try (java.io.FileOutputStream file = context.openFileOutput("market-directory-cache-v3.json", Context.MODE_PRIVATE)) {
+            file.write(wrapper.toString().getBytes(StandardCharsets.UTF_8));
+        }
+        Directory transport = new Directory();
+        transport.offline = true;
+        CatalogRepository repo = new CatalogRepository(context, transport);
+        for (boolean force : new boolean[]{false, true}) {
+            StoreCatalog cached = repo.load(force, new Cancellation());
+            assertEquals(force, cached.stale);
+            assertEquals(2, cached.entries.size());
+            assertEquals(PATH, cached.entries.get(0).id);
+            assertEquals("media/TV.apk", cached.entries.get(1).id);
+        }
+        assertFalse(StoreNetwork.validApkPath("game/retired.apk"));
+        assertFalse(StoreNetwork.validApkPath("media/hosted-games/collection.apk"));
+        assertTrue(StoreNetwork.validApkPath("media/hosted-games-radio/TV.apk"));
+    }
+
     @Test public void firstOfflineLaunchUsesInspectedMarketPackages() throws Exception {
         Directory transport = new Directory(); transport.offline = true;
         StoreCatalog bundled = new CatalogRepository(context, transport).load(true, new Cancellation());

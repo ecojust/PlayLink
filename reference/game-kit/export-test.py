@@ -105,10 +105,10 @@ class FetchApi:
 
 
 class Fixture:
-    def __init__(self, root):
+    def __init__(self, root, kit_dir='reference/game-kit'):
         self.root = root
         self.source, self.artifact = root / 'source', root / 'artifact'
-        kit = self.source / 'resource/game-kit'
+        kit = self.source / kit_dir
         game = self.source / 'joystick-games' / SLUG
         for path in (kit / 'web', kit / 'android/src/main/java', kit / 'android/src/main/res/raw', game / 'src/main/assets', self.artifact):
             path.mkdir(parents=True)
@@ -191,6 +191,10 @@ class ProtocolTests(unittest.TestCase):
         commit = next(data for method, path, data in api.calls if path == 'git/commits')
         self.assertEqual(commit['parents'], [])
         self.assertEqual(sum(method == 'POST' and path == 'git/refs' for method, path, _ in api.calls), 1)
+
+    def test_export_from_a_revision_before_the_game_kit_move(self):
+        self.fixture = Fixture(self.fixture.root / 'legacy', 'resource/game-kit')
+        self.assertEqual(self.verify()['sourceSha'], SOURCE)
 
     def test_existing_ref_prevents_all_writes(self):
         api = ExportApi(existing=True)

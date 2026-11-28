@@ -13,9 +13,9 @@ on:
       - 'joystick-games/neon-rush/package*.json'
       - 'joystick-games/neon-rush/logo.svg'
       - 'joystick-games/neon-rush/game.json'
-      - 'resource/game-kit/web/**'
-      - 'resource/game-kit/qa/**'
-      - 'resource/game-kit/build.py'
+      - 'reference/game-kit/web/**'
+      - 'reference/game-kit/qa/**'
+      - 'reference/game-kit/build.py'
       - 'puretv-joystick/**'
   workflow_dispatch:
 
@@ -32,7 +32,7 @@ jobs:
           sparse-checkout: |
             tools/pc-games/qa
             joystick-games/neon-rush
-            resource/game-kit
+            reference/game-kit
             puretv-joystick
             .github/workflows
       - uses: actions/setup-python@v5
@@ -102,7 +102,7 @@ jobs:
         with:
           sparse-checkout: |
             joystick-games/neon-rush
-            resource/game-kit
+            reference/game-kit
             puretv-joystick
       - uses: actions/setup-python@v5
         with:

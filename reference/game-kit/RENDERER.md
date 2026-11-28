@@ -70,9 +70,9 @@ WebGL context 恢复会重新上传该 renderer 已烘焙的同一图集，不�
 便携浏览器回归脚本为 `renderer-atlas-test.mjs`，使用本机 Chromium 与 `desktop` 的 Playwright 依赖。它验证布局、配置隔离、错误输入、Canvas 降级、实际 WebGL 提交及 context 恢复，并绘制旧三款游戏各三个关卡。默认输出位于系统临时目录的 `puretv-atlas-regression/`。
 
 ```bash
-node resource/game-kit/renderer-atlas-test.mjs --output /tmp/atlas-check
+node reference/game-kit/renderer-atlas-test.mjs --output /tmp/atlas-check
 # 可选：与变更前 renderer 逐像素核对图集和旧游戏画面
-node resource/game-kit/renderer-atlas-test.mjs \
+node reference/game-kit/renderer-atlas-test.mjs \
   --baseline /path/to/previous-renderer.js --output /tmp/atlas-compare
 ```
 

@@ -2,11 +2,11 @@
 // Give it a generated directory containing the shared controller and language sources.
 def controllerOutput = layout.buildDirectory.dir('generated/sources/puretv-controller')
 def prepareController = tasks.register('preparePuretvControllerSources', Sync) {
-    from(file('../../resource/game-kit/android/src/main/java')) {
+    from(file('../../reference/game-kit/android/src/main/java')) {
         include 'com/ecojust/gamekit/WifiControllerServer.java'
         include 'com/ecojust/gamekit/WifiControllerDiscovery.java'
     }
-    from(file('../../resource/game-kit/legacy-controller-native/src/main/java')) {
+    from(file('../../reference/game-kit/legacy-controller-native/src/main/java')) {
         include 'com/ecojust/controller/LegacyWifiController.java'
         include 'com/ecojust/controller/GameLanguage.java'
     }
