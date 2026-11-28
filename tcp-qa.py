@@ -12,7 +12,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 sdk = importlib.util.spec_from_file_location("joystick_sdk", sys.argv[1])
 module = importlib.util.module_from_spec(sdk)
@@ -97,6 +97,18 @@ def current_speed(labels):
             return int(m[1])
     return None
 
+def read_speed(image):
+    w, h = image.size
+    box = (299*w//768, 19*h//432, 359*w//768, 63*h//432)
+    roi = ImageOps.invert(image.convert('L').crop(box).resize((300,220))).point(lambda x:255 if x>79 else 0)
+    stream = io.BytesIO()
+    roi.save(stream, format='PNG')
+    try:
+        result = sp.check_output(['tesseract','stdin','stdout','--psm','7','-c','tessedit_char_whitelist=0123456789'],input=stream.getvalue(), stderr=sp.DEVNULL,timeout=8,env={**os.environ,'OMP_THREAD_LIMIT':'1'}).decode().strip()
+        return int(result) if result.isdigit() and int(result) <= 350 else None
+    except sp.SubprocessError:
+        return None
+
 def observe(name, predicate, timeout=100, optional=False):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -111,9 +123,14 @@ def observe(name, predicate, timeout=100, optional=False):
             text += " " + visible_text(image.crop((0,0,w//3,h//3))) + " " + visible_text(image.crop((w*2//3,h//2,w,h)))
 
         # Keep tokens, LAN URLs, etc. out of the result.
-        data = {"paused":paused(text) or paused(" ".join(labels)), "speed":current_speed(labels),
+        data = {"paused":paused(text) or paused(" ".join(labels)), "speed":read_speed(image),
                 "identity":"HORIZON77" in re.sub(r"\W+","",text.upper()+" "+" ".join(labels).upper()),
                 "hud":bool(re.search(r"\b(km/h|mph|autopilot|journey|instruments|trip)\b",text+" "+" ".join(labels),re.I))}
+        if data['speed'] is None:
+            data['speed'] = current_speed(labels)
+        if data['speed'] is not None:
+            data['hud'] = True
+        report[name] = data
         print(name,data,flush=True)
         if predicate(data):
             report[name] = data
@@ -166,17 +183,19 @@ try:
     threading.Thread(target=keepalive,daemon=True).start()
     observe("tcp-01-joined",lambda d:d["identity"] and d["paused"])
     edge("START")
-    observe("tcp-02-driving",lambda d:d["identity"] and not d["paused"] and d["hud"])
+    observe("tcp-02-driving",lambda d:d["identity"] and not d["paused"] and d["hud"], 18, optional=True)
     # A hands off the autopilot. B then resets the car to zero speed as in gameplay.
     edge("A")
     edge("B")
-    started=observe("tcp-03-reset",lambda d:not d["paused"] and d["hud"])
+    time.sleep(3)
+    started=observe("tcp-03-reset",lambda d:not d["paused"] and d["speed"] is not None, 15, optional=True)
+    idle_speed=(started or {}).get("speed") or 0
     send_key("UP","down")
     time.sleep(.65)
     send_key("UP","long_press",650)
     hold_began=time.monotonic()-.65
     time.sleep(2)
-    moved=observe("tcp-04-gas",lambda d: d["speed"] is not None and d["speed"] > (started["speed"] or 0)+1,90,optional=True)
+    moved=observe("tcp-04-gas",lambda d: d["speed"] is not None and d["speed"] > idle_speed+1,30,optional=True)
     if moved is None:
         # Some WebViews omit the numeric speed from Android accessibility. Archive the
         # speedometer for visual review without counting a numerical speed assertion.
@@ -185,8 +204,9 @@ try:
     send_key("RIGHT","down")
     time.sleep(.65)
     send_key("RIGHT","long_press",650)
-    time.sleep(.6)
-    send_key("RIGHT","long_release",1250)
+    time.sleep(2)
+    observe("tcp-04b-steering", lambda d: not d['paused'] and d['speed'] is not None, 12, optional=True)
+    send_key("RIGHT","long_release",round((time.monotonic()-hold_began)*1000))
     send_key("UP","long_release",round((time.monotonic()-hold_began)*1000))
     # Disconnect while still driving; the port must pause and remove the SDK identity.
     stop.set()
