@@ -36,6 +36,9 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /LICENSE
+            /tools/game_icons.py
+            /tools/macos_game_icons.py
             /tools/pc-games/
             /reference/joystick-games/*/resource.json
       - uses: actions/setup-python@v5

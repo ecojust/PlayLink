@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-28-010](2026-11-28-010.md) | in_progress | 首页游戏卡片直接打开网页，与网页游戏库的数量和分类同步 | 正在核对入口和生成逻辑。 |
+| [2026-11-28-010](2026-11-28-010.md) | completed | 首页游戏卡片直接打开网页，与网页游戏库的数量和分类同步 | 双语首页 50 款、6 类与网页清单一致。封面和名称共用游玩链接，已验证 100 个中英文 HTML 入口。[PR #115](https://github.com/ecojust/pureTV/pull/115) |
 | [2026-11-28-009](2026-11-28-009.md) | completed | 电视应用去除游戏并整理资源和参考目录 | 资源目录保留 10 款启动器和 7 款应用。手柄游戏工程、开发参考与第三方归档已迁入 reference，50 款电视游戏均通过 APK 准备、导出和验签。[资源整理](https://github.com/ecojust/pureTV/pull/112) · [游戏工程迁移](https://github.com/ecojust/pureTV/pull/113) · [移除 release、清理并迁移 docs](https://github.com/ecojust/pureTV/pull/114) |
 | [2026-11-28-008](2026-11-28-008.md) | completed | 移除六款作者托管游戏并复核剩余游戏网页源码 | 50 款均有网页本体并通过断网启动，开发工程位于各自游戏目录。另记录每日挑战头像 404 及两款上游许可待确认。[下架](https://github.com/ecojust/pureTV/pull/110) · [复核](https://github.com/ecojust/pureTV/pull/111) |
 | [2026-11-28-007](2026-11-28-007.md) | completed | 线上游戏统一从 apps.b14f 下载并显示进度 | 源码版按清单下载本机运行，仓库 50 款可下载，6 款缺包。两款实测无外部请求，六款来源已说明，游戏下载实测显示进度。[PR #109](https://github.com/ecojust/pureTV/pull/109) · [PR #108](https://github.com/ecojust/pureTV/pull/108) |
