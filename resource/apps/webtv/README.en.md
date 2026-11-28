@@ -35,6 +35,6 @@ cd resource/launcher/puretv
 ./gradlew :webtv:assembleDebug :webtv:testDebugUnitTest :webtv:lintDebug :webtv:verifyReleaseSize
 ```
 
-Catalog releases are signed separately; see the [resource maintenance guide](../../../docs/resource-maintenance.md). `WEBTV_UI_CAPTURE_DIR` enables native Chinese and English UI previews during tests. APK size is recorded in `resource.json`; the release limit is 5 MiB.
+Catalog releases are signed separately; see the [resource maintenance guide](../../../reference/docs/resource-maintenance.md). `WEBTV_UI_CAPTURE_DIR` enables native Chinese and English UI previews during tests. APK size is recorded in `resource.json`; the release limit is 5 MiB.
 
 The app retains one player and releases playback resources in the background. Channel imports are limited to 512 KiB, 300 channels and four addresses per channel. HTTP(S) streams are supported; UDP, RTSP, DRM, account restrictions, custom M3U request headers and EPG are not. The bundled public channel index does not guarantee that every stream works in every region or on every TV. Tests cover parsing, import rollback, remote navigation, timeout handling and resource cleanup; they do not prove sustained physical-TV playback. See the [Chinese documentation](README.md) for source research and detailed resource limits.

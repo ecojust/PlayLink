@@ -8,7 +8,7 @@ Browse, install and check app updates directly on your TV. Native remote-friendl
 
 [Download putrtv Store 0.1.3 APK](putrtv-store-0.1.3.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Validation](docs/VALIDATION.md)
 
-![putrtv Store native interface](../../../docs/previews/en/app-putrtv-store.png)
+![putrtv Store native interface](../../../reference/docs/previews/en/app-putrtv-store.png)
 
 This is the actual Android UI rendered with a fixture catalog, not a physical TV capture. Install the store once using the desktop manager, a USB drive, or your TV's installation method; subsequent app downloads and update checks run on the TV.
 

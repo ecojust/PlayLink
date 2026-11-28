@@ -12,7 +12,7 @@ import {chromium} from 'playwright';
 import {mockBridge,snapshot} from '../tests/fixtures.mjs';
 
 const desktop=fileURLToPath(new URL('..',import.meta.url));
-const outputDirectory=fileURLToPath(new URL('../../docs/previews/',import.meta.url));
+const outputDirectory=fileURLToPath(new URL('../../reference/docs/previews/',import.meta.url));
 const port=1437,url=`http://127.0.0.1:${port}`;
 const state=snapshot();
 state.device.model='Demo TV';

@@ -28,7 +28,7 @@
 - `resource/launcher/<id>/`：独立启动器；`resource/apps/<id>/`：独立电视应用。游戏的源码、素材和 APK 统一放在 `reference/joystick-games/<id>/`。
 - `reference/fork/<分类>/<id>/`：第三方小体积 APK 归档；保留上游原包和证书，按 `reference/fork/MAINTENANCE.md` 生成来源、图标、封面与校验清单，不计入自研资源或自动上架商城。
 - `reference/game-kit/`：小游戏原生宿主、局域网手机手柄、公共 Web 运行时、渲染器、构建和验证工具。
-- `tools/`：资源目录、签名证书及索引维护；`docs/`：公共说明与预览；`history/`：用户请求和可复查的行动记录。
+- `tools/`：资源目录、签名证书及索引维护；`reference/docs/`：公共说明与预览；`history/`：用户请求和可复查的行动记录。
 - 新游戏的规则、素材、测试和说明放在自己的目录。只有确有共性需求或缺陷时才改公共组件，修改后运行相关共享回归。
 - 优先沿用仓库现有技术和接口，避免无关重构、依赖升级或全仓库格式调整。查找文件和文本优先使用 `rg`。
 
@@ -48,7 +48,7 @@
 - 基础接口、取消输入和手机控制约定：`reference/game-kit/README.md`。
 - 模型实现 `PureModel.create(seed, difficulty)` / `step(state, dt, input)`；终局冻结。界面通过 `GameDef` 和公共运行时接入。
 - 每款目录维护 `game.json`、`src/main/assets/game-model.js`、`game.js`、说明、许可证、测试、`logo.svg`、实际画面 `thumb.png`、验证记录和发布资源。图标和资源约定见 `reference/README-development.md`、`docs/resource-maintenance.md`。
-- 各平台的游戏客户端图标使用该游戏实际游玩时的画面。按[客户端游戏图标说明](docs/branding/game-icons.md)用 `tools/game_icons.py` 从同一帧输出方形图标、Windows ICO 和 Android TV 横幅。默认取游戏目录的 `thumb.png`，需要换帧或调整方形裁剪时分别登记在 `tools/game-icon-sources.json` 和 `tools/game-icon-crops.json`。首页收录从外部仓库封装的游戏时，在游戏清单提供上游仓库根地址，由中英文 README 生成器显示来源图标。
+- 各平台的游戏客户端图标使用该游戏实际游玩时的画面。按[客户端游戏图标说明](reference/docs/branding/game-icons.md)用 `tools/game_icons.py` 从同一帧输出方形图标、Windows ICO 和 Android TV 横幅。默认取游戏目录的 `thumb.png`，需要换帧或调整方形裁剪时分别登记在 `tools/game-icon-sources.json` 和 `tools/game-icon-crops.json`。首页收录从外部仓库封装的游戏时，在游戏清单提供上游仓库根地址，由中英文 README 生成器显示来源图标。
 - 模型测试覆盖该款核心规则、资源边界、成功与失败、输入取消和终局。测试求解器不随游戏资产打包。
 - 美术预览、源码冻结与最终 QA 前核对实际加载资产的 SHA256；最终测试资产必须与冻结源码及正式签名 APK 一致。渲染代码变更后旧录像不能冒充新版本证据。
 - 浏览器 QA 与录像使用正常输入推进，不写入模型或强制获胜。录像、性能观测和合成协议测试分别说明，具体要求见 `reference/game-kit/qa/README.md`。
@@ -62,7 +62,7 @@
 
 ## 游戏输入与连接显示
 
-新开发及移植的游戏必须按[游戏输入与连接显示规范](docs/guide/game-controls.md)设计。发布前按其清单分别验证电脑键盘、电脑无线手柄、电视扫码手机和电视无线手柄，并在逐款记录中核对玩家加入、断开前后的画布与连接提示。
+新开发及移植的游戏必须按[游戏输入与连接显示规范](reference/docs/guide/game-controls.md)设计。发布前按其清单分别验证电脑键盘、电脑无线手柄、电视扫码手机和电视无线手柄，并在逐款记录中核对玩家加入、断开前后的画布与连接提示。
 
 开发或验收支持手柄的游戏时，参考 [puretv-joystick/README.md](puretv-joystick/README.md) 中的服务发现、TCP 协议和虚拟手柄测试说明。
 

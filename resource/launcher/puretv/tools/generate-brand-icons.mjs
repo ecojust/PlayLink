@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const desktop = join(root, 'desktop');
-const source = join(root, 'docs/branding/puretv-dragon-source.png');
+const source = join(root, 'reference/docs/branding/puretv-dragon-source.png');
 const resources = fileURLToPath(new URL('../app/src/main/res/', import.meta.url));
 const temporary = await mkdtemp(join(tmpdir(), 'puretv-android-brand-icons-'));
 const densities = [['mdpi', 48, 108], ['hdpi', 72, 162], ['xhdpi', 96, 216], ['xxhdpi', 144, 324], ['xxxhdpi', 192, 432]];

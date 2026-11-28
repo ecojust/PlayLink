@@ -72,4 +72,4 @@ cd ../../launcher/puretv
 
 Build outputs are under `resource/apps/cctv/build/outputs/apk/`. Release builds shrink code and resources and must remain below 5 MiB. Catalog APKs are signed separately with the pureTV release certificate.
 
-Set `CCTV_UI_CAPTURE_DIR` while running `:cctv:testDebugUnitTest` to export `cctv-live.png` and `cctv-live.en.png` native previews. For a catalog update, use the Android CI staging workflow followed by `tools/prepare-app-resources.py --app cctv`; see the [resource maintenance guide](../../../docs/resource-maintenance.md).
+Set `CCTV_UI_CAPTURE_DIR` while running `:cctv:testDebugUnitTest` to export `cctv-live.png` and `cctv-live.en.png` native previews. For a catalog update, use the Android CI staging workflow followed by `tools/prepare-app-resources.py --app cctv`; see the [resource maintenance guide](../../../reference/docs/resource-maintenance.md).

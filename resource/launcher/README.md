@@ -2,7 +2,7 @@
 
 每个启动器都有独立包名、APK、源码、layout.json 示例和原生渲染预览，可同时安装后在管理器切换。作者、版本、APK 大小和封面见[资源表](../README.md)。
 
-![八款 v5 启动器的 Android 原生渲染预览](../../docs/previews/launcher-collection-010.png)
+![八款 v5 启动器的 Android 原生渲染预览](../../reference/docs/previews/launcher-collection-010.png)
 
 | 启动器 | 界面风格与排布 |
 | --- | --- |
