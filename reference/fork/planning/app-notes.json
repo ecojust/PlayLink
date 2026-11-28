@@ -2090,7 +2090,7 @@
     "priority": "P1",
     "sizeApproach": "可先复用仓库现有BiliTV原生界面、扫码和播放组件，按目标架构控制依赖；完整高级画质能力不能由包体大小推定。",
     "notes": [
-      "本仓库已有resource/apps/bilibili，可优先补齐现有客户端能力；本项不是已确认与其同一项目。"
+      "本仓库已有tv-apps/apps/bilibili，可优先补齐现有客户端能力；本项不是已确认与其同一项目。"
     ]
   },
   {
@@ -2122,7 +2122,7 @@
     "priority": "P1",
     "sizeApproach": "以仓库现有BiliTV作为功能实现基础，保持原生界面并避免随包携带完整多架构解码器；是否低于10MB需实测。",
     "notes": [
-      "上游BiliTV与resource/apps/bilibili仅同名/同类；未下载该大包，不据此断言源码、作者或包名关系。"
+      "上游BiliTV与tv-apps/apps/bilibili仅同名/同类；未下载该大包，不据此断言源码、作者或包名关系。"
     ]
   },
   {

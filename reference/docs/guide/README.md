@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md) · [返回首页](../../../README.md) · [开发指南](development.md)
 
-pureTV Manager 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上直接浏览、安装应用或检查更新，可以安装 putrtv 商城。在电脑上玩游戏，可以从管理器的「游戏」栏目进入，也可以直接打开网页版。在电视上游玩时，先安装对应的游戏 APK，再连接手柄。[电视端商城 APK 0.1.3](../../../resource/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [按类型浏览游戏](../../../README.md#games)
+pureTV Manager 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上直接浏览、安装应用或检查更新，可以安装 putrtv 商城。在电脑上玩游戏，可以从管理器的「游戏」栏目进入，也可以直接打开网页版。在电视上游玩时，先安装对应的游戏 APK，再连接手柄。[电视端商城 APK 0.1.3](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [按类型浏览游戏](../../../README.md#games)
 
 ## 安装与升级电脑管理器
 
@@ -44,7 +44,7 @@ pureTV Manager 在电脑上通过 ADB 管理 Android TV / Google TV。要在电�
 
 启动器列表会显示支持协议的各个启动器的 Home 背景，包括未激活的启动器。更换背景请在「调整布局」里操作。待安装 APK 优先预览内置布局的 Home 背景，无法读取时再使用同目录的 `thumb.png` 或 `APK名.thumb.png`。
 
-当前源码版的电视商城与电脑端「电视应用」读取影音和启动器目录。网页游戏可在管理器的「游戏」栏目中部署到电视。打开应用详情可选择最近五个版本中的一个。商城还可配合新版启动器选择应用的桌面位置。电视系统语言设为英语时，支持英语的启动器与自研电视应用会切换语言，用户提供的应用名、播放列表和媒体标题保持原文。[商城使用说明](../../../resource/apps/putrtv-store/README.md) · [启动器与电视应用完整目录](../../../resource/README.md)
+当前源码版的电视商城与电脑端「电视应用」读取影音和启动器目录。网页游戏可在管理器的「游戏」栏目中部署到电视。打开应用详情可选择最近五个版本中的一个。商城还可配合新版启动器选择应用的桌面位置。电视系统语言设为英语时，支持英语的启动器与自研电视应用会切换语言，用户提供的应用名、播放列表和媒体标题保持原文。[商城使用说明](../../../tv-apps/apps/putrtv-store/README.md) · [启动器与电视应用完整目录](../../../tv-apps/README.md)
 
 ## 安装游戏与连接手柄
 
@@ -104,6 +104,6 @@ Backroad Rally、炼金方阵、蜜蜂果篮、星际弹弓、雨夜维修铺、
 
 ## 其他资源与许可
 
-- 电视启动器、影音与工具应用位于 `resource/`。游戏源码和 APK 按游戏存放在 `reference/joystick-games/`。历史电视端 `android-v*` 与电脑管理器 `desktop-v*` 各自编号。原九款电视游戏的 0.5.1 规则更新沿用 0.5.0 证书，可覆盖原版本。[完整资源目录](../../../resource/README.md) · [0.5.1 规则与地图复核](../game-releases/game-fidelity-0.5.1.md)
+- 电视启动器、影音与工具应用位于 `tv-apps/`。游戏源码和 APK 按游戏存放在 `reference/joystick-games/`。历史电视端 `android-v*` 与电脑管理器 `desktop-v*` 各自编号。原九款电视游戏的 0.5.1 规则更新沿用 0.5.0 证书，可覆盖原版本。[完整资源目录](../../../tv-apps/README.md) · [0.5.1 规则与地图复核](../game-releases/game-fidelity-0.5.1.md)
 - 第三方电视应用另有分类目录，保留各应用的图标、封面、manifest 及上游资料。[第三方应用](../../fork/README.md) · [超限文件与复刻参考](../../fork/OVERSIZED.md)
-- pureTV 使用 MIT 许可。部分电视启动器代码参考 Gathin23 的 cleanyourtv，保留原作者的版权与许可声明。字体及其他第三方素材遵循各自许可证。[MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [字体 OFL 许可](../../../resource/launcher/puretv/FONT-LICENSE-OFL.txt)
+- pureTV 使用 MIT 许可。部分电视启动器代码参考 Gathin23 的 cleanyourtv，保留原作者的版权与许可声明。字体及其他第三方素材遵循各自许可证。[MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [字体 OFL 许可](../../../tv-apps/launcher/puretv/FONT-LICENSE-OFL.txt)

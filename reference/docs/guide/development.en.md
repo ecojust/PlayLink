@@ -7,7 +7,7 @@
 | Directory | What you’ll find there |
 | --- | --- |
 | [desktop/](../../../desktop/README.md) | The desktop TV manager, including its interface, ADB operations and Tauri host. |
-| [resource/](../../../resource/README.md) | Source, APKs and manifests for published TV launchers and applications. |
+| [tv-apps/](../../../tv-apps/README.md) | Source, APKs and manifests for published TV launchers and applications. |
 | [reference/joystick-games/](../../joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
 | [puretv-joystick/](../../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
 | [reference/](../../README.md) | The [Game Kit host](../../game-kit/README.md), launcher development guide, historical hosted-games app and [third-party APK archive](../../fork/). |
@@ -20,7 +20,7 @@ For changes and test results across versions 0.5.0–0.5.2 of the nine Android T
 | Component | Starting point |
 | --- | --- |
 | Desktop manager | Build the interface in `desktop/`, run the Rust core and Tauri host tests, and run the UI tests. [Build commands and platforms (Chinese)](../../../desktop/README.md#开发与验证) |
-| TV launchers and apps | The Android Gradle projects use Android SDK Platform 35 and Build Tools 34.0.0. For example, from `resource/launcher/puretv/`, run `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`. [Development and verification (Chinese)](../../README-development.md#开发与验证) |
+| TV launchers and apps | The Android Gradle projects use Android SDK Platform 35 and Build Tools 34.0.0. For example, from `tv-apps/launcher/puretv/`, run `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`. [Development and verification (Chinese)](../../README-development.md#开发与验证) |
 | Game Kit games | Keep gameplay and offline assets in the game's directory and reuse Game Kit's Android host. [Toolchain, build, signing and checks](../../game-kit/BUILD.md) |
 | Published resources | Each first-party software directory holds its APK, preview, licenses and SHA256 checksums. Each TV app's 64×64 `logo.svg` supplies its icon for the layout editor. Update the manifests and indexes when adding a resource or version. [App resource convention (Chinese)](../../README-development.md#应用资源与-logosvg-约定) · [Maintenance commands](../resource-maintenance.md) |
 

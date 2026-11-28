@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English** · [Home](../../../README.en.md) · [Developer guide](development.en.md)
 
-pureTV Manager runs on your computer and manages Android TV and Google TV devices over ADB. To browse, install or check for apps directly on your TV, install putrtv Store. On your computer, open **Games** in the manager or play directly in a browser. On a TV, install the game and connect the controller. [putrtv Store 0.1.3 APK](../../../resource/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [Browse games by genre](../../../README.en.md#games)
+pureTV Manager runs on your computer and manages Android TV and Google TV devices over ADB. To browse, install or check for apps directly on your TV, install putrtv Store. On your computer, open **Games** in the manager or play directly in a browser. On a TV, install the game and connect the controller. [putrtv Store 0.1.3 APK](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [Browse games by genre](../../../README.en.md#games)
 
 ## Install or upgrade the desktop manager
 
@@ -44,7 +44,7 @@ Under **TV Apps → Launchers**, set the installed launcher as the default and c
 
 Cards for compatible launchers display their Home background even when inactive. Change that background in **Adjust layout**. The pending-APK preview reads the embedded Home background and falls back to a sibling `thumb.png` or `APK-name.thumb.png` if it cannot read one.
 
-Current source builds of the TV store and the desktop **TV Apps** view read the media and launcher directories. To deploy a web game to your TV, open **Games** in the desktop manager. Open a card to choose from up to five versions. The TV store works with updated launchers to let you choose the position of an app on the home screen. To use English on supported launchers and first-party TV apps, select English in the TV system settings. User-provided app names, playlists and media titles retain their original text. [TV store guide](../../../resource/apps/putrtv-store/README.en.md) · [Full resource catalog](../../../resource/README.md)
+Current source builds of the TV store and the desktop **TV Apps** view read the media and launcher directories. To deploy a web game to your TV, open **Games** in the desktop manager. Open a card to choose from up to five versions. The TV store works with updated launchers to let you choose the position of an app on the home screen. To use English on supported launchers and first-party TV apps, select English in the TV system settings. User-provided app names, playlists and media titles retain their original text. [TV store guide](../../../tv-apps/apps/putrtv-store/README.en.md) · [Full resource catalog](../../../tv-apps/README.md)
 
 ## Install a game and connect a controller
 
@@ -104,6 +104,6 @@ The standalone macOS downloads for Backroad Rally, Alchemist’s Lattice, Bumble
 
 ## Resources, license and acknowledgments
 
-- TV launchers, media apps and tools live under `resource/`. Each game has its own folder under `reference/joystick-games/` with its source code and APK. Historical TV releases use `android-v*` tags. Desktop manager versions use `desktop-v*`. The nine TV games covered by the 0.5.1 rules update retain their 0.5.0 certificate and support in-place upgrades from that version. [Resource catalog](../../../resource/README.md) · [Game fidelity review (Chinese)](../game-releases/game-fidelity-0.5.1.md)
+- TV launchers, media apps and tools live under `tv-apps/`. Each game has its own folder under `reference/joystick-games/` with its source code and APK. Historical TV releases use `android-v*` tags. Desktop manager versions use `desktop-v*`. The nine TV games covered by the 0.5.1 rules update retain their 0.5.0 certificate and support in-place upgrades from that version. [Resource catalog](../../../tv-apps/README.md) · [Game fidelity review (Chinese)](../game-releases/game-fidelity-0.5.1.md)
 - The third-party TV app catalog provides icons, covers, manifests and upstream information. [Third-party apps](../../fork/README.md) · [Oversized files and implementation notes](../../fork/OVERSIZED.md)
-- pureTV uses the MIT license. Some TV launcher code draws on Gathin23's cleanyourtv and retains the original authors' copyright and license notices. Third-party code, fonts and assets retain their respective licenses. [MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [Font OFL license](../../../resource/launcher/puretv/FONT-LICENSE-OFL.txt)
+- pureTV uses the MIT license. Some TV launcher code draws on Gathin23's cleanyourtv and retains the original authors' copyright and license notices. Third-party code, fonts and assets retain their respective licenses. [MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [Font OFL license](../../../tv-apps/launcher/puretv/FONT-LICENSE-OFL.txt)

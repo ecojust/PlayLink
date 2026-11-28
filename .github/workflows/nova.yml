@@ -3,13 +3,13 @@ on:
   push:
     branches: [master, "feat/nova-tv*"]
     paths:
-      - 'resource/launcher/nova/**'
-      - 'resource/launcher/shared/**'
+      - 'tv-apps/launcher/nova/**'
+      - 'tv-apps/launcher/shared/**'
       - '.github/workflows/nova.yml'
   pull_request:
     paths:
-      - 'resource/launcher/nova/**'
-      - 'resource/launcher/shared/**'
+      - 'tv-apps/launcher/nova/**'
+      - 'tv-apps/launcher/shared/**'
       - '.github/workflows/nova.yml'
   workflow_dispatch:
 permissions:
@@ -33,7 +33,7 @@ jobs:
       - name: Install SDK
         run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
       - name: Build, lint and render Nova TV
-        working-directory: resource/launcher/nova
+        working-directory: tv-apps/launcher/nova
         env:
           NOVA_UI_CAPTURE_DIR: ${{ runner.temp }}/nova-previews
         run: |
@@ -44,7 +44,7 @@ jobs:
         run: |
           python - <<'PY'
           import os,pathlib,xml.etree.ElementTree as ET
-          for report in pathlib.Path('resource/launcher/nova').rglob('TEST-*.xml'):
+          for report in pathlib.Path('tv-apps/launcher/nova').rglob('TEST-*.xml'):
               for failure in ET.parse(report).getroot().iter('failure'):
                   print('::error::'+(failure.text or '')[:3000].replace('%','%25').replace('\n','%0A').replace('\r','%0D'))
           log=pathlib.Path(os.environ['RUNNER_TEMP'])/'nova-build.log'
@@ -58,9 +58,9 @@ jobs:
           sys.path.insert(0,'tools')
           from resource_catalog import apk_info
           directory=Path('nova-artifact');directory.mkdir()
-          apks=list(Path('resource/launcher/nova/app/build/outputs/apk/release').glob('*.apk'));assert len(apks)==1
+          apks=list(Path('tv-apps/launcher/nova/app/build/outputs/apk/release').glob('*.apk'));assert len(apks)==1
           info=apk_info(apks[0],Path(os.environ['ANDROID_HOME'])/'build-tools/34.0.0',allow_unsigned=True)
-          gradle=Path('resource/launcher/nova/app/build.gradle').read_text()
+          gradle=Path('tv-apps/launcher/nova/app/build.gradle').read_text()
           assert info['packageName']=='com.ecojust.novatv'
           assert info['versionName']==re.search(r"versionName '([^']+)'",gradle)[1]
           assert info['versionCode']==int(re.search(r'versionCode (\d+)',gradle)[1])

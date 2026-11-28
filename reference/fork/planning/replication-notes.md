@@ -1737,7 +1737,7 @@
 
 **补充信息**
 
-- 上游BiliTV与resource/apps/bilibili仅同名/同类；未下载该大包，不据此断言源码、作者或包名关系。
+- 上游BiliTV与tv-apps/apps/bilibili仅同名/同类；未下载该大包，不据此断言源码、作者或包名关系。
 
 [查看全部版本和原包链接](oversized-apks.md#bili-tv-upstream)
 
@@ -1765,7 +1765,7 @@
 
 **补充信息**
 
-- 本仓库已有resource/apps/bilibili，可优先补齐现有客户端能力；本项不是已确认与其同一项目。
+- 本仓库已有tv-apps/apps/bilibili，可优先补齐现有客户端能力；本项不是已确认与其同一项目。
 
 [查看全部版本和原包链接](oversized-apks.md#bv)
 

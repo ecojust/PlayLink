@@ -16,7 +16,7 @@
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>pureTV Manager</a><br>Manage TV apps and launchers from a computer<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0">Download 0.9.0</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/apps/putrtv-store/"><img src="reference/docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>putrtv Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="resource/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="reference/docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>putrtv Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -26,7 +26,7 @@
 
 ## Launcher and TV app resources
 
-[Browse all launchers and TV apps](resource/README.md)
+[Browse all launchers and TV apps](tv-apps/README.md)
 
 <!-- resource-index:start -->
 
@@ -34,20 +34,20 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/sol/"><img src="reference/docs/previews/en/launcher-sol.png" width="180" alt=""><br>Sol TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/pixel/"><img src="reference/docs/previews/en/launcher-pixel.png" width="180" alt=""><br>Pixel TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/moss/"><img src="reference/docs/previews/en/launcher-moss.png" width="180" alt=""><br>Moss TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/mono/"><img src="reference/docs/previews/en/launcher-mono.png" width="180" alt=""><br>Mono TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/sol/"><img src="reference/docs/previews/en/launcher-sol.png" width="180" alt=""><br>Sol TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/pixel/"><img src="reference/docs/previews/en/launcher-pixel.png" width="180" alt=""><br>Pixel TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/moss/"><img src="reference/docs/previews/en/launcher-moss.png" width="180" alt=""><br>Moss TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/mono/"><img src="reference/docs/previews/en/launcher-mono.png" width="180" alt=""><br>Mono TV</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/forma/"><img src="reference/docs/previews/en/launcher-forma.png" width="180" alt=""><br>Forma TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/drift/"><img src="reference/docs/previews/en/launcher-drift.png" width="180" alt=""><br>Drift TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/circuit/"><img src="reference/docs/previews/en/launcher-circuit.png" width="180" alt=""><br>Circuit TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/aster/"><img src="reference/docs/previews/en/launcher-aster.png" width="180" alt=""><br>Aster TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/forma/"><img src="reference/docs/previews/en/launcher-forma.png" width="180" alt=""><br>Forma TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/drift/"><img src="reference/docs/previews/en/launcher-drift.png" width="180" alt=""><br>Drift TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/circuit/"><img src="reference/docs/previews/en/launcher-circuit.png" width="180" alt=""><br>Circuit TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/aster/"><img src="reference/docs/previews/en/launcher-aster.png" width="180" alt=""><br>Aster TV</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/nova/"><img src="reference/docs/previews/en/launcher-nova.png" width="180" alt=""><br>Nova TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/launcher/puretv/"><img src="reference/docs/previews/en/launcher-puretv.png" width="180" alt=""><br>pureTV Launcher</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/nova/"><img src="reference/docs/previews/en/launcher-nova.png" width="180" alt=""><br>Nova TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/puretv/"><img src="reference/docs/previews/en/launcher-puretv.png" width="180" alt=""><br>pureTV Launcher</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -57,14 +57,14 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="resource/apps/opera/"><img src="reference/docs/previews/en/app-opera.png" width="180" alt=""><br>Opera TV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/apps/bilibili/"><img src="reference/docs/previews/en/app-bilibili.png" width="180" alt=""><br>BiliTV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/apps/cctv/"><img src="reference/docs/previews/en/app-cctv.png" width="180" alt=""><br>CCTV Live</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/apps/hifini/"><img src="reference/docs/previews/en/app-hifini.png" width="180" alt=""><br>HIFINi TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/opera/"><img src="reference/docs/previews/en/app-opera.png" width="180" alt=""><br>Opera TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/bilibili/"><img src="reference/docs/previews/en/app-bilibili.png" width="180" alt=""><br>BiliTV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/cctv/"><img src="reference/docs/previews/en/app-cctv.png" width="180" alt=""><br>CCTV Live</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/hifini/"><img src="reference/docs/previews/en/app-hifini.png" width="180" alt=""><br>HIFINi TV</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="resource/apps/webtv/"><img src="reference/docs/previews/en/app-webtv.png" width="180" alt=""><br>WebTV</a></td>
-    <td align="center" valign="top" width="207"><a href="resource/apps/shortvideo/"><img src="reference/docs/previews/en/app-shortvideo.png" width="180" alt=""><br>ShortVideo TV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/webtv/"><img src="reference/docs/previews/en/app-webtv.png" width="180" alt=""><br>WebTV</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/shortvideo/"><img src="reference/docs/previews/en/app-shortvideo.png" width="180" alt=""><br>ShortVideo TV</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>

@@ -6,7 +6,7 @@
     "thresholdBytes": 10000000,
     "selection": "bytes > thresholdBytes",
     "treeSha256": "3ac37cac9752ae2b117f6335aaa1430a8e637d16a0a24e1a0733fc8210e3b508",
-    "notesSha256": "a4e8ded189f3c809981a8ffda9bbcd6ae09ba23e9a0e58391cf67f614df8302e"
+    "notesSha256": "12ea4f307a13c9a8710337cebe382a1c53624bcda3e34d7e0f7a6f4f4e78a028"
   },
   "statistics": {
     "upstreamApkPaths": 228,
@@ -60,10 +60,10 @@
   "largeApksDownloaded": true,
   "physicalTvTested": false,
   "outputs": {
-    "reference/fork/OVERSIZED.md": "392e2106dace418b59bce411c517c76cbd15b39663247a1e1360804bfdc8a9f3",
-    "reference/fork/planning/replication-notes.md": "032264fb9142e87f8e6fb94ac9e090a4c12b63a7e52a4f831c3dd18c1dc2c30a",
+    "reference/fork/OVERSIZED.md": "7b1ef3ca0d86f3f61a3ff9e77d899360999fbff7cd30e6e1d7ea4c3e4aa44c7d",
+    "reference/fork/planning/replication-notes.md": "85d263a0f255b51d4e5b377e410273f567ab2c29de06a9d413f116fe93b9a6e6",
     "reference/fork/planning/oversized-apks.md": "355460746a80aba97d668eecafdd5dc37e184a6b431adf7cb44c2f474bf9afee",
-    "reference/fork/planning/oversized.json": "2918425568fb7e36c6b2059775242254a8d65bc37918782bdbe5d49eb4e2daaf",
+    "reference/fork/planning/oversized.json": "215d8ac1761ebe0714a8bc7a652d3e242a53b439c837b0688a5823dd20c4bb0b",
     "reference/fork/planning/oversized.csv": "8c2bf30875e4153745b5a3a5a44abcab93087b380e68b3e0f4163f2e724bebdb"
   }
 }

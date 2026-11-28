@@ -41,9 +41,9 @@ jobs:
           python -m unittest discover -s tools/tests -p 'test_release_certificates.py'
           python -m unittest discover -s tools/tests -p 'test_game_publication_policy.py'
       - name: Verify official login form autofill
-        run: node --test resource/apps/hifini/src/test/js/login-autofill.test.mjs
+        run: node --test tv-apps/apps/hifini/src/test/js/login-autofill.test.mjs
       - name: Verify CCTV website player presentation
-        run: node --test resource/apps/cctv/src/test/js/player-focus.test.mjs
+        run: node --test tv-apps/apps/cctv/src/test/js/player-focus.test.mjs
       - name: Verify Tank TV game rules
         run: node --test reference/joystick-games/tank/tests/game.test.cjs
       - name: Verify Jackal TV game rules
@@ -212,7 +212,7 @@ jobs:
           SHORTVIDEO_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-shortvideo-previews
           WEBTV_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-webtv-previews
           CCTV_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-cctv-previews
-        working-directory: resource/launcher/puretv
+        working-directory: tv-apps/launcher/puretv
         run: |
           set -o pipefail
           ./gradlew --no-daemon --continue "-PjackalArtworkDir=$JACKAL_ART_DIR" assembleDebug assembleRelease lintDebug testDebugUnitTest :hifini:verifyReleaseSize :hifini:lintDebug :hifini:testDebugUnitTest :shortvideo:verifyReleaseSize :shortvideo:lintDebug :shortvideo:testDebugUnitTest :webtv:verifyReleaseSize :webtv:lintDebug :webtv:testDebugUnitTest :cctv:verifyReleaseSize :cctv:lintDebug :cctv:testDebugUnitTest :tank:verifyReleaseSize :tank:lintDebug :tank:testDebugUnitTest :jackal:verifyReleaseSize :jackal:lintDebug :jackal:testDebugUnitTest :jewel:verifyReleaseSize :tetris:verifyReleaseSize :super-mario:verifyReleaseSize :used-car-racing:verifyReleaseSize :used-car-racing:lintDebug :used-car-racing:testDebugUnitTest :used-car-racing:assembleDebugAndroidTest :alien-shooter:verifyReleaseSize :alien-shooter:lintDebug :alien-shooter:testDebugUnitTest 2>&1 | tee "$RUNNER_TEMP/android-build.log"
@@ -222,7 +222,7 @@ jobs:
           python - <<'PYTHON'
           import os, pathlib, xml.etree.ElementTree as ET
           messages=[]
-          modules = [pathlib.Path('resource/launcher/puretv/app'), *pathlib.Path('resource/apps').iterdir(), *pathlib.Path('reference/joystick-games').iterdir()]
+          modules = [pathlib.Path('tv-apps/launcher/puretv/app'), *pathlib.Path('tv-apps/apps').iterdir(), *pathlib.Path('reference/joystick-games').iterdir()]
           for report in (xml for module in modules for xml in module.glob('build/test-results/*/TEST-*.xml')):
               for case in ET.parse(report).getroot().iter('testcase'):
                   for failure in case.findall('failure'):
@@ -239,7 +239,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-release-metadata
-          path: resource/launcher/puretv/release-metadata.json
+          path: tv-apps/launcher/puretv/release-metadata.json
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-tv-previews
@@ -248,11 +248,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-debug
-          path: resource/launcher/puretv/app/build/outputs/apk/debug/*.apk
+          path: tv-apps/launcher/puretv/app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-release
-          path: resource/launcher/puretv/release-output/*.apk
+          path: tv-apps/launcher/puretv/release-output/*.apk
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
@@ -293,23 +293,23 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: hifini-tv
-          path: resource/apps/hifini/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/hifini/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: shortvideo-tv
-          path: resource/apps/shortvideo/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/shortvideo/build/outputs/apk/**/*.apk
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: webtv
-          path: resource/apps/webtv/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/webtv/build/outputs/apk/**/*.apk
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: cctv-tv
-          path: resource/apps/cctv/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/cctv/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
