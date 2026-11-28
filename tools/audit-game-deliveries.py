@@ -467,11 +467,16 @@ def main():
                             item['temporaryReferences'].append({'field':f,'reference':v,'scope':'explicitly-not-included-in-release' if excluded else scope or 'absolute-temporary'});continue
                         if v.startswith('/workspace/pureTV/') or v.startswith('/workspace/pureTV-publish/'):
                             prefix='/workspace/pureTV-publish/' if v.startswith('/workspace/pureTV-publish/') else '/workspace/pureTV/'
-                            candidates=[root/v[len(prefix):]]
+                            relative = v[len(prefix):]
+                            candidates = [root/relative]
+                            if relative.startswith('docs/'):
+                                candidates.append(root/'reference'/relative)
                         elif v.startswith('/'):
                             item['temporaryReferences'].append({'field':f,'reference':v,'scope':'external-absolute'});continue
-                        elif v.startswith(('resource/','tools/','docs/')):
-                            candidates=[app/v,root/v] if v.startswith('docs/') else [root/v]
+                        elif v.startswith('docs/'):
+                            candidates = [app/v, root/v, root/'reference'/v]
+                        elif v.startswith(('resource/', 'tools/', 'reference/')):
+                            candidates = [root/v]
                         else:candidates=[owner.parent/v,app/v,docs/v,root/v]
                         path=next((p.resolve() for p in candidates if p.is_file()),candidates[0].resolve())
                         present=path.is_file() and root in path.parents

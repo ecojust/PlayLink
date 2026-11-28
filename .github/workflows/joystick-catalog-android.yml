@@ -43,7 +43,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - id: select
@@ -85,7 +85,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - name: Install the gameplay artwork renderer
@@ -189,7 +189,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -247,7 +247,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -332,7 +332,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4

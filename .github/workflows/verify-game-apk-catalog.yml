@@ -9,7 +9,7 @@ on:
       - 'reference/joystick-games/*/*.apk'
       - 'reference/joystick-games/*/packages.json'
       - 'reference/joystick-games/*/android-release.json'
-      - 'docs/releases/*/clients.json'
+      - 'reference/docs/releases/*/clients.json'
       - 'reference/joystick-games/*/resource.json'
       - 'resource/apps/*/resource.json'
       - 'resource/apps/*/game.json'
@@ -39,7 +39,7 @@ jobs:
             /reference/joystick-games/*/*.apk
             /reference/joystick-games/*/packages.json
             /reference/joystick-games/*/android-release.json
-            /docs/releases/*/clients.json
+            /reference/docs/releases/*/clients.json
             /reference/joystick-games/*/resource.json
             /resource/apps/*/resource.json
             /resource/apps/*/game.json

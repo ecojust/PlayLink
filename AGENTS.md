@@ -41,13 +41,15 @@
 
 ## 百款游戏与验收
 
-当前上架游戏以首页清单为准。原百款计划已下架，历史计数可在[归档交付清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)复核。公共组件、草稿和未签名构建不计数。
+当前客户端按 `game-library/web/catalog.json` 加载网页游戏。新增网页工程交付游戏文件、入口和资源清单，部署时由管理器准备电视 APK。操作见[游戏部署说明](reference/docs/guide/README.md#从网页游戏准备电视-apk)。
 
-每款游戏必须具备独立可玩的规则，完成规则回归、浏览器实际输入回归及画面检查，提供严格小于 **10,000,000 字节**的正式签名 APK、实际游玩录像，并完成该款的独立 GitHub 提交后，才能计入完成数。不得为了达到数量复制换皮、虚构结果或提前增加计数。
+原百款计划已下架，历史计数可在[归档交付清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)复核。公共组件、草稿和未签名构建不计数。
+
+原百款计划按以下标准验收。每款游戏必须具备独立可玩的规则，完成规则回归、浏览器实际输入回归及画面检查，提供严格小于 **10,000,000 字节**的正式签名 APK、实际游玩录像，并完成该款的独立 GitHub 提交后，才能计入完成数。不得为了达到数量复制换皮、虚构结果或提前增加计数。
 
 - 基础接口、取消输入和手机控制约定：`reference/game-kit/README.md`。
 - 模型实现 `PureModel.create(seed, difficulty)` / `step(state, dt, input)`；终局冻结。界面通过 `GameDef` 和公共运行时接入。
-- 每款目录维护 `game.json`、`src/main/assets/game-model.js`、`game.js`、说明、许可证、测试、`logo.svg`、实际画面 `thumb.png`、验证记录和发布资源。图标和资源约定见 `reference/README-development.md`、`docs/resource-maintenance.md`。
+- 每款目录维护 `game.json`、`src/main/assets/game-model.js`、`game.js`、说明、许可证、测试、`logo.svg`、实际画面 `thumb.png`、验证记录和发布资源。图标和资源约定见 `reference/README-development.md`、`reference/docs/resource-maintenance.md`。
 - 各平台的游戏客户端图标使用该游戏实际游玩时的画面。按[客户端游戏图标说明](reference/docs/branding/game-icons.md)用 `tools/game_icons.py` 从同一帧输出方形图标、Windows ICO 和 Android TV 横幅。默认取游戏目录的 `thumb.png`，需要换帧或调整方形裁剪时分别登记在 `tools/game-icon-sources.json` 和 `tools/game-icon-crops.json`。首页收录从外部仓库封装的游戏时，在游戏清单提供上游仓库根地址，由中英文 README 生成器显示来源图标。
 - 模型测试覆盖该款核心规则、资源边界、成功与失败、输入取消和终局。测试求解器不随游戏资产打包。
 - 美术预览、源码冻结与最终 QA 前核对实际加载资产的 SHA256；最终测试资产必须与冻结源码及正式签名 APK 一致。渲染代码变更后旧录像不能冒充新版本证据。
@@ -68,7 +70,7 @@
 
 ## 构建、签名与资源同步
 
-以 `reference/game-kit/BUILD.md` 为准。Game Kit 使用 JDK 17、Android Platform 35、Build Tools 34.0.0、固定哈希的 ZXing 3.5.3。工具链放仓库外，构建输出也不得写入游戏源码或公共组件目录。
+单独发行 Game Kit 原生 APK 时，以 `reference/game-kit/BUILD.md` 为准。Game Kit 使用 JDK 17、Android Platform 35、Build Tools 34.0.0、固定哈希的 ZXing 3.5.3。工具链放仓库外，构建输出也不得写入游戏源码或公共组件目录。
 
 ```bash
 python3 reference/game-kit/build.py \

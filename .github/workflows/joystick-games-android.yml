@@ -27,7 +27,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
       - name: Install the gameplay artwork renderer
         run: python3 -m pip install Pillow==11.3.0
@@ -101,7 +101,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
       - uses: actions/setup-java@v4
         with:
@@ -154,7 +154,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -248,7 +248,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
       - uses: actions/setup-java@v4
         with:

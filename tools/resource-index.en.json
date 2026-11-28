@@ -3,150 +3,150 @@
     "name": "Aster TV",
     "author": "ecojust",
     "description": "Deep blue orbital home screen with floating app rows and a large clock",
-    "cover": "docs/previews/en/launcher-aster.png"
+    "cover": "reference/docs/previews/en/launcher-aster.png"
   },
   "launcher/circuit": {
     "name": "Circuit TV",
     "author": "ecojust",
     "description": "Violet and cyan circuit home screen with asymmetric cards and neon focus",
-    "cover": "docs/previews/en/launcher-circuit.png"
+    "cover": "reference/docs/previews/en/launcher-circuit.png"
   },
   "launcher/drift": {
     "name": "Drift TV",
     "author": "ecojust",
     "description": "Soft pastel home screen with floating app islands",
-    "cover": "docs/previews/en/launcher-drift.png"
+    "cover": "reference/docs/previews/en/launcher-drift.png"
   },
   "launcher/forma": {
     "name": "Forma TV",
     "author": "ecojust",
     "description": "Bauhaus geometric home screen with primary colors and an app collage",
-    "cover": "docs/previews/en/launcher-forma.png"
+    "cover": "reference/docs/previews/en/launcher-forma.png"
   },
   "launcher/mono": {
     "name": "Mono TV",
     "author": "ecojust",
     "description": "Monochrome editorial home screen with open space and asymmetric app placement",
-    "cover": "docs/previews/en/launcher-mono.png"
+    "cover": "reference/docs/previews/en/launcher-mono.png"
   },
   "launcher/moss": {
     "name": "Moss TV",
     "author": "ecojust",
     "description": "Forest mist home screen with a sidebar and app grid",
-    "cover": "docs/previews/en/launcher-moss.png"
+    "cover": "reference/docs/previews/en/launcher-moss.png"
   },
   "launcher/nova": {
     "name": "Nova TV",
     "author": "ecojust",
     "description": "Dark Apple TV inspired home screen with layout.json v5 customization",
-    "cover": "docs/previews/en/launcher-nova.png"
+    "cover": "reference/docs/previews/en/launcher-nova.png"
   },
   "launcher/pixel": {
     "name": "Pixel TV",
     "author": "ecojust",
     "description": "Pixel game map home screen with neon blocks and original 8-bit icons",
-    "cover": "docs/previews/en/launcher-pixel.png"
+    "cover": "reference/docs/previews/en/launcher-pixel.png"
   },
   "launcher/puretv": {
     "name": "pureTV Launcher",
     "author": "ecojust",
     "description": "Customizable TV home screen using the layout.json v5 protocol",
-    "cover": "docs/previews/en/launcher-puretv.png"
+    "cover": "reference/docs/previews/en/launcher-puretv.png"
   },
   "launcher/sol": {
     "name": "Sol TV",
     "author": "ecojust",
     "description": "Nordic daylight home screen with warm whites and asymmetric app placement",
-    "cover": "docs/previews/en/launcher-sol.png"
+    "cover": "reference/docs/previews/en/launcher-sol.png"
   },
   "apps/shortvideo": {
     "name": "ShortVideo TV",
     "author": "ecojust",
     "description": "Short video player with remote control support",
-    "cover": "docs/previews/en/app-shortvideo.png"
+    "cover": "reference/docs/previews/en/app-shortvideo.png"
   },
   "apps/webtv": {
     "name": "WebTV",
     "author": "ecojust",
     "description": "Live TV and M3U player",
-    "cover": "docs/previews/en/app-webtv.png"
+    "cover": "reference/docs/previews/en/app-webtv.png"
   },
   "apps/hifini": {
     "name": "HIFINi TV",
     "author": "ecojust",
     "description": "HiFiNi music search, shuffle playback and rhythm animation",
-    "cover": "docs/previews/en/app-hifini.png"
+    "cover": "reference/docs/previews/en/app-hifini.png"
   },
   "apps/cctv": {
     "name": "CCTV Live",
     "author": "ecojust",
     "description": "Official CCTV website player with TV channel navigation",
-    "cover": "docs/previews/en/app-cctv.png"
+    "cover": "reference/docs/previews/en/app-cctv.png"
   },
   "apps/bilibili": {
     "name": "BiliTV",
     "author": "ecojust / Juzisang",
     "description": "Minimal unofficial Bilibili TV client with remote-friendly search, playback, QR login, favorites and watch history.",
-    "cover": "docs/previews/en/app-bilibili.png"
+    "cover": "reference/docs/previews/en/app-bilibili.png"
   },
   "apps/putrtv-store": {
     "name": "putrtv Store",
     "author": "ecojust / Juzisang",
     "description": "Browse, install and check TV app updates directly on your television",
-    "cover": "docs/previews/en/app-putrtv-store.png"
+    "cover": "reference/docs/previews/en/app-putrtv-store.png"
   },
   "apps/opera": {
     "name": "Opera TV",
     "author": "ecojust / Ju Zi Sang",
     "description": "Public opera programs, personal playlists, favorites and resume playback",
-    "cover": "docs/previews/en/app-opera.png"
+    "cover": "reference/docs/previews/en/app-opera.png"
   },
   "reference/joystick-games/tank": {
     "name": "Tank TV",
     "author": "ecojust",
     "description": "Independently rewritten 35-stage tank defense with two LAN phone controllers",
-    "cover": "docs/previews/en/app-tank.png"
+    "cover": "reference/docs/previews/en/app-tank.png"
   },
   "reference/joystick-games/jackal": {
     "name": "Jackal TV",
     "author": "ecojust",
     "description": "Independently rewritten six-stage jeep rescue with two LAN phone controllers",
-    "cover": "docs/previews/en/app-jackal.png"
+    "cover": "reference/docs/previews/en/app-jackal.png"
   },
   "reference/joystick-games/jewel": {
     "name": "Magic Jewelry TV",
     "author": "ecojust",
     "description": "Classic three-gem chain matching with one or two LAN phone controllers",
-    "cover": "docs/previews/en/app-jewel.png"
+    "cover": "reference/docs/previews/en/app-jewel.png"
   },
   "reference/joystick-games/tetris": {
     "name": "Tetris TV",
     "author": "ecojust",
     "description": "Classic falling-block puzzle with one or two LAN phone controllers",
-    "cover": "docs/previews/en/app-tetris.png"
+    "cover": "reference/docs/previews/en/app-tetris.png"
   },
   "reference/joystick-games/super-mario": {
     "name": "Super Mario TV",
     "author": "ecojust",
     "description": "32-course platform adventure with LAN phone controllers and alternating turns",
-    "cover": "docs/previews/en/app-super-mario.png"
+    "cover": "reference/docs/previews/en/app-super-mario.png"
   },
   "reference/joystick-games/used-car-racing": {
     "name": "Used Car Racing TV",
     "author": "ecojust",
     "description": "3D racing with randomized used cars, mechanical failures and one or two LAN phone players alongside AI opponents",
-    "cover": "docs/previews/en/app-used-car-racing.png"
+    "cover": "reference/docs/previews/en/app-used-car-racing.png"
   },
   "reference/joystick-games/alien-shooter": {
     "name": "Alien Shooter TV",
     "author": "ecojust",
     "description": "Single-player industrial-base alien combat with three campaign stages, five weapons and a LAN phone controller",
-    "cover": "docs/previews/en/app-alien-shooter.png"
+    "cover": "reference/docs/previews/en/app-alien-shooter.png"
   },
   "reference/joystick-games/neon-rush": {
     "name": "Neon Rush TV",
     "author": "ecojust",
     "description": "Original 3D kart racing with three circuits, drift charging, nitro boosts and pureTV Wi-Fi controller support",
-    "cover": "docs/previews/en/app-neon-rush.png"
+    "cover": "reference/docs/previews/en/app-neon-rush.png"
   }
 }

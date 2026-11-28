@@ -179,7 +179,7 @@ def current_block(game, rollout, language):
 
 Android **{version} / versionCode {code}** shows a controller icon, player seat (1P/2P where supported), and the connected device's complete ID in the side area. Disconnected devices disappear. The default TCP port remains **63485**. Current controller firmware does not report RSSI, so signal strength is not displayed.
 
-[Connected screenshot]({release}/connected.png) · [Controller-status recording]({release}/controller-status.mp4?raw=1) · [Version verification]({release}/verification.json) · [Twenty-game update record](../../../docs/controller-client-status/README.md)
+[Connected screenshot]({release}/connected.png) · [Controller-status recording]({release}/controller-status.mp4?raw=1) · [Version verification]({release}/verification.json) · [Twenty-game update record](../../docs/controller-client-status/README.md)
 
 The APK uses the existing release certificate. This update verifies connection identity, disconnect/reconnect status and in-place installation in an Android TV emulator; the capture and video show the menu status checks. It does not repeat full gameplay acceptance. Unchanged model evidence is reused by exact hash, with previous reports retained below. Physical TVs, phones, ESP32 devices and upgrades containing existing user saves remain untested.
 
@@ -195,7 +195,7 @@ The APK uses the existing release certificate. This update verifies connection i
 
 Android **{version} / versionCode {code}**：手柄连接后，侧边显示手柄图标、玩家席位（按游戏人数显示 1P/2P）和设备完整连接 ID；断开后隐藏。默认 TCP 端口仍为 **63485**。当前手柄固件未上报 RSSI，因此不显示信号强弱。
 
-[连接截图]({release}/connected.png) · [连接状态专项录像]({release}/controller-status.mp4?raw=1) · [版本验证]({release}/verification.json) · [20 款更新记录](../../../docs/controller-client-status/README.md)
+[连接截图]({release}/connected.png) · [连接状态专项录像]({release}/controller-status.mp4?raw=1) · [版本验证]({release}/verification.json) · [20 款更新记录](../../docs/controller-client-status/README.md)
 
 安装包沿用原发布证书。本轮在 Android TV 模拟器中验证连接身份、断开／重连状态及同证书覆盖安装；截图和录像记录菜单中的连接状态专项，没有重做完整玩法验收。未改规则模型按精确哈希复用历史依据，旧版报告继续保留。尚未验证实体电视、手机、ESP32 或带已有存档的升级与数据保留。
 
@@ -273,7 +273,7 @@ def main():
     mode.add_argument('--write', action='store_true', help='Update READMEs only after staged-artifact checks pass')
     mode.add_argument('--check', action='store_true', help='Require staged artifacts and current README content')
     args = parser.parse_args()
-    rollout = read_json(ROOT / 'docs/controller-client-status/rollout.json')
+    rollout = read_json(ROOT / 'reference/docs/controller-client-status/rollout.json')
     catalog = read_json(ROOT / 'tools/readme-app-games.json')
     active = {Path(entry['resource']).name for category in catalog for entry in category['games'] if 'resource' in entry}
     games = [game for game in rollout['games'] if game['id'] in active]
