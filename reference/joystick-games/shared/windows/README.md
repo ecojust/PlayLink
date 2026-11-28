@@ -21,11 +21,11 @@ Windows 10 version 1903 or later / Windows 11 x64 and the **Microsoft Edge WebVi
 Run from a committed source checkout on Windows x64 with Visual Studio 2022 C++ tools, CMake, Python 3.12 and NSIS 3.10:
 
 ```powershell
-python joystick-games/tools/windows-build.py --game <registered-slug> --output C:/scratch/game-build --dependencies C:/scratch/windows-dependencies
-python joystick-games/tools/windows-packages.py --source C:/scratch/game-build --output C:/scratch/game-install-check
+python reference/joystick-games/tools/windows-build.py --game <registered-slug> --output C:/scratch/game-build --dependencies C:/scratch/windows-dependencies
+python reference/joystick-games/tools/windows-packages.py --source C:/scratch/game-build --output C:/scratch/game-install-check
 python -m pip install zeroconf==0.148.0
-python joystick-games/tools/windows-verify.py --game <registered-slug> --app C:/scratch/game-install-check/installed --output C:/scratch/normal
-python joystick-games/tools/windows-verify.py --game <registered-slug> --app C:/scratch/game-install-check/installed --output C:/scratch/occupied --occupy-default-port
+python reference/joystick-games/tools/windows-verify.py --game <registered-slug> --app C:/scratch/game-install-check/installed --output C:/scratch/normal
+python reference/joystick-games/tools/windows-verify.py --game <registered-slug> --app C:/scratch/game-install-check/installed --output C:/scratch/occupied --occupy-default-port
 ```
 
 `dependencies.json` pins the Microsoft WebView2 SDK NuGet package and nlohmann JSON header/license by URL, byte count and SHA256. Dependencies are fetched to the separate build directory and verified before use. The SDK's loader links statically; the browser runtime remains a system prerequisite. The complete Web tree is checked against the game/registry resource policy. Explicit nested paths are limited to 1,024 characters and 16 segments, with at most 4,096 nodes, 2,048 files and a 65,536-byte canonical asset inventory. Symlinks, NTFS junctions, parent traversal, unsafe names, DOS aliases, trailing dots and case-insensitive file/directory collisions fail; copied relative paths and all original hashes must match. OPUS/M4A and larger 3D assets require matching explicit declarations; desktop packages retain the 100,000,000-byte default, or use the declared limit up to 128,000,000 bytes. Every package must be strictly below its limit. Browser MIME handling and audio decoding still require actual WebView2 verification.

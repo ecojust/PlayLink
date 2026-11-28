@@ -26,11 +26,11 @@ Android TV 模拟器使用 `-gpu lavapipe` 启动时，默认端口和端口占�
 | 换弹、切换武器 | Y、X + Y | Y、X + Y | R、Tab |
 | 暂停、继续 | START | START | Esc 或 P |
 
-断开当前手柄会暂停正在进行的战斗，重新连接后按 START 继续。小键盘 8/2/4/6 对应方向，5 对应 START，1/3/7/9 对应 A/B/X/Y。[手柄连接指南](../../docs/guide/README.md#安装游戏与连接手柄)
+断开当前手柄会暂停正在进行的战斗，重新连接后按 START 继续。小键盘 8/2/4/6 对应方向，5 对应 START，1/3/7/9 对应 A/B/X/Y。[手柄连接指南](../../../docs/guide/README.md#安装游戏与连接手柄)
 
 ## 离线试玩与构建
 
-游戏需要 WebGL 2。在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，再打开 `http://127.0.0.1:8000/joystick-games/nerd-of-duty/dist/tv.html`。构建产物自带 Three.js，不依赖外部服务。
+游戏需要 WebGL 2。在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，再打开 `http://127.0.0.1:8000/reference/joystick-games/nerd-of-duty/dist/tv.html`。构建产物自带 Three.js，不依赖外部服务。
 
 在本目录运行 `npm ci`、`npm run build` 和 `npm run build:check` 可以重新打包并逐字节比对离线文件。[源码指纹](upstream.json) · [手柄验收步骤](qa-plan.json)
 

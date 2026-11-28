@@ -4,7 +4,7 @@
 
 历史安装包（Android 0.1.3） · [Android TV 0.1.3 · APK](starsling-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/starsling-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/starsling-windows-x64-setup.exe)
 
-[用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
+[用手机扫码加入](../../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../../docs/guide/README.md#在电脑上玩)
 
 0.1.1 含后台与断线时暂停音频的修正。
 

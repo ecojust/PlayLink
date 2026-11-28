@@ -12,7 +12,7 @@ Windows 客户端需要 Microsoft Edge WebView2 Runtime。macOS 安装包包含 
 
 ## 操作
 
-在标题画面按 START 快速出击，或按 A 浏览原版菜单。游戏需要 WebGL 2。[电视扫码和电脑手柄连接指南](../../docs/guide/README.md#安装游戏与连接手柄)
+在标题画面按 START 快速出击，或按 A 浏览原版菜单。游戏需要 WebGL 2。[电视扫码和电脑手柄连接指南](../../../docs/guide/README.md#安装游戏与连接手柄)
 
 | 动作 | pureTV 手柄 | 电脑键盘 |
 | --- | --- | --- |
@@ -31,4 +31,4 @@ Windows 客户端需要 Microsoft Edge WebView2 Runtime。macOS 安装包包含 
 
 ## 本地运行
 
-在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，在浏览器打开 `http://127.0.0.1:8000/joystick-games/nova-lancer/dist/tv.html`。重新生成离线游戏时，在本目录执行 `npm ci`、`npm run build` 和 `npm run build:check`。[来源和第三方声明](NOTICE.md)
+在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，在浏览器打开 `http://127.0.0.1:8000/reference/joystick-games/nova-lancer/dist/tv.html`。重新生成离线游戏时，在本目录执行 `npm ci`、`npm run build` 和 `npm run build:check`。[来源和第三方声明](NOTICE.md)

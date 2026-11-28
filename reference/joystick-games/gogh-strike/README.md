@@ -2,7 +2,7 @@
 
 在梵高笔下的小镇中进行六对六的颜料对抗。玩家从两个阵营的十二位画家中选一位，与五名电脑队友并肩作战。先得到 20 分的队伍获胜，三分钟时间到则比较得分。画家的造型、专属装备、喷绘、舞蹈，以及小镇的笔触、碰撞、对手和计分规则均沿用原作。
 
-[在电视上连接手机手柄](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上游玩](../../docs/guide/README.md#在电脑上玩)
+[在电视上连接手机手柄](../../../docs/guide/README.md#在电视上扫码加入) · [在电脑上游玩](../../../docs/guide/README.md#在电脑上玩)
 
 ## 下载
 
@@ -33,7 +33,7 @@ macOS 已在 Apple Silicon 原生和 Rosetta 两种模式下通过实玩。安�
 
 ## 构建与游玩
 
-在本目录执行 `npm ci && npm test && npm run build && npm run build:check`。原作的规则测试包含领先、平分、结束后冻结比分和开局倒数。在仓库根目录执行 `python3 -m http.server 8000`，打开 `http://localhost:8000/joystick-games/gogh-strike/dist/tv.html`。需要支持 WebGL 2 的浏览器或 WebView。所有画家模型、贴图、音效逻辑和渲染代码都在本地。
+在本目录执行 `npm ci && npm test && npm run build && npm run build:check`。原作的规则测试包含领先、平分、结束后冻结比分和开局倒数。在仓库根目录执行 `python3 -m http.server 8000`，打开 `http://localhost:8000/reference/joystick-games/gogh-strike/dist/tv.html`。需要支持 WebGL 2 的浏览器或 WebView。所有画家模型、贴图、音效逻辑和渲染代码都在本地。
 
 `tests/browser.py --evidence docs/browser` 以 Chromium 和 Python Playwright 读取实际角色、瞄准、弹药和对局状态。测试通过键盘事件和手机 / Wi-Fi 宿主输入快照操作同一个发行入口。原生包验证读取 [动作计划](qa-plan.json)。
 

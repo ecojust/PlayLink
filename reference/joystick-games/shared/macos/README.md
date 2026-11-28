@@ -4,7 +4,7 @@
 
 ```sh
 # 在所选游戏目录先安装锁定依赖并构建、检查 dist
-python3 joystick-games/tools/macos-build.py --game qq-speed --output /absolute/scratch/qq-macos
+python3 reference/joystick-games/tools/macos-build.py --game qq-speed --output /absolute/scratch/qq-macos
 ```
 
 构建前逐文件比对冻结 Git 提交，拒绝未提交输入和符号链接，并在构建后验证输入集合与字节未变。构建须在 macOS 上运行，输出包含 ARM64 + x86_64 的通用 `.app`、ZIP、DMG、输入及产物 SHA256 清单。默认 TCP 63485、`_puretv._tcp`、TXT `version=1`；仅首次绑定遇到端口占用才选择备用端口，窗口失焦不会关闭连接或更换端口。两款目前各是单人玩法，第二个不同 ID 会收到 `controller_busy`。
@@ -26,10 +26,10 @@ python3 joystick-games/tools/macos-build.py --game qq-speed --output /absolute/s
 
 ## 新目录批量构建
 
-`joystick-games/catalog-registry.json` 是新游戏应用标识的唯一登记表：`schemaVersion: 1`、`games` 以 slug 为键，包含 `packageName`、英文 `appName`、`executable`、`initials`；`batches` 把批次名映射到 slug 数组。版本仍来自各游戏的 `game.json`。CF/QQ 的已发布安装包不由新批次工作流重建或替换。
+`reference/joystick-games/catalog-registry.json` 是新游戏应用标识的唯一登记表：`schemaVersion: 1`、`games` 以 slug 为键，包含 `packageName`、英文 `appName`、`executable`、`initials`；`batches` 把批次名映射到 slug 数组。版本仍来自各游戏的 `game.json`。CF/QQ 的已发布安装包不由新批次工作流重建或替换。
 
 ```sh
-python3 joystick-games/tools/macos-build.py --game blaze-thrust \
+python3 reference/joystick-games/tools/macos-build.py --game blaze-thrust \
   --output /absolute/scratch/blaze-macos --host-cache /absolute/scratch/macos-host-cache
 ```
 

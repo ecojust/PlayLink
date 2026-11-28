@@ -38,4 +38,4 @@
 - [结构化验证摘要](verification.json)、[CI 状态](ci-run.json)、[CI 原始日志](ci-workflow.log)
 - [Apple 芯片报告](evidence/neon-rush-macos-qa-macos-arm64/native/report.json)、[Rosetta 报告](evidence/neon-rush-macos-qa-macos-arm64/rosetta/report.json)、[原生 Intel 报告](evidence/neon-rush-macos-qa-macos-x64/native/report.json)
 - [中文实际暂停画面](evidence/neon-rush-macos-qa-macos-arm64/native/diagnostics/driving-paused.png)、[英文实际菜单](evidence/neon-rush-macos-qa-macos-arm64/rosetta/diagnostics/menu.png)
-- [此前尝试与失败原始记录](../attempts/)，对应原因和修正见[任务日志](../../../../../../history/2026-11-15-002.md)
+- [此前尝试与失败原始记录](../attempts/)，对应原因和修正见[任务日志](../../../../../../../history/2026-11-15-002.md)

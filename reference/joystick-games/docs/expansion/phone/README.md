@@ -27,9 +27,9 @@
 
 ```bash
 games=(lumenrift saber-magic-tower operation-ironhold kart-royale turbo-kart-rally clawd-pop)
-python joystick-games/qa/controller-input/payloads.py \
+python reference/joystick-games/qa/controller-input/payloads.py \
   --output /tmp/phone-payloads "${games[@]}"
-python joystick-games/qa/controller-input/phone.py \
+python reference/joystick-games/qa/controller-input/phone.py \
   --payloads /tmp/phone-payloads --output /tmp/phone-results --timeout 240 \
   --android-json /path/to/android-json.jar --zxing /path/to/core-3.5.3.jar \
   --chromium /usr/bin/chromium "${games[@]}"

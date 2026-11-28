@@ -16,8 +16,8 @@
 
 
 ```sh
-python3 joystick-games/qa/controller-input/payloads.py --output .local-games kindle
-python3 joystick-games/qa/controller-input/pc.py --payloads .local-games --output .local-games/results kindle
+python3 reference/joystick-games/qa/controller-input/payloads.py --output .local-games kindle
+python3 reference/joystick-games/qa/controller-input/pc.py --payloads .local-games --output .local-games/results kindle
 ```
 
 [电脑 SDK 验证结果](docs/controller/pc-sdk.json)

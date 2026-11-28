@@ -2,7 +2,7 @@
 
 This is a byte-preservation route for original catalog package artifacts whose ZIP is too large for a Git evidence export or whose signed download redirect cannot be reached locally. It does not rebuild, unpack, recompress, sign, install, publish, or approve a package. Existing platform exporters and their 100 MB limit are unchanged.
 
-The implementation is `joystick-games/tools/artifact-draft-transfer.py`, with an independent manually dispatched workflow `.github/workflows/joystick-artifact-draft-transfer.yml`. No transfer or Release mutation has been executed while developing this tool.
+The implementation is `reference/joystick-games/tools/artifact-draft-transfer.py`, with an independent manually dispatched workflow `.github/workflows/joystick-artifact-draft-transfer.yml`. No transfer or Release mutation has been executed while developing this tool.
 
 ## Required existing destination and inputs
 
@@ -49,7 +49,7 @@ After retrieving the draft asset, the operator independently verifies the receip
 ## Local checks
 
 ```sh
-python3 joystick-games/tools/artifact-draft-transfer-test.py
+python3 reference/joystick-games/tools/artifact-draft-transfer-test.py
 ```
 
 The tests use fake APIs, fake HTTPS connections and temporary files. They do not require a token or contact GitHub. Coverage includes wrong run/source/attempt/repository, name and expiry rules, exact producer/upload binding, size/digest failures, non-draft and mismatched destinations, duplicate assets, stripped redirect credentials, forbidden redirect hosts, stream bounds, one fixed upload operation, upload failure redaction/no retry, final API digest mismatch, and receipt-only create-only Git export. Real Android/macOS/Windows package or physical-device acceptance is outside these tests.

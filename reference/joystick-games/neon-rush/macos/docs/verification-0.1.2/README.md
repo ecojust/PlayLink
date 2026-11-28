@@ -45,4 +45,4 @@
 - [结构化摘要](verification.json)、[CI状态](ci-run.json)、[原始CI日志](ci-workflow.log)
 - [构建输入](build-manifest.json)、[导出哈希](export-manifest.json)、[独立复核](export-audit.json)及[脚本](export-audit.py)
 - [ARM标准](evidence/neon-rush-macos-qa-macos-arm64/native/report.json)、[ARM占用端口](evidence/neon-rush-macos-qa-macos-arm64/native-occupied-port/report.json)、[Rosetta](evidence/neon-rush-macos-qa-macos-arm64/rosetta/report.json)、[Intel](evidence/neon-rush-macos-qa-macos-x64/native/report.json)
-- [0.1.1历史记录](../verification-0.1.1/README.md)、[任务日志](../../../../../../history/2026-11-15-002.md)
+- [0.1.1历史记录](../verification-0.1.1/README.md)、[任务日志](../../../../../../../history/2026-11-15-002.md)

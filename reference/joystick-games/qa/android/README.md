@@ -3,12 +3,12 @@
 此工具安装正式签名游戏和同证书签名的独立 `testOnly` Observer。游戏输入全部来自仓库原版 `puretv-joystick/joystick_sdk.py`，经透明 TCP 转发器记录真实消息和 ACK。Observer 只读 `JoystickGameQA.snapshot()`、`PureGameHost.getInfo()` 和侧栏 DOM，不消费原生输入快照、不改模型、不改时钟。
 
 ```sh
-python3 joystick-games/qa/android/build-observer.py \
+python3 reference/joystick-games/qa/android/build-observer.py \
   --game cf-transport-ship --sdk /absolute/android-sdk \
   --jdk /absolute/jdk17 --output /absolute/empty-observer-build
 
 # unsigned Observer 必须走仓库正式签名流程，不能临时造签名密钥。
-python3 joystick-games/qa/android/run.py \
+python3 reference/joystick-games/qa/android/run.py \
   --game cf-transport-ship --apk /absolute/signed-game.apk \
   --observer /absolute/signed-observer.apk \
   --output /absolute/new-runtime-output --adb adb
@@ -41,12 +41,12 @@ ID 文本接受完整 `controller_id` 或共享组件的精确 `ID: ` 标签加�
 
 动作等待使用生产缓存的 `controller.pollCount`：按下后必须看到更新帧中的对应九键输入，再等更新帧中的实际位置、角度、射击或漂移变化，才松开。暂停和 held-sync 抑制也要跨越真实新帧；held-sync 先匹配同 TCP 连接和 seq 的真实 ACK。等待有墙钟上限，不以固定按住毫秒数推算已渲染帧数。工具修正来源及陈旧快照负例见 `../../docs/qa/android/freshness-correction/summary.json`。
 
-本地 `python3 joystick-games/qa/android/test_runner.py` 仅验证 SDK 透传/ACK、只读工具和快照契约，不能替代 Android 实包运行；实体电视、ESP32 及发现广播测试仍需单独进行。
+本地 `python3 reference/joystick-games/qa/android/test_runner.py` 仅验证 SDK 透传/ACK、只读工具和快照契约，不能替代 Android 实包运行；实体电视、ESP32 及发现广播测试仍需单独进行。
 
 
 ## Catalog 批次
 
-新游戏以 `joystick-games/catalog-registry.json` 明确注册，包名严格为
+新游戏以 `reference/joystick-games/catalog-registry.json` 明确注册，包名严格为
 `com.ecojust.joystick.<去连字符的slug>`。原 CF/QQ 的包名和默认双游戏工具入口保持不变。
 `android-release.py sign/verify --games a,b` 仅接受注册身份；源码输入包含 registry、
 原许可证、NOTICE、每游戏 qa-plan、shared/crisp 与 shared/triptych 实际构建输入。

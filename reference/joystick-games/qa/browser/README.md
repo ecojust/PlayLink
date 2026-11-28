@@ -9,7 +9,7 @@ Use installed Playwright 1.64.1 and PNGJS 7.0.0 via `PURETV_PACKAGE`; use system
 ```sh
 TMPDIR=/dev/shm/joystick-qa-tmp \
 PURETV_PACKAGE=/dev/shm/joystick-qa-deps/package.json \
-node joystick-games/qa/browser/run.mjs \
+node reference/joystick-games/qa/browser/run.mjs \
   --game cf-transport-ship --assets /path/to/dist \
   --output /path/to/new-evidence --suite controls
 ```
@@ -21,14 +21,14 @@ The `controls` suite uses a synthetic nine-button bridge. It waits for the game'
 `boosts.mjs` exercises QQ resource actions separately. It earns a small-boost window and nitro stock by normal drift inputs, then verifies X increments the actual small-boost count and B reduces stock while increasing the actual nitro timer/count. It never grants inventory. Invoke with the same environment variables:
 
 ```sh
-node joystick-games/qa/browser/boosts.mjs \
+node reference/joystick-games/qa/browser/boosts.mjs \
   --assets /path/to/qq-speed/dist --output /path/to/new-evidence --seconds 900
 ```
 
 `race.mjs` uses only ordinary browser keyboard events and menu clicks, without the bridge fixture. Its driver reads the public road-lookahead snapshot to steer; it must cross the actual ordered checkpoints and reach the normal results screen. It cannot set laps, position, resources or time. A slow software GPU may require a longer real-time budget:
 
 ```sh
-node joystick-games/qa/browser/race.mjs \
+node reference/joystick-games/qa/browser/race.mjs \
   --assets /path/to/qq-speed/dist --output /path/to/new-evidence \
   --map city --mode speed --seconds 1200
 ```

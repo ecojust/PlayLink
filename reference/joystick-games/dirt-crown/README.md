@@ -4,7 +4,7 @@
 
 历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](dirt-crown-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/dirt-crown-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/dirt-crown-windows-x64-setup.exe)
 
-[用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
+[用手机扫码加入](../../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../../docs/guide/README.md#在电脑上玩)
 
 Andrew Wooldridge 的乡间赛车生涯游戏。保留原版程序美术、20 条赛道、7 个地区、26 个生涯赛事、六类升级，以及竞速、淘汰、计时、单挑和故事。
 
@@ -30,9 +30,9 @@ Andrew Wooldridge 的乡间赛车生涯游戏。保留原版程序美术、20 �
 
 需要 **macOS 11 或更新版本及 WebGL 2**。包包含 arm64 / x86_64；Apple Silicon 原生、默认端口占用回退及 Rosetta 三种模式的原生游戏与 pureTV SDK 检查已通过。**Intel 原生运行仍未验证**，不能据 Universal 架构推断 Intel 可玩。应用采用 ad-hoc 签名，未经过 Apple 公证；未做实体手柄或用户设备测试。
 
-下载包沿用源提交 `ed27d8e4cd5f`、原流程 [44605769518](https://github.com/ecojust/pureTV/actions/runs/44605769518) 的已核验字节，未重新打包。Intel 原失败及有限覆盖说明见[验证记录](../../docs/racing-nine/native-readiness/ci-44605769518-attempt-1/README.md)。
+下载包沿用源提交 `ed27d8e4cd5f`、原流程 [44605769518](https://github.com/ecojust/pureTV/actions/runs/44605769518) 的已核验字节，未重新打包。Intel 原失败及有限覆盖说明见[验证记录](../../../docs/racing-nine/native-readiness/ci-44605769518-attempt-1/README.md)。
 
-Android、macOS、Windows 安装包及各自验证范围见上方。原版固定提交和逐文件来源见 [upstream.json](upstream.json)，依赖锁定见 [dependency-lock.json](dependency-lock.json)，美术/玩法比较与此前未到驾驶的限制见 [比较记录](../../docs/racing-nine/reviews/rally/dirt-crown/review.json)。旧的未提交适配丢失，本目录是重新从固定原源实现。
+Android、macOS、Windows 安装包及各自验证范围见上方。原版固定提交和逐文件来源见 [upstream.json](upstream.json)，依赖锁定见 [dependency-lock.json](dependency-lock.json)，美术/玩法比较与此前未到驾驶的限制见 [比较记录](../../../docs/racing-nine/reviews/rally/dirt-crown/review.json)。旧的未提交适配丢失，本目录是重新从固定原源实现。
 
 | 手柄键 | 比赛 | 菜单 |
 | --- | --- | --- |

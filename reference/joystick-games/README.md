@@ -1,10 +1,10 @@
 # pureTV 手柄游戏
 
-[按类型浏览当前游戏与下载](../README.md#games) · [上一批客户端版本与 SHA-256 校验值](../docs/releases/gameplay-icons-2026.11.21/clients.json) · [电视扫码和电脑游玩指南](../docs/guide/README.md#安装游戏与连接手柄)
+[按类型浏览当前游戏与下载](../../README.md#games) · [上一批客户端版本与 SHA-256 校验值](../../docs/releases/gameplay-icons-2026.11.21/clients.json) · [电视扫码和电脑游玩指南](../../docs/guide/README.md#安装游戏与连接手柄)
 
 首次安装后，游戏默认使用简体中文。[本次桌面安装包](https://github.com/ecojust/pureTV/releases/tag/games-zh-cn-2026.11.25)
 
-各款游戏的签名 Android TV 安装包位于 `joystick-games/<游戏 ID>/`。解压源码包后即可在游戏目录中找到 APK。Backroad Rally 使用 Git LFS；如果解压出的 APK 只有一百多字节，可从[游戏详情页](backroad-rally/)下载完整文件，或在安装了 Git LFS 的克隆中运行 `git lfs pull`。
+各款游戏的签名 Android TV 安装包位于 `reference/joystick-games/<游戏 ID>/`。解压源码包后即可在游戏目录中找到 APK。Backroad Rally 使用 Git LFS；如果解压出的 APK 只有一百多字节，可从[游戏详情页](backroad-rally/)下载完整文件，或在安装了 Git LFS 的克隆中运行 `git lfs pull`。
 
 这里集中放置为 pureTV Wi-Fi 手柄适配的游戏、Android TV APK、macOS DMG 和 Windows x64 安装程序。首批两款来自 [riba2534/claude-opus-5-5-demo](https://github.com/riba2534/claude-opus-5-5-demo)，固定上游提交 `54adc1fb64155f9dd7c1c90ecae7b8185ac540b8`。
 
@@ -20,7 +20,7 @@
 | 542 | [星落舰队](starfall/) | 在中文太空即时战略中选择舰船，向目标位置下达指令。 |
 | 603 | [光球挑战](zof-duty/) | 在三层场地寻找 15 颗彩球，完成一轮后查看连击、准确率和评级。 |
 
-旧版作者托管游戏合集已归档。[合集与历史试玩记录](../reference/hosted-games/)
+旧版作者托管游戏合集已归档。[合集与历史试玩记录](../hosted-games/)
 
 | 候选编号 | 游戏 | 作者版本 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@
 | 97 | [Dolmuş · 伊斯坦布尔小巴](dolmus/) | 驾驶小巴沿途接客，在乘客的目的站停车并赚取车费。 |
 | 64 | [Martı · 博斯普鲁斯海鸥](marti/) | 飞过博斯普鲁斯海峡，从渡轮上叼走芝麻面包，避开桥梁和船只。 |
 
-每个游戏目录提供手柄按键表、安装包和校验值。七款均在 Android TV 模拟器和 Windows 上通过手柄实玩，包括按住方向键时断线、重连后保持暂停。七款 macOS 版均通过 Apple Silicon 原生和 Rosetta 实玩验证。Intel 测试机上，Kaboom Arena、Bloom Hop 和 Mechapede 也通过了实玩。其余四款 3D 游戏的验证范围见各自的下载说明。[三端下载入口](../README.md#games)
+每个游戏目录提供手柄按键表、安装包和校验值。七款均在 Android TV 模拟器和 Windows 上通过手柄实玩，包括按住方向键时断线、重连后保持暂停。七款 macOS 版均通过 Apple Silicon 原生和 Rosetta 实玩验证。Intel 测试机上，Kaboom Arena、Bloom Hop 和 Mechapede 也通过了实玩。其余四款 3D 游戏的验证范围见各自的下载说明。[三端下载入口](../../README.md#games)
 
 ## 探索与场景解谜
 
@@ -69,13 +69,13 @@
 
 [Android TV 安装与逐款手柄验收](docs/expansion/android.md) · [Windows 与 macOS 手柄输入](docs/expansion/pc/native/) · [手机扫码操作](docs/expansion/phone/)
 
-在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 `http://127.0.0.1:8000/joystick-games/<游戏目录>/dist/tv.html` 即可用键盘试玩。每行链接指向对应的游戏目录，内含具体键位。
+在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 `http://127.0.0.1:8000/reference/joystick-games/<游戏目录>/dist/tv.html` 即可用键盘试玩。每行链接指向对应的游戏目录，内含具体键位。
 
 电脑要使用局域网无线手柄时，可以在仓库根目录运行下列命令启动同一版本。把两处游戏 ID 和 ZIP 文件名换成表内的目录名即可切换游戏。
 
 ```sh
 python3 -m pip install -r tools/pc-games/requirements.txt
-python3 joystick-games/qa/controller-input/payloads.py --output .local-games lumenrift
+python3 reference/joystick-games/qa/controller-input/payloads.py --output .local-games lumenrift
 python3 tools/pc-games/host.py --game lumenrift --apk .local-games/lumenrift.zip
 ```
 
@@ -96,11 +96,11 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 
 ## 解谜与益智手柄游戏
 
-这批有九款独立游戏。从水果连线、炼金方阵和引力弹射，到修理电器、绘制地图和探索空间站，每款都提供 Android TV、macOS 和 Windows x64 下载。目录内含实际游戏画面、当前下载与逐款 Intel Mac 实测记录。[九款解谜游戏与下载](../docs/puzzle-nine/README.md#下载安装)
+这批有九款独立游戏。从水果连线、炼金方阵和引力弹射，到修理电器、绘制地图和探索空间站，每款都提供 Android TV、macOS 和 Windows x64 下载。目录内含实际游戏画面、当前下载与逐款 Intel Mac 实测记录。[九款解谜游戏与下载](../../docs/puzzle-nine/README.md#下载安装)
 
 ## 赛车手柄版与其他候选游戏
 
-按画面和玩法比较 31 个赛车候选后，选出 Backroad Rally、Ponpoko Kart、Night Racer、Penguintrack、Last Track、Dirt Crown、Turbo Kart Rush、Kart Rush 和 Kart Royale。九款均已提供 Android TV、macOS 通用版与 Windows x64 安装文件。[候选评分与画面对比](../docs/racing-nine/README.md)
+按画面和玩法比较 31 个赛车候选后，选出 Backroad Rally、Ponpoko Kart、Night Racer、Penguintrack、Last Track、Dirt Crown、Turbo Kart Rush、Kart Rush 和 Kart Royale。九款均已提供 Android TV、macOS 通用版与 Windows x64 安装文件。[候选评分与画面对比](../../docs/racing-nine/README.md)
 
 ### 九款赛车游戏下载
 
@@ -118,9 +118,9 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 | [Kart Rush](kart-rush/) | [APK 0.1.3](kart-rush/kart-rush-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe) |
 | [Kart Royale](kart-royale/) | [APK 0.1.8](kart-royale/kart-royale-0.1.8.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-royale-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-royale-windows-x64-setup.exe) |
 
-首发验收覆盖九款游戏当时的 Android TV、macOS 与 Windows 客户端。原批次共 45 个安装文件，均已从公开地址完整下载并核对 SHA-256。[首批 45 个文件的下载校验](../docs/racing-nine/download-verification-20261120.json) · [0.1.2 三个签名测试包](../docs/racing-nine/test-download-updates-20261120.json) · [首批测试包校验](../docs/racing-nine/test-downloads-20261120.json)
+首发验收覆盖九款游戏当时的 Android TV、macOS 与 Windows 客户端。原批次共 45 个安装文件，均已从公开地址完整下载并核对 SHA-256。[首批 45 个文件的下载校验](../../docs/racing-nine/download-verification-20261120.json) · [0.1.2 三个签名测试包](../../docs/racing-nine/test-download-updates-20261120.json) · [首批测试包校验](../../docs/racing-nine/test-downloads-20261120.json)
 
-首发 Android TV 安装包在模拟器上使用原版 pureTV TCP SDK 实测，各款均有默认端口和端口占用回退的游戏记录。Backroad Rally 0.1.2 在宿主 Mesa 软件图形配置上通过双端口芬兰赛段，旧版 GLES 翻译器存在画面异常。[Backroad 的适用范围](backroad-rally/docs/android-delivery/README.md) · [九款 Android TV 赛中画面总览](../docs/racing-nine/android-driving.jpg)
+首发 Android TV 安装包在模拟器上使用原版 pureTV TCP SDK 实测，各款均有默认端口和端口占用回退的游戏记录。Backroad Rally 0.1.2 在宿主 Mesa 软件图形配置上通过双端口芬兰赛段，旧版 GLES 翻译器存在画面异常。[Backroad 的适用范围](backroad-rally/docs/android-delivery/README.md) · [九款 Android TV 赛中画面总览](../../docs/racing-nine/android-driving.jpg)
 
 以上 Mac 赛车需要 macOS 11+ 与 WebGL2；Apple Silicon 原生、端口占用及 Rosetta 均有通过记录，**Intel 图形运行仍未验证**。Backroad Rally 的预发布 ZIP 已通过 Apple Silicon 原生存档重启复验；包采用 ad-hoc 签名，未经过 Apple 公证。Windows 需要 Windows 10 1903+ x64／Windows 11、WebView2 Runtime 和相应 WebGL 支持；未做 Authenticode 签名，原生检查覆盖 96 DPI，其他显示缩放和实体手柄未测试。各游戏目录列出原包哈希、实际测试范围和保留的失败记录。
 
@@ -142,7 +142,7 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 
 ### 其他游戏适配进度
 
-原清单的 **93 款**已完成逐项[电视适配评估](../docs/claude-games/tv-assessment.md)：51 款可继续使用现有 Web 宿主，42 款需补齐许可、素材或其他引擎运行方案。后续新增的 GitHub 参考清单与这 93 款适配范围分开记录。
+原清单的 **93 款**已完成逐项[电视适配评估](../../docs/claude-games/tv-assessment.md)：51 款可继续使用现有 Web 宿主，42 款需补齐许可、素材或其他引擎运行方案。后续新增的 GitHub 参考清单与这 93 款适配范围分开记录。
 
 已提交 **20 款**候选的适配源码，批次见[游戏注册表](catalog-registry.json)，逐款状态、来源和构建记录见[适配进度](porting-progress.json)。已完成安装包列在下方；源码已提交与双平台正式包已完成分别记录。其余适配按用户要求暂停，等待下一步指令。
 

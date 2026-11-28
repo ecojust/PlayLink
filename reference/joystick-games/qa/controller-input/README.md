@@ -12,7 +12,7 @@ Run on Linux with Python 3.11+, Playwright for Python, Chromium, JDK 17+ and the
 | `com.vaadin.external.google:android-json:0.0.20131108.vaadin1` | `dfb7bae2f404cfe0b72b4d23944698cb716b7665171812a0a4d0f5926c0fac79` |
 
 ```sh
-python joystick-games/qa/controller-input/android.py \
+python reference/joystick-games/qa/controller-input/android.py \
   --payload /path/to/sugarplum-drop.zip \
   --android-json /path/to/android-json.jar --zxing /path/to/core-3.5.3.jar \
   --output /tmp/sugarplum-controller-qa
@@ -27,9 +27,9 @@ The retained [Sugarplum Drop result](results/android-sugarplum.json) records the
 Build the staged game archives with `payloads.py`, then run the same phone check for one or more game IDs.
 
 ```sh
-python joystick-games/qa/controller-input/payloads.py --output /tmp/phone-payloads \
+python reference/joystick-games/qa/controller-input/payloads.py --output /tmp/phone-payloads \
   backroad-rally glup
-python joystick-games/qa/controller-input/phone.py \
+python reference/joystick-games/qa/controller-input/phone.py \
   --payloads /tmp/phone-payloads --output /tmp/phone-room-qa \
   --android-json /path/to/android-json.jar --zxing /path/to/core-3.5.3.jar \
   backroad-rally glup
@@ -44,9 +44,9 @@ To exercise gameplay in Kart Royale, Saber Magic Tower, Lumenrift, Turbo Kart Ra
 Install the portable host's Python dependencies from `tools/pc-games/requirements.txt` and Playwright for Python. Use one `<game-id>.zip` per game in the payload directory, with the exact files under `assets/`. The script accepts multiple game IDs.
 
 ```sh
-python joystick-games/qa/controller-input/payloads.py --output /tmp/pc-inputs \
+python reference/joystick-games/qa/controller-input/payloads.py --output /tmp/pc-inputs \
   sugarplum-drop kart-rush story-thief
-python joystick-games/qa/controller-input/pc.py \
+python reference/joystick-games/qa/controller-input/pc.py \
   --payloads /tmp/pc-inputs --output /tmp/pc-controller-qa \
   sugarplum-drop kart-rush story-thief
 ```

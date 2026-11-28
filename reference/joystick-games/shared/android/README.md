@@ -1,7 +1,7 @@
 # Android host for joystick games
 
 The two games use the existing `reference/game-kit/android/src/main` host unchanged.
-`joystick-games/tools/android-build.py` composes that host and the three original
+`reference/joystick-games/tools/android-build.py` composes that host and the three original
 phone-controller assets in a temporary directory, adds the selected game's
 committed flat `dist/` payload, and invokes the existing Game Kit APK builder.
 The game entry is `tv.html`; the builder generates `game-config.json` and
@@ -20,7 +20,7 @@ locked Node dependencies and run `npm run build:check`; generated distributions
 must match the committed source before signing.
 
 ```sh
-python3 joystick-games/tools/android-build.py \
+python3 reference/joystick-games/tools/android-build.py \
   --game qq-speed --output /absolute/scratch/qq-speed-unsigned \
   --cache /absolute/scratch/dex-cache \
   --sdk /absolute/android-sdk --jdk /absolute/jdk17 \
@@ -58,7 +58,7 @@ source and payload bindings, then signs with the repository's existing
 Package name, version, size, ZIP content, assets, signature and alignment are
 checked again after signing and before runtime installation.
 
-Read-only instrumentation Observers from `joystick-games/qa/android/` receive the
+Read-only instrumentation Observers from `reference/joystick-games/qa/android/` receive the
 same certificate solely to inspect actual WebView state. They are separate
 `testOnly` packages and are **not user installation packages**. Their signed
 receipt records `testArtifactOnly:true` and `modelWrites:false`.
@@ -74,7 +74,7 @@ verification and repository publication step.
 Local packaging-boundary tests:
 
 ```sh
-python3 joystick-games/tools/android-tests.py
+python3 reference/joystick-games/tools/android-tests.py
 ```
 
 These cover source/metadata boundaries and archive composition, not gameplay.

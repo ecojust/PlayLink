@@ -4,13 +4,13 @@
 
 历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](operation-ironhold-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/operation-ironhold-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/operation-ironhold-windows-x64-setup.exe)
 
-[扫码连接手机](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上游玩](../../docs/guide/README.md#在电脑上玩)
+[扫码连接手机](../../../docs/guide/README.md#在电视上扫码加入) · [在电脑上游玩](../../../docs/guide/README.md#在电脑上玩)
 
 单人第一人称游戏。玩家在第七区货柜场开局，须在三分钟内击败十名守卫。结算画面显示命中率、完成时间和战绩，可直接开始下一局。场景、对手、装备和音效沿用 StarKnightt 的原作，Three.js 已打入本地发行目录。
 
 ## 游玩
 
-在仓库根目录运行 `python3 -m http.server 8000`，浏览器访问 `http://localhost:8000/joystick-games/operation-ironhold/dist/tv.html`。需要支持 WebGL 的浏览器。
+在仓库根目录运行 `python3 -m http.server 8000`，浏览器访问 `http://localhost:8000/reference/joystick-games/operation-ironhold/dist/tv.html`。需要支持 WebGL 的浏览器。
 
 | 动作 | 键盘／鼠标 | pureTV 九键手柄或手机 |
 | --- | --- | --- |
