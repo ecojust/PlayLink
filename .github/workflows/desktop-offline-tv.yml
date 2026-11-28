@@ -46,7 +46,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/evidence"
-          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-puretv.apk" -o horizon-drive-puretv.apk
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-final.apk" -o horizon-drive-puretv.apk
+          echo 'f96e143c2a24442fb2ed037e77200e9e1fca3ef93a2938580df99cc02252f83e  horizon-drive-puretv.apk' | sha256sum -c -
           sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
           sdk="$ANDROID_HOME/build-tools/34.0.0"
           "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
@@ -62,6 +63,21 @@ jobs:
           adb shell pm list features > features.txt
           python -m venv "$RUNNER_TEMP/game-tests"
           "$RUNNER_TEMP/game-tests/bin/pip" -q install playwright Pillow zxing-cpp
+      - name: Capture the first rendered screen and WebView logs
+        run: |
+          cd "$RUNNER_TEMP/evidence"
+          sleep 12
+          adb exec-out screencap -p > tv-first-frame.png
+          adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > first-frame-log.txt || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horizon-drive-first-frame
+          path: |
+            ${{ runner.temp }}/evidence/tv-first-frame.png
+            ${{ runner.temp }}/evidence/first-frame-log.txt
+            ${{ runner.temp }}/evidence/launch.txt
+            ${{ runner.temp }}/evidence/webview.txt
+            ${{ runner.temp }}/evidence/SHA256SUMS.txt
       - name: Scan the displayed QR and drive with a touch controller
         run: |
           set -eu
