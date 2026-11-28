@@ -18,8 +18,15 @@ sdk = importlib.util.spec_from_file_location("joystick_sdk", sys.argv[1])
 module = importlib.util.module_from_spec(sdk)
 sdk.loader.exec_module(module)
 
-def adb(*args, timeout=15):
-    return sp.check_output(["adb", *args], timeout=timeout)
+def adb(*args, timeout=80):
+    error=None
+    for _ in range(3):
+        try: return sp.check_output(["adb", *args], timeout=timeout)
+        except (sp.SubprocessError,OSError) as exc:
+            error=exc
+            time.sleep(3)
+    raise error
+
 
 class ObservedPad(module.JoystickClient):
     """Use the SDK unchanged for all sends; retain the native server's individual ACKs."""
@@ -40,9 +47,16 @@ class ObservedPad(module.JoystickClient):
                 self.replies.append(json.loads(data))
 
 def capture(name):
-    raw = adb("exec-out","screencap","-p")
-    Path(name + ".png").write_bytes(raw)
-    return Image.open(io.BytesIO(raw)).convert("RGB")
+    raw = adb("exec-out","screencap")
+    import struct
+    w,h,fmt=struct.unpack_from('<III',raw)
+    channels=3 if fmt==3 else 4
+    size=w*h*channels
+    if len(raw)-size in (12,16) and fmt in (1,2,3):
+        image=Image.frombytes('RGBA' if channels==4 else 'RGB',(w,h),raw[-size:]).convert('RGB')
+    else: image=Image.open(io.BytesIO(adb("exec-out", "screencap", "-p"))).convert("RGB")
+    image.save(name+'.png')
+    return image
 
 def visible_text(image, scale=1):
     if scale != 1:
