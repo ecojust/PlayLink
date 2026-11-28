@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.putrtvstore.InstalledAppsTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-11-28T14:43:03" hostname="ip-10-0-129-23" time="2.923">
+  <properties/>
+  <testcase name="modernSignatureLookupRequestsCurrentSigningCertificates" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="1.528"/>
+  <testcase name="missingOrMultipleSignersRemainUnknown[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.437"/>
+  <testcase name="missingOrMultipleSignersRemainUnknown[23]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.562"/>
+  <testcase name="missingOrMultipleSignersRemainUnknown" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.024"/>
+  <testcase name="doesNotOfferUpdateAcrossSigningKeys[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.017"/>
+  <testcase name="doesNotOfferUpdateAcrossSigningKeys[23]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.017"/>
+  <testcase name="doesNotOfferUpdateAcrossSigningKeys" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.021"/>
+  <testcase name="legacySignatureFlagsDoNotDependOnModernApis[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.014"/>
+  <testcase name="legacySignatureFlagsDoNotDependOnModernApis" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.024"/>
+  <testcase name="incompatibleSystemBlocksBothFreshInstallAndUpdate[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.011"/>
+  <testcase name="incompatibleSystemBlocksBothFreshInstallAndUpdate[23]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.012"/>
+  <testcase name="incompatibleSystemBlocksBothFreshInstallAndUpdate" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.018"/>
+  <testcase name="currentSignerOverridesLegacySignerAndSigningHistory" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.016"/>
+  <testcase name="absenceDiffersFromUnavailablePackageManager[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.009"/>
+  <testcase name="absenceDiffersFromUnavailablePackageManager[23]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.01"/>
+  <testcase name="absenceDiffersFromUnavailablePackageManager" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.019"/>
+  <testcase name="modernLongVersionCodeIsNotTruncated" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.016"/>
+  <testcase name="currentApiLevelIsCompatibleAndNullDisplayVersionIsSafe[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.012"/>
+  <testcase name="currentApiLevelIsCompatibleAndNullDisplayVersionIsSafe[23]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.012"/>
+  <testcase name="currentApiLevelIsCompatibleAndNullDisplayVersionIsSafe" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.026"/>
+  <testcase name="comparesVersionCodesRegardlessOfVersionNames[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.016"/>
+  <testcase name="comparesVersionCodesRegardlessOfVersionNames[23]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.015"/>
+  <testcase name="comparesVersionCodesRegardlessOfVersionNames" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.028"/>
+  <testcase name="unknownPackageHasNoLaunchIntent[19]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.017"/>
+  <testcase name="unknownPackageHasNoLaunchIntent[23]" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.015"/>
+  <testcase name="unknownPackageHasNoLaunchIntent" classname="com.ecojust.putrtvstore.InstalledAppsTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

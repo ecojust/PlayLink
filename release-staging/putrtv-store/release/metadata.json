@@ -1,0 +1,15 @@
+{
+  "packageName": "com.ecojust.putrtvstore",
+  "versionCode": 4,
+  "versionName": "0.1.3",
+  "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+  "bytes": 62213,
+  "sha256": "9de6cfc37f27800a0269b3791a9c887b24ec5e4020d29fdf4529b6c2e9666d16",
+  "sourceSha": "c19d8baecc85b4af68af99379c53077d37244e38",
+  "buildRun": "https://github.com/ecojust/pureTV/actions/runs/46155815963",
+  "minSdk": 19,
+  "targetSdk": 29,
+  "signatureVerified": true,
+  "physicalTvTested": false,
+  "previewData": "simulated"
+}
