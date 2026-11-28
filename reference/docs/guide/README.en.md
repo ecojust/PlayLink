@@ -23,7 +23,7 @@ Version 0.8.1 includes the offline game library. Earlier updaters have a 256 MiB
 ## Connect the TV
 
 1. Connect the computer and TV to networks that can reach each other. Enable ADB or network debugging in the TV's developer options.
-2. On **Device connection**, enter the TV's IP address or hostname and debugging port. Authorize this computer on the TV. Port `5555` is common. Use the port shown by your TV.
+2. On **Connection**, enter the TV's IP address or hostname and debugging port. Authorize this computer on the TV. Port `5555` is common. Use the port shown by your TV.
 3. If ADB is missing, read and accept the Android SDK license, then select **Download and configure ADB**. The manager tries Google first and uses the Tencent mirror if that fails. You can also select an existing ADB installation.
 
 The connected home page shows the model, Android and SDK versions, security patch level, CPU, memory, `/data` capacity, resolution and uptime. Other pages keep the current connection status at the top. [Connection troubleshooting (Chinese)](../../../desktop/README.md#连接失败排查)
@@ -54,7 +54,7 @@ These instructions describe builds from source after 0.9.0. The published 0.9.0 
 
 Open **Games → Online games** and select a playable cover. On first launch, the manager downloads the game files from `apps.b14f.com/game-library/web/`, verifies them and starts the game from your computer. During download, the player shows the percentage, the amount received and the total needed for this download. If interrupted, the next attempt reuses complete, verified files. When **Downloaded** appears in the lower-right corner of the cover, you can open the game again offline. Playing on the computer needs no TV connection.
 
-To play your own web game, open **Games → Local games**, add the folder containing its `index.html`, and select the new card. The game can read pureTV controller input over WebSocket. Copy the MCP configuration from the same tab to send test button presses and inspect the session from your development tool. [Controller protocol and MCP tools](../../../desktop/docs/mcp.md)
+To play your own web game, open **Games → Local games**, add the folder containing `index.html`, and select its card. The game receives controller input over WebSocket. To load games or send test inputs from an agent, copy the `puretv-games` MCP configuration from this tab. Game tools work without a TV connection. For TV management, copy `puretv` from **Connection**. You can configure both. The published 0.9.0 release shows the same `puretv` configuration on both pages. [MCP setup, game examples and controller tests (Chinese)](../../../desktop/docs/mcp.md)
 
 Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files.
 
@@ -64,7 +64,7 @@ Select a game’s cover or title on the project homepage to open it in your brow
 
 #### Prepare a TV APK from a web game
 
-1. Connect and authorize your TV under **Device connection** and check the selected Android user. A local network with no internet access is sufficient for an established ADB connection.
+1. Connect and authorize your TV under **Connection** and check the selected Android user. A local network with no internet access is sufficient for an established ADB connection.
 2. Choose **Deploy to TV** on the game card. The manager prepares the APK and shows installation progress. For games that support offline play, it downloads any missing files the first time you deploy. Once downloaded, you can deploy the game over your local network without internet access or the Android SDK.
 3. When installation succeeds, open the TV launcher’s app list, choose the game and add it to the home screen. You can also open it directly from the app list.
 
