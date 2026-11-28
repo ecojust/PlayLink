@@ -41,7 +41,7 @@ def checkout_inputs(scope='home-8'):
     """Populate scoped product sources and the matching published upgrade APKs."""
     patterns = [
         '/.github/workflows/controller*.yml', '/tools/', '/desktop/package*.json',
-        '/docs/controller-client-status/rollout.json', '/puretv-joystick/*.py', '/puretv-joystick/*.html',
+        '/reference/docs/controller-client-status/rollout.json', '/puretv-joystick/*.py', '/puretv-joystick/*.html',
         '/reference/game-kit/*.py', '/reference/game-kit/android/', '/reference/game-kit/web/',
         '/reference/game-kit/legacy-controller-native/', '/reference/game-kit/legacy-controller-web/',
         '/reference/game-kit/qa/', '/resource/launcher/puretv/*.gradle', '/resource/launcher/puretv/gradlew',

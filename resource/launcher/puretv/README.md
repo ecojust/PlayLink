@@ -14,7 +14,7 @@ After installation in putrtv Store, choose **Add to home**, select a free positi
 
 ## 0.5.1 图标更新 / Logo update
 
-采用明黄色底的生肖龙雕刻 Logo，普通、圆形和自适应图标统一更新，并保留龙角、长须和龙爪的安全边距。图案与 pureTV Manager 使用同一原稿，见[品牌图与生成说明](../../../docs/branding/README.md)。0.5.1 沿用 0.5.0 的发布证书，可直接覆盖更新 0.5.0。
+采用明黄色底的生肖龙雕刻 Logo，普通、圆形和自适应图标统一更新，并保留龙角、长须和龙爪的安全边距。图案与 pureTV Manager 使用同一原稿，见[品牌图与生成说明](../../../reference/docs/branding/README.md)。0.5.1 沿用 0.5.0 的发布证书，可直接覆盖更新 0.5.0。
 
 The bright yellow zodiac dragon logo now appears in standard, round and adaptive launcher icons, with safe margins around the horns, whiskers and claws. It shares the artwork used by pureTV Manager. Version 0.5.1 retains the signing certificate used by 0.5.0 and can update that version in place.
 

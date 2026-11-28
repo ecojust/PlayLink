@@ -48,7 +48,7 @@ jobs:
             .github/workflows
             reference/joystick-games
             reference/game-kit
-            docs/puzzle-nine/browser
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/checkout@v4

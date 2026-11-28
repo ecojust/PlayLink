@@ -50,7 +50,7 @@ def validate_english():
             value=translated[field]
             assert isinstance(value,str) and value.strip(),f'{key}: missing English {field}'
             assert not re.search(r'[\u3400-\u9fff]',value),f'{key}: untranslated English {field}'
-        expected=f'docs/previews/en/{info["kind"]}-{Path(key).name}.png'
+        expected=f'reference/docs/previews/en/{info["kind"]}-{Path(key).name}.png'
         assert translated['cover']==expected,f'{key}: use its dedicated English preview'
         assert (root/expected).is_file(),f'{key}: missing English preview {expected}'
 
@@ -84,14 +84,14 @@ def management_table(tool_apps, locale):
     if locale == 'zh':
         description = '在电脑上管理电视应用和启动器'
         platforms = 'Windows、macOS、Linux'
-        guide = 'docs/guide/README.md#安装与升级电脑管理器'
+        guide = 'reference/docs/guide/README.md#安装与升级电脑管理器'
         download = '下载'
     else:
         description = 'Manage TV apps and launchers from a computer'
         platforms = 'Windows, macOS, Linux'
-        guide = 'docs/guide/README.en.md#install-or-upgrade-the-desktop-manager'
+        guide = 'reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager'
         download = 'Download'
-    manager = card_link(guide, f'docs/previews/manager-{locale}.png', 'pureTV Manager', '')
+    manager = card_link(guide, f'reference/docs/previews/manager-{locale}.png', 'pureTV Manager', '')
     manager += f'<br>{description}<br>{platforms}<br><a href="{release}">{download} {version}</a>'
     cards = [manager]
     cards.extend(resource_card(key, info, 'resource/', locale, show_download=True) for key, info in tool_apps)

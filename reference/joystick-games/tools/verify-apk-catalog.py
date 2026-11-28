@@ -71,8 +71,8 @@ def main():
                                     version=info['version'], size=info['apkBytes'], sha256=info['sha256'])
 
     readme = (GAMES / 'README.md').read_text(encoding='utf-8')
-    manifest, = set(re.findall(r'\(\.\./\.\./(docs/releases/[\w.-]+/clients\.json)\)', readme))
-    clients = read_json(manifest)['games']
+    manifest, = set(re.findall(r'\((\.\./docs/releases/[\w.-]+/clients\.json)\)', readme))
+    clients = read_json(GAMES / manifest)['games']
     for game in clients:
         if game['gameDir'] != 'reference/joystick-games/' + game['id']:
             raise ValueError(f"Unexpected game directory: {game['gameDir']}")

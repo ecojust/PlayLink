@@ -5,7 +5,7 @@ Run from the repository after native CI captures have been staged:
   python tools/capture-launcher-gallery.py --locale en
   python tools/capture-launcher-gallery.py --locale zh
 
-English reads docs/previews/en/launcher-<slug>.png and the names in
+English reads reference/docs/previews/en/launcher-<slug>.png and the names in
 resource-index.en.json. Chinese reads resource/launcher/<slug>/thumb.png and
 resource metadata. Neither mode translates or edits screenshot pixels, and
 missing captures are errors; no placeholder artwork is generated.
@@ -32,7 +32,7 @@ COPY = {
         'subtitle': '8 independent TV launchers · layout v5',
         'footer': 'Native Android UI renders · Sample apps · Not photographs of a physical TV',
         'alt': 'native Home screenshot',
-        'output': 'docs/previews/launcher-collection-en.png',
+        'output': 'reference/docs/previews/launcher-collection-en.png',
     },
     'zh': {
         'lang': 'zh-CN',
@@ -40,7 +40,7 @@ COPY = {
         'subtitle': '8 款独立电视启动器 · layout v5',
         'footer': 'Android 原生界面渲染 · 使用测试应用 · 非电视实拍',
         'alt': '原生首页截图',
-        'output': 'docs/previews/launcher-collection-010.png',
+        'output': 'reference/docs/previews/launcher-collection-010.png',
     },
 }
 RENDER_JS = r'''
@@ -77,7 +77,7 @@ const {chromium}=require(path.join(settings.root,'desktop/node_modules/playwrigh
 
 def read_records(root, locale):
     captures = {
-        slug: root / (f'docs/previews/en/launcher-{slug}.png' if locale == 'en'
+        slug: root / (f'reference/docs/previews/en/launcher-{slug}.png' if locale == 'en'
                       else f'resource/launcher/{slug}/thumb.png')
         for slug in SLUGS
     }
@@ -149,7 +149,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--locale', choices=('en', 'zh'), default='zh')
-    parser.add_argument('--output', type=Path, help='PNG destination; defaults to the locale-specific docs/previews path')
+    parser.add_argument('--output', type=Path, help='PNG destination; defaults to the locale-specific reference/docs/previews path')
     parser.add_argument('--html-output', type=Path, help='Keep the generated HTML at this path')
     parser.add_argument('--html-only', action='store_true', help='Validate inputs and write HTML only; requires --html-output')
     args = parser.parse_args()

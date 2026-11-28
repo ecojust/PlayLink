@@ -23,7 +23,7 @@
 
 按 START 可直接开始首个未完成的故事关卡，也可在菜单选择帮助、选关或野外池塘。手柄掉线或窗口失焦时暂停，重新连接后按 START 继续。关卡进度、金色花朵和音量设置保存在本机。
 
-Android TV、Windows 和 macOS 共用 [离线游戏](dist/tv.html)，字体、图像、音乐和音效均随包提供。手机和 Wi-Fi 手柄通过安装版连接面板加入。电脑支持键盘及浏览器识别的标准手柄。[连接指南](../../../docs/guide/game-controls.md)
+Android TV、Windows 和 macOS 共用 [离线游戏](dist/tv.html)，字体、图像、音乐和音效均随包提供。手机和 Wi-Fi 手柄通过安装版连接面板加入。电脑支持键盘及浏览器识别的标准手柄。[连接指南](../../docs/guide/game-controls.md)
 
 原作由 zeveck 开发，程序、原画和声音使用 MIT 许可，Fredoka 字体使用 SIL OFL 1.1。移植保留原作的关卡、求解器、动画和声音。[上游源码](https://github.com/zeveck/bloom-hop/tree/9642dc350515038081948a10c95394b388618c76) · [授权与改动](NOTICE.md) · [逐文件来源](upstream.json)
 

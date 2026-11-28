@@ -10,7 +10,7 @@ Earlier downloads (Android 0.1.6) · [Android 0.1.6 APK](alien-shooter-0.1.6.apk
 
 [Download the signed APK](alien-shooter-0.1.5.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Package and source](resource.json)
 
-Connect a keyboard, pair a pureTV Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
+Connect a keyboard, pair a pureTV Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
 
 The signed APK upgraded Android 0.1.4 in place on an Android TV emulator. The original controller SDK completed 8 checks and received matching acknowledgements for 72 messages. [Gameplay screenshot](docs/releases/0.1.5/gameplay.png) · [Android gameplay recording](docs/releases/0.1.5/gameplay.mp4?raw=1) · [Verification and limitations](docs/releases/0.1.5/verification.json)
 
@@ -25,7 +25,7 @@ The signed APK upgraded Android 0.1.4 in place on an Android TV emulator. The or
 
 Android **0.1.4 / versionCode 5** shows a controller icon, player seat (1P/2P where supported), and the connected device's complete ID in the side area. Disconnected devices disappear. The default TCP port remains **63485**. Current controller firmware does not report RSSI, so signal strength is not displayed.
 
-[Connected screenshot](docs/releases/0.1.4/connected.png) · [Controller-status recording](docs/releases/0.1.4/controller-status.mp4?raw=1) · [Version verification](docs/releases/0.1.4/verification.json) · [Twenty-game update record](../../../docs/controller-client-status/README.md)
+[Connected screenshot](docs/releases/0.1.4/connected.png) · [Controller-status recording](docs/releases/0.1.4/controller-status.mp4?raw=1) · [Version verification](docs/releases/0.1.4/verification.json) · [Twenty-game update record](../../docs/controller-client-status/README.md)
 
 The APK uses the existing release certificate. This update verifies connection identity, disconnect/reconnect status and in-place installation in an Android TV emulator; the capture and video show the menu status checks. It does not repeat full gameplay acceptance. Unchanged model evidence is reused by exact hash, with previous reports retained below. Physical TVs, phones, ESP32 devices and upgrades containing existing user saves remain untested.
 
@@ -138,7 +138,7 @@ The APK is signed with the existing pureTV release certificate. An in-place inst
 
 Historical version **0.1.3 / versionCode 4** adds pureTV Wi-Fi controller input on default TCP port **63485**, while retaining phone QR and TV remote controls. The APK is signed with the existing release certificate. All 8/8 actual-APK controller acceptance checks passed in an Android TV emulator, including START, gameplay input, pause/resume, reconnect safety and same-sequence ACKs.
 
-See the [historical twenty-game acceptance record](../../../docs/readme-controller-support/README.md) and [rollout status](../../../docs/readme-controller-support/rollout.json) for actual results and limitations. Earlier CI reports, videos and screenshots below remain historical evidence.
+See the [historical twenty-game acceptance record](../../docs/readme-controller-support/README.md) and [rollout status](../../docs/readme-controller-support/rollout.json) for actual results and limitations. Earlier CI reports, videos and screenshots below remain historical evidence.
 
 Acceptance resources for that historical version: [menu screenshot](docs/releases/0.1.3/menu.png) · [actual APK gameplay video](docs/releases/0.1.3/gameplay.mp4?raw=1) · [verification record](docs/releases/0.1.3/verification.json). Screenshots and recordings use an Android TV emulator; physical-TV testing has not been performed. See the verification record for the archived evidence, exact test scope and limitations.
 

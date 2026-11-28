@@ -22,7 +22,7 @@ from urllib.request import Request, urlopen
 from resource_catalog import apk_info
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLLOUT = ROOT / 'docs/controller-client-status/rollout.json'
+ROLLOUT = ROOT / 'reference/docs/controller-client-status/rollout.json'
 SCOPE = 'controller client status acceptance'
 _spec = importlib.util.spec_from_file_location('controller_status_batch', ROOT/'tools/controller-emulator-batch.py')
 batch = importlib.util.module_from_spec(_spec);_spec.loader.exec_module(batch)
@@ -253,7 +253,7 @@ def stage(args):
         assert identity['packageName'] == old['packageName'] == game['packageName']
         assert identity['versionName'] == game['version'] and identity['versionCode'] == game['versionCode'] > old['versionCode']
         assert identity['certificateSha256'] == old['certificateSha256']
-        preview = ROOT/'docs/previews/en'/('app-'+slug+'.png')
+        preview = ROOT/'reference/docs/previews/en'/('app-'+slug+'.png')
         assert sha(preview) == game['baselineFiles']['thumb.png']['sha256'], 'Preserve changed English preview separately before staging'
         image = case_dir/'gameplay/controller-connected-android.png'
         assert image.name in driver['screenshots'] and image.read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
@@ -265,8 +265,8 @@ def stage(args):
         assert decode.returncode == 0 and not decode.stderr, decode.stderr
         prepared.append((slug, game, old, binding, receipt, receipt_file, case, driver, image, video, export, choice, probe))
     # Everything above is validation. Preserve immutable raw evidence before metadata writes.
-    archive_root = ROOT/'docs/controller-client-status/android'
-    input_archive = ROOT/'docs/controller-client-status/signed-input-verification'
+    archive_root = ROOT/'reference/docs/controller-client-status/android'
+    input_archive = ROOT/'reference/docs/controller-client-status/signed-input-verification'
     for item in input_records:
         preserve(item['folder']/'input-verification.json', input_archive/(item['sha256']+'.json'))
     write(input_archive/'selection.json', {
@@ -286,7 +286,7 @@ def stage(args):
         original = (archive_root/run/'evidence'/choice['group']/slug).relative_to(ROOT).as_posix()
         preserve(signed[slug][0], app/game['apk']);preserve(receipt_file, release/'signing-receipt.json')
         preserve(image, release/'connected.png');preserve(video, release/'controller-status.mp4')
-        shutil.copy2(image, app/'thumb.png');shutil.copy2(image, ROOT/'docs/previews/en'/('app-'+slug+'.png'))
+        shutil.copy2(image, app/'thumb.png');shutil.copy2(image, ROOT/'reference/docs/previews/en'/('app-'+slug+'.png'))
         captures = {}
         for name in driver['screenshots']:
             source = image.parent/name
@@ -328,12 +328,12 @@ def stage(args):
             entry = progress_by_id[slug];previous_entry = copy.deepcopy(entry);previous_entry.pop('previousReleases',None)
             entry.update(version=game['version'],apk=game['apk'],apkBytes=binding['package']['bytes'],apkSha256=binding['package']['sha256'],sourceCommit=receipt['sourceSha'],signingRun=int(receipt.get('workflowRun',receipt.get('runId'))),checks='docs/releases/'+game['version']+'/verification.json',video=current['controllerStatusVideo'],videoBytes=video.stat().st_size,videoSha256=sha(video),videoScope=SCOPE,modelReuse=binding['modelReuse'],fullGameplayAcceptancePerformedInThisUpdate=False)
             entry['previousReleases'] = entry.get('previousReleases',[])+[previous_entry]
-        game.update(status='signed_apk_status_verified',sourceCommit=receipt['sourceSha'],sha256=binding['package']['sha256'],verification='../../reference/joystick-games/'+slug+'/docs/releases/'+game['version']+'/verification.json')
+        game.update(status='signed_apk_status_verified',sourceCommit=receipt['sourceSha'],sha256=binding['package']['sha256'],verification='../../joystick-games/'+slug+'/docs/releases/'+game['version']+'/verification.json')
         results.append({'game':slug,'runId':run,'artifactSourceSha':receipt['sourceSha'],'qaSourceSha':export['qaSourceSha'],'apkSha256':binding['package']['sha256'],'scope':SCOPE})
     write(ROOT/'reference/game-kit/progress.json', progress)
     rollout.update(status='signed_apks_status_verified_pending_publication',acceptanceScope=SCOPE,fullGameplayAcceptancePerformedInThisUpdate=False)
     write(ROLLOUT, rollout)
-    write(ROOT/'docs/controller-client-status/acceptance-set.json', {'status':'passed','scope':SCOPE,'games':results,'fullGameplayAcceptancePerformedInThisUpdate':False,'physicalTvTested':False,'physicalPhoneTested':False,'physicalEsp32Tested':False})
+    write(ROOT/'reference/docs/controller-client-status/acceptance-set.json', {'status':'passed','scope':SCOPE,'games':results,'fullGameplayAcceptancePerformedInThisUpdate':False,'physicalTvTested':False,'physicalPhoneTested':False,'physicalEsp32Tested':False})
     print(json.dumps({'gamesStaged':len(results),'published':False,'scope':SCOPE}))
 
 
@@ -355,7 +355,7 @@ def checksums(args):
         output.write_text('\n'.join(lines)+'\n')
         subprocess.run(['sha256sum','--check','--quiet','SHA256SUMS.txt'],cwd=app,check=True)
         results.append({'game':game['id'],'filesVerified':len(lines),'manifestSha256':sha(output)})
-    write(ROOT/'docs/controller-client-status/checksum-verification.json',{'status':'passed','games':results})
+    write(ROOT/'reference/docs/controller-client-status/checksum-verification.json',{'status':'passed','games':results})
     print(json.dumps({'appsVerified':len(results),'filesVerified':sum(r['filesVerified'] for r in results)}))
 
 
@@ -363,14 +363,14 @@ def public_verify(args):
     assert re.fullmatch('[0-9a-f]{40}', args.ref) and not args.output.exists()
     rollout = read(ROLLOUT)
     paths = {'README.md','README.en.md','resource/README.md','resource/tv-store-catalog.json',
-             'docs/controller-client-status/README.md','docs/controller-client-status/rollout.json'}
+             'reference/docs/controller-client-status/README.md','reference/docs/controller-client-status/rollout.json'}
     for game in rollout['games']:
         if game['id'] not in batch.release.ALL_SLUGS:
             continue
         base = 'reference/joystick-games/'+game['id']+'/'
         paths.update(base+n for n in [game['apk'],'resource.json','thumb.png','SHA256SUMS.txt','README.md'])
         paths.update(base+'docs/releases/'+game['version']+'/'+n for n in ['verification.json','controller-status.mp4','controller-status.json','connected.png'])
-        paths.add('docs/previews/en/app-'+game['id']+'.png')
+        paths.add('reference/docs/previews/en/app-'+game['id']+'.png')
     mac = 'reference/joystick-games/neon-rush/macos/'
     paths.update(mac+'NeonRush-'+rollout['macos']['version']+'-macos-universal.'+extension for extension in ['dmg','zip'])
     paths.update(mac+n for n in ['README.md','SHA256SUMS.txt'])

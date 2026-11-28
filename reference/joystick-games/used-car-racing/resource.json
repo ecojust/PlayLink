@@ -33,7 +33,7 @@
     "discovery": "_puretv._tcp",
     "maxPlayers": 2,
     "buttonMapping": "A/X primary, B secondary, Y SELECT",
-    "guide": "../../../docs/readme-controller-support/README.md",
+    "guide": "../../docs/readme-controller-support/README.md",
     "clientIdentityDisplay": true,
     "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
   },
@@ -141,7 +141,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../../docs/readme-controller-support/README.md"
+        "guide": "../../docs/readme-controller-support/README.md"
       },
       "metadata": "docs/controller-status-baseline/0.1.4/resource.json"
     },
@@ -194,7 +194,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../../docs/readme-controller-support/README.md",
+        "guide": "../../docs/readme-controller-support/README.md",
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
@@ -255,7 +255,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../../docs/readme-controller-support/README.md",
+        "guide": "../../docs/readme-controller-support/README.md",
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
@@ -310,7 +310,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../../docs/readme-controller-support/README.md",
+        "guide": "../../docs/readme-controller-support/README.md",
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
@@ -352,7 +352,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../../docs/readme-controller-support/README.md",
+        "guide": "../../docs/readme-controller-support/README.md",
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },

@@ -67,7 +67,7 @@ cd resource/launcher/puretv
 ./gradlew :shortvideo:verifyReleaseSize :shortvideo:lintDebug :shortvideo:testDebugUnitTest
 ```
 
-The debug APK is written to `resource/apps/shortvideo/build/outputs/apk/debug/shortvideo-debug.apk`. A release build without signing configuration produces `shortvideo-release-unsigned.apk`. See [resource maintenance instructions (Chinese)](../../../docs/resource-maintenance.md) for release signing and updating the APK in this directory. Test dependencies, design assets, and documentation are not included in the APK.
+The debug APK is written to `resource/apps/shortvideo/build/outputs/apk/debug/shortvideo-debug.apk`. A release build without signing configuration produces `shortvideo-release-unsigned.apk`. See [resource maintenance instructions (Chinese)](../../../reference/docs/resource-maintenance.md) for release signing and updating the APK in this directory. Test dependencies, design assets, and documentation are not included in the APK.
 
 To install a signed release build from the repository root:
 

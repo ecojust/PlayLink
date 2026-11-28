@@ -65,4 +65,4 @@ python3 puretv-joystick/bridge.py 电视IP --port 63485
 
 ## 验证边界
 
-软件回归包含实际环回 TCP 消息/ACK、Android 宿主与 NSD 注册生命周期、真实游戏浏览器输入链路。Robolectric 的 NSD shadow 验证的是注册字段和调用顺序；浏览器联调使用测试桥，均不能代替实体电视与 ESP32 在同一 Wi-Fi 下的发现和操作测试。本轮结果随[README游戏手柄接入记录](../../../../docs/readme-controller-support/README.md)归档；[0.1.1记录](releases/0.1.1/verification.json)为历史基线。实体测试状态明确列出。
+软件回归包含实际环回 TCP 消息/ACK、Android 宿主与 NSD 注册生命周期、真实游戏浏览器输入链路。Robolectric 的 NSD shadow 验证的是注册字段和调用顺序；浏览器联调使用测试桥，均不能代替实体电视与 ESP32 在同一 Wi-Fi 下的发现和操作测试。本轮结果随[README游戏手柄接入记录](../../../docs/readme-controller-support/README.md)归档；[0.1.1记录](releases/0.1.1/verification.json)为历史基线。实体测试状态明确列出。

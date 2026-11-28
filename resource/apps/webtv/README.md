@@ -59,7 +59,7 @@ M3U 最大 512 KiB、300 个频道、每台最多 4 条线路；元数据快照�
 ./gradlew :webtv:verifyReleaseSize
 ```
 
-APK 位于 `resource/apps/webtv/build/outputs/apk/`。正式签名与目录内 APK 更新见[资源维护说明](../../../docs/resource-maintenance.md)。
+APK 位于 `resource/apps/webtv/build/outputs/apk/`。正式签名与目录内 APK 更新见[资源维护说明](../../../reference/docs/resource-maintenance.md)。
 
 ## 设计
 
