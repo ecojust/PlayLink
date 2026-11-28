@@ -344,6 +344,9 @@ try {
     assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests.filter(r => r.command === 'local_game_base')),
       ids.map(gameId => ({command:'local_game_base', gameId})));
   }, withoutAdb());
+  const hosted = JSON.parse(await readFile(new URL('../../tools/pc-games/hosted-games.json', import.meta.url), 'utf8'));
+  const legacyCatalog = {...gameLibrary, games:[...gameLibrary.games,
+    ...hosted.map(({id, zh, en, category, controls}) => ({id, zh, en, category, controls, kind:'hosted', files:[]}))]};
   await check('game covers without a published web entry are disabled and keep the TV action', async p => {
     // Include an old cached Android-only listing as well as a hosted title.
     const ids = ['kart-rush', 'bandit'];
@@ -362,9 +365,9 @@ try {
     }
     assert.equal(await p.locator('dialog.game-player[open]').count(), 0);
     assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests), [{command:'game_library_catalog'}]);
-  }, withoutAdb());
+  }, withoutAdb(), {gameCatalog:legacyCatalog});
   await check('hosted games with a published web entry use the local player and retain their controls', async p => {
-    const game = gameLibrary.games.find(game => game.id === 'bandit');
+    const game = hosted.find(game => game.id === 'bandit');
     await p.evaluate(id => {
       const catalog = window.__gameCatalog;
       const target = catalog.games.find(game => game.id === id);
@@ -392,7 +395,7 @@ try {
     assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests), [
       {command:'game_library_catalog'}, {command:'local_game_base', gameId:game.id}
     ]);
-  }, withoutAdb());
+  }, withoutAdb(), {gameCatalog:legacyCatalog});
   await check('game deployment can retry failed APK preparation and install the requested title', async p => {
     await nav(p, 'games');
     await p.locator('[data-deploy-game="tetris"]').click();
@@ -407,7 +410,7 @@ try {
       Array.from({length:2}, () => ({command:'build_web_game_apk', id:'tetris'})));
     assert.deepEqual((await requests(p)).filter(r => r.action === 'install').map(r => r.paths), [['/cache/games/tetris-0.1.0.apk']]);
   }, snapshot(), {gameApkError:'下载失败'});
-  await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation);
+  await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation, snapshot(), {gameCatalog:legacyCatalog});
   await checkGameDeployment(check, snapshot, withoutAdb);
   await check('games open fullscreen in the same browser tab and exit from the game', async p => {
     await p.route(browserGamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));

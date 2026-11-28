@@ -419,15 +419,29 @@ mod tests {
     fn embedded_packages_prepare_offline_and_repair_corrupt_cache() {
         let directory = tempdir().unwrap();
         let root = directory.path();
-        seed_catalog(root);
-        for id in [
+        let ids = [
             "bandit",
             "noir-extreme",
             "daejeon-campus",
             "vespertine",
             "fish-loop",
             "struggle-bus",
-        ] {
+        ];
+        // This cache predates removal of the hosted entries from the published web catalog.
+        let games: Vec<_> = ids
+            .iter()
+            .map(|id| {
+                serde_json::json!({
+                    "id":id, "zh":id, "en":id, "category":"action", "kind":"hosted", "files":[]
+                })
+            })
+            .collect();
+        let catalog = serde_json::json!({"version":1, "shared":[], "games":games,
+            "groups":[{"id":"action", "zh":"动作", "en":"Action"}]});
+        let library = root.join("game-library");
+        fs::create_dir_all(&library).unwrap();
+        fs::write(library.join("catalog.json"), catalog.to_string()).unwrap();
+        for id in ids {
             let entry = embedded_game(id).unwrap();
             let first = prepare(root, id, &cancel(), |p| {
                 assert_ne!(p.stage, "downloading");

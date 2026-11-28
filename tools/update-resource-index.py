@@ -124,7 +124,6 @@ def main():
     home_resources = {key: groups[key] for key in ('launcher', 'media')}
     genres = json.loads((root/'tools/readme-app-games.json').read_text())
     catalog = game_catalog(genres, dict(groups['game']), ENGLISH, root)
-    hosted = json.loads((root/'tools/pc-games/hosted-games.json').read_text())
     rendered = {}
     for filename,locale in [('README.md','zh'),('README.en.md','en')]:
         p=root/filename;text=p.read_text()
@@ -133,16 +132,12 @@ def main():
             assert replaced<=1,f'{filename}: duplicate {label} count badge'
         text = replace_index(text, 'management-index', management_table(groups['tools'], locale))
         text = replace_index(text, 'resource-index', tables('resource/', home_resources, locale))
-        heading = '作者在线原版' if locale == 'zh' else 'Play the original games online'
-        links = [f'[{game[locale]}](https://ecojust.github.io/pureTV/games/{game["id"]}/tv.html)'
-                 for game in hosted]
         tv_path = 'resource/apps/hosted-games/'
         tv_apk = tv_path + dict(groups['tools'])['apps/hosted-games']['apk'] + '?raw=1'
-        tv_link = (f'[下载六款共用的 Android TV 安装包]({tv_apk}) · [电视操作说明]({tv_path})'
+        tv_link = (f'[作者托管游戏 Android TV 合集]({tv_apk}) · [电视操作说明]({tv_path})'
                    if locale == 'zh' else
-                   f'[Download the Android TV app for all six games]({tv_apk}) · [TV controls]({tv_path})')
-        text = replace_index(text, 'game-index', game_index(catalog, locale) +
-                             f'\n\n### {heading}\n\n' + ' · '.join(links) + '\n\n' + tv_link)
+                   f'[Android TV app for the author-hosted games]({tv_apk}) · [TV controls]({tv_path})')
+        text = replace_index(text, 'game-index', game_index(catalog, locale) + '\n\n' + tv_link)
         page_cards = Counter(re.findall(r'<a\s+href="([^"]+)">\s*<img\b', text))
         for genre in catalog:
             for card in genre['cards']:
