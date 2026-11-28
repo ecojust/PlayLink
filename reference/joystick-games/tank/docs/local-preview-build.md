@@ -3,7 +3,7 @@
 当前发布版本为 `0.3.1`，Android `versionCode` 为 `6`。手机手柄使用按下定位、松手隐藏的浮动摇杆。此版本包含重新实现的规则、35 个关卡、原生比例画面与声音，尚有 [reference.md](reference.md) 所列的逐帧还原边界。
 
 ```sh
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :tank:assembleRelease
 ```
 
@@ -25,7 +25,7 @@ Jackal 的素材提取、目录结构及打包校验见 [Jackal 预览版构建]
 ```sh
 # 从仓库根目录运行
 node --test reference/joystick-games/tank/tests/game.test.cjs
-# 从 resource/launcher/puretv 运行
+# 从 tv-apps/launcher/puretv 运行
 ./gradlew :tank:testDebugUnitTest :tank:lintDebug
 ```
 

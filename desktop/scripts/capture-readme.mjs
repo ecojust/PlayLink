@@ -30,7 +30,7 @@ for(const [folder,label] of [
   ['launcher/nova','Nova TV'],['launcher/puretv','pureTV Launcher'],
   ['apps/shortvideo','ShortVideo TV'],['apps/webtv','WebTV'],
 ]){
-  const resource=JSON.parse(await readFile(new URL(`../../resource/${folder}/resource.json`,import.meta.url),'utf8'));
+  const resource=JSON.parse(await readFile(new URL(`../../tv-apps/${folder}/resource.json`,import.meta.url),'utf8'));
   state.packages.push({packageName:resource.packageName,label,system:false,enabled:true,installed:true,protectedReason:folder==='launcher/nova'?'Current default launcher':null,apkSizeBytes:resource.apkBytes});
 }
 state.defaultHome='com.ecojust.novatv/.MainActivity';

@@ -3,20 +3,20 @@ on:
   push:
     branches: [master, "feat/nova-tv*"]
     paths:
-      - 'resource/launcher/aster/**'
-      - 'resource/launcher/sol/**'
-      - 'resource/launcher/moss/**'
-      - 'resource/launcher/forma/**'
-      - 'resource/launcher/mono/**'
-      - 'resource/launcher/drift/**'
-      - 'resource/launcher/circuit/**'
-      - 'resource/launcher/pixel/**'
-      - 'resource/launcher/shared/**'
+      - 'tv-apps/launcher/aster/**'
+      - 'tv-apps/launcher/sol/**'
+      - 'tv-apps/launcher/moss/**'
+      - 'tv-apps/launcher/forma/**'
+      - 'tv-apps/launcher/mono/**'
+      - 'tv-apps/launcher/drift/**'
+      - 'tv-apps/launcher/circuit/**'
+      - 'tv-apps/launcher/pixel/**'
+      - 'tv-apps/launcher/shared/**'
       - 'tools/launcher-builds.json'
       - '.github/workflows/launcher-collection.yml'
   pull_request:
     paths:
-      - 'resource/launcher/**'
+      - 'tv-apps/launcher/**'
       - 'tools/launcher-builds.json'
       - '.github/workflows/launcher-collection.yml'
   workflow_dispatch:
@@ -61,7 +61,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
       - name: Build, lint, test and render
-        working-directory: resource/launcher/${{ matrix.launcher }}
+        working-directory: tv-apps/launcher/${{ matrix.launcher }}
         env:
           LAUNCHER_UI_CAPTURE_DIR: ${{ runner.temp }}/launcher-previews
         run: |
@@ -74,7 +74,7 @@ jobs:
         run: |
           python - <<'PY'
           import os,pathlib,xml.etree.ElementTree as ET
-          for report in (pathlib.Path('resource/launcher')/os.environ['LAUNCHER']).rglob('TEST-*.xml'):
+          for report in (pathlib.Path('tv-apps/launcher')/os.environ['LAUNCHER']).rglob('TEST-*.xml'):
               for failure in ET.parse(report).getroot().iter('failure'):
                   print('::error::'+(failure.text or '')[:3000].replace('%','%25').replace('\n','%0A').replace('\r','%0D'))
           log=pathlib.Path(os.environ['RUNNER_TEMP'])/'launcher-build.log'
@@ -89,7 +89,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0,'tools')
           from resource_catalog import apk_info
-          source=Path('resource/launcher')/os.environ['LAUNCHER'];descriptor=json.loads((source/'build-resource.json').read_text());gradle=(source/'app/build.gradle').read_text()
+          source=Path('tv-apps/launcher')/os.environ['LAUNCHER'];descriptor=json.loads((source/'build-resource.json').read_text());gradle=(source/'app/build.gradle').read_text()
           apks=list((source/'app/build/outputs/apk/release').glob('*.apk'));assert len(apks)==1
           info=apk_info(apks[0],Path(os.environ['ANDROID_HOME'])/'build-tools/34.0.0',allow_unsigned=True)
           assert info['packageName']==descriptor['packageName']==re.search(r"applicationId '([^']+)'",gradle)[1]

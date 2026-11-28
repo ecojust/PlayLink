@@ -17,7 +17,7 @@ node scripts/generate-brand-icons.mjs
 在仓库根目录重新生成 Android 图标：
 
 ```sh
-node resource/launcher/puretv/tools/generate-brand-icons.mjs
+node tv-apps/launcher/puretv/tools/generate-brand-icons.mjs
 ```
 
 Android 自适应图标的前景将原图置于 108dp 透明画布中央的 60dp 区域，给系统圆形等遮罩留出安全边距。脚本使用桌面工程已安装的 Tauri 图标转换器，需先在 `desktop/` 执行 `npm ci`。

@@ -230,8 +230,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix='puretv-mcp-smoke-') as temp:
         root=Path(temp);adb=root/'adb';adb.write_text(FAKE_ADB);adb.chmod(0o755)
         (root/'tv.json').write_text(json.dumps({'installed':['android','com.android.systemui','com.stock.home','com.ecojust.puretv','com.ecojust.novatv','com.example.launcher','com.vendor.ads'], 'system':['android','com.android.systemui','com.stock.home','com.vendor.ads','com.vendor.removed'],'disabled':[],'home':'com.stock.home/.Main'}))
-        (root/'default-layout.json').write_text(Path('../resource/launcher/puretv/app/src/main/assets/layout.json').read_text())
-        (root/'nova-layout.json').write_text(Path('../resource/launcher/nova/app/src/main/assets/layout.json').read_text())
+        (root/'default-layout.json').write_text(Path('../tv-apps/launcher/puretv/app/src/main/assets/layout.json').read_text())
+        (root/'nova-layout.json').write_text(Path('../tv-apps/launcher/nova/app/src/main/assets/layout.json').read_text())
         third_party=json.loads((root/'nova-layout.json').read_text());third_party['home']['background']['color']='#171923'
         (root/'third-party-layout.json').write_text(json.dumps(third_party))
         market_fixture,market_paths=seed_market(root)

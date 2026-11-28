@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GitHub upgrade feeds used by TV Store 0.1.0 through 0.1.2.
+"""Build both repository feed formats under tv-apps/.
 
 Refresh after publishing repository APKs. TV Store 0.1.3 and later discover
 their market directly. Freeze their offline asset with tools/freeze-tv-market.py.
@@ -17,8 +17,8 @@ from pathlib import Path
 from resource_catalog import catalog_identity, child, verify_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-FEED = 'resource/tv-store-catalog-v2.json'
-LEGACY_FEED = 'resource/tv-store-catalog.json'
+FEED = 'tv-apps/tv-store-catalog-v2.json'
+LEGACY_FEED = 'tv-apps/tv-store-catalog.json'
 CATEGORIES = ('launcher', 'media', 'game', 'tools')
 STORE_CATEGORIES = ('media', 'tools')
 SVG_NS = 'http://www.w3.org/2000/svg'
@@ -164,8 +164,8 @@ def main():
     args = parser.parse_args()
     catalog, lint = generate(ROOT, args.build_tools, args.allow_unpublished_store)
     changed = write_if_changed(ROOT / FEED, encode(catalog), args.check)
-    # Released store clients only accept resource/apps paths. Keep their live feed usable.
-    legacy = {**catalog, 'entries': [entry for entry in catalog['entries'] if entry['apkPath'].startswith('resource/apps/')]}
+    # The original feed format lists TV applications only.
+    legacy = {**catalog, 'entries': [entry for entry in catalog['entries'] if entry['apkPath'].startswith('tv-apps/apps/')]}
     changed = write_if_changed(ROOT / LEGACY_FEED, encode(legacy), args.check) or changed
     report = {'entries': len(catalog['entries']), 'changed': changed, 'logoWarnings': lint}
     print(json.dumps(report, ensure_ascii=False, indent=2))

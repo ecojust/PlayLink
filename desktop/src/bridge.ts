@@ -113,7 +113,7 @@ export async function installPlatformTools(onProgress: (progress: DownloadProgre
 }
 export async function openResource(resource: 'catalog' | 'market' | 'client' | 'forum' | 'forumCreate' | 'repository' | 'releases' | 'platformTools' | 'platformToolsLicense'): Promise<void> {
   if (demo || !desktop) {
-    const url = resource === 'repository' ? 'https://github.com/ecojust/pureTV' : resource === 'forumCreate' ? 'https://gitee.com/juzisang331/pure-tv-store/issues/new' : resource === 'forum' ? 'https://gitee.com/juzisang331/pure-tv-store/issues' : resource === 'client' ? 'https://apps.b14f.com/client/' : resource === 'market' ? 'https://apps.b14f.com/launcher/' : resource === 'catalog' ? 'https://github.com/ecojust/pureTV/tree/master/resource' : resource === 'releases' ? 'https://github.com/ecojust/pureTV/releases' : resource === 'platformToolsLicense' ? 'https://developer.android.com/studio/terms' : 'https://developer.android.com/tools/releases/platform-tools';
+    const url = resource === 'repository' ? 'https://github.com/ecojust/pureTV' : resource === 'forumCreate' ? 'https://gitee.com/juzisang331/pure-tv-store/issues/new' : resource === 'forum' ? 'https://gitee.com/juzisang331/pure-tv-store/issues' : resource === 'client' ? 'https://apps.b14f.com/client/' : resource === 'market' ? 'https://apps.b14f.com/launcher/' : resource === 'catalog' ? 'https://github.com/ecojust/pureTV/tree/master/tv-apps' : resource === 'releases' ? 'https://github.com/ecojust/pureTV/releases' : resource === 'platformToolsLicense' ? 'https://developer.android.com/studio/terms' : 'https://developer.android.com/tools/releases/platform-tools';
     window.open(url, '_blank', 'noopener,noreferrer'); return;
   }
   await invoke('open_resource', { resource });

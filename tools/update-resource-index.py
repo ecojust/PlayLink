@@ -59,7 +59,7 @@ def resource_card(key, info, prefix, locale, show_download=False):
         source = root / key
     else:
         directory = prefix + key + '/'
-        source = root / 'resource' / key
+        source = root / 'tv-apps' / key
     translated = ENGLISH[key] if locale == 'en' else info
     name = translated['name']
     cover = translated.get('cover')
@@ -67,7 +67,7 @@ def resource_card(key, info, prefix, locale, show_download=False):
         cover = directory + cover
     apk = info['apk']
     assert (source / apk).stat().st_size == info['apkBytes']
-    alt = '' if prefix == 'resource/' else LOCALES[locale]['alt'].format(name=name)
+    alt = '' if prefix == 'tv-apps/' else LOCALES[locale]['alt'].format(name=name)
     content = card_link(directory, cover, name, alt)
     if show_download:
         link = escape(directory + apk + '?raw=1')
@@ -93,7 +93,7 @@ def management_table(tool_apps, locale):
     manager = card_link(guide, f'reference/docs/previews/manager-{locale}.png', 'pureTV Manager', '')
     manager += f'<br>{description}<br>{platforms}<br><a href="{release}">{download} {version}</a>'
     cards = [manager]
-    cards.extend(resource_card(key, info, 'resource/', locale, show_download=True) for key, info in tool_apps)
+    cards.extend(resource_card(key, info, 'tv-apps/', locale, show_download=True) for key, info in tool_apps)
     return card_table(cards)
 
 
@@ -129,11 +129,11 @@ def main():
             text,replaced=re.subn(r'(https://img\.shields\.io/badge/'+label+r'-)\d+(?=-)',lambda match:match[1]+str(counts[kind]),text)
             assert replaced<=1,f'{filename}: duplicate {label} count badge'
         text = replace_index(text, 'management-index', management_table(groups['tools'], locale))
-        text = replace_index(text, 'resource-index', tables('resource/', home_resources, locale))
+        text = replace_index(text, 'resource-index', tables('tv-apps/', home_resources, locale))
         text = replace_index(text, 'game-index', game_index(catalog, locale))
         rendered[p] = text
     tv_resources = {key: groups[key] for key in ('launcher', 'media', 'tools')}
-    rendered[root/'resource/README.md'] = ('# 电视 APK 资源目录\n\n启动器位于 `launcher/`，影音和工具应用位于 `apps/`，游戏的源码与签名 APK 位于 [reference/joystick-games/](../reference/joystick-games/)。下表按商城资源分类，点击名称可查看对应软件及其 APK。[浏览首页全部游戏](../README.md#games)\n\n启动器布局自定义使用管理器可识别的 layout.json 接口，当前配套启动器使用 v5 users/system 协议。界面预览与相关许可见各文件夹说明。\n\n'+tables('',tv_resources)+'\n\n开发者请参阅 [开发与协议 README](../reference/README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。'+'\n\n维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。\n')
+    rendered[root/'tv-apps/README.md'] = ('# 电视 APK 资源目录\n\n启动器位于 `launcher/`，影音和工具应用位于 `apps/`，游戏的源码与签名 APK 位于 [reference/joystick-games/](../reference/joystick-games/)。下表按商城资源分类，点击名称可查看对应软件及其 APK。[浏览首页全部游戏](../README.md#games)\n\n启动器布局自定义使用管理器可识别的 layout.json 接口，当前配套启动器使用 v5 users/system 协议。界面预览与相关许可见各文件夹说明。\n\n'+tables('',tv_resources)+'\n\n开发者请参阅 [开发与协议 README](../reference/README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。'+'\n\n维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。\n')
     for path, content in rendered.items():
         path.write_text(content)
 

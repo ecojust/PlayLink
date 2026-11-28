@@ -271,14 +271,14 @@ def extract_artwork(apk, badging, directory, build_tools):
                     try:
                         vector = (android_vector(apk, path, build_tools), path)
                     except (ValueError, KeyError, IndexError, subprocess.CalledProcessError) as error:
-                        errors.append({'resource': path, 'reason': str(error)[:240]})
+                        errors.append({'tv-apps': path, 'reason': str(error)[:240]})
                 continue
             try:
                 data, image, extension = read_icon(archive, path)
                 if original is None or image.width * image.height > original[1].width * original[1].height:
                     original = data, image, extension, path
             except (ValueError, KeyError, OSError) as error:
-                errors.append({'resource': path, 'reason': str(error)[:240]})
+                errors.append({'tv-apps': path, 'reason': str(error)[:240]})
     if original is None and vector is None:
         raise ValueError(f'No readable declared APK icon: {apk.name}; {errors}')
     result = {'representativeApk': apk.name, 'representativeApkSha256': digest(apk.read_bytes())}

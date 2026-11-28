@@ -1,6 +1,6 @@
 # pureTV 开发与协议文档
 
-本文面向启动器作者、管理器开发者和 MCP 集成开发者。安装、连接和日常操作见[使用说明](docs/guide/README.md)，APK 资源见[资源目录](../resource/README.md)。下列构建命令从仓库根目录开始。
+本文面向启动器作者、管理器开发者和 MCP 集成开发者。安装、连接和日常操作见[使用说明](docs/guide/README.md)，APK 资源见[资源目录](../tv-apps/README.md)。下列构建命令从仓库根目录开始。
 
 ## 应用资源与 logo.svg 约定
 
@@ -66,9 +66,9 @@ pureTV Manager 与 Launcher **0.3.6 使用 layout.json v5**。布局由电视和
 - **background**：该页独立的背景颜色与可选图片，与组件属性分开。Home 与 Apps 可以使用不同图片。图片存储在 JSON 中，不引用电脑路径；hover 不改变图片的覆盖与居中方式。
 - **navigation**：方向键到达当前用户块最上／最下边缘时的切页规则。默认 Home `down: "apps"`，Apps `up: "home"`，恢复首页按下进入应用页的行为；省略某个方向则不切页。
 
-同一份 v5 协议可以支持不同视觉风格：[pureTV](../resource/launcher/puretv/) 与 [Nova TV](../resource/launcher/nova/) 均使用 `users` / `system`、独立颜色和页面背景。Nova TV 的完整示例见 [layout.example.json](../resource/launcher/nova/layout.example.json)，需 Manager 0.3.7 或以上读写；其 provider 为 `content://com.ecojust.novatv.layout`，布局和数据与 pureTV 独立。
+同一份 v5 协议可以支持不同视觉风格：[pureTV](../tv-apps/launcher/puretv/) 与 [Nova TV](../tv-apps/launcher/nova/) 均使用 `users` / `system`、独立颜色和页面背景。Nova TV 的完整示例见 [layout.example.json](../tv-apps/launcher/nova/layout.example.json)，需 Manager 0.3.7 或以上读写；其 provider 为 `content://com.ecojust.novatv.layout`，布局和数据与 pureTV 独立。
 
-完整示例：[layout.example.json](../resource/launcher/puretv/layout.example.json)。示例中的应用包名用于演示布局，实际使用前需要在电视安装对应应用，或改为电视上已安装的应用。`system` 必须使用当前启动器返回的完整内容，不要自行增删或修改。以下为用户块和页面属性的结构片段：
+完整示例：[layout.example.json](../tv-apps/launcher/puretv/layout.example.json)。示例中的应用包名用于演示布局，实际使用前需要在电视安装对应应用，或改为电视上已安装的应用。`system` 必须使用当前启动器返回的完整内容，不要自行增删或修改。以下为用户块和页面属性的结构片段：
 
 ```json
 {
@@ -188,7 +188,7 @@ adb -s 192.168.1.50:5555 shell content call --uri content://org.example.launcher
 
 上例只展示响应外壳，`layout` 必须替换为本节定义的完整有效布局；`systemBasis.screen` 为系统组件的原始屏幕基准，`home` / `apps` 为各页完整 `system` 数组。`version` 必须与 `layout.version` 相同。`apps` 最多 100 项，只包含当前用户已安装且可启动的用户应用；可选 `iconPng` 是最多 8 KiB PNG 的 Base64，不带 data URI 前缀。
 
-管理器会验证布局字段、SVG、背景图片、坐标边界、系统基准与用户应用，再开放编辑；保存时再次确认默认 HOME 没有变化，并读取结果复查。启动器也必须独立执行同样的验证，不能仅依赖管理器。参考实现：[Nova Provider](../resource/launcher/nova/app/src/main/java/com/ecojust/novatv/LauncherLayoutProvider.java) 和 [布局验证及存储](../resource/launcher/nova/app/src/main/java/com/ecojust/novatv/LauncherLayout.java)。
+管理器会验证布局字段、SVG、背景图片、坐标边界、系统基准与用户应用，再开放编辑；保存时再次确认默认 HOME 没有变化，并读取结果复查。启动器也必须独立执行同样的验证，不能仅依赖管理器。参考实现：[Nova Provider](../tv-apps/launcher/nova/app/src/main/java/com/ecojust/novatv/LauncherLayoutProvider.java) 和 [布局验证及存储](../tv-apps/launcher/nova/app/src/main/java/com/ecojust/novatv/LauncherLayout.java)。
 
 ### 文件与画面对照
 
@@ -207,7 +207,7 @@ adb -s 192.168.1.50:5555 shell content call --uri content://org.example.launcher
 电脑端：[构建与运行](../desktop/README.md)。电视端使用 JDK 17／21、Android SDK Platform 35、Build Tools 34.0.0：
 
 ```bash
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest
 ```
 

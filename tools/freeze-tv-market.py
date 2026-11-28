@@ -23,7 +23,7 @@ from resource_catalog import digest
 safe_logo = import_module('update-tv-store-catalog').safe_logo
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = ROOT / 'resource/apps/putrtv-store/src/main/assets/catalog-snapshot.json'
+SNAPSHOT = ROOT / 'tv-apps/apps/putrtv-store/src/main/assets/catalog-snapshot.json'
 SOURCE = 'https://apps.b14f.com'
 CATEGORIES = ('launcher', 'media')
 MAX_APK = 512 * 1024 * 1024

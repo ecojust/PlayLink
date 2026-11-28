@@ -6,7 +6,7 @@
     "thresholdBytes": 10000000,
     "selection": "bytes > thresholdBytes",
     "treeSha256": "3ac37cac9752ae2b117f6335aaa1430a8e637d16a0a24e1a0733fc8210e3b508",
-    "notesSha256": "a4e8ded189f3c809981a8ffda9bbcd6ae09ba23e9a0e58391cf67f614df8302e"
+    "notesSha256": "12ea4f307a13c9a8710337cebe382a1c53624bcda3e34d7e0f7a6f4f4e78a028"
   },
   "statistics": {
     "upstreamApkPaths": 228,
@@ -2645,7 +2645,7 @@
       "priority": "P1",
       "sizeApproach": "以仓库现有BiliTV作为功能实现基础，保持原生界面并避免随包携带完整多架构解码器；是否低于10MB需实测。",
       "notes": [
-        "上游BiliTV与resource/apps/bilibili仅同名/同类；未下载该大包，不据此断言源码、作者或包名关系。"
+        "上游BiliTV与tv-apps/apps/bilibili仅同名/同类；未下载该大包，不据此断言源码、作者或包名关系。"
       ],
       "apkCount": 1,
       "archivedApkCount": 0,
@@ -2685,7 +2685,7 @@
       "priority": "P1",
       "sizeApproach": "可先复用仓库现有BiliTV原生界面、扫码和播放组件，按目标架构控制依赖；完整高级画质能力不能由包体大小推定。",
       "notes": [
-        "本仓库已有resource/apps/bilibili，可优先补齐现有客户端能力；本项不是已确认与其同一项目。"
+        "本仓库已有tv-apps/apps/bilibili，可优先补齐现有客户端能力；本项不是已确认与其同一项目。"
       ],
       "apkCount": 1,
       "archivedApkCount": 0,

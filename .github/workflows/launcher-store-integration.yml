@@ -4,13 +4,13 @@ on:
   push:
     branches: [master, feat/putrtv-store]
     paths:
-      - 'resource/launcher/**'
+      - 'tv-apps/launcher/**'
       - 'tools/resource_catalog.py'
       - 'tools/puretv-release-certificate-v2.sha256'
       - '.github/workflows/launcher-store-integration.yml'
   pull_request:
     paths:
-      - 'resource/launcher/**'
+      - 'tv-apps/launcher/**'
       - 'tools/resource_catalog.py'
       - 'tools/puretv-release-certificate-v2.sha256'
       - '.github/workflows/launcher-store-integration.yml'
@@ -53,7 +53,7 @@ jobs:
             fc-cache -f
           fi
       - name: Build, test, lint and capture native launcher UI
-        working-directory: resource/launcher/${{ matrix.launcher }}
+        working-directory: tv-apps/launcher/${{ matrix.launcher }}
         env:
           # Robolectric downloads large Android runtime jars separately from Gradle.
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
@@ -73,7 +73,7 @@ jobs:
           def report(title, message):
               escaped = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
               print('::error title='+title+'::'+escaped)
-          build = Path('resource/launcher')/os.environ['LAUNCHER']/'app/build'
+          build = Path('tv-apps/launcher')/os.environ['LAUNCHER']/'app/build'
           for path in (build/'test-results').rglob('TEST-*.xml'):
               for case in ET.parse(path).getroot().iter('testcase'):
                   for failure in case.findall('failure')+case.findall('error'):
@@ -93,7 +93,7 @@ jobs:
           from resource_catalog import apk_info
           name = os.environ['LAUNCHER']
           packages = {'puretv':'com.ecojust.puretv', **{name:'com.ecojust.'+name+'tv' for name in ('nova','aster','sol','moss','forma','mono','drift','circuit','pixel')}}
-          source = Path('resource/launcher')/name
+          source = Path('tv-apps/launcher')/name
           tools = Path(os.environ['ANDROID_HOME'])/'build-tools/34.0.0'
           apks = list((source/'app/build/outputs/apk/release').glob('*.apk'))
           assert len(apks) == 1, 'Expected one unsigned release APK'
@@ -131,8 +131,8 @@ jobs:
         with:
           name: launcher-store-reports-${{ matrix.launcher }}
           path: |
-            resource/launcher/${{ matrix.launcher }}/app/build/reports/
-            resource/launcher/${{ matrix.launcher }}/app/build/test-results/
+            tv-apps/launcher/${{ matrix.launcher }}/app/build/reports/
+            tv-apps/launcher/${{ matrix.launcher }}/app/build/test-results/
             ${{ runner.temp }}/launcher-build.log
             ${{ runner.temp }}/launcher-previews/
           if-no-files-found: warn

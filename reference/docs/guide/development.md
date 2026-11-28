@@ -7,7 +7,7 @@
 | 目录 | 开发与维护内容 |
 | --- | --- |
 | [desktop/](../../../desktop/README.md) | 电脑端电视管理器，包括界面、ADB 操作与 Tauri 宿主。 |
-| [resource/](../../../resource/README.md) | 已上线的电视启动器与应用，含源码、APK 及清单。 |
+| [tv-apps/](../../../tv-apps/README.md) | 已上线的电视启动器与应用，含源码、APK 及清单。 |
 | [reference/joystick-games/](../../joystick-games/README.md) | pureTV Wi-Fi 手柄游戏。每款的源码、平台安装包和验收记录见对应游戏目录。 |
 | [puretv-joystick/](../../../puretv-joystick/README.md) | ESP32 手柄固件、TCP 协议、Python SDK 与联调工具。 |
 | [reference/](../../README.md) | [Game Kit 游戏宿主](../../game-kit/)、启动器开发说明、旧游戏合集和[第三方 APK 归档](../../fork/)。 |
@@ -20,7 +20,7 @@
 | 要开发的部分 | 入口 |
 | --- | --- |
 | 电脑端管理器 | 在 `desktop/` 构建界面、测试 Rust 核心与 Tauri 宿主，再运行 UI 测试。[构建命令与平台说明](../../../desktop/README.md#开发与验证) |
-| 电视启动器与应用 | 电视端 Gradle 工程使用 Android SDK Platform 35 和 Build Tools 34.0.0。以启动器为例，在 `resource/launcher/puretv/` 运行 `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`。[开发与验证](../../README-development.md#开发与验证) |
+| 电视启动器与应用 | 电视端 Gradle 工程使用 Android SDK Platform 35 和 Build Tools 34.0.0。以启动器为例，在 `tv-apps/launcher/puretv/` 运行 `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`。[开发与验证](../../README-development.md#开发与验证) |
 | Game Kit 游戏 | 在游戏目录维护玩法与离线资源，复用 Game Kit 的 Android 宿主。工具链、构建、签名与核验步骤见 [Game Kit 构建指南](../../game-kit/BUILD.md)。 |
 | 发布资源 | 自研 APK、封面、许可证及 SHA256 跟随各软件目录。电视应用目录中的 64×64 `logo.svg` 供布局编辑器使用。新增资源或更新版本时同步清单与索引。[应用资源约定](../../README-development.md#应用资源与-logosvg-约定) · [维护命令](../resource-maintenance.md) |
 

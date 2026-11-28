@@ -15,7 +15,7 @@
 | B站视频 | [BBLL 原版](https://github.com/xiaye13579/BBLL/releases/tag/v1.5.2) | [BiliTV，需扫码登录](https://github.com/Hyper-Beast/BiliTV/releases/tag/v1.2.2) | 现成 APK，无需配源。BBLL 作者明确客户端不收费；BiliTV 首页要求登录，属于扫码后使用的条件次选，并非安装后免登录。BiliTV 公开源码及 APK，未见收费说明，仍作为候选而非全功能永久免费认证。 |
 | K歌 | [麦动KTV](https://gitee.com/yangyachao-X/maidong-ktv) | 留空 | 原作者说明个人非商业使用完全免费，内置歌曲目录，支持遥控器及手机扫码点歌；无需自行部署服务器或填写歌曲源。首次确认存储权限、联网点歌并下载歌曲后播放；在线歌曲是否可用受来源影响。内置目录依据当前2.X文档，尚未核实TVAPP归档2.1.7包的首次流程。 |
 
-共 **4 款优先候选，加 1 款需扫码登录的条件次选**。如果“直接安装就用”也要求免登录，BiliTV 不计入名单。没有找到符合条件的第二款时，不用同质化修改包补位。BiliTV 指 `Hyper-Beast/BiliTV`，与本仓库自研 `resource/apps/bilibili` 不是同一个项目。
+共 **4 款优先候选，加 1 款需扫码登录的条件次选**。如果“直接安装就用”也要求免登录，BiliTV 不计入名单。没有找到符合条件的第二款时，不用同质化修改包补位。BiliTV 指 `Hyper-Beast/BiliTV`，与本仓库自研 `tv-apps/apps/bilibili` 不是同一个项目。
 
 ## 暂不进入正式推荐的类别
 

@@ -106,7 +106,7 @@ node reference/joystick-games/tetris/tests/controller.mjs
 node reference/joystick-games/tetris/tests/compatibility.mjs
 node reference/joystick-games/tetris/tests/capture.mjs
 
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :tetris:assembleRelease :tetris:testDebugUnitTest :tetris:lintDebug :tetris:verifyReleaseSize
 ```
 

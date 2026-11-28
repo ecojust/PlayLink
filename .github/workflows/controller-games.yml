@@ -59,7 +59,7 @@ jobs:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
         run: |
           set -euo pipefail
-          resource/launcher/puretv/gradlew --no-daemon --project-dir reference/game-kit/android testDebugUnitTest lintDebug 2>&1 | tee "$RUNNER_TEMP/shared-host.log"
+          tv-apps/launcher/puretv/gradlew --no-daemon --project-dir reference/game-kit/android testDebugUnitTest lintDebug 2>&1 | tee "$RUNNER_TEMP/shared-host.log"
       - name: Prepare the unsigned Neon Rush Game Kit request from this checkout
         if: inputs.scope == 'home-8'
         run: |
@@ -157,7 +157,7 @@ jobs:
                   print(':'+slug+':'+task)
           PY
           )
-          cd resource/launcher/puretv
+          cd tv-apps/launcher/puretv
           ./gradlew --no-daemon --continue "-PjackalArtworkDir=$RUNNER_TEMP/jackal-art" "${targets[@]}" 2>&1 | tee "$RUNNER_TEMP/controller-${CONTROLLER_GROUP}-build.log"
       - name: Bind unsigned APKs to source and previous release certificates
         run: >-

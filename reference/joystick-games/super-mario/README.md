@@ -110,7 +110,7 @@ node reference/joystick-games/super-mario/tests/controller.mjs
 node reference/joystick-games/super-mario/tests/compatibility.mjs
 node reference/joystick-games/super-mario/tests/capture.mjs
 
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :super-mario:assembleRelease :super-mario:testDebugUnitTest :super-mario:lintDebug :super-mario:verifyReleaseSize
 ```
 

@@ -62,8 +62,8 @@ def check_android(slug, data):
 
 def verify_apk_catalog():
     order = read_json('tools/resource-order.json')
-    apps = ROOT / 'resource/apps'
-    indexed_apps = {m.parent.relative_to(ROOT / 'resource').as_posix() for m in apps.glob('*/resource.json')}
+    apps = ROOT / 'tv-apps/apps'
+    indexed_apps = {m.parent.relative_to(ROOT / 'tv-apps').as_posix() for m in apps.glob('*/resource.json')}
     if indexed_apps != set(order['media'] + order['tools']) or any(apps.glob('*/game.json')):
         raise ValueError('Keep game projects under reference/joystick-games and register non-game apps in resource-order.json')
     resources = {}

@@ -164,7 +164,7 @@ python3 -m http.server --directory /tmp/puretv-site 8080
 
 ## 当前启动器的自定义布局
 
-只有当前默认启动器成功返回符合协议的布局接口时才显示编辑器。Manager 0.3.7 动态检测已安装启动器的 `<包名>.layout` 协议接口，通过验证后支持编辑，无需添加包名白名单。**pureTV 0.3.7**、**Nova TV 0.1.2** 及[八款配套启动器](../resource/launcher/)均已实现；其他启动器可按[接入规范](../reference/README-development.md#第三方启动器接入与动态检测)实现。仅有 APK 内静态 layout.json、尚未实现读写接口的启动器不能保存布局。包名变化需要安装新 APK 并重新选择默认桌面。
+只有当前默认启动器成功返回符合协议的布局接口时才显示编辑器。Manager 0.3.7 动态检测已安装启动器的 `<包名>.layout` 协议接口，通过验证后支持编辑，无需添加包名白名单。**pureTV 0.3.7**、**Nova TV 0.1.2** 及[八款配套启动器](../tv-apps/launcher/)均已实现；其他启动器可按[接入规范](../reference/README-development.md#第三方启动器接入与动态检测)实现。仅有 APK 内静态 layout.json、尚未实现读写接口的启动器不能保存布局。包名变化需要安装新 APK 并重新选择默认桌面。
 
 在当前默认启动器卡片点击「调整布局」，打开电视画布弹窗。Home 与 Apps 分别定义背景和组件的位置、尺寸，支持拖动、框选、对齐、分散排列，以及文案、图标、颜色和 layout.json 导入。只能添加已安装可启动的用户应用，应用后读回复查。旧版 apps.json 不兼容。详情：[启动器布局文档](docs/launcher-layout.md)。
 
@@ -175,7 +175,7 @@ python3 -m http.server --directory /tmp/puretv-site 8080
 
 左下角支持简体中文、繁體中文、English，以及晴空、海盐、石墨三套主题；窗口和 Agent 的偏好修改实时同步并保存。
 
-根目录 [resource](../resource/README.md) 提供带实际 APK、作者、许可、源码和校验记录的资源。完整 layout.json 规范与文件／画面对照见[资源开发文档](../reference/README-development.md#layoutjson-协议规范与画面对照)。
+仓库的 `tv-apps/` 目录提供电视应用和启动器的 APK、作者、许可、源码与校验记录。0.9.0 安装包的「应用管理 → 待安装应用 → 打开资源目录」仍指向旧目录，可直接打开此处的新链接。管理器内的电视应用市场继续从 apps.b14f.com 获取安装包。[电视应用与启动器目录](../tv-apps/README.md) · [layout.json 规范与画面对照](../reference/README-development.md#layoutjson-协议规范与画面对照)
 
 ## MCP / Agent
 

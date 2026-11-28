@@ -22,7 +22,7 @@ CASES = (
     ("neon-rush-0.1.1", "reference/joystick-games/neon-rush/neon-rush-0.1.1.apk",
      "com.ecojust.neonrushtv", "com.ecojust.gamekit.MainActivity",
      "7a76f3fb85f006cefa95afbc876fe4a0abbda52c537f28f560241b42c9018376"),
-    ("hifini-0.5.0", "resource/apps/hifini/hifini-0.5.0.apk",
+    ("hifini-0.5.0", "tv-apps/apps/hifini/hifini-0.5.0.apk",
      "com.ecojust.hifinitv", "com.ecojust.hifinitv.MainActivity",
      "11953adb659f93838f37535ba73bf7cf8a73e3409374abe0e9016f46240ee2af"),
     ("neon-rush-0.1.0", "reference/joystick-games/neon-rush/neon-rush-0.1.0.apk",

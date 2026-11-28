@@ -4,21 +4,21 @@ on:
   push:
     branches: [master, feat/opera-tv]
     paths:
-      - 'resource/apps/opera/**'
-      - 'resource/launcher/puretv/settings.gradle'
-      - 'resource/launcher/puretv/build.gradle'
-      - 'resource/launcher/puretv/gradle.properties'
-      - 'resource/launcher/puretv/gradle/**'
+      - 'tv-apps/apps/opera/**'
+      - 'tv-apps/launcher/puretv/settings.gradle'
+      - 'tv-apps/launcher/puretv/build.gradle'
+      - 'tv-apps/launcher/puretv/gradle.properties'
+      - 'tv-apps/launcher/puretv/gradle/**'
       - 'tools/puretv-release-certificate-v2.sha256'
       - 'tools/test-opera-emulator.py'
       - '.github/workflows/opera.yml'
   pull_request:
     paths:
-      - 'resource/apps/opera/**'
-      - 'resource/launcher/puretv/settings.gradle'
-      - 'resource/launcher/puretv/build.gradle'
-      - 'resource/launcher/puretv/gradle.properties'
-      - 'resource/launcher/puretv/gradle/**'
+      - 'tv-apps/apps/opera/**'
+      - 'tv-apps/launcher/puretv/settings.gradle'
+      - 'tv-apps/launcher/puretv/build.gradle'
+      - 'tv-apps/launcher/puretv/gradle.properties'
+      - 'tv-apps/launcher/puretv/gradle/**'
       - 'tools/puretv-release-certificate-v2.sha256'
       - 'tools/test-opera-emulator.py'
       - '.github/workflows/opera.yml'
@@ -54,7 +54,7 @@ jobs:
             fc-cache -f
           fi
       - name: Build, test, lint and capture native UI
-        working-directory: resource/launcher/puretv
+        working-directory: tv-apps/launcher/puretv
         env:
           OPERA_UI_CAPTURE_DIR: ${{ runner.temp }}/opera-previews
         run: |
@@ -69,12 +69,12 @@ jobs:
           def report(title, message):
               escaped = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
               print('::error title='+title+'::'+escaped)
-          for path in Path('resource/apps/opera/build/test-results').rglob('TEST-*.xml'):
+          for path in Path('tv-apps/apps/opera/build/test-results').rglob('TEST-*.xml'):
               for case in ET.parse(path).getroot().iter('testcase'):
                   for failure in case.findall('failure')+case.findall('error'):
                       name = case.get('classname', '')+'.'+case.get('name', '')
                       report('Opera TV test', name+'\n'+(failure.text or failure.get('message', ''))[:5000])
-          for path in Path('resource/apps/opera/build/reports').glob('lint-results*.xml'):
+          for path in Path('tv-apps/apps/opera/build/reports').glob('lint-results*.xml'):
               for issue in ET.parse(path).getroot().findall('issue'):
                   if issue.get('severity') in ('Error', 'Fatal'):
                       locations = ['{file}:{line}'.format(file=item.get('file', ''), line=item.get('line', '')) for item in issue.findall('location')]
@@ -88,10 +88,10 @@ jobs:
           sys.path.insert(0, 'tools')
           from resource_catalog import apk_info
           tools = Path(os.environ['ANDROID_HOME']) / 'build-tools/34.0.0'
-          apks = list(Path('resource/apps/opera/build/outputs/apk/release').glob('*.apk'))
+          apks = list(Path('tv-apps/apps/opera/build/outputs/apk/release').glob('*.apk'))
           assert len(apks) == 1, 'Expected one release APK'
           info = apk_info(apks[0], tools, allow_unsigned=True)
-          gradle = Path('resource/apps/opera/build.gradle').read_text()
+          gradle = Path('tv-apps/apps/opera/build.gradle').read_text()
           assert info['packageName'] == 'com.ecojust.operatv'
           assert info['versionName'] == re.search(r"versionName '([^']+)'", gradle)[1]
           assert info['versionCode'] == int(re.search(r'versionCode (\d+)', gradle)[1])
@@ -127,8 +127,8 @@ jobs:
         with:
           name: opera-test-reports
           path: |
-            resource/apps/opera/build/reports/
-            resource/apps/opera/build/test-results/
+            tv-apps/apps/opera/build/reports/
+            tv-apps/apps/opera/build/test-results/
             ${{ runner.temp }}/opera-build.log
             ${{ runner.temp }}/opera-previews/
           if-no-files-found: warn

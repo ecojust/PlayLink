@@ -21,7 +21,7 @@ class StoreFeedTest(unittest.TestCase):
         resources, translations = [], {}
         for category, identities in order.items():
             for identity in identities:
-                directory = root / 'resource' / identity
+                directory = root / 'tv-apps' / identity
                 directory.mkdir(parents=True)
                 (directory / 'app.apk').write_bytes(b'PK\x03\x04')
                 (directory / 'thumb.png').write_bytes(b'png')
@@ -34,7 +34,7 @@ class StoreFeedTest(unittest.TestCase):
                         'version': '0.1.0', 'versionCode': 1, 'apkBytes': 4,
                         'sha256': 'a' * 64, 'certificateSha256': 'b' * 64, 'cover': 'thumb.png'}
                 (directory / 'resource.json').write_text(json.dumps(info))
-                resources.append({**info, 'path': f'resource/{identity}/app.apk'})
+                resources.append({**info, 'path': f'tv-apps/{identity}/app.apk'})
                 translations[identity] = {'name': identity}
         (root / 'tools/resource-order.json').write_text(json.dumps(order))
         (root / 'tools/resource-index.en.json').write_text(json.dumps(translations))
@@ -81,12 +81,12 @@ class StoreFeedTest(unittest.TestCase):
             (root / 'tools').mkdir()
             resources = []
             for identity in ['apps/first', 'apps/second']:
-                directory = root / 'resource' / identity
+                directory = root / 'tv-apps' / identity
                 directory.mkdir(parents=True)
                 (directory / 'app.apk').write_bytes(b'PK\x03\x04')
                 (directory / 'thumb.png').write_bytes(b'png')
                 (directory / 'logo.svg').write_text('<svg><circle r="5"/></svg>')
-                resources.append({'kind': 'app', 'name': identity, 'path': f'resource/{identity}/app.apk',
+                resources.append({'kind': 'app', 'name': identity, 'path': f'tv-apps/{identity}/app.apk',
                                   'packageName': 'com.ecojust.' + identity.split('/')[1], 'version': '0.1.0',
                                   'versionCode': 1, 'apkBytes': 4, 'sha256': 'a' * 64,
                                   'certificateSha256': 'b' * 64, 'cover': 'thumb.png'})
@@ -115,7 +115,7 @@ class StoreFeedTest(unittest.TestCase):
             self.assertEqual(['apps/player', 'apps/putrtv-store'],
                              [entry['id'] for entry in catalog['entries']])
             self.assertEqual({'media', 'tools'}, {entry['category'] for entry in catalog['entries']})
-            sdk.assert_any_call(root / 'resource/launcher/home/app.apk', root)
+            sdk.assert_any_call(root / 'tv-apps/launcher/home/app.apk', root)
             self.assertFalse(lint)
 
     def test_hidden_launcher_does_not_bypass_signature_or_identity_validation(self):
@@ -164,14 +164,14 @@ class StoreFeedTest(unittest.TestCase):
         expected_ids = [identity for category in ('media', 'tools') for identity in reversed(order[category])]
         self.assertEqual(expected_ids, [entry['id'] for entry in catalog['entries']])
         self.assertEqual(len(expected_ids), len(catalog['entries']))
-        self.assertTrue(all(entry['apkPath'].startswith('resource/apps/') for entry in catalog['entries']))
+        self.assertTrue(all(entry['apkPath'].startswith('tv-apps/apps/') for entry in catalog['entries']))
         self.assertNotIn('apps/hosted-games', expected_ids)
         legacy = json.loads((root / FEED.LEGACY_FEED).read_text())
         self.assertEqual(catalog['entries'], legacy['entries'])
-        # Older stores discover the upgrade via the original feed path.
-        metadata = json.loads((root / 'resource/apps/putrtv-store/resource.json').read_text())
+        # Both repository feeds identify the same store installation package.
+        metadata = json.loads((root / 'tv-apps/apps/putrtv-store/resource.json').read_text())
         upgrade = next(entry for entry in legacy['entries'] if entry['id'] == 'apps/putrtv-store')
-        self.assertEqual(upgrade['apkPath'], 'resource/apps/putrtv-store/' + metadata['apk'])
+        self.assertEqual(upgrade['apkPath'], 'tv-apps/apps/putrtv-store/' + metadata['apk'])
         self.assertEqual(upgrade['versionName'], metadata['version'])
         for key in ('versionCode', 'sha256', 'certificateSha256'):
             self.assertEqual(upgrade[key], metadata[key])

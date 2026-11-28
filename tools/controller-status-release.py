@@ -362,7 +362,7 @@ def checksums(args):
 def public_verify(args):
     assert re.fullmatch('[0-9a-f]{40}', args.ref) and not args.output.exists()
     rollout = read(ROLLOUT)
-    paths = {'README.md','README.en.md','resource/README.md','resource/tv-store-catalog.json',
+    paths = {'README.md','README.en.md','tv-apps/README.md','tv-apps/tv-store-catalog.json',
              'reference/docs/controller-client-status/README.md','reference/docs/controller-client-status/rollout.json'}
     for game in rollout['games']:
         if game['id'] not in batch.release.ALL_SLUGS:

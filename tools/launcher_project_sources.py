@@ -5,15 +5,15 @@ import re
 from pathlib import PurePosixPath
 
 
-def launcher_projects(git, commit):
-    settings = git('show', commit + ':resource/launcher/puretv/settings.gradle').decode()
+def launcher_projects(git, commit, tv_apps):
+    settings = git('show', commit + ':' + tv_apps + '/launcher/puretv/settings.gradle').decode()
     assigned = re.findall(r"project\('(:[^']+)'\)\.projectDir\s*=\s*file\('([^']+)'\)", settings)
     assert {name for name, _ in assigned} | {':app'} == set(re.findall(r"include\s+'(:[^']+)'", settings))
     modules = []
     for name, relative in assigned:
-        path = posixpath.normpath('resource/launcher/puretv/' + relative)
+        path = posixpath.normpath(tv_apps + '/launcher/puretv/' + relative)
         slug = name.removeprefix(':')
-        assert re.fullmatch('[a-z0-9-]+', slug) and path in ('resource/apps/' + slug, 'joystick-games/' + slug, 'reference/joystick-games/' + slug)
+        assert re.fullmatch('[a-z0-9-]+', slug) and path in (tv_apps + '/apps/' + slug, 'joystick-games/' + slug, 'reference/joystick-games/' + slug)
         modules.append(path)
     games = [path for path in modules if path.startswith(('joystick-games/', 'reference/joystick-games/'))]
     shared = []

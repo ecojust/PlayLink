@@ -105,7 +105,7 @@ node reference/joystick-games/jewel/tests/controller.mjs
 node reference/joystick-games/jewel/tests/compatibility.mjs
 node reference/joystick-games/jewel/tests/capture.mjs
 
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :jewel:assembleRelease :jewel:testDebugUnitTest :jewel:lintDebug :jewel:verifyReleaseSize
 ```
 

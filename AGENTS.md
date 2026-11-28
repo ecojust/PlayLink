@@ -25,7 +25,7 @@
 ## 项目结构与改动范围
 
 - `desktop/`：电脑端 Android TV / Google TV 管理器；开发入口为 `desktop/README.md`。
-- `resource/launcher/<id>/`：独立启动器；`resource/apps/<id>/`：独立电视应用。游戏的源码、素材和 APK 统一放在 `reference/joystick-games/<id>/`。
+- `tv-apps/launcher/<id>/`：独立启动器；`tv-apps/apps/<id>/`：独立电视应用。游戏的源码、素材和 APK 统一放在 `reference/joystick-games/<id>/`。
 - `reference/fork/<分类>/<id>/`：第三方小体积 APK 归档；保留上游原包和证书，按 `reference/fork/MAINTENANCE.md` 生成来源、图标、封面与校验清单，不计入自研资源或自动上架商城。
 - `reference/game-kit/`：小游戏原生宿主、局域网手机手柄、公共 Web 运行时、渲染器、构建和验证工具。
 - `tools/`：资源目录、签名证书及索引维护；`reference/docs/`：公共说明与预览；`history/`：用户请求和可复查的行动记录。
@@ -89,7 +89,7 @@ python3 tools/update-resource-index.py
 python3 tools/update-tv-store-catalog.py --build-tools /absolute/android-sdk/build-tools/34.0.0
 ```
 
-电视商城和桌面「电视应用」读取 `apps.b14f.com` 的影音和启动器目录。管理器从单独的「游戏」栏目准备并部署游戏 APK。冻结新商城版本时用 `tools/freeze-tv-market.py` 从服务器核验 APK 并生成内置快照。更新仓库资源时仍须运行 `tools/update-tv-store-catalog.py`，让旧版商城从 GitHub 兼容目录取得签名升级。
+电视商城和桌面「电视应用」读取 `apps.b14f.com` 的影音和启动器目录。管理器从单独的「游戏」栏目准备并部署游戏 APK。冻结新商城版本时用 `tools/freeze-tv-market.py` 从服务器核验 APK 并生成内置快照。更新仓库资源时仍须运行 `tools/update-tv-store-catalog.py`，确保仓库清单中的新路径与已签名 APK 一致。商城 0.1.0–0.1.2 的升级方法见[商城说明](tv-apps/apps/putrtv-store/README.md)。
 
 `tools/verify-game-publication.py` 仅支持其注册的旧游戏，不要直接套用于新 Game Kit 游戏。签名产物、GitHub 提交、GitHub Release 和 Gitee 市场发布是不同状态，分别如实记录。
 

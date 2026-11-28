@@ -17,8 +17,8 @@ on:
       - 'reference/joystick-games/*/android-release.json'
       - 'reference/docs/releases/*/clients.json'
       - 'reference/joystick-games/*/resource.json'
-      - 'resource/apps/*/resource.json'
-      - 'resource/apps/*/game.json'
+      - 'tv-apps/apps/*/resource.json'
+      - 'tv-apps/apps/*/game.json'
       - 'tools/resource-order.json'
       - 'tools/readme-app-games.json'
       - 'tools/pc-games/catalog.json'
@@ -52,8 +52,8 @@ jobs:
             /reference/joystick-games/*/android-release.json
             /reference/docs/releases/*/clients.json
             /reference/joystick-games/*/resource.json
-            /resource/apps/*/resource.json
-            /resource/apps/*/game.json
+            /tv-apps/apps/*/resource.json
+            /tv-apps/apps/*/game.json
             /tools/resource-order.json
             /tools/readme-app-games.json
             /tools/pc-games/catalog.json

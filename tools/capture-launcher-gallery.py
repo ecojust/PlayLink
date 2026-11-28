@@ -6,7 +6,7 @@ Run from the repository after native CI captures have been staged:
   python tools/capture-launcher-gallery.py --locale zh
 
 English reads reference/docs/previews/en/launcher-<slug>.png and the names in
-resource-index.en.json. Chinese reads resource/launcher/<slug>/thumb.png and
+resource-index.en.json. Chinese reads tv-apps/launcher/<slug>/thumb.png and
 resource metadata. Neither mode translates or edits screenshot pixels, and
 missing captures are errors; no placeholder artwork is generated.
 
@@ -78,7 +78,7 @@ const {chromium}=require(path.join(settings.root,'desktop/node_modules/playwrigh
 def read_records(root, locale):
     captures = {
         slug: root / (f'reference/docs/previews/en/launcher-{slug}.png' if locale == 'en'
-                      else f'resource/launcher/{slug}/thumb.png')
+                      else f'tv-apps/launcher/{slug}/thumb.png')
         for slug in SLUGS
     }
     missing = [str(path) for path in captures.values() if not path.is_file()]
@@ -98,7 +98,7 @@ def read_records(root, locale):
         if english is not None:
             info = english.get(f'launcher/{slug}', {})
         else:
-            folder = root / 'resource/launcher' / slug
+            folder = root / 'tv-apps/launcher' / slug
             metadata = folder / 'resource.json'
             if not metadata.is_file():
                 metadata = folder / 'build-resource.json'

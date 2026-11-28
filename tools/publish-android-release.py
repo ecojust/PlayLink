@@ -9,7 +9,7 @@ import time
 import zipfile
 from pathlib import Path
 
-from resource_catalog import digest, verify_catalog, catalog_directories
+from resource_catalog import catalog_directories, committed_game_dir, committed_tv_apps_dir, digest, verify_catalog
 
 REPOSITORY = 'ecojust/pureTV'
 GAME_PACKAGES = {'com.ecojust.' + name + 'tv' for name in (
@@ -34,7 +34,7 @@ def release_scope(tag, scope):
         order = json.loads((root / 'tools/resource-order.json').read_text())
         resources = [path for group in ('launcher', 'media', 'tools') for path in order[group]]
         assert set(resources).isdisjoint(order['game']), 'Game APKs belong under reference/joystick-games'
-        packages = {json.loads((root / 'resource' / path / 'resource.json').read_text())['packageName']
+        packages = {json.loads((root / 'tv-apps' / path / 'resource.json').read_text())['packageName']
                     for path in resources}
         assert packages and len(packages) == len(resources), 'Invalid non-game package selection'
         return match[1], packages
@@ -51,6 +51,26 @@ def api(path, payload=None):
     if payload is not None:
         command += ['--method', 'PATCH', '--input', '-']
     return json.loads(subprocess.check_output(command, input=json.dumps(payload).encode() if payload is not None else None))
+
+
+def release_build_inputs(root, ref, project):
+    """Compare tracked build inputs by identity even when their repository root moved."""
+    tv_apps = committed_tv_apps_dir(root, ref)
+    if project.parts[0] == 'tv-apps':
+        directory = Path(tv_apps) / project.relative_to('tv-apps')
+    else:
+        directory = Path(committed_game_dir(root, ref, project.name))
+    shared = Path(tv_apps) / 'launcher/puretv'
+    names = ('src', 'app', 'build.gradle', 'settings.gradle', 'gradle', 'gradle.properties', 'tools', 'proguard-rules.pro')
+    result = {}
+    for role, base, files in [('project', directory, names),
+                              ('launcher', shared, ('build.gradle', 'settings.gradle', 'gradle.properties', 'gradle'))]:
+        paths = [(base / name).as_posix() for name in files]
+        tree = subprocess.check_output(['git', 'ls-tree', ref, '--', *paths], cwd=root, text=True)
+        for line in tree.splitlines():
+            identity, path = line.split('\t', 1)
+            result[(role, Path(path).name)] = identity
+    return result
 
 
 def main():
@@ -90,9 +110,8 @@ def main():
         expected_workflow = 'android.yml' if entry['kind'] == 'app' or folder.name == 'puretv' else 'nova.yml' if folder.name == 'nova' else 'launcher-collection.yml'
         assert build['path'] == '.github/workflows/' + expected_workflow
         # Release metadata/docs may change after the build, but its inputs may not.
-        inputs = [folder / name for name in ('src', 'app', 'build.gradle', 'settings.gradle', 'gradle', 'gradle.properties', 'tools', 'proguard-rules.pro')]
-        inputs += [root / 'resource/launcher/puretv' / name for name in ('build.gradle', 'settings.gradle', 'gradle.properties', 'gradle')]
-        subprocess.run(['git', 'diff', '--exit-code', '--quiet', entry['sourceCommit'], args.source_sha, '--', *map(str, inputs)], cwd=root, check=True)
+        project = folder.relative_to(root)
+        assert release_build_inputs(root, entry['sourceCommit'], project) == release_build_inputs(root, args.source_sha, project), f'{project}: release build inputs changed'
         assets = folder / ('app/src/main/assets' if entry['kind'] == 'launcher' else 'src/main/assets')
         with zipfile.ZipFile(package) as archive:
             assert len(archive.namelist()) == len(set(archive.namelist()))

@@ -315,7 +315,7 @@ mod tests {
             None => {
                 let project = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
                 vec![
-                    project.join("resource/apps"),
+                    project.join("tv-apps/apps"),
                     project.join("reference/joystick-games"),
                 ]
             }

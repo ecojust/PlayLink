@@ -116,7 +116,7 @@ node --test reference/joystick-games/jackal/tests/game.test.cjs reference/joysti
 准备好所需素材后构建 Android：
 
 ```sh
-cd resource/launcher/puretv
+cd tv-apps/launcher/puretv
 ./gradlew :jackal:assembleDebug :jackal:testDebugUnitTest :jackal:lintDebug \
   -PjackalArtworkDir=/absolute/path/to/artwork
 ```

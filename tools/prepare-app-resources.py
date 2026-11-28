@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from resource_catalog import apk_info, committed_game_dir, digest, expected_release_certificate
+from resource_catalog import committed_tv_apps_dir, apk_info, committed_game_dir, digest, expected_release_certificate
 from resource_previews import validate_png, write_english_previews
 
 parser = argparse.ArgumentParser()
@@ -71,7 +71,7 @@ apps = [app for app in apps if app[0] in selected_apps]
 with tempfile.TemporaryDirectory(prefix='puretv-app-resources-') as temporary:
     temporary = Path(temporary)
     for slug, name, description, capture, doc_image, package_name in apps:
-        folder = root / ('reference/joystick-games' if slug in GAMES else 'resource/apps') / slug
+        folder = root / ('reference/joystick-games' if slug in GAMES else 'tv-apps/apps') / slug
         require(folder.is_dir(), f'{slug}: missing application source directory')
         resource_path = folder / 'resource.json'
         old_resource = json.loads(resource_path.read_text()) if resource_path.exists() else {}
@@ -85,7 +85,7 @@ with tempfile.TemporaryDirectory(prefix='puretv-app-resources-') as temporary:
         unsigned.write_bytes(artifact(slug + '.apk'))
         identity = apk_info(unsigned, args.build_tools, allow_unsigned=True)
         require(identity['packageName'] == package_name and not identity['certificateSha256'], f'{slug}: expected the unsigned application artifact')
-        source_dir = committed_game_dir(root, args.source_sha, slug) if slug in GAMES else folder.relative_to(root).as_posix()
+        source_dir = committed_game_dir(root, args.source_sha, slug) if slug in GAMES else f'{committed_tv_apps_dir(root, args.source_sha)}/apps/{slug}'
         gradle = git('show', f'{args.source_sha}:{source_dir}/build.gradle').decode()
         application_id = re.search(r"applicationId '([^']+)'", gradle)
         require(application_id is not None and application_id[1] == package_name, f'{slug}: source application ID does not match the expected package')
