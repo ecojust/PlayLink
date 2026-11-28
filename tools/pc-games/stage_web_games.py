@@ -15,6 +15,7 @@ from host import ALIASES
 from launcher import cache_directory, fetch_game
 from package import REPOSITORY_RAW
 from prepare_standalone import ROOT, tracked_file, write_notices
+from web_projects import stage_web_projects, web_projects
 
 sys.path.insert(0, str(ROOT / 'tools'))
 from game_icons import save_banner
@@ -103,7 +104,8 @@ def main():
     featured = [Path(item.get('page') or item['resource']).name for genre in genres for item in genre['games']]
     if [game['id'] for game in games] != featured or len(featured) != len(set(featured)):
         raise ValueError('Desktop and README game catalogs differ')
-    if args.game and args.game not in featured:
+    projects = web_projects()
+    if args.game and args.game not in featured and args.game not in {p['id'] for p in projects}:
         parser.error('Unknown game ID')
     revision = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -112,6 +114,8 @@ def main():
     for game in games:
         if not args.game or args.game == game['id']:
             stage(game, args.output, args.apk_cache, revision)
+
+    stage_web_projects(args.output, [p for p in projects if not args.game or args.game == p['id']])
 
 
 if __name__ == '__main__':

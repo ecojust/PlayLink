@@ -45,7 +45,7 @@ def game_index(catalog, locale):
         if category not in cards:
             raise ValueError(f'{slug}: unknown web game category {category}')
         seen.add(slug)
-        page = f'{WEB_GAME_BASE}{slug}/tv.html{language}'
+        page = game.get('playUrl', f'{WEB_GAME_BASE}{slug}/tv.html') + language
         cover = f'game-library/web/{slug}/thumb.png'
         cards[category].append(card_link(page, cover, game[locale], ''))
 

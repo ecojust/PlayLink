@@ -22,6 +22,7 @@ class WebGameGalleryTests(unittest.TestCase):
         comet = web_game('comet', 'orbit', '长尾星', 'Long-tailed Comet')
         ridge = web_game('ridge', 'trail', '峰与谷', 'Peaks & Valleys')
         birch = web_game('birch', 'trail', '白桦林', 'Birch Woods')
+        comet['playUrl'] = 'https://ecojust.github.io/pureTV/games/comet/tv.html'
         catalog = {'version': 1, 'groups': groups, 'shared': [], 'games': [comet, ridge, birch]}
         for locale, count, headings, query in [
                 ('zh', '3 款游戏', ['山道（2）', '太空（1）'], ''),
@@ -38,7 +39,7 @@ class WebGameGalleryTests(unittest.TestCase):
                 for cell, game in zip(cells, [ridge, birch, comet]):
                     slug = game['id']
                     self.assertEqual(re.findall(r'<a\b[^>]*href="([^"]+)"', cell),
-                                     [f'https://apps.b14f.com/game-library/web/{slug}/tv.html{query}'])
+                                     [game.get('playUrl', f'https://apps.b14f.com/game-library/web/{slug}/tv.html') + query])
                     self.assertEqual(re.findall(r'<img\b[^>]*src="([^"]+)"', cell),
                                      [f'game-library/web/{slug}/thumb.png'])
                     self.assertRegex(cell, r'(?s)^<a\b[^>]*>.*?<img\b.*?</a>$')

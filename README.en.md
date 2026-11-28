@@ -82,15 +82,17 @@
 
 Open **Games → Online games** in pureTV Manager and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. In 0.10.0, **Local games** lets you load your own web game and test controller input with the dedicated `puretv-games` MCP service. Builds from the current source also let you register a title and cover, then package and install your game on a TV from its card. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
 
+Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi controllers. The TV version starts at low graphics quality. [Controls and TV verification (Chinese)](reference/docs/guide/horizon-drive/README.md)
+
 <!-- game-index:start -->
 
-**50 games**
+**51 games**
 
-[Racing and sports (14)](#controller-racing) · [Action, RPGs and exploration (9)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (15)](#controller-racing) · [Action, RPGs and exploration (9)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### Racing and sports (14)
+### Racing and sports (15)
 
 <table>
   <tr>
@@ -114,7 +116,7 @@ Open **Games → Online games** in pureTV Manager and select a cover to play. Of
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html?lang=en"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html?lang=en"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>Dolmuş</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html?lang=en"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
