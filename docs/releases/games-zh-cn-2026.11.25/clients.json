@@ -326,49 +326,49 @@
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45526122830",
       "sourceCommit": "88c62436aecf29eeef6d0d413e215f9806d4784e"
     },
-    "joystick-games/alien-shooter/docs/releases/0.1.7/android-signing-receipt.json": {
+    "reference/joystick-games/alien-shooter/docs/releases/0.1.7/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/88c62436aecf29eeef6d0d413e215f9806d4784e/joystick-games/alien-shooter/docs/releases/0.1.7/android-signing-receipt.json",
       "sha256": "5a5b7dac59a2c0129d4404f142b20c6f4650519e02b094798b03138d3f6cff76",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
       "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4"
     },
-    "joystick-games/jackal/docs/releases/0.5.9/android-signing-receipt.json": {
+    "reference/joystick-games/jackal/docs/releases/0.5.9/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/88c62436aecf29eeef6d0d413e215f9806d4784e/joystick-games/jackal/docs/releases/0.5.9/android-signing-receipt.json",
       "sha256": "5aa46db3d93ec945a1cbf8df75f98cd1497dccc2cf147d67cfd16b3ca89eb091",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
       "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4"
     },
-    "joystick-games/jewel/docs/releases/0.5.9/android-signing-receipt.json": {
+    "reference/joystick-games/jewel/docs/releases/0.5.9/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/88c62436aecf29eeef6d0d413e215f9806d4784e/joystick-games/jewel/docs/releases/0.5.9/android-signing-receipt.json",
       "sha256": "d32bbc5b8f223f3336f98b3e5abe22623ab3190b40e10931c0574fa1c30bef3f",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
       "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4"
     },
-    "joystick-games/neon-rush/docs/releases/0.1.6/android-signing-receipt.json": {
+    "reference/joystick-games/neon-rush/docs/releases/0.1.6/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/a87b47ec57f8acd6d792d8d891f1f5d144a946f2/joystick-games/neon-rush/docs/releases/0.1.6/android-signing-receipt.json",
       "sha256": "8b1b568ae97e180d292cf3cd416cb850eb6ec8fd154e486f0b10cca06c20960e",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525983147",
       "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4"
     },
-    "joystick-games/super-mario/docs/releases/0.5.9/android-signing-receipt.json": {
+    "reference/joystick-games/super-mario/docs/releases/0.5.9/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/88c62436aecf29eeef6d0d413e215f9806d4784e/joystick-games/super-mario/docs/releases/0.5.9/android-signing-receipt.json",
       "sha256": "9d148a746ccf2568a3617bbb74a175faab1dd9705f48943176e7cd8db5fdcc1d",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
       "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4"
     },
-    "joystick-games/tank/docs/releases/0.5.8/android-signing-receipt.json": {
+    "reference/joystick-games/tank/docs/releases/0.5.8/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/88c62436aecf29eeef6d0d413e215f9806d4784e/joystick-games/tank/docs/releases/0.5.8/android-signing-receipt.json",
       "sha256": "a6dd9465781f0e28c5f744f3749f9a56b4d01442d60356dc8bbaea1e4a46bae0",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
       "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4"
     },
-    "joystick-games/tetris/docs/releases/0.5.9/android-signing-receipt.json": {
+    "reference/joystick-games/tetris/docs/releases/0.5.9/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/88c62436aecf29eeef6d0d413e215f9806d4784e/joystick-games/tetris/docs/releases/0.5.9/android-signing-receipt.json",
       "sha256": "1d3cf6c0af666d8e0809b011022eab4617ce44c9ce417a820288bc92d95278b6",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
       "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4"
     },
-    "joystick-games/used-car-racing/docs/releases/0.1.9/android-signing-receipt.json": {
+    "reference/joystick-games/used-car-racing/docs/releases/0.1.9/android-signing-receipt.json": {
       "url": "https://raw.githubusercontent.com/ecojust/pureTV/88c62436aecf29eeef6d0d413e215f9806d4784e/joystick-games/used-car-racing/docs/releases/0.1.9/android-signing-receipt.json",
       "sha256": "74411b5a2ed3b9e8b017d52df5cfd38c4b3cb33c520d133ee0a5d25e95d67890",
       "workflow": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
@@ -750,7 +750,7 @@
   "games": [
     {
       "id": "neon-rush",
-      "gameDir": "joystick-games/neon-rush",
+      "gameDir": "reference/joystick-games/neon-rush",
       "macos": {
         "version": "0.1.6",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/neon-rush-macos.dmg",
@@ -773,12 +773,12 @@
         "bytes": 566855,
         "sha256": "3a4cb0b6ca74147a1014a0b7080e1320ce368d1f911661aec8aa80f425b0ff19",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/neon-rush/docs/releases/0.1.6/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/neon-rush/docs/releases/0.1.6/android-signing-receipt.json"
       }
     },
     {
       "id": "used-car-racing",
-      "gameDir": "joystick-games/used-car-racing",
+      "gameDir": "reference/joystick-games/used-car-racing",
       "macos": {
         "version": "0.1.9",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/used-car-racing-macos.dmg",
@@ -801,12 +801,12 @@
         "bytes": 1875433,
         "sha256": "b3d324cce734c3e17430b53c7899fcbc54bcedcb6c633da5417e8711a8189ba2",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/used-car-racing/docs/releases/0.1.9/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/used-car-racing/docs/releases/0.1.9/android-signing-receipt.json"
       }
     },
     {
       "id": "backroad-rally",
-      "gameDir": "joystick-games/backroad-rally",
+      "gameDir": "reference/joystick-games/backroad-rally",
       "macos": {
         "version": "0.1.9",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/backroad-rally-macos.dmg",
@@ -834,7 +834,7 @@
     },
     {
       "id": "ponpoko-kart",
-      "gameDir": "joystick-games/ponpoko-kart",
+      "gameDir": "reference/joystick-games/ponpoko-kart",
       "macos": {
         "version": "0.1.8",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos.dmg",
@@ -862,7 +862,7 @@
     },
     {
       "id": "night-racer",
-      "gameDir": "joystick-games/night-racer",
+      "gameDir": "reference/joystick-games/night-racer",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/night-racer-macos.dmg",
@@ -890,7 +890,7 @@
     },
     {
       "id": "penguintrack",
-      "gameDir": "joystick-games/penguintrack",
+      "gameDir": "reference/joystick-games/penguintrack",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/penguintrack-macos.dmg",
@@ -918,7 +918,7 @@
     },
     {
       "id": "last-track",
-      "gameDir": "joystick-games/last-track",
+      "gameDir": "reference/joystick-games/last-track",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/last-track-macos.dmg",
@@ -946,7 +946,7 @@
     },
     {
       "id": "dirt-crown",
-      "gameDir": "joystick-games/dirt-crown",
+      "gameDir": "reference/joystick-games/dirt-crown",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos.dmg",
@@ -974,7 +974,7 @@
     },
     {
       "id": "turbo-kart-rush",
-      "gameDir": "joystick-games/turbo-kart-rush",
+      "gameDir": "reference/joystick-games/turbo-kart-rush",
       "macos": {
         "version": "0.1.4",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos.dmg",
@@ -1002,7 +1002,7 @@
     },
     {
       "id": "kart-rush",
-      "gameDir": "joystick-games/kart-rush",
+      "gameDir": "reference/joystick-games/kart-rush",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg",
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "kart-royale",
-      "gameDir": "joystick-games/kart-royale",
+      "gameDir": "reference/joystick-games/kart-royale",
       "macos": {
         "version": "0.1.8",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-royale-macos.dmg",
@@ -1058,7 +1058,7 @@
     },
     {
       "id": "qq-speed",
-      "gameDir": "joystick-games/qq-speed",
+      "gameDir": "reference/joystick-games/qq-speed",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/qq-speed-macos.dmg",
@@ -1086,7 +1086,7 @@
     },
     {
       "id": "turbo-kart-rally",
-      "gameDir": "joystick-games/turbo-kart-rally",
+      "gameDir": "reference/joystick-games/turbo-kart-rally",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-macos.dmg",
@@ -1114,7 +1114,7 @@
     },
     {
       "id": "dolmus",
-      "gameDir": "joystick-games/dolmus",
+      "gameDir": "reference/joystick-games/dolmus",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dolmus-macos.dmg",
@@ -1142,7 +1142,7 @@
     },
     {
       "id": "alien-shooter",
-      "gameDir": "joystick-games/alien-shooter",
+      "gameDir": "reference/joystick-games/alien-shooter",
       "macos": {
         "version": "0.1.7",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alien-shooter-macos.dmg",
@@ -1165,12 +1165,12 @@
         "bytes": 1874091,
         "sha256": "48c40117289e96035d07b894fcc0404b4e54df1eb3630ff67c6ece828e073e58",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/alien-shooter/docs/releases/0.1.7/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/alien-shooter/docs/releases/0.1.7/android-signing-receipt.json"
       }
     },
     {
       "id": "cf-transport-ship",
-      "gameDir": "joystick-games/cf-transport-ship",
+      "gameDir": "reference/joystick-games/cf-transport-ship",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg",
@@ -1198,7 +1198,7 @@
     },
     {
       "id": "clawd-pop",
-      "gameDir": "joystick-games/clawd-pop",
+      "gameDir": "reference/joystick-games/clawd-pop",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/clawd-pop-macos.dmg",
@@ -1226,7 +1226,7 @@
     },
     {
       "id": "saber-magic-tower",
-      "gameDir": "joystick-games/saber-magic-tower",
+      "gameDir": "reference/joystick-games/saber-magic-tower",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-macos.dmg",
@@ -1254,7 +1254,7 @@
     },
     {
       "id": "operation-ironhold",
-      "gameDir": "joystick-games/operation-ironhold",
+      "gameDir": "reference/joystick-games/operation-ironhold",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/operation-ironhold-macos.dmg",
@@ -1282,7 +1282,7 @@
     },
     {
       "id": "kindle",
-      "gameDir": "joystick-games/kindle",
+      "gameDir": "reference/joystick-games/kindle",
       "macos": {
         "version": "0.1.2",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kindle-macos.dmg",
@@ -1310,7 +1310,7 @@
     },
     {
       "id": "nerd-of-duty",
-      "gameDir": "joystick-games/nerd-of-duty",
+      "gameDir": "reference/joystick-games/nerd-of-duty",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-macos.dmg",
@@ -1338,7 +1338,7 @@
     },
     {
       "id": "gogh-strike",
-      "gameDir": "joystick-games/gogh-strike",
+      "gameDir": "reference/joystick-games/gogh-strike",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/gogh-strike-macos.dmg",
@@ -1366,7 +1366,7 @@
     },
     {
       "id": "nova-lancer",
-      "gameDir": "joystick-games/nova-lancer",
+      "gameDir": "reference/joystick-games/nova-lancer",
       "macos": {
         "version": "0.1.2",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nova-lancer-macos.dmg",
@@ -1394,7 +1394,7 @@
     },
     {
       "id": "super-mario",
-      "gameDir": "joystick-games/super-mario",
+      "gameDir": "reference/joystick-games/super-mario",
       "macos": {
         "version": "0.5.9",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/super-mario-macos.dmg",
@@ -1417,12 +1417,12 @@
         "bytes": 153023,
         "sha256": "75db2dbaf4a9ea4a2f8e80967371f6f87b49389d44fdc043f05040430d5b6b35",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/super-mario/docs/releases/0.5.9/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/super-mario/docs/releases/0.5.9/android-signing-receipt.json"
       }
     },
     {
       "id": "jackal",
-      "gameDir": "joystick-games/jackal",
+      "gameDir": "reference/joystick-games/jackal",
       "macos": {
         "version": "0.5.9",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/jackal-macos.dmg",
@@ -1445,12 +1445,12 @@
         "bytes": 12677935,
         "sha256": "daa32b6eec14b8d10cfbc73f6af23e02f7412c7b4debfa666d1c14a03b90a54e",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/jackal/docs/releases/0.5.9/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/jackal/docs/releases/0.5.9/android-signing-receipt.json"
       }
     },
     {
       "id": "tank",
-      "gameDir": "joystick-games/tank",
+      "gameDir": "reference/joystick-games/tank",
       "macos": {
         "version": "0.5.8",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/tank-macos.dmg",
@@ -1473,12 +1473,12 @@
         "bytes": 350580,
         "sha256": "54f38e95fc0c626fd0ede4d73feb7a2291d4e4ca4ef656701f1d5fd507e1350f",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/tank/docs/releases/0.5.8/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/tank/docs/releases/0.5.8/android-signing-receipt.json"
       }
     },
     {
       "id": "glup",
-      "gameDir": "joystick-games/glup",
+      "gameDir": "reference/joystick-games/glup",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/glup-macos.dmg",
@@ -1506,7 +1506,7 @@
     },
     {
       "id": "kaboom-arena",
-      "gameDir": "joystick-games/kaboom-arena",
+      "gameDir": "reference/joystick-games/kaboom-arena",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kaboom-arena-macos.dmg",
@@ -1534,7 +1534,7 @@
     },
     {
       "id": "mechapede",
-      "gameDir": "joystick-games/mechapede",
+      "gameDir": "reference/joystick-games/mechapede",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/mechapede-macos.dmg",
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "marti",
-      "gameDir": "joystick-games/marti",
+      "gameDir": "reference/joystick-games/marti",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/marti-macos.dmg",
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "emberbrood",
-      "gameDir": "joystick-games/emberbrood",
+      "gameDir": "reference/joystick-games/emberbrood",
       "macos": {
         "version": "0.1.4",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/emberbrood-macos.dmg",
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "lumenrift",
-      "gameDir": "joystick-games/lumenrift",
+      "gameDir": "reference/joystick-games/lumenrift",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/lumenrift-macos.dmg",
@@ -1646,7 +1646,7 @@
     },
     {
       "id": "tetris",
-      "gameDir": "joystick-games/tetris",
+      "gameDir": "reference/joystick-games/tetris",
       "macos": {
         "version": "0.5.9",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/tetris-macos.dmg",
@@ -1669,12 +1669,12 @@
         "bytes": 136639,
         "sha256": "eef2c2a6d6bfd90b5d77aaf477c0b7c195b603e0496eaa1debd19555810339e6",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/tetris/docs/releases/0.5.9/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/tetris/docs/releases/0.5.9/android-signing-receipt.json"
       }
     },
     {
       "id": "jewel",
-      "gameDir": "joystick-games/jewel",
+      "gameDir": "reference/joystick-games/jewel",
       "macos": {
         "version": "0.5.9",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/jewel-macos.dmg",
@@ -1697,12 +1697,12 @@
         "bytes": 148927,
         "sha256": "6615906c488d9bed955a57207a6c3c0fea6b68918c01e1b715daa090e1ba2123",
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-        "receipt": "joystick-games/jewel/docs/releases/0.5.9/android-signing-receipt.json"
+        "receipt": "reference/joystick-games/jewel/docs/releases/0.5.9/android-signing-receipt.json"
       }
     },
     {
       "id": "alchemists-lattice",
-      "gameDir": "joystick-games/alchemists-lattice",
+      "gameDir": "reference/joystick-games/alchemists-lattice",
       "macos": {
         "version": "0.1.4",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alchemists-lattice-macos.dmg",
@@ -1730,7 +1730,7 @@
     },
     {
       "id": "story-thief",
-      "gameDir": "joystick-games/story-thief",
+      "gameDir": "reference/joystick-games/story-thief",
       "macos": {
         "version": "0.1.4",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/story-thief-macos.dmg",
@@ -1758,7 +1758,7 @@
     },
     {
       "id": "bumble-basket",
-      "gameDir": "joystick-games/bumble-basket",
+      "gameDir": "reference/joystick-games/bumble-basket",
       "macos": {
         "version": "0.1.5",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bumble-basket-macos.dmg",
@@ -1786,7 +1786,7 @@
     },
     {
       "id": "starsling",
-      "gameDir": "joystick-games/starsling",
+      "gameDir": "reference/joystick-games/starsling",
       "macos": {
         "version": "0.1.4",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starsling-macos.dmg",
@@ -1814,7 +1814,7 @@
     },
     {
       "id": "solder-and-rain",
-      "gameDir": "joystick-games/solder-and-rain",
+      "gameDir": "reference/joystick-games/solder-and-rain",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/solder-and-rain-macos.dmg",
@@ -1842,7 +1842,7 @@
     },
     {
       "id": "oathstones",
-      "gameDir": "joystick-games/oathstones",
+      "gameDir": "reference/joystick-games/oathstones",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/oathstones-macos.dmg",
@@ -1870,7 +1870,7 @@
     },
     {
       "id": "neon-arcana",
-      "gameDir": "joystick-games/neon-arcana",
+      "gameDir": "reference/joystick-games/neon-arcana",
       "macos": {
         "version": "0.1.4",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/neon-arcana-macos.dmg",
@@ -1898,7 +1898,7 @@
     },
     {
       "id": "atlas-of-ink",
-      "gameDir": "joystick-games/atlas-of-ink",
+      "gameDir": "reference/joystick-games/atlas-of-ink",
       "macos": {
         "version": "0.1.4",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/atlas-of-ink-macos.dmg",
@@ -1926,7 +1926,7 @@
     },
     {
       "id": "starbase-spooky",
-      "gameDir": "joystick-games/starbase-spooky",
+      "gameDir": "reference/joystick-games/starbase-spooky",
       "macos": {
         "version": "0.1.5",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starbase-spooky-macos.dmg",
@@ -1954,7 +1954,7 @@
     },
     {
       "id": "sugarplum-drop",
-      "gameDir": "joystick-games/sugarplum-drop",
+      "gameDir": "reference/joystick-games/sugarplum-drop",
       "macos": {
         "version": "0.1.3",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-macos.dmg",
@@ -1982,7 +1982,7 @@
     },
     {
       "id": "silent-meridian",
-      "gameDir": "joystick-games/silent-meridian",
+      "gameDir": "reference/joystick-games/silent-meridian",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/silent-meridian-macos.dmg",
@@ -2010,7 +2010,7 @@
     },
     {
       "id": "bloom-hop",
-      "gameDir": "joystick-games/bloom-hop",
+      "gameDir": "reference/joystick-games/bloom-hop",
       "macos": {
         "version": "0.1.1",
         "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bloom-hop-macos.dmg",

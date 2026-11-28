@@ -17,7 +17,7 @@ fn official_url(id: &str, file: &str) -> Result<Url, String> {
         return Err("游戏没有可用的官方 APK 下载地址".into());
     }
     format!(
-        "https://raw.githubusercontent.com/ecojust/pureTV/refs/heads/master/joystick-games/{id}/{file}"
+        "https://raw.githubusercontent.com/ecojust/pureTV/refs/heads/master/reference/joystick-games/{id}/{file}"
     )
     .parse()
     .map_err(|_| "游戏 APK 清单地址无效".into())
@@ -73,7 +73,7 @@ mod tests {
             assert_eq!(url.host_str(), Some("raw.githubusercontent.com"));
             assert_eq!(
                 url.path(),
-                format!("/ecojust/pureTV/refs/heads/master/joystick-games/{id}/{file}")
+                format!("/ecojust/pureTV/refs/heads/master/reference/joystick-games/{id}/{file}")
             );
         }
         assert!(official_url("../turbo", "turbo-kart-rush-0.1.3.apk").is_err());

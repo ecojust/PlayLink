@@ -6,8 +6,8 @@ on:
     paths:
       - 'resource/apps/putrtv-store/**'
       - 'resource/tv-store-catalog*.json'
-      - 'joystick-games/*/resource.json'
-      - 'joystick-games/*/*.apk'
+      - 'reference/joystick-games/*/resource.json'
+      - 'reference/joystick-games/*/*.apk'
       - 'tools/update-tv-store-catalog.py'
       - 'tools/test_tv_store_catalog.py'
       - 'tools/freeze-tv-market.py'
@@ -23,8 +23,8 @@ on:
     paths:
       - 'resource/apps/putrtv-store/**'
       - 'resource/tv-store-catalog*.json'
-      - 'joystick-games/*/resource.json'
-      - 'joystick-games/*/*.apk'
+      - 'reference/joystick-games/*/resource.json'
+      - 'reference/joystick-games/*/*.apk'
       - 'tools/update-tv-store-catalog.py'
       - 'tools/test_tv_store_catalog.py'
       - 'tools/freeze-tv-market.py'

@@ -10,4 +10,4 @@ wm=$!
 "$exe" >"$XDG_RUNTIME_DIR/manager.log" 2>&1 &
 manager=$!
 trap 'kill "$manager" "$wm" 2>/dev/null || true' EXIT
-/usr/bin/python3 "$repo/tools/desktop-offline-qa/native.py" "$out" "$manager" "$repo/joystick-games/neon-rush/resource.json"
+/usr/bin/python3 "$repo/tools/desktop-offline-qa/native.py" "$out" "$manager" "$repo/reference/joystick-games/neon-rush/resource.json"

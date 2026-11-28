@@ -20,15 +20,15 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            joystick-games/tools
+            reference/joystick-games/tools
             .github/workflows
       - name: Test fixed original-package and existing-draft boundaries
         run: |
-          python3 joystick-games/tools/artifact-draft-transfer-test.py
-          python3 joystick-games/tools/backroad-macos-draft-upload-test.py
+          python3 reference/joystick-games/tools/artifact-draft-transfer-test.py
+          python3 reference/joystick-games/tools/backroad-macos-draft-upload-test.py
       - name: Verify original artifact and copy only the two fixed original packages
         run: |
-          python3 joystick-games/tools/backroad-macos-draft-upload.py transfer \
+          python3 reference/joystick-games/tools/backroad-macos-draft-upload.py transfer \
             --output "$RUNNER_TEMP/backroad-macos-draft-upload"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -39,5 +39,5 @@ jobs:
       - name: Preserve only the small receipt on a new immutable branch
         if: always()
         run: |
-          python3 joystick-games/tools/backroad-macos-draft-upload.py export-receipt \
+          python3 reference/joystick-games/tools/backroad-macos-draft-upload.py export-receipt \
             --directory "$RUNNER_TEMP/backroad-macos-draft-upload/receipts"

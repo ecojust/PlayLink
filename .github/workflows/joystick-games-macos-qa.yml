@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            joystick-games
+            reference/joystick-games
             puretv-joystick
             .github/workflows
       - name: Verify original successful builds and QA regressions
@@ -22,9 +22,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/provenance"
-          python3 joystick-games/shared/macos/tests/native-observation.test.py 2>&1 | tee "$RUNNER_TEMP/provenance/native-observation-tests.txt"
-          python3 joystick-games/shared/macos/tests/reuse-source.test.py 2>&1 | tee "$RUNNER_TEMP/provenance/reuse-source-tests.txt"
-          python3 joystick-games/tools/macos-reuse.py --reuse-qq-evidence --output "$RUNNER_TEMP/provenance/source-provenance.json"
+          python3 reference/joystick-games/shared/macos/tests/native-observation.test.py 2>&1 | tee "$RUNNER_TEMP/provenance/native-observation-tests.txt"
+          python3 reference/joystick-games/shared/macos/tests/reuse-source.test.py 2>&1 | tee "$RUNNER_TEMP/provenance/reuse-source-tests.txt"
+          python3 reference/joystick-games/tools/macos-reuse.py --reuse-qq-evidence --output "$RUNNER_TEMP/provenance/source-provenance.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            joystick-games
+            reference/joystick-games
             puretv-joystick
       - uses: actions/checkout@v4
         with:
@@ -74,12 +74,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/qa"
-          python3 joystick-games/tools/macos-packages.py --directory "$RUNNER_TEMP/package" --output "$RUNNER_TEMP/qa/package-verification.json" --artifact-source-checkout "$GITHUB_WORKSPACE/artifact-source" 2>&1 | tee "$RUNNER_TEMP/qa/package-verification.log"
+          python3 reference/joystick-games/tools/macos-packages.py --directory "$RUNNER_TEMP/package" --output "$RUNNER_TEMP/qa/package-verification.json" --artifact-source-checkout "$GITHUB_WORKSPACE/artifact-source" 2>&1 | tee "$RUNNER_TEMP/qa/package-verification.log"
       - name: Compile independent graphics capability probe
         run: |
           set -euo pipefail
           for TARGET_ARCH in arm64 x86_64; do
-            xcrun swiftc -swift-version 5 -target "$TARGET_ARCH-apple-macos11.0" -sdk "$(xcrun --sdk macosx --show-sdk-path)" -framework AppKit -framework WebKit joystick-games/shared/macos/tools/webgl-probe.swift -o "$RUNNER_TEMP/webgl-probe-$TARGET_ARCH"
+            xcrun swiftc -swift-version 5 -target "$TARGET_ARCH-apple-macos11.0" -sdk "$(xcrun --sdk macosx --show-sdk-path)" -framework AppKit -framework WebKit reference/joystick-games/shared/macos/tools/webgl-probe.swift -o "$RUNNER_TEMP/webgl-probe-$TARGET_ARCH"
           done
           lipo -create "$RUNNER_TEMP/webgl-probe-arm64" "$RUNNER_TEMP/webgl-probe-x86_64" -output "$RUNNER_TEMP/webgl-probe"
           codesign --force --sign - --timestamp=none "$RUNNER_TEMP/webgl-probe"
@@ -90,23 +90,23 @@ jobs:
           set -euo pipefail
           if [ "$GAME" = cf-transport-ship ]; then APP='CF Transport Ship.app'; else APP='QQ Speed.app'; fi
           if [ "$RUNNER_KIND" = macos-15-intel ]; then
-            python3 joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/native" --allow-unavailable-webgl 2>&1 | tee "$RUNNER_TEMP/qa/native.log"
+            python3 reference/joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/native" --allow-unavailable-webgl 2>&1 | tee "$RUNNER_TEMP/qa/native.log"
           else
-            python3 joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/native" 2>&1 | tee "$RUNNER_TEMP/qa/native.log"
+            python3 reference/joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/native" 2>&1 | tee "$RUNNER_TEMP/qa/native.log"
           fi
       - name: Verify stable initial fallback while port 63485 is occupied
         if: matrix.runner == 'macos-latest'
         run: |
           set -euo pipefail
           if [ "$GAME" = cf-transport-ship ]; then APP='CF Transport Ship.app'; else APP='QQ Speed.app'; fi
-          python3 joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/occupied-port" --occupy-default-port 2>&1 | tee "$RUNNER_TEMP/qa/occupied-port.log"
+          python3 reference/joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/occupied-port" --occupy-default-port 2>&1 | tee "$RUNNER_TEMP/qa/occupied-port.log"
       - name: Run Intel executable under Rosetta with graphics
         if: matrix.runner == 'macos-latest'
         run: |
           set -euo pipefail
           if [ "$GAME" = cf-transport-ship ]; then APP='CF Transport Ship.app'; else APP='QQ Speed.app'; fi
           if ! /usr/bin/arch -x86_64 /usr/bin/true; then sudo /usr/sbin/softwareupdate --install-rosetta --agree-to-license; fi
-          python3 joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/rosetta" --launch-architecture x86_64 2>&1 | tee "$RUNNER_TEMP/qa/rosetta.log"
+          python3 reference/joystick-games/tools/macos-verify.py --webgl-probe "$RUNNER_TEMP/webgl-probe" --game "$GAME" --app "$RUNNER_TEMP/package/installed/$APP" --output "$RUNNER_TEMP/qa/rosetta" --launch-architecture x86_64 2>&1 | tee "$RUNNER_TEMP/qa/rosetta.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

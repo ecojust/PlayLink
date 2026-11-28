@@ -15,9 +15,9 @@ def _location(game):
     if game.parent.name == 'apps' and game.parent.parent.name == 'resource':
         root = game.parents[2]
     elif game.parent.name == 'joystick-games':
-        root = game.parents[1]
+        root = game.parents[2] if game.parents[1].name == 'reference' else game.parents[1]
     else:
-        raise ValueError(f'Expected a resource/apps or joystick-games directory: {game}')
+        raise ValueError(f'Expected a resource/apps or reference/joystick-games directory: {game}')
     return root, game.relative_to(root).as_posix()
 
 
@@ -46,13 +46,14 @@ def catalog_game_dir(root, slug):
                 if location.startswith('apps/'):
                     return root / 'resource' / location
                 return root / location
-    candidate = root / 'joystick-games' / slug
-    for manifest in ('resource.json', 'game.json'):
-        try:
-            _read(root, candidate / manifest)
-        except FileNotFoundError:
-            continue
-        return candidate
+    for directory in ('reference/joystick-games', 'joystick-games'):
+        candidate = root / directory / slug
+        for manifest in ('resource.json', 'game.json'):
+            try:
+                _read(root, candidate / manifest)
+            except FileNotFoundError:
+                continue
+            return candidate
     raise ValueError(f'Unknown game: {slug}')
 
 

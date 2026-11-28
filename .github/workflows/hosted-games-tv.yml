@@ -5,7 +5,7 @@ on:
     paths: &inputs
       - reference/hosted-games/src/**
       - reference/hosted-games/build.py
-      - joystick-games/tools/android-zxing.py
+      - reference/joystick-games/tools/android-zxing.py
       - reference/game-kit/android/src/main/java/com/ecojust/gamekit/LanGameServer.java
       - reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiController*.java
       - reference/game-kit/web/controller.*
@@ -48,7 +48,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /reference/hosted-games/
-            /joystick-games/tools/android-zxing.py
+            /reference/joystick-games/tools/android-zxing.py
             /reference/game-kit/android/src/main/java/
             /reference/game-kit/web/controller.*
             /tools/pc-games/hosted-games.json
@@ -67,7 +67,7 @@ jobs:
         shell: bash
         run: |
           cached="$HOME/.cache/puretv/zxing-core-3.5.3.jar"
-          verify=(python3 joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
+          verify=(python3 reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
           if [[ ! -f "$cached" ]] || ! "${verify[@]}" --archive "$cached" --receipt "$RUNNER_TEMP/cache.json"; then
             "${verify[@]}" --receipt "$RUNNER_TEMP/download.json"
             install -Dm644 "$RUNNER_TEMP/zxing.jar" "$cached"

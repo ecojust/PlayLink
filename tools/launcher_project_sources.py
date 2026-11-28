@@ -13,9 +13,9 @@ def launcher_projects(git, commit):
     for name, relative in assigned:
         path = posixpath.normpath('resource/launcher/puretv/' + relative)
         slug = name.removeprefix(':')
-        assert re.fullmatch('[a-z0-9-]+', slug) and path in ('resource/apps/' + slug, 'joystick-games/' + slug)
+        assert re.fullmatch('[a-z0-9-]+', slug) and path in ('resource/apps/' + slug, 'joystick-games/' + slug, 'reference/joystick-games/' + slug)
         modules.append(path)
-    games = [path for path in modules if path.startswith('joystick-games/')]
+    games = [path for path in modules if path.startswith(('joystick-games/', 'reference/joystick-games/'))]
     shared = []
     if games:
         # Reproduce exports from both sides of the Game Kit directory move.

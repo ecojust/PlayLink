@@ -4,19 +4,19 @@ on:
     paths:
       - 'README*.md'
       - '.gitattributes'
-      - 'joystick-games/.gitattributes'
-      - 'joystick-games/README.md'
-      - 'joystick-games/*/*.apk'
-      - 'joystick-games/*/packages.json'
-      - 'joystick-games/*/android-release.json'
+      - 'reference/joystick-games/.gitattributes'
+      - 'reference/joystick-games/README.md'
+      - 'reference/joystick-games/*/*.apk'
+      - 'reference/joystick-games/*/packages.json'
+      - 'reference/joystick-games/*/android-release.json'
       - 'docs/releases/*/clients.json'
-      - 'joystick-games/*/resource.json'
+      - 'reference/joystick-games/*/resource.json'
       - 'resource/apps/*/resource.json'
       - 'resource/apps/*/game.json'
       - 'tools/resource-order.json'
       - 'tools/readme-app-games.json'
       - 'tools/pc-games/catalog.json'
-      - 'joystick-games/tools/verify-apk-catalog.py'
+      - 'reference/joystick-games/tools/verify-apk-catalog.py'
       - '.github/workflows/verify-game-apk-catalog.yml'
   workflow_dispatch:
 
@@ -34,18 +34,18 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /README*.md
-            /joystick-games/.gitattributes
-            /joystick-games/README.md
-            /joystick-games/*/*.apk
-            /joystick-games/*/packages.json
-            /joystick-games/*/android-release.json
+            /reference/joystick-games/.gitattributes
+            /reference/joystick-games/README.md
+            /reference/joystick-games/*/*.apk
+            /reference/joystick-games/*/packages.json
+            /reference/joystick-games/*/android-release.json
             /docs/releases/*/clients.json
-            /joystick-games/*/resource.json
+            /reference/joystick-games/*/resource.json
             /resource/apps/*/resource.json
             /resource/apps/*/game.json
             /tools/resource-order.json
             /tools/readme-app-games.json
             /tools/pc-games/catalog.json
-            /joystick-games/tools/verify-apk-catalog.py
+            /reference/joystick-games/tools/verify-apk-catalog.py
       - name: Verify catalog links, APK sizes and checksums
-        run: python3 joystick-games/tools/verify-apk-catalog.py
+        run: python3 reference/joystick-games/tools/verify-apk-catalog.py

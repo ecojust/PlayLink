@@ -57,7 +57,7 @@ class GamePublicationPolicyTest(unittest.TestCase):
         }
         self.assertSetEqual(publish.release_scope('android-v0.6.0', 'non-games')[1], published_packages)
         games = {json.loads(meta.read_text())['packageName']
-                 for meta in (TOOLS.parent / 'joystick-games').glob('*/resource.json')}
+                 for meta in (TOOLS.parent / 'reference/joystick-games').glob('*/resource.json')}
         self.assertTrue(games.isdisjoint(published_packages))
         self.assertSetEqual(all_packages, published_packages | games)
 

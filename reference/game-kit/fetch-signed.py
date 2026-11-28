@@ -97,7 +97,7 @@ def fetch_bundle(api, *, run_id, slug, source_sha, build_tools, expected_cert):
     require(run.get('status') == 'completed' and run.get('conclusion') == 'success', 'Wait for the complete signing/export workflow to succeed')
     # Receipts created before game consolidation refer to frozen resource/apps trees.
     game_dir = receipt.get('gameDir', 'resource/apps/' + slug)
-    require(game_dir in ('resource/apps/' + slug, 'joystick-games/' + slug), 'Invalid game directory in receipt')
+    require(game_dir in ('resource/apps/' + slug, 'joystick-games/' + slug, 'reference/joystick-games/' + slug), 'Invalid game directory in receipt')
     metadata_blob = api('contents/' + game_dir + '/game.json?ref=' + source_sha)
     require(metadata_blob.get('type') == 'file', 'Game metadata is not a regular source file')
     metadata = json.loads(decode_blob(metadata_blob, metadata_blob.get('sha', ''), 16_384))

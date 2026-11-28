@@ -122,6 +122,7 @@ class CommittedAssetBoundaries(unittest.TestCase):
         release.verify_committed_assets(self.slug,'game-kit',self.corrected,actual)
         (self.root/'reference').mkdir()
         self.git('mv', 'resource/game-kit', 'reference/game-kit')
+        self.git('mv', 'joystick-games', 'reference/joystick-games')
         self.git('-c','user.name=Boundary test','-c','user.email=qa@example.invalid','commit','-q','-m','Move shared sources')
         relocated = self.git('rev-parse','HEAD').strip()
         release.verify_committed_assets(self.slug,'game-kit',relocated,actual)

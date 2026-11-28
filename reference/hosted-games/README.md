@@ -2,7 +2,7 @@
 
 此目录保存旧版作者托管合集，用于复查发布版本。当前游戏请在管理器「游戏」栏目中部署到电视。[游戏目录](../../game-library/web/)
 
-[下载 Android TV 安装包](hosted-games-0.1.0.apk?raw=1) · [网页游玩](https://ecojust.github.io/pureTV/) · [六款游戏的作者和原作入口](../../joystick-games/catalog/hosted-originals.md)
+[下载 Android TV 安装包](hosted-games-0.1.0.apk?raw=1) · [网页游玩](https://ecojust.github.io/pureTV/) · [六款游戏的作者和原作入口](../joystick-games/catalog/hosted-originals.md)
 
 安装在 Android 8.0 或更高版本的电视上，从应用列表打开「pureTV 在线游戏」。六款游戏都需要联网，由系统 WebView 打开作者网站。菜单、游戏目标、常用词和按键说明可用中文查看。绘制在游戏画布内的文字和剧情对白仍使用原作语言。
 
@@ -36,4 +36,4 @@ python3 reference/hosted-games/build.py --sdk /path/to/android-sdk \
 
 在仓库根目录运行 `resource/launcher/puretv/gradlew -p tools/hosted-games-tv/native testDebugUnitTest`，可复验应用进入后台后释放端口、回到前台后保留同一游戏画面，以及离开作者站点后返回原入口。测试使用 Robolectric API 28 和真实的本地 TCP 连接。[签名包资源校验](docs/signed-package.json)
 
-[查看六款游戏的 Android TV 模拟器验收结果](docs/android-tv.md) · [网页版和电脑管理器的逐款指南验收](../../joystick-games/catalog/hosted-guides-qa.json)
+[查看六款游戏的 Android TV 模拟器验收结果](docs/android-tv.md) · [网页版和电脑管理器的逐款指南验收](../joystick-games/catalog/hosted-guides-qa.json)

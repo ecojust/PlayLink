@@ -9,9 +9,9 @@ Android TV、macOS 和 Windows 从同一张游戏截图生成各自的启动图�
 安装 Pillow 后，在仓库根目录运行以下命令即可复现方形 PNG、Android TV 横幅和 Windows 多尺寸 ICO。
 
 ```sh
-python3 tools/game_icons.py joystick-games/kart-royale /tmp/kart-royale.png --size 512
-python3 tools/game_icons.py joystick-games/kart-royale /tmp/kart-royale-banner.png --banner
-python3 tools/game_icons.py joystick-games/kart-royale /tmp/kart-royale.ico
+python3 tools/game_icons.py reference/joystick-games/kart-royale /tmp/kart-royale.png --size 512
+python3 tools/game_icons.py reference/joystick-games/kart-royale /tmp/kart-royale-banner.png --banner
+python3 tools/game_icons.py reference/joystick-games/kart-royale /tmp/kart-royale.ico
 ```
 
 首发游戏可以先在浏览器中实际游玩并截取一帧，再构建各平台安装包。更换截图时，先在游戏详情或验收记录中找到可识别的游玩场景，并核对游戏、关卡和画面来源。更新截图路径后重新确定方形裁切范围，缩小到启动器尺寸检查主体是否仍然清楚。

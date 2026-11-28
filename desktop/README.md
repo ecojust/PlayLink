@@ -140,6 +140,10 @@
 
 在侧栏「游戏」选择「线上游戏」，点击封面即可在电脑上游玩。连接电视后，点击卡片上的「部署到电视」可准备游戏 APK 并安装到当前电视。「本地游戏」用于打开自行制作的网页游戏。
 
+0.8.3、0.8.4 和 0.9.0 的安装包使用旧仓库地址获取《Kart Rush》和《CF 运输船》的电视 APK。游戏项目迁入 `reference/` 后，这两个按钮首次下载或修复损坏缓存时会失败，已校验的 APK 缓存仍可部署。可以下载对应 APK，在「应用管理 → 待安装应用 → 添加安装包」中选中它，连接电视后点击「安装所选」。使用包含新地址的管理器构建后，可恢复从游戏卡片直接下载。[Kart Rush 0.1.3](../reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1) · [CF 运输船 0.1.3](../reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1)
+
+旧的 46 款通用电脑播放器（`pureTV-Games-portable.zip` 和 `pureTV-Games.exe`）也将旧地址写入了下载清单。需要重新下载时，解压便携 ZIP，在其中的 `catalog.json` 将 `/refs/heads/master/` 替换为 `/03b858753eeacfd899b679152f5c788ed828590f/`，再用其中的 `launcher.py` 运行所需游戏。播放器会校验原版本的文件大小和 SHA-256。同一用户下的旧 Windows EXE 会复用该缓存。逐款发行的 macOS 和 Windows 独立安装包自带游戏内容。[46 款便携播放器原件与校验清单](https://github.com/ecojust/pureTV/tree/03b858753eeacfd899b679152f5c788ed828590f/tools/pc-games/packages)
+
 游戏站由 `gh-pages` 分支提供。维护者可在仓库根目录使用 Python 3 和 Pillow 将当前版本的网页、封面与授权说明输出到新的暂存目录，再用浏览器打开本地站点验证。
 
 ```bash

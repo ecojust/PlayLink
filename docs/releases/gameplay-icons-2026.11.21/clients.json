@@ -66,14 +66,14 @@
   "games": [
     {
       "id": "alchemists-lattice",
-      "gameDir": "joystick-games/alchemists-lattice",
+      "gameDir": "reference/joystick-games/alchemists-lattice",
       "artwork": "docs/puzzle-nine/browser/alchemists-lattice/playing-1280.jpg",
       "artworkSha256": "7c910a96faa48fd1303f54aeed23e259425f86fbda5ab15fb4deb0cd1ed7450f",
       "android": {
         "packageName": "com.ecojust.joystick.alchemistslattice",
         "version": "0.1.3",
         "versionCode": 4,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/alchemists-lattice/alchemists-lattice-0.1.3.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/alchemists-lattice/alchemists-lattice-0.1.3.apk",
         "bytes": 2393143,
         "sha256": "e930c3cce72e48b8746168be93c8ae4486489e93583072f680ad62898591ac0b",
         "receipt": "android-icons-3.json"
@@ -105,14 +105,14 @@
     },
     {
       "id": "alien-shooter",
-      "gameDir": "joystick-games/alien-shooter",
-      "artwork": "joystick-games/alien-shooter/thumb.png",
+      "gameDir": "reference/joystick-games/alien-shooter",
+      "artwork": "reference/joystick-games/alien-shooter/thumb.png",
       "artworkSha256": "9ac9cbf2a29a7df461056d2fa394eab336845764bf1bba103a0f7590f4449333",
       "android": {
         "packageName": "com.ecojust.alienshootertv",
         "version": "0.1.6",
         "versionCode": 7,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/alien-shooter/alien-shooter-0.1.6.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/alien-shooter/alien-shooter-0.1.6.apk",
         "bytes": 1878187,
         "sha256": "32fb42101498b53037f5a9b62fa80d26bffc773f3186d5cc961a1bed6415e409",
         "receipt": "android-icons-4.json"
@@ -134,14 +134,14 @@
     },
     {
       "id": "atlas-of-ink",
-      "gameDir": "joystick-games/atlas-of-ink",
+      "gameDir": "reference/joystick-games/atlas-of-ink",
       "artwork": "docs/puzzle-nine/browser/atlas-of-ink/playing-1280.jpg",
       "artworkSha256": "0e07403fcc2799c619a74c681ceba5982512da69f5dad1b962bf50e3ded47ac6",
       "android": {
         "packageName": "com.ecojust.joystick.atlasofink",
         "version": "0.1.3",
         "versionCode": 4,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/atlas-of-ink/atlas-of-ink-0.1.3.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/atlas-of-ink/atlas-of-ink-0.1.3.apk",
         "bytes": 672823,
         "sha256": "c681dd159e90612a894bc140ab1e09c0e8b716b8bb0f8055ee83f02235004636",
         "receipt": "android-icons-7.json"
@@ -173,14 +173,14 @@
     },
     {
       "id": "backroad-rally",
-      "gameDir": "joystick-games/backroad-rally",
-      "artwork": "joystick-games/backroad-rally/docs/browser-attempt-5/driving-960.png",
+      "gameDir": "reference/joystick-games/backroad-rally",
+      "artwork": "reference/joystick-games/backroad-rally/docs/browser-attempt-5/driving-960.png",
       "artworkSha256": "6735d25261386a9ca271bb671c66fcc066344ab2346777f7ee0f3608f3e65337",
       "android": {
         "packageName": "com.ecojust.joystick.backroadrally",
         "version": "0.1.8",
         "versionCode": 9,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/backroad-rally/backroad-rally-0.1.8.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/backroad-rally/backroad-rally-0.1.8.apk",
         "bytes": 105204775,
         "sha256": "884ba7374b048a67c3ac058a9960556c3c1ee3074385580005db7b5d2ce487f1",
         "receipt": "android-icons-0.json"
@@ -212,14 +212,14 @@
     },
     {
       "id": "bumble-basket",
-      "gameDir": "joystick-games/bumble-basket",
+      "gameDir": "reference/joystick-games/bumble-basket",
       "artwork": "docs/puzzle-nine/browser/bumble-basket/playing-1280.jpg",
       "artworkSha256": "e05f95208aada7b1b1ffed34629e150d91d04490cb2f9a24433833bbc8d4dff7",
       "android": {
         "packageName": "com.ecojust.joystick.bumblebasket",
         "version": "0.1.4",
         "versionCode": 5,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/bumble-basket/bumble-basket-0.1.4.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/bumble-basket/bumble-basket-0.1.4.apk",
         "bytes": 607287,
         "sha256": "92c9d836705c1494a0965c6d132a3dc5b0ec8b11a8f7e21e26c9daaab7ebd31f",
         "receipt": "android-icons-6.json"
@@ -251,14 +251,14 @@
     },
     {
       "id": "cf-transport-ship",
-      "gameDir": "joystick-games/cf-transport-ship",
-      "artwork": "joystick-games/cf-transport-ship/thumb.png",
+      "gameDir": "reference/joystick-games/cf-transport-ship",
+      "artwork": "reference/joystick-games/cf-transport-ship/thumb.png",
       "artworkSha256": "ae6c8a738df304579b7302c5949b6ab6e2e0cafaf49ecea35bc3fcb1b1dbcd9c",
       "android": {
         "packageName": "com.ecojust.joystickcf",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/cf-transport-ship/cf-transport-ship-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.2.apk",
         "bytes": 672823,
         "sha256": "de428300bb221a56b4e3cd2c7cfbaeb20735f033665b816b3054e9925239529d",
         "receipt": "android-icons-0.json"
@@ -285,14 +285,14 @@
     },
     {
       "id": "clawd-pop",
-      "gameDir": "joystick-games/clawd-pop",
-      "artwork": "joystick-games/clawd-pop/thumb.png",
+      "gameDir": "reference/joystick-games/clawd-pop",
+      "artwork": "reference/joystick-games/clawd-pop/thumb.png",
       "artworkSha256": "bd4ad4ae49806a00c51b83c1c75490f6170cf1b0dea2e263d4fd47de32ad91ab",
       "android": {
         "packageName": "com.ecojust.joystick.clawdpop",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/clawd-pop/clawd-pop-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/clawd-pop/clawd-pop-0.1.2.apk",
         "bytes": 1176754,
         "sha256": "93b2e554a4b8df15ddbf15c1cd66d64822fab97ba165fd11a0c6060d1fba66c8",
         "receipt": "android-icons-1.json"
@@ -314,14 +314,14 @@
     },
     {
       "id": "dirt-crown",
-      "gameDir": "joystick-games/dirt-crown",
-      "artwork": "joystick-games/dirt-crown/thumb.png",
+      "gameDir": "reference/joystick-games/dirt-crown",
+      "artwork": "reference/joystick-games/dirt-crown/thumb.png",
       "artworkSha256": "8a63d1e959b2a149156c1ae2bd0559587cb92bf92a35cb9583f4a62d18d30f2d",
       "android": {
         "packageName": "com.ecojust.joystick.dirtcrown",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/dirt-crown/dirt-crown-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/dirt-crown/dirt-crown-0.1.2.apk",
         "bytes": 1255178,
         "sha256": "37133edb49228ccae091fcd08ae7a2a5e09458dc46914d3d6d91a3757e449f8d",
         "receipt": "android-icons-1.json"
@@ -353,14 +353,14 @@
     },
     {
       "id": "emberbrood",
-      "gameDir": "joystick-games/emberbrood",
-      "artwork": "joystick-games/emberbrood/thumb.png",
+      "gameDir": "reference/joystick-games/emberbrood",
+      "artwork": "reference/joystick-games/emberbrood/thumb.png",
       "artworkSha256": "3096e0bc8f31609eb99e4645d62e6fe65eae36f6f00fe4fe66197df44510ffae",
       "android": {
         "packageName": "com.ecojust.joystick.emberbrood",
         "version": "0.1.3",
         "versionCode": 4,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/emberbrood/emberbrood-0.1.3.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/emberbrood/emberbrood-0.1.3.apk",
         "bytes": 418871,
         "sha256": "c4c00963a6636fcfa222bc1c94f0e983c27fad0179f04d714f8bdce846613fbb",
         "receipt": "android-icons-6.json"
@@ -387,14 +387,14 @@
     },
     {
       "id": "glup",
-      "gameDir": "joystick-games/glup",
-      "artwork": "joystick-games/glup/thumb.png",
+      "gameDir": "reference/joystick-games/glup",
+      "artwork": "reference/joystick-games/glup/thumb.png",
       "artworkSha256": "655f8610bbf596c064276de6fa31c278f18a4086cf60472696bf7adee288fa71",
       "android": {
         "packageName": "com.ecojust.joystick.glup",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/glup/glup-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/glup/glup-0.1.2.apk",
         "bytes": 820279,
         "sha256": "955a9108f775c1f0effd5abd4a43865650e1e841c98e5a707d630e57b7cf7df9",
         "receipt": "android-icons-4.json"
@@ -421,14 +421,14 @@
     },
     {
       "id": "jackal",
-      "gameDir": "joystick-games/jackal",
-      "artwork": "joystick-games/jackal/thumb.png",
+      "gameDir": "reference/joystick-games/jackal",
+      "artwork": "reference/joystick-games/jackal/thumb.png",
       "artworkSha256": "a37b7e5968661214d1f6dc6ceb6e4a35a84f9f30ca419875434f34ff488c900e",
       "android": {
         "packageName": "com.ecojust.jackaltv",
         "version": "0.5.8",
         "versionCode": 12,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/jackal/jackal-0.5.8.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/jackal/jackal-0.5.8.apk",
         "bytes": 12673839,
         "sha256": "9851dcf9db67c19d4746df9c91b8c835fcb34d3536dd5dc0df1eabe7e921f25b",
         "receipt": "android-icons-4.json"
@@ -450,14 +450,14 @@
     },
     {
       "id": "jewel",
-      "gameDir": "joystick-games/jewel",
-      "artwork": "joystick-games/jewel/docs/jewel-tv.png",
+      "gameDir": "reference/joystick-games/jewel",
+      "artwork": "reference/joystick-games/jewel/docs/jewel-tv.png",
       "artworkSha256": "60ed3998c0a1e051abeb957b223692461b0daa2d69613a073cd801550e3ad251",
       "android": {
         "packageName": "com.ecojust.jeweltv",
         "version": "0.5.8",
         "versionCode": 10,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/jewel/jewel-0.5.8.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/jewel/jewel-0.5.8.apk",
         "bytes": 148927,
         "sha256": "5c6af361bd4f25cd456a946489a3ec696df390369cb0fad1188c2bc230e3568b",
         "receipt": "android-icons-5.json"
@@ -479,14 +479,14 @@
     },
     {
       "id": "kart-royale",
-      "gameDir": "joystick-games/kart-royale",
-      "artwork": "joystick-games/kart-royale/docs/circuits/cape-crown-midcourse.jpg",
+      "gameDir": "reference/joystick-games/kart-royale",
+      "artwork": "reference/joystick-games/kart-royale/docs/circuits/cape-crown-midcourse.jpg",
       "artworkSha256": "074d4ab9862b3339cd5d2e8326487cd8c35302a48c9626b4baeb5156e875d291",
       "android": {
         "packageName": "com.ecojust.joystick.kartroyale",
         "version": "0.1.7",
         "versionCode": 8,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/kart-royale/kart-royale-0.1.7.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/kart-royale/kart-royale-0.1.7.apk",
         "bytes": 1430791,
         "sha256": "98862847a1f7849336c94f8588c167d7ff27657a97d2b859453f8e0cc0855912",
         "receipt": "android-icons-7.json"
@@ -518,14 +518,14 @@
     },
     {
       "id": "kart-rush",
-      "gameDir": "joystick-games/kart-rush",
-      "artwork": "joystick-games/kart-rush/thumb.png",
+      "gameDir": "reference/joystick-games/kart-rush",
+      "artwork": "reference/joystick-games/kart-rush/thumb.png",
       "artworkSha256": "5744eb08cce632ef4f6bb0ee0fd5d69728e538bc0ff9952a58a0709d4c812068",
       "android": {
         "packageName": "com.ecojust.joystick.kartrush",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/kart-rush/kart-rush-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/kart-rush/kart-rush-0.1.2.apk",
         "bytes": 1018195,
         "sha256": "8d19bc4080eb7ca6a435f4901458ae6dc1038f543b99a425ba34ae4bb408a8ab",
         "receipt": "android-icons-0.json"
@@ -557,14 +557,14 @@
     },
     {
       "id": "last-track",
-      "gameDir": "joystick-games/last-track",
-      "artwork": "joystick-games/last-track/docs/android-delivery/race-normal.png",
+      "gameDir": "reference/joystick-games/last-track",
+      "artwork": "reference/joystick-games/last-track/docs/android-delivery/race-normal.png",
       "artworkSha256": "7d6a56f5ce34668643ec65792200beabd810a43eabbc0838c6abf18f314d70c3",
       "android": {
         "packageName": "com.ecojust.joystick.lasttrack",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/last-track/last-track-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/last-track/last-track-0.1.2.apk",
         "bytes": 9043732,
         "sha256": "29ccb94acc079ddbccb0298c4d0af8081c3bf6d7df30775b889683be1840e371",
         "receipt": "android-icons-4.json"
@@ -596,14 +596,14 @@
     },
     {
       "id": "lumenrift",
-      "gameDir": "joystick-games/lumenrift",
-      "artwork": "joystick-games/lumenrift/docs/night-one-1280.jpg",
+      "gameDir": "reference/joystick-games/lumenrift",
+      "artwork": "reference/joystick-games/lumenrift/docs/night-one-1280.jpg",
       "artworkSha256": "e29d45236adc422c0b5fb2b431240a8020babc1a3668db669738d871eb93300a",
       "android": {
         "packageName": "com.ecojust.joystick.lumenrift",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/lumenrift/lumenrift-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/lumenrift/lumenrift-0.1.2.apk",
         "bytes": 771245,
         "sha256": "26f549e887286039b61ee0b5a983781e4aef0f8d049202ef28e16d24e8c9d44e",
         "receipt": "android-icons-2.json"
@@ -625,14 +625,14 @@
     },
     {
       "id": "neon-arcana",
-      "gameDir": "joystick-games/neon-arcana",
+      "gameDir": "reference/joystick-games/neon-arcana",
       "artwork": "docs/puzzle-nine/browser/neon-arcana/playing-1280.jpg",
       "artworkSha256": "4bd622a8d41ce96dd9f4e8edcc90e624a95a44b22ae40691e283be8ddb011a6f",
       "android": {
         "packageName": "com.ecojust.joystick.neonarcana",
         "version": "0.1.3",
         "versionCode": 4,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/neon-arcana/neon-arcana-0.1.3.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/neon-arcana/neon-arcana-0.1.3.apk",
         "bytes": 648247,
         "sha256": "457d6bc3392fbcfae88fe5cbf742c9b9325aca4c3e6def0da297139251690fdc",
         "receipt": "android-icons-2.json"
@@ -664,14 +664,14 @@
     },
     {
       "id": "neon-rush",
-      "gameDir": "joystick-games/neon-rush",
-      "artwork": "joystick-games/neon-rush/thumb.png",
+      "gameDir": "reference/joystick-games/neon-rush",
+      "artwork": "reference/joystick-games/neon-rush/thumb.png",
       "artworkSha256": "6df92ce8f95890ca86d38277c04559aea3e9adc5aaf77919b57f04803d8aedc8",
       "android": {
         "packageName": "com.ecojust.neonrushtv",
         "version": "0.1.5",
         "versionCode": 6,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/neon-rush/neon-rush-0.1.5.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/neon-rush/neon-rush-0.1.5.apk",
         "bytes": 566837,
         "sha256": "45820f43f8315017c005e79674d4020409b3b586a6f76a87e79f00c561d3dc3f",
         "receipt": "android-icons-3.json"
@@ -698,14 +698,14 @@
     },
     {
       "id": "night-racer",
-      "gameDir": "joystick-games/night-racer",
-      "artwork": "joystick-games/night-racer/thumb.png",
+      "gameDir": "reference/joystick-games/night-racer",
+      "artwork": "reference/joystick-games/night-racer/thumb.png",
       "artworkSha256": "6eabb04902c03bc9749d75cbd1865ec90e9be61554f0d2174d0fb05074edda97",
       "android": {
         "packageName": "com.ecojust.joystick.nightracer",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/night-racer/night-racer-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/night-racer/night-racer-0.1.2.apk",
         "bytes": 22596340,
         "sha256": "a2545ad86bf37c38e1303098511e3ac7e0965d1ef42ceeb97e65654fed36a630",
         "receipt": "android-icons-4.json"
@@ -737,14 +737,14 @@
     },
     {
       "id": "nova-lancer",
-      "gameDir": "joystick-games/nova-lancer",
-      "artwork": "joystick-games/nova-lancer/thumb.png",
+      "gameDir": "reference/joystick-games/nova-lancer",
+      "artwork": "reference/joystick-games/nova-lancer/thumb.png",
       "artworkSha256": "1fef6c38830b4704588ff73e9309ca331125e348e60949a401a2f4e45635b2e7",
       "android": {
         "packageName": "com.ecojust.joystick.novalancer",
         "version": "0.1.1",
         "versionCode": 2,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/nova-lancer/nova-lancer-0.1.1.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/nova-lancer/nova-lancer-0.1.1.apk",
         "bytes": 722042,
         "sha256": "9ef2999fbfaa737b9799c02fa55bd4726cdf58983bb6a4e31060bd3936a42d08",
         "receipt": "android-icons-6.json"
@@ -776,14 +776,14 @@
     },
     {
       "id": "oathstones",
-      "gameDir": "joystick-games/oathstones",
-      "artwork": "joystick-games/oathstones/thumb.png",
+      "gameDir": "reference/joystick-games/oathstones",
+      "artwork": "reference/joystick-games/oathstones/thumb.png",
       "artworkSha256": "eb7cf40cf089b7648521f7aabf4e176f9548440680d94e54984f547760781e75",
       "android": {
         "packageName": "com.ecojust.joystick.oathstones",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/oathstones/oathstones-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/oathstones/oathstones-0.1.2.apk",
         "bytes": 590903,
         "sha256": "bb66e18cfecdcb918ae3bcd9ca7b4fcc4734b6e07d0bdb7c4656f5646cb966e5",
         "receipt": "android-icons-0.json"
@@ -815,14 +815,14 @@
     },
     {
       "id": "operation-ironhold",
-      "gameDir": "joystick-games/operation-ironhold",
-      "artwork": "joystick-games/operation-ironhold/thumb.png",
+      "gameDir": "reference/joystick-games/operation-ironhold",
+      "artwork": "reference/joystick-games/operation-ironhold/thumb.png",
       "artworkSha256": "13497ca97f5229b7d6c18043dd675cd181392ec90f3751205d274ec042344250",
       "android": {
         "packageName": "com.ecojust.joystick.operationironhold",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/operation-ironhold/operation-ironhold-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/operation-ironhold/operation-ironhold-0.1.2.apk",
         "bytes": 664760,
         "sha256": "112d6cc9874e329d54d8f5317da9b1aab139daddd80ada2ff94d6881a3fdeb4d",
         "receipt": "android-icons-1.json"
@@ -844,14 +844,14 @@
     },
     {
       "id": "penguintrack",
-      "gameDir": "joystick-games/penguintrack",
-      "artwork": "joystick-games/penguintrack/docs/android-delivery/original-export/evidence/joystick-android-runtime-penguintrack/penguintrack-normal/playing.png",
+      "gameDir": "reference/joystick-games/penguintrack",
+      "artwork": "reference/joystick-games/penguintrack/docs/android-delivery/original-export/evidence/joystick-android-runtime-penguintrack/penguintrack-normal/playing.png",
       "artworkSha256": "cd167ae9e6d8c31945c39c49178319e8088e14ac7061b3faca36299d26f81967",
       "android": {
         "packageName": "com.ecojust.joystick.penguintrack",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/penguintrack/penguintrack-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/penguintrack/penguintrack-0.1.2.apk",
         "bytes": 2465212,
         "sha256": "be2299ada3e923c4333f20992d92bd0ec6fc0cc550f4b52a378b6934fade2387",
         "receipt": "android-icons-0.json"
@@ -883,14 +883,14 @@
     },
     {
       "id": "ponpoko-kart",
-      "gameDir": "joystick-games/ponpoko-kart",
-      "artwork": "joystick-games/ponpoko-kart/thumb.png",
+      "gameDir": "reference/joystick-games/ponpoko-kart",
+      "artwork": "reference/joystick-games/ponpoko-kart/thumb.png",
       "artworkSha256": "fe0e5e081d98442f41b4e02123ef69535eafa3c686d6e82c51d1cf1227f387f6",
       "android": {
         "packageName": "com.ecojust.joystick.ponpokokart",
         "version": "0.1.7",
         "versionCode": 8,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/ponpoko-kart/ponpoko-kart-0.1.7.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/ponpoko-kart/ponpoko-kart-0.1.7.apk",
         "bytes": 8951401,
         "sha256": "a8932d7679bff6f76245b4f86399658c833b1420aed474eb93256c468304323f",
         "receipt": "android-icons-5.json"
@@ -922,14 +922,14 @@
     },
     {
       "id": "qq-speed",
-      "gameDir": "joystick-games/qq-speed",
-      "artwork": "joystick-games/qq-speed/thumb.png",
+      "gameDir": "reference/joystick-games/qq-speed",
+      "artwork": "reference/joystick-games/qq-speed/thumb.png",
       "artworkSha256": "155f0ccf4278d59456b7a8641081e4556f5feafef18aa3210e0ca0a98ce758ff",
       "android": {
         "packageName": "com.ecojust.joystickqqspeed",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/qq-speed/qq-speed-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/qq-speed/qq-speed-0.1.2.apk",
         "bytes": 631863,
         "sha256": "e2a3ca523dfc322cf3e17f6ed5f0c4f824831dc9956f4f95e7e312e79cd06a80",
         "receipt": "android-icons-1.json"
@@ -956,14 +956,14 @@
     },
     {
       "id": "saber-magic-tower",
-      "gameDir": "joystick-games/saber-magic-tower",
-      "artwork": "joystick-games/saber-magic-tower/thumb.png",
+      "gameDir": "reference/joystick-games/saber-magic-tower",
+      "artwork": "reference/joystick-games/saber-magic-tower/thumb.png",
       "artworkSha256": "0b46e4e2614fc1d94776bb27ceec1b979c23fc06ac0dadba56b1f93cab788d6e",
       "android": {
         "packageName": "com.ecojust.joystick.sabermagictower",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/saber-magic-tower/saber-magic-tower-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/saber-magic-tower/saber-magic-tower-0.1.2.apk",
         "bytes": 525367,
         "sha256": "b4e7ded4df6b4166452677c5f5d350e958e9a2306cb1fa318b3e34a064c385d4",
         "receipt": "android-icons-6.json"
@@ -985,14 +985,14 @@
     },
     {
       "id": "solder-and-rain",
-      "gameDir": "joystick-games/solder-and-rain",
-      "artwork": "joystick-games/solder-and-rain/docs/browser/workbench.png",
+      "gameDir": "reference/joystick-games/solder-and-rain",
+      "artwork": "reference/joystick-games/solder-and-rain/docs/browser/workbench.png",
       "artworkSha256": "c5e64600c1bb2e5b63b557633687793fd471f3268eed9f792d5abdc5fb7f73f2",
       "android": {
         "packageName": "com.ecojust.joystick.solderandrain",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/solder-and-rain/solder-and-rain-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/solder-and-rain/solder-and-rain-0.1.2.apk",
         "bytes": 652343,
         "sha256": "64d1843fd510cf163fbea461888e642906d71f3fca5138e2580a73fa2183b580",
         "receipt": "android-icons-7.json"
@@ -1024,14 +1024,14 @@
     },
     {
       "id": "starbase-spooky",
-      "gameDir": "joystick-games/starbase-spooky",
-      "artwork": "joystick-games/starbase-spooky/docs/browser/clue-1280.png",
+      "gameDir": "reference/joystick-games/starbase-spooky",
+      "artwork": "reference/joystick-games/starbase-spooky/docs/browser/clue-1280.png",
       "artworkSha256": "db1c30a365f026f24a2353d608b6bc6a9259f89bdab864c4d9adc6b5cfd0cded",
       "android": {
         "packageName": "com.ecojust.joystick.starbasespooky",
         "version": "0.1.4",
         "versionCode": 5,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/starbase-spooky/starbase-spooky-0.1.4.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/starbase-spooky/starbase-spooky-0.1.4.apk",
         "bytes": 11370215,
         "sha256": "778ee9974f96abdf2f164f5cb8d9f0bff25240a34fb9a2db632d1f8391f07f4c",
         "receipt": "android-icons-3.json"
@@ -1063,14 +1063,14 @@
     },
     {
       "id": "starsling",
-      "gameDir": "joystick-games/starsling",
-      "artwork": "joystick-games/starsling/thumb.png",
+      "gameDir": "reference/joystick-games/starsling",
+      "artwork": "reference/joystick-games/starsling/thumb.png",
       "artworkSha256": "3ea2eabde153195bcb180446bf55a54178047aa7879e47421c14398e598deaf1",
       "android": {
         "packageName": "com.ecojust.joystick.starsling",
         "version": "0.1.3",
         "versionCode": 4,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/starsling/starsling-0.1.3.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/starsling/starsling-0.1.3.apk",
         "bytes": 508983,
         "sha256": "47082bd457f89532f74a433fe65ca8b50d94f04198fe1e7887ccb628ca42784c",
         "receipt": "android-icons-4.json"
@@ -1102,14 +1102,14 @@
     },
     {
       "id": "story-thief",
-      "gameDir": "joystick-games/story-thief",
+      "gameDir": "reference/joystick-games/story-thief",
       "artwork": "docs/puzzle-nine/browser/story-thief/playing-1280.jpg",
       "artworkSha256": "d63731f12fc6f2f536c64c70c2b1ba6a60ed034ea5e52494a610c47071d236e6",
       "android": {
         "packageName": "com.ecojust.joystick.storythief",
         "version": "0.1.3",
         "versionCode": 4,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/story-thief/story-thief-0.1.3.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/story-thief/story-thief-0.1.3.apk",
         "bytes": 480311,
         "sha256": "1cccd5c821152b2b966b5fff7c53b61350768551c954ae50df625c8ef5b69e9b",
         "receipt": "android-icons-6.json"
@@ -1141,14 +1141,14 @@
     },
     {
       "id": "sugarplum-drop",
-      "gameDir": "joystick-games/sugarplum-drop",
-      "artwork": "joystick-games/sugarplum-drop/docs/browser-attempt-3/playing-1280.png",
+      "gameDir": "reference/joystick-games/sugarplum-drop",
+      "artwork": "reference/joystick-games/sugarplum-drop/docs/browser-attempt-3/playing-1280.png",
       "artworkSha256": "f7c865a6365ac8f54b4efae3e353204cc444cab559061c33c38c4189055837e1",
       "android": {
         "packageName": "com.ecojust.joystick.sugarplumdrop",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/sugarplum-drop/sugarplum-drop-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/sugarplum-drop/sugarplum-drop-0.1.2.apk",
         "bytes": 382007,
         "sha256": "b3a56664875bd6630ad783d394239163e6d5b197c5ce3c8296fcd6a7a094f3f2",
         "receipt": "android-icons-7.json"
@@ -1180,14 +1180,14 @@
     },
     {
       "id": "super-mario",
-      "gameDir": "joystick-games/super-mario",
-      "artwork": "joystick-games/super-mario/docs/super-mario-tv.png",
+      "gameDir": "reference/joystick-games/super-mario",
+      "artwork": "reference/joystick-games/super-mario/docs/super-mario-tv.png",
       "artworkSha256": "186d3294f74e41fe53d687509b0fc74bfb5f4bb20b1afebea3d4df29e58858b7",
       "android": {
         "packageName": "com.ecojust.supermariotv",
         "version": "0.5.8",
         "versionCode": 10,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/super-mario/super-mario-0.5.8.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/super-mario/super-mario-0.5.8.apk",
         "bytes": 153023,
         "sha256": "bed93a6f9a28e671527318269474fcc51de1669b66af8aa1fc7ca9c17eae201e",
         "receipt": "android-icons-1.json"
@@ -1209,14 +1209,14 @@
     },
     {
       "id": "tank",
-      "gameDir": "joystick-games/tank",
-      "artwork": "joystick-games/tank/thumb.png",
+      "gameDir": "reference/joystick-games/tank",
+      "artwork": "reference/joystick-games/tank/thumb.png",
       "artworkSha256": "5ca19a97e385380fd84c535bbaf406141ccb82016b90e228c530c6f10fa63e3a",
       "android": {
         "packageName": "com.ecojust.tanktv",
         "version": "0.5.7",
         "versionCode": 14,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/tank/tank-0.5.7.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/tank/tank-0.5.7.apk",
         "bytes": 350580,
         "sha256": "9b4467f2d073f9138adb70fc5d8c774fbb9b0367f76cdaddc8e5d785807ac822",
         "receipt": "android-icons-3.json"
@@ -1238,14 +1238,14 @@
     },
     {
       "id": "tetris",
-      "gameDir": "joystick-games/tetris",
-      "artwork": "joystick-games/tetris/docs/tetris-tv.png",
+      "gameDir": "reference/joystick-games/tetris",
+      "artwork": "reference/joystick-games/tetris/docs/tetris-tv.png",
       "artworkSha256": "1e1fcef46c9d0967a5022fd323fcea80fbfd340f6c9129a29833606a63dd5c7c",
       "android": {
         "packageName": "com.ecojust.tetristv",
         "version": "0.5.8",
         "versionCode": 10,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/tetris/tetris-0.5.8.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/tetris/tetris-0.5.8.apk",
         "bytes": 136639,
         "sha256": "6dbb6a681aee0c7932c2ed79b6c4cf59f281446bc574c5072fe8937cb82597d0",
         "receipt": "android-icons-5.json"
@@ -1267,14 +1267,14 @@
     },
     {
       "id": "turbo-kart-rally",
-      "gameDir": "joystick-games/turbo-kart-rally",
-      "artwork": "joystick-games/turbo-kart-rally/thumb.png",
+      "gameDir": "reference/joystick-games/turbo-kart-rally",
+      "artwork": "reference/joystick-games/turbo-kart-rally/thumb.png",
       "artworkSha256": "88f1f1a1db42c58d38a23f5253fde38403b67d46781a7c9b65a5b9854690d4dd",
       "android": {
         "packageName": "com.ecojust.joystick.turbokartrally",
         "version": "0.1.2",
         "versionCode": 3,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/turbo-kart-rally/turbo-kart-rally-0.1.2.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/turbo-kart-rally/turbo-kart-rally-0.1.2.apk",
         "bytes": 713904,
         "sha256": "7e15802f39c71112be586bc1cf0c20e099498752d66efd51ce469b077c4ecb35",
         "receipt": "android-icons-7.json"
@@ -1296,14 +1296,14 @@
     },
     {
       "id": "turbo-kart-rush",
-      "gameDir": "joystick-games/turbo-kart-rush",
-      "artwork": "joystick-games/turbo-kart-rush/thumb.png",
+      "gameDir": "reference/joystick-games/turbo-kart-rush",
+      "artwork": "reference/joystick-games/turbo-kart-rush/thumb.png",
       "artworkSha256": "071e1fe884bef4aca073576c776b1e0d2b3706857b13b3a6776cafebfc056f06",
       "android": {
         "packageName": "com.ecojust.joystick.turbokartrush",
         "version": "0.1.3",
         "versionCode": 4,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/turbo-kart-rush/turbo-kart-rush-0.1.3.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/turbo-kart-rush/turbo-kart-rush-0.1.3.apk",
         "bytes": 705712,
         "sha256": "52359583572a59b41076bd0b4b3551d7945f4e3a2b0f2d2b3b211a57b7b0ce8d",
         "receipt": "android-icons-0.json"
@@ -1335,14 +1335,14 @@
     },
     {
       "id": "used-car-racing",
-      "gameDir": "joystick-games/used-car-racing",
-      "artwork": "joystick-games/used-car-racing/thumb.png",
+      "gameDir": "reference/joystick-games/used-car-racing",
+      "artwork": "reference/joystick-games/used-car-racing/thumb.png",
       "artworkSha256": "84fee1d0095bde755833fde057513622ac0f78206592cee90c0de9f589186550",
       "android": {
         "packageName": "com.ecojust.usedcartv",
         "version": "0.1.8",
         "versionCode": 9,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/joystick-games/used-car-racing/used-car-racing-0.1.8.apk",
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/used-car-racing/used-car-racing-0.1.8.apk",
         "bytes": 1875433,
         "sha256": "3e6f189844e5869d44ed1e589bea215c5f1185d4ec00aabdddede132f585fbcc",
         "receipt": "android-icons-2.json"

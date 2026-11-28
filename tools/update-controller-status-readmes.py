@@ -43,7 +43,7 @@ def checked_file(path):
 def validate_artifacts(rollout):
     """Check staging assertions and exact linked bytes; signing stays in release.py."""
     for game in rollout['games']:
-        app = ROOT / 'joystick-games' / game['id']
+        app = ROOT / 'reference/joystick-games' / game['id']
         release = app / 'docs/releases' / game['version']
         metadata = read_json(app / 'resource.json')
         verification = read_json(checked_file(release / 'verification.json'))
@@ -72,7 +72,7 @@ def validate_artifacts(rollout):
                 f"Recording mismatch: {game['id']}")
         for key in ['physicalTvTested', 'physicalPhoneTested', 'physicalEsp32Tested']:
             require(verification.get(key) is False, f"Review physical-device wording: {game['id']}/{key}")
-    mac = ROOT / 'joystick-games/neon-rush/macos'
+    mac = ROOT / 'reference/joystick-games/neon-rush/macos'
     for extension in ['dmg', 'zip']:
         checked_file(mac / f"NeonRush-{rollout['macos']['version']}-macos-universal.{extension}")
 
@@ -287,7 +287,7 @@ def main():
     planned = []
     for game in games:
         for filename, language in [('README.md', 'zh'), ('README.en.md', 'en')]:
-            path = ROOT / 'joystick-games' / game['id'] / filename
+            path = ROOT / 'reference/joystick-games' / game['id'] / filename
             if not path.exists():
                 require(language == 'en', f'Missing {path}')
                 continue

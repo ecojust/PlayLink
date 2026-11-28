@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -11,7 +12,7 @@ from urllib.parse import urlsplit
 REPOSITORY_RAW = 'https://github.com/ecojust/pureTV/raw/refs/heads/master/'
 
 
-def build(output, root=Path(__file__).resolve().parents[2]):
+def build(output, root=Path(__file__).resolve().parents[2], revision=None):
     src = root / 'tools' / 'pc-games'
     games = json.loads((src / 'catalog.json').read_text(encoding='utf-8'))
     genres = json.loads((root / 'tools' / 'readme-app-games.json').read_text(encoding='utf-8'))
@@ -28,9 +29,20 @@ def build(output, root=Path(__file__).resolve().parents[2]):
     for slug, entry in zip(featured, entries):
         if 'page' in entry and REPOSITORY_RAW + urlsplit(entry['apk']).path != games_by_id[slug]['url']:
             raise ValueError(f'Desktop and TV download URLs differ for {slug}')
+    if revision is None and (root / '.git').exists():
+        revision = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+    if revision is not None:
+        if not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError('Expected a full Git commit for the APK catalog')
+        for game in games:
+            game['url'] = game['url'].replace('/refs/heads/master/', f'/{revision}/', 1)
     output.mkdir(parents=True, exist_ok=True)
+    # The Windows executable embeds this same catalog through PyInstaller.
+    catalog = output / 'portable-inputs' / 'catalog.json'
+    catalog.parent.mkdir(exist_ok=True)
+    catalog.write_bytes((json.dumps(games, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     archive = output / 'pureTV-Games-portable.zip'
-    files = [src / name for name in ('catalog.json', 'launcher.py', 'host.py', 'pc-bridge.js', 'requirements.txt')]
+    files = [catalog, *(src / name for name in ('launcher.py', 'host.py', 'pc-bridge.js', 'requirements.txt'))]
     files.append(root / 'LICENSE')
     with zipfile.ZipFile(archive, 'w') as package:
         for path in files:
@@ -46,4 +58,6 @@ def build(output, root=Path(__file__).resolve().parents[2]):
 if __name__ == '__main__':
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument('--output', required=True, type=Path)
-    build(args.parse_args().output)
+    args.add_argument('--revision', help='Full Git SHA of the APKs when building from a source archive')
+    options = args.parse_args()
+    build(options.output, revision=options.revision)

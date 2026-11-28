@@ -10,7 +10,7 @@ android=a.toolchain/'android-sdk/platforms/android-35/android.jar';jdk=a.toolcha
 common=[*(a.repo/'reference/game-kit/android/src/main/java/com/ecojust/gamekit').glob('WifiController*.java'),*(a.repo/'reference/game-kit/legacy-controller-native/src/main/java').rglob('*.java')]
 script=Path(__file__);(a.output/'executed-compile-hosts.py').write_bytes(script.read_bytes())
 def check(slug):
- root=a.repo/'joystick-games'/slug;out=a.output/slug;out.mkdir(exist_ok=True);(out/'gen').mkdir(exist_ok=True);(out/'classes').mkdir(exist_ok=True)
+ root=a.repo/'reference/joystick-games'/slug;out=a.output/slug;out.mkdir(exist_ok=True);(out/'gen').mkdir(exist_ok=True);(out/'classes').mkdir(exist_ok=True)
  sources=[*common,*sorted((root/'src/main/java').rglob('*.java'))]
  # Gradle normally injects namespace; supply the identical value to standalone aapt.
  namespace=re.search(r"namespace ['\"]([^'\"]+)",(root/'build.gradle').read_text()).group(1)

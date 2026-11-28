@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: joystick-games/catalog-registry.json
+          sparse-checkout: reference/joystick-games/catalog-registry.json
           sparse-checkout-cone-mode: false
       - id: plan
         env:
@@ -31,7 +31,7 @@ jobs:
           import json,os,re
           from pathlib import Path
           requested=json.loads(os.environ['GAMES'])
-          registry=json.loads(Path('joystick-games/catalog-registry.json').read_text())['games']
+          registry=json.loads(Path('reference/joystick-games/catalog-registry.json').read_text())['games']
           assert isinstance(requested,list) and 1<=len(requested)<=9 and len(set(requested))==len(requested)
           assert all(isinstance(g,str) and re.fullmatch('[a-z0-9-]+',g) and g in registry for g in requested)
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:out.write('games='+json.dumps(requested,separators=(',',':'))+'\n')
@@ -71,33 +71,33 @@ jobs:
         env:
           GAME: ${{ matrix.game }}
         run: |
-          python -B joystick-games/shared/windows/tests/display.test.py *> "$env:RUNNER_TEMP/display-tests.log"
+          python -B reference/joystick-games/shared/windows/tests/display.test.py *> "$env:RUNNER_TEMP/display-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B joystick-games/shared/windows/tests/observation.test.py *> "$env:RUNNER_TEMP/observation-tests.log"
+          python -B reference/joystick-games/shared/windows/tests/observation.test.py *> "$env:RUNNER_TEMP/observation-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B joystick-games/shared/windows/tests/window-lifecycle.test.py *> "$env:RUNNER_TEMP/window-lifecycle-tests.log"
+          python -B reference/joystick-games/shared/windows/tests/window-lifecycle.test.py *> "$env:RUNNER_TEMP/window-lifecycle-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B joystick-games/shared/windows/tests/assets.test.py *> "$env:RUNNER_TEMP/assets-tests.log"
+          python -B reference/joystick-games/shared/windows/tests/assets.test.py *> "$env:RUNNER_TEMP/assets-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B joystick-games/shared/windows/tests/source-scope.test.py *> "$env:RUNNER_TEMP/source-scope-tests.log"
+          python -B reference/joystick-games/shared/windows/tests/source-scope.test.py *> "$env:RUNNER_TEMP/source-scope-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B joystick-games/shared/windows/tests/source-inputs.test.py *> "$env:RUNNER_TEMP/source-inputs-tests.log"
+          python -B reference/joystick-games/shared/windows/tests/source-inputs.test.py *> "$env:RUNNER_TEMP/source-inputs-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B joystick-games/shared/windows/tests/installer.test.py *> "$env:RUNNER_TEMP/installer-tests.log"
+          python -B reference/joystick-games/shared/windows/tests/installer.test.py *> "$env:RUNNER_TEMP/installer-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --test joystick-games/shared/windows/tests/web-bridge.test.mjs *> "$env:RUNNER_TEMP/web-bridge-tests.log"
+          node --test reference/joystick-games/shared/windows/tests/web-bridge.test.mjs *> "$env:RUNNER_TEMP/web-bridge-tests.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python joystick-games/tools/windows-build.py --game $env:GAME --output "$env:RUNNER_TEMP/packages" --dependencies "$env:RUNNER_TEMP/windows-dependencies" *> "$env:RUNNER_TEMP/build.log"
+          python reference/joystick-games/tools/windows-build.py --game $env:GAME --output "$env:RUNNER_TEMP/packages" --dependencies "$env:RUNNER_TEMP/windows-dependencies" *> "$env:RUNNER_TEMP/build.log"
           exit $LASTEXITCODE
       - name: Verify portable archive and actual installed files
         shell: pwsh
         run: |
-          python joystick-games/tools/windows-packages.py --source "$env:RUNNER_TEMP/packages" --output "$env:RUNNER_TEMP/install-verification" *> "$env:RUNNER_TEMP/install.log"
+          python reference/joystick-games/tools/windows-packages.py --source "$env:RUNNER_TEMP/packages" --output "$env:RUNNER_TEMP/install-verification" *> "$env:RUNNER_TEMP/install.log"
           exit $LASTEXITCODE
       - name: Verify actual document-start storage and query navigation
         shell: pwsh
         run: |
-          python -B joystick-games/shared/windows/tests/navigation-storage.test.py --app "$env:RUNNER_TEMP/install-verification/installed" --output "$env:RUNNER_TEMP/runtime-bootstrap" *> "$env:RUNNER_TEMP/runtime-bootstrap.log"
+          python -B reference/joystick-games/shared/windows/tests/navigation-storage.test.py --app "$env:RUNNER_TEMP/install-verification/installed" --output "$env:RUNNER_TEMP/runtime-bootstrap" *> "$env:RUNNER_TEMP/runtime-bootstrap.log"
           exit $LASTEXITCODE
       - name: Actual original SDK gameplay normal and occupied port
         shell: pwsh
@@ -105,9 +105,9 @@ jobs:
           GAME: ${{ matrix.game }}
         run: |
           $failed = 0
-          python joystick-games/tools/windows-verify.py --game $env:GAME --app "$env:RUNNER_TEMP/install-verification/installed" --output "$env:RUNNER_TEMP/runtime-normal" *> "$env:RUNNER_TEMP/runtime-normal.log"
+          python reference/joystick-games/tools/windows-verify.py --game $env:GAME --app "$env:RUNNER_TEMP/install-verification/installed" --output "$env:RUNNER_TEMP/runtime-normal" *> "$env:RUNNER_TEMP/runtime-normal.log"
           if ($LASTEXITCODE -ne 0) { $failed = 1 }
-          python joystick-games/tools/windows-verify.py --game $env:GAME --app "$env:RUNNER_TEMP/install-verification/installed" --output "$env:RUNNER_TEMP/runtime-occupied" --occupy-default-port *> "$env:RUNNER_TEMP/runtime-occupied.log"
+          python reference/joystick-games/tools/windows-verify.py --game $env:GAME --app "$env:RUNNER_TEMP/install-verification/installed" --output "$env:RUNNER_TEMP/runtime-occupied" --occupy-default-port *> "$env:RUNNER_TEMP/runtime-occupied.log"
           if ($LASTEXITCODE -ne 0) { $failed = 1 }
           exit $failed
       - name: Collect original reports and package evidence
@@ -117,7 +117,7 @@ jobs:
           GAME: ${{ matrix.game }}
           JOB_STATUS: ${{ job.status }}
         run: |
-          python joystick-games/tools/windows-evidence.py
+          python reference/joystick-games/tools/windows-evidence.py
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
@@ -158,5 +158,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REQUESTED_GAMES: ${{ needs.plan.outputs.games }}
         run: |
-          python3 joystick-games/shared/windows/tests/export.test.py
-          python3 joystick-games/tools/windows-export.py --directory "$RUNNER_TEMP/export"
+          python3 reference/joystick-games/shared/windows/tests/export.test.py
+          python3 reference/joystick-games/tools/windows-export.py --directory "$RUNNER_TEMP/export"

@@ -37,7 +37,7 @@ def build(output, cache):
             name = game['url'].rsplit('/', 1)[-1]
             if not re.fullmatch(r'[a-z0-9-]+', ident) or not re.fullmatch(r'[a-zA-Z0-9_.-]+\.apk', name):
                 raise ValueError(f'Invalid game file: {ident}/{name}')
-            url = f'https://github.com/ecojust/pureTV/raw/{rev}/joystick-games/{ident}/{name}'
+            url = f'https://github.com/ecojust/pureTV/raw/{rev}/reference/joystick-games/{ident}/{name}'
             apk = fetch_game({**game, 'url': url}, cache)
             staged = sources / ident / name
             staged.parent.mkdir(parents=True)

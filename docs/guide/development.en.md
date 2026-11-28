@@ -8,7 +8,7 @@
 | --- | --- |
 | [desktop/](../../desktop/README.md) | The desktop TV manager, including its interface, ADB operations and Tauri host. |
 | [resource/](../../resource/README.md) | Source, APKs and manifests for published TV launchers and applications. |
-| [joystick-games/](../../joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
+| [reference/joystick-games/](../../reference/joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
 | [puretv-joystick/](../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
 | [reference/](../../reference/README.md) | The [Game Kit host](../../reference/game-kit/README.md), launcher development guide, historical hosted-games app and [third-party APK archive](../../reference/fork/). |
 | [tools/](../../tools/) | Scripts for catalog maintenance, verification and releases. Third-party APK import and verification tools are in [tools/tvapp/](../../tools/tvapp/). |

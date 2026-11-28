@@ -3,6 +3,7 @@
 | 目录 | 内容 |
 | --- | --- |
 | [fork/](fork/) | 第三方电视 APK 归档，包含原包、来源和校验记录。 |
+| [joystick-games/](joystick-games/) | 手柄游戏的逐款开发工程、平台安装包及验证记录。 |
 | [game-kit/](game-kit/) | 网页游戏使用的 Android 宿主、手柄运行时、构建与验证工具。 |
 | [hosted-games/](hosted-games/) | 旧版作者托管游戏电视合集的源码、安装包和验收记录。 |
 | [启动器与电视应用开发说明](README-development.md) | 应用资源格式、布局协议及构建说明。 |

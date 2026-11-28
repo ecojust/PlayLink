@@ -63,6 +63,14 @@ def identity(tools, apk):
     return {'packageName': match[1], 'versionCode': int(match[2]), 'version': match[3]}
 
 
+def load_builder():
+    # Import only the builder next to this trusted signer; source data is never imported.
+    spec = importlib.util.spec_from_file_location('trusted_game_kit_build', Path(__file__).with_name('build.py'))
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    return builder
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
@@ -97,13 +105,9 @@ def main():
     raw = git_blob(source, request_commit, prefix + 'unsigned.apk', MAX_BYTES - 1)
     require(len(raw) == request['unsignedBytes'] and digest(raw) == request['unsignedSha256'], 'Unsigned APK differs from request')
     require(b'APK Sig Block 42' not in raw, 'Requested APK has a signing block')
-    game = source / 'joystick-games' / args.slug
-    require(game.resolve().is_relative_to(source) and not game.is_symlink(), 'Game source escapes checkout')
-    # Import only the builder next to this trusted signer; source data is never imported.
-    spec = importlib.util.spec_from_file_location('trusted_game_kit_build', Path(__file__).with_name('build.py'))
-    builder = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(builder)
+    builder = load_builder()
     builder.KIT = builder.source_kit(source)
+    game = builder.source_game(source, args.slug)
     meta = builder.metadata(game)
     require(meta['id'] == args.slug, 'Source game id differs')
     expected = {key: meta[key] for key in ('packageName', 'version', 'versionCode')}
@@ -131,7 +135,7 @@ def main():
         require(not file.is_symlink(), 'Native source must not contain symlinks')
         if file.is_file():
             native_source[file.relative_to(source).as_posix()] = digest(file.read_bytes())
-    native_source.update(builder.launcher_source_hashes(game))
+    native_source.update(builder.launcher_source_hashes(source, game))
     require(native_source, 'Missing native host source')
     validation = {'schema': 1, 'slug': args.slug, 'gameDir': game.relative_to(source).as_posix(), 'sourceSha': args.source_sha, 'requestCommit': request_commit,
                   **expected, 'requestedUnsignedSha256': digest(raw), 'requestedUnsignedBytes': len(raw),

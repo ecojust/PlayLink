@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'puretv-joystick'))
 from joystick_sdk import JoystickClient, KEYS
 import server as receiver
 
-spec = importlib.util.spec_from_file_location('qa_plan', ROOT / 'joystick-games/tools/qa-plan.py')
+spec = importlib.util.spec_from_file_location('qa_plan', ROOT / 'reference/joystick-games/tools/qa-plan.py')
 plans = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(plans)
 
@@ -184,7 +184,7 @@ def main():
     args.add_argument('--chromium', default=shutil.which('chromium'))
     args.add_argument('--width', type=int, choices=(960, 1280), action='append')
     options = args.parse_args()
-    game = ROOT / 'joystick-games' / options.game
+    game = ROOT / 'reference/joystick-games' / options.game
     plan = plans.load_plan(game / 'qa-plan.json')
     hashes = {p.relative_to(game / 'dist').as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
               for p in sorted((game / 'dist').rglob('*')) if p.is_file()}

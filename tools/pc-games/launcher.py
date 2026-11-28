@@ -33,7 +33,7 @@ def matching_file(path, game):
 
 def fetch_game(game, directory):
     # A source checkout or archive already contains the signed game.
-    games = Path(__file__).resolve().parent.parent.parent / 'joystick-games'
+    games = Path(__file__).resolve().parent.parent.parent / 'reference/joystick-games'
     source = games / game['id'] / Path(urlsplit(game['url']).path).name
     if matching_file(source, game):
         return source

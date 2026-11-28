@@ -61,7 +61,7 @@ def verify_artifact(*, source, source_sha, workflow_sha, slug, run_id, artifact,
     require(command(['git', 'rev-parse', 'HEAD'], cwd=source).decode().strip() == source_sha, 'Source checkout mismatch')
     builder.KIT = builder.source_kit(source)
     builder.validate_native_source(builder.KIT)
-    game = builder.checked_directory(source / 'joystick-games' / slug, 'game source')
+    game = builder.source_game(source, slug)
     meta = builder.metadata(game)
     require(meta['id'] == slug, 'Source game id mismatch')
     apk_name = slug + '-' + meta['version'] + '.apk'
@@ -101,7 +101,7 @@ def verify_artifact(*, source, source_sha, workflow_sha, slug, run_id, artifact,
     for file in sorted((builder.KIT / 'android/src/main').rglob('*')):
         if file.is_file():
             native_hashes[file.relative_to(source).as_posix()] = digest(file.read_bytes())
-    native_hashes.update(builder.launcher_source_hashes(game))
+    native_hashes.update(builder.launcher_source_hashes(source, game))
     require(receipt.get('nativeSourceSha256') == native_hashes, 'Receipt native/icon hashes differ from source')
     verified = command([build_tools / 'apksigner', 'verify', '--verbose', '--print-certs', apk]).decode()
     certificates = re.findall(r'Signer #\d+ certificate SHA-256 digest: ([a-fA-F0-9]+)', verified)

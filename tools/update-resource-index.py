@@ -8,7 +8,7 @@ from resource_catalog import catalog_directories, catalog_identity
 from readme_game_gallery import card_link, card_table, game_catalog, game_index
 root=Path(__file__).resolve().parents[1]
 entries=[(catalog_identity(root,folder),json.loads((folder/'resource.json').read_text())) for folder in catalog_directories(root)]
-counts={kind:sum(info['kind']==kind for key,info in entries if not key.startswith('joystick-games/')) for kind in ('launcher','app')}
+counts={kind:sum(info['kind']==kind for key,info in entries if not key.startswith('reference/joystick-games/')) for kind in ('launcher','app')}
 LOCALES={
     'zh':{'launcher':'启动器','media':'应用-影音','game':'应用-游戏','tools':'应用-工具','alt':'{name} 界面'},
     'en':{'launcher':'Launchers','media':'Apps - Media','game':'Apps - Games','tools':'Apps - Tools','alt':'{name} preview'},
@@ -24,7 +24,7 @@ def section(key,info):
     if info['kind']=='launcher':return 'launcher'
     if key in MEDIA_APPS:return 'media'
     if key in TOOL_APPS:return 'tools'
-    if key.startswith('joystick-games/'):return 'game'
+    if key.startswith('reference/joystick-games/'):return 'game'
     raise ValueError(f'{key}: classify the new app before generating the README index')
 
 def ordered_groups():
@@ -50,12 +50,12 @@ def validate_english():
             value=translated[field]
             assert isinstance(value,str) and value.strip(),f'{key}: missing English {field}'
             assert not re.search(r'[\u3400-\u9fff]',value),f'{key}: untranslated English {field}'
-        expected=f'docs/previews/en/{info["kind"]}-{key.split("/",1)[1]}.png'
+        expected=f'docs/previews/en/{info["kind"]}-{Path(key).name}.png'
         assert translated['cover']==expected,f'{key}: use its dedicated English preview'
         assert (root/expected).is_file(),f'{key}: missing English preview {expected}'
 
 def resource_card(key, info, prefix, locale, show_download=False):
-    if key.startswith('joystick-games/'):
+    if key.startswith('reference/joystick-games/'):
         directory = ('' if prefix else '../') + key + '/'
         source = root / key
     else:
@@ -139,7 +139,7 @@ def main():
                 assert page_cards[card['page']] == 1, f'{filename}: expected one image card for {card["page"]}'
         rendered[p] = text
     tv_resources = {key: groups[key] for key in ('launcher', 'media', 'tools')}
-    rendered[root/'resource/README.md'] = ('# 电视 APK 资源目录\n\n启动器位于 `launcher/`，影音和工具应用位于 `apps/`，游戏的源码与签名 APK 位于 [joystick-games/](../joystick-games/)。下表按商城资源分类，点击名称可查看对应软件及其 APK。[浏览首页全部游戏](../README.md#games)\n\n启动器布局自定义使用管理器可识别的 layout.json 接口，当前配套启动器使用 v5 users/system 协议。界面预览与相关许可见各文件夹说明。\n\n'+tables('',tv_resources)+'\n\n开发者请参阅 [开发与协议 README](../reference/README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。'+'\n\n维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。\n')
+    rendered[root/'resource/README.md'] = ('# 电视 APK 资源目录\n\n启动器位于 `launcher/`，影音和工具应用位于 `apps/`，游戏的源码与签名 APK 位于 [reference/joystick-games/](../reference/joystick-games/)。下表按商城资源分类，点击名称可查看对应软件及其 APK。[浏览首页全部游戏](../README.md#games)\n\n启动器布局自定义使用管理器可识别的 layout.json 接口，当前配套启动器使用 v5 users/system 协议。界面预览与相关许可见各文件夹说明。\n\n'+tables('',tv_resources)+'\n\n开发者请参阅 [开发与协议 README](../reference/README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。'+'\n\n维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。\n')
     for path, content in rendered.items():
         path.write_text(content)
 

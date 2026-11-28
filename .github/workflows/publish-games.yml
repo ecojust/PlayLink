@@ -188,7 +188,9 @@ jobs:
           git switch -c "build-assets/published-games-${GITHUB_RUN_ID}"
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add joystick-games README.md README.en.md resource/README.md docs/previews/en
+          game_root=reference/joystick-games
+          if [[ ! -d "$game_root" ]]; then game_root=joystick-games; fi
+          git add "$game_root" README.md README.en.md resource/README.md docs/previews/en
           git commit -m "Publish signed game resources from $SOURCE_SHA"
           git push origin HEAD
           printf 'Published branch: `build-assets/published-games-%s`\n\nSource: `%s`\n' "$GITHUB_RUN_ID" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"

@@ -65,7 +65,7 @@ def write_player_assets(archive, game, directory, target):
 
 def stage(game, output, cache, revision):
     slug = game['id']
-    directory = f'joystick-games/{slug}'
+    directory = f'reference/joystick-games/{slug}'
     prefix = REPOSITORY_RAW + directory + '/'
     if not re.fullmatch(r'[a-z0-9-]+', slug) or not game['url'].startswith(prefix):
         raise ValueError(f'Invalid catalog entry for {slug}')

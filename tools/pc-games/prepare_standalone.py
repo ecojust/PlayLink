@@ -86,7 +86,7 @@ def write_notices(archive, game, page, directory):
     source = {
         "game": slug,
         "game_directory": f"https://github.com/ecojust/pureTV/tree/{revision}/{page}",
-        "source_apk": game["url"],
+        "source_apk": game["url"].replace('/refs/heads/master/', f'/{revision}/', 1),
         "apk_sha256": game["sha256"],
     }
     resource_games = json.loads(tracked_file("tools/resource-order.json"))["game"]
@@ -105,7 +105,7 @@ def prepare(game, page, apk_url, output):
     source = urlsplit(apk_url)
     if not match or source.path.rsplit("/", 1)[-1] != filename:
         raise ValueError(f"{slug}: check game ID and version against the source APK")
-    path = f"joystick-games/{slug}/{filename}"
+    path = f"reference/joystick-games/{slug}/{filename}"
     if source.path != path or game["url"] != REPOSITORY_RAW + path:
         raise ValueError(f"{slug}: desktop and TV catalogs must use the same repository APK")
     data = tracked_file(path)

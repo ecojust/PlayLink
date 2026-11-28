@@ -88,6 +88,15 @@ def source_kit(source):
     return checked_directory(kit, 'source game kit')
 
 
+def source_game(source, slug):
+    # Signing and exports use the directory layout of the pinned source revision.
+    for directory in ('reference/joystick-games', 'joystick-games'):
+        game = source / directory / slug
+        if game.exists() or game.is_symlink():
+            return checked_directory(game, 'game source')
+    return checked_directory(source / 'resource/apps' / slug, 'game source')
+
+
 def validate_native_source(kit):
     native = checked_directory(kit / 'android/src/main', 'native source directory')
     for path in native.rglob('*'):
@@ -116,9 +125,8 @@ def game_icon(game):
     return data
 
 
-def launcher_source_hashes(game):
+def launcher_source_hashes(source, game):
     """Bind the selected picture and crop settings to the game's signing receipt."""
-    source = game.parents[1] if game.parent.name == 'joystick-games' else game.parents[2]
     mappings = ('tools/game-icon-sources.json', 'tools/game-icon-crops.json')
     if not (source / mappings[0]).exists():
         icon = game_icon(game)
@@ -131,8 +139,14 @@ def launcher_source_hashes(game):
 
 def install_launcher_art(game, res, artwork_game=None):
     """Generate launcher resources for shipping games; keep free-standing fixtures usable."""
-    if artwork_game is None and game.parent.name == 'joystick-games':
-        if (game.parents[1] / 'tools/game-icon-sources.json').is_file():
+    if artwork_game is None:
+        if game.parent.parts[-2:] in (('reference', 'joystick-games'), ('resource', 'apps')):
+            source = game.parents[2]
+        elif game.parent.name == 'joystick-games':
+            source = game.parents[1]
+        else:
+            source = None
+        if source is not None and (source / 'tools/game-icon-sources.json').is_file():
             artwork_game = game
     if artwork_game is None:
         icon = game_icon(game)

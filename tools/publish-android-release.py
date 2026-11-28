@@ -33,7 +33,7 @@ def release_scope(tag, scope):
         root = Path(__file__).resolve().parents[1]
         order = json.loads((root / 'tools/resource-order.json').read_text())
         resources = [path for group in ('launcher', 'media', 'tools') for path in order[group]]
-        assert set(resources).isdisjoint(order['game']), 'Game APKs belong under joystick-games'
+        assert set(resources).isdisjoint(order['game']), 'Game APKs belong under reference/joystick-games'
         packages = {json.loads((root / 'resource' / path / 'resource.json').read_text())['packageName']
                     for path in resources}
         assert packages and len(packages) == len(resources), 'Invalid non-game package selection'
@@ -62,7 +62,7 @@ def main():
     parser.add_argument('--validate-only', action='store_true')
     args = parser.parse_args()
     if not args.validate_only and args.scope != 'non-games':
-        parser.error('Publish game APKs in joystick-games/<id>/, or use --validate-only for historical Releases')
+        parser.error('Publish game APKs in reference/joystick-games/<id>/, or use --validate-only for historical Releases')
     assert re.fullmatch(r'[0-9a-f]{40}', args.source_sha), 'Exact source SHA required'
     version, selected = release_scope(args.tag, args.scope)
     root = Path(__file__).resolve().parents[1]
