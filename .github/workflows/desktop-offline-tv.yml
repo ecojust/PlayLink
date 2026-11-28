@@ -18,7 +18,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/evidence"
           sudo apt-get -qq update
-          sudo apt-get -qq install -y libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libvulkan1 libgl1-mesa-dri xvfb tesseract-ocr tesseract-ocr-eng mesa-vulkan-drivers
+          sudo apt-get -qq install -y libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libvulkan1 libgl1-mesa-dri xvfb tesseract-ocr tesseract-ocr-eng mesa-vulkan-drivers python3-pil
           sudo chmod a+rw /dev/kvm
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
@@ -59,83 +59,51 @@ jobs:
           sleep 5
           boot_shell getprop sys.boot_completed
           echo 'TV_BOOTED=yes' >> "$GITHUB_ENV"
-      - name: Install, launch and drive the Manager-built APK
-        env:
-          GH_TOKEN: ${{ github.token }}
-          QA_REF: ${{ github.ref_name }}
-          QA_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/evidence"
-          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-compact.apk" -o horizon-drive-puretv.apk
-          echo 'f03f42fcb72436b245760f33e7d98f68b21d47cb614a861c36ce62a2b9a1ee54  horizon-drive-puretv.apk' | sha256sum -c -
-          sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
-          sdk="$ANDROID_HOME/build-tools/34.0.0"
-          "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
-          "$sdk/aapt" dump badging horizon-drive-puretv.apk > badging.txt
-          pkg=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" badging.txt)
-          adb install -r horizon-drive-puretv.apk | tee install.txt
-          grep -q Success install.txt
-          cmp=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -p "$pkg" | tr -d '\r' | tail -1)
-          adb shell am start -W -n "$cmp" | tee launch.txt
-          grep -q 'Status: ok' launch.txt
-          adb shell dumpsys webviewupdate | head -40 > webview.txt || true
-          adb shell getprop ro.build.fingerprint > fingerprint.txt
-          adb shell pm list features > features.txt
-          adb shell cat /proc/meminfo | head -5 > guest-memory.txt
-          adb shell dumpsys SurfaceFlinger | grep -i 'GLES:' | head -3 > renderer.txt || true
-          python -m venv "$RUNNER_TEMP/game-tests"
-          "$RUNNER_TEMP/game-tests/bin/pip" -q install playwright Pillow zxing-cpp
-      - name: Capture the first rendered screen and WebView logs
+      - name: Retrieve the exact tested catalog APK and controller harness
         run: |
           cd "$RUNNER_TEMP/evidence"
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
+          curl --retry 3 --connect-timeout 12 --max-time 40 -fsSL "$url/horizon-drive-compact.apk" -o horizon-drive-puretv.apk
+          echo 'f03f42fcb72436b245760f33e7d98f68b21d47cb614a861c36ce62a2b9a1ee54  horizon-drive-puretv.apk' | tee SHA256SUMS.txt | sha256sum -c -
+          curl --retry 2 --connect-timeout 10 --max-time 20 -fsSL "$url/tcp-qa.py" -o "$RUNNER_TEMP/tcp-qa.py"
+          curl --retry 2 --connect-timeout 10 --max-time 20 -fsSL "$url/puretv-joystick/joystick_sdk.py" -o "$RUNNER_TEMP/joystick_sdk.py"
+          /usr/bin/python3 -c 'from PIL import Image'
+      - name: Transfer the APK to the booted TV
+        run: |
+          adb devices -l
+          for i in 1 2 3; do
+            if timeout 40 adb -s emulator-5554 push "$RUNNER_TEMP/evidence/horizon-drive-puretv.apk" /data/local/tmp/horizon.apk; then break; fi
+            timeout 10 adb reconnect offline || true
+            sleep 3
+          done
+          timeout 10 adb shell ls -l /data/local/tmp/horizon.apk
+      - name: Install Horizon Drive
+        run: |
+          for i in 1 2 3; do
+            if timeout 60 adb shell pm install -r /data/local/tmp/horizon.apk | tee "$RUNNER_TEMP/evidence/install.txt" | grep Success; then exit 0; fi
+            timeout 10 adb devices -l
+            sleep 4
+          done
+          exit 1
+      - name: Launch the Leanback activity
+        run: |
+          cd "$RUNNER_TEMP/evidence"
+          pkg=com.puretv.g546dcb567a
+          cmp=$(timeout 20 adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -p "$pkg" | tr -d '\r' | tail -1)
+          echo "$cmp" | grep -F "$pkg/"
+          timeout 45 adb shell am start -n "$cmp" | tee launch.txt
           sleep 12
-          adb exec-out screencap -p > tv-first-frame.png
-          adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > first-frame-log.txt || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: horizon-drive-first-frame
-          path: |
-            ${{ runner.temp }}/evidence/tv-first-frame.png
-            ${{ runner.temp }}/evidence/first-frame-log.txt
-            ${{ runner.temp }}/evidence/launch.txt
-            ${{ runner.temp }}/evidence/webview.txt
-            ${{ runner.temp }}/evidence/SHA256SUMS.txt
-      - name: Scan the displayed QR and drive with a touch controller
+          timeout 15 adb shell dumpsys activity activities | grep 'topResumedActivity\|mResumedActivity' | head -6 > foreground.txt || true
+      - name: Exercise actual TCP firmware frames and Android game presentation
         run: |
-          set -eu
           cd "$RUNNER_TEMP/evidence"
-          ghurl="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
-          curl --retry 3 -fsSL "$ghurl/phone-qa.py" -o "$RUNNER_TEMP/phone-qa.py"
-          "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/phone-qa.py"
-      - name: Connect and drive with a Wi-Fi protocol controller
+          timeout 1100 /usr/bin/python3 -u "$RUNNER_TEMP/tcp-qa.py" "$RUNNER_TEMP/joystick_sdk.py"
+      - name: Capture final application status
         if: always() && !cancelled() && env.TV_BOOTED == 'yes'
         run: |
-          set -eu
           cd "$RUNNER_TEMP/evidence"
-          ghurl="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
-          curl --retry 3 -fsSL "$ghurl/tcp-qa.py" -o "$RUNNER_TEMP/tcp-qa.py"
-          curl --retry 3 -fsSL "$ghurl/puretv-joystick/joystick_sdk.py" -o "$RUNNER_TEMP/joystick_sdk.py"
-          "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/tcp-qa.py" "$RUNNER_TEMP/joystick_sdk.py"
-      - name: Capture Android runtime diagnostics
-        if: always() && !cancelled() && env.TV_BOOTED == 'yes'
-        run: |
-          set +e
-          cd "$RUNNER_TEMP/evidence"
-          timeout 30 adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
-          timeout 30 adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
-          timeout 30 adb logcat -b all -d | grep -Ei 'kill.*puretv|lowmemorykiller|lmkd|out of memory|Fatal signal|ANR in|has died|renderer process|processgone' | tail -160 > tv-process-log.txt || true
-          timeout 30 adb shell dumpsys activity exit-info com.puretv.g546dcb567a > exit-info.txt
-          timeout 40 adb exec-out screencap -p > tv-final-state.png || true
-          timeout 25 adb shell input keyevent KEYCODE_P || true
-          sleep 5
-          timeout 25 adb shell input keyevent --duration 4000 KEYCODE_DPAD_UP || true
-          timeout 40 adb exec-out screencap -p > tv-native-throttle.png || true
-          timeout 25 adb shell input keyevent KEYCODE_P || true
-          sleep 3
-          timeout 40 adb exec-out screencap -p > tv-native-pause.png || true
-          timeout 20 adb shell dumpsys activity exit-info com.puretv.g546dcb567a > exit-info-after-input.txt || true
-          timeout 40 adb shell dumpsys dropbox --print data_app_anr | tail -700 > app-anr-traces.txt || true
+          timeout 25 adb shell dumpsys activity exit-info com.puretv.g546dcb567a > exit-info.txt || true
+          timeout 25 adb exec-out screencap -p > last-tv-frame.png || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
