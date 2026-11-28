@@ -1,0 +1,5 @@
+{
+  "test": "official Python SDK over ADB-forwarded TCP to the stock game host",
+  "physicalPad": false,
+  "acknowledgements": []
+}

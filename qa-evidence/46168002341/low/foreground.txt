@@ -1,0 +1,1 @@
+      topResumedActivity=ActivityRecord{105019120 u0 com.google.android.tvlauncher/.MainActivity t5}
