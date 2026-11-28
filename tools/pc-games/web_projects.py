@@ -16,7 +16,8 @@ def web_projects(web=WEB):
         if config['id'] != manifest.parent.name:
             raise ValueError(f'Game ID must match the project directory: {manifest}')
         project = {'id': config['id'], 'zh': config['name'], 'en': config['nameEn'],
-                   'category': config['category']}
+                   'category': config['category'],
+                   'playUrl': f"https://ecojust.github.io/pureTV/games/{config['id']}/tv.html"}
         if config.get('upstream'):
             project['upstream'] = config['upstream']
         projects.append(project)

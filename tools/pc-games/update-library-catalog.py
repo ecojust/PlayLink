@@ -46,8 +46,9 @@ def build(root):
             ident = game['id']
             entry = {key: game[key] for key in ('id', 'zh', 'en')}
             entry['category'] = category
-            if 'upstream' in game:
-                entry['upstream'] = game['upstream']
+            for key in ('upstream', 'playUrl'):
+                if key in game:
+                    entry[key] = game[key]
             files = list((root / 'web' / ident).rglob('*'))
             if not (root / 'web' / ident / 'tv.html').is_file():
                 raise ValueError(f'Missing desktop entry: {ident}')
