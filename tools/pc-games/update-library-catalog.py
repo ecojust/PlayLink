@@ -26,44 +26,34 @@ def build(root):
     catalog = {game['id']: game for game in read_json(TOOLS / 'catalog.json')}
     # These games use their original signed APK for TV deployment.
     prebuilt_apks = set(read_json(TOOLS / 'online-only.json'))
-    hosted = read_json(TOOLS / 'hosted-games.json')
     shared = [receipt(root, path) for path in sorted((root / 'web').iterdir()) if path.is_file() and path.name != 'catalog.json']
     groups = []
     games = []
     for section in read_json(TOOLS.parent / 'readme-app-games.json'):
         category = section['id']
         groups.append({key: section[key] for key in ('id', 'zh', 'en')})
-        entries = []
         for ref in section['games']:
             path = ref.get('resource') or ref.get('page')
-            if path:
-                game = catalog.get(Path(path).name)
-                if game:
-                    entries.append(game)
-        entries.extend(game for game in hosted if game['category'] == category)
-        for game in entries:
+            game = catalog.get(Path(path).name) if path else None
+            if not game:
+                continue
             ident = game['id']
             entry = {key: game[key] for key in ('id', 'zh', 'en')}
             entry['category'] = category
             files = list((root / 'web' / ident).rglob('*'))
-            if ident in catalog:
-                if not (root / 'web' / ident / 'tv.html').is_file():
-                    raise ValueError(f'Missing desktop entry: {ident}')
-                entry['kind'] = 'online' if ident in prebuilt_apks else 'project'
-                if entry['kind'] == 'online':
-                    entry['apk'] = {'fileName': game['url'].rsplit('/', 1)[1],
-                                    'bytes': game['bytes'], 'sha256': game['sha256']}
-                elif not (root / 'web' / ident / 'android-entry.html').is_file():
-                    raise ValueError(f'Missing Android entry: {ident}')
-            else:
-                entry['kind'] = 'hosted'
-                entry['controls'] = game['controls']
-            cover = 'thumb.webp' if entry['kind'] == 'hosted' else 'thumb.png'
-            if not (root / 'web' / ident / cover).is_file():
+            if not (root / 'web' / ident / 'tv.html').is_file():
+                raise ValueError(f'Missing desktop entry: {ident}')
+            entry['kind'] = 'online' if ident in prebuilt_apks else 'project'
+            if entry['kind'] == 'online':
+                entry['apk'] = {'fileName': game['url'].rsplit('/', 1)[1],
+                                'bytes': game['bytes'], 'sha256': game['sha256']}
+            elif not (root / 'web' / ident / 'android-entry.html').is_file():
+                raise ValueError(f'Missing Android entry: {ident}')
+            if not (root / 'web' / ident / 'thumb.png').is_file():
                 raise ValueError(f'Missing cover: {ident}')
             entry['files'] = [receipt(root, path) for path in sorted(files) if path.is_file()]
             games.append(entry)
-    if sorted(game['id'] for game in games) != sorted([*catalog, *(game['id'] for game in hosted)]):
+    if sorted(game['id'] for game in games) != sorted(catalog):
         raise ValueError('Every game must appear in exactly one category')
     expected = {path.relative_to(root).as_posix() for path in (root / 'web').rglob('*')
                 if path.is_file() and path != root / 'web' / 'catalog.json'}
