@@ -213,7 +213,13 @@ try {
     await card.waitFor({state:'detached'});
     assert.match(await p.locator('.web-game-tools').innerText(), /游戏数量 · 0/);
   }, withoutAdb());
-  await check('game cards open on click, show a successful download on the cover and retain the badge after refresh', async p => {
+  function emitGameProgress(p, stage, downloaded, total, requestIndex=0) {
+    return p.evaluate(({stage, downloaded, total, requestIndex}) => {
+      const request = window.__pendingOperations.filter(op => op.action === 'local_game_base')[requestIndex];
+      request.progress({stage, downloaded, total});
+    }, {stage, downloaded, total, requestIndex});
+  }
+  await check('game cards show download progress, recover after failure and reuse the downloaded package', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');
     const play = p.locator('[data-play-game="tetris"]');
@@ -224,15 +230,33 @@ try {
     await p.evaluate(() => window.__holdNextOperation('local_game_base'));
     await play.click();
     await p.waitForFunction(() => window.__pendingOperations.some(op => op.action === 'local_game_base'));
+    const progress = dialog.locator('[data-game-download-progress]');
+    const meter = progress.locator('progress');
+    const mib = 1024 * 1024;
+    for (const received of [mib, 3 * mib]) {
+      await emitGameProgress(p, 'downloading', received, 4 * mib);
+      await progress.waitFor();
+      assert.deepEqual(await meter.evaluate(el => [el.value, el.max]), [received, 4 * mib]);
+      assert.match(await progress.innerText(), new RegExp((received / (4 * mib) * 100) + '%'));
+      assert.match(await progress.innerText(), /MiB/);
+    }
     assert.equal(await badge.count(), 0);
     await release(p, 'local_game_base', {error:'测试网络中断'});
     await dialog.getByText('测试网络中断', {exact:false}).waitFor();
+    assert.ok(await progress.isHidden());
     assert.equal(await dialog.locator('iframe').getAttribute('src'), null);
     await dialog.locator('[data-close-game]').click();
     assert.equal(await badge.count(), 0);
 
+    await p.evaluate(() => window.__holdNextOperation('local_game_base'));
     await play.press('Enter');
+    await p.waitForFunction(() => window.__pendingOperations.length === 1);
+    await emitGameProgress(p, 'downloading', 4 * mib, 4 * mib);
+    await progress.waitFor();
+    assert.match(await progress.innerText(), /100%/);
+    await release(p, 'local_game_base');
     await dialog.locator('iframe[src]').waitFor();
+    assert.ok(await progress.isHidden());
     await dialog.locator('[data-close-game]').click();
     assert.equal(await badge.innerText(), '已下载');
     assert.equal(await p.locator('[data-downloaded-game]').count(), 1);
@@ -247,12 +271,40 @@ try {
     assert.equal(await badge.innerText(), '已下载');
     await play.scrollIntoViewIfNeeded();
     const refreshed = await badge.boundingBox();
+    await p.evaluate(() => window.__holdNextOperation('local_game_base'));
     await p.mouse.click(refreshed.x + refreshed.width / 2, refreshed.y + refreshed.height / 2);
+    await p.waitForFunction(() => window.__pendingOperations.length === 1);
+    await emitGameProgress(p, 'verifying', 0, 4 * mib);
+    assert.ok(await progress.isHidden());
+    assert.match(await dialog.locator('[data-frame-status]').innerText(), /校验/);
+    await release(p, 'local_game_base');
     await dialog.locator('iframe[src]').waitFor();
     assert.equal(await dialog.locator('iframe').getAttribute('src'), gamePage + '?lang=zh');
     assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests.filter(r => r.command !== 'game_library_catalog')),
       Array.from({length:3}, () => ({command:'local_game_base', gameId:'tetris'})));
     assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
+  }, withoutAdb());
+  await check('game download progress from a closed player cannot overwrite a new session', async p => {
+    const dialog = p.locator('dialog.game-player[open]');
+    const meter = dialog.locator('[data-game-download-progress] progress');
+    await nav(p, 'games');
+    for (const [index, id] of ['tetris', 'jewel'].entries()) {
+      await p.evaluate(() => window.__holdNextOperation('local_game_base'));
+      await p.locator(`[data-play-game="${id}"]`).click();
+      await p.waitForFunction(n => window.__pendingOperations.length === n, index + 1);
+      await emitGameProgress(p, 'downloading', 10, 50, index);
+      assert.equal(await meter.evaluate(el => el.value), 10);
+      if (id === 'tetris') await dialog.locator('[data-close-game]').click();
+    }
+    await emitGameProgress(p, 'downloading', 40, 50, 0);
+    await release(p, 'local_game_base', {error:'前一款游戏的连接已断开'});
+    assert.equal(await meter.evaluate(el => el.value), 10);
+    assert.doesNotMatch(await dialog.innerText(), /前一款游戏的连接已断开/);
+    assert.equal(await dialog.locator('iframe').getAttribute('src'), null);
+    await emitGameProgress(p, 'downloading', 25, 50);
+    assert.equal(await meter.evaluate(el => el.value), 25);
+    await release(p, 'local_game_base', {error:'游戏连接中断'});
+    await dialog.locator('[data-frame-status]').getByText(/游戏连接中断/).waitFor();
   }, withoutAdb());
   await check('games show the actual controller port when discovery is unavailable', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));

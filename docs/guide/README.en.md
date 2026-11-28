@@ -52,11 +52,11 @@ The TV store and the desktop manager read the same Media, Games and Launchers di
 
 These instructions describe builds from source after 0.9.0. The published 0.9.0 installers still open remote pages for eight titles.
 
-Open **Games → Online games** and select a playable cover. On first launch, the manager downloads the game files from `apps.b14f.com/game-library/web/`, verifies them and starts the game from your computer. When **Downloaded** appears in the lower-right corner of the cover, you can open the game again offline. Playing on the computer needs no TV connection.
+Open **Games → Online games** and select a playable cover. On first launch, the manager downloads the game files from `apps.b14f.com/game-library/web/`, verifies them and starts the game from your computer. During download, the player shows the percentage, the amount received and the total needed for this download. If interrupted, the next attempt reuses complete, verified files. When **Downloaded** appears in the lower-right corner of the cover, you can open the game again offline. Playing on the computer needs no TV connection.
 
 To play your own web game, open **Games → Local games**, add the folder containing its `index.html`, and select the new card. The game can read pureTV controller input over WebSocket. Copy the MCP configuration from the same tab to send test button presses and inspect the session from your development tool. [Controller protocol and MCP tools](../../desktop/docs/mcp.md)
 
-Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files. The game library currently supplies only covers for the six author-hosted titles below. Their cards show that desktop play is unavailable. You can still play them on the project’s web game site or choose **Deploy to TV** on a card.
+Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files. The original web player opens the authors’ sites for the six titles below. Those sites serve the game code and assets. The pureTV packaging script copies only the covers, so their cards show “No downloadable game package yet.” You can still play them on the project’s web game site or choose **Deploy to TV** on a card.
 
 | Category | Games |
 | --- | --- |

@@ -1886,8 +1886,10 @@ select { box-sizing:border-box; height:38px; min-height:38px; line-height:normal
 .web-game-actions { margin:0 10px 10px; }
 .web-game-actions button { width:100%; padding:5px 8px; font-size:13px; }
 .game-apk-dialog [hidden] { display:none; }
-.game-apk-progress { display:flex; align-items:center; gap:10px; font-size:13px; }
-.game-apk-progress progress { flex:1; min-width:0; accent-color:var(--green); }
+.game-download-progress[hidden] { display:none; }
+.game-player [data-game-download-progress] { width:min(95%,32rem); align-self:center; margin:12px 0; }
+.game-download-progress { display:flex; align-items:center; gap:10px; font-size:13px; }
+.game-download-progress progress { flex:1; min-width:0; accent-color:var(--green); }
 .game-apk-dialog [data-apk-status] { overflow-wrap:anywhere; }
 .game-apk-dialog .error { color:var(--danger); }
 .game-deployment-steps { display:flex; flex-wrap:wrap; gap:8px 18px; list-style:none; margin:12px 0; padding:0; }

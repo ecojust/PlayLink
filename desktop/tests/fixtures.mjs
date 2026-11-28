@@ -102,11 +102,11 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
       if(index<0)throw new Error('No held operation: '+action);
       window.__pendingOperations.splice(index,1)[0].resolve(outcome);
     };
-    const holdOperation=async action=>{
+    const holdOperation=async (action, progress)=>{
       const once=heldOnce.delete(action);if(!once&&!options.holdActions?.includes(action))return {};
       const modal=document.querySelector('dialog.operation-feedback[open]');
       const feedback={phase:modal?.dataset.phase,modal:!!modal?.matches(':modal'),text:modal?.textContent || ''};
-      const outcome=await new Promise(resolve=>window.__pendingOperations.push({action,resolve,feedback}));
+      const outcome=await new Promise(resolve=>window.__pendingOperations.push({action,resolve,feedback,progress}));
       if(outcome.error)throw new Error(outcome.error);
       return outcome;
     };
@@ -194,7 +194,14 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
         }
         if (command === 'download_library_game' || command === 'local_game_base') {
           window.__gameLibraryRequests.push({command, gameId:args.gameId});
-          await holdOperation(command);
+          if (command === 'local_game_base') {
+            let index = 0;
+            const send = message => callbacks.get(args.onProgress.id)({index:index++, message});
+            try { await holdOperation(command, send); }
+            finally { callbacks.get(args.onProgress.id)?.({index, end:true}); }
+          } else {
+            await holdOperation(command);
+          }
           const entry = window.__gameCatalog.games.find(game => game.id === args.gameId);
           if (!entry?.files.some(file => file.path === `web/${entry.id}/tv.html` && file.bytes > 0)) throw new Error('游戏不可下载');
           entry.downloaded = true;

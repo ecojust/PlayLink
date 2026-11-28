@@ -52,7 +52,9 @@ export async function checkGameDeployment(check, snapshot, withoutAdb) {
     await page.evaluate(()=>window.__gameBuildProgress());
     assert.deepEqual(await dialog(page).locator('[data-deploy-step]').evaluateAll(steps=>steps.map(s=>s.dataset.state)),['active','pending','pending']);
     assert.equal(await dialog(page).locator('[data-apk-status]').innerText(),'正在下载游戏资源…');
-    assert.equal(await dialog(page).locator('progress').isVisible(),true);
+    const meter = dialog(page).getByRole('progressbar', {name:'下载进度'});
+    assert.deepEqual(await meter.evaluate(element => [element.value, element.max]), [10,20]);
+    assert.match(await dialog(page).locator('[data-apk-progress]').innerText(), /50%/);
     assert.match(await dialog(page).locator('[data-deployment-device]').innerText(),/当前用户 0/);
     await page.evaluate(()=>window.__resumeGameBuild());
     await page.waitForFunction(()=>window.__pendingOperations.some(op=>op.action==='install'));

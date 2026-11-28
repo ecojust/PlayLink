@@ -3,7 +3,6 @@ use std::collections::HashMap;
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex, RwLock};
 use tauri::Manager;
 use tiny_http::{Header, Method, Request, Response, Server};
@@ -41,13 +40,16 @@ struct GameServer {
 pub async fn local_game_base(
     game_id: String,
     app: tauri::AppHandle,
+    webview: tauri::Webview,
+    on_progress: Option<tauri::ipc::JavaScriptChannelId>,
     player: tauri::State<'_, Player>,
 ) -> Result<String, String> {
     let directory = app.path().app_data_dir().map_err(|e| e.to_string())?;
     let preference = directory.join("game-player-port");
     let id = game_id.clone();
+    let channel = on_progress.map(|channel| channel.channel_on(webview));
     let root = tauri::async_runtime::spawn_blocking(move || {
-        crate::offline_game_library::ensure(&directory, &id, &AtomicBool::new(false))
+        crate::offline_game_library::ensure(&directory, &id, channel)
     })
     .await
     .map_err(|e| e.to_string())??;
