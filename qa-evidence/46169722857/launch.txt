@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.puretv.g546dcb567a/com.ecojust.gamekit.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.puretv.g546dcb567a/com.ecojust.gamekit.MainActivity
+TotalTime: 830
+WaitTime: 846
+Complete

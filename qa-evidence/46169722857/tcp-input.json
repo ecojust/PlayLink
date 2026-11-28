@@ -1,0 +1,29 @@
+{
+  "test": "official Python SDK over ADB-forwarded TCP to the stock game host",
+  "physicalPad": false,
+  "tcp-00-paused": {
+    "paused": true,
+    "speed": null,
+    "identity": false,
+    "hud": false
+  },
+  "tcp-01-joined": {
+    "paused": true,
+    "speed": 60,
+    "identity": true,
+    "hud": true
+  },
+  "acknowledgements": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ]
+}

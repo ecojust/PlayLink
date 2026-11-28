@@ -1,0 +1,77 @@
+{
+  "qrDecodedFromTv": true,
+  "phoneClient": "Chromium mobile touch emulation",
+  "game": "Horizon Drive",
+  "protocol": "HTTP/WebSocket via adb forward",
+  "touchStatesStartXYButtonY": [
+    [
+      false,
+      0,
+      0,
+      false
+    ],
+    [
+      true,
+      0,
+      0,
+      false
+    ],
+    [
+      false,
+      0,
+      0,
+      false
+    ],
+    [
+      false,
+      0,
+      -0.914,
+      false
+    ],
+    [
+      false,
+      0,
+      0,
+      false
+    ],
+    [
+      false,
+      0.686,
+      -0.657,
+      false
+    ],
+    [
+      false,
+      0,
+      0,
+      false
+    ],
+    [
+      false,
+      0,
+      0,
+      true
+    ],
+    [
+      false,
+      0,
+      0,
+      false
+    ],
+    [
+      true,
+      0,
+      0,
+      false
+    ],
+    [
+      false,
+      0,
+      0,
+      false
+    ]
+  ],
+  "resumeAndPauseObserved": true,
+  "physicalTvTested": false,
+  "physicalPhoneTested": false
+}

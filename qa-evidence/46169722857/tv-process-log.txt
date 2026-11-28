@@ -1,0 +1,25 @@
+11-28 17:20:01.591   197   197 I lowmemorykiller: lmkd data connection established
+11-28 17:20:01.591   629   666 I ActivityManager: Connection with lmkd established
+11-28 17:20:06.734   629   954 I ActivityManager: Process WebViewLoader-x86_64 (pid 1007) has died: psvc PER 
+11-28 17:20:07.752   197   197 I lowmemorykiller: lmkd data connection established
+11-28 17:20:07.753   197   197 E lmkd    : memevent failed to attach bpf program to android_vendor_lmk/android_trigger_vendor_lmk_kill tracepoint: No such file or directory
+11-28 17:20:07.753   197   197 I lowmemorykiller: Failed to register android_vendor_kill memevents
+11-28 17:20:07.753   197   197 E lmkd    : memevent failed to attach bpf program to kmem/mm_calculate_totalreserve_pages tracepoint: No such file or directory
+11-28 17:20:07.753   197   197 I lowmemorykiller: update_zoneinfo memevents are not supported
+11-28 17:20:07.753   197   197 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection
+11-28 17:20:07.753   197   197 I lowmemorykiller: lmkd data connection dropped
+11-28 17:20:07.753   197   197 I lowmemorykiller: closing lmkd data connection
+11-28 17:20:37.241   197   197 I lowmemorykiller: lmkd data connection established
+11-28 17:20:37.269   197   197 I lowmemorykiller: Wakeup counter is reset from 22 to 0
+11-28 17:20:37.269   197   197 I lowmemorykiller: Using psi monitors for memory pressure detection
+11-28 17:20:37.269   197   197 I lowmemorykiller: Properties reinitilized
+11-28 17:20:37.270  3037  3037 I lowmemorykiller: lmkd updated properties successfully
+11-28 17:20:37.270   197   197 I lowmemorykiller: lmkd data connection dropped
+11-28 17:20:37.270   197   197 I lowmemorykiller: closing lmkd data connection
+11-28 17:20:43.397   197   197 I lowmemorykiller: lmkd data connection established
+11-28 17:20:43.425   197   197 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+11-28 17:20:43.425   197   197 I lowmemorykiller: Using psi monitors for memory pressure detection
+11-28 17:20:43.425   197   197 I lowmemorykiller: Properties reinitilized
+11-28 17:20:43.425  3171  3171 I lowmemorykiller: lmkd updated properties successfully
+11-28 17:20:43.425   197   197 I lowmemorykiller: lmkd data connection dropped
+11-28 17:20:43.425   197   197 I lowmemorykiller: closing lmkd data connection
