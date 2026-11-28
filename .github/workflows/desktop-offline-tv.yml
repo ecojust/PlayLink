@@ -28,10 +28,19 @@ jobs:
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64' >/dev/null
           echo no | "$sdk/avdmanager" create avd -n horizon -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
-          echo 'vm.heapSize=768' >> "$ANDROID_AVD_HOME/horizon.avd/config.ini"
+          avd="$ANDROID_AVD_HOME/horizon.avd/config.ini"
+          sed -i '/^hw.lcd.width=/d;/^hw.lcd.height=/d;/^hw.lcd.density=/d;/^skin.name=/d;/^skin.path=/d' "$avd"
+          cat >> "$avd" <<'AVD'
+          vm.heapSize=512
+          hw.lcd.width=768
+          hw.lcd.height=432
+          hw.lcd.density=160
+          skin.name=768x432
+          skin.path=_no_skin
+          AVD
           free -h
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
-          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 4 -gpu swiftshader >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           for i in {1..100}; do
             if ! kill -0 "$pid"; then tail -70 "$RUNNER_TEMP/emulator.log"; exit 1; fi
@@ -40,7 +49,7 @@ jobs:
             sleep 3
           done
           adb shell pm list features | grep android.software.leanback
-          adb shell wm size 960x540
+          adb shell wm size 768x432
           adb shell wm density 160
           adb shell input keyevent KEYCODE_WAKEUP
           adb shell wm dismiss-keyguard
@@ -53,8 +62,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/evidence"
-          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-low.apk" -o horizon-drive-puretv.apk
-          echo 'ea5b1b53c222863c89c3623b2a3ddd69ecd5240317975ccc749878054c92b16d  horizon-drive-puretv.apk' | sha256sum -c -
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-compact.apk" -o horizon-drive-puretv.apk
+          echo 'f03f42fcb72436b245760f33e7d98f68b21d47cb614a861c36ce62a2b9a1ee54  horizon-drive-puretv.apk' | sha256sum -c -
           sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
           sdk="$ANDROID_HOME/build-tools/34.0.0"
           "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
@@ -106,19 +115,22 @@ jobs:
       - name: Capture Android runtime diagnostics
         if: always() && !cancelled()
         run: |
+          set +e
           cd "$RUNNER_TEMP/evidence"
-          adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
-          adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
-          adb logcat -b all -d | grep -Ei 'kill.*puretv|lowmemorykiller|lmkd|out of memory|Fatal signal|ANR in|has died|renderer process|processgone' | tail -160 > tv-process-log.txt || true
-          adb shell dumpsys activity exit-info com.puretv.g546dcb567a > exit-info.txt
-          adb exec-out screencap -p > tv-final-state.png
-          adb shell input gamepad keyevent KEYCODE_BUTTON_START
+          timeout 30 adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
+          timeout 30 adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
+          timeout 30 adb logcat -b all -d | grep -Ei 'kill.*puretv|lowmemorykiller|lmkd|out of memory|Fatal signal|ANR in|has died|renderer process|processgone' | tail -160 > tv-process-log.txt || true
+          timeout 30 adb shell dumpsys activity exit-info com.puretv.g546dcb567a > exit-info.txt
+          timeout 40 adb exec-out screencap -p > tv-final-state.png || true
+          timeout 25 adb shell input keyevent KEYCODE_P || true
           sleep 5
-          adb shell input gamepad keyevent --duration 5000 KEYCODE_DPAD_UP || adb shell input gamepad keyevent --longpress KEYCODE_DPAD_UP
-          adb exec-out screencap -p > tv-native-throttle.png
-          adb shell input gamepad keyevent KEYCODE_BUTTON_START
+          timeout 25 adb shell input keyevent --duration 4000 KEYCODE_DPAD_UP || true
+          timeout 40 adb exec-out screencap -p > tv-native-throttle.png || true
+          timeout 25 adb shell input keyevent KEYCODE_P || true
           sleep 3
-          adb exec-out screencap -p > tv-native-pause.png
+          timeout 40 adb exec-out screencap -p > tv-native-pause.png || true
+          timeout 20 adb shell dumpsys activity exit-info com.puretv.g546dcb567a > exit-info-after-input.txt || true
+          timeout 40 adb shell dumpsys dropbox --print data_app_anr | tail -700 > app-anr-traces.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
