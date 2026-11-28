@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Exercise the built GUI through its stdio MCP proxy using a simulated TV.
+"""Exercise the built GUI's independent game and device stdio MCP services.
 
 Linux CI runs this inside Xvfb. No real TV, network downloads, or user data.
 """
 import argparse
 import ctypes
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -16,9 +17,24 @@ import subprocess
 import tempfile
 import threading
 import time
+from urllib.parse import urlsplit
 import zipfile
 
 SMOKE_LOGO = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path fill="#F4BB48" d="M16 16h32v32H16z"/></svg>'
+
+GAME_TOOLS = {
+    'register_local_game', 'list_local_games', 'open_local_game',
+    'get_gamepad_protocol', 'get_gamepad_state', 'test_gamepad_button',
+}
+DEVICE_TOOLS = {
+    'close_manager', 'get_local_network', 'get_interface_preferences', 'set_interface_preferences',
+    'refresh_system_info', 'get_launcher_covers', 'set_launcher_cover', 'choose_launcher_json',
+    'get_launcher_backgrounds', 'get_launcher_layout', 'apply_launcher_layout', 'reset_launcher_layout',
+    'get_state', 'get_status', 'set_adb_path', 'connect', 'disconnect', 'scan', 'set_enabled',
+    'uninstall', 'restore', 'install', 'get_market_catalog', 'download_market_item',
+    'install_market_item', 'set_home', 'restore_home', 'clear_history', 'cancel', 'platform_tools_info',
+    'install_platform_tools', 'choose_apks', 'choose_adb', 'open_resource',
+}
 
 FAKE_ADB = r'''#!/usr/bin/env python3
 import json, os, sys, time, base64, re
@@ -131,8 +147,8 @@ def seed_market(root):
     return catalog,paths
 
 class Client:
-    def __init__(self, binary, session, env):
-        self.process = subprocess.Popen([str(binary), '--mcp', str(session)], env=env,
+    def __init__(self, binary, flag, session, env):
+        self.process = subprocess.Popen([str(binary), flag, str(session)], env=env,
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.messages = queue.Queue()
         self.saved = {}
@@ -155,6 +171,22 @@ class Client:
             self.saved[value['id']] = value
         return self.saved.pop(request_id)
     def rpc(self, method, params=None): return self.receive(self.send(method,params))
+    def initialize(self, name):
+        init = self.rpc('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {},
+                                      'clientInfo': {'name': 'puretv-smoke', 'version': '1'}})['result']
+        assert init['protocolVersion'] == '2025-06-18' and init['serverInfo']['name'] == name, init
+        assert 'tools' in init['capabilities'], init
+        notification = {'jsonrpc': '2.0', 'method': 'notifications/initialized'}
+        self.process.stdin.write(json.dumps(notification) + '\n')
+        self.process.stdin.flush()
+    def catalog(self, expected):
+        tools = self.rpc('tools/list')['result']['tools']
+        names = [tool['name'] for tool in tools]
+        assert sorted(names) == sorted(expected), names
+        return {tool['name']: tool for tool in tools}
+    def rejects_tool(self, name, arguments):
+        rejected = self.rpc('tools/call', {'name': name, 'arguments': arguments})
+        assert rejected['error'] == {'code': -32602, 'message': 'Unknown tool'}, (name, rejected)
     def call(self, name, arguments=None, failure=False):
         response = self.rpc('tools/call', {'name':name,'arguments':arguments or {}})
         assert 'error' not in response, response
@@ -169,10 +201,33 @@ class Client:
 
 
 
+def verify_session_isolation(binary, env, device_path, game_path):
+    device = json.loads(device_path.read_text())
+    games = json.loads(game_path.read_text())
+    assert device['token'] != games['token'], 'Services share a bearer token'
+    for path, endpoint, other, route, wrong_flag in [
+        (device_path, device, games, '/mcp', '--game-mcp'),
+        (game_path, games, device, '/game-mcp', '--mcp'),
+    ]:
+        url = urlsplit(endpoint['url'])
+        assert (url.scheme, url.hostname, url.path) == ('http', '127.0.0.1', route)
+        assert path.stat().st_mode & 0o077 == 0, path
+        ping = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'ping'})
+        wrong = subprocess.run([str(binary), wrong_flag, str(path)], input=ping+'\n',
+                               env=env, capture_output=True, text=True, timeout=10)
+        assert wrong.returncode != 0 and not wrong.stdout.strip(), (wrong_flag, path)
+        connection = http.client.HTTPConnection(url.hostname, url.port, timeout=5)
+        try:
+            connection.request('POST', route, body=ping, headers={'Authorization': 'Bearer ' + other['token']})
+            assert connection.getresponse().status == 403, route
+        finally:
+            connection.close()
+    print('PASS: scoped session files, stdio flags and HTTP credentials cannot be interchanged', flush=True)
+
+
 def verify_local_game(client, root):
     folder = root / 'Local game 本地'
     folder.mkdir()
-    client.call('register_local_game', {'directory': str(folder)}, failure=True)
     game_html = (Path(__file__).resolve().parents[1] / 'docs/examples/button-race/index.html').read_text()
     # A browser-side observer requests a same-origin asset only after the sample
     # actually advances. This checks rendering in the real management window.
@@ -187,13 +242,7 @@ def verify_local_game(client, root):
     (folder / 'index.html').write_text(game_html.replace('</html>', observer + '</html>'))
     marker = folder / 'first-step.txt'
     marker.write_text('step')
-    game = client.call('register_local_game', {'directory': str(folder), 'title': 'Button race'})
-    assert game['title'] == 'Button race' and Path(game['directory']) == folder
-    assert client.call('list_local_games') == [game]
     assert client.call('get_gamepad_state') == {'active': False}
-    protocol = client.call('get_gamepad_protocol')
-    assert protocol['urlParameter'] == 'puretvSocket' and 'A' in protocol['buttons']
-    client.call('open_local_game', {'id': 'missing'}, failure=True)
 
     # Linux CI runs the WebKit GUI in Xvfb. Observe the fixture file being
     # opened by the built-in HTTP server without exposing another network API.
@@ -202,8 +251,10 @@ def verify_local_game(client, root):
     assert watch >= 0, os.strerror(ctypes.get_errno())
     try:
         assert libc.inotify_add_watch(watch, os.fsencode(marker), 0x20) >= 0, os.strerror(ctypes.get_errno())  # IN_OPEN
+        game = client.call('register_local_game', {'directory': str(folder), 'title': 'Button race'})
         opened = client.call('open_local_game', {'id': game['id']})
         assert opened['requested'] and opened['id'] == game['id']
+        assert game['title'] == 'Button race' and Path(game['directory']) == folder
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
             state = client.call('get_gamepad_state')
@@ -212,6 +263,14 @@ def verify_local_game(client, root):
             time.sleep(.2)
         else:
             raise AssertionError(f'Game did not subscribe to its controller socket: {state}')
+        assert client.call('open_local_game', {'id': game['id']})['alreadyOpen']
+        protocol = client.call('get_gamepad_protocol')
+        assert protocol['urlParameter'] == 'puretvSocket' and 'A' in protocol['buttons']
+        empty = root / 'Empty game'
+        empty.mkdir()
+        client.call('register_local_game', {'directory': str(empty)}, failure=True)
+        client.call('open_local_game', {'id': 'missing'}, failure=True)
+        assert client.call('list_local_games') == [game]
         client.call('test_gamepad_button', {'session': 'expired', 'key': 'A'}, failure=True)
         assert not select.select([watch], [], [], 0)[0], 'Game advanced without a valid press'
         result = client.call('test_gamepad_button', {'session': state['session'], 'key': 'A'})
@@ -222,40 +281,61 @@ def verify_local_game(client, root):
     finally:
         os.close(watch)
     print('PASS: registered local HTML game advanced inside WebKit from a stdio MCP test button via WebSocket', flush=True)
+    return game
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--binary',required=True)
     binary=Path(parser.parse_args().binary).resolve()
     with tempfile.TemporaryDirectory(prefix='puretv-mcp-smoke-') as temp:
-        root=Path(temp);adb=root/'adb';adb.write_text(FAKE_ADB);adb.chmod(0o755)
+        root=Path(temp);adb=root/'adb'
         (root/'tv.json').write_text(json.dumps({'installed':['android','com.android.systemui','com.stock.home','com.ecojust.puretv','com.ecojust.novatv','com.example.launcher','com.vendor.ads'], 'system':['android','com.android.systemui','com.stock.home','com.vendor.ads','com.vendor.removed'],'disabled':[],'home':'com.stock.home/.Main'}))
         (root/'default-layout.json').write_text(Path('../tv-apps/launcher/puretv/app/src/main/assets/layout.json').read_text())
         (root/'nova-layout.json').write_text(Path('../tv-apps/launcher/nova/app/src/main/assets/layout.json').read_text())
         third_party=json.loads((root/'nova-layout.json').read_text());third_party['home']['background']['color']='#171923'
         (root/'third-party-layout.json').write_text(json.dumps(third_party))
         market_fixture,market_paths=seed_market(root)
+        data_dir = root / 'data/com.ecojust.puretv.manager'
+        # A missing configured path also prevents fallback to a host Android SDK.
+        (data_dir / 'state.json').write_text(json.dumps({'adb_path': str(adb)}))
         env={**os.environ,'XDG_DATA_HOME':str(root/'data'),'XDG_CONFIG_HOME':str(root/'config'),'XDG_CACHE_HOME':str(root/'cache'),'PURETV_ADB':str(adb),'PURETV_FAKE_ROOT':str(root)}
         with (root/'gui.log').open('w') as log:
             gui=subprocess.Popen([str(binary)],env=env,stdout=log,stderr=log)
             client=None
+            games=None
             try:
-                session=root/'data/com.ecojust.puretv.manager/mcp-session.json'
+                session = data_dir / 'mcp-session.json'
+                games_session = data_dir / 'game-mcp-session.json'
                 for _ in range(200):
                     if gui.poll() is not None: raise RuntimeError((root/'gui.log').read_text())
-                    if session.exists():break
-                    time.sleep(.1)
-                assert session.exists(), (root/'gui.log').read_text()
-                client=Client(binary,session,env)
-                init=client.rpc('initialize',{'protocolVersion':'2025-06-18','capabilities':{},'clientInfo':{'name':'puretv-smoke','version':'1'}})
-                assert init['result']['serverInfo']['name']=='pureTV Manager',init
-                # Request the game before running any TV operations, while WebKit may still be starting.
-                verify_local_game(client, root)
-                catalog={t['name']:t for t in client.rpc('tools/list')['result']['tools']}
-                names=set(catalog)
-                assert len(names)==40,names
+                    if games_session.exists():break
+                    time.sleep(.05)
+                assert games_session.exists(), (root/'gui.log').read_text()
+                games = Client(binary, '--game-mcp', games_session, env)
+                games.initialize('pureTV Games')
+                # Cold launch through the game service alone, before attaching the device proxy.
+                game = verify_local_game(games, root)
+                game_catalog = games.catalog(GAME_TOOLS)
+                verify_session_isolation(binary, env, session, games_session)
+                client = Client(binary, '--mcp', session, env)
+                client.initialize('pureTV Manager')
+                catalog = client.catalog(DEVICE_TOOLS)
+                assert game_catalog.keys().isdisjoint(catalog)
+                disconnected = client.call('get_state')
+                assert not disconnected['adbAvailable'] and disconnected['device'] is None
+                assert not (root / 'adb-calls.jsonl').exists()
+
+                preferences = client.call('get_interface_preferences')
+                theme = 'graphite' if preferences['theme'] != 'graphite' else 'emerald'
+                games.rejects_tool('set_interface_preferences', {'theme': theme})
+                games.rejects_tool('close_manager', {'confirmShutdown': True})
+                assert client.call('get_interface_preferences') == preferences and gui.poll() is None
+                example = Path(__file__).resolve().parents[1] / 'docs/examples/button-race'
+                client.rejects_tool('register_local_game', {'directory': str(example)})
+                assert games.call('list_local_games') == [game]
+                print('PASS: isolated catalogs (6 game and 34 device tools); out-of-scope actions leave both services unchanged', flush=True)
                 for name in ['get_market_catalog','download_market_item','install_market_item']:
-                    assert name in names and catalog[name]['annotations']['openWorldHint'],name
+                    assert catalog[name]['annotations']['openWorldHint'],name
                 assert not catalog['download_market_item']['annotations']['destructiveHint']
                 for name in ['download_market_item','install_market_item']:
                     revision_schema=catalog[name]['inputSchema']['properties']['revision']
@@ -293,8 +373,10 @@ def main():
                 for row in network['addresses']:assert row['interfaceName'] and not row['ip'].startswith('127.') and 0<=row['prefixLength']<=32
                 client.call('set_interface_preferences',{'locale':'en','theme':'ocean'})
                 assert client.call('get_interface_preferences')['theme']=='ocean'
-                assert client.call('get_state')['adbAvailable']
+                adb.write_text(FAKE_ADB)
+                adb.chmod(0o755)
                 client.call('set_adb_path',{'path':str(adb)})
+                assert client.call('get_state')['adbAvailable']
                 state=client.call('connect',{'host':'192.168.1.50','port':5555})
                 assert state['device']['model']=='MCP Test TV'
                 assert state['systemInfo']['memoryTotalBytes']==4194304
@@ -392,6 +474,8 @@ def main():
                     if client.call('get_status')['running']:break
                     time.sleep(.05)
                 else: raise AssertionError('Scan never became busy')
+                assert games.call('list_local_games') == [game]
+                games.rejects_tool('cancel', {})
                 client.call('clear_history',failure=True) # GUI and MCP share the busy gate.
                 client.call('cancel')
                 assert client.receive(pending)['result']['isError']
@@ -420,8 +504,11 @@ def main():
                 print('PASS: normal shutdown stops ADB exactly once before exiting',flush=True)
                 closed=client.rpc('tools/call',{'name':'get_state'})
                 assert closed['error']['code']==-32603
+                closed_games=games.rpc('tools/call',{'name':'get_gamepad_state'})
+                assert closed_games['error']['code']==-32603
                 print('PASS: real GUI, MCP stdio, all device actions, protection, cancellation, and closed-window errors',flush=True)
             finally:
+                if games:games.close()
                 if client:client.close()
                 if gui.poll() is None:gui.terminate();gui.wait(timeout=10)
 
