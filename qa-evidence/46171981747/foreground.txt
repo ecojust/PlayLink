@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{141750969 u0 com.puretv.g546dcb567a/com.ecojust.gamekit.MainActivity t6}
