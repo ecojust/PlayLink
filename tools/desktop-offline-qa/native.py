@@ -403,6 +403,10 @@ def deploy(samples):
     see("操作成功")
     click(node)
     button("断开")
+    # Check the launcher shortcut last. Entering that page starts a separate ADB
+    # layout read; it must not overlap the next card's installation.
+    for example, sample in samples.items():
+        deploy_local(sample, example)
     click(button("游戏"))
     if samples:
         choose_game_source("线上游戏")
@@ -465,8 +469,38 @@ def deploy_local(sample, example):
     def packages():
         return set(adb(endpoint, "shell", "pm", "list", "packages", "-3", "--user", "0").splitlines())
     before = packages()
-    click(button(sample["title"] + " · 部署到电视"))
-    see(install_message, 150)
+    label = sample["title"] + " · 部署到电视"
+    target = button(label)
+    target.queryComponent().grabFocus()
+    action = target.queryAction()
+    assert action.nActions > 0, label
+    box = target.queryComponent().getExtents(at.DESKTOP_COORDS)
+    print("Activating local card", label, "bounds", tuple(box), "action", action.getName(0), flush=True)
+    assert target.getState().contains(at.STATE_SHOWING) and box.width > 0 and box.height > 0, label
+    assert 0 <= box.x + box.width // 2 < 1500 and 0 <= box.y + box.height // 2 < 980, tuple(box)
+    assert action.doAction(0), "AT-SPI could not activate " + label
+
+    def outcome():
+        text = [value or name for role, name, value, _ in entries()
+                if role in ("dialog", "alert", "status bar", "heading", "paragraph", "label", "static", "text")]
+        if any(install_message in line for line in text):
+            return "installed"
+        if any(line.startswith(("部署未完成", "操作未完成", "请先连接电视")) for line in text):
+            return "error"
+
+    try:
+        assert wait("local TV install for " + sample["title"], outcome, 150) == "installed"
+    except (RuntimeError, AssertionError):
+        photo("local-" + example + "-manager-error")
+        screen = subprocess.check_output(["adb", "-s", endpoint, "exec-out", "screencap", "-p"], timeout=15)
+        (out / ("local-" + example + "-tv-error.png")).write_bytes(screen)
+        visible = [(role, (value or name)[:350]) for role, name, value, node in entries()
+                   if (value or name) and node.getState().contains(at.STATE_SHOWING)
+                   and role in ("button", "push button", "dialog", "heading", "paragraph", "label", "alert", "status bar", "static")]
+        data = Path(os.environ["XDG_DATA_HOME"]) / "com.ecojust.puretv.manager/game-apks"
+        record("localInstallError", {"title": sample["title"], "managerText": visible[-100:],
+               "addedPackages": sorted(packages() - before), "cachedApks": [apk.name for apk in data.rglob("*.apk")]})
+        raise
     added = packages() - before
     assert len(added) == 1, added
     package = added.pop().removeprefix("package:")
@@ -480,8 +514,8 @@ def deploy_local(sample, example):
                                "sha256": hashlib.sha256(installed).hexdigest(), "bytes": len(installed),
                                "matchingProjectFiles": assets, "v2SignatureVerified": True,
                                "leanbackComponent": component, "gameplay": result})
-    click(button("前往启动器"))
-    see("电视启动器")
+    click(button("确定"))
+    wait("completed local installation dialog to close", lambda: not has_text(install_message), 10)
 
 
 if __name__ == "__main__":
@@ -500,8 +534,6 @@ if __name__ == "__main__":
     tv = boot_tv()
     try:
         deploy(samples)
-        for example, sample in samples.items():
-            deploy_local(sample, example)
         record("status", "passed")
     finally:
         tv.terminate()
