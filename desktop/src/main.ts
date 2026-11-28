@@ -210,7 +210,7 @@ function dismissFeedback(): void {
 feedbackDialog.addEventListener('click', event => {
   const target = event.target as HTMLElement;
   if (target.closest('[data-game-install-next]') && feedback?.gameInstall) {
-    const {gameId,target:device,installed} = feedback.gameInstall;
+    const {gameId,kind,target:device,installed} = feedback.gameInstall;
     if (!matchesDeploymentTarget(device) || busy) return;
     closeFeedback();
     if (installed) {
@@ -220,7 +220,7 @@ feedbackDialog.addEventListener('click', event => {
       root.querySelector<HTMLElement>('#launcher-management')?.scrollIntoView({block:'start'});
       readLauncherLayout();
     } else {
-      root.querySelector<HTMLButtonElement>(`[data-deploy-game="${CSS.escape(gameId)}"]`)?.click();
+      root.querySelector<HTMLButtonElement>(`[data-deploy-${kind === 'local' ? 'local' : 'game'}="${CSS.escape(gameId)}"]`)?.click();
     }
     return;
   }
@@ -1195,8 +1195,8 @@ document.addEventListener('click', event => {
     });
     return;
   }
-  const deployGame = target.closest<HTMLButtonElement>('[data-deploy-game]');
-  if (deployGame) { games.deploy(deployGame.dataset.deployGame!, deployGame); return; }
+  const deployGame = target.closest<HTMLButtonElement>('[data-deploy-game], [data-deploy-local]');
+  if (deployGame) { games.deploy(deployGame.dataset.deployLocal ?? deployGame.dataset.deployGame!, deployGame); return; }
   const playGame = target.closest<HTMLButtonElement>('[data-play-game]');
   if (playGame) { games.open(playGame.dataset.playGame!); return; }
   const forumButton = target.closest<HTMLButtonElement>('[data-forum-action]');

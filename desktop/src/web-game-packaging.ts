@@ -2,7 +2,7 @@ import {Channel, invoke} from '@tauri-apps/api/core';
 import type {DeviceTarget, MarketProgress} from './types';
 import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {message, t} from './i18n';
-export type GameKind = 'online' | 'hosted' | 'project';
+export type GameKind = 'online' | 'hosted' | 'project' | 'local';
 
 type GameApk = {path:string};
 
@@ -36,7 +36,7 @@ export class WebGamePackaging {
 
   constructor(private readonly deployment:GameDeployment) {}
 
-  open(gameId:string, name:string, kind:GameKind, opener:HTMLButtonElement, downloaded:() => void):void {
+  open(gameId:string, name:string, kind:GameKind, opener:HTMLButtonElement, downloaded?:() => void):void {
     if (this.dialog?.open) return;
     const device = this.deployment.target();
     const online = kind === 'online';
@@ -50,7 +50,7 @@ export class WebGamePackaging {
       ${online ? `<p class="hint" data-online-apk>${t('首次获取正式 APK 需要联网。')}</p>` : kind === 'project' ? `<p class="hint">${t('首次游玩或部署时下载，之后可离线使用。')}</p>` : ''}
       ${device ? `<p data-deployment-device></p><div data-deployment-steps>${deploymentSteps(kind, 'pack')}</div>` : ''}
       <p role="status" aria-live="polite" data-apk-status></p>
-      <div class="game-download-progress" data-apk-progress hidden>${gameDownloadMeter()}</div>
+      <div class="game-download-progress" data-apk-progress hidden>${gameDownloadMeter(kind === 'local' ? t('打包进度') : t('下载进度'))}</div>
       <div class="game-apk-actions">
         <button type="button" class="primary" data-apk-connect hidden>${t('前往设备连接')}</button>
         <button type="button" data-apk-retry hidden>${t('重试')}</button>
@@ -93,8 +93,12 @@ export class WebGamePackaging {
           // Closing may precede native registration. Its first progress event acknowledges ownership.
           if (firstProgress && !dialog.open) cancelChannel(onProgress.id);
           firstProgress = false;
-          if (kind === 'project' && event.stage === 'preparing') downloaded();
+          if (kind === 'project' && event.stage === 'preparing') downloaded?.();
           if (!dialog.open) return;
+          if (kind === 'local') {
+            updateGameDownloadMeter(transfer, event, 'preparing');
+            return;
+          }
           if (event.stage !== 'downloading' && event.stage !== 'verifying') {
             transfer.hidden = true;
             if (kind === 'project') status.textContent = t('正在准备电视 APK…');
@@ -106,8 +110,8 @@ export class WebGamePackaging {
           updateGameDownloadMeter(transfer, event);
         });
         preparing = onProgress;
-        const result = await invoke<GameApk>('build_web_game_apk', {gameId, onProgress});
-        if (kind === 'project') downloaded();
+        const result = await invoke<GameApk>(kind === 'local' ? 'build_local_game_apk' : 'build_web_game_apk', {gameId, onProgress});
+        if (kind === 'project') downloaded?.();
         if (!dialog.open) return;
         transfer.hidden = true;
         packed = true;
@@ -138,7 +142,7 @@ export class WebGamePackaging {
       dialog.remove();
       if (this.dialog !== dialog) return;
       this.dialog = undefined;
-      const target = opener.isConnected ? opener : document.querySelector<HTMLElement>(`[data-deploy-game="${CSS.escape(gameId)}"]`);
+      const target = opener.isConnected ? opener : document.querySelector<HTMLElement>(`[data-deploy-${kind === 'local' ? 'local' : 'game'}="${CSS.escape(gameId)}"]`);
       target?.focus({preventScroll:true});
     }, {once:true});
     document.body.append(dialog);

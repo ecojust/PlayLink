@@ -6,6 +6,10 @@ on:
         description: The existing Desktop build run with the Linux installer
         type: string
         required: true
+      test_local_games:
+        description: Test local game cards and TV deployment in the new build
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       version:
@@ -15,6 +19,10 @@ on:
       build_run:
         description: Optional Desktop build run ID (empty uses the public release)
         type: string
+      test_local_games:
+        description: Also test local-game TV deployment (requires a build supporting it)
+        type: boolean
+        default: false
 permissions:
   actions: read
   contents: read
@@ -25,6 +33,7 @@ jobs:
     env:
       VERSION: ${{ inputs.version }}
       BUILD_RUN: ${{ inputs.build_run }}
+      TEST_LOCAL_GAMES: ${{ inputs.test_local_games }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +48,8 @@ jobs:
             /game-library/web/tetris/
             /reference/joystick-games/neon-rush/resource.json
             /desktop/package.json
+            /desktop/docs/examples/button-race/
+            /desktop/docs/examples/snake/
       - name: Retrieve the existing Linux installer
         env:
           GH_TOKEN: ${{ github.token }}
@@ -100,13 +111,13 @@ jobs:
           fi
           sudo unshare --net -- bash -eu -c '
             ip link set lo up
-            exec sudo -u "$1" -- env PURETV_QA_SHARED_HOST="$9" HOME="$2" ANDROID_AVD_HOME="$8" ANDROID_EMULATOR_HOME="$2/.android" ANDROID_HOME="$3" ANDROID_SDK_ROOT="$3" \
+            exec sudo -u "$1" -- env PURETV_QA_SHARED_HOST="$9" PURETV_QA_LOCAL_GAMES="${10}" HOME="$2" ANDROID_AVD_HOME="$8" ANDROID_EMULATOR_HOME="$2/.android" ANDROID_HOME="$3" ANDROID_SDK_ROOT="$3" \
               PATH="$3/platform-tools:$3/emulator:/usr/sbin:/usr/bin:/sbin:/bin" XDG_RUNTIME_DIR="$4" \
               LANG=zh_CN.UTF-8 LANGUAGE=zh_CN LC_MESSAGES=C.UTF-8 GDK_BACKEND=x11 GTK_MODULES=atk-bridge \
               NO_AT_BRIDGE=0 WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \
               xvfb-run -a -s "-screen 0 1500x980x24 -nolisten tcp" dbus-run-session -- \
               bash "$5/tools/desktop-offline-qa/session.sh" "$6" "$5" "$7"
-          ' -- "$(id -un)" "$HOME" "$ANDROID_HOME" "$runtime" "$GITHUB_WORKSPACE" "$exe" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/manager-avds" "${PURETV_QA_SHARED_HOST:-0}"
+          ' -- "$(id -un)" "$HOME" "$ANDROID_HOME" "$runtime" "$GITHUB_WORKSPACE" "$exe" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/manager-avds" "${PURETV_QA_SHARED_HOST:-0}" "$TEST_LOCAL_GAMES"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

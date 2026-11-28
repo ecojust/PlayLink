@@ -118,8 +118,8 @@ pub fn gamepad_protocol() -> Value {
 
 fn game_tools() -> Vec<Value> {
     vec![
-        tool("register_local_game","Add a static web game from an absolute directory on this computer containing index.html and relative asset URLs. It appears in Games > Local games. Use the built web assets directory, not a project containing secrets.",json!({"directory":{"type":"string","minLength":1},"title":{"type":"string","minLength":1,"maxLength":120}}),&["directory"],false),
-        tool("list_local_games","List this computer's registered local web games with their id, title and directory.",json!({}),&[],true),
+        tool("register_local_game","Register this computer's built web game folder containing index.html. Put a title (or name) and a relative PNG/JPEG cover path in game.json, or provide both arguments explicitly. Explicit arguments override the manifest. The decoded cover must be inside the game folder, at most 4 MiB and 4096 pixels on either side. Registering the same folder updates its existing id.",json!({"directory":{"type":"string","minLength":1},"title":{"type":"string","minLength":1,"maxLength":120},"cover":{"type":"string","minLength":1,"description":"Project-relative path to a PNG or JPEG cover."}}),&["directory"],false),
+        tool("list_local_games","List this computer's registered local web games with id, title, directory, relative cover path and metadataError. Fix missing or invalid metadata and register the same folder to preserve its id.",json!({}),&[],true),
         tool("open_local_game","Request playback of a registered id in the open manager. The window preserves a game already in progress. Poll get_gamepad_state until localGameId matches the requested id.",json!({"id":{"type":"string","minLength":1}}),&["id"],false),
         tool("get_gamepad_protocol","Describe the local game's browser WebSocket API, supported buttons, message format and JavaScript usage.",json!({}),&[],true),
         tool("get_gamepad_state","Inspect the active local game's controller session, player inputs, press counters and number of subscribed game WebSockets. Returns active=false if no local game controller session is running.",json!({}),&[],true),
@@ -601,6 +601,14 @@ mod tests {
         for (name, args) in [
             ("open_local_game", json!({})),
             ("register_local_game", json!({"directory":""})),
+            (
+                "register_local_game",
+                json!({"directory":"game","cover":""}),
+            ),
+            (
+                "register_local_game",
+                json!({"directory":"game","cover":13}),
+            ),
             (
                 "register_local_game",
                 json!({"directory":"game","command":"build"}),

@@ -8,6 +8,7 @@ mod client_updates;
 mod forum;
 mod game_controllers;
 mod launcher_covers;
+mod local_game_apk;
 mod local_game_player;
 mod local_games;
 mod market;
@@ -600,6 +601,26 @@ async fn build_web_game_apk(
     app: tauri::AppHandle,
     bridge: tauri::State<'_, Bridge>,
 ) -> Result<web_game_apk::GameApk, String> {
+    run_game_apk_build(game_id, on_progress, app, bridge, false).await
+}
+
+#[tauri::command]
+async fn build_local_game_apk(
+    game_id: String,
+    on_progress: tauri::ipc::Channel<market::Progress>,
+    app: tauri::AppHandle,
+    bridge: tauri::State<'_, Bridge>,
+) -> Result<web_game_apk::GameApk, String> {
+    run_game_apk_build(game_id, on_progress, app, bridge, true).await
+}
+
+async fn run_game_apk_build(
+    game_id: String,
+    on_progress: tauri::ipc::Channel<market::Progress>,
+    app: tauri::AppHandle,
+    bridge: tauri::State<'_, Bridge>,
+    local: bool,
+) -> Result<web_game_apk::GameApk, String> {
     let directory = app.path().app_data_dir().map_err(|_| "无法定位数据目录")?;
     let guard = GameApkOperation {
         _operation: begin_market_operation(&bridge)?,
@@ -609,16 +630,17 @@ async fn build_web_game_apk(
     let bridge = bridge.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
         let _guard = guard;
-        web_game_apk::prepare(
-            &directory,
-            &game_id,
-            &bridge.cancel,
-            |progress| {
-                on_progress
-                    .send(progress)
-                    .map_err(|_| "游戏窗口已关闭".into())
-            },
-        )
+        let report = |progress| {
+            on_progress
+                .send(progress)
+                .map_err(|_| "游戏窗口已关闭".into())
+        };
+        if local {
+            let game = local_games::validated_game(&app, &game_id)?;
+            local_game_apk::prepare(&directory, &game, &bridge.cancel, report)
+        } else {
+            web_game_apk::prepare(&directory, &game_id, &bridge.cancel, report)
+        }
     })
     .await
     .map_err(|_| "游戏安装包任务异常结束".to_string())?
@@ -1156,13 +1178,11 @@ fn game_mcp_call(app: &tauri::AppHandle, name: &str, args: Value) -> Result<Valu
             app,
             args["directory"].as_str().ok_or("缺少游戏目录")?,
             args["title"].as_str(),
+            args["cover"].as_str(),
         )?)),
         "open_local_game" => {
             let id = args["id"].as_str().ok_or("缺少本地游戏标识")?;
-            let game = local_games::list(app)?
-                .into_iter()
-                .find(|game| game.id == id)
-                .ok_or("找不到已登记的本地游戏")?;
+            let game = local_games::find(app, id)?;
             let controllers = app.state::<GameControllers>();
             let active = controllers.0.lock().map_err(|_| "手柄服务不可用")?;
             if let Some(server) = active.as_ref() {
@@ -1570,6 +1590,7 @@ fn main() {
             set_market_seen_apps,
             download_market_item,
             build_web_game_apk,
+            build_local_game_apk,
             cancel_web_game_apk,
             save_web_game_apk,
             install_market_item,

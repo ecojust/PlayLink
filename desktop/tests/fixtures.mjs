@@ -143,7 +143,8 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
     window.__emitMcp = (event, payload) => { for (const callback of (window.__eventListeners?.[event] || [])) callbacks.get(callback)?.({event, payload, id:callback}); };
     window.__eventListeners = {};
     let pendingLocalGame = options.pendingLocalGame || null;
-    window.__localGames = pendingLocalGame ? [pendingLocalGame] : [];
+    window.__localGames = options.localGames || (pendingLocalGame ? [pendingLocalGame] : []);
+    window.__registrationError = options.registrationError;
     window.__localGameReads = 0;
     window.__localGameFinishes = [];
     window.__requestLocalGame = id => {
@@ -181,17 +182,19 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
           window.__gameApkRequests.push({command, channelId:args.channelId});
           return;
         }
-        if (command === 'build_web_game_apk' || command === 'save_web_game_apk') {
+        if (command === 'build_web_game_apk' || command === 'save_web_game_apk' || command === 'build_local_game_apk') {
           const id = args.gameId;
-          if (command === 'build_web_game_apk' && !args.onProgress) throw new Error('Missing progress channel');
+          if (command !== 'save_web_game_apk' && !args.onProgress) throw new Error('Missing progress channel');
           window.__gameApkRequests.push({command, id});
           if (window.__gameApkError) throw new Error(window.__gameApkError);
           if (command === 'save_web_game_apk') return options.gameApkDestination || null;
           return {path:`/cache/games/${id}-0.1.0.apk`, packageName:null, sha256:'a'.repeat(64)};
         }
         if (command === 'choose_local_game') {
-          const game = {id:'my-game', title:'My game', directory:'/games/My game'};
-          window.__localGames = [game];
+          if (window.__registrationError) throw new Error(window.__registrationError);
+          const game = options.chosenLocalGame || {id:'my-game', title:'My game', directory:'/games/My game', cover:'cover.png',
+            coverUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=', metadataError:null};
+          window.__localGames = [...window.__localGames.filter(entry => entry.id !== game.id), game];
           window.__emitMcp('local-games-changed', null);
           return game;
         }

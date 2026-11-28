@@ -12,7 +12,8 @@ import time
 
 import pyatspi as at
 from gi.repository import GLib
-from PIL import Image, ImageChops, ImageOps
+from PIL import Image, ImageChops, ImageOps, ImageStat
+import local_games
 
 
 out, manager_pid, metadata = sys.argv[1:]
@@ -228,7 +229,37 @@ def download_selected_games():
     (out / "downloaded-games.json").write_text(json.dumps(["tetris", "neon-rush"]))
 
 
-def disconnected_and_play():
+def choose_game_source(label):
+    node = wait(label, lambda: next((n for role, name, _, n in entries()
+                if role in ("page tab", "tab") and name == label), None), 15)
+    click(node)
+
+
+def check_local_cards(samples):
+    choose_game_source("本地游戏")
+    covers = {}
+    for example, sample in samples.items():
+        button(sample["title"] + " · 部署到电视")
+        box = button(sample["title"]).queryComponent().getExtents(at.DESKTOP_COORDS)
+        assert box.width > 60 and box.height >= box.width * .55, tuple(box)
+        rect = (box.x, box.y, box.x + box.width, box.y + round(box.width * 9/16))
+        path = Path(sample["directory"]) / sample["cover"]
+        with Image.open(path) as source:
+            covers[example] = (rect, ImageOps.fit(source.convert("RGB"), (48, 27)))
+
+    def rendered():
+        photo("local-game-cards")
+        with Image.open(out / "local-game-cards.png") as screen:
+            for rect, expected in covers.values():
+                actual = screen.crop(rect).convert("RGB").resize(expected.size, Image.Resampling.LANCZOS)
+                diff = ImageChops.difference(actual, expected)
+                if max(ImageStat.Stat(diff).mean) > 30:
+                    return False
+        return True
+    wait("both project covers rendered in the local game cards", rendered, 15)
+
+
+def disconnected_and_play(samples):
     open_games()
     assert command("adb", "devices").splitlines() == ["List of devices attached"]
     click(button(title + " · 部署到电视"))
@@ -279,7 +310,16 @@ def disconnected_and_play():
     back = wait("player toolbar", lambda: next((n for r, name, _, n in entries()
                 if r in ("button", "push button") and "返回游戏列表" in name), None), 15)
     click(back)
-    click(button(title + " · 部署到电视"))
+    if samples:
+        check_local_cards(samples)
+        click(button(samples["snake"]["title"] + " · 部署到电视"))
+        see(message)
+        assert not has_text(install_message)
+        photo("local-game-no-device")
+        record("localCards", {"titles": [sample["title"] for sample in samples.values()],
+                              "projectCoverPixelsMatched": True, "noDeviceGuidance": message})
+    else:
+        click(button(title + " · 部署到电视"))
     click(button("前往设备连接"))
 
 
@@ -347,7 +387,7 @@ def boot_tv():
     return emulator
 
 
-def deploy():
+def deploy(samples):
     enter("电视 IP", "127.0.0.1")
     enter("端口", "15555")
     click(button("连接电视"))
@@ -363,6 +403,8 @@ def deploy():
     click(node)
     button("断开")
     click(button("游戏"))
+    if samples:
+        choose_game_source("线上游戏")
     click(button(title + " · 部署到电视"))
     see(install_message, 150)
     see("操作成功")
@@ -371,20 +413,37 @@ def deploy():
     for step in steps:
         see(step)
     deployment_photo()
-    path = adb(endpoint, "shell", "pm", "path", "--user", "0", package)
-    assert re.fullmatch(r"package:/data/app/[^\n]+/base\.apk", path), path
-    installed = subprocess.check_output(["adb", "-s", endpoint, "exec-out", "cat", path[8:]], timeout=45)
+    installed = installed_apk(package)
     digest = hashlib.sha256(installed).hexdigest()
     if shared_host:
-        path = out / "installed-tail.apk"
-        path.write_bytes(installed)
-        try:
-            verifier = Path(os.environ["ANDROID_HOME"]) / "build-tools/34.0.0/apksigner"
-            assert "APK Signature Scheme v2): true" in command(verifier, "verify", "--verbose", path)
-        finally:
-            path.unlink()
+        verify_signature(installed)
     else:
         assert digest == game["sha256"] and len(installed) == game["apkBytes"]
+    component = launch_tv_game(package)
+    click(button("前往启动器"))
+    see("电视启动器")
+    record("installed", {"package": package, "user": 0, "size": len(installed), "sha256": digest,
+                         "matchesPublishedApk": not shared_host, "verifiedLocalSignature": shared_host, "launcherGuidance": install_message,
+                         "displayedSteps": steps, "launcherPageOpened": True, "leanbackComponent": component, "foregroundAfter5s": True})
+
+
+def installed_apk(package):
+    path = adb(endpoint, "shell", "pm", "path", "--user", "0", package)
+    assert re.fullmatch(r"package:/data/app/[^\n]+/base\.apk", path), path
+    return subprocess.check_output(["adb", "-s", endpoint, "exec-out", "cat", path[8:]], timeout=45)
+
+
+def verify_signature(installed):
+    path = out / "installed-tail.apk"
+    try:
+        path.write_bytes(installed)
+        verifier = Path(os.environ["ANDROID_HOME"]) / "build-tools/34.0.0/apksigner"
+        assert "APK Signature Scheme v2): true" in command(verifier, "verify", "--verbose", path)
+    finally:
+        path.unlink(missing_ok=True)
+
+
+def launch_tv_game(package):
     component = adb(endpoint, "shell", "cmd", "package", "resolve-activity", "--brief", "-a",
                     "android.intent.action.MAIN", "-c", "android.intent.category.LEANBACK_LAUNCHER", package).splitlines()[-1]
     assert component.startswith(package + "/"), component
@@ -396,11 +455,32 @@ def deploy():
     wait("game resumed on the TV", foreground, 20)
     time.sleep(5)
     assert foreground(), "Game left foreground after launch"
+    return component
+
+
+def deploy_local(sample, example):
+    click(button("游戏"))
+    choose_game_source("本地游戏")
+    def packages():
+        return set(adb(endpoint, "shell", "pm", "list", "packages", "-3", "--user", "0").splitlines())
+    before = packages()
+    click(button(sample["title"] + " · 部署到电视"))
+    see(install_message, 150)
+    added = packages() - before
+    assert len(added) == 1, added
+    package = added.pop().removeprefix("package:")
+    installed = installed_apk(package)
+    verify_signature(installed)
+    assets = local_games.verify_assets(sample, installed)
+    component = launch_tv_game(package)
+    play = {"button-race": local_games.button_race, "snake": local_games.snake}[example]
+    result = play(endpoint, out)
+    record("local-" + example, {"registeredId": sample["id"], "title": sample["title"], "package": package,
+                               "sha256": hashlib.sha256(installed).hexdigest(), "bytes": len(installed),
+                               "matchingProjectFiles": assets, "v2SignatureVerified": True,
+                               "leanbackComponent": component, "gameplay": result})
     click(button("前往启动器"))
     see("电视启动器")
-    record("installed", {"package": package, "user": 0, "size": len(installed), "sha256": digest,
-                         "matchesPublishedApk": not shared_host, "verifiedLocalSignature": shared_host, "launcherGuidance": install_message,
-                         "displayedSteps": steps, "launcherPageOpened": True, "leanbackComponent": component, "foregroundAfter5s": True})
 
 
 if __name__ == "__main__":
@@ -408,10 +488,19 @@ if __name__ == "__main__":
         download_selected_games()
         sys.exit(0)
     record("offlineHost", host_isolation())
-    disconnected_and_play()
+    samples = {}
+    if os.environ.get("PURETV_QA_LOCAL_GAMES") == "true":
+        session = Path(os.environ["XDG_DATA_HOME"]) / "com.ecojust.puretv.manager/game-mcp-session.json"
+        wait("game MCP session", session.is_file, 45)
+        example_dir = Path(__file__).resolve().parents[2] / "desktop/docs/examples"
+        samples = local_games.register_samples(os.readlink(f"/proc/{manager_pid}/exe"), session,
+                                               [example_dir / "button-race", example_dir / "snake"])
+    disconnected_and_play(samples)
     tv = boot_tv()
     try:
-        deploy()
+        deploy(samples)
+        for example, sample in samples.items():
+            deploy_local(sample, example)
         record("status", "passed")
     finally:
         tv.terminate()

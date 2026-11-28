@@ -50,11 +50,13 @@ In Manager 0.10.0, **TV Apps** reads the media and launcher directories. Current
 
 ### Play on a computer
 
-These instructions apply to 0.10.0. Version 0.9.0 opens remote pages for eight of these games.
+The online catalog instructions apply to 0.10.0. Version 0.9.0 opens remote pages for eight of these games.
 
 Open **Games → Online games** and select a playable cover. On first launch, the manager downloads the game files from `apps.b14f.com/game-library/web/`, verifies them and starts the game from your computer. During download, the player shows the percentage, the amount received and the total needed for this download. If interrupted, the next attempt reuses complete, verified files. When **Downloaded** appears in the lower-right corner of the cover, you can open the game again offline. Playing on the computer needs no TV connection.
 
-To play your own web game, open **Games → Local games**, add the folder containing `index.html`, and select its card. The game receives controller input over WebSocket. To load games or send test inputs from an agent, copy the `puretv-games` MCP configuration from this tab. Game tools work without a TV connection. For TV management, copy `puretv` from **Connection**. You can configure both. The published 0.9.0 release shows the same `puretv` configuration on both pages. [MCP setup, game examples and controller tests (Chinese)](../../../desktop/docs/mcp.md)
+To play your own web game on your computer in 0.10.0, open **Games → Local games** and add the folder containing `index.html`. In a build from the current source, choose a folder with `index.html`, `game.json` and a cover image. The manifest supplies the title and cover path, for example `{"title":"Orchard Snake","cover":"cover.png"}`. After adding the folder, select its cover to play, just as you would in the online catalog. [Ready-to-add Snake example](../../../desktop/docs/examples/snake/)
+
+To load games or send test inputs to the desktop game from an agent, copy the `puretv-games` MCP configuration from the Local games tab. Game tools work without a TV connection. For TV management, copy `puretv` from **Connection**. You can configure both. The published 0.9.0 release shows the same `puretv` configuration on both pages. [MCP setup, cover requirements and controller tests (Chinese)](../../../desktop/docs/mcp.md)
 
 Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files.
 
@@ -65,8 +67,10 @@ Select a game’s cover or title on the project homepage to open it in your brow
 #### Prepare a TV APK from a web game
 
 1. Connect and authorize your TV under **Connection** and check the selected Android user. A local network with no internet access is sufficient for an established ADB connection.
-2. Choose **Deploy to TV** on the game card. The manager prepares the APK and shows installation progress. For games that support offline play, it downloads any missing files the first time you deploy. Once downloaded, you can deploy the game over your local network without internet access or the Android SDK.
+2. Choose **Deploy to TV** on the game card. The manager prepares the APK and shows installation progress. For online catalog games that support offline play, it downloads any missing files the first time you deploy. Once downloaded, you can deploy over your local network without internet access or the Android SDK. Builds from the current source also offer this button on local game cards. The manager packages the local web files into an APK and uses the registered title and cover for the TV app name and icon.
 3. When installation succeeds, open the TV launcher’s app list, choose the game and add it to the home screen. You can also open it directly from the app list.
+
+To check your local deployment using the Snake example above, open the game on the TV. Press OK on the remote to start, then use the directional pad to turn. The game can also receive input from a USB or Bluetooth gamepad, or a pureTV Wi-Fi controller on the same LAN. Deploy again after updating the game files.
 
 #### Use a standalone installer
 

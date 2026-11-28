@@ -33,6 +33,8 @@
 
 已发布的 0.9.0 在两处均提供包含游戏与设备工具的 `puretv` 配置。[完整配置、工具参数与游戏示例](../../../desktop/docs/mcp.md)
 
+为当前源码制作本地游戏时，将 `index.html`、`game.json` 和封面放进静态发布目录。清单使用例如 `{"title":"果园贪吃蛇","cover":"cover.png"}`。点击卡片封面在电脑上测玩，点击「部署到电视」可把同一目录打包并安装到已授权的电视。两端的网页都从启动 URL 读取 `puretvSocket`，通过 WebSocket 接收 `puretv:controller-state` 消息。MCP 的模拟按键用于电脑上的游戏。可直接登记示例目录，对照两端表现。[示例与协议](../../../desktop/docs/mcp.md#接入自制网页游戏)
+
 ## 自定义启动器布局
 
 电视启动器和管理器的画布读取同一份 `layout.json`。版本 5 的 users/system 接口分别保存 Home 和 Apps 的布局、背景与切页设置，用户应用块可编辑，系统组件只读。管理器在写入前校验用户应用、图标、边界和系统列表，写入后从电视读回核对。[布局编辑器与兼容说明](../../../desktop/docs/launcher-layout.md)

@@ -1,6 +1,6 @@
 # 用 MCP 接入本地游戏与管理电视
 
-pureTV Manager 从 0.10.0 起提供两个标准输入输出（stdio）服务。在制作网页游戏时，选用游戏页提供的 `puretv-games`。两个服务都需要保持管理器窗口打开，本地游戏无需连接电视或配置 ADB。
+pureTV Manager 从 0.10.0 起提供两个标准输入输出（stdio）服务。在制作网页游戏时，选用游戏页提供的 `puretv-games`。两个服务都需要保持管理器窗口打开。在电脑上游玩和测试手柄无需连接电视或配置 ADB。
 
 | 任务 | 在哪里复制配置 | 服务名 | 启动参数与会话文件 |
 | --- | --- | --- | --- |
@@ -32,22 +32,38 @@ Windows 的 `command` 使用已安装的管理器 EXE 或便携 EXE，Linux 使�
 
 ## 接入自制网页游戏
 
-在 Agent 中连接 `puretv-games`。准备一个可以直接打开的静态站点目录，根目录放 `index.html`。使用打包工具时，登记构建后的网页目录（例如 `dist`）。HTML、脚本和图片使用相对 URL，例如 `./assets/game.js`；Vite 项目可设 `base: "./"`。管理器记录目录路径，重新打开游戏就能读取最新文件。可以先添加示例目录，再用手柄或 MCP 连按五次 A 键到达终点。[五步冲线示例](examples/button-race/index.html)
+已发布的 0.10.0 可以在电脑上打开含 `index.html` 的游戏目录，并使用游戏 MCP 测试手柄。以下名称与封面校验、封面卡片及本地游戏电视部署适用于本仓库当前源码。
 
-也可以把 `examples/snake/` 登记为本地游戏。按 A 或 START 开始，按方向键转弯。吃到食物后分数会增加，撞墙后可再次按 A 重开。[贪吃蛇示例](examples/snake/index.html) · [客户端实测截图](examples/snake-playing.png)
+准备一个可以直接运行的静态目录。使用 Vite 等构建工具时，选择构建后的 `dist/`，将脚本、图片和音频一并放入其中，网页用相对 URL 加载它们（例如 `./assets/game.js`，Vite 可设 `base: "./"`）。在 `index.html` 旁创建 `game.json`，并将真实的游戏封面放在清单指定的位置。
+
+```json
+{
+  "title": "果园贪吃蛇",
+  "cover": "cover.png"
+}
+```
+
+在「游戏 → 本地游戏」选择这个目录。名称须为 1 至 120 个字符，`name` 也可作为 `title` 的别名。`cover` 是相对于游戏根目录的文件路径，须指向目录内可解码的 PNG 或 JPEG，大小最多 4 MiB，宽和高各最多 4096 像素。校验通过后会显示与线上游戏相同样式的封面卡片。点击封面即可游玩，重新打开可读取目录中更新的网页。旧版登记的项目只要网页入口仍在，就能继续在电脑上玩。若卡片提示补充资料，请补好名称和封面，再添加原目录，已有游戏 ID 会保留，也可启用电视部署。
+
+可直接选择以下任一示例目录，里面都有入口、清单和封面。
+
+- **果园贪吃蛇**。按 A 或 START 开始，按方向键转弯。吃到食物会得分，撞墙后按 A 重开。[示例目录](examples/snake/) · [客户端实测截图](examples/snake-playing.png)
+- **五步冲线**。让一号玩家连按五次 A 到达终点，也可以从 Agent 发送测试按键。[示例目录](examples/button-race/)
 
 `puretv-games` 的 `tools/list` 包含以下六个工具。
 
 | 工具 | 参数 | 结果 |
 | --- | --- | --- |
-| `register_local_game` | `directory` 本机绝对路径，可选 `title` | 登记游戏并刷新本地游戏列表，返回 `id`、`title`、`directory`。同一目录再次登记会沿用 ID |
+| `register_local_game` | `directory` 本机绝对路径，可选 `title`、`cover` | 当前源码会先校验名称和封面，再登记目录并刷新列表。同一目录再次登记会沿用 ID |
 | `list_local_games` | 无 | 返回本机已登记的游戏 |
 | `open_local_game` | `id` | 请求管理器打开已登记的游戏。返回 `requested: true` 表示已接受请求，界面就绪后会自动打开。同一游戏的待处理请求会合并；游戏已打开时返回 `alreadyOpen: true`。切换游戏前请先退出当前游戏 |
 | `get_gamepad_protocol` | 无 | 返回 WebSocket 接入方式、按钮名及 JS 示例 |
 | `get_gamepad_state` | 无 | 返回 `active`；手柄服务就绪后还包含 `localGameId`、`session`、`players`、`revision`、TCP 手柄数 `connections` 与网页订阅数 `webSocketClients` |
 | `test_gamepad_button` | 当前 `session` 和 `key` | 占用一个空闲玩家位，通过 TCP 测试一次按下与释放，然后断开。返回服务实际观察到的 `afterPress`、`afterRelease` |
 
-游戏页通过启动 URL 的 `puretvSocket` 参数连接本次手柄服务。收到的每条 JSON 消息都带有当前玩家状态。下面的页面可以直接保存成 `index.html` 来检查按键、计数与断开。
+在当前源码中，MCP 显式传入的 `title` 和 `cover` 分别覆盖清单的对应字段。目录中若没有 `game.json`，可同时传这两项来登记。若已有清单但 JSON 损坏，请先修复文件。0.10.0 的登记参数只有 `directory` 和可选的 `title`。
+
+游戏页从启动 URL 读取 `puretvSocket`，连接本次游戏的 WebSocket。管理器在电脑上运行游戏时会提供这个地址，当前源码生成的本地游戏电视 APK 也提供同样的地址参数和消息格式。下面的页面可以保存成 `index.html`，用来检查按键、计数与断开。
 
 ```html
 <!doctype html>
@@ -75,13 +91,21 @@ if (url) {
 方向和持续动作读取 `buttons`。单次动作可以比较同一玩家会话相邻的 `buttonCounters`，避免遗漏两帧之间的轻触。玩家断开或会话改变时清除本地按住状态并重置计数基线。支持 `UP`、`DOWN`、`LEFT`、`RIGHT`、`START`、`A`、`B`、`X`、`Y`。
 
 ```text
-register_local_game {"directory":"/absolute/path/to/dist","title":"我的游戏"}
+register_local_game {"directory":"/absolute/path/to/dist"}
 open_local_game {"id":"<上一步返回的 id>"}
 get_gamepad_state {}
 test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
 ```
 
-确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 可用于复查手柄服务收到的输入；要验证游戏消费了该输入，还需检查游戏本身的画面或状态。接入 pureTV Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
+确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 显示电脑端手柄服务收到的输入。再用游戏画面的计分、移动或进度确认游戏也响应了按键。接入 pureTV Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
+
+### 在电视上运行自己的游戏
+
+使用当前源码构建的管理器，在「设备连接」连接电视并完成 ADB 授权，确认目标设备和 Android 用户。从「本地游戏」卡片点击「部署到电视」。管理器用登记名称和封面生成电视应用，把本地网页资源按原目录结构打入 APK 并安装。在电视的应用列表中按该名称打开游戏。游戏内容或封面更新后，重新部署即可把修改带到电视。
+
+要让电视离线运行，请将用到的脚本、图像、字体等资源随游戏一起提供。打包时会跳过点文件、`node_modules` 和签名密钥等开发文件。若提示资源是符号链接，请将该资源的实际文件放入发布目录。
+
+电视端运行自己的手柄服务。网页照常读取 `puretvSocket`，电视遥控器的方向键和确认键（A）、USB／蓝牙游戏手柄，以及同一局域网内的 pureTV Wi-Fi 手柄都能向它发送输入。运行上面的五步冲线示例时，可在电视上连续按五次确认键检验。MCP 的状态和模拟按键针对电脑中当前打开的游戏。
 
 ## 设备管理工具
 
