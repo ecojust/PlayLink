@@ -66,7 +66,7 @@ async function check(name, run, state = snapshot(), options = {}) {
     }));
     await p.route('https://apps.b14f.com/game-library/web/**/thumb.*', route => route.fulfill({status:204}));
     await p.goto(url);
-    await p.locator('.connection-strip').waitFor();
+    await p.locator(options.pendingLocalGame ? 'dialog.game-player[open]' : '.connection-strip').waitFor();
     if (state?.device) await p.getByText(state.device.model, { exact:true }).first().waitFor();
     await run(p);
     assert.deepEqual(errors, [], 'No uncaught JavaScript errors');
@@ -186,12 +186,24 @@ try {
     assert.equal(await play.evaluate(button => document.activeElement === button), true);
     assert.equal(await p.evaluate(() => window.__releasedGame), url);
     await nav(p, 'apps');
-    await p.evaluate(() => window.__emitMcp('play-local-game', {id:'my-game'}));
+    await p.evaluate(() => window.__requestLocalGame('my-game'));
     await p.frameLocator('dialog iframe').getByRole('button', {name:'Play'}).waitFor();
     await dialog.locator('[data-close-game]').click();
     await p.getByRole('tab', {name:'线上游戏'}).click();
     assert.equal(await p.locator('[data-play-local]').count(), 0);
   }, withoutAdb(), {gameControllerInfo:{webSocketUrl:'ws://127.0.0.1:49201/test'}});
+  for (const notifyDuringGameListen of [false, true]) {
+    await check('local games open a pending cold-start request once ' + (notifyDuringGameListen ? 'with a simultaneous notification' : 'without a notification'), async p => {
+      await p.locator('dialog.game-player[open] iframe[src^="http://127.0.0.1:48735/"]').waitFor();
+      await p.waitForFunction(reads => window.__localGameReads >= reads && window.__localGameFinishes.length > 0,
+        notifyDuringGameListen ? 2 : 1);
+      assert.deepEqual(await p.evaluate(() => window.__localGameFinishes), ['snake']);
+      assert.equal(await p.evaluate(() => window.__gameCommands.filter(op => op.command === 'start_game_controllers').length), 1);
+    }, withoutAdb(), {
+      pendingLocalGame:{id:'snake', title:'Snake', directory:'/games/snake'}, notifyDuringGameListen,
+      gameControllerInfo:{webSocketUrl:'ws://127.0.0.1:49201/test'}
+    });
+  }
   await check('game library retries a failed catalog and displays the entries returned by the server', async p => {
     await p.evaluate(() => window.__holdNextOperation('game_library_catalog'));
     await nav(p, 'games');

@@ -249,6 +249,8 @@ def main():
                 client=Client(binary,session,env)
                 init=client.rpc('initialize',{'protocolVersion':'2025-06-18','capabilities':{},'clientInfo':{'name':'puretv-smoke','version':'1'}})
                 assert init['result']['serverInfo']['name']=='pureTV Manager',init
+                # Request the game before running any TV operations, while WebKit may still be starting.
+                verify_local_game(client, root)
                 catalog={t['name']:t for t in client.rpc('tools/list')['result']['tools']}
                 names=set(catalog)
                 assert len(names)==40,names
@@ -399,7 +401,6 @@ def main():
                 assert client.call('get_state')['history']==[]
                 client.call('disconnect')
                 assert client.call('get_state')['device'] is None
-                verify_local_game(client, root)
                 # Pairing code never reaches saved state.
                 saved=(session.parent/'state.json').read_text();assert '123456' not in saved
                 denied=client.rpc('tools/call',{'name':'close_manager','arguments':{'confirmShutdown':False}})

@@ -304,10 +304,9 @@ export class Games {
     return active;
   }
 
-  openLocal(id:string):void {
-    const game = this.localGames.find(entry => entry.id === id);
-    if (!desktop || !game || this.active || this.source !== 'local') return;
-    const active = this.createPlayer(id, game.title, t('正在加载游戏…'), t('正在启动无线手柄服务…'));
+  async openLocal(id:string, title = this.localGames.find(entry => entry.id === id)?.title):Promise<void> {
+    if (!desktop || !title || this.active || this.source !== 'local') return;
+    const active = this.createPlayer(id, title, t('正在加载游戏…'), t('正在启动无线手柄服务…'));
     this.socketWork = this.socketWork.then(async () => {
       if (this.active !== active) return;
       const mount = await invoke<string>('play_local_game', {id});
@@ -342,6 +341,7 @@ export class Games {
         this.status('[data-socket-status]', '');
       }
     });
+    await this.socketWork;
   }
 
   open(id:string):void {

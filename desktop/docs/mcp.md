@@ -95,11 +95,13 @@ Windows 的 `command` 是已安装的管理器 EXE 或便携 EXE。Linux 使用�
 
 准备一个可以直接打开的静态站点目录，根目录放 `index.html`。使用打包工具时，登记构建后的网页目录（例如 `dist`）。HTML、脚本和图片使用相对 URL，例如 `./assets/game.js`；Vite 项目可设 `base: "./"`。管理器记录目录路径，重新打开游戏就能读取最新文件。可以先添加示例目录，再用手柄或 MCP 连按五次 A 键到达终点。[五步冲线示例](examples/button-race/index.html)
 
+也可以把 `examples/snake/` 登记为本地游戏。按 A 或 START 开始，按方向键转弯。吃到食物后分数会增加，撞墙后可再次按 A 重开。[贪吃蛇示例](examples/snake/index.html) · [客户端实测截图](examples/snake-playing.png)
+
 | 工具 | 参数 | 结果 |
 | --- | --- | --- |
 | `register_local_game` | `directory` 本机绝对路径，可选 `title` | 登记游戏并刷新本地游戏列表，返回 `id`、`title`、`directory`。同一目录再次登记会沿用 ID |
 | `list_local_games` | 无 | 返回本机已登记的游戏 |
-| `open_local_game` | `id` | 请求管理器打开已登记的游戏。返回 `requested: true` 表示请求已发出；相同游戏已打开会返回 `alreadyOpen: true`。切换游戏前请先退出当前游戏 |
+| `open_local_game` | `id` | 请求管理器打开已登记的游戏。返回 `requested: true` 表示已接受请求，界面就绪后会自动打开。同一游戏的待处理请求会合并；游戏已打开时返回 `alreadyOpen: true`。切换游戏前请先退出当前游戏 |
 | `get_gamepad_protocol` | 无 | 返回 WebSocket 接入方式、按钮名及 JS 示例 |
 | `get_gamepad_state` | 无 | 返回 `active`；手柄服务就绪后还包含 `localGameId`、`session`、`players`、`revision`、TCP 手柄数 `connections` 与网页订阅数 `webSocketClients` |
 | `test_gamepad_button` | 当前 `session` 和 `key` | 占用一个空闲玩家位，通过 TCP 测试一次按下与释放，然后断开。返回服务实际观察到的 `afterPress`、`afterRelease` |
@@ -139,6 +141,8 @@ test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
 ```
 
 确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 可用于复查手柄服务收到的输入；要验证游戏消费了该输入，还需检查游戏本身的画面或状态。接入 pureTV Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
+
+已发布的 0.9.0 在主窗口初始化期间可能漏掉打开请求。如果收到 `requested: true` 后游戏没有出现，请等管理器主界面显示，再用同一 ID 调用 `open_local_game`。
 
 ## 调试示例
 

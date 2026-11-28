@@ -1145,9 +1145,10 @@ fn mcp_call(
         }
         "open_local_game" => {
             let id = args["id"].as_str().ok_or("缺少本地游戏标识")?;
-            if !local_games::list(app)?.iter().any(|game| game.id == id) {
-                return Err("找不到已登记的本地游戏".into());
-            }
+            let game = local_games::list(app)?
+                .into_iter()
+                .find(|game| game.id == id)
+                .ok_or("找不到已登记的本地游戏")?;
             let controllers = app.state::<GameControllers>();
             let active = controllers.0.lock().map_err(|_| "手柄服务不可用")?;
             if let Some(server) = active.as_ref() {
@@ -1156,8 +1157,10 @@ fn mcp_call(
                 }
                 return Err("另一个游戏正在运行，请先退出当前游戏".into());
             }
-            app.emit_to("main", "play-local-game", json!({"id":id}))
-                .map_err(|error| error.to_string())?;
+            app.state::<local_games::Library>().request_open(game, || {
+                app.emit_to("main", "play-local-game", ())
+                    .map_err(|error| error.to_string())
+            })?;
             return Ok(json!({"requested":true,"id":id}));
         }
         "get_gamepad_protocol" => return Ok(mcp::gamepad_protocol()),
@@ -1556,6 +1559,8 @@ fn main() {
             local_game_player::local_game_base,
             local_games::list_local_games,
             local_games::choose_local_game,
+            local_games::pending_local_game_open,
+            local_games::finish_local_game_open,
             local_games::play_local_game,
             local_games::release_local_game,
             start_game_controllers,
