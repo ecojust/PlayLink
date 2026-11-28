@@ -1,4 +1,4 @@
-name: Horizon Drive on Android TV
+name: Horizon Drive Android TV controller verification
 on:
   workflow_dispatch:
 permissions:
@@ -35,11 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/evidence"
-          for i in {1..150}; do
-            if gh api "repos/$QA_REPO/contents/horizon-drive-puretv.apk?ref=$QA_REF" -H 'Accept: application/vnd.github.raw+json' > game.apk 2>/dev/null && unzip -tq game.apk >/dev/null; then break; fi
-            sleep 5
-          done
-          mv game.apk horizon-drive-puretv.apk
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-puretv.apk" -o horizon-drive-puretv.apk
           sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
           sdk="$ANDROID_HOME/build-tools/34.0.0"
           "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
@@ -52,19 +48,34 @@ jobs:
           grep -q 'Status: ok' launch.txt
           adb shell dumpsys webviewupdate | head -40 > webview.txt || true
           adb shell getprop ro.build.fingerprint > fingerprint.txt
-          sleep 25
-          adb exec-out screencap -p > 01-start.png
-          adb shell input gamepad keyevent KEYCODE_BUTTON_START
-          sleep 12
-          adb exec-out screencap -p > 02-driving.png
-          adb shell input gamepad keyevent --duration 5000 KEYCODE_DPAD_UP || adb shell input gamepad keyevent --longpress KEYCODE_DPAD_UP
-          adb exec-out screencap -p > 03-throttle.png
-          adb shell input gamepad keyevent KEYCODE_BUTTON_START
-          sleep 3
-          adb exec-out screencap -p > 04-paused.png
-          adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
-          grep -F "$pkg/" foreground.txt
+          adb shell pm list features > features.txt
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-eng
+          python -m venv "$RUNNER_TEMP/game-tests"
+          "$RUNNER_TEMP/game-tests/bin/pip" -q install playwright Pillow zxing-cpp
+      - name: Scan the displayed QR and drive with a touch controller
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/evidence"
+          ghurl="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
+          curl --retry 3 -fsSL "$ghurl/phone-qa.py" -o "$RUNNER_TEMP/phone-qa.py"
+          "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/phone-qa.py"
+      - name: Connect and drive with a Wi-Fi protocol controller
+        if: always() && !cancelled()
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/evidence"
+          ghurl="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
+          curl --retry 3 -fsSL "$ghurl/tcp-qa.py" -o "$RUNNER_TEMP/tcp-qa.py"
+          curl --retry 3 -fsSL "$ghurl/puretv-joystick/joystick_sdk.py" -o "$RUNNER_TEMP/joystick_sdk.py"
+          "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/tcp-qa.py" "$RUNNER_TEMP/joystick_sdk.py"
+      - name: Capture Android runtime diagnostics
+        if: always() && !cancelled()
+        run: |
+          cd "$RUNNER_TEMP/evidence"
           adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
+          adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
+          adb exec-out screencap -p > tv-final-state.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
