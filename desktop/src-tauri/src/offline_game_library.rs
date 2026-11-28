@@ -1,5 +1,6 @@
 //! Fetch the library index independently of game payloads. A revision's files
 //! keep their published relative layout for the desktop player and APK assembler.
+use crate::market::Progress;
 use reqwest::{
     blocking::{Client, Response},
     redirect::Policy,
@@ -13,7 +14,7 @@ use std::{
     io::{self, Read, Write},
     path::{Path, PathBuf},
     sync::atomic::{AtomicBool, Ordering},
-    time::Duration,
+    time::{Duration, Instant},
 };
 use tauri::Manager;
 use tempfile::NamedTempFile;
@@ -328,13 +329,14 @@ pub(crate) async fn game_library_catalog(app: tauri::AppHandle) -> Result<Catalo
 pub(crate) async fn download_library_game(
     app: tauri::AppHandle,
     game_id: String,
+    webview: tauri::Webview,
+    on_progress: Option<tauri::ipc::JavaScriptChannelId>,
 ) -> Result<(), String> {
     let directory = app.path().app_data_dir().map_err(|_| "无法定位数据目录")?;
-    tauri::async_runtime::spawn_blocking(move || {
-        ensure(&directory, &game_id, &AtomicBool::new(false)).map(|_| ())
-    })
-    .await
-    .map_err(|_| "游戏下载任务异常结束")?
+    let channel = on_progress.map(|id| id.channel_on(webview));
+    tauri::async_runtime::spawn_blocking(move || ensure(&directory, &game_id, channel).map(|_| ()))
+        .await
+        .map_err(|_| "游戏下载任务异常结束")?
 }
 
 fn check_cancel(cancel: &AtomicBool) -> Result<(), String> {
@@ -350,6 +352,7 @@ fn verified_copy(
     mut output: impl Write,
     asset: &Asset,
     cancel: &AtomicBool,
+    mut progress: impl FnMut(u64) -> Result<(), String>,
 ) -> Result<bool, String> {
     let mut sha = Sha256::new();
     let mut bytes = 0u64;
@@ -368,6 +371,7 @@ fn verified_copy(
         output
             .write_all(&chunk[..size])
             .map_err(|_| "无法写入本地游戏文件")?;
+        progress(bytes)?;
     }
     Ok(bytes == asset.bytes && format!("{:x}", sha.finalize()) == asset.sha256)
 }
@@ -403,7 +407,7 @@ fn cached_file_matches(path: &Path, asset: &Asset, cancel: &AtomicBool) -> Resul
     {
         return Ok(false);
     }
-    verified_copy(file, io::sink(), asset, cancel)
+    verified_copy(file, io::sink(), asset, cancel, |_| Ok(()))
 }
 
 fn install(
@@ -411,6 +415,7 @@ fn install(
     catalog: &Catalog,
     id: &str,
     cancel: &AtomicBool,
+    mut report: impl FnMut(Progress) -> Result<(), String>,
     mut fetch: impl FnMut(&Asset) -> Result<Box<dyn Read>, String>,
 ) -> Result<PathBuf, String> {
     let game = catalog.game(id)?;
@@ -418,16 +423,44 @@ fn install(
         return Err("暂无可下载的游戏包".into());
     }
     let root = revision_directory(directory, &catalog.shared, game)?;
+    let mut progress = |stage: &str, downloaded, total| {
+        report(Progress {
+            stage: stage.into(),
+            downloaded,
+            total,
+            item_id: Some(id.into()),
+        })
+    };
+    progress("verifying", 0, 0)?;
+    let mut missing = Vec::new();
+    let mut total = 0u64;
     for asset in catalog.shared.iter().chain(&game.files) {
         check_cancel(cancel)?;
-        let target = root.join(&asset.path);
-        if cached_file_matches(&target, asset, cancel)? {
-            continue;
+        if !cached_file_matches(&root.join(&asset.path), asset, cancel)? {
+            total = total.checked_add(asset.bytes).ok_or(INVALID)?;
+            missing.push(asset);
         }
+    }
+    if missing.is_empty() {
+        return Ok(root);
+    }
+    progress("downloading", 0, total)?;
+    let mut completed = 0;
+    let mut last_report = Instant::now();
+    for asset in missing {
+        check_cancel(cancel)?;
+        let target = root.join(&asset.path);
         let parent = target.parent().ok_or(INVALID)?;
         fs::create_dir_all(parent).map_err(|_| "无法创建游戏缓存目录")?;
         let mut pending = NamedTempFile::new_in(parent).map_err(|_| "无法创建游戏缓存文件")?;
-        if !verified_copy(fetch(asset)?, &mut pending, asset, cancel)? {
+        if !verified_copy(fetch(asset)?, &mut pending, asset, cancel, |bytes| {
+            let downloaded = completed + bytes;
+            if downloaded < total && last_report.elapsed() >= Duration::from_millis(150) {
+                progress("downloading", downloaded, total)?;
+                last_report = Instant::now();
+            }
+            Ok(())
+        })? {
             return Err(format!("游戏文件校验失败 ({})", asset.path));
         }
         // Windows can reject replacement when another player has already
@@ -435,13 +468,29 @@ fn install(
         if pending.persist(&target).is_err() && !cached_file_matches(&target, asset, cancel)? {
             return Err("无法保存游戏缓存文件".into());
         }
+        completed += asset.bytes;
     }
+    progress("downloading", completed, total)?;
     Ok(root)
 }
 
-pub(crate) fn ensure(directory: &Path, id: &str, cancel: &AtomicBool) -> Result<PathBuf, String> {
-    check_cancel(cancel)?;
-    ensure_with_catalog(directory, &catalog(directory)?, id, cancel)
+pub(crate) fn ensure(
+    directory: &Path,
+    id: &str,
+    channel: Option<tauri::ipc::Channel<Progress>>,
+) -> Result<PathBuf, String> {
+    ensure_with_catalog(
+        directory,
+        &catalog(directory)?,
+        id,
+        &AtomicBool::new(false),
+        |progress| {
+            if let Some(channel) = &channel {
+                channel.send(progress).map_err(|_| "游戏窗口已关闭")?;
+            }
+            Ok(())
+        },
+    )
 }
 
 pub(crate) fn ensure_with_catalog(
@@ -449,9 +498,10 @@ pub(crate) fn ensure_with_catalog(
     index: &Catalog,
     id: &str,
     cancel: &AtomicBool,
+    report: impl FnMut(Progress) -> Result<(), String>,
 ) -> Result<PathBuf, String> {
     let mut connection = None;
-    install(directory, index, id, cancel, |asset| {
+    install(directory, index, id, cancel, report, |asset| {
         let connection = match &connection {
             Some(client) => client,
             None => connection.insert(client()?),
@@ -526,6 +576,68 @@ mod tests {
     }
 
     #[test]
+    fn download_progress_counts_remaining_payload_and_streams_within_a_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut catalog = from_listing(br#"<a href="tetris/">T</a>"#).unwrap();
+        let cancel = AtomicBool::new(false);
+        let large = vec![42; 128 * 1024];
+        let shared = b"shared";
+        let asset = |path: &str, data: &[u8]| Asset {
+            path: path.into(),
+            bytes: data.len() as u64,
+            sha256: format!("{:x}", Sha256::digest(data)),
+        };
+        catalog.shared = vec![asset("web/shared.js", shared)];
+        catalog.games[0].files = vec![asset("web/tetris/tv.html", &large)];
+        let mut progress = Vec::new();
+        let mut run = |fetch: &mut dyn FnMut(&Asset) -> Result<Box<dyn Read>, String>| {
+            let mut events = Vec::new();
+            let result = install(
+                dir.path(),
+                &catalog,
+                "tetris",
+                &cancel,
+                |event| {
+                    assert_eq!(event.item_id.as_deref(), Some("tetris"));
+                    if event.stage == "downloading" {
+                        events.push((event.downloaded, event.total));
+                    }
+                    Ok(())
+                },
+                fetch,
+            );
+            progress.push(events);
+            result
+        };
+        // The first request saves a shared script before its next response is truncated.
+        assert!(run(
+            &mut |asset| Ok(Box::new(Cursor::new(if asset.path == "web/shared.js" {
+                &shared[..]
+            } else {
+                b"partial"
+            })))
+        )
+        .is_err());
+        run(&mut |asset| {
+            assert_eq!(asset.path, "web/tetris/tv.html");
+            std::thread::sleep(Duration::from_millis(160));
+            Ok(Box::new(Cursor::new(large.clone())))
+        })
+        .unwrap();
+        run(&mut |_| panic!("unexpected download on a cache hit")).unwrap();
+
+        let total = large.len() as u64;
+        let initial = total + shared.len() as u64;
+        assert_eq!(progress[0].first(), Some(&(0, initial)));
+        assert!(progress[0].iter().all(|&(done, bytes)| done < bytes));
+        assert_eq!(
+            progress[1],
+            vec![(0, total), (64 * 1024, total), (total, total)]
+        );
+        assert!(progress[2].is_empty());
+    }
+
+    #[test]
     fn download_requires_a_web_entry_independent_of_apk_kind() {
         let directory = tempfile::tempdir().unwrap();
         let mut catalog =
@@ -544,9 +656,14 @@ mod tests {
         let cancel = AtomicBool::new(false);
         for game in &catalog.games {
             assert_eq!(game.downloaded, Some(false));
-            install(directory.path(), &catalog, &game.id, &cancel, |_| {
-                Ok(Box::new(Cursor::new(b"game")))
-            })
+            install(
+                directory.path(),
+                &catalog,
+                &game.id,
+                &cancel,
+                |_| Ok(()),
+                |_| Ok(Box::new(Cursor::new(b"game"))),
+            )
             .unwrap();
         }
         let mut catalog = with_download_status(directory.path(), catalog).unwrap();
@@ -563,9 +680,14 @@ mod tests {
         for game in &legacy.games {
             assert_eq!(game.downloaded, None);
             assert_eq!(
-                install(directory.path(), &legacy, &game.id, &cancel, |_| panic!(
-                    "cover-only download"
-                ))
+                install(
+                    directory.path(),
+                    &legacy,
+                    &game.id,
+                    &cancel,
+                    |_| Ok(()),
+                    |_| panic!("cover-only download")
+                )
                 .unwrap_err(),
                 "暂无可下载的游戏包"
             );
@@ -592,11 +714,20 @@ mod tests {
         assert_eq!(catalog.game("tetris").unwrap().downloaded, Some(false));
         let cancel = AtomicBool::new(false);
         let mut requests = 0;
-        let root = install(dir.path(), &catalog, "tetris", &cancel, |asset| {
-            assert!(asset.path.starts_with("web/tetris/") || asset.path.split('/').count() == 2);
-            requests += 1;
-            Ok(Box::new(Cursor::new(content(asset))))
-        })
+        let root = install(
+            dir.path(),
+            &catalog,
+            "tetris",
+            &cancel,
+            |_| Ok(()),
+            |asset| {
+                assert!(
+                    asset.path.starts_with("web/tetris/") || asset.path.split('/').count() == 2
+                );
+                requests += 1;
+                Ok(Box::new(Cursor::new(content(asset))))
+            },
+        )
         .unwrap();
         assert_eq!(requests, count);
         let cached = refresh(dir.path(), Err("offline".into())).unwrap();
@@ -604,9 +735,14 @@ mod tests {
         let offline = with_download_status(dir.path(), cached).unwrap();
         assert_eq!(offline.game("tetris").unwrap().downloaded, Some(true));
         assert_eq!(
-            install(dir.path(), &offline, "tetris", &cancel, |_| panic!(
-                "unnecessary network request"
-            ))
+            install(
+                dir.path(),
+                &offline,
+                "tetris",
+                &cancel,
+                |_| Ok(()),
+                |_| panic!("unnecessary network request")
+            )
             .unwrap(),
             root
         );
@@ -615,24 +751,39 @@ mod tests {
         // the damaged item and restores the player's original directory.
         let target = root.join("web/tetris/android-entry.html");
         fs::write(&target, b"damaged").unwrap();
-        assert!(
-            install(dir.path(), &offline, "tetris", &cancel, |_| Ok(Box::new(
-                Cursor::new(b"partial")
-            )))
-            .is_err()
-        );
+        assert!(install(
+            dir.path(),
+            &offline,
+            "tetris",
+            &cancel,
+            |_| Ok(()),
+            |_| Ok(Box::new(Cursor::new(b"partial")))
+        )
+        .is_err());
         assert_eq!(fs::read(&target).unwrap(), b"damaged");
-        let repaired = install(dir.path(), &offline, "tetris", &cancel, |file| {
-            assert_eq!(file.path, "web/tetris/android-entry.html");
-            Ok(Box::new(Cursor::new(content(file))))
-        })
+        let repaired = install(
+            dir.path(),
+            &offline,
+            "tetris",
+            &cancel,
+            |_| Ok(()),
+            |file| {
+                assert_eq!(file.path, "web/tetris/android-entry.html");
+                Ok(Box::new(Cursor::new(content(file))))
+            },
+        )
         .unwrap();
         assert_eq!(repaired, root);
         cancel.store(true, Ordering::Release);
-        assert!(
-            install(dir.path(), &offline, "tetris", &cancel, |_| panic!())
-                .unwrap_err()
-                .contains("取消")
-        );
+        assert!(install(
+            dir.path(),
+            &offline,
+            "tetris",
+            &cancel,
+            |_| Ok(()),
+            |_| panic!()
+        )
+        .unwrap_err()
+        .contains("取消"));
     }
 }

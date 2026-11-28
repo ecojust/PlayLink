@@ -1468,6 +1468,7 @@
   "刷新列表": "Refresh list",
   "首次游玩或部署时下载，之后可离线使用。": "Games download the first time you play or deploy them. You can use them offline afterwards.",
   "正在准备本地游戏，首次使用需要下载…": "Preparing your local game. The first launch requires a download…",
+  "正在校验游戏文件…": "Verifying game files…",
   "正在下载游戏资源…": "Downloading game files…",
   "游戏库清单无效": "Invalid game library catalog",
   "游戏不在目录中": "This game is not in the catalog",

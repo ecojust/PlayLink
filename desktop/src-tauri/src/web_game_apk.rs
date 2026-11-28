@@ -76,16 +76,20 @@ fn prepare_project(
     cancel: &AtomicBool,
     mut report: impl FnMut(Progress) -> Result<(), String>,
 ) -> Result<GameApk, String> {
-    let stage = |stage: &str| Progress {
-        stage: stage.into(),
+    let game = catalog.game(id)?;
+    let root = crate::offline_game_library::ensure_with_catalog(
+        directory,
+        catalog,
+        id,
+        cancel,
+        &mut report,
+    )?;
+    report(Progress {
+        stage: "preparing".into(),
         downloaded: 0,
         total: 0,
         item_id: Some(id.into()),
-    };
-    let game = catalog.game(id)?;
-    report(stage("downloading"))?;
-    let root = crate::offline_game_library::ensure_with_catalog(directory, catalog, id, cancel)?;
-    report(stage("preparing"))?;
+    })?;
     let mut output = NamedTempFile::new_in(directory).map_err(|e| e.to_string())?;
     let files = game
         .files

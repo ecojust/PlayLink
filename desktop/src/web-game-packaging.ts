@@ -1,5 +1,6 @@
 import {Channel, invoke} from '@tauri-apps/api/core';
 import type {DeviceTarget, MarketProgress} from './types';
+import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {message, t} from './i18n';
 export type GameKind = 'online' | 'hosted' | 'project';
 
@@ -49,9 +50,7 @@ export class WebGamePackaging {
       ${online ? `<p class="hint" data-online-apk>${t('首次获取正式 APK 需要联网。')}</p>` : kind === 'project' ? `<p class="hint">${t('首次游玩或部署时下载，之后可离线使用。')}</p>` : ''}
       ${device ? `<p data-deployment-device></p><div data-deployment-steps>${deploymentSteps(kind, 'pack')}</div>` : ''}
       <p role="status" aria-live="polite" data-apk-status></p>
-      <div class="game-apk-progress" data-apk-progress hidden>
-        <progress aria-label="${t('下载进度')}"></progress><span></span>
-      </div>
+      <div class="game-download-progress" data-apk-progress hidden>${gameDownloadMeter()}</div>
       <div class="game-apk-actions">
         <button type="button" class="primary" data-apk-connect hidden>${t('前往设备连接')}</button>
         <button type="button" data-apk-retry hidden>${t('重试')}</button>
@@ -61,8 +60,6 @@ export class WebGamePackaging {
     if (device) dialog.querySelector('[data-deployment-device]')!.textContent = deploymentDevice(device);
     const status = dialog.querySelector<HTMLElement>('[data-apk-status]')!;
     const transfer = dialog.querySelector<HTMLElement>('[data-apk-progress]')!;
-    const bar = transfer.querySelector('progress')!;
-    const bytes = transfer.querySelector('span')!;
     const connect = dialog.querySelector<HTMLButtonElement>('[data-apk-connect]')!;
     const retry = dialog.querySelector<HTMLButtonElement>('[data-apk-retry]')!;
     const closeButton = dialog.querySelector<HTMLButtonElement>('[data-apk-close]')!;
@@ -103,20 +100,10 @@ export class WebGamePackaging {
             if (kind === 'project') status.textContent = t('正在准备电视 APK…');
             return;
           }
-          const label = event.stage === 'verifying' ? t('正在校验安装包…') :
+          const label = event.stage === 'verifying' ? (kind === 'project' ? t('正在校验游戏文件…') : t('正在校验安装包…')) :
             kind === 'project' ? t('正在下载游戏资源…') : t('正在下载安装包…');
           if (status.textContent !== label) status.textContent = label;
-          transfer.hidden = event.stage !== 'downloading';
-          if (transfer.hidden) return;
-          if (event.total > 0) {
-            bar.max = event.total;
-            bar.value = event.downloaded;
-          } else {
-            bar.removeAttribute('value');
-          }
-          const received = (event.downloaded / 1048576).toFixed(1);
-          bytes.textContent = event.total ? received + ' / ' + (event.total / 1048576).toFixed(1) + ' MiB' :
-            event.downloaded ? received + ' MiB' : '';
+          updateGameDownloadMeter(transfer, event);
         });
         preparing = onProgress;
         const result = await invoke<GameApk>('build_web_game_apk', {gameId, onProgress});

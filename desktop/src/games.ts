@@ -1,8 +1,10 @@
-import {invoke} from '@tauri-apps/api/core';
+import {Channel, invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
 import {desktop, type McpInfo} from './bridge';
 import {locale, message, t} from './i18n';
+import type {MarketProgress} from './types';
+import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-packaging';
 
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
@@ -275,7 +277,8 @@ export class Games {
       <div class="game-status" role="status" aria-label="${t('游戏状态')}" tabindex="0">
         <p><span data-frame-status></span> <span data-socket-status></span></p>
       </div>
-    </div>`;
+    </div>
+    <div class="game-download-progress" data-game-download-progress hidden>${gameDownloadMeter()}</div>`;
     const frame = document.createElement('iframe');
     frame.title = title;
     frame.allow = 'gamepad; fullscreen; autoplay';
@@ -350,7 +353,13 @@ export class Games {
     const frame = active.frame;
     if (desktop) {
       const revision = packageRevision(this.catalog!, game);
-      void invoke<string>('local_game_base', {gameId:id}).then(base => {
+      const transfer = this.player.querySelector<HTMLElement>('[data-game-download-progress]')!;
+      const onProgress = new Channel<MarketProgress>(event => {
+        if (this.active !== active) return;
+        updateGameDownloadMeter(transfer, event);
+        this.status('[data-frame-status]', event.stage === 'verifying' ? t('正在校验游戏文件…') : t('正在下载游戏资源…'));
+      });
+      void invoke<string>('local_game_base', {gameId:id, onProgress}).then(base => {
         const url = new URL(base);
         if (!localOrigins.has(url.origin) || !url.pathname.startsWith('/games/') || !url.pathname.endsWith('/')) {
           throw new Error(t('本地游戏资源暂不可用。'));
@@ -365,6 +374,9 @@ export class Games {
         if (this.active === active) {
           this.status('[data-frame-status]', message(error instanceof Error ? error.message : String(error)));
         }
+      }).finally(() => {
+        onProgress.onmessage = () => {};
+        transfer.hidden = true;
       });
     } else {
       active.origin = new URL(libraryWeb).origin;
