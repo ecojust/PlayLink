@@ -108,7 +108,9 @@ public class StoreDownloaderTest {
         }, directory -> Long.MAX_VALUE);
         for (String path : new String[] {"media/../example.apk", "/" + PATH,
                 "https://evil.example/a.apk", PATH + "?foo=bar", PATH + "#fragment",
-                "media/example/%2e%2e.apk", "media/example/a..apk"}) {
+                "media/example/nested/example.apk", "tv-apps/apps/example/example.apk",
+                // Older GitHub catalog paths are also outside the independent APK market.
+                "resource/apps/example/%2e%2e.apk", "resource/apps/example/a..apk"}) {
             expect(StoreDownloader.Reason.INVALID_ENTRY, () -> downloader.download(
                     catalog(REVISION), entry(APK, path), new Cancellation(), null));
         }
