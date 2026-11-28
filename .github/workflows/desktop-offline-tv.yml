@@ -7,7 +7,7 @@ permissions:
 jobs:
   screens:
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,12 +19,15 @@ jobs:
           set -euo pipefail
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git config user.name 'github-actions[bot]'
-          for run in 46167563372 46167687321; do
-            out="qa-evidence/$run/initial"
-            for n in {1..60}; do
-              if gh run download "$run" -n horizon-drive-first-frame -D "$out"; then break; fi
+          run=46168002341
+          for profile in low final; do
+            out="qa-evidence/$run/$profile"
+            mkdir -p "$out"
+            for n in {1..140}; do
+              if gh run download "$run" -n "gameplay-horizon-drive-$profile.apk" -D "$RUNNER_TEMP/$profile"; then break; fi
               sleep 7
             done
+            for file in "$RUNNER_TEMP/$profile/"*; do case "$file" in *.png|*.json|*.txt) cp "$file" "$out/";; esac; done
             git add --sparse "$out"
             git commit -m "Collect renderer diagnostics from Android TV test $run"
             git push origin HEAD:"$GITHUB_REF_NAME"
