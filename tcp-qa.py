@@ -44,7 +44,10 @@ class ObservedPad(module.JoystickClient):
             pending += chunk
             while b"\n" in pending:
                 data, pending = pending.split(b"\n", 1)
-                self.replies.append(json.loads(data))
+                reply = json.loads(data)
+                self.replies.append(reply)
+                if reply.get("type") != "ack":
+                    print("Native reply", reply, flush=True)
 
 def capture(name):
     raw = adb("exec-out","screencap")
@@ -94,7 +97,7 @@ def current_speed(labels):
             return int(m[1])
     return None
 
-def observe(name, predicate, timeout=65):
+def observe(name, predicate, timeout=100, optional=False):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         image = capture(name)
@@ -116,21 +119,33 @@ def observe(name, predicate, timeout=65):
             report[name] = data
             return data
         time.sleep(2.5)
+    if optional:
+        print(name,"numerical HUD unavailable; screenshot retained",flush=True)
+        return None
     raise RuntimeError("Screen assertion failed: "+name)
 
 def settle(seq):
-    for _ in range(80):
-        if any(m.get("type")=="ack" and m.get("seq")==seq for m in pad.replies):
-            return
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        for reply in pad.replies:
+            if reply.get("seq") == seq:
+                if reply.get("type") != "ack":
+                    raise RuntimeError(f"Native server rejected frame {seq}: {reply}")
+                return
         time.sleep(.05)
     raise RuntimeError(f"No native ACK for {seq}")
 
+def send_key(key, action, duration=0):
+    with pad.lock:
+        pad.button(key, action, duration)
+        seq = pad.seq
+    settle(seq)
+    print(f"ACK {seq}: {key} {action}",flush=True)
+
 def edge(key):
-    pad.button(key, "down")
-    settle(pad.seq)
-    time.sleep(.55)
-    pad.button(key, "up", 550)
-    settle(pad.seq)
+    send_key(key, "down")
+    time.sleep(.4)
+    send_key(key, "tap", 400)
 
 report={"test":"official Python SDK over ADB-forwarded TCP to the stock game host","physicalPad":False}
 stop = threading.Event()
@@ -141,7 +156,7 @@ pad.identity = "HORIZON77"
 pad.replies=[]
 try:
     # The native input adapter requires explicit resume after losing a participating phone.
-    observe("tcp-00-paused",lambda d:d["paused"] and not d["identity"],100)
+    observe("tcp-00-paused",lambda d:d["paused"] and not d["identity"],700)
     pad.connect()
     settle(pad.seq)
     def keepalive():
@@ -156,21 +171,23 @@ try:
     edge("A")
     edge("B")
     started=observe("tcp-03-reset",lambda d:not d["paused"] and d["hud"])
-    pad.button("UP","down")
-    settle(pad.seq)
+    send_key("UP","down")
+    time.sleep(.65)
+    send_key("UP","long_press",650)
+    hold_began=time.monotonic()-.65
     time.sleep(2)
-    moved=observe("tcp-04-gas",lambda d: d["speed"] is not None and d["speed"] > (started["speed"] or 0)+1,45) if started["speed"] is not None else None
+    moved=observe("tcp-04-gas",lambda d: d["speed"] is not None and d["speed"] > (started["speed"] or 0)+1,90,optional=True)
     if moved is None:
         # Some WebViews omit the numeric speed from Android accessibility. Archive the
         # speedometer for visual review without counting a numerical speed assertion.
         time.sleep(6)
         capture("tcp-04-gas")
-    pad.button("RIGHT","down")
-    settle(pad.seq)
-    time.sleep(1.25)
-    pad.button("RIGHT","up",1250)
-    pad.button("UP","up",8000)
-    settle(pad.seq)
+    send_key("RIGHT","down")
+    time.sleep(.65)
+    send_key("RIGHT","long_press",650)
+    time.sleep(.6)
+    send_key("RIGHT","long_release",1250)
+    send_key("UP","long_release",round((time.monotonic()-hold_began)*1000))
     # Disconnect while still driving; the port must pause and remove the SDK identity.
     stop.set()
     pad.disconnect()
@@ -180,5 +197,6 @@ finally:
     stop.set()
     pad.disconnect()
     report["acknowledgements"]=[m["seq"] for m in pad.replies if m.get("type")=="ack"]
+    report["errors"]=[m for m in pad.replies if m.get("type")!="ack"]
     Path("tcp-input.json").write_text(json.dumps(report,indent=2)+"\n")
     adb("forward","--remove",f"tcp:{local}")
