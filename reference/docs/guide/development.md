@@ -26,7 +26,7 @@
 
 ## MCP / Agent
 
-当前源码版提供两项 stdio 配置。从对应页面复制配置到 Agent 客户端并保持管理器打开。需要同时使用时，将两项加入同一个 `mcpServers` 对象。
+从 0.10.0 起，管理器提供两项 stdio 配置。从对应页面复制配置到 Agent 客户端并保持管理器打开。需要同时使用时，将两项加入同一个 `mcpServers` 对象。
 
 - 「游戏 → 本地游戏」提供 `puretv-games`，使用 `--game-mcp` 和 `game-mcp-session.json`。六个游戏工具支持登记、列出、打开本机网页游戏，查询手柄协议与状态，以及发送测试按键。
 - 「设备连接 → 设备 MCP」提供 `puretv`，使用 `--mcp` 和 `mcp-session.json`。Agent 与窗口共用当前电视、Android 用户、ADB 配置和操作记录。连接后可用 `get_state` 确认设备，再管理应用、启动器布局或市场下载。

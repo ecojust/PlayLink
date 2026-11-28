@@ -1,12 +1,12 @@
 # pureTV 电视系统管理器
 
-**pureTV Manager 0.9.0** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
+**pureTV Manager 0.10.0** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
 
-下载：[0.9.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
+下载：[0.10.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
 
-**0.9.0 之后的源码版**统一从游戏库下载后游玩。在「游戏 → 线上游戏」中点击可玩的封面，管理器会从 `apps.b14f.com/game-library/web/` 下载游戏文件，校验后从本机启动。封面右下角出现「已下载」后可离线重玩，升级管理器会保留下载。尚未提供桌面游戏包的卡片会提示暂不可玩。「部署到电视」可准备 APK 并安装到已授权的电视。《Kart Rush》和《CF 运输船》首次部署时会另行下载正式电视安装包。[使用说明](../reference/docs/guide/README.md#在电脑上玩)
+**0.10.0**统一从游戏库下载后游玩。在「游戏 → 线上游戏」中点击可玩的封面，管理器会从 `apps.b14f.com/game-library/web/` 下载游戏文件，校验后从本机启动。封面右下角出现「已下载」后可离线重玩，升级管理器会保留下载。尚未提供桌面游戏包的卡片会提示暂不可玩。「部署到电视」可准备 APK 并安装到已授权的电视。《Kart Rush》和《CF 运输船》首次部署时会另行下载正式电视安装包。[使用说明](../reference/docs/guide/README.md#在电脑上玩)
 
-0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，现从 `launcher/` 和 `media/` 读取电视应用，从 `client/` 读取管理器更新。论坛仍使用 Gitee Issues。**0.5.7 及更早版本请从上方发布页手动安装 0.9.0**，旧客户端不会自动切换下载地址。
+0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，现从 `launcher/` 和 `media/` 读取电视应用，从 `client/` 读取管理器更新。论坛仍使用 Gitee Issues。**0.5.7 及更早版本请从上方发布页手动安装 0.10.0**，旧客户端不会自动切换下载地址。
 
 0.8.1 内置完整游戏资源，较早版本更新器的单文件上限为 256 MiB。若提示文件过大，可直接从发布页下载对应平台的安装文件并覆盖安装。
 
@@ -50,14 +50,14 @@
 应用对整个 `.app` 执行 ad-hoc 签名，最低系统版本为 macOS 11。**ad-hoc 签名不是 Developer ID 签名，也不代表通过 Apple 公证**；首次打开仍可能出现来源或开发者验证提示。
 
 - 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 pureTV Manager 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
-- 提示「已损坏，无法打开」：先从本仓库的 [0.9.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
+- 提示「已损坏，无法打开」：先从本仓库的 [0.10.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
 
   ```bash
   cd ~/Downloads
-  shasum -a 256 pureTV-Manager-0.9.0-macos-arm64.dmg
+  shasum -a 256 pureTV-Manager-0.10.0-macos-arm64.dmg
   ```
 
-  Intel Mac 将上述文件名换为 `pureTV-Manager-0.9.0-macos-x64.dmg`。
+  Intel Mac 将上述文件名换为 `pureTV-Manager-0.10.0-macos-x64.dmg`。
 
   将输出的完整 SHA256 与 `SHA256SUMS.txt` 中同名文件的一行比较；不一致时重新下载，不要打开该副本。校验一致后，重新将 DMG 中的应用拖入「应用程序」，覆盖旧版。
 
@@ -140,7 +140,7 @@
 
 在侧栏「游戏」选择「线上游戏」，点击封面即可在电脑上游玩。连接电视后，点击卡片上的「部署到电视」可准备游戏 APK 并安装到当前电视。「本地游戏」用于打开自行制作的网页游戏。
 
-0.8.3、0.8.4 和 0.9.0 的安装包使用旧仓库地址获取《Kart Rush》和《CF 运输船》的电视 APK。游戏项目迁入 `reference/` 后，这两个按钮首次下载或修复损坏缓存时会失败，已校验的 APK 缓存仍可部署。可以下载对应 APK，在「应用管理 → 待安装应用 → 添加安装包」中选中它，连接电视后点击「安装所选」。使用包含新地址的管理器构建后，可恢复从游戏卡片直接下载。[Kart Rush 0.1.3](../reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1) · [CF 运输船 0.1.3](../reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1)
+0.8.3、0.8.4 和 0.9.0 的安装包使用旧仓库地址获取《Kart Rush》和《CF 运输船》的电视 APK。游戏项目迁入 `reference/` 后，这两个按钮首次下载或修复损坏缓存时会失败，已校验的 APK 缓存仍可部署。可以下载对应 APK，在「应用管理 → 待安装应用 → 添加安装包」中选中它，连接电视后点击「安装所选」。升级到 0.10.0 后，可直接从游戏卡片下载。[Kart Rush 0.1.3](../reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1) · [CF 运输船 0.1.3](../reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1)
 
 旧的 46 款通用电脑播放器（`pureTV-Games-portable.zip` 和 `pureTV-Games.exe`）也将旧地址写入了下载清单。需要重新下载时，解压便携 ZIP，在其中的 `catalog.json` 将 `/refs/heads/master/` 替换为 `/03b858753eeacfd899b679152f5c788ed828590f/`，再用其中的 `launcher.py` 运行所需游戏。播放器会校验原版本的文件大小和 SHA-256。同一用户下的旧 Windows EXE 会复用该缓存。逐款发行的 macOS 和 Windows 独立安装包自带游戏内容。[46 款便携播放器原件与校验清单](https://github.com/ecojust/pureTV/tree/03b858753eeacfd899b679152f5c788ed828590f/tools/pc-games/packages)
 
@@ -179,12 +179,12 @@ python3 -m http.server --directory /tmp/puretv-site 8080
 
 ## MCP / Agent
 
-当前源码版可按任务复制配置。保持管理器窗口打开，在 Agent 客户端的 `mcpServers` 中添加对应条目。需要两类工具时可同时添加两项。
+0.10.0 可按任务复制配置。保持管理器窗口打开，在 Agent 客户端的 `mcpServers` 中添加对应条目。需要两类工具时可同时添加两项。
 
 - 在「游戏 → 本地游戏」复制 `puretv-games`（`--game-mcp`、`game-mcp-session.json`）。六个游戏工具用于登记、列出和打开本机网页游戏，读取手柄协议与状态，以及发送测试按键。
 - 在「设备连接 → 设备 MCP」复制 `puretv`（`--mcp`、`mcp-session.json`）。设备工具与窗口共用当前电视、Android 用户、ADB、操作锁和记录，支持应用管理、启动器布局和市场安装等操作。
 
-已发布的 0.9.0 在两处均提供合并了游戏与设备工具的 `puretv` 配置。[接入步骤、完整配置与工具](docs/mcp.md)
+0.9.0 在两处均提供合并了游戏与设备工具的 `puretv` 配置。升级后，可保留这项配置管理电视，再从「本地游戏」复制 `puretv-games` 来开发游戏。[接入步骤、完整配置与工具](docs/mcp.md)
 
 ## 操作范围与恢复
 

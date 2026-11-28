@@ -26,7 +26,7 @@ For changes and test results across versions 0.5.0–0.5.2 of the nine Android T
 
 ## MCP and agents
 
-The current source build provides two stdio services. Copy the configuration for your task into your agent client and keep the manager open. To use both, add both entries to the same `mcpServers` object.
+Starting with 0.10.0, Manager provides two stdio services. Copy the configuration for your task into your agent client and keep the manager open. To use both, add both entries to the same `mcpServers` object.
 
 - **Games → Local games** provides `puretv-games`, using `--game-mcp` and `game-mcp-session.json`. Its six tools register, list and open local web games, describe the controller protocol, inspect controller state and send a test button press.
 - **Connection → Device MCP** provides `puretv`, using `--mcp` and `mcp-session.json`. The agent shares the current TV, Android user, ADB settings and operation history with the window. Call `get_state` to check the device before managing apps, launcher layouts or market downloads.
