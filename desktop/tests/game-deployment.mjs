@@ -96,6 +96,7 @@ export async function checkGameDeployment(check, snapshot, withoutAdb) {
     await feedback(page).getByRole('button',{name:'前往启动器'}).waitFor();
     assert.equal(await feedback(page).locator('[data-deploy-step="complete"]').getAttribute('data-state'),'done');
     assert.deepEqual(await page.evaluate(()=>window.__deployInstalls.map(v=>v.request.paths)),[['/cache/games/kart-rush-0.1.0.apk']]);
+    assert.equal(await page.locator('[data-downloaded-game="kart-rush"]').count(),0, 'Fetching a TV APK does not download the desktop web package');
   });
 
   await check('game deployment retries an unconfirmed APK without suggesting a launcher first',async page=>{
