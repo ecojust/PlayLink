@@ -28,27 +28,18 @@ jobs:
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64' >/dev/null
           echo no | "$sdk/avdmanager" create avd -n horizon -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
-          avd="$ANDROID_AVD_HOME/horizon.avd/config.ini"
-          sed -i '/^hw.lcd.width=/d;/^hw.lcd.height=/d;/^hw.lcd.density=/d;/^skin.name=/d;/^skin.path=/d' "$avd"
-          cat >> "$avd" <<'AVD'
-          vm.heapSize=512
-          hw.lcd.width=768
-          hw.lcd.height=432
-          hw.lcd.density=160
-          skin.name=768x432
-          skin.path=_no_skin
-          AVD
           free -h
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
           xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           for i in {1..100}; do
             if ! kill -0 "$pid"; then tail -70 "$RUNNER_TEMP/emulator.log"; exit 1; fi
-            if [[ "$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then break; fi
+            if [[ "$(timeout 8 adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then break; fi
             if (( i % 8 == 0 )); then adb devices -l; tail -7 "$RUNNER_TEMP/emulator.log"; fi
             sleep 3
           done
-          adb shell pm list features | grep android.software.leanback
+          timeout 10 adb shell pm list features | grep android.software.leanback
+          echo 'TV_BOOTED=yes' >> "$GITHUB_ENV"
           adb shell wm size 768x432
           adb shell wm density 160
           adb shell input keyevent KEYCODE_WAKEUP
@@ -104,7 +95,7 @@ jobs:
           curl --retry 3 -fsSL "$ghurl/phone-qa.py" -o "$RUNNER_TEMP/phone-qa.py"
           "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/phone-qa.py"
       - name: Connect and drive with a Wi-Fi protocol controller
-        if: always() && !cancelled()
+        if: always() && !cancelled() && env.TV_BOOTED == 'yes'
         run: |
           set -eu
           cd "$RUNNER_TEMP/evidence"
@@ -113,7 +104,7 @@ jobs:
           curl --retry 3 -fsSL "$ghurl/puretv-joystick/joystick_sdk.py" -o "$RUNNER_TEMP/joystick_sdk.py"
           "$RUNNER_TEMP/game-tests/bin/python" "$RUNNER_TEMP/tcp-qa.py" "$RUNNER_TEMP/joystick_sdk.py"
       - name: Capture Android runtime diagnostics
-        if: always() && !cancelled()
+        if: always() && !cancelled() && env.TV_BOOTED == 'yes'
         run: |
           set +e
           cd "$RUNNER_TEMP/evidence"
@@ -139,7 +130,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Save TV test evidence for review
-        if: always() && !cancelled()
+        if: always() && !cancelled() && env.TV_BOOTED == 'yes'
         run: |
           out="qa-evidence/$GITHUB_RUN_ID"
           mkdir -p "$out"
