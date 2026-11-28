@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-28-011](2026-11-28-011.md) | in_progress | 用本地贪吃蛇验证 MCP | 准备制作网页游戏并实测导入、启动和手柄输入。 |
+| [2026-11-28-011](2026-11-28-011.md) | completed | 用本地贪吃蛇验证 MCP | 正式 0.9.0 原生窗口通过手柄实玩；修复冷启动丢失打开请求，5 次冷启动均一次打开。[实测截图](../desktop/docs/examples/snake-playing.png) · [PR #118](https://github.com/ecojust/pureTV/pull/118) |
 | [2026-11-28-010](2026-11-28-010.md) | completed | 首页游戏卡片直接打开网页，与网页游戏库的数量和分类同步 | 双语首页 50 款、6 类与网页清单一致。封面和名称共用游玩链接，已验证 100 个中英文 HTML 入口。[PR #115](https://github.com/ecojust/pureTV/pull/115) |
 | [2026-11-28-009](2026-11-28-009.md) | completed | 电视应用去除游戏并整理资源和参考目录 | 顶层目录已更名为 tv-apps，保留 10 款启动器和 7 款应用。手柄游戏工程、开发参考与第三方归档已迁入 reference，50 款电视游戏均通过 APK 准备、导出和验签。[资源整理](https://github.com/ecojust/pureTV/pull/112) · [游戏工程迁移](https://github.com/ecojust/pureTV/pull/113) · [移除 release、清理并迁移 docs](https://github.com/ecojust/pureTV/pull/114) · [电视应用目录更名](https://github.com/ecojust/pureTV/pull/116) · [控制器测试路径](https://github.com/ecojust/pureTV/pull/117) |
 | [2026-11-28-008](2026-11-28-008.md) | completed | 移除六款作者托管游戏并复核剩余游戏网页源码 | 50 款均有网页本体并通过断网启动，开发工程位于各自游戏目录。另记录每日挑战头像 404 及两款上游许可待确认。[下架](https://github.com/ecojust/pureTV/pull/110) · [复核](https://github.com/ecojust/pureTV/pull/111) |
