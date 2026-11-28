@@ -28,6 +28,10 @@ jobs:
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64' >/dev/null
           echo no | "$sdk/avdmanager" create avd -n horizon -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
+          mkdir -p "$HOME/.android"
+          if [[ ! -s "$HOME/.android/adbkey" ]]; then adb keygen "$HOME/.android/adbkey"; fi
+          adb start-server
+          adb devices
           free -h
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
           xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
