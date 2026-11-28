@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Render four-column README galleries from resource metadata and English data."""
+"""Render the resource and web game galleries for the project READMEs."""
 import json,re
-from collections import Counter
 from html import escape
 from pathlib import Path
 from resource_catalog import catalog_directories, catalog_identity
-from readme_game_gallery import card_link, card_table, game_catalog, game_index
+from readme_game_gallery import card_link, card_table, game_index
 root=Path(__file__).resolve().parents[1]
 entries=[(catalog_identity(root,folder),json.loads((folder/'resource.json').read_text())) for folder in catalog_directories(root)]
 counts={kind:sum(info['kind']==kind for key,info in entries if not key.startswith('reference/joystick-games/')) for kind in ('launcher','app')}
@@ -122,8 +121,7 @@ def main():
     validate_english()
     groups = ordered_groups()
     home_resources = {key: groups[key] for key in ('launcher', 'media')}
-    genres = json.loads((root/'tools/readme-app-games.json').read_text())
-    catalog = game_catalog(genres, dict(groups['game']), ENGLISH, root)
+    catalog = json.loads((root/'game-library/web/catalog.json').read_text(encoding='utf-8'))
     rendered = {}
     for filename,locale in [('README.md','zh'),('README.en.md','en')]:
         p=root/filename;text=p.read_text()
@@ -133,10 +131,6 @@ def main():
         text = replace_index(text, 'management-index', management_table(groups['tools'], locale))
         text = replace_index(text, 'resource-index', tables('resource/', home_resources, locale))
         text = replace_index(text, 'game-index', game_index(catalog, locale))
-        page_cards = Counter(re.findall(r'<a\s+href="([^"]+)">\s*<img\b', text))
-        for genre in catalog:
-            for card in genre['cards']:
-                assert page_cards[card['page']] == 1, f'{filename}: expected one image card for {card["page"]}'
         rendered[p] = text
     tv_resources = {key: groups[key] for key in ('launcher', 'media', 'tools')}
     rendered[root/'resource/README.md'] = ('# 电视 APK 资源目录\n\n启动器位于 `launcher/`，影音和工具应用位于 `apps/`，游戏的源码与签名 APK 位于 [reference/joystick-games/](../reference/joystick-games/)。下表按商城资源分类，点击名称可查看对应软件及其 APK。[浏览首页全部游戏](../README.md#games)\n\n启动器布局自定义使用管理器可识别的 layout.json 接口，当前配套启动器使用 v5 users/system 协议。界面预览与相关许可见各文件夹说明。\n\n'+tables('',tv_resources)+'\n\n开发者请参阅 [开发与协议 README](../reference/README-development.md)，包含 layout.json 字段说明、画面对照、构建与测试。'+'\n\n维护校验：`python tools/resource_catalog.py --build-tools <Android Build Tools 34.0.0 目录>`。索引由 `python tools/update-resource-index.py` 根据资源元数据生成。\n')

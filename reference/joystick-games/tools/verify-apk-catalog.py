@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Check published game APK references and their exact bytes in the source tree."""
+"""Verify published game APKs and the separately curated web game gallery."""
 
 from functools import cache
 import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import urlsplit
 from zipfile import ZipFile, BadZipFile
 
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools'))
+from readme_game_gallery import game_index
+
 GAMES = ROOT / 'reference/joystick-games'
 RAW = 'https://github.com/ecojust/pureTV/raw/refs/heads/master/'
 RAW_CONTENT = 'https://raw.githubusercontent.com/ecojust/pureTV/master/'
@@ -52,11 +56,11 @@ def check(slug, filename, reference=None, *, version=None, size=None, sha256=Non
 
 def check_android(slug, data):
     filename = data.get('file') or Path(urlsplit(data['url']).path).name
-    check(slug, filename, data.get('url'), version=data.get('versionName', data.get('version')),
-          size=data['bytes'], sha256=data['sha256'])
+    return check(slug, filename, data.get('url'), version=data.get('versionName', data.get('version')),
+                 size=data['bytes'], sha256=data['sha256'])
 
 
-def main():
+def verify_apk_catalog():
     order = read_json('tools/resource-order.json')
     apps = ROOT / 'resource/apps'
     indexed_apps = {m.parent.relative_to(ROOT / 'resource').as_posix() for m in apps.glob('*/resource.json')}
@@ -78,9 +82,8 @@ def main():
             raise ValueError(f"Unexpected game directory: {game['gameDir']}")
         if game.get('android'):
             check_android(game['id'], game['android'])
-    desktop = read_json('tools/pc-games/catalog.json')
-    for game in desktop:
-        check_android(game['id'], game)
+    desktop = [(game['id'], check_android(game['id'], game))
+               for game in read_json('tools/pc-games/catalog.json')]
 
     for path in GAMES.glob('*/packages.json'):
         android = read_json(path).get('android')
@@ -91,42 +94,65 @@ def main():
         package = {**release, **release.get('package', {}), **release.get('apk', {})}
         check_android(path.parent.name, package)
 
-    expected = {}
+    # These manifests describe the native packages, independently of the web library.
+    packages = []
     for genre in read_json('tools/readme-app-games.json'):
         for game in genre['games']:
             if 'resource' in game:
-                page = game['resource'] + '/'
-                expected[page] = resources[game['resource']]
+                slug = Path(game['resource']).name
+                package = resources[game['resource']]
             else:
+                slug = Path(game['page']).name
                 reference = game['apk']
-                filename = Path(urlsplit(reference).path).name
-                relative = check(Path(game['page']).name, filename, reference)
-                expected[game['page']] = relative
-    slugs = [Path(page).name for page in expected]
-    if [game['id'] for game in desktop] != slugs:
-        raise ValueError('Desktop game catalog differs from the homepage')
-    if not {game['id'] for game in clients}.issubset(slugs):
-        raise ValueError('Client download catalog includes a game outside the homepage')
-    if not resources.keys() <= {page.rstrip('/') for page in expected}:
-        raise ValueError('Resource game catalog includes a game outside the homepage')
-    for name in ('README.md', 'README.en.md'):
+                package = check(slug, Path(urlsplit(reference).path).name, reference)
+            packages.append((slug, package))
+    slugs = {slug for slug, _ in packages}
+    if len(slugs) != len(packages) or desktop != packages:
+        raise ValueError('Native package catalog differs from the desktop APK catalog')
+    if not {game['id'] for game in clients} <= slugs:
+        raise ValueError('Client release contains a game outside the native package catalog')
+    if not {Path(resource).name for resource in resources} <= slugs:
+        raise ValueError('Resource game is missing from the native package catalog')
+
+
+def verify_web_gallery():
+    library = ROOT / 'game-library'
+    catalog = read_json(library / 'web/catalog.json')
+    for game in catalog['games']:
+        slug = game['id']
+        if not re.fullmatch(r'[a-z0-9-]+', slug):
+            raise ValueError(f'Invalid web game ID: {slug}')
+        for filename in ('tv.html', 'thumb.png'):
+            relative = f'web/{slug}/{filename}'
+            matches = [entry for entry in game['files'] if entry['path'] == relative]
+            if len(matches) != 1:
+                raise ValueError(f'Expected exactly one {relative} in the web catalog')
+            path = library / relative
+            if not path.is_file() or path.resolve() != path:
+                raise ValueError(f'Missing regular web gallery file: {relative}')
+            with path.open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if path.stat().st_size != matches[0]['bytes'] or digest != matches[0]['sha256']:
+                raise ValueError(f'Web catalog size or SHA-256 differs for {relative}')
+
+    start = '<!-- game-index:start -->'
+    end = '<!-- game-index:end -->'
+    for name, locale in (('README.md', 'zh'), ('README.en.md', 'en')):
         readme = (ROOT / name).read_text(encoding='utf-8')
-        gallery = readme.split('<!-- game-index:start -->')[1].split('<!-- game-index:end -->')[0]
-        actual = {}
-        for card in re.findall(r'<td\b[^>]*>(.*?)</td>', gallery, re.S):
-            links = re.findall(r'href="([^"]+)"', card)
-            if not links:
-                continue
-            page = links[0]
-            if page in actual:
-                raise ValueError(f'{name}: duplicate game card for {page}')
-            downloads = [url for url in links if urlsplit(url).path.endswith('.apk')]
-            if len(downloads) != 1:
-                raise ValueError(f'{name}: expected one APK in the game card for {page}')
-            actual[page] = downloads[0].removesuffix('?raw=1')
-        if actual != expected:
-            raise ValueError(f'{name}: game gallery APK links differ from the local game catalog')
-    print(f'Verified {apk_identity.cache_info().currsize} distinct repository APKs and both game galleries.')
+        if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) > readme.index(end):
+            raise ValueError(f'{name}: expected one game gallery between its markers')
+        gallery = readme.partition(start)[2].partition(end)[0].strip()
+        if gallery != game_index(catalog, locale).strip():
+            raise ValueError(f'{name}: game gallery differs from game-library/web/catalog.json; '
+                             'regenerate it with tools/update-resource-index.py')
+    return len(catalog['games'])
+
+
+def main():
+    verify_apk_catalog()
+    count = verify_web_gallery()
+    print(f'Verified {apk_identity.cache_info().currsize} distinct repository APKs '
+          f'and {count} web game cards in each README.')
 
 
 if __name__ == '__main__':
