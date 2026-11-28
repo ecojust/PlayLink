@@ -1,0 +1,6 @@
+11-28 17:27:41.000   201   201 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+11-28 17:27:41.005   201   201 I lowmemorykiller: Using psi monitors for memory pressure detection
+11-28 17:27:41.005   201   201 I lowmemorykiller: Process polling is supported
+11-28 17:27:41.006   201   201 I lowmemorykiller: Process reaper initialized with 2 threads in the pool
+11-28 17:28:02.891   625   659 I ActivityManager: Connection with lmkd established
+11-28 17:28:02.891   201   201 I lowmemorykiller: lmkd data connection established
