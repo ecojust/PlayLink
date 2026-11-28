@@ -2,7 +2,7 @@
 """Retain bounded original Windows CI evidence without browser cache or secrets."""
 import hashlib,importlib.util,json,os,shutil,traceback
 from pathlib import Path
-root=Path(__file__).resolve().parents[2];temp=Path(os.environ['RUNNER_TEMP']);out=temp/'evidence';out.mkdir(exist_ok=False)
+root=Path(__file__).resolve().parents[3];temp=Path(os.environ['RUNNER_TEMP']);out=temp/'evidence';out.mkdir(exist_ok=False)
 for name in ['build.log','install.log','runtime-normal.log','runtime-occupied.log','runtime-bootstrap.log','installer-tests.log','web-bridge-tests.log','source-inputs-tests.log','source-scope-tests.log','assets-tests.log','display-tests.log','observation-tests.log','window-lifecycle-tests.log','observation-replace-evidence.json']:
     if (temp/name).is_file():shutil.copy2(temp/name,out/name)
 for mode in ['runtime-normal','runtime-occupied','runtime-bootstrap']:
@@ -23,7 +23,7 @@ try:
 except Exception:
     (out/'source-scope-error.txt').write_text(traceback.format_exc(),encoding='utf-8')
     # Preserve available directly executed code even when source validation failed.
-    paths=[root/'joystick-games/tools'/name for name in source_scope.TOOLS]+[root/source_scope.WORKFLOW]
+    paths=[root/'reference/joystick-games/tools'/name for name in source_scope.TOOLS]+[root/source_scope.WORKFLOW]
     for directory in ('Sources','Web','tests'):paths.extend((root/source_scope.HOST/directory).rglob('*'))
 for path in paths:
     if path.is_file() and not path.is_symlink():

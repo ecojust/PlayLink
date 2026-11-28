@@ -2,53 +2,53 @@
 """Behavior tests for bounded source inventories, real local deps and omissions."""
 import copy,hashlib,importlib.util,io,json,struct,tempfile,unittest,zipfile
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('windows_inputs',ROOT/'joystick-games/tools/windows-inputs.py');scope=importlib.util.module_from_spec(spec);spec.loader.exec_module(scope)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('windows_inputs',ROOT/'reference/joystick-games/tools/windows-inputs.py');scope=importlib.util.module_from_spec(spec);spec.loader.exec_module(scope)
 class SourceScope(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.game=self.root/'joystick-games/sample';self.game.mkdir(parents=True)
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.game=self.root/'reference/joystick-games/sample';self.game.mkdir(parents=True)
         def put(name,text='source'):
             p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);return p
         self.put=put
         for name in ('CMakeLists.txt','dependencies.json','README.md','.gitattributes','.gitignore'):put(scope.HOST+'/'+name)
         for name in ('Sources/main.cpp','Web/bridge.js','tests/protocol.test.cpp'):put(scope.HOST+'/'+name)
-        for name in scope.TOOLS:put('joystick-games/tools/'+name)
-        for name in (scope.WORKFLOW,'joystick-games/catalog-registry.json','puretv-joystick/joystick_sdk.py'):put(name)
-        put('joystick-games/shared/web/input.js');put('joystick-games/shared/triptych/build.mjs')
-        for name in scope.GAME_REQUIRED:put('joystick-games/sample/'+name,'{}' if name.endswith('.json') else 'source')
-        put('joystick-games/sample/LICENSE');put('joystick-games/sample/src/nested/engine.js');put('joystick-games/sample/dist/tv.html');put('joystick-games/sample/dist/assets/track.glb')
+        for name in scope.TOOLS:put('reference/joystick-games/tools/'+name)
+        for name in (scope.WORKFLOW,'reference/joystick-games/catalog-registry.json','puretv-joystick/joystick_sdk.py'):put(name)
+        put('reference/joystick-games/shared/web/input.js');put('reference/joystick-games/shared/triptych/build.mjs')
+        for name in scope.GAME_REQUIRED:put('reference/joystick-games/sample/'+name,'{}' if name.endswith('.json') else 'source')
+        put('reference/joystick-games/sample/LICENSE');put('reference/joystick-games/sample/src/nested/engine.js');put('reference/joystick-games/sample/dist/tv.html');put('reference/joystick-games/sample/dist/assets/track.glb')
     def tearDown(self):self.tmp.cleanup()
     def selection(self):return scope.select('sample',self.root)
     def package(self,path,manifest):
         self.put(path+'/package.json',json.dumps(manifest));self.put(path+'/index.js','local dependency')
     def test_production_derivation_qa_and_complete_set_changes(self):
         baseline=scope.file_records(self.selection())
-        names=['joystick-games/sample/dist/assets/track.glb','joystick-games/sample/package-lock.json','joystick-games/shared/triptych/build.mjs','puretv-joystick/joystick_sdk.py','joystick-games/tools/windows-packages.py',scope.HOST+'/Sources/main.cpp',scope.WORKFLOW]
+        names=['reference/joystick-games/sample/dist/assets/track.glb','reference/joystick-games/sample/package-lock.json','reference/joystick-games/shared/triptych/build.mjs','puretv-joystick/joystick_sdk.py','reference/joystick-games/tools/windows-packages.py',scope.HOST+'/Sources/main.cpp',scope.WORKFLOW]
         for name in names:
             self.assertIn(name,baseline);p=self.root/name;old=p.read_bytes();p.write_bytes(old+b'\n');self.assertNotEqual(scope.file_records(self.selection()),baseline,name);p.write_bytes(old)
-        new=self.put('joystick-games/sample/dist/assets/new.ogg');self.assertNotEqual(scope.file_records(self.selection()),baseline);new.unlink()
-        removed=self.root/'joystick-games/sample/src/nested/engine.js';removed.unlink();self.assertNotEqual(scope.file_records(self.selection()),baseline)
+        new=self.put('reference/joystick-games/sample/dist/assets/new.ogg');self.assertNotEqual(scope.file_records(self.selection()),baseline);new.unlink()
+        removed=self.root/'reference/joystick-games/sample/src/nested/engine.js';removed.unlink();self.assertNotEqual(scope.file_records(self.selection()),baseline)
     def test_tracked_deletions_cannot_shrink_initial_frozen_inventory(self):
         initial=self.selection();blobs={name:{} for name in initial['files']};scope.verify_complete_git_selection(initial,blobs)
         (self.game/'src/nested/engine.js').unlink()
         with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(self.selection(),blobs)
-        self.put('joystick-games/sample/src/nested/engine.js');(self.root/'joystick-games/shared/triptych/build.mjs').unlink();(self.root/'joystick-games/shared/triptych').rmdir()
+        self.put('reference/joystick-games/sample/src/nested/engine.js');(self.root/'reference/joystick-games/shared/triptych/build.mjs').unlink();(self.root/'reference/joystick-games/shared/triptych').rmdir()
         with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(self.selection(),blobs)
     def test_packaged_assets_never_silently_skip_cache_names(self):
-        asset=self.put('joystick-games/sample/dist/node_modules/actual-image.png','asset bytes')
+        asset=self.put('reference/joystick-games/sample/dist/node_modules/actual-image.png','asset bytes')
         with self.assertRaisesRegex(AssertionError,'inside packaged assets'):self.selection()
-        asset.unlink();asset.parent.rmdir();selection=self.selection();blobs={name:{} for name in selection['files']};blobs['joystick-games/sample/dist/node_modules/actual-image.png']={}
+        asset.unlink();asset.parent.rmdir();selection=self.selection();blobs={name:{} for name in selection['files']};blobs['reference/joystick-games/sample/dist/node_modules/actual-image.png']={}
         with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(selection,blobs)
     def test_history_and_platform_siblings_excluded_but_asset_archives_kept(self):
         old=self.put(scope.HOST+'/docs/old/original-export/executed-source/docs/old.log','old original')
-        self.put('joystick-games/sample/docs/report.json','old report');self.put('joystick-games/shared/macos/Sources/Host.swift','other host')
-        asset=self.put('joystick-games/sample/assets/music.zip','actual source asset')
-        name='Sample-0.1.0-macos-universal.zip';self.put('joystick-games/sample/'+name,'old binary')
-        self.put('joystick-games/sample/macos-release.json',json.dumps({'game':'sample','packages':{name:{}}}))
-        result=self.selection();self.assertNotIn(old.relative_to(self.root).as_posix(),result['files']);self.assertNotIn('joystick-games/sample/'+name,result['files']);self.assertIn(asset.relative_to(self.root).as_posix(),result['files']);self.assertEqual(old.read_text(),'old original')
-        self.assertNotIn('joystick-games/shared/macos/Sources/Host.swift',result['files'])
+        self.put('reference/joystick-games/sample/docs/report.json','old report');self.put('reference/joystick-games/shared/macos/Sources/Host.swift','other host')
+        asset=self.put('reference/joystick-games/sample/assets/music.zip','actual source asset')
+        name='Sample-0.1.0-macos-universal.zip';self.put('reference/joystick-games/sample/'+name,'old binary')
+        self.put('reference/joystick-games/sample/macos-release.json',json.dumps({'game':'sample','packages':{name:{}}}))
+        result=self.selection();self.assertNotIn(old.relative_to(self.root).as_posix(),result['files']);self.assertNotIn('reference/joystick-games/sample/'+name,result['files']);self.assertIn(asset.relative_to(self.root).as_posix(),result['files']);self.assertEqual(old.read_text(),'old original')
+        self.assertNotIn('reference/joystick-games/shared/macos/Sources/Host.swift',result['files'])
     def test_release_descriptor_cannot_hide_build_script(self):
-        self.put('joystick-games/sample/macos-release.json',json.dumps({'game':'sample','packages':{'build.mjs':{}}}))
+        self.put('reference/joystick-games/sample/macos-release.json',json.dumps({'game':'sample','packages':{'build.mjs':{}}}))
         with self.assertRaisesRegex(AssertionError,'Unrecognized release output'):self.selection()
     def release_fixture(self,platform='macos',nested=True):
         # Small structural containers exercise source selection, not real package
@@ -63,11 +63,11 @@ class SourceScope(unittest.TestCase):
         basename='sample.apk' if platform=='android' else 'Sample-0.1.0-'+('macos-universal.zip' if platform=='macos' else 'windows-x64.zip')
         name=(platform+'/' if nested else '')+basename;data=archive.getvalue();target=self.game/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
         row={'file':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()};meta={'schemaVersion':1,'game':'sample',platform:row if platform=='android' else {'files':[row]}}
-        self.put('joystick-games/sample/packages.json',json.dumps(meta));return target,meta,row
+        self.put('reference/joystick-games/sample/packages.json',json.dumps(meta));return target,meta,row
     def test_exact_published_packages_are_excluded_but_metadata_is_bound(self):
         target,meta,row=self.release_fixture();sums=target.parent/'SHA256SUMS.txt';sums.write_text(row['sha256']+'  '+target.name+'\n')
         result=self.selection();name=target.relative_to(self.root).as_posix();self.assertNotIn(name,result['files']);self.assertIn(name,result['excluded'])
-        for name in ['joystick-games/sample/packages.json','joystick-games/sample/macos/SHA256SUMS.txt']:self.assertIn('scope-configuration',result['files'][name]['roles'])
+        for name in ['reference/joystick-games/sample/packages.json','reference/joystick-games/sample/macos/SHA256SUMS.txt']:self.assertIn('scope-configuration',result['files'][name]['roles'])
         git_files={name:{} for name in result['files']};git_files.update({name:{} for name in result['excluded']});scope.verify_complete_git_selection(result,git_files)
         sums.write_text('0'*64+'  '+target.name+'\n')
         with self.assertRaisesRegex(AssertionError,'checksum list differs'):self.selection()
@@ -89,17 +89,17 @@ class SourceScope(unittest.TestCase):
 
     def test_android_index_verifies_local_game_root_apk(self):
         target,meta,row=self.release_fixture('android',nested=False)
-        self.put('joystick-games/sample/android-release.json',json.dumps({'game':'sample','file':target.name}))
-        index=self.put('joystick-games/sample/android/SHA256SUMS.txt',row['sha256']+'  '+target.name+'\n')
+        self.put('reference/joystick-games/sample/android-release.json',json.dumps({'game':'sample','file':target.name}))
+        index=self.put('reference/joystick-games/sample/android/SHA256SUMS.txt',row['sha256']+'  '+target.name+'\n')
         result=self.selection()
         self.assertIn(target.relative_to(self.root).as_posix(),result['excluded'])
         self.assertIn('scope-configuration',result['files'][index.relative_to(self.root).as_posix()]['roles'])
         index.write_text('0'*64+'  '+target.name+'\n')
         with self.assertRaisesRegex(AssertionError,'checksum list differs'):self.selection()
     def test_new_release_metadata_does_not_hide_undeclared_source_in_directory(self):
-        target,meta,row=self.release_fixture();extra=self.put('joystick-games/sample/macos/build.mjs','real derivation source')
+        target,meta,row=self.release_fixture();extra=self.put('reference/joystick-games/sample/macos/build.mjs','real derivation source')
         with self.assertRaisesRegex(AssertionError,'Undeclared file'):self.selection()
-        extra.unlink();extra=self.put('joystick-games/sample/macos/assets/data.js')
+        extra.unlink();extra=self.put('reference/joystick-games/sample/macos/assets/data.js')
         with self.assertRaisesRegex(AssertionError,'Unexpected node'):self.selection()
     def test_missing_changed_and_wrong_size_package_fails_before_exclusion(self):
         target,meta,row=self.release_fixture();original=target.read_bytes()
@@ -156,7 +156,7 @@ class SourceScope(unittest.TestCase):
         data=buffer.getvalue();target.write_bytes(data);row.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest());(self.game/'packages.json').write_text(json.dumps(meta))
         with self.assertRaisesRegex(AssertionError,'Unsafe published archive path'):self.selection()
     def test_pending_platform_cannot_hide_an_unclassified_macos_directory(self):
-        self.put('joystick-games/sample/packages.json',json.dumps({'schemaVersion':1,'game':'sample','macos':{'status':'pending'}}));self.put('joystick-games/sample/macos/engine.js','source')
+        self.put('reference/joystick-games/sample/packages.json',json.dumps({'schemaVersion':1,'game':'sample','macos':{'status':'pending'}}));self.put('reference/joystick-games/sample/macos/engine.js','source')
         with self.assertRaisesRegex(AssertionError,'Unclassified game root directory'):self.selection()
     def test_deleted_tracked_source_cannot_be_masked_by_valid_mac_release(self):
         target,meta,row=self.release_fixture();initial=self.selection();blobs={name:{} for name in initial['files']};blobs[target.relative_to(self.root).as_posix()]={}
@@ -166,11 +166,11 @@ class SourceScope(unittest.TestCase):
         name='Sample-0.1.0-macos-universal.zip';tag='joystick-sample-v0.1.0'
         row={'file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/pureTV/releases/download/'+tag+'/'+name,'assetId':123,'bytes':105275042,'sha256':'a'*64}
         meta={'schemaVersion':1,'game':'sample','macos':{'version':'0.1.0','releaseTag':tag,'releaseId':456,'files':[row]}}
-        self.put('joystick-games/sample/packages.json',json.dumps(meta));return meta,row
+        self.put('reference/joystick-games/sample/packages.json',json.dumps(meta));return meta,row
     def test_remote_mac_metadata_never_excludes_a_source_path(self):
-        meta,row=self.remote_mac_fixture();result=self.selection();name='joystick-games/sample/'+row['file']
+        meta,row=self.remote_mac_fixture();result=self.selection();name='reference/joystick-games/sample/'+row['file']
         self.assertNotIn(name,result['files']);self.assertNotIn(name,result['excluded'])
-        self.assertIn('joystick-games/sample/packages.json',result['files']);self.assertIn('joystick-games/sample/dist/assets/track.glb',result['files'])
+        self.assertIn('reference/joystick-games/sample/packages.json',result['files']);self.assertIn('reference/joystick-games/sample/dist/assets/track.glb',result['files'])
         blobs={name:{} for name in result['files']};scope.verify_complete_git_selection(result,blobs)
         # Even a tracked filename matching the remote artifact must remain an
         # input omission; the declaration cannot hide a checkout deletion.
@@ -210,11 +210,11 @@ class SourceScope(unittest.TestCase):
         target.write_bytes(original);blobs={name:{} for name in selected['files']};(self.game/'src/nested/engine.js').unlink()
         with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(self.selection(),blobs)
     def test_remote_mac_index_keeps_readme_and_checksums_as_exact_inputs(self):
-        meta,row=self.remote_mac_fixture();readme=self.put('joystick-games/sample/macos/README.md','Original release download links');sums=self.put('joystick-games/sample/macos/SHA256SUMS.txt',row['sha256']+'  '+row['file']+'\n')
+        meta,row=self.remote_mac_fixture();readme=self.put('reference/joystick-games/sample/macos/README.md','Original release download links');sums=self.put('reference/joystick-games/sample/macos/SHA256SUMS.txt',row['sha256']+'  '+row['file']+'\n')
         result=self.selection()
         for path in (readme,sums):self.assertIn('scope-configuration',result['files'][path.relative_to(self.root).as_posix()]['roles'])
         readme.write_text('Changed actual delivery instructions');self.assertNotEqual(scope.file_records(result),scope.file_records(self.selection()))
-        extra=self.put('joystick-games/sample/macos/build.mjs','Must never disappear from production closure')
+        extra=self.put('reference/joystick-games/sample/macos/build.mjs','Must never disappear from production closure')
         with self.assertRaisesRegex(AssertionError,'Undeclared file'):self.selection()
         extra.unlink();sums.write_text('0'*64+'  '+row['file']+'\n')
         with self.assertRaisesRegex(AssertionError,'checksum list differs'):self.selection()
@@ -228,10 +228,10 @@ class SourceScope(unittest.TestCase):
     def remote_android_fixture(self):
         name='sample-0.1.0.apk';tag='joystick-sample-v0.1.0'
         row={'version':'0.1.0','file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/pureTV/releases/download/'+tag+'/'+name,'releaseTag':tag,'releaseId':456,'assetId':123,'bytes':105024551,'sha256':'b'*64}
-        meta={'schemaVersion':1,'game':'sample','android':row};self.put('joystick-games/sample/packages.json',json.dumps(meta));return meta,row
+        meta={'schemaVersion':1,'game':'sample','android':row};self.put('reference/joystick-games/sample/packages.json',json.dumps(meta));return meta,row
     def test_remote_android_keeps_exact_index_and_cannot_hide_missing_input(self):
-        meta,row=self.remote_android_fixture();readme=self.put('joystick-games/sample/android/README.md','Original APK download');sums=self.put('joystick-games/sample/android/SHA256SUMS.txt',row['sha256']+'  '+row['file']+'\n')
-        result=self.selection();name='joystick-games/sample/'+row['file'];self.assertNotIn(name,result['excluded']);self.assertNotIn(name,result['files'])
+        meta,row=self.remote_android_fixture();readme=self.put('reference/joystick-games/sample/android/README.md','Original APK download');sums=self.put('reference/joystick-games/sample/android/SHA256SUMS.txt',row['sha256']+'  '+row['file']+'\n')
+        result=self.selection();name='reference/joystick-games/sample/'+row['file'];self.assertNotIn(name,result['excluded']);self.assertNotIn(name,result['files'])
         for path in (readme,sums):self.assertIn('scope-configuration',result['files'][path.relative_to(self.root).as_posix()]['roles'])
         blobs={name:{} for name in result['files']};scope.verify_complete_git_selection(result,blobs);blobs[name]={}
         with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(result,blobs)
@@ -251,24 +251,24 @@ class SourceScope(unittest.TestCase):
         except OSError:return
         with self.assertRaisesRegex(AssertionError,'conflicts with a local node'):self.selection()
     def test_remote_android_does_not_exempt_undeclared_index_source(self):
-        meta,row=self.remote_android_fixture();self.put('joystick-games/sample/android/SHA256SUMS.txt',row['sha256']+'  '+row['file']+'\n');self.put('joystick-games/sample/android/build.mjs','production code')
+        meta,row=self.remote_android_fixture();self.put('reference/joystick-games/sample/android/SHA256SUMS.txt',row['sha256']+'  '+row['file']+'\n');self.put('reference/joystick-games/sample/android/build.mjs','production code')
         with self.assertRaisesRegex(AssertionError,'Undeclared file'):self.selection()
     def remote_windows_fixture(self):
         tag='joystick-sample-v0.1.0';rows=[]
         for index,suffix in enumerate(['windows-x64.zip','windows-x64-setup.exe']):
             name='Sample-0.1.0-'+suffix;rows.append({'file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/pureTV/releases/download/'+tag+'/'+name,'assetId':123+index,'bytes':104921739+index,'sha256':str(index+1)*64})
         meta={'schemaVersion':1,'game':'sample','windows':{'version':'0.1.0','releaseTag':tag,'releaseId':456,'files':rows}}
-        self.put('joystick-games/sample/packages.json',json.dumps(meta))
-        self.put('joystick-games/sample/windows-release.json',json.dumps({'game':'sample','packages':{r['file']:{'bytes':r['bytes'],'sha256':r['sha256']} for r in rows}}))
+        self.put('reference/joystick-games/sample/packages.json',json.dumps(meta))
+        self.put('reference/joystick-games/sample/windows-release.json',json.dumps({'game':'sample','packages':{r['file']:{'bytes':r['bytes'],'sha256':r['sha256']} for r in rows}}))
         return meta,rows
     def test_remote_windows_pair_keeps_index_bound_and_does_not_hide_tracked_input(self):
-        meta,rows=self.remote_windows_fixture();readme=self.put('joystick-games/sample/windows/README.md','Original portable and setup downloads');sums=self.put('joystick-games/sample/windows/SHA256SUMS.txt',''.join(r['sha256']+'  '+r['file']+'\n' for r in rows));result=self.selection()
+        meta,rows=self.remote_windows_fixture();readme=self.put('reference/joystick-games/sample/windows/README.md','Original portable and setup downloads');sums=self.put('reference/joystick-games/sample/windows/SHA256SUMS.txt',''.join(r['sha256']+'  '+r['file']+'\n' for r in rows));result=self.selection()
         for p in (readme,sums):self.assertIn('scope-configuration',result['files'][p.relative_to(self.root).as_posix()]['roles'])
         blobs={name:{} for name in result['files']};scope.verify_complete_git_selection(result,blobs)
         for row in rows:
-            name='joystick-games/sample/'+row['file'];self.assertNotIn(name,result['excluded']);missing=dict(blobs);missing[name]={}
+            name='reference/joystick-games/sample/'+row['file'];self.assertNotIn(name,result['excluded']);missing=dict(blobs);missing[name]={}
             with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(result,missing)
-        self.put('joystick-games/sample/windows/build.mjs','real production derivation')
+        self.put('reference/joystick-games/sample/windows/build.mjs','real production derivation')
         with self.assertRaisesRegex(AssertionError,'Undeclared file'):self.selection()
     def test_independently_versioned_windows_release_tag(self):
         meta,rows=self.remote_windows_fixture()
@@ -278,7 +278,7 @@ class SourceScope(unittest.TestCase):
             meta['windows']['releaseTag']=tag
             for row in rows:
                 row['url']=f"https://github.com/ecojust/pureTV/releases/download/{tag}/{row['file']}"
-            self.put('joystick-games/sample/packages.json',json.dumps(meta))
+            self.put('reference/joystick-games/sample/packages.json',json.dumps(meta))
             with self.subTest(tag=tag):
                 if valid:self.selection()
                 else:
@@ -288,34 +288,34 @@ class SourceScope(unittest.TestCase):
         for update in [{'storage':'external'},{'url':rows[0]['url'].replace('ecojust/pureTV','other/pureTV')},{'file':'src/'+rows[0]['file']},{'assetId':True},{'bytes':0},{'sha256':'bad'}]:
             changed=copy.deepcopy(meta);changed['windows']['files'][0].update(update);path.write_text(json.dumps(changed))
             with self.subTest(update=update),self.assertRaises(AssertionError):self.selection()
-        path.write_text(json.dumps(meta));self.put('joystick-games/sample/'+rows[1]['file'],'local source')
+        path.write_text(json.dumps(meta));self.put('reference/joystick-games/sample/'+rows[1]['file'],'local source')
         with self.assertRaisesRegex(AssertionError,'conflicts with a local node'):self.selection()
     def test_remote_android_and_mac_release_indexes_cannot_reintroduce_exclusions(self):
-        meta,mac=self.remote_mac_fixture();android_meta,android=self.remote_android_fixture();meta['android']=android_meta['android'];self.put('joystick-games/sample/packages.json',json.dumps(meta))
-        self.put('joystick-games/sample/macos-release.json',json.dumps({'game':'sample','packages':{mac['file']:{'bytes':mac['bytes'],'sha256':mac['sha256']}}}))
-        self.put('joystick-games/sample/android-release.json',json.dumps({'game':'sample','apk':{'file':android['file']}}))
+        meta,mac=self.remote_mac_fixture();android_meta,android=self.remote_android_fixture();meta['android']=android_meta['android'];self.put('reference/joystick-games/sample/packages.json',json.dumps(meta))
+        self.put('reference/joystick-games/sample/macos-release.json',json.dumps({'game':'sample','packages':{mac['file']:{'bytes':mac['bytes'],'sha256':mac['sha256']}}}))
+        self.put('reference/joystick-games/sample/android-release.json',json.dumps({'game':'sample','apk':{'file':android['file']}}))
         result=self.selection();blobs={name:{} for name in result['files']};scope.verify_complete_git_selection(result,blobs)
         for platform,row in [('macos',mac),('android',android)]:
-            name='joystick-games/sample/'+row['file'];self.assertNotIn(name,result['excluded'])
-            self.assertIn('scope-configuration',result['files']['joystick-games/sample/'+platform+'-release.json']['roles'])
+            name='reference/joystick-games/sample/'+row['file'];self.assertNotIn(name,result['excluded'])
+            self.assertIn('scope-configuration',result['files']['reference/joystick-games/sample/'+platform+'-release.json']['roles'])
             missing=dict(blobs);missing[name]={}
             with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(result,missing)
     def test_local_packages_recursive_cycle_and_original_lock(self):
         self.package('local/one',{'dependencies':{'two':'file:../two'}});self.package('local/two',{'dependencies':{'one':'file:../one'}})
-        (self.game/'package.json').write_text(json.dumps({'dependencies':{'one':'file:../../local/one'}}))
-        (self.game/'package-lock.json').write_text(json.dumps({'lockfileVersion':3,'packages':{'node_modules/one':{'link':True,'resolved':'../../local/one'}}}))
-        result=self.selection();self.assertIn('local/one/index.js',result['files']);self.assertIn('local/two/index.js',result['files']);self.assertIn('joystick-games/sample/package-lock.json',result['files'])
+        (self.game/'package.json').write_text(json.dumps({'dependencies':{'one':'file:../../../local/one'}}))
+        (self.game/'package-lock.json').write_text(json.dumps({'lockfileVersion':3,'packages':{'node_modules/one':{'link':True,'resolved':'../../../local/one'}}}))
+        result=self.selection();self.assertIn('local/one/index.js',result['files']);self.assertIn('local/two/index.js',result['files']);self.assertIn('reference/joystick-games/sample/package-lock.json',result['files'])
         self.assertEqual(result['files']['local/one/index.js']['roles'],['local-dependency'])
     def test_local_archive_dependency_is_bound(self):
-        self.put('vendor/dependency.tgz','original package bytes');(self.game/'package.json').write_text(json.dumps({'dependencies':{'dep':'file:../../vendor/dependency.tgz'}}))
+        self.put('vendor/dependency.tgz','original package bytes');(self.game/'package.json').write_text(json.dumps({'dependencies':{'dep':'file:../../../vendor/dependency.tgz'}}))
         self.assertIn('vendor/dependency.tgz',self.selection()['files'])
     def test_missing_required_qa_or_workflow_is_fatal(self):
-        for name in ('puretv-joystick/joystick_sdk.py',scope.WORKFLOW,'joystick-games/sample/package-lock.json'):
+        for name in ('puretv-joystick/joystick_sdk.py',scope.WORKFLOW,'reference/joystick-games/sample/package-lock.json'):
             p=self.root/name;data=p.read_bytes();p.unlink()
             with self.assertRaisesRegex(AssertionError,'Required source file missing'):self.selection()
             p.write_bytes(data)
     def test_unknown_root_and_unsupported_local_forms_fail(self):
-        self.put('joystick-games/sample/unclassified/file.js')
+        self.put('reference/joystick-games/sample/unclassified/file.js')
         with self.assertRaisesRegex(AssertionError,'Unclassified game root'):self.selection()
         (self.game/'unclassified/file.js').unlink();(self.game/'unclassified').rmdir()
         (self.game/'package.json').write_text(json.dumps({'dependencies':{'dep':'workspace:*'}}))
@@ -323,14 +323,14 @@ class SourceScope(unittest.TestCase):
         (self.game/'package.json').write_text(json.dumps({'dependencies':{'dep':'file:../../../../escape'}}))
         with self.assertRaisesRegex(AssertionError,'escapes repository'):self.selection()
     def test_symlink_ancestor_rejected_installed_dependency_ignored(self):
-        try:(self.game/'src/link').symlink_to(self.root/'joystick-games/shared/web',target_is_directory=True)
+        try:(self.game/'src/link').symlink_to(self.root/'reference/joystick-games/shared/web',target_is_directory=True)
         except OSError:self.skipTest('Symlink creation unavailable for current Windows user')
         with self.assertRaisesRegex(AssertionError,'Symlink'):self.selection()
         (self.game/'src/link').unlink();(self.game/'node_modules').symlink_to(self.root/'not-committed',target_is_directory=True)
-        self.assertIn('joystick-games/sample/node_modules',self.selection()['excluded'])
+        self.assertIn('reference/joystick-games/sample/node_modules',self.selection()['excluded'])
     def test_evidence_execution_graph_complete_without_historical_recursion(self):
         self.put(scope.HOST+'/docs/attempt/report.json','history');selection=self.selection();executed=scope.executed_sources(selection)
-        for name in scope.TOOLS:self.assertIn('joystick-games/tools/'+name,executed)
-        for name in (scope.WORKFLOW,'puretv-joystick/joystick_sdk.py','joystick-games/sample/qa-plan.json','joystick-games/sample/build.mjs'):self.assertIn(name,executed)
-        self.assertFalse(any('/docs/' in name for name in executed));self.assertIn('joystick-games/sample/dist/assets/track.glb',selection['files'])
+        for name in scope.TOOLS:self.assertIn('reference/joystick-games/tools/'+name,executed)
+        for name in (scope.WORKFLOW,'puretv-joystick/joystick_sdk.py','reference/joystick-games/sample/qa-plan.json','reference/joystick-games/sample/build.mjs'):self.assertIn(name,executed)
+        self.assertFalse(any('/docs/' in name for name in executed));self.assertIn('reference/joystick-games/sample/dist/assets/track.glb',selection['files'])
 if __name__=='__main__':unittest.main()

@@ -193,11 +193,11 @@ def validate_download_layout(original,games):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);args=p.parse_args()
-    root=Path(__file__).resolve().parents[2];original=args.directory.resolve();out=original.with_name(original.name+'-git')
+    root=Path(__file__).resolve().parents[3];original=args.directory.resolve();out=original.with_name(original.name+'-git')
     source=os.environ['GITHUB_SHA'];run_id=int(os.environ['GITHUB_RUN_ID']);attempt=int(os.environ['GITHUB_RUN_ATTEMPT']);games=json.loads(os.environ['REQUESTED_GAMES'])
     assert os.environ['GITHUB_REPOSITORY']==REPO and re.fullmatch('[a-f0-9]{40}',source)
     assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()==source
-    registry=json.loads((root/'joystick-games/catalog-registry.json').read_text())['games']
+    registry=json.loads((root/'reference/joystick-games/catalog-registry.json').read_text())['games']
     assert isinstance(games,list) and 1<=len(games)<=9 and len(set(games))==len(games) and all(isinstance(g,str) and g in registry and re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',g) for g in games)
     validate_download_layout(original,games)
     scope_spec=importlib.util.spec_from_file_location('windows_inputs',Path(__file__).with_name('windows-inputs.py'));source_scope=importlib.util.module_from_spec(scope_spec);scope_spec.loader.exec_module(source_scope)

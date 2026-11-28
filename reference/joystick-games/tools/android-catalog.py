@@ -31,7 +31,7 @@ def runtime(args):
     assert not confirm_install or args.game == 'backroad-rally', 'Installation confirmation is Backroad-only'
     outcomes = []
     for mode in ('normal', 'occupied'):
-        cmd = [sys.executable, str(build.ROOT / 'joystick-games/qa/android/run.py'), '--game', args.game,
+        cmd = [sys.executable, str(build.ROOT / 'reference/joystick-games/qa/android/run.py'), '--game', args.game,
                '--apk', str(args.input / 'packages' / args.game / (args.game + '-' + meta['version'] + '.apk')),
                '--observer', str(args.input / 'observers' / args.game / ('observer-' + args.game + '.apk')),
                '--output', str(args.output / (args.game + '-' + mode)), '--adb', args.adb]

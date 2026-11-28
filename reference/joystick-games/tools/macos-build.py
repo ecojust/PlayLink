@@ -2,13 +2,13 @@
 """Build registered upstream games as standalone universal macOS clients."""
 import argparse, hashlib, importlib.util, json, platform, plistlib, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'tools'))
 
-SHARED=ROOT/'joystick-games/shared/macos'
+SHARED=ROOT/'reference/joystick-games/shared/macos'
 LEGACY_GAMES={'cf-transport-ship':('CF Transport Ship','CFTransportShip','CF'), 'qq-speed':('QQ Speed','QQSpeed','QQ')}
-REGISTRY=ROOT/'joystick-games/catalog-registry.json'
-POLICY_PATH='joystick-games/tools/asset-policy.py'
+REGISTRY=ROOT/'reference/joystick-games/catalog-registry.json'
+POLICY_PATH='reference/joystick-games/tools/asset-policy.py'
 policy_spec=importlib.util.spec_from_file_location('macos_asset_policy',Path(__file__).with_name('asset-policy.py'))
 asset_policy=importlib.util.module_from_spec(policy_spec);policy_spec.loader.exec_module(asset_policy)
 def registry_data(raw):
@@ -131,9 +131,9 @@ def verify_committed(root,items,commit):
 def files(root):return {p.relative_to(root).as_posix():{'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(root.rglob('*')) if p.is_file()}
 def inputs(game):
     selected=[]
-    folders=[SHARED,ROOT/'joystick-games/shared/web',game/'src',game/'dist']
+    folders=[SHARED,ROOT/'reference/joystick-games/shared/web',game/'src',game/'dist']
     if game.name not in LEGACY_GAMES:
-        folders.extend(p for p in (ROOT/'joystick-games/shared').iterdir() if p.is_dir() and p.name not in ['macos','web','android'])
+        folders.extend(p for p in (ROOT/'reference/joystick-games/shared').iterdir() if p.is_dir() and p.name not in ['macos','web','android'])
         folders.extend(p for p in [game/'tests',game/'test',game/'qa'] if p.exists())
     for folder in folders:
         assert folder.is_dir() and not folder.is_symlink(), 'Missing or symlinked source directory: '+str(folder)
@@ -144,13 +144,13 @@ def inputs(game):
     # Installed dependencies are outside the source inventory, including a
     # developer's root node_modules symlink. Lockfiles and vendored code remain.
     selected.extend(p for p in game.iterdir() if p.name!='node_modules' and (p.is_file() or p.is_symlink()))
-    selected.extend(p for p in (ROOT/'joystick-games/tools').glob('macos-*') if p.is_file())
+    selected.extend(p for p in (ROOT/'reference/joystick-games/tools').glob('macos-*') if p.is_file())
     selected.append(ROOT/'.github/workflows/joystick-games-macos.yml')
     selected.append(ROOT/POLICY_PATH)
-    audio_fixtures=ROOT/'joystick-games/tools/fixtures/audio'
+    audio_fixtures=ROOT/'reference/joystick-games/tools/fixtures/audio'
     if audio_fixtures.exists():selected.extend(p for p in audio_fixtures.rglob('*') if p.is_file() or p.is_symlink())
     if game.name not in LEGACY_GAMES:
-        selected.extend([REGISTRY,ROOT/'joystick-games/tools/qa-plan.py',ROOT/'puretv-joystick/joystick_sdk.py'])
+        selected.extend([REGISTRY,ROOT/'reference/joystick-games/tools/qa-plan.py',ROOT/'puretv-joystick/joystick_sdk.py'])
         selected.extend((ROOT/'.github/workflows').glob('joystick-catalog-macos*.yml'))
     return {p.relative_to(ROOT).as_posix():regular_input(p) for p in sorted(set(selected))}
 def host_cache_inputs(sdk):
@@ -200,7 +200,7 @@ def main():
     from macos_game_icons import committed_inputs, write_icns
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--game',choices=GAMES,required=True);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--host-cache',type=Path);args=parser.parse_args()
     if platform.system()!='Darwin':parser.error('Requires macOS with Xcode Command Line Tools')
-    game=ROOT/'joystick-games'/args.game;meta=registry_data((game/'game.json').read_text());name,executable,_=game_identity(args.game,meta);persistent_keys=storage_keys(args.game,meta)
+    game=ROOT/'reference/joystick-games'/args.game;meta=registry_data((game/'game.json').read_text());name,executable,_=game_identity(args.game,meta);persistent_keys=storage_keys(args.game,meta)
     source_commit=capture('git','-C',ROOT,'rev-parse','HEAD');source_inputs=inputs(game);verify_committed(ROOT,source_inputs,source_commit)
     frozen_icon=committed_inputs(game,ROOT,source_commit)
     assert meta['id']==args.game and re.fullmatch(r'\d+\.\d+\.\d+',meta['version'])

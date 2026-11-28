@@ -13,8 +13,8 @@ import subprocess
 import tempfile
 import traceback
 
-ROOT = Path(__file__).resolve().parents[2]
-PROBE = ROOT / 'joystick-games/shared/macos/tools/webgl-probe.swift'
+ROOT = Path(__file__).resolve().parents[3]
+PROBE = ROOT / 'reference/joystick-games/shared/macos/tools/webgl-probe.swift'
 SYSCTL_KEYS = ('hw.machine', 'machdep.cpu.brand_string', 'sysctl.proc_translated', 'hw.optional.arm64')
 
 

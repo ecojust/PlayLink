@@ -10,7 +10,7 @@ report.htmlSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(r
   browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage'],env:{...process.env,TMPDIR:'/dev/shm'}});
   const page=await browser.newPage({viewport:{width:960,height:540}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto((process.env.BASE_URL||'http://127.0.0.1:8768')+'/joystick-games/jet-stream/dist/tv.html');
+  await page.goto((process.env.BASE_URL||'http://127.0.0.1:8768')+'/reference/joystick-games/jet-stream/dist/tv.html');
   await page.waitForFunction(()=>window.JoystickGameQA?.snapshot().frames>2);
   await page.keyboard.press('p');
   await page.waitForFunction(()=>window.JoystickGameQA.snapshot().stage==='ended',null,{timeout:15000});

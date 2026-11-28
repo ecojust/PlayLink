@@ -3,7 +3,7 @@
 import hashlib,os,re,tempfile,textwrap,unittest
 from pathlib import Path,PurePosixPath
 from types import SimpleNamespace
-WORKFLOW=Path(__file__).resolve().parents[4]/'.github/workflows/joystick-catalog-macos-evidence.yml'
+WORKFLOW=Path(__file__).resolve().parents[5]/'.github/workflows/joystick-catalog-macos-evidence.yml'
 source=WORKFLOW.read_text();start=source.index("          allowed={'.json'");end=source.index("          plan=os.environ",start);VALIDATION=textwrap.dedent(source[start:end])
 class EvidenceFiles(unittest.TestCase):
  def validate(self,root,kind='qa-intel'):

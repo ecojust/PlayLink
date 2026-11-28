@@ -14,8 +14,8 @@ import time
 import unittest
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[3]
-MODULE_PATH = ROOT / 'joystick-games/tools/android-environment-diagnostics.py'
+ROOT = Path(__file__).resolve().parents[4]
+MODULE_PATH = ROOT / 'reference/joystick-games/tools/android-environment-diagnostics.py'
 spec = importlib.util.spec_from_file_location('android_environment_diagnostics', MODULE_PATH)
 diagnostics = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(diagnostics)

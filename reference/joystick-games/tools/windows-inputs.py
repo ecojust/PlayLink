@@ -2,8 +2,8 @@
 """Explicit Windows build/derivation/QA closure, excluding historical outputs."""
 import hashlib,json,os,re,stat,struct,zipfile
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
-HOST='joystick-games/shared/windows'
+ROOT=Path(__file__).resolve().parents[3]
+HOST='reference/joystick-games/shared/windows'
 TOOLS=('windows-inputs.py','windows-build.py','windows-packages.py','windows-verify.py','windows-display.py','windows-observation.py','windows-evidence.py','windows-export.py','macos-verify.py','qa-plan.py','asset-policy.py')
 WORKFLOW='.github/workflows/joystick-catalog-windows.yml'
 GAME_REQUIRED=('game.json','package.json','package-lock.json','build.mjs','qa-plan.json','NOTICE.md')
@@ -206,7 +206,7 @@ def release_outputs(scope,game):
 
 def select(game,root=ROOT):
     assert re.fullmatch('[a-z0-9-]+',game),'Invalid game slug'
-    scope=Scope(root);root=scope.root;game=root/'joystick-games'/game;host=root/HOST
+    scope=Scope(root);root=scope.root;game=root/'reference/joystick-games'/game;host=root/HOST
     for name in ('CMakeLists.txt','dependencies.json','README.md','.gitattributes','.gitignore'):scope.add(host/name,'host-build')
     for name in ('Sources','Web','tests'):scope.tree(host/name,'host-build' if name!='tests' else 'qa')
     if (host/'docs').exists():scope.exclude(host/'docs','historical evidence; preserved at original source/run')
@@ -218,9 +218,9 @@ def select(game,root=ROOT):
             scope.add(overrides,'host-build')
             source=json.loads(overrides.read_text(encoding='utf-8')).get(game.relative_to(root).as_posix())
             if source:scope.add(root/source,'host-build')
-    for name in TOOLS:scope.add(root/'joystick-games/tools'/name,'qa' if name not in ('windows-build.py','windows-inputs.py') else 'host-build')
-    for name in (WORKFLOW,'joystick-games/catalog-registry.json','puretv-joystick/joystick_sdk.py'):scope.add(root/name,'qa')
-    shared=root/'joystick-games/shared';assert (shared/'web').is_dir(),'Required shared/web missing'
+    for name in TOOLS:scope.add(root/'reference/joystick-games/tools'/name,'qa' if name not in ('windows-build.py','windows-inputs.py') else 'host-build')
+    for name in (WORKFLOW,'reference/joystick-games/catalog-registry.json','puretv-joystick/joystick_sdk.py'):scope.add(root/name,'qa')
+    shared=root/'reference/joystick-games/shared';assert (shared/'web').is_dir(),'Required shared/web missing'
     for directory in sorted(shared.iterdir()):
         if directory.name in PLATFORMS or directory.name=='docs':continue
         if directory.is_dir():scope.tree(directory,'shared-derivation')
@@ -259,8 +259,8 @@ def executed_sources(selection):
 
 def verify_complete_git_selection(selection,source_blobs):
     """Reject tracked deletions too, not only dirty bytes of remaining files."""
-    selected=set(selection['files']);game='joystick-games/'+selection['game']+'/'
-    shared='joystick-games/shared/';expected=set()
+    selected=set(selection['files']);game='reference/joystick-games/'+selection['game']+'/'
+    shared='reference/joystick-games/shared/';expected=set()
     for name in source_blobs:
         if name in selected:expected.add(name);continue
         parts=Path(name).parts

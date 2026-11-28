@@ -10,17 +10,17 @@ from pathlib import Path
 
 REPO = 'ecojust/pureTV'
 WORKFLOW = '.github/workflows/joystick-catalog-macos.yml'
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 LEGACY = {'cf-transport-ship', 'qq-speed'}
 QA_FILES = {
-    'joystick-games/tools/macos-verify.py',
-    'joystick-games/tools/macos-packages.py',
-    'joystick-games/tools/macos-catalog-reuse.py',
-    'joystick-games/tools/macos-capability.py',
-    'joystick-games/tools/macos-coverage.py',
-    'joystick-games/tools/qa-plan.py',
+    'reference/joystick-games/tools/macos-verify.py',
+    'reference/joystick-games/tools/macos-packages.py',
+    'reference/joystick-games/tools/macos-catalog-reuse.py',
+    'reference/joystick-games/tools/macos-capability.py',
+    'reference/joystick-games/tools/macos-coverage.py',
+    'reference/joystick-games/tools/qa-plan.py',
     # Executed only by the CI verifier; never copied into the shipped .app.
-    'joystick-games/shared/macos/tools/allow-local-network.py',
+    'reference/joystick-games/shared/macos/tools/allow-local-network.py',
     '.github/workflows/joystick-catalog-macos-runtime.yml',
     '.github/workflows/joystick-catalog-macos-evidence.yml',
 }
@@ -37,9 +37,19 @@ def git_head(directory):
     return subprocess.check_output(['git', '-C', str(directory), 'rev-parse', 'HEAD'], text=True).strip()
 
 
+def games_dir(root):
+    current = root / 'reference/joystick-games'
+    return current if current.is_dir() else root / 'joystick-games'
+
+
+def current_name(name):
+    return 'reference/' + name if name.startswith('joystick-games/') else name
+
+
 def qa_only(name, games):
-    return name in QA_FILES or name.startswith('joystick-games/shared/macos/tests/') or name in {
-        'joystick-games/' + game + '/qa-plan.json' for game in games
+    name = current_name(name)
+    return name in QA_FILES or name.startswith('reference/joystick-games/shared/macos/tests/') or name in {
+        'reference/joystick-games/' + game + '/qa-plan.json' for game in games
     }
 
 
@@ -91,16 +101,17 @@ def verify_source(meta, frozen, current):
     assert meta['sourceCommit'] == source and meta['committedInputsVerified'] is True
     game = meta['game']
     assert game not in LEGACY and re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*', game)
-    original = module('original_catalog_builder', frozen / 'joystick-games/tools/macos-build.py')
-    latest = module('current_catalog_builder', current / 'joystick-games/tools/macos-build.py')
+    original = module('original_catalog_builder', games_dir(frozen) / 'tools/macos-build.py')
+    latest = module('current_catalog_builder', games_dir(current) / 'tools/macos-build.py')
     registry = original.registry_games()
     assert game in registry and latest.registry_games() == registry, 'Catalog identities changed'
     assert meta['bundleIdentifier'] == registry[game]['packageName'] and meta['appName'] == registry[game]['appName'] + '.app'
-    before = original.inputs(frozen / 'joystick-games' / game)
+    before = original.inputs(games_dir(frozen) / game)
     assert meta['inputFiles'] == before, 'Original package input set or bytes differ'
     original.verify_committed(frozen, before, source)
-    after = latest.inputs(current / 'joystick-games' / game)
+    after = latest.inputs(games_dir(current) / game)
     latest.verify_committed(current, after, qa_source)
+    before = {current_name(name): item for name, item in before.items()}
     old_production = {name: item for name, item in before.items() if not qa_only(name, registry)}
     new_production = {name: item for name, item in after.items() if not qa_only(name, registry)}
     assert old_production == new_production, 'Production files changed; build a new package instead'
@@ -116,8 +127,8 @@ def plan(args):
     assert git_head(frozen) == args.source_sha
     qa_source = git_head(ROOT)
     assert qa_source == os.environ['GITHUB_SHA']
-    builder = module('plan_original_catalog_builder', frozen / 'joystick-games/tools/macos-build.py')
-    registry = builder.registry_data((frozen / 'joystick-games/catalog-registry.json').read_text())
+    builder = module('plan_original_catalog_builder', games_dir(frozen) / 'tools/macos-build.py')
+    registry = builder.registry_data((games_dir(frozen) / 'catalog-registry.json').read_text())
     builder.registry_games()
     selected = list(registry['batches']) if args.batches == 'all' else [item.strip() for item in args.batches.split(',')]
     assert selected and len(selected) == len(set(selected)) and all(name in registry['batches'] for name in selected)

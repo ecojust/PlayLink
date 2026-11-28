@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { localizeHtml } from './localize-html.mjs';
 
-const { chromium } = createRequire(new URL('../../../desktop/package.json', import.meta.url))('playwright');
+const { chromium } = createRequire(new URL('../../../../desktop/package.json', import.meta.url))('playwright');
 
 test('first frame, dynamic UI and canvas all use the packaged translations', async t => {
   const root = await mkdtemp(join(tmpdir(), 'puretv-zh-'));

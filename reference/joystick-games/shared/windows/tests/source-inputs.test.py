@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import importlib.util,subprocess,tempfile,unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('windows_builder',ROOT/'joystick-games/tools/windows-build.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('windows_builder',ROOT/'reference/joystick-games/tools/windows-build.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 class FrozenInputs(unittest.TestCase):
     def test_long_path_retains_exact_committed_bytes_and_detects_change(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def module(name, path):
@@ -22,10 +22,10 @@ def module(name, path):
     return value
 
 
-policy = module('resource_policy_tests', ROOT / 'joystick-games/tools/asset-policy.py')
+policy = module('resource_policy_tests', ROOT / 'reference/joystick-games/tools/asset-policy.py')
 kit = module('resource_kit_tests', ROOT / 'reference/game-kit/build.py')
-android = module('resource_android_tests', ROOT / 'joystick-games/tools/android-build.py')
-macos = module('resource_macos_tests', ROOT / 'joystick-games/tools/macos-build.py')
+android = module('resource_android_tests', ROOT / 'reference/joystick-games/tools/android-build.py')
+macos = module('resource_macos_tests', ROOT / 'reference/joystick-games/tools/macos-build.py')
 
 
 def metadata():
@@ -229,7 +229,7 @@ class ExactPayload(unittest.TestCase):
             macos.copy_web_assets(self.assets, target, policy.DEFAULT_MACOS, explicit=True)
 
     def test_real_opus_and_m4a_only_enter_explicit_payload_unchanged(self):
-        fixtures=ROOT/'joystick-games/tools/fixtures/audio'
+        fixtures=ROOT/'reference/joystick-games/tools/fixtures/audio'
         records=json.loads((fixtures/'provenance.json').read_text())['files']
         for name in ['backfire.opus','backfire.m4a']:
             data=(fixtures/name).read_bytes()

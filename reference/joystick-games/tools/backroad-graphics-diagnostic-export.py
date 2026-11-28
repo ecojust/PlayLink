@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     value = importlib.util.module_from_spec(spec); spec.loader.exec_module(value)
@@ -44,12 +44,12 @@ DIAGNOSTIC_FILES |= {label + suffix for label in ('initial-menu', 'original-low-
 DIAGNOSTIC_FILES |= {'install-failure/' + n for n in ('foreground.txt', 'windows.txt', 'installer-sessions.txt',
                     'screen.png', 'ui-dump-command.txt', 'ui.xml', 'executed-install_failure.py', 'report.json')}
 SOURCE_FILES = {
-    'puretv-joystick/joystick_sdk.py', 'joystick-games/qa/android/run.py',
-    'joystick-games/qa/android/install_failure.py', 'joystick-games/qa/android/install_confirmation.py',
-    'joystick-games/tools/android-build.py', 'joystick-games/tools/asset-policy.py',
-    'joystick-games/catalog-registry.json', 'joystick-games/tools/qa-plan.py',
-    'joystick-games/tools/android-runtime-inputs.py', 'joystick-games/tools/android-runtime-artifact.py',
-    'joystick-games/tools/artifact-draft-transfer.py', 'joystick-games/tools/backroad-graphics-observer-sign.py',
+    'puretv-joystick/joystick_sdk.py', 'reference/joystick-games/qa/android/run.py',
+    'reference/joystick-games/qa/android/install_failure.py', 'reference/joystick-games/qa/android/install_confirmation.py',
+    'reference/joystick-games/tools/android-build.py', 'reference/joystick-games/tools/asset-policy.py',
+    'reference/joystick-games/catalog-registry.json', 'reference/joystick-games/tools/qa-plan.py',
+    'reference/joystick-games/tools/android-runtime-inputs.py', 'reference/joystick-games/tools/android-runtime-artifact.py',
+    'reference/joystick-games/tools/artifact-draft-transfer.py', 'reference/joystick-games/tools/backroad-graphics-observer-sign.py',
     'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256', WORKFLOW,
     *signer.SOURCE_NAMES, signer.HERE + 'run.py', signer.HERE + 'tests/test_driver.py',
     signer.HERE + 'tests/BoundedEventsTest.java', signer.HERE + 'tests/HeaderBudgetTest.java',
@@ -175,8 +175,8 @@ def execute(client, request, output, scratch):
         require(value.get('sourceCommit') == request['source'] or
                 (value.get('status') == 'failed' and 'sourceCommit' not in value), 'diagnostic_report_source')
         diagnostic_status = value.get('status')
-    sources = {WORKFLOW, 'joystick-games/tools/backroad-graphics-diagnostic-export.py',
-               'joystick-games/tools/artifact-draft-transfer.py', signer.SELF}
+    sources = {WORKFLOW, 'reference/joystick-games/tools/backroad-graphics-diagnostic-export.py',
+               'reference/joystick-games/tools/artifact-draft-transfer.py', signer.SELF}
     for name in sources:
         data = (ROOT / name).read_bytes()
         require(subprocess.check_output(['git', '-C', str(ROOT), 'show', request['source'] + ':' + name]) == data, 'export_source_uncommitted')

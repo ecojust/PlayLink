@@ -66,7 +66,7 @@ def run_plan(slug, touch, snapshot):
             'before': observed_fields(before, checks), 'after': observed_fields(result, checks),
         })
         if step['name'] == last:
-            return {'plan': f'joystick-games/{slug}/qa-plan.json', 'steps': steps}
+            return {'plan': f'reference/joystick-games/{slug}/qa-plan.json', 'steps': steps}
 
     raise ValueError(f'Unrecognized final gameplay step for {slug}: {last}')
 

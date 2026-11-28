@@ -9,9 +9,9 @@ import subprocess
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[4]
-SERVER = ROOT / 'joystick-games/shared/macos/Sources/LocalAssetServer.swift'
-APP = ROOT / 'joystick-games/shared/macos/Sources/main.swift'
+ROOT = Path(__file__).resolve().parents[5]
+SERVER = ROOT / 'reference/joystick-games/shared/macos/Sources/LocalAssetServer.swift'
+APP = ROOT / 'reference/joystick-games/shared/macos/Sources/main.swift'
 RACE_QUERY = '?mode=quick&stage=finland&car=swift&cond=stage&weather=clear'
 PAGE = '''<!doctype html><meta charset="utf-8"><title>Original entry query fixture</title>
 <a id="race" href="./tv.html?mode=quick&amp;stage=finland&amp;car=swift&amp;cond=stage&amp;weather=clear">Race</a>

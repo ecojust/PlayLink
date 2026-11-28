@@ -312,7 +312,7 @@ class MenuTapContracts(unittest.TestCase):
             self.acceptance.report['sourceCommit'] = '0' * 40
             # The fixture describes the already producer-verified signed edition.
             # A future working tree may legitimately have a different adapter.
-            sources = {'joystick-games/night-racer/src/src/main.js': {'bytes': 98145, 'sha256': 'ad1edb9d785799db5cd357d614005d2e044b79bed7c7635e019e693e65b49004'}, 'joystick-games/night-racer/src/src/tv-adapter.js': {'bytes': 7500, 'sha256': '7b271ee970ae78da66ae5bf128c2116e3107a41473b116f8c820b6b49be349ec'}}
+            sources = {'reference/joystick-games/night-racer/src/src/main.js': {'bytes': 98145, 'sha256': 'ad1edb9d785799db5cd357d614005d2e044b79bed7c7635e019e693e65b49004'}, 'reference/joystick-games/night-racer/src/src/tv-adapter.js': {'bytes': 7500, 'sha256': '7b271ee970ae78da66ae5bf128c2116e3107a41473b116f8c820b6b49be349ec'}}
             receipt = {'game': 'night-racer', 'packageName': runner.PACKAGES['night-racer'],
                        'versionName': '0.1.1', 'versionCode': 2, 'signatureVerified': True,
                        'certificateSha256': 'eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23',
@@ -717,7 +717,7 @@ class CatalogContracts(unittest.TestCase):
         self.assertEqual(len(fixtures['cases']), 4)
         for case in fixtures['cases']:
             acceptance = self.acceptance(); acceptance.args.game = case['game']
-            acceptance.plan = runner.plan.load_plan(runner.ROOT/'joystick-games'/case['game']/'qa-plan.json')
+            acceptance.plan = runner.plan.load_plan(runner.ROOT/'reference/joystick-games'/case['game']/'qa-plan.json')
             snapshot = self.snapshot(); snapshot['game'] = case['browserObservation']
             acceptance.validate_catalog_snapshot(snapshot)
 

@@ -25,14 +25,14 @@ from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / 'puretv-joystick'))
 from joystick_sdk import JoystickClient, KEYS
 
-spec = importlib.util.spec_from_file_location('joystick_android_build', ROOT / 'joystick-games/tools/android-build.py')
+spec = importlib.util.spec_from_file_location('joystick_android_build', ROOT / 'reference/joystick-games/tools/android-build.py')
 build = importlib.util.module_from_spec(spec); spec.loader.exec_module(build)
 PACKAGES = build.registered_packages()
-spec = importlib.util.spec_from_file_location('joystick_qa_plan', ROOT / 'joystick-games/tools/qa-plan.py')
+spec = importlib.util.spec_from_file_location('joystick_qa_plan', ROOT / 'reference/joystick-games/tools/qa-plan.py')
 plan = importlib.util.module_from_spec(spec); spec.loader.exec_module(plan)
 spec = importlib.util.spec_from_file_location('joystick_install_failure', HERE / 'install_failure.py')
 install_failure = importlib.util.module_from_spec(spec); spec.loader.exec_module(install_failure)
@@ -104,11 +104,11 @@ BACKROAD_ORIGINAL_APK = '67f61471e0e23e9ea963475425d5c43fa9d3265167f9028bd55dc31
 BACKROAD_ENTRY = 'https://game-kit.invalid/tv.html'
 BACKROAD_FINLAND = BACKROAD_ENTRY + '?mode=quick&stage=finland&car=swift&cond=stage&weather=stage'
 BACKROAD_MENU_SOURCES = {
-    'joystick-games/backroad-rally/src/upstream/src/menu/menu.ts': 'd2c5b5f6d665957cd27ddf46477e8d5f8ed6f5fd7470050f91fb3f86e5372885',
-    'joystick-games/backroad-rally/src/upstream/src/menu/nav.ts': '4d7d57397b4dc816fb270b7bf84c59d2b6c1146f10aa879f856d89eb317391f8',
+    'reference/joystick-games/backroad-rally/src/upstream/src/menu/menu.ts': 'd2c5b5f6d665957cd27ddf46477e8d5f8ed6f5fd7470050f91fb3f86e5372885',
+    'reference/joystick-games/backroad-rally/src/upstream/src/menu/nav.ts': '4d7d57397b4dc816fb270b7bf84c59d2b6c1146f10aa879f856d89eb317391f8',
 }
 NIGHT_LOW_RELOAD_APK = '66e2589ece8a13bc03d9796259b2662aef34c56c166265db0a63d3baa2b72c91'
-NIGHT_LOW_RELOAD_DELIVERY = Path('joystick-games/night-racer/docs/android-delivery')
+NIGHT_LOW_RELOAD_DELIVERY = Path('reference/joystick-games/night-racer/docs/android-delivery')
 NIGHT_LOW_RELOAD_INPUTS = (NIGHT_LOW_RELOAD_DELIVERY / 'original-export/evidence' /
                            'joystick-android-runtime-night-racer/night-racer/verified-inputs/artifact-source')
 NIGHT_LOW_RELOAD_SOURCES = {
@@ -309,7 +309,7 @@ class Acceptance:
         assert not list(self.out.iterdir()), 'Use a new output directory; never overwrite a previous result'
         self.adb = [args.adb] + (['-s', args.serial] if args.serial else [])
         self.package = PACKAGES[args.game]
-        self.plan_path = ROOT / 'joystick-games' / args.game / 'qa-plan.json'
+        self.plan_path = ROOT / 'reference/joystick-games' / args.game / 'qa-plan.json'
         self.plan = plan.load_plan(self.plan_path) if args.game not in build.LEGACY_PACKAGES else None
         self.tests = []; self.snapshots = []; self.captures = []; self.clients = []
         self.stop = threading.Event(); self.proxy = None; self.instrument = None; self.recorder = None
@@ -323,7 +323,7 @@ class Acceptance:
                        'apk': {'path': str(args.apk), **file_info(args.apk)}, 'observer': {'path': str(args.observer), **file_info(args.observer)},
                        'sourceFiles': {}, 'tests': self.tests, 'snapshots': self.snapshots, 'captures': self.captures}
         provenance = self.out / 'source'; provenance.mkdir()
-        source_paths = [Path(__file__), HERE / 'install_failure.py', HERE / 'install_confirmation.py', HERE / 'build-observer.py', HERE / 'src/com/ecojust/controllerqa/Observer.java', ROOT / 'puretv-joystick/joystick_sdk.py', ROOT / 'joystick-games/tools/android-build.py', ROOT / 'joystick-games/tools/qa-plan.py']
+        source_paths = [Path(__file__), HERE / 'install_failure.py', HERE / 'install_confirmation.py', HERE / 'build-observer.py', HERE / 'src/com/ecojust/controllerqa/Observer.java', ROOT / 'puretv-joystick/joystick_sdk.py', ROOT / 'reference/joystick-games/tools/android-build.py', ROOT / 'reference/joystick-games/tools/qa-plan.py']
         if self.plan: source_paths += [self.plan_path, ROOT / build.REGISTRY]
         for source in source_paths:
             relative = source.relative_to(ROOT)
@@ -794,8 +794,8 @@ class Acceptance:
         editions = {
             'backroad-rally': ({'0.1.7': 8, '0.1.9': 10}, BACKROAD_MENU_SOURCES),
             'night-racer': ({'0.1.1': 2, '0.1.3': 4}, {
-                'joystick-games/night-racer/src/src/main.js': 'ad1edb9d785799db5cd357d614005d2e044b79bed7c7635e019e693e65b49004',
-                'joystick-games/night-racer/src/src/tv-adapter.js': '7b271ee970ae78da66ae5bf128c2116e3107a41473b116f8c820b6b49be349ec',
+                'reference/joystick-games/night-racer/src/src/main.js': 'ad1edb9d785799db5cd357d614005d2e044b79bed7c7635e019e693e65b49004',
+                'reference/joystick-games/night-racer/src/src/tv-adapter.js': '7b271ee970ae78da66ae5bf128c2116e3107a41473b116f8c820b6b49be349ec',
             }),
         }
         versions, sources = editions[slug]
@@ -817,7 +817,9 @@ class Acceptance:
         # Recheck the exact anchored navigation inputs against its signed receipt.
         for path, digest in sources.items():
             record = file_info(ROOT / path)
-            assert record['sha256'] == digest and receipt['sourceInputs'][path] == record
+            inputs = receipt['sourceInputs']
+            original_path = path if path in inputs else path.removeprefix('reference/')
+            assert record['sha256'] == digest and inputs[original_path] == record
         assert receipt['sourceSha'] == (os.environ.get('ARTIFACT_SOURCE') or self.report['sourceCommit'])
         return {'apkSha256': identity['sha256'], 'sourceSha256': dict(sources), 'originalSourceCommit': receipt['sourceSha']}
 

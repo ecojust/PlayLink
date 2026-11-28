@@ -10,8 +10,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[4]
-spec = importlib.util.spec_from_file_location('windows_gameplay_verify', ROOT / 'joystick-games/tools/windows-verify.py')
+ROOT = Path(__file__).resolve().parents[5]
+spec = importlib.util.spec_from_file_location('windows_gameplay_verify', ROOT / 'reference/joystick-games/tools/windows-verify.py')
 verify = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verify)
 plan_api = verify.plan_api
@@ -19,7 +19,7 @@ plan_api = verify.plan_api
 
 class PlanBoundaries(unittest.TestCase):
     def plan(self, game):
-        return json.loads((ROOT / 'joystick-games' / game / 'qa-plan.json').read_text())
+        return json.loads((ROOT / 'reference/joystick-games' / game / 'qa-plan.json').read_text())
 
     def test_current_three_plans_preserve_original_shared_limits(self):
         for name in ['backroad-rally', 'kart-royale', 'turbo-kart-rush']:

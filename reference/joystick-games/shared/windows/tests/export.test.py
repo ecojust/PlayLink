@@ -257,7 +257,7 @@ class QaStatusSeparationTests(unittest.TestCase):
             with self.assertRaises(AssertionError):m.assess_reports(**value)
         value=report_fixture();value['job_conclusion']='failure';self.assertFalse(m.assess_reports(**value)['runtimeVerified'])
     def test_workflow_requires_actual_build_success_but_preserves_two_upload_identity_layout(self):
-        workflow=(Path(__file__).resolve().parents[4]/m.WORKFLOW).read_text()
+        workflow=(Path(__file__).resolve().parents[5]/m.WORKFLOW).read_text()
         self.assertIn('name: '+m.BUILD_STEP+'\n        id: build\n',workflow)
         self.assertIn("if: ${{ always() && steps.build.outcome == 'success' }}",workflow)
         self.assertEqual(workflow.count('uses: actions/upload-artifact@v4'),2)

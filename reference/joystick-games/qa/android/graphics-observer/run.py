@@ -22,7 +22,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[4]
 
 
 def module(name, path):
@@ -33,7 +33,7 @@ def module(name, path):
 
 
 original = module('graphics_original_sdk_qa', HERE.parent / 'run.py')
-signer = module('graphics_separate_signer', ROOT / 'joystick-games/tools/backroad-graphics-observer-sign.py')
+signer = module('graphics_separate_signer', ROOT / 'reference/joystick-games/tools/backroad-graphics-observer-sign.py')
 KEYS = original.KEYS
 TARGET = signer.TARGET
 ORIGINAL = signer.ORIGINAL
@@ -346,11 +346,11 @@ class Diagnosis:
                            originalObserver={'verified': True, 'installed': False, 'started': False, **OLD_OBSERVER},
                            graphicsObserver=receipt)
         names = [Path(__file__), HERE.parent / 'run.py', ROOT / 'puretv-joystick/joystick_sdk.py',
-                 ROOT / 'joystick-games/tools/qa-plan.py', ROOT / signer.SELF]
+                 ROOT / 'reference/joystick-games/tools/qa-plan.py', ROOT / signer.SELF]
         names += [HERE.parent / name for name in ('install_failure.py', 'install_confirmation.py')]
         names += [ROOT / name for name in signer.SIGNER_NAMES]
-        names += [ROOT / name for name in ('joystick-games/tools/android-build.py', 'joystick-games/tools/asset-policy.py',
-                                           'joystick-games/catalog-registry.json')]
+        names += [ROOT / name for name in ('reference/joystick-games/tools/android-build.py', 'reference/joystick-games/tools/asset-policy.py',
+                                           'reference/joystick-games/catalog-registry.json')]
         names += [p for p in HERE.rglob('*') if p.is_file() and p.suffix in ('.py', '.java', '.js', '.cjs')]
         self.report['sourceFiles'] = {}
         for path in sorted(set(names)):

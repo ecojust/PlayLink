@@ -9,8 +9,8 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-spec = importlib.util.spec_from_file_location('joystick_android_build', ROOT / 'joystick-games/tools/android-build.py')
+ROOT = HERE.parents[3]
+spec = importlib.util.spec_from_file_location('joystick_android_build', ROOT / 'reference/joystick-games/tools/android-build.py')
 build = importlib.util.module_from_spec(spec); spec.loader.exec_module(build)
 PACKAGES = build.registered_packages()
 

@@ -3,8 +3,8 @@
 import argparse, hashlib, importlib.util, json, os, platform, re, shutil, subprocess, sys, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
-SHARED=ROOT/'joystick-games/shared/windows'
+ROOT=Path(__file__).resolve().parents[3]
+SHARED=ROOT/'reference/joystick-games/shared/windows'
 scope_spec=importlib.util.spec_from_file_location('windows_inputs',Path(__file__).with_name('windows-inputs.py'));source_scope=importlib.util.module_from_spec(scope_spec);scope_spec.loader.exec_module(source_scope)
 policy_spec=importlib.util.spec_from_file_location('asset_policy',Path(__file__).with_name('asset-policy.py'));asset_policy=importlib.util.module_from_spec(policy_spec);policy_spec.loader.exec_module(asset_policy)
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -166,8 +166,8 @@ def icon_resource(icon_path):
 
 def build(args):
     assert sys.platform=='win32' and platform.machine().lower() in ('amd64','x86_64'),'Requires Windows x64 with MSVC'
-    registry=json.loads((ROOT/'joystick-games/catalog-registry.json').read_text(encoding='utf-8'));assert args.game in registry['games']
-    game=ROOT/'joystick-games'/args.game;meta=json.loads((game/'game.json').read_text(encoding='utf-8'));identity=registry['games'][args.game]
+    registry=json.loads((ROOT/'reference/joystick-games/catalog-registry.json').read_text(encoding='utf-8'));assert args.game in registry['games']
+    game=ROOT/'reference/joystick-games'/args.game;meta=json.loads((game/'game.json').read_text(encoding='utf-8'));identity=registry['games'][args.game]
     assert meta['packageName']==identity['packageName'] and re.fullmatch(r'[A-Za-z0-9_.-]+',meta['packageName'])
     assert re.fullmatch(r'\d+\.\d+\.\d+',meta['version'])
     storage_keys(meta,identity)

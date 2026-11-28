@@ -7,7 +7,7 @@ import sys
 from time import monotonic
 from PIL import Image, ImageStat
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools/pc-games/qa'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools/pc-games/qa'))
 from record_port import gamepad_stick, gameplay_video, held, run, state, tcp_press, wait
 
 

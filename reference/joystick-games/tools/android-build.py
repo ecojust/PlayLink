@@ -13,11 +13,11 @@ import sys
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools'))
 KIT = ROOT / 'reference/game-kit'
 LEGACY_PACKAGES = {'cf-transport-ship': 'com.ecojust.joystickcf', 'qq-speed': 'com.ecojust.joystickqqspeed'}
-REGISTRY = 'joystick-games/catalog-registry.json'
+REGISTRY = 'reference/joystick-games/catalog-registry.json'
 CATALOG_WORKFLOW = '.github/workflows/joystick-catalog-android.yml'
 PHONE = ('controller.html', 'controller.js', 'controller.css')
 # These upstream layouts use build inputs outside the conventional src/ tree.
@@ -26,7 +26,7 @@ GAME_BUILD_FILES = {
     'openaero-dfw': ('tv.html', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js'),
 }
 GAME_BUILD_DIRECTORIES = {'openaero-dfw': ('public',)}
-POLICY_PATH = 'joystick-games/tools/asset-policy.py'
+POLICY_PATH = 'reference/joystick-games/tools/asset-policy.py'
 policy_spec = importlib.util.spec_from_file_location('joystick_asset_policy', Path(__file__).with_name('asset-policy.py'))
 asset_policy = importlib.util.module_from_spec(policy_spec)
 policy_spec.loader.exec_module(asset_policy)
@@ -110,7 +110,7 @@ def builder():
 def metadata(slug):
     packages = registered_packages()
     assert slug in packages, 'Unregistered joystick game'
-    value = builder().metadata(ROOT / 'joystick-games' / slug)
+    value = builder().metadata(ROOT / 'reference/joystick-games' / slug)
     assert value['id'] == slug and value['packageName'] == packages[slug]
     asset_policy.declaration(value, policy_registration(slug))
     return value
@@ -142,9 +142,9 @@ def limits(slug):
 
 
 def observer_sources(slug):
-    names = {'joystick-games/qa/android/build-observer.py', 'joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java', POLICY_PATH}
+    names = {'reference/joystick-games/qa/android/build-observer.py', 'reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java', POLICY_PATH}
     if slug not in LEGACY_PACKAGES:
-        names |= {REGISTRY, 'joystick-games/tools/android-build.py'}
+        names |= {REGISTRY, 'reference/joystick-games/tools/android-build.py'}
     return {name: record(ROOT / name) for name in sorted(names)}
 
 
@@ -154,7 +154,7 @@ ARTWORK_TOOLS = ('tools/game_icons.py', 'tools/game-icon-sources.json', 'tools/g
 def sources(slug):
     from game_icons import source_image
     metadata(slug)
-    game = ROOT / 'joystick-games' / slug
+    game = ROOT / 'reference/joystick-games' / slug
     paths = [KIT / 'build.py', ROOT / POLICY_PATH, ROOT / 'tools/resource_catalog.py', ROOT / 'tools/puretv-release-certificate-v2.sha256',
              game / 'game.json', game / 'package.json', game / 'package-lock.json', game / 'build.mjs']
     paths += [ROOT / name for name in ARTWORK_TOOLS]
@@ -162,14 +162,14 @@ def sources(slug):
     paths += [KIT / 'web' / name for name in PHONE]
     paths.extend(game / name for name in GAME_BUILD_FILES.get(slug, ()))
     extra_folders = [game / name for name in GAME_BUILD_DIRECTORIES.get(slug, ())]
-    for folder in [KIT / 'android/src/main', game / 'src', game / 'dist', ROOT / 'joystick-games/shared/web', *extra_folders]:
+    for folder in [KIT / 'android/src/main', game / 'src', game / 'dist', ROOT / 'reference/joystick-games/shared/web', *extra_folders]:
         assert folder.is_dir() and not folder.is_symlink(), str(folder)
         for path in folder.rglob('*'):
             assert not path.is_symlink(), str(path)
             if path.is_file():
                 paths.append(path)
-    paths += list((ROOT / 'joystick-games/tools').glob('android-*.py'))
-    fixtures=ROOT/'joystick-games/tools/fixtures/audio'
+    paths += list((ROOT / 'reference/joystick-games/tools').glob('android-*.py'))
+    fixtures=ROOT/'reference/joystick-games/tools/fixtures/audio'
     if fixtures.exists():
         for path in fixtures.rglob('*'):
             assert not path.is_symlink(),str(path)
@@ -177,13 +177,13 @@ def sources(slug):
     workflow = ROOT / '.github/workflows/joystick-games-android.yml'
     paths.append(workflow)  # Required even in CI sparse checkouts; never silently omit the workflow.
     if slug not in LEGACY_PACKAGES:
-        paths += [ROOT / REGISTRY, ROOT / CATALOG_WORKFLOW, game / 'qa-plan.json', game / 'NOTICE.md', ROOT / 'joystick-games/tools/qa-plan.py']
+        paths += [ROOT / REGISTRY, ROOT / CATALOG_WORKFLOW, game / 'qa-plan.json', game / 'NOTICE.md', ROOT / 'reference/joystick-games/tools/qa-plan.py']
         licenses = [game / name for name in ('LICENSE', 'LICENSE.txt') if (game / name).exists()]
         assert len(licenses) == 1, 'Catalog game must keep exactly one original LICENSE or LICENSE.txt'
         paths += licenses
         if (game / 'upstream.json').exists(): paths.append(game / 'upstream.json')
         # Shared imported source/templates are build inputs as well as generated game files.
-        for folder in (ROOT / 'joystick-games/shared/crisp', ROOT / 'joystick-games/shared/triptych'):
+        for folder in (ROOT / 'reference/joystick-games/shared/crisp', ROOT / 'reference/joystick-games/shared/triptych'):
             if folder.exists():
                 assert folder.is_dir() and not folder.is_symlink()
                 for path in folder.rglob('*'):
@@ -206,7 +206,7 @@ def assert_committed(inputs, commit):
 def prepare(slug, directory):
     """No existing native file is patched: only metadata and asset composition vary."""
     original = builder()
-    game = ROOT / 'joystick-games' / slug
+    game = ROOT / 'reference/joystick-games' / slug
     meta = metadata(slug)
     policy = asset_policy.android_limits(meta, policy_registration(slug))
     extensions = original.ASSET_EXTENSIONS | set((policy or {}).get('extraExtensions', ()))
@@ -265,7 +265,7 @@ def main():
                         '--output', str(out / 'build'), '--cache', str(a.cache), '--sdk', str(a.sdk),
                         '--jdk', str(a.jdk), '--zxing', str(a.zxing)],
                        limits=asset_policy.android_limits(metadata(a.game), policy_registration(a.game)),
-                       target_sdk=target_sdk(a.game), artwork_game=ROOT / 'joystick-games' / a.game)
+                       target_sdk=target_sdk(a.game), artwork_game=ROOT / 'reference/joystick-games' / a.game)
     apk = out / 'unsigned.apk'
     shutil.move(out / 'build/unsigned.apk', apk)
     receipt = json.loads((out / 'build/build-receipt.json').read_text())

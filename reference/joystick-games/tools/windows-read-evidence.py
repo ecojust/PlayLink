@@ -2,7 +2,7 @@
 """Read a finished Windows artifact; never build or launch a game."""
 import hashlib,json,os,re,shutil,subprocess,sys
 from pathlib import Path
-root=Path(__file__).resolve().parents[2];out=Path(os.environ['RUNNER_TEMP'])/'windows-original';provenance=out/'provenance'
+root=Path(__file__).resolve().parents[3];out=Path(os.environ['RUNNER_TEMP'])/'windows-original';provenance=out/'provenance'
 repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['SOURCE_RUN'];source=os.environ['SOURCE_SHA'];attempt=os.environ['SOURCE_ATTEMPT'];game=os.environ['GAME']
 assert repo=='ecojust/pureTV' and re.fullmatch('[0-9]+',run) and re.fullmatch('[a-f0-9]{40}',source) and re.fullmatch('[1-9][0-9]*',attempt) and re.fullmatch('[a-z0-9-]+',game)
 def api(path):return json.loads(subprocess.check_output(['gh','api',path],text=True))

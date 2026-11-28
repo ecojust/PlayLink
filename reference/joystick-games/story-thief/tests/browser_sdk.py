@@ -12,7 +12,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 GAME = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(GAME.parents[1] / 'puretv-joystick'))
+sys.path.insert(0, str(GAME.parents[2] / 'puretv-joystick'))
 from joystick_sdk import JoystickClient, KEYS
 spec = importlib.util.spec_from_file_location('qa', GAME.parent / 'tools/qa-plan.py')
 qa = importlib.util.module_from_spec(spec)

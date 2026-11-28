@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools/pc-games/qa'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools/pc-games/qa'))
 from record_port import gamepad_stick, held, run, state, tcp_press, wait
 
 

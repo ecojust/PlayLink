@@ -318,18 +318,18 @@ class CatalogTools(unittest.TestCase):
     def test_shared_engine_and_registry_are_frozen_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
-            shared = root / 'joystick-games/shared/macos'
-            game = root / 'joystick-games/sample'
-            for name in ['joystick-games/shared/macos/Sources/main.swift', 'joystick-games/shared/web/input.js', 'joystick-games/shared/crisp/vendor/engine.js', 'joystick-games/shared/crisp/tv.js', 'joystick-games/sample/src/game.js', 'joystick-games/sample/dist/tv.html', 'joystick-games/sample/game.json', 'joystick-games/sample/qa-plan.json', 'puretv-joystick/joystick_sdk.py', 'joystick-games/tools/macos-build.py', 'joystick-games/tools/asset-policy.py', 'joystick-games/tools/qa-plan.py', 'joystick-games/catalog-registry.json', '.github/workflows/joystick-games-macos.yml', '.github/workflows/joystick-catalog-macos.yml']:
+            shared = root / 'reference/joystick-games/shared/macos'
+            game = root / 'reference/joystick-games/sample'
+            for name in ['reference/joystick-games/shared/macos/Sources/main.swift', 'reference/joystick-games/shared/web/input.js', 'reference/joystick-games/shared/crisp/vendor/engine.js', 'reference/joystick-games/shared/crisp/tv.js', 'reference/joystick-games/sample/src/game.js', 'reference/joystick-games/sample/dist/tv.html', 'reference/joystick-games/sample/game.json', 'reference/joystick-games/sample/qa-plan.json', 'puretv-joystick/joystick_sdk.py', 'reference/joystick-games/tools/macos-build.py', 'reference/joystick-games/tools/asset-policy.py', 'reference/joystick-games/tools/qa-plan.py', 'reference/joystick-games/catalog-registry.json', '.github/workflows/joystick-games-macos.yml', '.github/workflows/joystick-catalog-macos.yml']:
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(name)
-            with patch.object(builder, 'ROOT', root), patch.object(builder, 'SHARED', shared), patch.object(builder, 'REGISTRY', root / 'joystick-games/catalog-registry.json'):
+            with patch.object(builder, 'ROOT', root), patch.object(builder, 'SHARED', shared), patch.object(builder, 'REGISTRY', root / 'reference/joystick-games/catalog-registry.json'):
                 (game / 'package-lock.json').write_text('{"lockfileVersion":3}')
                 frozen = builder.inputs(game)
-                for name in ['joystick-games/shared/crisp/vendor/engine.js', 'joystick-games/shared/crisp/tv.js', 'joystick-games/tools/qa-plan.py', 'joystick-games/catalog-registry.json', '.github/workflows/joystick-catalog-macos.yml']:
+                for name in ['reference/joystick-games/shared/crisp/vendor/engine.js', 'reference/joystick-games/shared/crisp/tv.js', 'reference/joystick-games/tools/qa-plan.py', 'reference/joystick-games/catalog-registry.json', '.github/workflows/joystick-catalog-macos.yml']:
                     self.assertIn(name, frozen)
-                self.assertIn('joystick-games/sample/package-lock.json', frozen)
+                self.assertIn('reference/joystick-games/sample/package-lock.json', frozen)
                 dependencies = root / 'external-node-modules'
                 dependencies.mkdir()
                 (dependencies / 'installed.js').write_text('installed dependency')
@@ -345,7 +345,7 @@ class CatalogTools(unittest.TestCase):
                 with self.assertRaises(AssertionError):
                     builder.inputs(game)
                 link.unlink()
-                (root / 'joystick-games/shared/crisp/new.js').write_text('new production asset')
+                (root / 'reference/joystick-games/shared/crisp/new.js').write_text('new production asset')
                 self.assertNotEqual(builder.inputs(game), frozen)
 
 

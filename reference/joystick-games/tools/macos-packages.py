@@ -88,13 +88,13 @@ def main():
         spec = importlib.util.spec_from_file_location('reuse', Path(__file__).with_name(reuse_tool))
         reuse = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(reuse)
-        provenance = reuse.verify_source(meta, args.artifact_source_checkout.resolve(), Path(__file__).resolve().parents[2])
+        provenance = reuse.verify_source(meta, args.artifact_source_checkout.resolve(), Path(__file__).resolve().parents[3])
     else:
         assert meta['sourceCommit'] == os.environ['GITHUB_SHA']
         spec = importlib.util.spec_from_file_location('builder', Path(__file__).with_name('macos-build.py'))
         builder = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(builder)
-        game = builder.ROOT / 'joystick-games' / meta['game']
+        game = builder.ROOT / 'reference/joystick-games' / meta['game']
         inputs = builder.inputs(game)
         builder.verify_committed(builder.ROOT, inputs, meta['sourceCommit'])
         if 'icon' in meta:

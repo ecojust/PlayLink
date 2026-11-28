@@ -21,7 +21,7 @@ API = 'https://api.github.com'
 MAX_BYTES = 1_000_000_000
 MAX_JSON = 2_000_000
 MACOS_WORKFLOW = '.github/workflows/joystick-catalog-macos.yml'
-REGISTRY_PATH = 'joystick-games/catalog-registry.json'
+REGISTRY_PATH = 'reference/joystick-games/catalog-registry.json'
 UPLOAD_END_TOLERANCE_SECONDS = 2
 WORKFLOWS = {
     '.github/workflows/joystick-catalog-android.yml': [
@@ -59,9 +59,17 @@ def sha(value):
 def source_registry(client, source):
     """Read data from the original immutable commit, never the exporter checkout."""
     require(isinstance(source, str) and re.fullmatch('[a-f0-9]{40}', source), 'invalid_source_sha')
-    endpoint = f'/repos/{REPO}/contents/{REGISTRY_PATH}?ref={source}'
-    item = client.get(endpoint)
-    require(item.get('type') == 'file' and item.get('path') == REGISTRY_PATH and item.get('name') == 'catalog-registry.json', 'invalid_registry_file')
+    path = REGISTRY_PATH
+    endpoint = f'/repos/{REPO}/contents/{path}?ref={source}'
+    try:
+        item = client.get(endpoint)
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        path = 'joystick-games/catalog-registry.json'
+        endpoint = f'/repos/{REPO}/contents/{path}?ref={source}'
+        item = client.get(endpoint)
+    require(item.get('type') == 'file' and item.get('path') == path and item.get('name') == 'catalog-registry.json', 'invalid_registry_file')
     require(item.get('url') == API + endpoint, 'registry_source_url_mismatch')
     blob = item.get('sha')
     require(isinstance(blob, str) and re.fullmatch('[a-f0-9]{40}', blob), 'invalid_registry_blob_sha')
@@ -80,7 +88,7 @@ def source_registry(client, source):
         return obj
     registry = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object)
     require(isinstance(registry, dict) and type(registry.get('schemaVersion')) is int and registry['schemaVersion'] == 1 and isinstance(registry.get('games'), dict) and isinstance(registry.get('batches'), dict), 'invalid_registry_schema')
-    evidence = {'sourceCommit': source, 'path': REGISTRY_PATH, 'bytes': size, 'sha256': hashlib.sha256(raw).hexdigest(), 'gitBlobSha': blob, 'apiPath': endpoint}
+    evidence = {'sourceCommit': source, 'path': path, 'bytes': size, 'sha256': hashlib.sha256(raw).hexdigest(), 'gitBlobSha': blob, 'apiPath': endpoint}
     return registry, evidence
 
 def source_identity(run, artifact, jobs, request, now=None, registry_source=None):

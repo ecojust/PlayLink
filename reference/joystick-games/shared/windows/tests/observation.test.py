@@ -2,8 +2,8 @@
 """Bounded original-byte reads; atomic replacement test requires real Windows."""
 import ctypes,importlib.util,json,os,struct,sys,tempfile,threading,time,unittest,zlib
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('observation',ROOT/'joystick-games/tools/windows-observation.py');observation=importlib.util.module_from_spec(spec);spec.loader.exec_module(observation)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('observation',ROOT/'reference/joystick-games/tools/windows-observation.py');observation=importlib.util.module_from_spec(spec);spec.loader.exec_module(observation)
 class Reads(unittest.TestCase):
     def run_read(self,values,required=True):
         clock=[0.0];errors=[];calls=[]

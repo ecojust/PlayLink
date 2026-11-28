@@ -12,8 +12,8 @@ import time
 import unittest
 from unittest.mock import Mock, patch
 
-ROOT = Path(__file__).resolve().parents[3]
-spec = importlib.util.spec_from_file_location('integration_stack', ROOT / 'joystick-games/tools/android-qemu-stack.py')
+ROOT = Path(__file__).resolve().parents[4]
+spec = importlib.util.spec_from_file_location('integration_stack', ROOT / 'reference/joystick-games/tools/android-qemu-stack.py')
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 GDB = Path(os.environ.get('PURETV_QEMU_TEST_GDB', '/usr/bin/gdb'))
 ENVIRONMENT = {'PATH':'/usr/bin:/bin','LANG':'C','LC_ALL':'C','DEBUGINFOD_URLS':''}

@@ -14,8 +14,8 @@ import tempfile
 import time
 import unittest
 
-ROOT = Path(__file__).resolve().parents[3]
-HELPER = ROOT / 'joystick-games/tools/android-qemu-stack.py'
+ROOT = Path(__file__).resolve().parents[4]
+HELPER = ROOT / 'reference/joystick-games/tools/android-qemu-stack.py'
 spec = importlib.util.spec_from_file_location('permission_stack', HELPER)
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 GDB = Path(os.environ.get('PURETV_QEMU_TEST_GDB', '/usr/bin/gdb'))
@@ -204,7 +204,7 @@ class PermissionELF(unittest.TestCase):
         self.assertEqual(child.wait(timeout=3), 0)
 
     def test_10_supervisor_original_wait(self):
-        spec=importlib.util.spec_from_file_location('permission_supervisor', ROOT/'joystick-games/tools/android-emulator-supervisor.py')
+        spec=importlib.util.spec_from_file_location('permission_supervisor', ROOT/'reference/joystick-games/tools/android-emulator-supervisor.py')
         supervisor=importlib.util.module_from_spec(spec);spec.loader.exec_module(supervisor)
         sdk=self.folder/'sdk';sdk.mkdir();target=sdk/'qemu-system-x86_64-headless'
         shutil.copyfile(self.executable,target);target.chmod(0o755)

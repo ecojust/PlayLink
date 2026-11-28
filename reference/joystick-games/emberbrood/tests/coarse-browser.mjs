@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 // Synthetic pureTV bridge acceptance. Only normal controller buttons drive gameplay.
 import { chromium } from '/dev/shm/joystick-qa-deps/node_modules/playwright/index.mjs';
 import fs from 'node:fs';
@@ -7,7 +8,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 process.env.TMPDIR = '/dev/shm';
 const [slug, attempt = '1', viewport] = process.argv.slice(2);
-const root = '/dev/shm/puretv-joystick-games/joystick-games';
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const out = path.join(root, slug, 'docs', 'browser-attempt-' + attempt);
 fs.mkdirSync(out, { recursive: true });
 fs.copyFileSync(new URL(import.meta.url), path.join(out, 'executed-browser.mjs'));

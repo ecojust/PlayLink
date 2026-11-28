@@ -3,8 +3,8 @@
 import copy,importlib.util,unittest
 from pathlib import Path
 from unittest.mock import patch
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('windows_verify',ROOT/'joystick-games/tools/windows-verify.py');verify=importlib.util.module_from_spec(spec);spec.loader.exec_module(verify)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('windows_verify',ROOT/'reference/joystick-games/tools/windows-verify.py');verify=importlib.util.module_from_spec(spec);spec.loader.exec_module(verify)
 class PauseTiming(unittest.TestCase):
     def observe(self,background,*,polling=True,native_fresh=True,active=None,input_enabled=None,held=False,model_changes=False,paused=True,native_interval=None,model_change_at=None,read_delay=0):
         subject=object.__new__(verify.WindowsCheck);subject.plan={'pauseStablePaths':['gameplay.tick']};subject.report={};clock=[0.0];reads=[0]

@@ -2,7 +2,7 @@
 """Run the actual Windows WebView2 app through the unchanged official TCP SDK."""
 import argparse,ctypes,hashlib,importlib.util,json,os,queue,re,shutil,socket,subprocess,sys,threading,time,traceback
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 base=module('macos_observation',Path(__file__).with_name('macos-verify.py'))
@@ -13,14 +13,14 @@ class WindowsCheck(base.CatalogCheck):
     def __init__(self,args):
         self.args=args;self.out=args.output.resolve();self.out.mkdir(parents=True,exist_ok=True);assert not any(self.out.iterdir())
         self.diag=self.out/'diagnostics';self.diag.mkdir();self.profile=self.out/'profile';self.profile.mkdir();self.processes=[];self.logs=[];self.client=None;self.proxy=None;self.app=None;self.blocker=None;self.held=set();self.stop=threading.Event();self.last=None;self.graphics=True
-        self.plan=plan_api.load_plan(ROOT/'joystick-games'/args.game/'qa-plan.json');self.renderers=plan_api.accepted_renderers(self.plan)
-        self.report={'status':'running','game':args.game,'platform':'windows','qaSourceCommit':os.environ.get('GITHUB_SHA'),'startedAt':base.now(),'method':'Actual Win32/WebView2 app, unchanged official Python SDK, byte-transparent TCP observer and read-only diagnostics. No model/time/storage writes.','physicalTvTested':False,'physicalEsp32Tested':False,'tests':[],'wire':[],'observerErrors':[],'observerConnectionEnds':[],'snapshots':[],'screenshots':[],'qaPlan':self.plan,'binarySha256':base.digest(args.app/'PureTVGame.exe'),'sourceHashes':{p.relative_to(ROOT).as_posix():base.digest(p) for p in [Path(__file__),Path(base.__file__),Path(plan_api.__file__),base.SDK,ROOT/'joystick-games'/args.game/'qa-plan.json']}}
+        self.plan=plan_api.load_plan(ROOT/'reference/joystick-games'/args.game/'qa-plan.json');self.renderers=plan_api.accepted_renderers(self.plan)
+        self.report={'status':'running','game':args.game,'platform':'windows','qaSourceCommit':os.environ.get('GITHUB_SHA'),'startedAt':base.now(),'method':'Actual Win32/WebView2 app, unchanged official Python SDK, byte-transparent TCP observer and read-only diagnostics. No model/time/storage writes.','physicalTvTested':False,'physicalEsp32Tested':False,'tests':[],'wire':[],'observerErrors':[],'observerConnectionEnds':[],'snapshots':[],'screenshots':[],'qaPlan':self.plan,'binarySha256':base.digest(args.app/'PureTVGame.exe'),'sourceHashes':{p.relative_to(ROOT).as_posix():base.digest(p) for p in [Path(__file__),Path(base.__file__),Path(plan_api.__file__),base.SDK,ROOT/'reference/joystick-games'/args.game/'qa-plan.json']}}
         self.user=ctypes.WinDLL('user32',use_last_error=True)
         self.user.SetThreadDpiAwarenessContext.argtypes=[ctypes.c_void_p];self.user.SetThreadDpiAwarenessContext.restype=ctypes.c_void_p
         assert self.user.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4)), 'Cannot disable DPI virtualization for native window measurement'
         self.display_session=display_api.DisplaySession(self.out/'display-setup.json');self.report['nativeDisplay']=self.display_session.report
-        self.report['sourceHashes']['joystick-games/tools/windows-display.py']=base.digest(display_api.__file__)
-        self.report['sourceHashes']['joystick-games/tools/windows-observation.py']=base.digest(observation_api.__file__);self.report['diagnosticReadErrors']=[]
+        self.report['sourceHashes']['reference/joystick-games/tools/windows-display.py']=base.digest(display_api.__file__)
+        self.report['sourceHashes']['reference/joystick-games/tools/windows-observation.py']=base.digest(observation_api.__file__);self.report['diagnosticReadErrors']=[]
         self.user.FindWindowW.argtypes=[ctypes.c_wchar_p,ctypes.c_wchar_p];self.user.FindWindowW.restype=ctypes.c_void_p
         self.user.PostMessageW.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_size_t,ctypes.c_ssize_t]
         self.user.ShowWindow.argtypes=[ctypes.c_void_p,ctypes.c_int];self.user.SetForegroundWindow.argtypes=[ctypes.c_void_p]
@@ -28,7 +28,7 @@ class WindowsCheck(base.CatalogCheck):
         self.user.SendMessageW.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_size_t,ctypes.c_ssize_t]
         self.user.SetWindowPos.argtypes=[ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_uint]
         self.user.GetWindowRect.argtypes=[ctypes.c_void_p,ctypes.c_void_p]
-        for p in [Path(__file__),Path(base.__file__),Path(display_api.__file__),Path(observation_api.__file__),Path(plan_api.__file__),base.SDK,ROOT/'joystick-games'/args.game/'qa-plan.json']:shutil.copy2(p,self.out/('executed-'+p.name))
+        for p in [Path(__file__),Path(base.__file__),Path(display_api.__file__),Path(observation_api.__file__),Path(plan_api.__file__),base.SDK,ROOT/'reference/joystick-games'/args.game/'qa-plan.json']:shutil.copy2(p,self.out/('executed-'+p.name))
     def read(self):
         def alive():
             if self.app and self.app.poll() is not None:raise RuntimeError('App exited '+str(self.app.returncode))

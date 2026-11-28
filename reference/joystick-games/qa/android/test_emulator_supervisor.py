@@ -14,8 +14,8 @@ import time
 import unittest
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[3]
-MODULE = ROOT / 'joystick-games/tools/android-emulator-supervisor.py'
+ROOT = Path(__file__).resolve().parents[4]
+MODULE = ROOT / 'reference/joystick-games/tools/android-emulator-supervisor.py'
 spec = importlib.util.spec_from_file_location('supervisor', MODULE)
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 

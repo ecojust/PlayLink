@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('graphics_driver_tests', HERE.parent / 'run.py')
 driver = importlib.util.module_from_spec(spec); spec.loader.exec_module(driver)
 ROOT = driver.ROOT
-FROZEN = ROOT / 'joystick-games/backroad-rally/docs/android-initial-ready-v7-44630023214/original-export/evidence/joystick-android-runtime-backroad-rally'
+FROZEN = ROOT / 'reference/joystick-games/backroad-rally/docs/android-initial-ready-v7-44630023214/original-export/evidence/joystick-android-runtime-backroad-rally'
 
 
 def state():

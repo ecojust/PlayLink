@@ -2,7 +2,7 @@
 """Verify ZIP bytes, complete app file set and actual silent installer output."""
 import argparse,hashlib,importlib.util,json,os,shutil,subprocess,sys,zipfile
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 scope_spec=importlib.util.spec_from_file_location('windows_inputs',Path(__file__).with_name('windows-inputs.py'));source_scope=importlib.util.module_from_spec(scope_spec);scope_spec.loader.exec_module(source_scope)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify(args):

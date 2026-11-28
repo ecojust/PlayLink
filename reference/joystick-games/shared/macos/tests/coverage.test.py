@@ -2,8 +2,8 @@
 """Synthetic provenance boundary tests; the probe fixture alone is a real old observation."""
 import copy,hashlib,importlib.util,json,plistlib,tempfile,unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('macos_coverage',ROOT/'joystick-games/tools/macos-coverage.py');coverage=importlib.util.module_from_spec(spec);spec.loader.exec_module(coverage)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('macos_coverage',ROOT/'reference/joystick-games/tools/macos-coverage.py');coverage=importlib.util.module_from_spec(spec);spec.loader.exec_module(coverage)
 REAL_PROBE_BYTES=b'{\n  "method" : "Independent default WKWebView; three animation-frame samples; no game state access",\n  "processArchitecture" : "x86_64",\n  "samples" : [\n    {\n      "contextLost" : true,\n      "fragmentHighFloat" : null,\n      "glError" : 37442,\n      "renderer" : null,\n      "vendor" : null,\n      "version" : null,\n      "vertexHighFloat" : null\n    },\n    {\n      "contextLost" : true,\n      "fragmentHighFloat" : null,\n      "glError" : 0,\n      "renderer" : null,\n      "vendor" : null,\n      "version" : null,\n      "vertexHighFloat" : null\n    },\n    {\n      "contextLost" : true,\n      "fragmentHighFloat" : null,\n      "glError" : 0,\n      "renderer" : null,\n      "vendor" : null,\n      "version" : null,\n      "vertexHighFloat" : null\n    }\n  ],\n  "status" : "complete",\n  "systemVersion" : "Version 15.7.9 (Build 24G830)",\n  "url" : "http:\\/\\/127.0.0.1\\/",\n  "userAgent" : "Mozilla\\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\\/605.1.15 (KHTML, like Gecko)",\n  "webgl2ContextCreated" : true\n}'
 REAL_PROBE_SHA256='9fa3123bc67099b564783941e61e7131a19d35def53f7702e45facdc7cd833b3'
 REAL_PROBE_PROVENANCE={'exportCommit':'d26c8eabe88dea372fc342e38c3f48361bf72cd3','path':'joystick-macos-capability-macos-15-intel/webgl2-native.json','runId':44159596612,'note':'Old observation reused only as a unit-test fixture; never new native QA evidence.'}
@@ -14,7 +14,7 @@ class Coverage(unittest.TestCase):
         self.game=game;self.source='a'*40;self.qa=self.source;self.binary=hashlib.sha256(b'actual binary fixture').hexdigest()
         self.entry={'packageName':'com.ecojust.joystick.dirtcrown','appName':'DirtCrown','executable':'DirtCrown'}
         self.qa_plan={'storageRestartRequired':True}
-        self.sources={coverage.VERIFY:b'original verifier fixture',coverage.QA_PLAN:b'original plan validator fixture','puretv-joystick/joystick_sdk.py':b'original SDK fixture','joystick-games/'+self.game+'/qa-plan.json':json.dumps(self.qa_plan).encode(),coverage.PROBE:b'original default WKWebView probe fixture',coverage.CAPABILITY:b'original capability helper fixture',coverage.NETWORK:b'original network helper fixture'}
+        self.sources={coverage.VERIFY:b'original verifier fixture',coverage.QA_PLAN:b'original plan validator fixture','puretv-joystick/joystick_sdk.py':b'original SDK fixture','reference/joystick-games/'+self.game+'/qa-plan.json':json.dumps(self.qa_plan).encode(),coverage.PROBE:b'original default WKWebView probe fixture',coverage.CAPABILITY:b'original capability helper fixture',coverage.NETWORK:b'original network helper fixture'}
         self.inputs={name:{'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()} for name,data in self.sources.items()}
         self.meta={'game':self.game,'sourceCommit':self.source,'committedInputsVerified':True,'bundleIdentifier':self.entry['packageName'],'appName':'DirtCrown.app','architectures':['arm64','x86_64'],'signature':'ad-hoc','appleNotarized':False,'appFiles':{'Contents/MacOS/DirtCrown':{'bytes':21,'sha256':self.binary}},'inputFiles':copy.deepcopy(self.inputs)}
         self.plan={'sourceCommit':self.source,'runId':901,'runAttempt':2,'games':[self.game],'batches':[{'batch':'racing02','games':[self.game]}],'renderers':{self.game:['webgl2']},'inputFiles':copy.deepcopy(self.inputs)}
@@ -31,7 +31,7 @@ class Coverage(unittest.TestCase):
                     data=b'\x89PNG\r\n\x1a\n'+image_name.encode()+b'fixture'*200;name='diagnostics/'+image_name
                     self.put(folder/self.game/mode/name,data);report['screenshots'].append({'path':name,'bytes':len(data),'sha256':coverage.digest(data)})
                 self.put(folder/self.game/mode/'report.json',report)
-                for local,source in [('executed-macos-verify.py',coverage.VERIFY),('executed-qa-plan.py',coverage.QA_PLAN),('executed-qa-plan.json','joystick-games/'+self.game+'/qa-plan.json'),('executed-allow-local-network.py',coverage.NETWORK)]:self.put(folder/self.game/mode/local,self.sources[source])
+                for local,source in [('executed-macos-verify.py',coverage.VERIFY),('executed-qa-plan.py',coverage.QA_PLAN),('executed-qa-plan.json','reference/joystick-games/'+self.game+'/qa-plan.json'),('executed-allow-local-network.py',coverage.NETWORK)]:self.put(folder/self.game/mode/local,self.sources[source])
     def tearDown(self):self.tmp.cleanup()
     def put(self,path,value):
         path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(value if isinstance(value,bytes) else json.dumps(value).encode())
@@ -119,7 +119,7 @@ class Coverage(unittest.TestCase):
     def kart_fallback_fixture(self,intel_pass=False,primary='webgl2'):
         self.tearDown();self.setUp('kart-rush')
         self.qa_plan.update(renderer=primary,compatibleRenderers=['webgl2','webgl1'])
-        name='joystick-games/'+self.game+'/qa-plan.json';data=json.dumps(self.qa_plan).encode();record={'bytes':len(data),'sha256':coverage.digest(data)}
+        name='reference/joystick-games/'+self.game+'/qa-plan.json';data=json.dumps(self.qa_plan).encode();record={'bytes':len(data),'sha256':coverage.digest(data)}
         self.sources[name]=data;self.inputs[name]=record;self.meta['inputFiles'][name]=record;self.plan['inputFiles'][name]=record
         self.plan['renderers'][self.game]=['webgl2','webgl1']
         for folder in (self.arm,self.intel):

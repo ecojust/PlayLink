@@ -23,7 +23,7 @@ class PayloadBoundaries(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='joystick-android-contract-')
         self.root = Path(self.tmp.name)
-        self.game = self.root / 'joystick-games/cf-transport-ship'
+        self.game = self.root / 'reference/joystick-games/cf-transport-ship'
         self.dist = self.game / 'dist'
         self.dist.mkdir(parents=True)
         (self.dist / 'tv.html').write_text('<!doctype html><title>Packaging fixture only</title>')
@@ -144,8 +144,8 @@ class TargetSdkBoundaries(unittest.TestCase):
 class SignatureInputBoundaries(unittest.TestCase):
     def test_workflow_must_be_present_in_sparse_source_checkout(self):
         with tempfile.TemporaryDirectory(prefix='joystick-sparse-contract-') as tmp:
-            root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'joystick-games/cf-transport-ship'
-            for folder in (kit / 'android/src/main', game / 'src', game / 'dist', root / 'joystick-games/shared/web'):
+            root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'reference/joystick-games/cf-transport-ship'
+            for folder in (kit / 'android/src/main', game / 'src', game / 'dist', root / 'reference/joystick-games/shared/web'):
                 folder.mkdir(parents=True)
             files = [kit / 'build.py', root / build.POLICY_PATH, root / 'tools/resource_catalog.py', root / 'tools/puretv-release-certificate-v2.sha256',
                      *[game / n for n in ('game.json', 'package.json', 'package-lock.json', 'build.mjs')],
@@ -228,16 +228,16 @@ class CatalogRegistrationBoundaries(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('catalog_runtime_inputs_under_test', HERE / 'android-runtime-inputs.py')
         runtime = importlib.util.module_from_spec(spec); spec.loader.exec_module(runtime)
         with tempfile.TemporaryDirectory(prefix='catalog-frozen-inventory-') as tmp:
-            root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'joystick-games/openaero-dfw'
-            for directory in ('reference/game-kit/android/src/main', 'joystick-games/shared/web', 'joystick-games/openaero-dfw/src', 'joystick-games/openaero-dfw/dist'):
+            root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'reference/joystick-games/openaero-dfw'
+            for directory in ('reference/game-kit/android/src/main', 'reference/joystick-games/shared/web', 'reference/joystick-games/openaero-dfw/src', 'reference/joystick-games/openaero-dfw/dist'):
                 (root / directory).mkdir(parents=True)
             files = ['reference/game-kit/build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
-                     '.github/workflows/joystick-games-android.yml', build.CATALOG_WORKFLOW, 'joystick-games/tools/qa-plan.py',
-                     'joystick-games/tools/android-build.py', 'joystick-games/shared/crisp/vendor/engine.js',
-                     'joystick-games/shared/triptych/build.mjs', 'joystick-games/shared/web/input.js',
+                     '.github/workflows/joystick-games-android.yml', build.CATALOG_WORKFLOW, 'reference/joystick-games/tools/qa-plan.py',
+                     'reference/joystick-games/tools/android-build.py', 'reference/joystick-games/shared/crisp/vendor/engine.js',
+                     'reference/joystick-games/shared/triptych/build.mjs', 'reference/joystick-games/shared/web/input.js',
                      'reference/game-kit/android/src/main/AndroidManifest.xml',
                      *['reference/game-kit/web/' + name for name in build.PHONE],
-                     *['joystick-games/openaero-dfw/' + name for name in ('game.json', 'package.json', 'package-lock.json', 'build.mjs', 'qa-plan.json', 'NOTICE.md', 'LICENSE.txt', 'src/game.js', 'dist/tv.html',
+                     *['reference/joystick-games/openaero-dfw/' + name for name in ('game.json', 'package.json', 'package-lock.json', 'build.mjs', 'qa-plan.json', 'NOTICE.md', 'LICENSE.txt', 'src/game.js', 'dist/tv.html',
                          'tv.html', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'public/models/aircraft.glb')]]
             for name in files:
                 path = root / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('fixture')
@@ -254,11 +254,11 @@ class CatalogRegistrationBoundaries(unittest.TestCase):
                 self.assertEqual(set(inputs), runtime.expected_inputs(root, commit, 'openaero-dfw'))
                 build.assert_committed(inputs, commit)
                 for path in ('tv.html', 'public/models/aircraft.glb'):
-                    name = 'joystick-games/openaero-dfw/' + path
+                    name = 'reference/joystick-games/openaero-dfw/' + path
                     self.assertIn(name, inputs)
                     self.assertTrue(runtime.production_path(name, 'openaero-dfw'))
-                self.assertIn('joystick-games/shared/crisp/vendor/engine.js', inputs)
-                self.assertIn('joystick-games/shared/triptych/build.mjs', inputs)
+                self.assertIn('reference/joystick-games/shared/crisp/vendor/engine.js', inputs)
+                self.assertIn('reference/joystick-games/shared/triptych/build.mjs', inputs)
                 (game / 'LICENSE').write_text('ambiguous second license')
                 with self.assertRaises(AssertionError): build.sources('openaero-dfw')
                 (game / 'LICENSE').unlink()

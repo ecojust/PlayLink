@@ -71,7 +71,7 @@ def main():
 
     save()
     try:
-        original_sources = source/'joystick-games/shared/macos/Sources'
+        original_sources = source/'reference/joystick-games/shared/macos/Sources'
         local_sources = out/'executed-sources';local_sources.mkdir()
         observer = Path(__file__).with_name('mac-startup-observer.js').read_text()
         shutil.copy2(Path(__file__), out/'executed-mac-startup-diagnostic.py')
@@ -79,7 +79,7 @@ def main():
         original_main = (original_sources/'main.swift').read_text()
         patched = patch_main(original_main, observer)
         for path in original_sources.glob('*.swift'):
-            assert digest(path) == meta['inputFiles']['joystick-games/shared/macos/Sources/'+path.name]['sha256']
+            assert digest(path) == meta['inputFiles']['reference/joystick-games/shared/macos/Sources/'+path.name]['sha256']
             shutil.copy2(path, local_sources/path.name)
         (local_sources/'main.swift').write_text(patched)
         (out/'main-swift-observation.patch').write_text(''.join(difflib.unified_diff(original_main.splitlines(True), patched.splitlines(True), fromfile='frozen/main.swift', tofile='diagnostic/main.swift')))
@@ -111,7 +111,7 @@ def main():
         report['diagnosticAppFiles'] = files(app)
         report['diagnosticInfoPlist'] = info
         diagnostics = out/'diagnostics';diagnostics.mkdir()
-        helper = source/'joystick-games/shared/macos/tools/allow-local-network.py'
+        helper = source/'reference/joystick-games/shared/macos/tools/allow-local-network.py'
         shutil.copy2(helper,out/'executed-allow-local-network.py')
         prompt_stream = (out/'network-prompts.txt').open('w');streams.append(prompt_stream)
         processes.append(subprocess.Popen(['python3',str(helper),str(app)],stdout=prompt_stream,stderr=subprocess.STDOUT))

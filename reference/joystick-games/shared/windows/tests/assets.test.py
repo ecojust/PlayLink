@@ -2,8 +2,8 @@
 """Nested Windows assets retain explicit policy limits and old defaults."""
 import importlib.util,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('windows_build',ROOT/'joystick-games/tools/windows-build.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('windows_build',ROOT/'reference/joystick-games/tools/windows-build.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 class Assets(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.web=Path(self.tmp.name);(self.web/'tv.html').write_text('<html>')

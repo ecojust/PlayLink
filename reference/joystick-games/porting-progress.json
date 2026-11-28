@@ -43,7 +43,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 16,
-      "gameDirectory": "joystick-games/kart-royale",
+      "gameDirectory": "reference/joystick-games/kart-royale",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -55,7 +55,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -65,7 +65,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 17,
-      "gameDirectory": "joystick-games/turbo-kart-rally",
+      "gameDirectory": "reference/joystick-games/turbo-kart-rally",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -77,7 +77,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -117,7 +117,7 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 20,
-      "gameDirectory": "joystick-games/dirt-crown",
+      "gameDirectory": "reference/joystick-games/dirt-crown",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -129,7 +129,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -199,7 +199,7 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 21,
-      "gameDirectory": "joystick-games/kirkpinar",
+      "gameDirectory": "reference/joystick-games/kirkpinar",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -211,7 +211,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -221,7 +221,7 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 22,
-      "gameDirectory": "joystick-games/peri-golf",
+      "gameDirectory": "reference/joystick-games/peri-golf",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -233,7 +233,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -333,7 +333,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 18,
-      "gameDirectory": "joystick-games/yarn-planet",
+      "gameDirectory": "reference/joystick-games/yarn-planet",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -345,7 +345,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -370,7 +370,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 19,
-      "gameDirectory": "joystick-games/nova-lancer",
+      "gameDirectory": "reference/joystick-games/nova-lancer",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -382,7 +382,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -452,7 +452,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 47,
-      "gameDirectory": "joystick-games/hexapod-rising",
+      "gameDirectory": "reference/joystick-games/hexapod-rising",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -464,7 +464,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -624,7 +624,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 35,
-      "gameDirectory": "joystick-games/wiggle-snakes",
+      "gameDirectory": "reference/joystick-games/wiggle-snakes",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -636,7 +636,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -646,12 +646,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 23,
-      "gameDirectory": "joystick-games/bubble-nebula",
+      "gameDirectory": "reference/joystick-games/bubble-nebula",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/bubble-nebula/docs/verification.json"
+        "reference/joystick-games/bubble-nebula/docs/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -693,12 +693,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 24,
-      "gameDirectory": "joystick-games/phosphor-patrol",
+      "gameDirectory": "reference/joystick-games/phosphor-patrol",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/phosphor-patrol/docs/verification.json"
+        "reference/joystick-games/phosphor-patrol/docs/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -740,12 +740,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 12,
-      "gameDirectory": "joystick-games/popgun-pip",
+      "gameDirectory": "reference/joystick-games/popgun-pip",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/popgun-pip/docs/verification.json"
+        "reference/joystick-games/popgun-pip/docs/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -765,7 +765,7 @@
             "sameOriginalPackages": true,
             "status": "failure",
             "intelStatus": "runtime_passed_independent_report_reviewed",
-            "intelEvidence": "joystick-games/qa/catalog-native-ci/44155639268/triptych-01-intel-independent-summary.json"
+            "intelEvidence": "reference/joystick-games/qa/catalog-native-ci/44155639268/triptych-01-intel-independent-summary.json"
           }
         },
         "previous": {
@@ -782,12 +782,12 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 36,
-      "gameDirectory": "joystick-games/quiverspire",
+      "gameDirectory": "reference/joystick-games/quiverspire",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/quiverspire/docs/verification.json"
+        "reference/joystick-games/quiverspire/docs/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -829,12 +829,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 13,
-      "gameDirectory": "joystick-games/starblazer-86",
+      "gameDirectory": "reference/joystick-games/starblazer-86",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/starblazer-86/docs/verification.json"
+        "reference/joystick-games/starblazer-86/docs/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -854,7 +854,7 @@
             "sameOriginalPackages": true,
             "status": "failure",
             "intelStatus": "runtime_passed_independent_report_reviewed",
-            "intelEvidence": "joystick-games/qa/catalog-native-ci/44155639268/triptych-01-intel-independent-summary.json"
+            "intelEvidence": "reference/joystick-games/qa/catalog-native-ci/44155639268/triptych-01-intel-independent-summary.json"
           }
         },
         "previous": {
@@ -871,12 +871,12 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 48,
-      "gameDirectory": "joystick-games/wyrmzone",
+      "gameDirectory": "reference/joystick-games/wyrmzone",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/wyrmzone/docs/verification.json"
+        "reference/joystick-games/wyrmzone/docs/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -918,15 +918,15 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 14,
-      "gameDirectory": "joystick-games/glup",
+      "gameDirectory": "reference/joystick-games/glup",
       "state": "released",
-      "androidPackage": "joystick-games/glup/glup-0.1.0.apk",
+      "androidPackage": "reference/joystick-games/glup/glup-0.1.0.apk",
       "macPackages": [
-        "joystick-games/glup/Glup-0.1.0-macos-universal.dmg",
-        "joystick-games/glup/Glup-0.1.0-macos-universal.zip"
+        "reference/joystick-games/glup/Glup-0.1.0-macos-universal.dmg",
+        "reference/joystick-games/glup/Glup-0.1.0-macos-universal.zip"
       ],
       "sourceEvidence": [
-        "joystick-games/glup/docs/verification.json"
+        "reference/joystick-games/glup/docs/verification.json"
       ],
       "published": true,
       "physicalTvTested": false,
@@ -985,7 +985,7 @@
         "publicDownloadVerified": true,
         "androidRunConclusion": "cancelled_with_two_complete_passed_runtime_reports",
         "publicationCommit": "e37ac19af4762461a0ce28e43f75780c1bb16d6c",
-        "publicationEvidence": "joystick-games/docs/submission-2026-11-19/public-verification.json"
+        "publicationEvidence": "reference/joystick-games/docs/submission-2026-11-19/public-verification.json"
       }
     },
     {
@@ -1054,15 +1054,15 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 38,
-      "gameDirectory": "joystick-games/emberbrood",
+      "gameDirectory": "reference/joystick-games/emberbrood",
       "state": "released",
-      "androidPackage": "joystick-games/emberbrood/emberbrood-0.1.0.apk",
+      "androidPackage": "reference/joystick-games/emberbrood/emberbrood-0.1.0.apk",
       "macPackages": [
-        "joystick-games/emberbrood/Emberbrood-0.1.0-macos-universal.dmg",
-        "joystick-games/emberbrood/Emberbrood-0.1.0-macos-universal.zip"
+        "reference/joystick-games/emberbrood/Emberbrood-0.1.0-macos-universal.dmg",
+        "reference/joystick-games/emberbrood/Emberbrood-0.1.0-macos-universal.zip"
       ],
       "sourceEvidence": [
-        "joystick-games/emberbrood/docs/verification.json"
+        "reference/joystick-games/emberbrood/docs/verification.json"
       ],
       "published": true,
       "physicalTvTested": false,
@@ -1112,7 +1112,7 @@
         "physicalEsp32Tested": false,
         "publicDownloadVerified": true,
         "publicationCommit": "e37ac19af4762461a0ce28e43f75780c1bb16d6c",
-        "publicationEvidence": "joystick-games/docs/submission-2026-11-19/public-verification.json"
+        "publicationEvidence": "reference/joystick-games/docs/submission-2026-11-19/public-verification.json"
       }
     },
     {
@@ -1256,7 +1256,7 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 25,
-      "gameDirectory": "joystick-games/munch-maze",
+      "gameDirectory": "reference/joystick-games/munch-maze",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -1268,7 +1268,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -1278,7 +1278,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 40,
-      "gameDirectory": "joystick-games/cue-vice",
+      "gameDirectory": "reference/joystick-games/cue-vice",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -1290,7 +1290,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -1300,15 +1300,15 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 15,
-      "gameDirectory": "joystick-games/sugarplum-drop",
+      "gameDirectory": "reference/joystick-games/sugarplum-drop",
       "state": "released",
-      "androidPackage": "joystick-games/sugarplum-drop/sugarplum-drop-0.1.0.apk",
+      "androidPackage": "reference/joystick-games/sugarplum-drop/sugarplum-drop-0.1.0.apk",
       "macPackages": [
-        "joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-macos-universal.dmg",
-        "joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-macos-universal.zip"
+        "reference/joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-macos-universal.dmg",
+        "reference/joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-macos-universal.zip"
       ],
       "sourceEvidence": [
-        "joystick-games/sugarplum-drop/docs/verification.json"
+        "reference/joystick-games/sugarplum-drop/docs/verification.json"
       ],
       "published": true,
       "physicalTvTested": false,
@@ -1336,7 +1336,7 @@
             "sameOriginalPackages": true,
             "status": "failure",
             "intelStatus": "runtime_passed_independent_report_reviewed",
-            "intelEvidence": "joystick-games/qa/catalog-native-ci/44155639268/triptych-01-intel-independent-summary.json"
+            "intelEvidence": "reference/joystick-games/qa/catalog-native-ci/44155639268/triptych-01-intel-independent-summary.json"
           },
           "status": "independent_package_runtime_visual_verified"
         },
@@ -1365,7 +1365,7 @@
         "physicalEsp32Tested": false,
         "publicDownloadVerified": true,
         "publicationCommit": "e37ac19af4762461a0ce28e43f75780c1bb16d6c",
-        "publicationEvidence": "joystick-games/docs/submission-2026-11-19/public-verification.json"
+        "publicationEvidence": "reference/joystick-games/docs/submission-2026-11-19/public-verification.json"
       }
     },
     {
@@ -1464,7 +1464,7 @@
       "assessmentStatus": "adaptation_needed",
       "eligibleNow": true,
       "recommendedOrder": 42,
-      "gameDirectory": "joystick-games/doom-and-doilies",
+      "gameDirectory": "reference/joystick-games/doom-and-doilies",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -1476,7 +1476,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -1546,7 +1546,7 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 26,
-      "gameDirectory": "joystick-games/fossil-horihori",
+      "gameDirectory": "reference/joystick-games/fossil-horihori",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -1558,7 +1558,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -1583,7 +1583,7 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 27,
-      "gameDirectory": "joystick-games/ice-morimori",
+      "gameDirectory": "reference/joystick-games/ice-morimori",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -1595,7 +1595,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -1665,7 +1665,7 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 28,
-      "gameDirectory": "joystick-games/bunbetsu-beat",
+      "gameDirectory": "reference/joystick-games/bunbetsu-beat",
       "state": "source_unavailable",
       "androidPackage": null,
       "macPackages": [],
@@ -1677,7 +1677,7 @@
       "sourceAvailability": {
         "status": "missing_after_environment_restart",
         "checkedAtUtc": "2026-11-19T12:25:58.858673+00:00",
-        "evidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+        "evidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
         "previousState": "source_adaptation"
       }
     },
@@ -1702,12 +1702,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 1,
-      "gameDirectory": "joystick-games/blaze-thrust",
+      "gameDirectory": "reference/joystick-games/blaze-thrust",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/blaze-thrust/docs/browser-qa/verification.json"
+        "reference/joystick-games/blaze-thrust/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -1742,12 +1742,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 2,
-      "gameDirectory": "joystick-games/echo-bridge",
+      "gameDirectory": "reference/joystick-games/echo-bridge",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/echo-bridge/docs/browser-qa/verification.json"
+        "reference/joystick-games/echo-bridge/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -1782,12 +1782,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 3,
-      "gameDirectory": "joystick-games/jet-stream",
+      "gameDirectory": "reference/joystick-games/jet-stream",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/jet-stream/docs/browser-qa/verification.json"
+        "reference/joystick-games/jet-stream/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -1822,12 +1822,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 4,
-      "gameDirectory": "joystick-games/kite-master",
+      "gameDirectory": "reference/joystick-games/kite-master",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/kite-master/docs/browser-qa/verification.json"
+        "reference/joystick-games/kite-master/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -1862,12 +1862,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 5,
-      "gameDirectory": "joystick-games/marble-bounce",
+      "gameDirectory": "reference/joystick-games/marble-bounce",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/marble-bounce/docs/browser-qa/verification.json"
+        "reference/joystick-games/marble-bounce/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -1902,12 +1902,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 6,
-      "gameDirectory": "joystick-games/microbial-focus",
+      "gameDirectory": "reference/joystick-games/microbial-focus",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/microbial-focus/docs/browser-qa/verification.json"
+        "reference/joystick-games/microbial-focus/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -1942,12 +1942,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 7,
-      "gameDirectory": "joystick-games/pod-migration",
+      "gameDirectory": "reference/joystick-games/pod-migration",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/pod-migration/docs/browser-qa/verification.json"
+        "reference/joystick-games/pod-migration/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -1982,12 +1982,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 8,
-      "gameDirectory": "joystick-games/pulse-stream",
+      "gameDirectory": "reference/joystick-games/pulse-stream",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/pulse-stream/docs/browser-qa/verification.json"
+        "reference/joystick-games/pulse-stream/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -2022,12 +2022,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 9,
-      "gameDirectory": "joystick-games/rocket-trail",
+      "gameDirectory": "reference/joystick-games/rocket-trail",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/rocket-trail/docs/browser-qa/verification.json"
+        "reference/joystick-games/rocket-trail/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -2062,12 +2062,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 10,
-      "gameDirectory": "joystick-games/switchboard",
+      "gameDirectory": "reference/joystick-games/switchboard",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/switchboard/docs/browser-qa/verification.json"
+        "reference/joystick-games/switchboard/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -2102,12 +2102,12 @@
       "assessmentStatus": "package_ready",
       "eligibleNow": true,
       "recommendedOrder": 11,
-      "gameDirectory": "joystick-games/tectonic-tether",
+      "gameDirectory": "reference/joystick-games/tectonic-tether",
       "state": "browser_verified",
       "androidPackage": null,
       "macPackages": [],
       "sourceEvidence": [
-        "joystick-games/tectonic-tether/docs/browser-qa/verification.json"
+        "reference/joystick-games/tectonic-tether/docs/browser-qa/verification.json"
       ],
       "published": false,
       "physicalTvTested": false,
@@ -2232,7 +2232,7 @@
     "request": "将做好的游戏全部提交，然后等指令",
     "updatedAtUtc": "2026-11-19T12:25:58.858673+00:00",
     "resumeOnlyOnNewInstruction": true,
-    "recoveryEvidence": "joystick-games/docs/submission-2026-11-19/recovery.json",
+    "recoveryEvidence": "reference/joystick-games/docs/submission-2026-11-19/recovery.json",
     "submissionCommit": "e37ac19af4762461a0ce28e43f75780c1bb16d6c",
     "verifiedDeliveredGames": 3
   }

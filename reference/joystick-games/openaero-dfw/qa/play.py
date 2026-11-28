@@ -4,7 +4,7 @@ python qa/play.py /tmp/flight-qa。加 --apk path/to/game.apk 可直接验证安
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools/pc-games/qa'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools/pc-games/qa'))
 from record_port import gamepad_stick, gameplay_video, held, run, state, tcp_press, wait
 
 

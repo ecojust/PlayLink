@@ -14,7 +14,7 @@ import sys
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools'))
 from resource_catalog import apk_info
 
@@ -23,6 +23,8 @@ build = importlib.util.module_from_spec(spec); spec.loader.exec_module(build)
 GAMES = build.LEGACY_PACKAGES
 KIT = 'reference/game-kit/'
 LEGACY_KIT = 'resource/game-kit/'
+GAME_ROOT = 'reference/joystick-games/'
+LEGACY_GAME_ROOT = 'joystick-games/'
 artifact_spec = importlib.util.spec_from_file_location('runtime_actions_artifact', Path(__file__).with_name('android-runtime-artifact.py'))
 actions_artifact = importlib.util.module_from_spec(artifact_spec); artifact_spec.loader.exec_module(actions_artifact)
 
@@ -66,21 +68,30 @@ def kit_path(root, commit):
     return KIT if tree(root, commit, KIT + 'build.py') else LEGACY_KIT
 
 
+def games_path(root, commit):
+    return GAME_ROOT if tree(root, commit, GAME_ROOT + 'tools/android-build.py') else LEGACY_GAME_ROOT
+
+
 def current_name(name):
+    if name.startswith(LEGACY_GAME_ROOT):
+        return GAME_ROOT + name[len(LEGACY_GAME_ROOT):]
     return KIT + name[len(LEGACY_KIT):] if name.startswith(LEGACY_KIT) else name
 
 
 def expected_inputs(root, commit, slug):
     kit = kit_path(root, commit)
-    game = 'joystick-games/' + slug + '/'
-    exact = {kit + 'build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
+    games = games_path(root, commit)
+    registry_name = games + 'catalog-registry.json'
+    game = games + slug + '/'
+    exact = {kit + 'build.py', 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
              '.github/workflows/joystick-games-android.yml', *(kit + 'web/' + name for name in build.PHONE),
              *[game + name for name in ('game.json', 'package.json', 'package-lock.json', 'build.mjs')]}
+    exact |= tree(root, commit, games + 'tools/asset-policy.py')
     exact.update(game + name for name in build.GAME_BUILD_FILES.get(slug, ()))
     extra_folders = [game + name for name in build.GAME_BUILD_DIRECTORIES.get(slug, ())]
-    required = tree(root, commit, kit + 'android/src/main', game + 'src', game + 'dist', 'joystick-games/shared/web', *extra_folders)
-    required |= {n for n in tree(root, commit, 'joystick-games/tools') if fnmatch.fnmatch(n, 'joystick-games/tools/android-*.py')}
-    required |= tree(root, commit, 'joystick-games/tools/fixtures/audio')
+    required = tree(root, commit, kit + 'android/src/main', game + 'src', game + 'dist', games + 'shared/web', *extra_folders)
+    required |= {n for n in tree(root, commit, games + 'tools') if fnmatch.fnmatch(n, games + 'tools/android-*.py')}
+    required |= tree(root, commit, games + 'tools/fixtures/audio')
     if tree(root, commit, 'tools/game_icons.py'):
         mapping = json.loads(frozen(root, commit, 'tools/game-icon-sources.json'))
         image = safe_name(mapping.get(game.rstrip('/'), game + 'thumb.png'))
@@ -88,25 +99,25 @@ def expected_inputs(root, commit, slug):
     else:
         required |= tree(root, commit, game + 'icon.xml')
     if slug not in GAMES:
-        registry = build.registry_data(frozen(root, commit, build.REGISTRY))
+        registry = build.registry_data(frozen(root, commit, registry_name))
         assert slug in build.registered_packages(root, registry), 'Game absent from frozen catalog registry'
-        exact |= {build.REGISTRY, build.CATALOG_WORKFLOW, 'joystick-games/tools/qa-plan.py', *[game + name for name in ('qa-plan.json', 'NOTICE.md')]}
+        exact |= {registry_name, build.CATALOG_WORKFLOW, games + 'tools/qa-plan.py', *[game + name for name in ('qa-plan.json', 'NOTICE.md')]}
         licenses = tree(root, commit, game + 'LICENSE', game + 'LICENSE.txt')
         assert len(licenses) == 1, 'Missing or ambiguous frozen original license'
         exact |= licenses
         required |= tree(root, commit, game + 'upstream.json')
-        required |= tree(root, commit, 'joystick-games/shared/crisp', 'joystick-games/shared/triptych')
+        required |= tree(root, commit, games + 'shared/crisp', games + 'shared/triptych')
     assert tree(root, commit, *sorted(exact)) == exact, 'Frozen source is missing mandatory build inputs'
     return required | exact
 
 
 def production_path(name, slug):
     name = current_name(name)
-    game = 'joystick-games/' + slug + '/'
+    game = 'reference/joystick-games/' + slug + '/'
     return (name in build.ARTWORK_TOOLS or Path(name).suffix.lower() in {'.jpg', '.jpeg', '.webp', '.png'} or
-            name in (build.REGISTRY, build.POLICY_PATH) or name.startswith(('joystick-games/shared/crisp/', 'joystick-games/shared/triptych/')) or
+            name in (build.REGISTRY, build.POLICY_PATH) or name.startswith(('reference/joystick-games/shared/crisp/', 'reference/joystick-games/shared/triptych/')) or
             name.startswith(KIT + 'android/src/main/') or name in {KIT + 'web/' + file for file in build.PHONE} or
-            (name.startswith('joystick-games/shared/web/') and '.test.' not in name) or
+            (name.startswith('reference/joystick-games/shared/web/') and '.test.' not in name) or
             name.startswith(game + 'src/') or name.startswith(game + 'dist/') or
             name in {game + f for f in build.GAME_BUILD_FILES.get(slug, ())} or
             any(name.startswith(game + d + '/') for d in build.GAME_BUILD_DIRECTORIES.get(slug, ())) or
@@ -143,7 +154,7 @@ def check_receipt_origin(receipt, artifact_source, artifact_run):
     assert receipt['signatureVerified'] is True
 
 
-OBSERVER_SOURCE = 'joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java'
+OBSERVER_SOURCE = 'reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java'
 # The only difference between these signed-observer sources is the optional read-only
 # backroadGhostLabels array. The current screenshot check accepts its original absent form.
 OBSERVER_WITHOUT_GHOST_BOUNDS = 'c3c3389d80a713c86c294453fdf70ab65042fda1fe65b5fd44f68218a0492305'
@@ -151,9 +162,18 @@ OBSERVER_WITH_GHOST_BOUNDS = '9c10a920e18a094c2650ab86924192cc9745daf8b0a792a732
 
 
 def compatible_observer_input(name, original_sha, qa_sha):
-    # These exact builder versions differ only in the location of the Game Kit.
-    if name == 'joystick-games/tools/android-build.py' and (original_sha, qa_sha) == (
-            '66d2725e95245f72aa0f16b57ab0a44bab90312cf2cee3b0c5ab8fe56a92d7f0', '7f28aa0b67c5d2cc59a40c69544eade9f9bde7e41ad9609a2abdb110a4ad3e45'):
+    # Only accept the reviewed path-only changes to builders reused by the Observer.
+    builders = {
+        GAME_ROOT + 'tools/android-build.py': (
+            '66d2725e95245f72aa0f16b57ab0a44bab90312cf2cee3b0c5ab8fe56a92d7f0',
+            '7f28aa0b67c5d2cc59a40c69544eade9f9bde7e41ad9609a2abdb110a4ad3e45',
+            '12d27ccf03e91a71f69c43041c757d401b373e3db317e3f6fc3b0b6e09350e20'),
+        GAME_ROOT + 'qa/android/build-observer.py': (
+            '7010b023cfd691d7a2179c45e91a25639d97a1af31622886e90954a3e0b7e4df',
+            '9e318e740760067edb4d28aca4b83105477a23cb8b4e5c5354da4ec9b4398b21'),
+    }
+    versions = builders.get(name, ())
+    if original_sha in versions and qa_sha in versions[versions.index(original_sha) + 1:]:
         return True
     return original_sha == qa_sha or (name == OBSERVER_SOURCE and original_sha == OBSERVER_WITHOUT_GHOST_BOUNDS
                                       and qa_sha == OBSERVER_WITH_GHOST_BOUNDS)
@@ -180,7 +200,8 @@ def frozen_payload(files, slug):
             target = root / safe_name(name)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-        path = root / 'joystick-games/tools/android-build.py'
+        builder = 'tools/android-build.py'
+        path = root / GAME_ROOT / builder if GAME_ROOT + builder in files else root / LEGACY_GAME_ROOT / builder
         spec = importlib.util.spec_from_file_location('frozen_joystick_builder', path)
         original = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(original)
@@ -257,9 +278,11 @@ def verify(args):
     args.output.mkdir(parents=True)
     frozen_files = {sdk_name: sdk_bytes}
     games = []
+    original_games = games_path(ROOT, args.artifact_source)
+    registry_name = original_games + 'catalog-registry.json'
     artifact_packages = dict(GAMES)
     if any(slug not in GAMES for slug in selection):
-        artifact_packages = build.registered_packages(ROOT, build.registry_data(frozen(ROOT, args.artifact_source, build.REGISTRY)))
+        artifact_packages = build.registered_packages(ROOT, build.registry_data(frozen(ROOT, args.artifact_source, registry_name)))
     for slug in selection:
         assert slug in artifact_packages, 'Game absent from original artifact registry'
         package = artifact_packages[slug]
@@ -285,12 +308,12 @@ def verify(args):
             if name in artifact_production:
                 qa_name = qa_paths[current_name(name)]
                 check_production_bytes(ROOT / qa_name, data, frozen(ROOT, qa, qa_name))
-        meta = json.loads(frozen_files['joystick-games/' + slug + '/game.json'])
+        meta = json.loads(frozen_files[original_games + slug + '/game.json'])
         apk = folder / (slug + '-' + meta['version'] + '.apk')
         identity = apk_info(apk, args.build_tools)
         assert identity['packageName'] == package == meta['packageName']
         assert identity['versionCode'] == meta['versionCode'] and identity['versionName'] == meta['version']
-        registered = None if slug in GAMES else build.registry_data(frozen(ROOT, args.artifact_source, build.REGISTRY))['games'][slug]
+        registered = None if slug in GAMES else build.registry_data(frozen(ROOT, args.artifact_source, registry_name))['games'][slug]
         budget = build.asset_policy.limits(meta, registered)
         assert identity['certificateSha256'] == pin and 0 < identity['bytes'] < budget['maxApkBytes']
         assert all(receipt[k] == v for k, v in identity.items())
@@ -314,16 +337,18 @@ def verify(args):
         assert observer_build['signed'] is False
         for key in ('game', 'targetPackage', 'observerPackage', 'component', 'readonlyEndpoints', 'modelWrites', 'clockOverrides', 'sourceFiles', 'classFiles'):
             assert observer_build[key] == observer[key], 'Observer build/sign receipt mismatch: ' + key
-        required_observer = {'joystick-games/qa/android/build-observer.py', 'joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java', build.POLICY_PATH}
+        required_observer = {original_games + name for name in ('qa/android/build-observer.py', 'qa/android/src/com/ecojust/controllerqa/Observer.java')}
+        required_observer |= tree(ROOT, args.artifact_source, original_games + 'tools/asset-policy.py')
         if slug not in GAMES:
-            required_observer |= {build.REGISTRY, 'joystick-games/tools/android-build.py'}
+            required_observer |= {registry_name, original_games + 'tools/android-build.py'}
         assert set(observer['sourceFiles']) == required_observer
         for name, expected in observer['sourceFiles'].items():
             data = frozen(ROOT, args.artifact_source, name)
             assert expected == {'bytes': len(data), 'sha256': sha(data)}
-            qa_bytes = frozen(ROOT, qa, name)
-            assert (ROOT / name).read_bytes() == qa_bytes, 'Uncommitted QA Observer input'
-            assert compatible_observer_input(name, expected['sha256'], sha(qa_bytes)), 'Observer source changed'
+            qa_name = current_name(name)
+            qa_bytes = frozen(ROOT, qa, qa_name)
+            assert (ROOT / qa_name).read_bytes() == qa_bytes, 'Uncommitted QA Observer input'
+            assert compatible_observer_input(qa_name, expected['sha256'], sha(qa_bytes)), 'Observer source changed'
             frozen_files[name] = data
         games.append({'game': slug, 'package': identity, 'observer': observer_identity,
                       'frozenSourceInputsVerified': len(inputs), 'currentProductionInputsUnchanged': len(artifact_production),

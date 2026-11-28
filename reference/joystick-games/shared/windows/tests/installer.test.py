@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import importlib.util,unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('windows_builder',ROOT/'joystick-games/tools/windows-build.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('windows_builder',ROOT/'reference/joystick-games/tools/windows-build.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 class InstallerSafety(unittest.TestCase):
     def script(self):return builder.installer_text({'packageName':'com.ecojust.game','name':'Game "quoted" $name'},{'appName':'Game'},Path('C:/stage/game'),Path('C:/output/setup.exe'),{'PureTVGame.exe':{},'Web/tv.html':{},'Web/assets/music.ogg':{},'game.json':{}})
     def test_uninstall_deletes_only_known_files(self):

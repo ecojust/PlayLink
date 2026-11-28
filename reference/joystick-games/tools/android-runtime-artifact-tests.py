@@ -98,18 +98,18 @@ class Payload(unittest.TestCase):
     def setUp(self):
         self.meta=load(HERE.parent/'backroad-rally/game.json')
         self.registration=load(HERE.parent/'catalog-registry.json')['games'][GAME]
-        self.files={'reference/game-kit/build.py':(HERE.parents[1]/'reference/game-kit/build.py').read_bytes(),
+        self.files={'reference/game-kit/build.py':(HERE.parents[2]/'reference/game-kit/build.py').read_bytes(),
                     **{inputs.KIT + 'web/' + name:b'phone fixture' for name in inputs.build.PHONE},
-                    f'joystick-games/{GAME}/dist/tv.html':b'<html>fixture</html>',
-                    f'joystick-games/{GAME}/dist/assets/track.glb':b'original nested geometry'}
+                    f'reference/joystick-games/{GAME}/dist/tv.html':b'<html>fixture</html>',
+                    f'reference/joystick-games/{GAME}/dist/assets/track.glb':b'original nested geometry'}
     def replay(self, meta, registration, files):
         registry = load(HERE.parent / 'catalog-registry.json')
         registry['games'][GAME] = registration
         frozen = dict(files)
-        frozen['joystick-games/tools/android-build.py'] = (HERE / 'android-build.py').read_bytes()
-        frozen['joystick-games/tools/asset-policy.py'] = (HERE / 'asset-policy.py').read_bytes()
-        frozen[f'joystick-games/{GAME}/game.json'] = json.dumps(meta).encode()
-        frozen['joystick-games/catalog-registry.json'] = json.dumps(registry).encode()
+        frozen['reference/joystick-games/tools/android-build.py'] = (HERE / 'android-build.py').read_bytes()
+        frozen['reference/joystick-games/tools/asset-policy.py'] = (HERE / 'asset-policy.py').read_bytes()
+        frozen[f'reference/joystick-games/{GAME}/game.json'] = json.dumps(meta).encode()
+        frozen['reference/joystick-games/catalog-registry.json'] = json.dumps(registry).encode()
         frozen['reference/game-kit/android/src/main/AndroidManifest.xml'] = b'<manifest/>'
         return inputs.frozen_payload(frozen, GAME)
 
@@ -125,10 +125,10 @@ class Payload(unittest.TestCase):
         altered=copy.deepcopy(self.registration);altered['assetPolicy']['maxTotalBytes']-=1
         with self.assertRaises(AssertionError):self.replay(self.meta,altered,self.files)
         for name in ['assets/TRACK.glb','game-config.json','../outside','assets/../outside.js']:
-            bad=dict(self.files);bad[f'joystick-games/{GAME}/dist/'+name]=b'bad'
+            bad=dict(self.files);bad[f'reference/joystick-games/{GAME}/dist/'+name]=b'bad'
             with self.subTest(name=name),self.assertRaises((AssertionError,ValueError,RuntimeError)):self.replay(self.meta,self.registration,bad)
     def test_default_flat_payload_retains_original_bytes(self):
-        self.meta.pop('assetPolicy');self.registration.pop('assetPolicy');self.files.pop(f'joystick-games/{GAME}/dist/assets/track.glb')
+        self.meta.pop('assetPolicy');self.registration.pop('assetPolicy');self.files.pop(f'reference/joystick-games/{GAME}/dist/assets/track.glb')
         payload=self.replay(self.meta,self.registration,self.files)
         self.assertEqual(set(payload),{'tv.html','controller.html','controller.js','controller.css','game-config.json','assets-index.json'})
 

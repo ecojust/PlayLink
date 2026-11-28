@@ -15,8 +15,8 @@ import unittest
 from unittest.mock import patch
 from unittest.mock import Mock
 
-ROOT = Path(__file__).resolve().parents[3]
-MODULE = ROOT / 'joystick-games/tools/android-qemu-stack.py'
+ROOT = Path(__file__).resolve().parents[4]
+MODULE = ROOT / 'reference/joystick-games/tools/android-qemu-stack.py'
 spec = importlib.util.spec_from_file_location('qemu_stack_tests_helper', MODULE)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

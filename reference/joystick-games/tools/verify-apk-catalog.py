@@ -10,8 +10,8 @@ from urllib.parse import urlsplit
 from zipfile import ZipFile, BadZipFile
 
 
-ROOT = Path(__file__).resolve().parents[2]
-GAMES = ROOT / 'joystick-games'
+ROOT = Path(__file__).resolve().parents[3]
+GAMES = ROOT / 'reference/joystick-games'
 RAW = 'https://github.com/ecojust/pureTV/raw/refs/heads/master/'
 RAW_CONTENT = 'https://raw.githubusercontent.com/ecojust/pureTV/master/'
 
@@ -61,20 +61,20 @@ def main():
     apps = ROOT / 'resource/apps'
     indexed_apps = {m.parent.relative_to(ROOT / 'resource').as_posix() for m in apps.glob('*/resource.json')}
     if indexed_apps != set(order['media'] + order['tools']) or any(apps.glob('*/game.json')):
-        raise ValueError('Keep game projects under joystick-games and register non-game apps in resource-order.json')
+        raise ValueError('Keep game projects under reference/joystick-games and register non-game apps in resource-order.json')
     resources = {}
     for resource in order['game']:
-        if not re.fullmatch(r'joystick-games/[a-z0-9-]+', resource):
+        if not re.fullmatch(r'reference/joystick-games/[a-z0-9-]+', resource):
             raise ValueError(f'Expected a joystick game directory, got {resource}')
         info = read_json(Path(resource) / 'resource.json')
         resources[resource] = check(Path(resource).name, info['apk'], info['downloadUrl'],
                                     version=info['version'], size=info['apkBytes'], sha256=info['sha256'])
 
     readme = (GAMES / 'README.md').read_text(encoding='utf-8')
-    manifest, = set(re.findall(r'\(\.\./(docs/releases/[\w.-]+/clients\.json)\)', readme))
+    manifest, = set(re.findall(r'\(\.\./\.\./(docs/releases/[\w.-]+/clients\.json)\)', readme))
     clients = read_json(manifest)['games']
     for game in clients:
-        if game['gameDir'] != 'joystick-games/' + game['id']:
+        if game['gameDir'] != 'reference/joystick-games/' + game['id']:
             raise ValueError(f"Unexpected game directory: {game['gameDir']}")
         if game.get('android'):
             check_android(game['id'], game['android'])

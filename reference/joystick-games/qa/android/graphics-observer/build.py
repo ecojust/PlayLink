@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[4]
 PACKAGE = 'com.ecojust.joystickgraphicsqa.backroadrally'
 TARGET = 'com.ecojust.joystick.backroadrally'
 RUNNER = 'com.ecojust.graphicsqa.GraphicsObserver'

@@ -2,8 +2,8 @@
 """Display-mode selection/cleanup tests with a fake API, not native Windows QA."""
 import copy,ctypes,importlib.util,json,tempfile,unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('display',ROOT/'joystick-games/tools/windows-display.py');display=importlib.util.module_from_spec(spec);spec.loader.exec_module(display)
+ROOT=Path(__file__).resolve().parents[5]
+spec=importlib.util.spec_from_file_location('display',ROOT/'reference/joystick-games/tools/windows-display.py');display=importlib.util.module_from_spec(spec);spec.loader.exec_module(display)
 def mode(width,height,frequency=60):return {'width':width,'height':height,'bitsPerPixel':32,'frequency':frequency,'orientation':0}
 class Fake:
     def __init__(self):self.current=mode(1024,768);self.available=[mode(1024,768),mode(1600,900),mode(1920,1080)];self.calls=[];self.fail_test=False;self.fail_apply=False;self.fail_restore=False

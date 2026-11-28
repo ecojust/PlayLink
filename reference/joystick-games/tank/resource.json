@@ -31,11 +31,11 @@
     "discovery": "_puretv._tcp",
     "maxPlayers": 2,
     "buttonMapping": "A/X primary, B secondary, Y SELECT",
-    "guide": "../../docs/readme-controller-support/README.md",
+    "guide": "../../../docs/readme-controller-support/README.md",
     "clientIdentityDisplay": true,
     "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
   },
-  "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/joystick-games/tank/tank-0.5.8.apk",
+  "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/reference/joystick-games/tank/tank-0.5.8.apk",
   "verification": {
     "status": "passed",
     "scope": "签名、包名、升级版本号及 APK 内游戏资产核验",
@@ -133,7 +133,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../docs/readme-controller-support/README.md"
+        "guide": "../../../docs/readme-controller-support/README.md"
       },
       "metadata": "docs/controller-status-baseline/0.5.3/resource.json"
     },
@@ -184,7 +184,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../docs/readme-controller-support/README.md",
+        "guide": "../../../docs/readme-controller-support/README.md",
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
@@ -243,7 +243,7 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../docs/readme-controller-support/README.md",
+        "guide": "../../../docs/readme-controller-support/README.md",
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
@@ -283,11 +283,11 @@
         "discovery": "_puretv._tcp",
         "maxPlayers": 2,
         "buttonMapping": "A/X primary, B secondary, Y SELECT",
-        "guide": "../../docs/readme-controller-support/README.md",
+        "guide": "../../../docs/readme-controller-support/README.md",
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
-      "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/joystick-games/tank/tank-0.5.7.apk",
+      "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/reference/joystick-games/tank/tank-0.5.7.apk",
       "verification": {
         "status": "passed",
         "scope": "Android launcher icon and TV banner update",

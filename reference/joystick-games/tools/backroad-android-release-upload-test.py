@@ -292,7 +292,7 @@ class Transfer(unittest.TestCase):
 
     def test_no_network_needed_and_workflow_exposes_no_arbitrary_inputs_or_publication_command(self):
         helper = (HERE/'backroad-android-release-upload.py').read_text()
-        workflow = (HERE.parents[1]/'.github/workflows/joystick-backroad-android-release-upload.yml').read_text()
+        workflow = (HERE.parents[2]/'.github/workflows/joystick-backroad-android-release-upload.yml').read_text()
         self.assertNotIn('inputs:', workflow); self.assertNotIn('gh release', workflow); self.assertNotIn('make_latest', helper)
         self.assertNotIn("putrequest('PATCH'", helper); self.assertNotIn("putrequest('DELETE'", helper)
         self.assertIn('backroad-android-release-upload-test.py', workflow)

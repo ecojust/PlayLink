@@ -15,7 +15,10 @@ def source_kit(root):
 
 
 def prepare(root, slug, output, level=1):
-    game = root / 'joystick-games' / slug
+    games = root / 'reference/joystick-games'
+    if not games.is_dir():
+        games = root / 'joystick-games'
+    game = games / slug
     dist = game / 'dist'
     metadata = json.loads((game / 'game.json').read_text())
     if metadata['id'] != slug or not (dist / 'tv.html').is_file():
@@ -36,7 +39,7 @@ def prepare(root, slug, output, level=1):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[3])
+    p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[4])
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--compression-level', type=int, choices=[1, 6], default=1,
                    help='The first catalogue input runs used 6. The portable player uses 1.')

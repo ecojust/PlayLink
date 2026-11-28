@@ -61,7 +61,7 @@ async function layout(page) {
           return JSON.stringify({inputActive:true,players:[{id:1,transport:'wifi',connected:t.connected,controllerId:'ESP32-CONTROLLER-0123456789-ABCDEF-0123456789',session:t.session,cancelSeq:t.cancelSeq,buttons:t.buttons}]});
         }};
       });
-      await page.goto((process.env.BASE_URL||'http://127.0.0.1:8768')+'/joystick-games/'+slug+'/dist/tv.html');
+      await page.goto((process.env.BASE_URL||'http://127.0.0.1:8768')+'/reference/joystick-games/'+slug+'/dist/tv.html');
       await page.waitForFunction(()=>window.JoystickGameQA?.snapshot().frames>=3);
       await page.waitForTimeout(100);
       record.menu=await read(page);record.menuLayout=await layout(page);

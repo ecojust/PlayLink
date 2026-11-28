@@ -2,10 +2,10 @@
 """Keep package provenance separate from QA revisions; reject changed production."""
 import copy,importlib.util,json,os,shutil,subprocess,tempfile,unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[4]
+ROOT=Path(__file__).resolve().parents[5]
 def load(name,path):
  spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
-reuse=load('reuse',ROOT/'joystick-games/tools/macos-reuse.py')
+reuse=load('reuse',ROOT/'reference/joystick-games/tools/macos-reuse.py')
 class Provenance(unittest.TestCase):
  def test_original_run_and_successful_build_are_mandatory(self):
   run={'id':reuse.RUN,'head_sha':reuse.SOURCE,'run_attempt':1,'repository':{'full_name':reuse.REPO},'path':'.github/workflows/joystick-games-macos.yml'}
@@ -35,25 +35,25 @@ class Provenance(unittest.TestCase):
    # macOS exposes its temporary directory through /var -> /private/var.
    # Match the fixture builder's resolved __file__ root; source symlinks remain rejected.
    root=Path(directory).resolve();frozen=root/'original';frozen.mkdir();game='cf-transport-ship'
-   names=['joystick-games/shared/macos/Sources/main.swift','joystick-games/shared/macos/Web/bridge.js','joystick-games/shared/web/input.js',f'joystick-games/{game}/src/main.js',f'joystick-games/{game}/dist/tv.html',f'joystick-games/{game}/game.json','puretv-joystick/joystick_sdk.py','.github/workflows/joystick-games-macos.yml']
-   names.extend(['joystick-games/qq-speed/src/main.js','joystick-games/qq-speed/dist/tv.html','joystick-games/qq-speed/game.json'])
+   names=['reference/joystick-games/shared/macos/Sources/main.swift','reference/joystick-games/shared/macos/Web/bridge.js','reference/joystick-games/shared/web/input.js',f'reference/joystick-games/{game}/src/main.js',f'reference/joystick-games/{game}/dist/tv.html',f'reference/joystick-games/{game}/game.json','puretv-joystick/joystick_sdk.py','.github/workflows/joystick-games-macos.yml']
+   names.extend(['reference/joystick-games/qq-speed/src/main.js','reference/joystick-games/qq-speed/dist/tv.html','reference/joystick-games/qq-speed/game.json'])
    for name in names:p=frozen/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(name+'\n')
-   target=frozen/'joystick-games/tools/macos-build.py';target.parent.mkdir();shutil.copy2(ROOT/'joystick-games/tools/macos-build.py',target)
-   shutil.copy2(ROOT/'joystick-games/tools/asset-policy.py',target.with_name('asset-policy.py'))
+   target=frozen/'reference/joystick-games/tools/macos-build.py';target.parent.mkdir();shutil.copy2(ROOT/'reference/joystick-games/tools/macos-build.py',target)
+   shutil.copy2(ROOT/'reference/joystick-games/tools/asset-policy.py',target.with_name('asset-policy.py'))
    def git(*args):return subprocess.check_output(['git','-C',str(frozen),*args],stderr=subprocess.DEVNULL,text=True).strip()
    git('init');git('-c','user.name=Test','-c','user.email=test@example.invalid','add','.');git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','-m','frozen')
    commit=git('rev-parse','HEAD');old=reuse.SOURCE;reuse.SOURCE=commit
    try:
-    builder=load('fixture_builder',target);meta={'game':game,'sourceCommit':commit,'committedInputsVerified':True,'inputFiles':builder.inputs(frozen/'joystick-games'/game)}
+    builder=load('fixture_builder',target);meta={'game':game,'sourceCommit':commit,'committedInputsVerified':True,'inputFiles':builder.inputs(frozen/'reference/joystick-games'/game)}
     current=root/'qa';shutil.copytree(frozen,current)
-    (current/'joystick-games/tools/macos-build.py').write_text('# QA tool revisions do not change original package provenance\n')
+    (current/'reference/joystick-games/tools/macos-build.py').write_text('# QA tool revisions do not change original package provenance\n')
     result=reuse.verify_source(meta,frozen,current);self.assertEqual(result['artifactSourceCommit'],commit)
-    qq=current/'joystick-games/qq-speed/src/main.js';original_qq=qq.read_text();qq.write_text('QQ-only production mutation')
+    qq=current/'reference/joystick-games/qq-speed/src/main.js';original_qq=qq.read_text();qq.write_text('QQ-only production mutation')
     with self.assertRaises(AssertionError):reuse.verify_source(meta,frozen,current)
     qq.write_text(original_qq)
     changed=current/names[0];original=changed.read_text();changed.write_text('changed production')
     with self.assertRaises(AssertionError):reuse.verify_source(meta,frozen,current)
-    changed.write_text(original);extra=current/'joystick-games/shared/macos/Sources/new.swift';extra.write_text('new production')
+    changed.write_text(original);extra=current/'reference/joystick-games/shared/macos/Sources/new.swift';extra.write_text('new production')
     with self.assertRaises(AssertionError):reuse.verify_source(meta,frozen,current)
     extra.unlink();(frozen/names[0]).write_text('dirty original')
     with self.assertRaises(AssertionError):reuse.verify_source(meta,frozen,current)

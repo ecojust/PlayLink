@@ -7,7 +7,7 @@ REPO='ecojust/pureTV'
 WORKFLOW='.github/workflows/joystick-catalog-windows.yml'
 READER_WORKFLOW='.github/workflows/joystick-catalog-windows-reexport.yml'
 GIT_FILE_LIMIT=100000000
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 transfer=module('original_artifact_transfer',Path(__file__).with_name('artifact-draft-transfer.py'))
@@ -111,6 +111,7 @@ def fetch():
     jobs=client.pages(f'{base}/actions/runs/{request["run"]}/attempts/{request["attempt"]}/jobs','jobs')
     artifacts=client.pages(f'{base}/actions/runs/{request["run"]}/artifacts','artifacts')
     registry,registry_proof=transfer.source_registry(client,request['source'])
+    games_path=registry_proof['path'].rsplit('/', 1)[0]
     selection=validate_selection(run,jobs,artifacts,request,registry)
     write(provenance/'original-run.json',run);write(provenance/'original-jobs.json',jobs);write(provenance/'original-artifacts.json',artifacts);write(provenance/'original-registry-proof.json',registry_proof)
     paths=set();downloads=[];(out/'archives').mkdir()
@@ -126,7 +127,7 @@ def fetch():
         for name in manifest['inputFiles']:safe_name(name);paths.add(name)
         # The frozen Windows selector inspects Android distributions before
         # excluding their bytes from the Windows build inputs.
-        paths.add(f'joystick-games/{game}/*.apk')
+        paths.add(f'{games_path}/{game}/*.apk')
     write(provenance/'original-selection.json',selection);write(provenance/'original-downloads.json',downloads)
     write(out/'request.json',request)
     sparse='\n'.join('/'+name for name in sorted(paths))
@@ -139,7 +140,14 @@ def git_inventory(root,source):
         header,name=row.split(b'\t',1);mode,kind,oid=header.split(b' ');name=name.decode('utf-8');result[name]={'mode':mode.decode(),'kind':kind.decode(),'sha':oid.decode()}
     return result
 
+def games_folder(root):
+    games = root / 'reference/joystick-games'
+    return games if games.is_dir() else root / 'joystick-games'
+
+
 def verify_game(root,source,game,run,attempt,evidence,packages,source_scope):
+    games=games_folder(root)
+    prefix=games.relative_to(root).as_posix()
     def same(path,item):assert path.is_file() and not path.is_symlink() and path.stat().st_size==item['bytes'] and digest(path)==item['sha256'],str(path)
     receipt=json.loads((evidence/'evidence-manifest.json').read_text(encoding='utf-8'))
     assert receipt['sourceCommit']==source and receipt['game']==game and receipt['runId']==str(run) and receipt['runAttempt']==str(attempt) and receipt['sourceScopeComplete']
@@ -177,7 +185,7 @@ def verify_game(root,source,game,run,attempt,evidence,packages,source_scope):
         report_path=evidence/mode/'report.json';report=json.loads(report_path.read_text(encoding='utf-8'))
         assert report['status']=='passed' and report['game']==game and report['qaSourceCommit']==source and report['binarySha256']==installed['binarySha256']
         assert [test['name'] for test in report['tests']]==expected_tests and all(test['status']=='passed' for test in report['tests'])
-        assert report['qaPlan']==json.loads((root/'joystick-games'/game/'qa-plan.json').read_text(encoding='utf-8'))
+        assert report['qaPlan']==json.loads((games/game/'qa-plan.json').read_text(encoding='utf-8'))
         details=[test['details'] for test in report['tests']]
         assert details[0]['minimumViewport']==[960,540] and details[0]['restoredViewport']==[1280,720]
         assert details[2]['nineInitialSyncs'] and details[2]['secondControllerRejected'] and details[2]['independentBusyRejections']==3
@@ -195,7 +203,7 @@ def verify_game(root,source,game,run,attempt,evidence,packages,source_scope):
         for shot in report['screenshots']:same((evidence/mode).joinpath(*safe_name(shot['path'])),shot)
         paths=exporter.verify_source_hashes(root,source,report['sourceHashes'],meta['inputFiles'])
         normalized=exporter.canonical_source_hashes(report['sourceHashes'])
-        expected_sources={'joystick-games/tools/'+name for name in ['windows-verify.py','macos-verify.py','qa-plan.py','windows-display.py','windows-observation.py']}|{'puretv-joystick/joystick_sdk.py',f'joystick-games/{game}/qa-plan.json'}
+        expected_sources={prefix+'/tools/'+name for name in ['windows-verify.py','macos-verify.py','qa-plan.py','windows-display.py','windows-observation.py']}|{'puretv-joystick/joystick_sdk.py',f'{prefix}/{game}/qa-plan.json'}
         assert set(normalized)==expected_sources
         for name in normalized:same(evidence/mode/('executed-'+Path(name).name),meta['inputFiles'][name])
         modes[mode]={'originalStatus':report['status'],'originalReportSha256':digest(report_path),'originalTestsPassed':len(report['tests']),'sourcePathNormalizations':paths}
@@ -205,7 +213,7 @@ def verify():
     request,out=environment();assert json.loads((out/'request.json').read_text())==request
     original_root=Path(os.environ['ORIGINAL_ROOT']).resolve();assert subprocess.check_output(['git','-C',str(original_root),'rev-parse','HEAD'],text=True).strip()==request['source']
     # This import is the exact original Git source selector, never an artifact's code.
-    source_scope=module('frozen_windows_inputs',original_root/'joystick-games/tools/windows-inputs.py')
+    source_scope=module('frozen_windows_inputs',games_folder(original_root)/'tools/windows-inputs.py')
     provenance=out/'export/provenance';selection=json.loads((provenance/'original-selection.json').read_text());results={}
     for game in request['games']:
         row=selection['selected'][game];evidence=out/'original'/row['evidence']['name'];packages=out/'original'/row['packages']['name']
@@ -214,7 +222,7 @@ def verify():
         shutil.copytree(evidence,out/'export'/row['evidence']['name']);target=out/'export'/row['packages']['name'];target.mkdir()
         shutil.copy2(packages/'build-manifest.json',target/'build-manifest.json')
         for name in package_plan['included']:shutil.copy2(packages/name,target/name)
-    for path in [Path(__file__),Path(__file__).with_name('windows-export.py'),Path(__file__).with_name('artifact-draft-transfer.py'),ROOT/READER_WORKFLOW,ROOT/'joystick-games/shared/windows/tests/reexport.test.py']:
+    for path in [Path(__file__),Path(__file__).with_name('windows-export.py'),Path(__file__).with_name('artifact-draft-transfer.py'),ROOT/READER_WORKFLOW,ROOT/'reference/joystick-games/shared/windows/tests/reexport.test.py']:
         target=provenance/'reader-source'/path.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
     files={}
     for path in sorted((out/'export').rglob('*')):

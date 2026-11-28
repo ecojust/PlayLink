@@ -13,9 +13,9 @@ import subprocess
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 REPO = 'ecojust/pureTV'
-HERE = 'joystick-games/qa/android/graphics-observer/'
+HERE = 'reference/joystick-games/qa/android/graphics-observer/'
 PACKAGE = 'com.ecojust.joystickgraphicsqa.backroadrally'
 TARGET = 'com.ecojust.joystick.backroadrally'
 RUNNER = 'com.ecojust.graphicsqa.GraphicsObserver'
@@ -27,13 +27,13 @@ RECEIPT = 'graphics-observer-signing-receipt.json'
 BUILD = 'observer-build.json'
 ORIGIN = 'original-actions-artifact-origin.json'
 WORKFLOW = '.github/workflows/joystick-backroad-graphics-diagnostic.yml'
-SELF = 'joystick-games/tools/backroad-graphics-observer-sign.py'
+SELF = 'reference/joystick-games/tools/backroad-graphics-observer-sign.py'
 MAX_APK = 1024 * 1024
 SOURCE_NAMES = {HERE + 'build.py', HERE + 'graphics.js',
                 HERE + 'src/com/ecojust/graphicsqa/GraphicsObserver.java',
                 HERE + 'src/com/ecojust/graphicsqa/BoundedEvents.java'}
-SIGNER_NAMES = {SELF, WORKFLOW, PIN_PATH, 'joystick-games/tools/android-runtime-artifact.py',
-                'joystick-games/tools/artifact-draft-transfer.py'}
+SIGNER_NAMES = {SELF, WORKFLOW, PIN_PATH, 'reference/joystick-games/tools/android-runtime-artifact.py',
+                'reference/joystick-games/tools/artifact-draft-transfer.py'}
 CONTENTS = {'AndroidManifest.xml', 'resources.arsc', 'classes.dex', 'assets/graphics.js'}
 SIGNATURES = {'META-INF/MANIFEST.MF', 'META-INF/PURETV.SF', 'META-INF/PURETV.RSA'}
 ORIGINAL = {
@@ -200,7 +200,7 @@ def validate_origin_metadata(path):
     require(artifact['id'] == ORIGINAL['artifactId'] and artifact['name'] == ORIGINAL['artifactName'] and
             artifact['size_in_bytes'] == ORIGINAL['artifactBytes'] and
             artifact['digest'] == 'sha256:' + ORIGINAL['artifactSha256'], 'original_artifact')
-    spec = importlib.util.spec_from_file_location('graphics_original_artifact', ROOT / 'joystick-games/tools/android-runtime-artifact.py')
+    spec = importlib.util.spec_from_file_location('graphics_original_artifact', ROOT / 'reference/joystick-games/tools/android-runtime-artifact.py')
     reader = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(reader)
     reader.validate_origin(value, ['backroad-rally'])

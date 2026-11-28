@@ -11,18 +11,18 @@ TEST_NAMES=(
  'Disconnect, held sync and same-ID reconnect','Real game storage reaches native persistence',
  'Same-sequence ACK for every SDK message','Normal quit closes TCP',
  'Native relaunch restores actual saves at a different origin')
-VERIFY='joystick-games/tools/macos-verify.py'
-QA_PLAN='joystick-games/tools/qa-plan.py'
-NETWORK='joystick-games/shared/macos/tools/allow-local-network.py'
-PROBE='joystick-games/shared/macos/tools/webgl-probe.swift'
-CAPABILITY='joystick-games/tools/macos-capability.py'
-HTTP_SOURCE='joystick-games/shared/macos/Sources/LocalAssetServer.swift'
-HTTP_TEST='joystick-games/shared/macos/tests/local-assets.test.py'
+VERIFY='reference/joystick-games/tools/macos-verify.py'
+QA_PLAN='reference/joystick-games/tools/qa-plan.py'
+NETWORK='reference/joystick-games/shared/macos/tools/allow-local-network.py'
+PROBE='reference/joystick-games/shared/macos/tools/webgl-probe.swift'
+CAPABILITY='reference/joystick-games/tools/macos-capability.py'
+HTTP_SOURCE='reference/joystick-games/shared/macos/Sources/LocalAssetServer.swift'
+HTTP_TEST='reference/joystick-games/shared/macos/tests/local-assets.test.py'
 RUNTIME_WORKFLOW='.github/workflows/joystick-catalog-macos-runtime.yml'
-AUDIO='joystick-games/tools/fixtures/audio/'
+AUDIO='reference/joystick-games/tools/fixtures/audio/'
 PON_PRECISION_ERROR="null is not an object (evaluating 'i.getShaderPrecisionFormat(i.VERTEX_SHADER,i.HIGH_FLOAT).precision')"
 PON_BUNDLE={'bytes':1561049,'sha256':'b26270b854a7672d67e36e987c2a5c938044556d5b91fc480c41211a5b959729'}
-PON_BUNDLE_SOURCE='joystick-games/ponpoko-kart/dist/game.js'
+PON_BUNDLE_SOURCE='reference/joystick-games/ponpoko-kart/dist/game.js'
 KART_RUSH_RENDERERS=['webgl2','webgl1']
 
 def digest(data):return hashlib.sha256(data).hexdigest()
@@ -80,13 +80,24 @@ def same_provenance(report,game,source,qa,binary):
     assert report['game']==game and report['artifactSourceCommit']==source and report['qaSourceCommit']==qa
     assert report['binarySha256']==binary,'Actual app binary differs from package'
 
+def source_name(name, inputs):
+    # Original plans bind their paths and hashes to the producing commit.
+    if name in inputs:
+        return name
+    return name.removeprefix('reference/')
+
+
 def inspect_sources(evidence,relative,report,inputs,game):
+    verifier = source_name(VERIFY, inputs)
+    planner = source_name(QA_PLAN, inputs)
+    plan = source_name('reference/joystick-games/' + game + '/qa-plan.json', inputs)
+    network = source_name(NETWORK, inputs)
     hashes=report['sourceHashes'];assert isinstance(hashes,dict)
-    required={VERIFY,QA_PLAN,'puretv-joystick/joystick_sdk.py','joystick-games/'+game+'/qa-plan.json'}
+    required={verifier,planner,'puretv-joystick/joystick_sdk.py',plan}
     assert required<=hashes.keys(),'Missing actual QA source hashes'
     for name,value in hashes.items():assert name in inputs and sha(value)==inputs[name]['sha256'],'QA source differs from frozen input: '+name
-    copies={'executed-macos-verify.py':VERIFY,'executed-qa-plan.py':QA_PLAN,'executed-qa-plan.json':'joystick-games/'+game+'/qa-plan.json'}
-    if NETWORK in inputs:copies['executed-allow-local-network.py']=NETWORK
+    copies={'executed-macos-verify.py':verifier,'executed-qa-plan.py':planner,'executed-qa-plan.json':plan}
+    if network in inputs:copies['executed-allow-local-network.py']=network
     for filename,source in copies.items():evidence.bytes(relative+'/'+filename,inputs[source])
     assert evidence.read(relative+'/executed-qa-plan.json')==report['qaPlan'],'Gameplay plan differs from executed source'
 
@@ -147,7 +158,8 @@ def failed_initialization(report,game=None,meta=None):
         # This exact frozen constructor expression was reviewed against the
         # original Pon bundle. It is not a general TypeError/precision waiver.
         assert game=='ponpoko-kart' and report['game']==game and isinstance(meta,dict) and meta['game']==game
-        assert meta['webFiles']['game.js']==PON_BUNDLE and meta['inputFiles'][PON_BUNDLE_SOURCE]==PON_BUNDLE,'Unreviewed Pon renderer bundle'
+        bundle_source = source_name(PON_BUNDLE_SOURCE, meta['inputFiles'])
+        assert meta['webFiles']['game.js']==PON_BUNDLE and meta['inputFiles'][bundle_source]==PON_BUNDLE,'Unreviewed Pon renderer bundle'
         assert observed['errors']==[PON_PRECISION_ERROR] and terminal=='AssertionError: Game runtime errors: '+json.dumps([PON_PRECISION_ERROR],ensure_ascii=False),'Unknown or additional original renderer error'
         assert observed['game']==game and observed['stage']=='error' and observed['renderer']=='webgl2' and observed['webglVersion'] is None
         assert type(observed['frames']) is int and observed['frames']==0 and observed['paused'] is False and observed['audioState']=='not_created'
@@ -156,7 +168,7 @@ def failed_initialization(report,game=None,meta=None):
             assert type(gameplay[key]) in (int,float) and gameplay[key]==0,'Renderer/gameplay progressed beyond the bounded constructor failure'
         controller=observed['controller'];assert controller['connected'] is False and controller['players']==[] and type(controller['pollCount']) is int and controller['pollCount']==0
         assert not any(observed.get(key) for key in ('error','message','stack','errorStack')) and not state.get('lastJavaScriptStack'),'Additional or newly captured error evidence needs review'
-        bounded={'kind':'frozen_ponpoko_three_precision_initialization','originalError':PON_PRECISION_ERROR,'bundlePath':'game.js','bundleSourcePath':PON_BUNDLE_SOURCE,'bundle':dict(PON_BUNDLE),'originalJavaScriptStackCaptured':False,'gameplayStarted':False,'diagnosticStage':'error','diagnosticMode':'boot'}
+        bounded={'kind':'frozen_ponpoko_three_precision_initialization','originalError':PON_PRECISION_ERROR,'bundlePath':'game.js','bundleSourcePath':bundle_source,'bundle':dict(PON_BUNDLE),'originalJavaScriptStackCaptured':False,'gameplayStarted':False,'diagnosticStage':'error','diagnosticMode':'boot'}
     else:
         assert terminal.startswith(('AssertionError: Native initialization terminal state timed out: ', 'AssertionError: Actual game initialization failed: ')),'Non-initialization or unknown native QA exception requires investigation'
     if observed is not None and bounded is None:
@@ -180,6 +192,8 @@ def failed_initialization(report,game=None,meta=None):
 
 
 def capability(evidence,phase,game,meta,plan,binary,report,inputs,require_context_loss=True):
+    probe_source = source_name(PROBE, inputs)
+    capability_source = source_name(CAPABILITY, inputs)
     relative=game+'/capability/'+phase;record=evidence.read(relative+'/report.json')
     source=meta['sourceCommit'];qa=plan.get('qaSourceCommit',plan['sourceCommit'])
     assert type(record['schemaVersion']) is int and record['schemaVersion']==1 and record['status']=='observed' and type(record['probeExitCode']) is int and record['probeExitCode']==0
@@ -226,9 +240,9 @@ def capability(evidence,phase,game,meta,plan,binary,report,inputs,require_contex
             assert sample['contextLost'] is True and sample['glError'] in (0,37442)
             assert all(sample[key] is None for key in ('vertexHighFloat','fragmentHighFloat','renderer','vendor','version')),'Probe differs from the bounded context-lost observation'
     sha(record['probeBinarySha256']);assert record['binaryIncluded'] is False
-    assert record['probeSourceSha256']==inputs[PROBE]['sha256']
-    expected={'executed-webgl-probe.swift':PROBE,'executed-macos-capability.py':CAPABILITY}
-    assert record['sourceHashes']=={PROBE:inputs[PROBE]['sha256'],CAPABILITY:inputs[CAPABILITY]['sha256']}
+    assert record['probeSourceSha256']==inputs[probe_source]['sha256']
+    expected={'executed-webgl-probe.swift':probe_source,'executed-macos-capability.py':capability_source}
+    assert record['sourceHashes']=={probe_source:inputs[probe_source]['sha256'],capability_source:inputs[capability_source]['sha256']}
     assert set(record['executedSources'])==set(expected),'Unknown or missing capability source files'
     for local,source_path in expected.items():
         assert record['executedSources'][local]==inputs[source_path];evidence.bytes(relative+'/'+local,inputs[source_path])
@@ -246,7 +260,7 @@ def capability(evidence,phase,game,meta,plan,binary,report,inputs,require_contex
     compile_command=original_command(evidence,relative,'compile-probe')['command']
     assert len(compile_command)==15
     source_path=absolute_recorded_path(compile_command[12]);binary_path=absolute_recorded_path(compile_command[14])
-    assert source_path.parts[-len(PurePosixPath(PROBE).parts):]==PurePosixPath(PROBE).parts and binary_path.name=='probe'
+    assert source_path.parts[-len(PurePosixPath(probe_source).parts):]==PurePosixPath(probe_source).parts and binary_path.name=='probe'
     assert compile_command==['xcrun','swiftc','-swift-version','5','-target','x86_64-apple-macos11.0','-sdk',sdk,'-framework','AppKit','-framework','WebKit',str(source_path),'-o',str(binary_path)]
     original_command(evidence,relative,'sign-probe',['/usr/bin/codesign','--force','--sign','-','--timestamp=none',str(binary_path)])
     probe_command=original_command(evidence,relative,'probe')['command'];assert len(probe_command)==2 and probe_command[0]==str(binary_path)
@@ -254,28 +268,32 @@ def capability(evidence,phase,game,meta,plan,binary,report,inputs,require_contex
     return record
 
 def runtime_http(evidence,batch,plan,source,qa,architecture):
+    inputs = plan['inputFiles']
+    server_source = source_name(HTTP_SOURCE, inputs)
+    server_test = source_name(HTTP_TEST, inputs)
+    audio_folder = source_name(AUDIO + 'provenance.json', inputs).removesuffix('provenance.json')
     command=batch['localAssetHttp'];assert command['status']=='passed' and type(command['returncode']) is int and command['returncode']==0,'Actual runner HTTP checks did not pass'
-    assert command['command']==['python3',HTTP_TEST] and command['log']=='local-assets.log' and not command.get('error')
+    assert command['command']==['python3',server_test] and command['log']=='local-assets.log' and not command.get('error')
     timestamp(command['startedAt']);log=evidence.bytes('local-assets.log').decode('utf-8',errors='replace')
     original=evidence.read('local-assets-source-inputs.json')
     assert original['qaSourceCommit']==qa and original['artifactSourceCommit']==source and original['runnerArchitecture']==architecture
-    expected={HTTP_SOURCE,HTTP_TEST,RUNTIME_WORKFLOW}|{name for name in plan['inputFiles'] if name.startswith(AUDIO)}
-    assert {AUDIO+'backfire.opus',AUDIO+'backfire.m4a',AUDIO+'provenance.json',AUDIO+'LICENSE.txt'}<=expected
+    expected={server_source,server_test,RUNTIME_WORKFLOW}|{name for name in plan['inputFiles'] if name.startswith(audio_folder)}
+    assert {audio_folder+'backfire.opus',audio_folder+'backfire.m4a',audio_folder+'provenance.json',audio_folder+'LICENSE.txt'}<=expected
     assert set(original['files'])==expected,'Incomplete local HTTP source/fixture provenance'
     originals={}
     for name in expected:
         assert original['files'][name]==plan['inputFiles'][name],'HTTP test input differs from frozen QA source'
         originals[name]=evidence.bytes('executed-source/'+name,plan['inputFiles'][name])
-    tree=ast.parse(originals[HTTP_TEST]);harness=next(ast.literal_eval(node.value) for node in tree.body if isinstance(node,ast.Assign) and any(isinstance(target,ast.Name) and target.id=='HARNESS' for target in node.targets))
+    tree=ast.parse(originals[server_test]);harness=next(ast.literal_eval(node.value) for node in tree.body if isinstance(node,ast.Assign) and any(isinstance(target,ast.Name) and target.id=='HARNESS' for target in node.targets))
     names={node.name for owner in tree.body if isinstance(owner,ast.ClassDef) and owner.name=='NativeLocalAssets' for node in owner.body if isinstance(node,ast.FunctionDef) and node.name.startswith('test_')}
     assert names and re.search(r'Ran '+str(len(names))+r' tests? in ',log) and re.search(r'^OK(?: \(skipped=\d+\))?\s*$',log,re.M),'Original HTTP suite did not finish successfully'
     relative='local-assets-compile';compiled=evidence.read(relative+'/compile-context.json')
     assert compiled['status']=='compiled' and compiled['architecture']==architecture and compiled['swiftVersion'] and compiled['system']
-    assert compiled['sourceSha256']==plan['inputFiles'][HTTP_SOURCE]['sha256'] and compiled['testSha256']==plan['inputFiles'][HTTP_TEST]['sha256']
+    assert compiled['sourceSha256']==plan['inputFiles'][server_source]['sha256'] and compiled['testSha256']==plan['inputFiles'][server_test]['sha256']
     assert compiled['harnessSha256']==digest(harness.encode()) and evidence.bytes(relative+'/main.swift')==harness.encode();sha(compiled['binarySha256'])
     argv=compiled['command'];assert len(argv)==11
     server_path=absolute_recorded_path(argv[5]);harness_path=absolute_recorded_path(argv[6]);binary_path=absolute_recorded_path(argv[10])
-    assert server_path.parts[-len(PurePosixPath(HTTP_SOURCE).parts):]==PurePosixPath(HTTP_SOURCE).parts
+    assert server_path.parts[-len(PurePosixPath(server_source).parts):]==PurePosixPath(server_source).parts
     assert harness_path.name=='main.swift' and binary_path.name=='asset-server-test' and harness_path.parent==binary_path.parent
     assert argv==['xcrun','swiftc','-swift-version','5','-O',str(server_path),str(harness_path),'-framework','Network','-o',str(binary_path)]
     case_root=evidence.root/relative/'cases';assert case_root.is_dir() and {path.name for path in case_root.iterdir()}==names,'Missing actual HTTP case evidence'

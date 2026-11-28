@@ -3,8 +3,8 @@
 import argparse,datetime,hashlib,importlib.util,json,math,os,platform,plistlib,re,select,shutil,socket,stat,subprocess,sys,threading,time,traceback,uuid
 from urllib.parse import urlsplit
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
-SHARED=ROOT/'joystick-games/shared/macos'
+ROOT=Path(__file__).resolve().parents[3]
+SHARED=ROOT/'reference/joystick-games/shared/macos'
 SDK=ROOT/'puretv-joystick/joystick_sdk.py'
 KEYS=['UP','DOWN','LEFT','RIGHT','START','A','B','X','Y']
 LEGACY_GAMES=['cf-transport-ship','qq-speed']
@@ -520,15 +520,15 @@ class CatalogCheck(Check):
     """Native observations shared by every registered Canvas/DOM/WebGL game."""
     def __init__(self,args):
         build_spec=importlib.util.spec_from_file_location('macos_builder',Path(__file__).with_name('macos-build.py'));builder=importlib.util.module_from_spec(build_spec);build_spec.loader.exec_module(builder)
-        registry=builder.registry_data((ROOT/'joystick-games/catalog-registry.json').read_text())
+        registry=builder.registry_data((ROOT/'reference/joystick-games/catalog-registry.json').read_text())
         assert args.game in registry['games'],'Unregistered catalog game'
         assert not args.allow_unavailable_webgl,'Catalog games cannot waive actual rendering'
-        plan_path=ROOT/'joystick-games'/args.game/'qa-plan.json'
+        plan_path=ROOT/'reference/joystick-games'/args.game/'qa-plan.json'
         self.plan=qa_plan.load_plan(plan_path);self.renderers=qa_plan.accepted_renderers(self.plan)
         super().__init__(args)
         self.report['qaPlan']=self.plan;self.report['acceptedRenderers']=self.renderers
         shutil.copy2(plan_path,self.out/'executed-qa-plan.json');shutil.copy2(qa_plan.__file__,self.out/'executed-qa-plan.py')
-        for path in [plan_path,Path(qa_plan.__file__),Path(builder.__file__),ROOT/'joystick-games/catalog-registry.json',SHARED/'Sources/GameStorage.swift']:
+        for path in [plan_path,Path(qa_plan.__file__),Path(builder.__file__),ROOT/'reference/joystick-games/catalog-registry.json',SHARED/'Sources/GameStorage.swift']:
             self.report['sourceHashes'][str(path.relative_to(ROOT))]=digest(path)
         self.report['limitations']=['No physical ESP32, physical Mac display or full-game completion claim.']
 
