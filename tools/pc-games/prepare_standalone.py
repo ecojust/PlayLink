@@ -7,7 +7,6 @@ import re
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
 from zipfile import ZipFile
 
 from package import REPOSITORY_RAW
@@ -19,21 +18,6 @@ BOTH_PLATFORMS = {
     "super-mario", "tank", "tetris", "turbo-kart-rally", "used-car-racing",
 }
 WINDOWS_ONLY = {"cf-transport-ship", "emberbrood", "glup", "neon-rush", "qq-speed"}
-
-
-def readme_apks():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    gallery = readme.split("<!-- game-index:start -->")[1].split("<!-- game-index:end -->")[0]
-    apks = {}
-    for card in re.findall(r"<td\b[^>]*>(.*?)</td>", gallery, re.S):
-        links = re.findall(r'<a href="([^"]+)"', card)
-        if links:
-            slug = links[0].rstrip("/").rsplit("/", 1)[-1]
-            apk, = [href for href in links if urlsplit(href).path.endswith(".apk")]
-            if slug in apks:
-                raise ValueError(f"Duplicate README game: {slug}")
-            apks[slug] = (links[0].rstrip("/"), apk)
-    return apks
 
 
 def tracked_file(path):
@@ -52,6 +36,11 @@ def source_revision():
 def write_notices(archive, game, page, directory):
     directory.mkdir()
     slug = game["id"]
+    resource_games = json.loads(tracked_file("tools/resource-order.json"))["game"]
+    # Some historical checkouts published the APK under joystick-games before moving the source.
+    legacy_resource = f"apps/{slug}" in resource_games
+    if legacy_resource:
+        page = f"resource/apps/{slug}"
     # Preserve upstream notices verbatim. The project license covers its own host code.
     filenames = ["LICENSE", "NOTICE.md", "upstream.json", "licenses"]
     if slug == "jackal":
@@ -89,8 +78,7 @@ def write_notices(archive, game, page, directory):
         "source_apk": game["url"].replace('/refs/heads/master/', f'/{revision}/', 1),
         "apk_sha256": game["sha256"],
     }
-    resource_games = json.loads(tracked_file("tools/resource-order.json"))["game"]
-    if page in resource_games:
+    if legacy_resource or page in resource_games:
         resource = json.loads(tracked_file(f"{page}/resource.json"))
         source.update({k: resource[k] for k in ("author", "license", "romIncluded") if k in resource})
     (directory / "source.json").write_text(
@@ -98,16 +86,19 @@ def write_notices(archive, game, page, directory):
     )
 
 
-def prepare(game, page, apk_url, output):
+def prepare(game, output):
     slug = game["id"]
-    filename = urlsplit(game["url"]).path.rsplit("/", 1)[-1]
+    url = game["url"]
+    path = url.removeprefix(REPOSITORY_RAW)
+    page, _, filename = path.rpartition("/")
+    # Frozen catalogs use the directory layout of their own checkout.
+    game_roots = ("reference/joystick-games", "joystick-games", "resource/apps")
+    if (not url.startswith(REPOSITORY_RAW) or not re.fullmatch(r"[a-z0-9-]+", slug)
+            or page not in {f"{root}/{slug}" for root in game_roots}):
+        raise ValueError(f"{slug}: expected an official repository game APK")
     match = re.fullmatch(re.escape(slug) + r"-(\d+\.\d+\.\d+)\.apk", filename)
-    source = urlsplit(apk_url)
-    if not match or source.path.rsplit("/", 1)[-1] != filename:
+    if not match:
         raise ValueError(f"{slug}: check game ID and version against the source APK")
-    path = f"reference/joystick-games/{slug}/{filename}"
-    if source.path != path or game["url"] != REPOSITORY_RAW + path:
-        raise ValueError(f"{slug}: desktop and TV catalogs must use the same repository APK")
     data = tracked_file(path)
     if len(data) != game["bytes"] or hashlib.sha256(data).hexdigest() != game["sha256"]:
         raise ValueError(f"{slug}: repository APK does not match the desktop catalog")
@@ -161,10 +152,8 @@ def main():
     games = {game["id"]: game for game in catalog}
     if len(games) != len(catalog):
         raise ValueError("Duplicate desktop catalog game ID")
-    readme = readme_apks()
     for slug in sorted(selected):
-        page, apk_url = readme[slug]
-        prepare(games[slug], page, apk_url, args.output)
+        prepare(games[slug], args.output)
 
 
 if __name__ == "__main__":

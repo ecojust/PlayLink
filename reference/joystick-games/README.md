@@ -1,6 +1,6 @@
 # pureTV 手柄游戏
 
-[按类型浏览当前游戏与下载](../../README.md#games) · [上一批客户端版本与 SHA-256 校验值](../docs/releases/gameplay-icons-2026.11.21/clients.json) · [电视扫码和电脑游玩指南](../docs/guide/README.md#安装游戏与连接手柄)
+[按类型浏览当前网页游戏](../../README.md#games) · [上一批客户端版本与 SHA-256 校验值](../docs/releases/gameplay-icons-2026.11.21/clients.json) · [电视扫码和电脑游玩指南](../docs/guide/README.md#安装游戏与连接手柄)
 
 首次安装后，游戏默认使用简体中文。[本次桌面安装包](https://github.com/ecojust/pureTV/releases/tag/games-zh-cn-2026.11.25)
 

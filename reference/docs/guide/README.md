@@ -60,7 +60,7 @@ pureTV Manager 在电脑上通过 ADB 管理 Android TV / Google TV。要在电�
 
 使用管理器游玩支持 pureTV 无线手柄的游戏时，将手柄与电脑接入同一局域网，在游戏中按手柄的搜索键即可连接。选择「返回游戏列表」可换一款游戏。
 
-在项目首页的游戏卡片下点击「网页游玩」，即可直接在浏览器使用键盘游玩，无需安装管理器。[浏览全部网页游戏](https://ecojust.github.io/pureTV/)
+在项目首页点击游戏封面或名称，浏览器会直接打开该游戏。按画面提示使用键盘操作。[按类型选择游戏](../../../README.md#games) · [浏览全部网页游戏](https://ecojust.github.io/pureTV/)
 
 #### 从网页游戏准备电视 APK
 
@@ -70,7 +70,7 @@ pureTV Manager 在电脑上通过 ADB 管理 Android TV / Google TV。要在电�
 
 #### 使用独立安装包
 
-在首页找到游戏，点击苹果或 Windows 图标下载这款游戏的独立客户端。macOS 打开 DMG，将游戏拖入“应用程序”。Windows 运行安装程序后，从开始菜单打开游戏。[按游戏选择安装包](../../../README.md#games)
+在手柄游戏目录中找到游戏，下载对应的 macOS 或 Windows 安装包。macOS 打开 DMG，将游戏拖入“应用程序”。Windows 运行安装程序后，从开始菜单打开游戏。[按游戏选择安装包](../../joystick-games/README.md)
 
 37 个独立客户端的首发安装包都已内置游戏资源，可以离线启动。macOS 在独立窗口中运行，按 ⌘Q 退出。Windows 在默认浏览器中运行，关闭游戏控制台即可退出。部分 3D 游戏需要支持 WebGL 2 的图形环境。[当前客户端与 SHA-256 校验值](../releases/gameplay-icons-2026.11.21/clients.json) · [首批 37 个安装包的发布记录](https://github.com/ecojust/pureTV/releases/tag/standalone-games-2026.11.21)
 
@@ -88,13 +88,13 @@ python3 -m venv .venv
 
 ### 在电视上扫码加入
 
-在首页选择游戏，点击电视图标下载该款签名 APK，然后将它安装到电视。下载源码包的用户也可以解压后直接安装 `reference/joystick-games/<游戏 ID>/` 中的 APK。[浏览首页游戏目录](../../../README.md#games) · [本批六款 APK](../../joystick-games/README.md#game-expansion)
+从手柄游戏目录下载该款游戏的签名 Android TV APK，然后安装到电视。下载源码包的用户也可以解压后直接安装 `reference/joystick-games/<游戏 ID>/` 中的 APK。[查看游戏与安装包](../../joystick-games/README.md) · [本批六款 APK](../../joystick-games/README.md#game-expansion)
 
 在电视上打开游戏，让手机接入同一局域网，扫描游戏菜单中的二维码。手机浏览器会打开虚拟手柄，在手机上按方向和动作键，看电视画面游玩。电视显示已连接的玩家席位，进入菜单或暂停时可以查看连接详情。
 
 ### 连接 pureTV 无线手柄
 
-1. 在首页游戏专栏按类型选择游戏。电视图标下载这款游戏的 Android TV 安装包。游戏有独立的 macOS 或 Windows 安装包时，卡片会显示对应的平台图标，点击即可下载该游戏的安装包。手柄图标表示支持 pureTV 手柄。点击游戏名称或截图可查看按键、便携包和该版本的兼容性。[按类型浏览游戏](../../../README.md#games)
+1. 在手柄游戏目录中选择游戏，查看该款在所用平台上的手柄支持情况和按键说明。[手柄游戏目录](../../joystick-games/README.md)
 2. 将手柄和运行游戏的电视或电脑接入同一个可互通的局域网，启动游戏。按手柄搜索键 **GPIO 23** 发现游戏。当前固件只会自动连接发现的唯一有效服务。若同时打开了其他游戏，先关闭其他服务，或在手柄配网页手动填写游戏主机的 IPv4 地址和实际端口。
 3. 游戏默认使用 TCP **63485**。如果启动时端口已被占用，以游戏显示的实际端口为准。连接后可在连接详情中查看玩家席位和设备 ID。断开后，游戏会更新席位状态。按 **START（GPIO 27）** 开始或暂停。方向键和 A 常用于选择和确认，其他操作、双人支持与断线后如何继续请按该游戏说明。[按键与双人支持](../readme-controller-support/README.md) · [客户端标识示例](../controller-client-status/README.md)
 

@@ -3,6 +3,12 @@ on:
   pull_request:
     paths:
       - 'README*.md'
+      - 'game-library/web/catalog.json'
+      - 'game-library/web/*/tv.html'
+      - 'game-library/web/*/thumb.png'
+      - 'tools/readme_game_gallery.py'
+      - 'tools/tests/test_readme_game_gallery.py'
+      - 'tools/update-resource-index.py'
       - '.gitattributes'
       - 'reference/joystick-games/.gitattributes'
       - 'reference/joystick-games/README.md'
@@ -34,6 +40,11 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /README*.md
+            /game-library/web/catalog.json
+            /game-library/web/*/tv.html
+            /game-library/web/*/thumb.png
+            /tools/readme_game_gallery.py
+            /tools/tests/test_readme_game_gallery.py
             /reference/joystick-games/.gitattributes
             /reference/joystick-games/README.md
             /reference/joystick-games/*/*.apk
@@ -47,5 +58,7 @@ jobs:
             /tools/readme-app-games.json
             /tools/pc-games/catalog.json
             /reference/joystick-games/tools/verify-apk-catalog.py
-      - name: Verify catalog links, APK sizes and checksums
+      - name: Test web game card rendering
+        run: python3 tools/tests/test_readme_game_gallery.py
+      - name: Verify native APKs and bilingual web game galleries
         run: python3 reference/joystick-games/tools/verify-apk-catalog.py

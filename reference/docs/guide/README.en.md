@@ -60,7 +60,7 @@ Kart Rush and CF Transport Ship have separate downloads for desktop play and the
 
 To use a pureTV Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open. Choose **Back to games** to return to the catalog.
 
-To play from the project homepage, select **Play in browser** on a game card. The browser version supports keyboard play without installing the manager. [Browse web games](https://ecojust.github.io/pureTV/)
+Select a game’s cover or title on the project homepage to open it in your browser. Follow the in-game keyboard controls. [Choose a game by genre](../../../README.en.md#games) · [Browse all web games](https://ecojust.github.io/pureTV/)
 
 #### Prepare a TV APK from a web game
 
@@ -70,7 +70,7 @@ To play from the project homepage, select **Play in browser** on a game card. Th
 
 #### Use a standalone installer
 
-Find your game on the homepage and select its Apple or Windows icon. On macOS, open the DMG and drag the game to Applications. On Windows, run the installer and open the game from the Start menu. [Browse installers by game](../../../README.en.md#games)
+Find your game in the controller game catalog and download its macOS or Windows installer. On macOS, open the DMG and drag the game to Applications. On Windows, run the installer and open the game from the Start menu. [Browse installers by game (Chinese)](../../joystick-games/README.md)
 
 The original batch of 37 standalone installers includes the game assets for offline play. The macOS games open in their own windows and quit with Command-Q. The Windows games open in your default browser and quit when you close the game's console. Some 3D games require WebGL 2. [Current downloads and SHA-256 checksums](../releases/gameplay-icons-2026.11.21/clients.json) · [Original 37-installer release](https://github.com/ecojust/pureTV/releases/tag/standalone-games-2026.11.21)
 
@@ -88,13 +88,13 @@ python3 -m venv .venv
 
 ### Join a TV game from a phone
 
-Choose a game on the homepage, select its TV icon to download the signed APK, and install it on the television. If you downloaded the source archive, extract it and install the APK from `reference/joystick-games/<game-id>/`. [Browse the homepage game catalog](../../../README.en.md#games) · [Download the six updated and new games](../../joystick-games/README.md#game-expansion)
+Download the game’s signed Android TV APK from the controller game catalog and install it on the television. If you downloaded the source archive, extract it and install the APK from `reference/joystick-games/<game-id>/`. [Browse games and installers (Chinese)](../../joystick-games/README.md) · [Download the six updated and new games](../../joystick-games/README.md#game-expansion)
 
 Open the game on the TV. Connect your phone to the same LAN and scan the QR code on the game's menu. The page on the phone becomes a virtual controller. Use its direction pad and action buttons while watching the TV. The connection display shows the occupied seat. Open the menu or pause screen to view connection details.
 
 ### Connect a pureTV Wi-Fi controller
 
-1. Choose a game by genre on the project homepage. Select the television icon to download the Android TV APK. A game card shows a macOS or Windows icon when the game has a standalone download for that platform. Select the icon to download that game’s installer. The gamepad icon marks pureTV controller support. Open the game title or preview for controls, portable packages and tested platforms. [Browse games by genre](../../../README.en.md#games)
+1. Choose a game in the controller game catalog, then check its controller support and button mappings for your platform. [Controller game catalog (Chinese)](../../joystick-games/README.md)
 2. Connect the controller and game device to the same reachable LAN. Open the game and press the controller's **GPIO 23 search button**. The firmware automatically connects when it finds exactly one valid service. If several games are open, close the other services or enter the game's IPv4 address and port on the controller's setup page.
 3. The default TCP port is **63485**. If it was occupied at startup, use the actual port displayed by the game. Connection details identify the seat and controller ID. The game updates the seat when the controller disconnects. Press **START (GPIO 27)** to begin or pause. The D-pad and A commonly select and confirm. Consult each game's instructions for other buttons, two-player support and resuming after disconnect. [Controller mappings and multiplayer (Chinese)](../readme-controller-support/README.md) · [Connection indicator examples](../controller-client-status/README.md)
 
