@@ -31,7 +31,7 @@ jobs:
           echo 'vm.heapSize=768' >> "$ANDROID_AVD_HOME/horizon.avd/config.ini"
           free -h
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
-          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 4608 -cores 4 -gpu swiftshader >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 3072 -cores 4 -gpu swiftshader >"$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           for i in {1..100}; do
             if ! kill -0 "$pid"; then tail -70 "$RUNNER_TEMP/emulator.log"; exit 1; fi
@@ -53,8 +53,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/evidence"
-          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-final.apk" -o horizon-drive-puretv.apk
-          echo 'f96e143c2a24442fb2ed037e77200e9e1fca3ef93a2938580df99cc02252f83e  horizon-drive-puretv.apk' | sha256sum -c -
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$QA_REPO/$GITHUB_SHA/horizon-drive-low.apk" -o horizon-drive-puretv.apk
+          echo 'ea5b1b53c222863c89c3623b2a3ddd69ecd5240317975ccc749878054c92b16d  horizon-drive-puretv.apk' | sha256sum -c -
           sha256sum horizon-drive-puretv.apk | tee SHA256SUMS.txt
           sdk="$ANDROID_HOME/build-tools/34.0.0"
           "$sdk/apksigner" verify --verbose --print-certs horizon-drive-puretv.apk | tee signature.txt
