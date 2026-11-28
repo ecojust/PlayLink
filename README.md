@@ -82,15 +82,17 @@
 
 在 pureTV Manager 的「游戏 → 线上游戏」中点击封面即可游玩，支持离线的游戏会在首次打开时下载。用「部署到电视」可将目录中的游戏安装到已连接的电视。0.10.0 的「本地游戏」可加载自制网页游戏，并通过 `puretv-games` MCP 检验手柄输入。使用当前源码构建的管理器，还可为自制游戏登记名称和封面，再从卡片将游戏打包安装到电视。[开发者接入说明](desktop/docs/mcp.md) · [电脑游玩与电视部署](reference/docs/guide/README.md#从网页游戏准备电视-apk) · [游戏工程与独立安装包](reference/joystick-games/README.md)
 
+《地平线驾驶》支持键盘、标准手柄和 pureTV 手机 / Wi-Fi 手柄。电视默认使用低画质。[操作与电视验证](reference/docs/guide/horizon-drive/README.md)
+
 <!-- game-index:start -->
 
-**50 款游戏**
+**51 款游戏**
 
-[竞速与体育（14）](#controller-racing) · [动作、角色扮演与探索（9）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
+[竞速与体育（15）](#controller-racing) · [动作、角色扮演与探索（9）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### 竞速与体育（14）
+### 竞速与体育（15）
 
 <table>
   <tr>
@@ -114,7 +116,7 @@
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>涡轮卡丁拉力赛</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>多尔穆什 · 伊斯坦布尔小巴</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/horizon-drive/tv.html"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>地平线驾驶</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>

@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 import sys
 
+from web_projects import WEB
+
 
 def write_index(output):
-    catalog = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
+    catalog = json.loads((WEB / "catalog.json").read_text(encoding="utf-8"))["games"]
     links = []
     for game in catalog:
         slug, title, english = (escape(game[key]) for key in ("id", "zh", "en"))

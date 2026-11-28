@@ -1,0 +1,209 @@
+// The same nine actions arrive from the Manager, Android remote, phone room and Wi-Fi pad.
+import { BUTTONS, createController, createInputReducer } from './input.js';
+
+const neutralDrive = () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false, active: false });
+let drive = neutralDrive();
+let app;
+let menu;
+let activePad = '';
+let hadPad = false;
+let blockAxes = false;
+let focused = !document.hidden;
+let previousMenu = false;
+const blocked = new Set();
+const merged = createInputReducer();
+const english = new URLSearchParams(location.search).get('lang') === 'en';
+const host = createController({ side: 'left', top: '18%', width: 165, onSuspend: suspend, onCancel: suspend });
+const padStatus = document.createElement('span');
+padStatus.className = 'horizon-pad-status';
+padStatus.hidden = true;
+padStatus.textContent = english ? '1P · Gamepad' : '1P · 标准手柄';
+document.querySelector('#puretv-controller-panel').append(padStatus);
+
+const style = document.createElement('style');
+style.textContent = `
+  #puretv-controller-panel {max-height:78vh}
+  #puretv-controller-panel:has(.horizon-pad-status:not([hidden])) .ptv-status {display:none}
+  .horizon-pad-status {background:#0c192bee;color:white;padding:3px 6px;border-radius:4px}
+  .hd [data-pad-focus] {outline:3px solid #ffb866;outline-offset:2px}
+  .hd .horizon-controls {font-size:clamp(11px,1.4vw,14px);color:#d9e3e7;margin:10px 0 0;max-width:35em}
+`;
+document.head.append(style);
+
+function pause() {
+  if (app && !app.ctx.state.paused) app.ctx.events.emit('pause:toggle');
+}
+
+function suspend() {
+  drive = neutralDrive();
+  blockAxes = true;
+  merged.cancel();
+  app?.controls.release();
+  pause();
+}
+
+function currentMenu() {
+  const hud = app.hud;
+  if (hud.help.open) return hud.help.el;
+  if (hud.drawer.open) return hud.drawer.el;
+  if (hud.photo.open) return hud.photo.el;
+  if (app.ctx.state.paused) return hud.pauseMenu.el;
+  return null;
+}
+
+function back() {
+  const hud = app.hud;
+  if (hud.help.open) hud.showHelp(false);
+  else if (hud.drawer.open) hud.openDrawer(false);
+  else if (hud.photo.open) app.ctx.events.emit('photo:toggle');
+  else app.ctx.events.emit('pause:toggle');
+}
+
+function focusControl(el) {
+  if (!el) return;
+  document.querySelector('[data-pad-focus]')?.removeAttribute('data-pad-focus');
+  el.setAttribute('data-pad-focus', '');
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function navigate(target, pressed) {
+  const controls = [...target.querySelectorAll('button:not([disabled]),input[type=range]')]
+    .filter(el => el.getClientRects().length && !el.closest('[hidden],[inert]'));
+  if (!controls.length) return;
+  let index = controls.indexOf(document.activeElement);
+  if (index < 0) {
+    index = 0;
+    focusControl(controls[0]);
+  }
+  const control = controls[index];
+  const horizontal = Number(!!pressed.RIGHT) - Number(!!pressed.LEFT);
+  if (horizontal && control.type === 'range') {
+    if (horizontal < 0) control.stepDown();
+    else control.stepUp();
+    control.dispatchEvent(new Event('input', { bubbles: true }));
+    control.dispatchEvent(new Event('change', { bubbles: true }));
+    return;
+  }
+  const step = Number(!!pressed.DOWN) - Number(!!pressed.UP) || horizontal;
+  if (step) focusControl(controls[(index + step + controls.length) % controls.length]);
+  if (pressed.A && control.type !== 'range') control.click();
+}
+
+// Leave the upstream keyboard and touch driving handlers in place. Only claim menu keys.
+const menuKeys = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT',
+  Enter: 'A', NumpadEnter: 'A', Space: 'A', Backspace: 'B' };
+const claimed = new Set();
+window.addEventListener('keydown', event => {
+  const key = menuKeys[event.code];
+  const target = app && currentMenu();
+  if (!key || !target || event.ctrlKey || event.metaKey || event.altKey) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  claimed.add(event.code);
+  if (event.repeat && (key === 'A' || key === 'B')) return;
+  if (key === 'B') back();
+  else navigate(target, { [key]: true });
+}, true);
+window.addEventListener('keyup', event => {
+  if (!claimed.delete(event.code)) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}, true);
+window.addEventListener('blur', () => { focused = false; claimed.clear(); });
+window.addEventListener('focus', () => { focused = true; });
+
+function browserPad() {
+  try {
+    const pads = Array.from(navigator.getGamepads?.() || []).filter(pad => pad?.connected);
+    return pads.find(pad => pad.mapping === 'standard') || pads[0];
+  } catch { return null; } // Embedded views may disable Gamepad API through Permissions Policy.
+}
+
+function readPad(pad, inMenu) {
+  const amount = index => {
+    const button = pad.buttons[index];
+    return typeof button === 'number' ? button : button?.value || Number(!!button?.pressed);
+  };
+  const x = pad.axes[0] || 0, y = pad.axes[1] || 0;
+  const throttle = amount(7), brake = amount(6);
+  if (Math.abs(x) < .15 && Math.abs(y) < .35 && throttle < .05 && brake < .05) blockAxes = false;
+  const axis = direction => inMenu && !blockAxes && direction > .45;
+  return {
+    buttons: {
+      UP: amount(12) > .5 || axis(-y), DOWN: amount(13) > .5 || axis(y),
+      LEFT: amount(14) > .5 || axis(-x), RIGHT: amount(15) > .5 || axis(x),
+      A: amount(0) > .5, B: amount(1) > .5, X: amount(2) > .5, Y: amount(3) > .5,
+      START: amount(9) > .5
+    },
+    // Keep the upstream steering curve and trigger dead zones.
+    steer: blockAxes ? 0 : Math.sign(x) * Math.min(1, Math.max(0, Math.abs(x) - .11) / .89) ** 1.6,
+    throttle: !blockAxes && throttle >= .04 ? throttle : 0,
+    brake: !blockAxes && brake >= .04 ? brake : 0
+  };
+}
+
+function install(engine) {
+  app = engine;
+  // update() merges this source with the game's own keyboard and touch controls.
+  // Having one owner for the browser pad also prevents camera and autopilot double toggles.
+  app.controls._readGamepad = () => drive;
+  const guide = document.createElement('p');
+  guide.className = 'horizon-controls';
+  guide.textContent = english
+    ? '↑ Gas · ↓ Brake / reverse · ← → Steer · A Handbrake / confirm · B Reset / back · X Autopilot · Y Camera · START Pause / resume'
+    : '↑ 油门 · ↓ 刹车 / 倒车 · ← → 转向 · A 手刹 / 确认 · B 复位 / 返回 · X 自动驾驶 · Y 视角 · START 暂停 / 继续';
+  app.hud.pauseMenu.el.querySelector('.hd-pause__panel').append(guide);
+  if (window.PureGameHost && !window.PureTVPC) pause(); // Offer phone pairing before the first drive on TV.
+}
+
+function tick() {
+  requestAnimationFrame(tick);
+  if (!app && window.__app) install(window.__app);
+  const frame = host.poll();
+  const target = app && currentMenu();
+  host.setPlaying(!!app && !target);
+  const pad = !frame.connected && focused && !document.hidden && browserPad();
+  const identity = pad ? pad.index + ':' + pad.id : '';
+  if (identity !== activePad) {
+    if (activePad) suspend();
+    if (hadPad && identity) { merged.cancel(); blockAxes = true; }
+    if (identity) hadPad = true;
+    activePad = identity;
+  }
+  padStatus.hidden = !pad;
+  if (target !== menu) {
+    document.querySelector('[data-pad-focus]')?.removeAttribute('data-pad-focus');
+    menu = target;
+  }
+  // A stick used to select Resume must return to center before steering again.
+  if (previousMenu && !target) blockAxes = true;
+  const sample = pad && readPad(pad, !!target);
+  const buttons = {};
+  for (const key of BUTTONS) {
+    const down = frame.buttons[key] || !!sample?.buttons[key];
+    if (!down) blocked.delete(key);
+    buttons[key] = down && !blocked.has(key);
+    if (target && down) blocked.add(key);
+  }
+  previousMenu = !!target;
+  const input = merged.read({}, buttons);
+  drive = neutralDrive();
+  if (!app || !focused || document.hidden || frame.cancelled || input.cancelled) return;
+  const pressed = input.pressed;
+  if (pressed.START || (target && pressed.B)) { back(); return; }
+  if (target) {
+    if (app.hud.photo.open && Object.values(pressed).some(Boolean)) app.hud.photo.idle = 0;
+    navigate(target, pressed);
+    return;
+  }
+  if (pressed.B) app.ctx.events.emit('car:reset');
+  if (pressed.X) app.ctx.events.emit('autopilot:toggle');
+  if (pressed.Y) app.ctx.events.emit('camera:cycle');
+  drive.steer = Number(buttons.RIGHT) - Number(buttons.LEFT) || sample?.steer || 0;
+  drive.throttle = Math.max(Number(buttons.UP), sample?.throttle || 0);
+  drive.brake = Math.max(Number(buttons.DOWN), sample?.brake || 0);
+  drive.handbrake = buttons.A;
+  drive.active = drive.handbrake || Math.abs(drive.steer) > .06 || drive.throttle > .15 || drive.brake > .15;
+}
+requestAnimationFrame(tick);

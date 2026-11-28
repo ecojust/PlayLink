@@ -5487,6 +5487,81 @@
       ]
     },
     {
+      "id": "horizon-drive",
+      "zh": "地平线驾驶",
+      "en": "Horizon Drive",
+      "category": "racing",
+      "upstream": "https://github.com/vuyp/horizon-drive",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/horizon-drive/THIRD-PARTY-NOTICES.txt",
+          "bytes": 3903,
+          "sha256": "f37147f4ffb1bcdeec939e07e789096bb9baf1f5806436041df3e1e73a58d142"
+        },
+        {
+          "path": "web/horizon-drive/android-entry.html",
+          "bytes": 527,
+          "sha256": "893f6e33173e4dfd635b2c5e169f934d05fc01c30f6ef4397a1eb89904896290"
+        },
+        {
+          "path": "web/horizon-drive/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/horizon-drive/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/horizon-drive/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/horizon-drive/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/horizon-drive/game-config.json",
+          "bytes": 616,
+          "sha256": "68757791c1f07f8db6ce6a3fd866f94c71e697290467c5324096671fd454437c"
+        },
+        {
+          "path": "web/horizon-drive/horizon-drive.css",
+          "bytes": 33346,
+          "sha256": "c8b0bbc83b086f52f11ad05e1015ae6dcf328a8ad7012bceed0e8fdfa88e72a5"
+        },
+        {
+          "path": "web/horizon-drive/horizon-drive.js",
+          "bytes": 1508246,
+          "sha256": "49daf71b3bb88708e584bb69dd28db92398be0357e2a0816b4e22f93653076a2"
+        },
+        {
+          "path": "web/horizon-drive/input.js",
+          "bytes": 13578,
+          "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+        },
+        {
+          "path": "web/horizon-drive/thumb.png",
+          "bytes": 207826,
+          "sha256": "ce589bec81ba3d74a7326443dd239ff22da53141b99e8ad07fcc6e6162eed50e"
+        },
+        {
+          "path": "web/horizon-drive/tv-controls.js",
+          "bytes": 8721,
+          "sha256": "cc4ec6b3b28f90098f09b75eac3270d3d05a32546c6365456ee90013b0fe2820"
+        },
+        {
+          "path": "web/horizon-drive/tv.html",
+          "bytes": 658,
+          "sha256": "3b755cc7fe5cb8f071c03e6e3c144ca6f4395a969880ffd0707932085debc2b3"
+        }
+      ]
+    },
+    {
       "id": "alien-shooter",
       "zh": "孤胆枪手",
       "en": "Alien Shooter",

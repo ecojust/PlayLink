@@ -11,6 +11,7 @@ from host import ALIASES
 from launcher import matching_file
 from prepare_standalone import source_revision
 from stage_web_games import write_player_assets
+from web_projects import stage_web_projects, web_projects
 
 
 def adapt_android_entry(slug, target):
@@ -71,6 +72,8 @@ def stage(apks, output):
                     shutil.copyfileobj(source, output_file)
             adapt_android_entry(slug, target)
             write_player_assets(archive, pinned, directory, target)
+
+    stage_web_projects(output, web_projects())
 
 
 if __name__ == '__main__':
