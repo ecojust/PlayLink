@@ -80,7 +80,7 @@
 
 ## 游戏专栏
 
-在 pureTV Manager 的「游戏 → 线上游戏」中点击封面即可游玩，支持离线的游戏会在首次打开时下载。用「部署到电视」可将目录中的游戏安装到已连接的电视。「本地游戏」可载入自己的网页游戏，并通过 MCP 检验手柄输入。[开发者接入说明](desktop/docs/mcp.md) · [电脑游玩与电视部署](reference/docs/guide/README.md#从网页游戏准备电视-apk) · [游戏工程与独立安装包](reference/joystick-games/README.md)
+在 pureTV Manager 的「游戏 → 线上游戏」中点击封面即可游玩，支持离线的游戏会在首次打开时下载。用「部署到电视」可将目录中的游戏安装到已连接的电视。「本地游戏」可载入自己的网页游戏。当前源码版在这一页提供游戏专用 MCP `puretv-games`，用于加载游戏和检验手柄输入。[开发者接入说明](desktop/docs/mcp.md) · [电脑游玩与电视部署](reference/docs/guide/README.md#从网页游戏准备电视-apk) · [游戏工程与独立安装包](reference/joystick-games/README.md)
 
 <!-- game-index:start -->
 

@@ -1517,5 +1517,17 @@
   "游戏目录路径不是 UTF-8。": "The game folder path must use UTF-8.",
   "本地游戏未登记。": "This game is missing from the local library.",
   "游戏目录已移动，请重新添加。": "The game folder has moved. Add it again.",
-  "游玩自己制作的网页游戏，通过 MCP 接入手柄。": "Play your own web games and use MCP to test controller input."
+  "游玩自己制作的网页游戏，通过 MCP 接入手柄。": "Play your own web games and use MCP to test controller input.",
+  "游戏 MCP": "Game MCP",
+  "设备 MCP": "Device MCP",
+  "正在读取游戏 MCP 配置…": "Loading game MCP configuration…",
+  "正在读取设备 MCP 配置…": "Loading device MCP configuration…",
+  "游戏 MCP 已就绪。": "Game MCP is ready.",
+  "设备 MCP 已就绪。": "Device MCP is ready.",
+  "复制游戏 MCP 配置": "Copy game MCP configuration",
+  "复制设备 MCP 配置": "Copy device MCP configuration",
+  "已复制配置。": "Configuration copied.",
+  "复制失败，请手动复制上方配置。": "Copy failed. Select and copy the configuration above.",
+  "用 Agent 注册并打开本地网页游戏，读取手柄协议、查看状态和测试按键。": "Use an agent to register and open local web games, inspect the controller protocol and state, and test button input.",
+  "通过 Agent 连接电视、管理应用和启动器，操作结果同步显示在管理器中。": "Use an agent to connect to your TV and manage apps and launchers. The manager displays the results."
 }

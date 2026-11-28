@@ -1,18 +1,23 @@
-# MCP：让 Agent 控制已打开的 pureTV 管理器
+# 用 MCP 接入本地游戏与管理电视
 
-本功能控制电脑上正在运行的管理器。Agent 与窗口共用同一个设备、Android 用户、ADB 配置、操作锁和操作记录；无需另外启动无窗口的管理服务。
+当前源码版的 pureTV Manager 提供两个标准输入输出（stdio）服务。在制作网页游戏时，选用游戏页提供的 `puretv-games`。两个服务都需要保持管理器窗口打开，本地游戏无需连接电视或配置 ADB。
+
+| 任务 | 在哪里复制配置 | 服务名 | 启动参数与会话文件 |
+| --- | --- | --- | --- |
+| 载入自制网页游戏、测试手柄 | 游戏 → 本地游戏 → 游戏 MCP | `puretv-games` | `--game-mcp`、`game-mcp-session.json` |
+| 管理电视、应用和启动器 | 设备连接 → 设备 MCP | `puretv` | `--mcp`、`mcp-session.json` |
 
 ## 配置
 
-1. 打开支持 MCP 的 pureTV 管理器，进入「游戏 → 本地游戏」或「设备连接」。
-2. 展开 MCP 配置，复制完整 JSON，加入 Agent 客户端的 MCP 配置。
-3. 在客户端重新连接 `puretv` 服务。管理器需要保持打开。
-
-配置使用标准 **stdio**，示例（实际路径以窗口显示为准）：
+在本地游戏页展开「游戏 MCP」，点击「复制游戏 MCP 配置」，或在设备连接页点击「复制设备 MCP 配置」。将复制的 JSON 中对应的服务加入 Agent 客户端的 `mcpServers`，然后在客户端连接该服务。若需要同时使用游戏和设备工具，把两项合并到同一个 `mcpServers` 对象。下面是 macOS 上的例子，请使用自己窗口显示的可执行文件和会话文件路径。
 
 ```json
 {
   "mcpServers": {
+    "puretv-games": {
+      "command": "/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop",
+      "args": ["--game-mcp", "/Users/you/Library/Application Support/com.ecojust.puretv.manager/game-mcp-session.json"]
+    },
     "puretv": {
       "command": "/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop",
       "args": ["--mcp", "/Users/you/Library/Application Support/com.ecojust.puretv.manager/mcp-session.json"]
@@ -21,11 +26,66 @@
 }
 ```
 
-Windows 的 `command` 是已安装的管理器 EXE 或便携 EXE。Linux 使用实际可执行文件路径。不要把 `command` 设置成 DMG、安装程序或 DEB；移动应用后重新复制配置。
+Windows 的 `command` 使用已安装的管理器 EXE 或便携 EXE，Linux 使用管理器的实际可执行文件。两种代理分别读取自己的本机会话文件。管理器在 `127.0.0.1` 监听，每次启动生成随机凭据，验证请求凭据并拒绝携带浏览器 Origin 的请求。Agent 配置只需包含可执行文件和会话文件的路径。管理器重启后，在 Agent 客户端重新连接服务。若移动了可执行文件，请从相应页面重新复制配置。
 
-`--mcp` 是当前窗口的代理，不创建第二套电视连接或管理状态。管理器内部仅监听 `127.0.0.1` 的随机端口，每次启动生成随机凭据；代理自动读取受保护的本机会话文件，不需要把令牌放到 Agent 配置。拒绝浏览器 Origin 请求，不允许跨电脑访问。重启窗口后请重新连接 MCP；关闭窗口后调用会明确报错。
+**已发布的 0.9.0** 在游戏页和设备页给出同一个 `puretv` 配置，使用 `--mcp` 和 `mcp-session.json`，其中同时包含游戏和设备工具。使用该版时，等主界面显示后再调用 `open_local_game`。若已收到 `requested: true` 却没有打开游戏，可用同一 ID 再请求一次。
 
-## 工具列表
+## 接入自制网页游戏
+
+在 Agent 中连接 `puretv-games`。准备一个可以直接打开的静态站点目录，根目录放 `index.html`。使用打包工具时，登记构建后的网页目录（例如 `dist`）。HTML、脚本和图片使用相对 URL，例如 `./assets/game.js`；Vite 项目可设 `base: "./"`。管理器记录目录路径，重新打开游戏就能读取最新文件。可以先添加示例目录，再用手柄或 MCP 连按五次 A 键到达终点。[五步冲线示例](examples/button-race/index.html)
+
+也可以把 `examples/snake/` 登记为本地游戏。按 A 或 START 开始，按方向键转弯。吃到食物后分数会增加，撞墙后可再次按 A 重开。[贪吃蛇示例](examples/snake/index.html) · [客户端实测截图](examples/snake-playing.png)
+
+`puretv-games` 的 `tools/list` 包含以下六个工具。
+
+| 工具 | 参数 | 结果 |
+| --- | --- | --- |
+| `register_local_game` | `directory` 本机绝对路径，可选 `title` | 登记游戏并刷新本地游戏列表，返回 `id`、`title`、`directory`。同一目录再次登记会沿用 ID |
+| `list_local_games` | 无 | 返回本机已登记的游戏 |
+| `open_local_game` | `id` | 请求管理器打开已登记的游戏。返回 `requested: true` 表示已接受请求，界面就绪后会自动打开。同一游戏的待处理请求会合并；游戏已打开时返回 `alreadyOpen: true`。切换游戏前请先退出当前游戏 |
+| `get_gamepad_protocol` | 无 | 返回 WebSocket 接入方式、按钮名及 JS 示例 |
+| `get_gamepad_state` | 无 | 返回 `active`；手柄服务就绪后还包含 `localGameId`、`session`、`players`、`revision`、TCP 手柄数 `connections` 与网页订阅数 `webSocketClients` |
+| `test_gamepad_button` | 当前 `session` 和 `key` | 占用一个空闲玩家位，通过 TCP 测试一次按下与释放，然后断开。返回服务实际观察到的 `afterPress`、`afterRelease` |
+
+游戏页通过启动 URL 的 `puretvSocket` 参数连接本次手柄服务。收到的每条 JSON 消息都带有当前玩家状态。下面的页面可以直接保存成 `index.html` 来检查按键、计数与断开。
+
+```html
+<!doctype html>
+<meta charset="utf-8">
+<pre id="status">请从 pureTV 的本地游戏页启动</pre>
+<script>
+const status = document.getElementById("status");
+const url = new URLSearchParams(location.search).get("puretvSocket");
+if (url) {
+  const socket = new WebSocket(url);
+  socket.onmessage = ({data}) => {
+    const message = JSON.parse(data);
+    if (message.type !== "puretv:controller-state") return;
+    status.textContent = message.state.players.map(player => {
+      const held = Object.keys(player.buttons).filter(key => player.buttons[key]);
+      const input = player.connected ? held.join(" + ") || "已连接" : "已断开";
+      return "P" + player.id + "  " + input + "  A × " + player.buttonCounters.A;
+    }).join("\n") || "等待连接手柄";
+  };
+  socket.onclose = () => { status.textContent = "手柄服务已断开"; };
+}
+</script>
+```
+
+方向和持续动作读取 `buttons`。单次动作可以比较同一玩家会话相邻的 `buttonCounters`，避免遗漏两帧之间的轻触。玩家断开或会话改变时清除本地按住状态并重置计数基线。支持 `UP`、`DOWN`、`LEFT`、`RIGHT`、`START`、`A`、`B`、`X`、`Y`。
+
+```text
+register_local_game {"directory":"/absolute/path/to/dist","title":"我的游戏"}
+open_local_game {"id":"<上一步返回的 id>"}
+get_gamepad_state {}
+test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
+```
+
+确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 可用于复查手柄服务收到的输入；要验证游戏消费了该输入，还需检查游戏本身的画面或状态。接入 pureTV Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
+
+## 设备管理工具
+
+`puretv` 使用窗口当前的电视、Android 用户、ADB 配置、操作锁和操作记录。用 `get_state` 可确认当前设备和用户。
 
 | 工具 | 参数 | 行为 |
 | --- | --- | --- |
@@ -91,60 +151,7 @@ Windows 的 `command` 是已安装的管理器 EXE 或便携 EXE。Linux 使用�
 
 应用筛选、搜索、查看记录可基于 `get_state` 的 `packages`、`launchers`、`history` 完成；Agent 可直接提交选定的包名或 APK 路径，不需要模拟勾选界面。文件选择器需要用户在窗口操作，自动化时直接提供本机完整路径更方便。
 
-## 接入自制网页游戏
-
-准备一个可以直接打开的静态站点目录，根目录放 `index.html`。使用打包工具时，登记构建后的网页目录（例如 `dist`）。HTML、脚本和图片使用相对 URL，例如 `./assets/game.js`；Vite 项目可设 `base: "./"`。管理器记录目录路径，重新打开游戏就能读取最新文件。可以先添加示例目录，再用手柄或 MCP 连按五次 A 键到达终点。[五步冲线示例](examples/button-race/index.html)
-
-也可以把 `examples/snake/` 登记为本地游戏。按 A 或 START 开始，按方向键转弯。吃到食物后分数会增加，撞墙后可再次按 A 重开。[贪吃蛇示例](examples/snake/index.html) · [客户端实测截图](examples/snake-playing.png)
-
-| 工具 | 参数 | 结果 |
-| --- | --- | --- |
-| `register_local_game` | `directory` 本机绝对路径，可选 `title` | 登记游戏并刷新本地游戏列表，返回 `id`、`title`、`directory`。同一目录再次登记会沿用 ID |
-| `list_local_games` | 无 | 返回本机已登记的游戏 |
-| `open_local_game` | `id` | 请求管理器打开已登记的游戏。返回 `requested: true` 表示已接受请求，界面就绪后会自动打开。同一游戏的待处理请求会合并；游戏已打开时返回 `alreadyOpen: true`。切换游戏前请先退出当前游戏 |
-| `get_gamepad_protocol` | 无 | 返回 WebSocket 接入方式、按钮名及 JS 示例 |
-| `get_gamepad_state` | 无 | 返回 `active`；手柄服务就绪后还包含 `localGameId`、`session`、`players`、`revision`、TCP 手柄数 `connections` 与网页订阅数 `webSocketClients` |
-| `test_gamepad_button` | 当前 `session` 和 `key` | 占用一个空闲玩家位，通过 TCP 测试一次按下与释放，然后断开。返回服务实际观察到的 `afterPress`、`afterRelease` |
-
-游戏页通过启动 URL 的 `puretvSocket` 参数连接本次手柄服务。收到的每条 JSON 消息都带有当前玩家状态。下面的页面可以直接保存成 `index.html` 来检查按键、计数与断开。
-
-```html
-<!doctype html>
-<meta charset="utf-8">
-<pre id="status">请从 pureTV 的本地游戏页启动</pre>
-<script>
-const status = document.getElementById("status");
-const url = new URLSearchParams(location.search).get("puretvSocket");
-if (url) {
-  const socket = new WebSocket(url);
-  socket.onmessage = ({data}) => {
-    const message = JSON.parse(data);
-    if (message.type !== "puretv:controller-state") return;
-    status.textContent = message.state.players.map(player => {
-      const held = Object.keys(player.buttons).filter(key => player.buttons[key]);
-      const input = player.connected ? held.join(" + ") || "已连接" : "已断开";
-      return "P" + player.id + "  " + input + "  A × " + player.buttonCounters.A;
-    }).join("\n") || "等待连接手柄";
-  };
-  socket.onclose = () => { status.textContent = "手柄服务已断开"; };
-}
-</script>
-```
-
-方向和持续动作读取 `buttons`。单次动作可以比较同一玩家会话相邻的 `buttonCounters`，避免遗漏两帧之间的轻触。玩家断开或会话改变时清除本地按住状态并重置计数基线。支持 `UP`、`DOWN`、`LEFT`、`RIGHT`、`START`、`A`、`B`、`X`、`Y`。
-
-```text
-register_local_game {"directory":"/absolute/path/to/dist","title":"我的游戏"}
-open_local_game {"id":"<上一步返回的 id>"}
-get_gamepad_state {}
-test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
-```
-
-确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 可用于复查手柄服务收到的输入；要验证游戏消费了该输入，还需检查游戏本身的画面或状态。接入 pureTV Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
-
-已发布的 0.9.0 在主窗口初始化期间可能漏掉打开请求。如果收到 `requested: true` 后游戏没有出现，请等管理器主界面显示，再用同一 ID 调用 `open_local_game`。
-
-## 调试示例
+## 设备调试示例
 
 对 Agent 说：
 
@@ -183,7 +190,7 @@ Linux 原生构建后，在 Xvfb 中运行：
 xvfb-run -a python scripts/verify-mcp.py --binary src-tauri/target/x86_64-unknown-linux-gnu/release/puretv-desktop
 ```
 
-此检查启动真实管理器与 stdio 代理，使用隔离的应用数据目录和模拟 ADB，验证设备操作、部分失败、保护、取消、关闭窗口错误；不连接真实电视。
+此检查启动真实管理器和两种 stdio 代理，使用隔离的应用数据目录与模拟 ADB。它分别核对两套工具清单和会话文件，验证游戏登记、打开和测试按键，以及设备操作、部分失败、保护、取消和关闭窗口后的行为。
 
 布局 v5 的 screen/users/system/background/navigation、静态 SVG 和只读系统保护见[完整协议](../../reference/README-development.md#layoutjson-协议规范与画面对照)。批量排布可通过修改选定 users 的 frame 后 apply_launcher_layout 完成。get_launcher_covers / set_launcher_cover 保留对旧客户端的本地封面兼容，仅操作电脑端文件，不修改电视 layout；支持协议的卡片始终以 Home 背景为准，列表不再提供手动封面操作。get_launcher_backgrounds 只读取背景颜色与图片，不切换桌面或写入布局。JSON 最大 90 KiB。
 

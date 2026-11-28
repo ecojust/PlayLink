@@ -162,6 +162,50 @@ try {
     await nav(p, 'apps');
     assert.equal(await p.locator('iframe').count(), 0);
   }, withoutAdb());
+  await check('device and game MCP panels copy their own configurations to the clipboard', async p => {
+    await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin:url});
+    async function checkCopy(label, key, flag, session) {
+      const button = p.getByRole('button', {name:label});
+      const visible = await p.locator('.mcp-config:visible').innerText();
+      await button.click();
+      await p.getByText('已复制配置。', {exact:true}).waitFor();
+      const copied = await p.evaluate(() => navigator.clipboard.readText());
+      assert.equal(copied, visible);
+      assert.deepEqual(JSON.parse(copied), {mcpServers:{
+        [key]:{command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop', args:[flag, '/Users/test/' + session]}
+      }});
+    }
+    await p.getByRole('heading', {name:'设备 MCP'}).waitFor();
+    await checkCopy('复制设备 MCP 配置', 'puretv', '--mcp', 'mcp-session.json');
+    await nav(p, 'games');
+    await p.getByRole('tab', {name:'本地游戏'}).click();
+    await p.getByRole('button', {name:'游戏 MCP', exact:true}).click();
+    assert.equal(await p.getByText('已复制配置。', {exact:true}).count(), 0);
+    await checkCopy('复制游戏 MCP 配置', 'puretv-games', '--game-mcp', 'game-mcp-session.json');
+  }, withoutAdb());
+  for (const gameFails of [false, true]) {
+    const failed = gameFails ? 'game_mcp_info' : 'mcp_info';
+    await check('MCP loading and errors stay in the ' + (gameFails ? 'game' : 'device') + ' panel', async p => {
+      async function visitGame() {
+        await nav(p, 'games');
+        await p.getByRole('tab', {name:'本地游戏'}).click();
+        await p.getByRole('button', {name:'游戏 MCP', exact:true}).click();
+      }
+      if (gameFails) {
+        await p.getByRole('button', {name:'复制设备 MCP 配置'}).waitFor();
+        await visitGame();
+      } else {
+        await visitGame();
+        await p.getByRole('button', {name:'复制游戏 MCP 配置'}).waitFor();
+        await nav(p, 'connect');
+      }
+      await p.getByText(gameFails ? '正在读取游戏 MCP 配置…' : '正在读取设备 MCP 配置…').waitFor();
+      assert.equal(await p.locator('[data-copy-mcp]:visible').count(), 0);
+      await p.evaluate(() => window.__releaseMcpInfo());
+      await p.getByRole('alert').filter({hasText:failed + ' unavailable'}).waitFor();
+      assert.equal(await p.locator('.mcp-config:visible').count(), 0);
+    }, withoutAdb(), {holdMcpInfo:failed, failMcpInfo:failed});
+  }
   await check('local games import a web folder, show MCP setup and launch with the controller socket', async p => {
     await nav(p, 'games');
     await p.getByRole('tab', {name:'线上游戏'}).press('ArrowRight');
@@ -169,8 +213,8 @@ try {
     const play = p.locator('[data-play-local="my-game"]');
     await play.waitFor();
     assert.equal(await p.locator('[data-deploy-game], [data-play-game]').count(), 0);
-    await p.getByRole('button', {name:'MCP · 游戏开发'}).click();
-    assert.match(await p.locator('#game-mcp-config').innerText(), /--mcp/);
+    await p.getByRole('button', {name:'游戏 MCP'}).click();
+    assert.match(await p.locator('#game-mcp-config').innerText(), /--game-mcp/);
     const url = 'http://127.0.0.1:48735/games/' + 'a'.repeat(32) + '/index.html';
     await p.route(url + '*', route => route.fulfill({contentType:'text/html', body:'<button>Play</button>'}));
     const dialog = p.locator('dialog.game-player[open]');

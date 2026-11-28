@@ -14,6 +14,57 @@ use std::{
 };
 const LIMIT: u64 = 1024 * 1024;
 
+#[derive(Clone, Copy)]
+pub enum Service {
+    Device,
+    Games,
+}
+
+struct ServiceSettings {
+    name: &'static str,
+    instructions: &'static str,
+    config_key: &'static str,
+    cli_flag: &'static str,
+    session_file: &'static str,
+    http_path: &'static str,
+}
+
+impl Service {
+    pub fn from_cli_flag(flag: &str) -> Option<Self> {
+        [Self::Device, Self::Games]
+            .into_iter()
+            .find(|service| service.settings().cli_flag == flag)
+    }
+
+    fn settings(self) -> ServiceSettings {
+        match self {
+            Self::Device => ServiceSettings {
+                name: "pureTV Manager",
+                instructions: "Manage the current TV and Android user in the open pureTV Manager. get_state/get_status show actual results. Protected core components cannot be disabled/uninstalled. SDK download requires user license acceptance.",
+                config_key: "puretv",
+                cli_flag: "--mcp",
+                session_file: "mcp-session.json",
+                http_path: "/mcp",
+            },
+            Self::Games => ServiceSettings {
+                name: "pureTV Games",
+                instructions: "Register and run local web games in the open pureTV Manager and inspect or test controller input. Games run on this computer without a TV. Check localGameId and the active session before sending test input.",
+                config_key: "puretv-games",
+                cli_flag: "--game-mcp",
+                session_file: "game-mcp-session.json",
+                http_path: "/game-mcp",
+            },
+        }
+    }
+
+    fn tools(self) -> Vec<Value> {
+        match self {
+            Self::Device => device_tools(),
+            Self::Games => game_tools(),
+        }
+    }
+}
+
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Endpoint {
@@ -65,12 +116,7 @@ pub fn gamepad_protocol() -> Value {
     })
 }
 
-pub fn tools() -> Vec<Value> {
-    let packages = json!({"type":"array","items":{"type":"string"},"minItems":1,"maxItems":100});
-    let market_item = json!({
-        "id":{"type":"string","minLength":1,"description":"Exact APK-relative item id returned by get_market_catalog; arbitrary URLs and local paths are not accepted."},
-        "revision":{"type":"string","minLength":64,"maxLength":64,"description":"Optional 64-character lowercase hexadecimal catalog snapshot identifier. Pass catalog.revision unchanged to reject a selection if the catalog has changed. This is an opaque HTTP metadata fingerprint, not a Git commit or APK checksum."}
-    });
+fn game_tools() -> Vec<Value> {
     vec![
         tool("register_local_game","Add a static web game from an absolute directory on this computer containing index.html and relative asset URLs. It appears in Games > Local games. Use the built web assets directory, not a project containing secrets.",json!({"directory":{"type":"string","minLength":1},"title":{"type":"string","minLength":1,"maxLength":120}}),&["directory"],false),
         tool("list_local_games","List this computer's registered local web games with their id, title and directory.",json!({}),&[],true),
@@ -78,6 +124,16 @@ pub fn tools() -> Vec<Value> {
         tool("get_gamepad_protocol","Describe the local game's browser WebSocket API, supported buttons, message format and JavaScript usage.",json!({}),&[],true),
         tool("get_gamepad_state","Inspect the active local game's controller session, player inputs, press counters and number of subscribed game WebSockets. Returns active=false if no local game controller session is running.",json!({}),&[],true),
         tool("test_gamepad_button","Connect a temporary test controller to the active local game's TCP receiver, press and release one button, then disconnect. Requires a free player seat. Match localGameId and pass its current session from get_gamepad_state. Returns observed input snapshots.",json!({"session":{"type":"string","minLength":1},"key":{"type":"string","enum":GAMEPAD_BUTTONS}}),&["session","key"],false),
+    ]
+}
+
+fn device_tools() -> Vec<Value> {
+    let packages = json!({"type":"array","items":{"type":"string"},"minItems":1,"maxItems":100});
+    let market_item = json!({
+        "id":{"type":"string","minLength":1,"description":"Exact APK-relative item id returned by get_market_catalog; arbitrary URLs and local paths are not accepted."},
+        "revision":{"type":"string","minLength":64,"maxLength":64,"description":"Optional 64-character lowercase hexadecimal catalog snapshot identifier. Pass catalog.revision unchanged to reject a selection if the catalog has changed. This is an opaque HTTP metadata fingerprint, not a Git commit or APK checksum."}
+    });
+    vec![
         tool("close_manager","Close the open manager after cancelling pending work and stopping the configured ADB server. In-flight mutations finish first. This interrupts connections using that ADB server; explicit user confirmation is required. A stdio disconnection during shutdown is expected.",json!({"confirmShutdown":{"type":"boolean","const":true}}),&["confirmShutdown"],false),
         tool("get_local_network","Refresh this computer's active LAN IPv4 addresses, adapter names and subnet prefixes. Returns the shared snapshot; no ADB or TV connection required.",json!({}),&[],true),
         tool("get_interface_preferences","Get the open manager's interface language and theme preferences.",json!({}),&[],true),
@@ -201,7 +257,8 @@ pub fn core_request(name: &str, mut args: Value) -> Result<puretv_core::Request,
     serde_json::from_value(args).map_err(|_| "工具参数无效".into())
 }
 
-pub fn dispatch(
+fn dispatch(
+    service: Service,
     message: Value,
     call: &dyn Fn(&str, Value) -> Result<Value, String>,
 ) -> Option<Value> {
@@ -230,13 +287,14 @@ pub fn dispatch(
             } else {
                 "2025-06-18"
             };
-            json!({"protocolVersion":version,"capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"pureTV Manager","version":env!("CARGO_PKG_VERSION")},"instructions":"Controls the open pureTV Manager. Local web games and controller tests run on this computer without a TV. Device operations use the current TV and Android user; get_state/get_status show actual results. Protected core components cannot be disabled/uninstalled. SDK download requires user license acceptance."})
+            let settings = service.settings();
+            json!({"protocolVersion":version,"capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":settings.name,"version":env!("CARGO_PKG_VERSION")},"instructions":settings.instructions})
         }
         "ping" => json!({}),
-        "tools/list" => json!({"tools":tools()}),
+        "tools/list" => json!({"tools":service.tools()}),
         "tools/call" => {
             let name = message["params"]["name"].as_str().unwrap_or("");
-            let list = tools();
+            let list = service.tools();
             let Some(tool) = list.iter().find(|t| t["name"] == name) else {
                 return Some(error(id, -32602, "Unknown tool"));
             };
@@ -276,36 +334,26 @@ pub fn dispatch(
 }
 
 pub fn start(
+    service: Service,
     directory: &Path,
     call: Arc<dyn Fn(&str, Value) -> Result<Value, String> + Send + Sync>,
 ) -> Result<Info, String> {
+    let settings = service.settings();
+    let exe = std::env::current_exe().map_err(|_| "无法定位 MCP 程序")?;
     let server = tiny_http::Server::http("127.0.0.1:0").map_err(|_| "无法启动本地 MCP 服务")?;
     let mut secret = [0u8; 32];
     getrandom::fill(&mut secret).map_err(|_| "无法生成 MCP 凭据")?;
     let token: String = secret.iter().map(|b| format!("{b:02x}")).collect();
     let endpoint = Endpoint {
-        url: format!("http://{}/mcp", server.server_addr()),
+        url: format!("http://{}{}", server.server_addr(), settings.http_path),
         token: token.clone(),
     };
     fs::create_dir_all(directory).map_err(|_| "无法创建 MCP 配置目录")?;
-    let path = directory.join("mcp-session.json");
-    let temp = directory.join(format!(".mcp-session-{}", std::process::id()));
-    let mut options = fs::OpenOptions::new();
-    options.write(true).create_new(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
-    }
-    let mut file = options.open(&temp).map_err(|_| "无法创建 MCP 会话文件")?;
-    file.write_all(&serde_json::to_vec(&endpoint).unwrap())
-        .map_err(|_| "无法保存 MCP 会话")?;
-    drop(file);
-    // Windows rename does not replace existing files. The single-instance lock is held by the GUI.
-    if path.exists() {
-        fs::remove_file(&path).map_err(|_| "无法更新 MCP 会话")?;
-    }
-    fs::rename(&temp, &path).map_err(|_| "无法保存 MCP 会话")?;
+    let path = directory.join(settings.session_file);
+    let mut temp =
+        tempfile::NamedTempFile::new_in(directory).map_err(|_| "无法创建 MCP 会话文件")?;
+    serde_json::to_writer(temp.as_file_mut(), &endpoint).map_err(|_| "无法保存 MCP 会话")?;
+    temp.persist(&path).map_err(|_| "无法保存 MCP 会话")?;
     let active = Arc::new(AtomicUsize::new(0));
     std::thread::spawn(move || {
         for mut request in server.incoming_requests() {
@@ -317,7 +365,7 @@ pub fn start(
                 let _ = request.respond(tiny_http::Response::empty(403));
                 continue;
             }
-            if request.url() != "/mcp" || request.method() != &tiny_http::Method::Post {
+            if request.url() != settings.http_path || request.method() != &tiny_http::Method::Post {
                 let _ = request.respond(tiny_http::Response::empty(405));
                 continue;
             }
@@ -343,7 +391,7 @@ pub fn start(
             active.fetch_add(1, Ordering::AcqRel);
             std::thread::spawn(move || {
                 let response = match serde_json::from_slice(&body) {
-                    Ok(value) => dispatch(value, call.as_ref()),
+                    Ok(value) => dispatch(service, value, call.as_ref()),
                     Err(_) => Some(error(Value::Null, -32700, "Parse error")),
                 };
                 let response = match response {
@@ -357,15 +405,14 @@ pub fn start(
             });
         }
     });
-    let exe = std::env::current_exe().map_err(|_| "无法定位 MCP 程序")?;
     Ok(Info {
-        config: json!({"mcpServers":{"puretv":{"command":exe,"args":["--mcp",path]}}}),
+        config: json!({"mcpServers":{(settings.config_key):{"command":exe,"args":[settings.cli_flag,path]}}}),
         session_path: path,
     })
 }
 
 /// A separate stdio process attaches to the GUI; never creates another Manager.
-pub fn relay(path: &Path) -> Result<(), String> {
+pub fn relay(service: Service, path: &Path) -> Result<(), String> {
     let mut data = Vec::new();
     fs::File::open(path)
         .map_err(|_| "请先打开 pureTV 管理器，再连接 MCP")?
@@ -380,7 +427,7 @@ pub fn relay(path: &Path) -> Result<(), String> {
     if url.scheme() != "http"
         || url.host_str() != Some("127.0.0.1")
         || url.port().is_none()
-        || url.path() != "/mcp"
+        || url.path() != service.settings().http_path
         || !url.username().is_empty()
         || url.password().is_some()
         || url.query().is_some()
@@ -475,10 +522,14 @@ mod tests {
     #[test]
     fn protocol_validates_and_covers_all_actions() {
         let call = |name: &str, args: Value| Ok(json!({"tool":name,"arguments":args}));
-        let response=dispatch(json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}),&call).unwrap();
+        let response=dispatch(Service::Device, json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}),&call).unwrap();
         assert_eq!(response["result"]["protocolVersion"], "2025-03-26");
-        assert_eq!(tools().len(), 40);
-        for tool in tools() {
+        assert_eq!(device_tools().len(), 34);
+        assert_eq!(game_tools().len(), 6);
+        for (service, tool) in [Service::Device, Service::Games]
+            .into_iter()
+            .flat_map(|service| service.tools().into_iter().map(move |tool| (service, tool)))
+        {
             let mut args = json!({});
             for key in tool["inputSchema"]["required"].as_array().unwrap() {
                 let key = key.as_str().unwrap();
@@ -497,7 +548,7 @@ mod tests {
                     _ => unreachable!(),
                 };
             }
-            let r=dispatch(json!({"jsonrpc":"2.0","id":"call","method":"tools/call","params":{"name":tool["name"],"arguments":args}}),&call).unwrap();
+            let r=dispatch(service, json!({"jsonrpc":"2.0","id":"call","method":"tools/call","params":{"name":tool["name"],"arguments":args}}),&call).unwrap();
             assert_eq!(r["result"]["isError"], false, "{}", tool["name"]);
             if [
                 "get_state",
@@ -528,15 +579,17 @@ mod tests {
             json!({"host":"tv","port":65536}),
             json!({"host":"tv","port":5555,"shell":"evil"}),
         ] {
-            let r=dispatch(json!({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"connect","arguments":args}}),&call).unwrap();
+            let r=dispatch(Service::Device, json!({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"connect","arguments":args}}),&call).unwrap();
             assert_eq!(r["error"]["code"], -32602);
         }
         assert!(dispatch(
+            Service::Device,
             json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
             &call
         )
         .is_none());
         let r = dispatch(
+            Service::Device,
             json!({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"scan"}}),
             &|_, _| Err("电视未授权".into()),
         )
@@ -548,12 +601,19 @@ mod tests {
         for (name, args) in [
             ("open_local_game", json!({})),
             ("register_local_game", json!({"directory":""})),
-            ("register_local_game", json!({"directory":"game","command":"build"})),
+            (
+                "register_local_game",
+                json!({"directory":"game","command":"build"}),
+            ),
             ("test_gamepad_button", json!({"key":"A"})),
-            ("test_gamepad_button", json!({"session":"abc","key":"unknown"})),
+            (
+                "test_gamepad_button",
+                json!({"session":"abc","key":"unknown"}),
+            ),
             ("get_gamepad_state", json!({"host":"192.0.2.1"})),
         ] {
             let result = dispatch(
+                Service::Games,
                 json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args}}),
                 &|_, _| panic!("invalid arguments reached the operation handler"),
             ).unwrap();
@@ -578,6 +638,7 @@ mod tests {
             ("open_resource", json!({"resource":"client"})),
         ] {
             let response = dispatch(
+                Service::Device,
                 json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args}}),
                 &|called_name, called_args| {
                     assert_eq!(called_name, name);
@@ -614,6 +675,7 @@ mod tests {
             ),
         ] {
             let response = dispatch(
+                Service::Device,
                 json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args}}),
                 &|_, _| panic!("invalid market arguments reached the operation handler"),
             ).unwrap();
@@ -624,6 +686,7 @@ mod tests {
             json!({"item":{"id":selection["id"],"kind":"app"},"path":"/cache/market/hifini.apk"});
         let failed = json!({"operation":"install","download":download,"installed":false,"error":"TV rejected installation","snapshot":{"revision":9}});
         let response = dispatch(
+            Service::Device,
             json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"install_market_item","arguments":selection}}),
             &|_, _| Ok(failed.clone()),
         ).unwrap();
@@ -631,6 +694,7 @@ mod tests {
         assert_eq!(response["result"]["structuredContent"]["result"], failed);
         let downloaded = json!({"operation":"download","download":download,"installed":false});
         let response = dispatch(
+            Service::Device,
             json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"download_market_item","arguments":selection}}),
             &|_, _| Ok(downloaded.clone()),
         ).unwrap();
@@ -640,9 +704,11 @@ mod tests {
             downloaded
         );
 
-        let catalog = tools();
-        let resources = &catalog.iter().find(|tool| tool["name"] == "open_resource").unwrap()
-            ["inputSchema"]["properties"]["resource"]["enum"];
+        let catalog = device_tools();
+        let resources = &catalog
+            .iter()
+            .find(|tool| tool["name"] == "open_resource")
+            .unwrap()["inputSchema"]["properties"]["resource"]["enum"];
         assert!(resources.as_array().unwrap().contains(&json!("market")));
         assert!(resources.as_array().unwrap().contains(&json!("client")));
         for name in ["download_market_item", "install_market_item"] {
@@ -650,7 +716,10 @@ mod tests {
                 ["inputSchema"]["properties"]["revision"];
             assert_eq!(revision_schema["minLength"], 64);
             assert_eq!(revision_schema["maxLength"], 64);
-            assert!(revision_schema["description"].as_str().unwrap().contains("snapshot"));
+            assert!(revision_schema["description"]
+                .as_str()
+                .unwrap()
+                .contains("snapshot"));
         }
         for name in [
             "get_market_catalog",
@@ -668,6 +737,151 @@ mod tests {
         }
     }
     #[test]
+    fn each_service_dispatches_only_the_tools_it_advertises() {
+        use std::collections::BTreeSet;
+
+        let list = |service| {
+            let message = json!({"jsonrpc":"2.0","id":1,"method":"tools/list"});
+            let response = dispatch(service, message, &|_, _| unreachable!()).unwrap();
+            response["result"]["tools"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|tool| tool["name"].as_str().unwrap().to_owned())
+                .collect::<BTreeSet<_>>()
+        };
+        let devices = list(Service::Device);
+        let games = list(Service::Games);
+        let expected: BTreeSet<_> = [
+            "register_local_game",
+            "list_local_games",
+            "open_local_game",
+            "get_gamepad_protocol",
+            "get_gamepad_state",
+            "test_gamepad_button",
+        ]
+        .map(String::from)
+        .into();
+        assert_eq!(games, expected);
+        assert_eq!(devices.len(), 34);
+        assert!(devices.is_disjoint(&games));
+        for (service, forbidden) in [(Service::Games, devices), (Service::Device, games)] {
+            for name in forbidden {
+                let message =
+                    json!({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name}});
+                let response = dispatch(service, message, &|_, _| {
+                    panic!("cross-service handler called")
+                })
+                .unwrap();
+                assert_eq!(response["error"]["code"], -32602, "{name}");
+                assert_eq!(response["error"]["message"], "Unknown tool", "{name}");
+            }
+        }
+    }
+
+    #[test]
+    fn device_and_game_sessions_have_independent_identity_and_credentials() {
+        let directory = tempfile::tempdir().unwrap();
+        let device = start(
+            Service::Device,
+            directory.path(),
+            Arc::new(|_, _| unreachable!()),
+        )
+        .unwrap();
+        let games = start(
+            Service::Games,
+            directory.path(),
+            Arc::new(|_, _| unreachable!()),
+        )
+        .unwrap();
+        let read_endpoint = |info: &Info| -> Endpoint {
+            serde_json::from_slice(&fs::read(&info.session_path).unwrap()).unwrap()
+        };
+        let d = read_endpoint(&device);
+        let g = read_endpoint(&games);
+        assert!(d.token != g.token);
+        assert_ne!(
+            reqwest::Url::parse(&d.url).unwrap().port(),
+            reqwest::Url::parse(&g.url).unwrap().port()
+        );
+        assert!(relay(Service::Device, &games.session_path).is_err());
+        assert!(relay(Service::Games, &device.session_path).is_err());
+        let client = reqwest::blocking::Client::builder()
+            .no_proxy()
+            .timeout(Duration::from_secs(5))
+            .build()
+            .unwrap();
+        let message = json!({"jsonrpc":"2.0","id":1,"method":"initialize"}).to_string();
+
+        for (info, endpoint, other, key, flag, file, name, path) in [
+            (
+                device,
+                &d,
+                &g,
+                "puretv",
+                "--mcp",
+                "mcp-session.json",
+                "pureTV Manager",
+                "/mcp",
+            ),
+            (
+                games,
+                &g,
+                &d,
+                "puretv-games",
+                "--game-mcp",
+                "game-mcp-session.json",
+                "pureTV Games",
+                "/game-mcp",
+            ),
+        ] {
+            assert_eq!(
+                Service::from_cli_flag(flag)
+                    .unwrap()
+                    .settings()
+                    .session_file,
+                file
+            );
+            assert!(endpoint.url.ends_with(path));
+            assert_eq!(info.session_path, directory.path().join(file));
+            assert_eq!(
+                info.config,
+                json!({"mcpServers":{(key):{
+                    "command":std::env::current_exe().unwrap(), "args":[flag,info.session_path]
+                }}})
+            );
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                assert_eq!(
+                    fs::metadata(&info.session_path)
+                        .unwrap()
+                        .permissions()
+                        .mode()
+                        & 0o777,
+                    0o600
+                );
+            }
+            let wrong = client
+                .post(&endpoint.url)
+                .bearer_auth(&other.token)
+                .body(message.clone())
+                .send()
+                .unwrap();
+            assert_eq!(wrong.status().as_u16(), 403);
+            let right = client
+                .post(&endpoint.url)
+                .bearer_auth(&endpoint.token)
+                .body(message.clone())
+                .send()
+                .unwrap();
+            let reply: Value = serde_json::from_slice(&right.bytes().unwrap()).unwrap();
+            assert_eq!(reply["result"]["serverInfo"]["name"], name);
+        }
+        assert!(Service::from_cli_flag("--unknown").is_none());
+    }
+
+    #[test]
     fn transport_authentication_origin_and_parallel_cancel() {
         let directory = std::env::temp_dir().join(format!(
             "puretv-mcp-{}-{}",
@@ -680,6 +894,7 @@ mod tests {
         let cancelled = Arc::new(std::sync::atomic::AtomicBool::new(false));
         let flag = cancelled.clone();
         let info = start(
+            Service::Device,
             &directory,
             Arc::new(move |name, _| {
                 if name == "cancel" {
@@ -791,7 +1006,7 @@ mod tests {
             launcher_request("apply_launcher_layout", json!({"layoutJson":"invalid"})).is_err()
         );
         for name in ["capture_launcher_preview", "start_live_view", "pair"] {
-            assert!(tools().iter().all(|tool| tool["name"] != name));
+            assert!(device_tools().iter().all(|tool| tool["name"] != name));
         }
     }
 }

@@ -26,9 +26,12 @@ For changes and test results across versions 0.5.0–0.5.2 of the nine Android T
 
 ## MCP and agents
 
-Open **Device connection → MCP · Agent debugging** in the manager. Copy the complete JSON shown in the window into the agent client's MCP configuration, reconnect the `puretv` service and keep the window open. The configuration uses stdio. Its `command` points to the actual manager executable on that computer and the `--mcp` argument identifies the local session file. Copy the configuration again after moving the app, and reconnect after restarting the manager.
+The current source build provides two stdio services. Copy the configuration for your task into your agent client and keep the manager open. To use both, add both entries to the same `mcpServers` object.
 
-The agent and interface share the current device, Android user, ADB configuration, operation lock and log. Use the Local games tab to copy the same configuration, register your own web game and test its controller input. The device tools cover system information, connections, app management, APK installation, launcher switching and layout, market browsing and installation, backgrounds, ADB setup, language and themes, cancellation and logs. Use `get_state` to inspect the state of the open window. [MCP setup, tool parameters and examples (Chinese)](../../../desktop/docs/mcp.md)
+- **Games → Local games** provides `puretv-games`, using `--game-mcp` and `game-mcp-session.json`. Its six tools register, list and open local web games, describe the controller protocol, inspect controller state and send a test button press.
+- **Connection → Device MCP** provides `puretv`, using `--mcp` and `mcp-session.json`. The agent shares the current TV, Android user, ADB settings and operation history with the window. Call `get_state` to check the device before managing apps, launcher layouts or market downloads.
+
+The published 0.9.0 release shows the same `puretv` configuration on both pages and includes both game and device tools. [Configuration, tool parameters and game examples (Chinese)](../../../desktop/docs/mcp.md)
 
 ## Custom launcher layouts
 
