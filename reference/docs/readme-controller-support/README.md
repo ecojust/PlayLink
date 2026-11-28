@@ -1,10 +1,10 @@
 # README 20款游戏的pureTV手柄接入
 
-> 这是上一轮首次接入手柄的历史记录。当前游戏与下载见[首页游戏清单](../../README.md#games)。该批游戏后续的连接图标与 ID 显示见[连接标识更新](../controller-client-status/README.md)。
+> 这是上一轮首次接入手柄的历史记录。当前游戏与下载见[首页游戏清单](../../../README.md#games)。该批游戏后续的连接图标与 ID 显示见[连接标识更新](../controller-client-status/README.md)。
 
 本轮为根 README 展示的 **20 款游戏**加入 pureTV Wi-Fi 手柄支持，全部提供沿用原证书的新签名 APK。19 款通过完整 Android 模拟器手柄验收；极品二手车通过完整浏览器手柄验收，Android 后续玩法因模拟器宿主渲染线程崩溃而受阻。该限制未记为通过，详见下方验证范围。完整资源目录中的另外 92 款未展示游戏不属于本次更新。
 
-新版已发布到仓库各游戏目录；[186项公开下载核验](public-download-verification.json)通过。电视商城的仓库目录已同步，尚未向 `apps.b14f.com` 上传文件。
+新版已发布到仓库各游戏目录；[186项公开下载核验](https://github.com/ecojust/pureTV/blob/37758ad57ebe5d2d4d97b739c61aae0fbb47201e/docs/readme-controller-support/public-download-verification.json)通过。电视商城的仓库目录已同步，尚未向 `apps.b14f.com` 上传文件。
 
 ## 连接方式
 
@@ -57,12 +57,12 @@
 
 ## 验证记录
 
-- [玩法模型复用核对](../../reference/game-kit/docs/readme-controller-support/model-reuse.json)：19款模型与上一正式Android包逐字节相同；霓虹采用已交付macOS 0.1.3的转向修复源码。原关卡验证保留，不把本轮手柄录像当作重新通关全部关卡。
-- [旧包基线盘点](../../tools/readme-controller-qa/baseline-inventory.json)：仅旧霓虹APK已有TCP服务，其他19款旧包未包含。
-- [共享协议与输入前测](../../reference/game-kit/docs/readme-controller-support/preflight/README.md)：27真实TCP测试、16合成runtime测试及未签名编译；各阶段来源哈希保留。
-- [11旧宿主原生编译](../../reference/game-kit/docs/readme-controller-native/README.md)：384项原生JUnit通过，其中包含44项新增Activity回归；保留历次构建失败与修正记录。
-- [实际SDK浏览器预检](../../reference/game-kit/docs/readme-controller-support/sdk-browser/README.md)：20款方向和主要动作通过，原始失败和实际执行脚本保留；不等同于Android设备验收。
-- [构建与签名流程](../../tools/README-controller-release.md)：构建不接触发布密钥，签名核对来源、包名、递增版本和旧证书；测试观察器单独标为测试产物。
-- [任务记录](../../history/2026-11-15-003.md)。
+- [玩法模型复用核对](../../game-kit/docs/readme-controller-support/model-reuse.json)：19款模型与上一正式Android包逐字节相同；霓虹采用已交付macOS 0.1.3的转向修复源码。原关卡验证保留，不把本轮手柄录像当作重新通关全部关卡。
+- [旧包基线盘点](../../../tools/readme-controller-qa/baseline-inventory.json)：仅旧霓虹APK已有TCP服务，其他19款旧包未包含。
+- [共享协议与输入前测](../../game-kit/docs/readme-controller-support/preflight/README.md)：27真实TCP测试、16合成runtime测试及未签名编译；各阶段来源哈希保留。
+- [11旧宿主原生编译](../../game-kit/docs/readme-controller-native/README.md)：384项原生JUnit通过，其中包含44项新增Activity回归；保留历次构建失败与修正记录。
+- [实际SDK浏览器预检](../../game-kit/docs/readme-controller-support/sdk-browser/README.md)：20款方向和主要动作通过，原始失败和实际执行脚本保留；不等同于Android设备验收。
+- [构建与签名流程](../../../tools/README-controller-release.md)：构建不接触发布密钥，签名核对来源、包名、递增版本和旧证书；测试观察器单独标为测试产物。
+- [任务记录](../../../history/2026-11-15-003.md)。
 
 浏览器和Android模拟器记录与实体电视／ESP32分开。未做实体设备联调时明确标false；普通输入录像不通过写模型或强制时间制作，旧版画面不冒充本轮UI验证。

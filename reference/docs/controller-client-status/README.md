@@ -1,8 +1,8 @@
 # 游戏手柄连接标识
 
-该版首页展示的 **20 款 Android 游戏**和**霓虹飞车 macOS 0.1.4**增加了手柄连接标识。新版 APK、Mac 安装包及截图已发布到 GitHub 仓库各游戏目录，提交为 [`7a4e852b`](https://github.com/ecojust/pureTV/commit/7a4e852b9fa6c47cb2cc5e14ce5f9c3882f225af)。210 份公开文件已完成下载、大小和 SHA256 核对，见[下载验证](public-download-verification.json)及[交付清单](rollout.json)。
+该版首页展示的 **20 款 Android 游戏**和**霓虹飞车 macOS 0.1.4**增加了手柄连接标识。新版 APK、Mac 安装包及截图已发布到 GitHub 仓库各游戏目录，提交为 [`7a4e852b`](https://github.com/ecojust/pureTV/commit/7a4e852b9fa6c47cb2cc5e14ce5f9c3882f225af)。210 份公开文件已完成下载、大小和 SHA256 核对，见[下载验证](https://github.com/ecojust/pureTV/blob/37758ad57ebe5d2d4d97b739c61aae0fbb47201e/docs/controller-client-status/public-download-verification.json)及[交付清单](rollout.json)。
 
-[查看当前游戏及安装包](../../README.md#games)
+[查看当前游戏及安装包](../../../README.md#games)
 
 ## 显示方式
 
@@ -55,11 +55,11 @@ Mac的ARM原生、默认端口被占用、Rosetta三种图形模式各通过11�
 
 ## 可复查记录
 
-- [共享组件和协议核对](../../reference/game-kit/docs/controller-client-status/component/)；[Mac 只读诊断预检](../../reference/game-kit/docs/controller-client-status/mac-diagnostics/)。
-- [9 款 GameKit 布局](../../reference/game-kit/docs/controller-client-status/gamekit/README.md)：18/18，Mac 展示 2/2，原输入回归 16/16。
+- [共享组件和协议核对](../../game-kit/docs/controller-client-status/component/)；[Mac 只读诊断预检](../../game-kit/docs/controller-client-status/mac-diagnostics/)。
+- [9 款 GameKit 布局](../../game-kit/docs/controller-client-status/gamekit/README.md)：18/18，Mac 展示 2/2，原输入回归 16/16。
 - [7 款街机布局](arcade-ui/README.md)：最终 14/14，生产资产与最终报告哈希一致。
-- [4 款 3D 游戏布局](../../reference/game-kit/docs/controller-client-status/worlds/README.md)：当前8/8场、112项检查，另有Cozy两尺寸16个焦点/滚动状态，修正前记录保留。
+- [4 款 3D 游戏布局](../../game-kit/docs/controller-client-status/worlds/README.md)：当前8/8场、112项检查，另有Cozy两尺寸16个焦点/滚动状态，修正前记录保留。
 - [Android实际安装包与画面](acceptance-set.json)：110项、667条ACK，原始失败和被拒预览完整保留；部分非主截图仅作为卡片证据，限制见原图复核记录。
 - [原 SDK 和 Observer 预检](qa-tools/README.md)：真实 TCP、断线、重连及心跳边界；Android 只读 Observer 编译通过。
 - [实际来源范围](source-scope.json)：19款Android、Cozy布局修正及Mac测试夹具来源分别绑定，原APK/失败记录保留。
-- [签名与交付流程](../../tools/README-controller-status-release.md)；[任务记录](../../history/2026-11-16-001.md)。
+- [签名与交付流程](../../../tools/README-controller-status-release.md)；[任务记录](../../../history/2026-11-16-001.md)。

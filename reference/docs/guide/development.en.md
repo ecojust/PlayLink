@@ -1,40 +1,40 @@
 # pureTV developer guide
 
-[简体中文](development.md) · **English** · [User guide](README.en.md) · [Home](../../README.en.md)
+[简体中文](development.md) · **English** · [User guide](README.en.md) · [Home](../../../README.en.md)
 
 ## Repository map
 
 | Directory | What you’ll find there |
 | --- | --- |
-| [desktop/](../../desktop/README.md) | The desktop TV manager, including its interface, ADB operations and Tauri host. |
-| [resource/](../../resource/README.md) | Source, APKs and manifests for published TV launchers and applications. |
-| [reference/joystick-games/](../../reference/joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
-| [puretv-joystick/](../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
-| [reference/](../../reference/README.md) | The [Game Kit host](../../reference/game-kit/README.md), launcher development guide, historical hosted-games app and [third-party APK archive](../../reference/fork/). |
-| [tools/](../../tools/) | Scripts for catalog maintenance, verification and releases. Third-party APK import and verification tools are in [tools/tvapp/](../../tools/tvapp/). |
+| [desktop/](../../../desktop/README.md) | The desktop TV manager, including its interface, ADB operations and Tauri host. |
+| [resource/](../../../resource/README.md) | Source, APKs and manifests for published TV launchers and applications. |
+| [reference/joystick-games/](../../joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
+| [puretv-joystick/](../../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
+| [reference/](../../README.md) | The [Game Kit host](../../game-kit/README.md), launcher development guide, historical hosted-games app and [third-party APK archive](../../fork/). |
+| [tools/](../../../tools/) | Scripts for catalog maintenance, verification and releases. Third-party APK import and verification tools are in [tools/tvapp/](../../../tools/tvapp/). |
 
-For changes and test results across versions 0.5.0–0.5.2 of the nine Android TV games, see the [game release notes (Chinese)](../game-releases/README.md). For a record of other changes by task, see the [work log index (Chinese)](../../history/INDEX.md).
+For changes and test results across versions 0.5.0–0.5.2 of the nine Android TV games, see the [game release notes (Chinese)](../game-releases/README.md). For a record of other changes by task, see the [work log index (Chinese)](../../../history/INDEX.md).
 
 ## Build and test
 
 | Component | Starting point |
 | --- | --- |
-| Desktop manager | Build the interface in `desktop/`, run the Rust core and Tauri host tests, and run the UI tests. [Build commands and platforms (Chinese)](../../desktop/README.md#开发与验证) |
-| TV launchers and apps | The Android Gradle projects use Android SDK Platform 35 and Build Tools 34.0.0. For example, from `resource/launcher/puretv/`, run `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`. [Development and verification (Chinese)](../../reference/README-development.md#开发与验证) |
-| Game Kit games | Keep gameplay and offline assets in the game's directory and reuse Game Kit's Android host. [Toolchain, build, signing and checks](../../reference/game-kit/BUILD.md) |
-| Published resources | Each first-party software directory holds its APK, preview, licenses and SHA256 checksums. Each TV app's 64×64 `logo.svg` supplies its icon for the layout editor. Update the manifests and indexes when adding a resource or version. [App resource convention (Chinese)](../../reference/README-development.md#应用资源与-logosvg-约定) · [Maintenance commands](../resource-maintenance.md) |
+| Desktop manager | Build the interface in `desktop/`, run the Rust core and Tauri host tests, and run the UI tests. [Build commands and platforms (Chinese)](../../../desktop/README.md#开发与验证) |
+| TV launchers and apps | The Android Gradle projects use Android SDK Platform 35 and Build Tools 34.0.0. For example, from `resource/launcher/puretv/`, run `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`. [Development and verification (Chinese)](../../README-development.md#开发与验证) |
+| Game Kit games | Keep gameplay and offline assets in the game's directory and reuse Game Kit's Android host. [Toolchain, build, signing and checks](../../game-kit/BUILD.md) |
+| Published resources | Each first-party software directory holds its APK, preview, licenses and SHA256 checksums. Each TV app's 64×64 `logo.svg` supplies its icon for the layout editor. Update the manifests and indexes when adding a resource or version. [App resource convention (Chinese)](../../README-development.md#应用资源与-logosvg-约定) · [Maintenance commands](../resource-maintenance.md) |
 
 ## MCP and agents
 
 Open **Device connection → MCP · Agent debugging** in the manager. Copy the complete JSON shown in the window into the agent client's MCP configuration, reconnect the `puretv` service and keep the window open. The configuration uses stdio. Its `command` points to the actual manager executable on that computer and the `--mcp` argument identifies the local session file. Copy the configuration again after moving the app, and reconnect after restarting the manager.
 
-The agent and interface share the current device, Android user, ADB configuration, operation lock and log. Use the Local games tab to copy the same configuration, register your own web game and test its controller input. The device tools cover system information, connections, app management, APK installation, launcher switching and layout, market browsing and installation, backgrounds, ADB setup, language and themes, cancellation and logs. Use `get_state` to inspect the state of the open window. [MCP setup, tool parameters and examples (Chinese)](../../desktop/docs/mcp.md)
+The agent and interface share the current device, Android user, ADB configuration, operation lock and log. Use the Local games tab to copy the same configuration, register your own web game and test its controller input. The device tools cover system information, connections, app management, APK installation, launcher switching and layout, market browsing and installation, backgrounds, ADB setup, language and themes, cancellation and logs. Use `get_state` to inspect the state of the open window. [MCP setup, tool parameters and examples (Chinese)](../../../desktop/docs/mcp.md)
 
 ## Custom launcher layouts
 
-The TV launcher and the manager's visual editor use the same `layout.json`. The version 5 users/system interface describes independent layouts, backgrounds and navigation for Home and Apps. User app tiles are editable. System components are read-only. Before writing, the manager checks installed user apps, icons, bounds and the system list. It reads the saved layout back from the TV after applying it. [Layout editor and compatibility (Chinese)](../../desktop/docs/launcher-layout.md)
+The TV launcher and the manager's visual editor use the same `layout.json`. The version 5 users/system interface describes independent layouts, backgrounds and navigation for Home and Apps. User app tiles are editable. System components are read-only. Before writing, the manager checks installed user apps, icons, bounds and the system list. It reads the saved layout back from the TV after applying it. [Layout editor and compatibility (Chinese)](../../../desktop/docs/launcher-layout.md)
 
-A third-party launcher can include a default layout and Home background in `assets/layout.json`. To enable live editing, implement the Android ContentProvider with the authority `<packageName>.layout`. The manager calls `status` over ADB and shows **Adjust layout** when the active launcher's response passes protocol validation. The `apply` method accepts a Base64-encoded layout. The `reset` method restores the default. The MCP tools `get_launcher_layout` and `apply_launcher_layout` use the same protocol and read-only protections. [Fields, ContentProvider examples and rendered layouts (Chinese)](../../reference/README-development.md#layoutjson-协议规范与画面对照)
+A third-party launcher can include a default layout and Home background in `assets/layout.json`. To enable live editing, implement the Android ContentProvider with the authority `<packageName>.layout`. The manager calls `status` over ADB and shows **Adjust layout** when the active launcher's response passes protocol validation. The `apply` method accepts a Base64-encoded layout. The `reset` method restores the default. The MCP tools `get_launcher_layout` and `apply_launcher_layout` use the same protocol and read-only protections. [Fields, ContentProvider examples and rendered layouts (Chinese)](../../README-development.md#layoutjson-协议规范与画面对照)
 
 <a id="controller-protocol"></a>
 
@@ -42,7 +42,7 @@ A third-party launcher can include a default layout and Home background in `asse
 
 For every new game, verify keyboard and Wi-Fi controller play on PC, phone pairing and Wi-Fi controller play on Android TV, and a stable playfield as players join, disconnect or return. [Game input, connection display and acceptance checklist (Chinese)](game-controls.md)
 
-The game acts as the TCP server. The ESP32 controller initiates the connection. An Android game can reuse the Game Kit host's listener, service advertisement and input forwarding. An independent host implements the same discovery and input interfaces. [Game Kit controller support (Chinese)](../../reference/game-kit/README.md#puretv-wi-fi-实体手柄)
+The game acts as the TCP server. The ESP32 controller initiates the connection. An Android game can reuse the Game Kit host's listener, service advertisement and input forwarding. An independent host implements the same discovery and input interfaces. [Game Kit controller support (Chinese)](../../game-kit/README.md#puretv-wi-fi-实体手柄)
 
 ### Service advertisement and discovery
 
@@ -71,11 +71,11 @@ The nine case-sensitive `key` values are `UP`, `DOWN`, `LEFT`, `RIGHT`, `START`,
 | `long_release` | `false` | End a long press. |
 | `sync` | Current state | Restore the held state without firing a one-shot action. |
 
-`duration_ms` gives the elapsed hold time in milliseconds. It is 0 for `down` and `sync`. Clear the pressed keys for the disconnected connection. On reconnect, use the new `sync` messages. The side indicator pairs the actual client ID with its player seat and updates on disconnect. The current firmware and Python SDK do not transmit RSSI. [Field definitions and reference implementation](../../puretv-joystick/README.md)
+`duration_ms` gives the elapsed hold time in milliseconds. It is 0 for `down` and `sync`. Clear the pressed keys for the disconnected connection. On reconnect, use the new `sync` messages. The side indicator pairs the actual client ID with its player seat and updates on disconnect. The current firmware and Python SDK do not transmit RSSI. [Field definitions and reference implementation](../../../puretv-joystick/README.md)
 
 ### Test a game client
 
-Start the game. From `puretv-joystick/` on the computer, run the command below with the game host's actual IP and listening port. Open the virtual controller and select **Connect to game** (连接游戏). Check all nine keys, long presses, matching ACK sequences and reconnection. To inspect what a controller sends, run the reference server separately and open its monitor page. [Virtual controller, monitor and SDK instructions (Chinese)](../../puretv-joystick/README.md)
+Start the game. From `puretv-joystick/` on the computer, run the command below with the game host's actual IP and listening port. Open the virtual controller and select **Connect to game** (连接游戏). Check all nine keys, long presses, matching ACK sequences and reconnection. To inspect what a controller sends, run the reference server separately and open its monitor page. [Virtual controller, monitor and SDK instructions (Chinese)](../../../puretv-joystick/README.md)
 
 ```sh
 python3 bridge.py 192.168.1.100 --port 63485

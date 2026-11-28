@@ -1,14 +1,17 @@
 from pathlib import Path
 import json,hashlib,datetime
-root=Path(__file__).resolve().parents[2];out=root/'docs/racing-nine';groups=['existing','rally','driving','karts','arcade'];rows=[];sources={}
+out = Path(__file__).resolve().parent
+# The frozen review rows store paths relative to the directory containing docs/.
+review_base = out.parents[1]
+groups=['existing','rally','driving','karts','arcade'];rows=[];sources={}
 for group in groups:
- path=out/'reviews'/group/'comparison.json';data=path.read_bytes();sources[path.relative_to(root).as_posix()]=hashlib.sha256(data).hexdigest();d=json.loads(data);games=d if isinstance(d,list) else d['games']
+ path=out/'reviews'/group/'comparison.json';data=path.read_bytes();sources[path.relative_to(review_base).as_posix()]=hashlib.sha256(data).hexdigest();d=json.loads(data);games=d if isinstance(d,list) else d['games']
  for game in games:
-  row=dict(game);row['reviewGroup']=group;row['reviewFile']=path.relative_to(root).as_posix();row['portSlug']={'night':'night-racer','backroad':'backroad-rally','lasttrack':'last-track'}.get(game['slug'],game['slug']);row['selected']=False
+  row=dict(game);row['reviewGroup']=group;row['reviewFile']=path.relative_to(review_base).as_posix();row['portSlug']={'night':'night-racer','backroad':'backroad-rally','lasttrack':'last-track'}.get(game['slug'],game['slug']);row['selected']=False
   if row['totalScore'] is not None:assert row['totalScore']==row['graphicsScore']+row['gameplayScore']
-  for name in row.get('reviewEvidencePaths',[]):assert (root/name).is_file(),name
+  for name in row.get('reviewEvidencePaths',[]):assert (review_base/name).is_file(),name
   image=row.get('bestGameplayImage') or row.get('bestObservedImage')
-  if image:row['comparisonImage']=image;row['comparisonImageSha256']=hashlib.sha256((root/image).read_bytes()).hexdigest()
+  if image:row['comparisonImage']=image;row['comparisonImageSha256']=hashlib.sha256((review_base/image).read_bytes()).hexdigest()
   rows.append(row)
 assert len(rows)==31 and len({r['slug']for r in rows})==31
 rows.sort(key=lambda r:(-(r['totalScore'] if r['totalScore'] is not None else -1),-(r['graphicsScore'] or 0),r['slug']))
@@ -31,6 +34,6 @@ lines+=['</table>','','## 全部候选','','| 排名 | 游戏 | 画面 | 玩法 
 for r in rows:
  label='入选' if r['selected'] else ('未评分；仅模糊菜单背景，原观察失败保留' if r['totalScore'] is None else '暂估；菜单场景＋源码，未驾驶' if r['slug']=='poly-gt' else '候选')
  lines.append(f"| {r['rank'] or '—'} | [{r['title']}]({r['reviewFile'].removeprefix('docs/racing-nine/')}) | {r['graphicsScore'] if r['graphicsScore'] is not None else '—'} | {r['gameplayScore'] if r['gameplayScore'] is not None else '—'} | {r['totalScore'] if r['totalScore'] is not None else '—'} | {label} |")
-lines+=['','画面考察场景与美术15、车辆10、光照特效10、可读性10、动态表现5；玩法考察驾驶15、竞赛反馈10、赛道模式10、成长重玩10、完整比赛流程5。软件 GPU 的慢速和排队时间不计为游戏画面质量，也不冒称电视帧率。','', '同分时优先画面分。Kart Royale 与 Poly GT 同为79分；前者画面44分且有清晰的固定赛中原图，后者39分仅为菜单场景暂估，因此选择 Kart Royale。F1未评分是证据不足，不能解读为低质量。','', '多款尚未完成整场比赛：玩法内容由固定源码核实，作者图片、线上版本和固定源码的差异均在原分组报告中保留。许可、外部服务、音频支持与资源体积另列，不暗中折算成画面分。','', '完整字段、证据类型、局限与图片哈希见 [comparison.json](comparison.json)，固定来源见 [候选清单](candidate-catalog.json)，root逐图复核见 [画面复核](root-visual-crosscheck.json)。原93款批量适配仍暂停；新增79项参考不会自动加入这9款任务。工作记录见 [2026-11-19-002](../../history/2026-11-19-002.md)。','']
+lines+=['','画面考察场景与美术15、车辆10、光照特效10、可读性10、动态表现5；玩法考察驾驶15、竞赛反馈10、赛道模式10、成长重玩10、完整比赛流程5。软件 GPU 的慢速和排队时间不计为游戏画面质量，也不冒称电视帧率。','', '同分时优先画面分。Kart Royale 与 Poly GT 同为79分；前者画面44分且有清晰的固定赛中原图，后者39分仅为菜单场景暂估，因此选择 Kart Royale。F1未评分是证据不足，不能解读为低质量。','', '多款尚未完成整场比赛：玩法内容由固定源码核实，作者图片、线上版本和固定源码的差异均在原分组报告中保留。许可、外部服务、音频支持与资源体积另列，不暗中折算成画面分。','', '完整字段、证据类型、局限与图片哈希见 [comparison.json](comparison.json)，固定来源见 [候选清单](candidate-catalog.json)，root逐图复核见 [画面复核](root-visual-crosscheck.json)。原93款批量适配仍暂停；新增79项参考不会自动加入这9款任务。工作记录见 [2026-11-19-002](../../../history/2026-11-19-002.md)。','']
 (out/'README.md').write_text('\n'.join(lines))
 print('Selected', [r['portSlug']for r in rows[:9]])

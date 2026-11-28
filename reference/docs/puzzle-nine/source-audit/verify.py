@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 BASE = "ec5161417eaaf4b6be0585d04da60e59fb8d060f"
 BUMBLE = "84eedab7caf4e7feb2d4292e64bf4468e8f6c6b0"
 STARBASE = "a370be712a803cb65d6b9077399c9ae718bb0b6b"
@@ -77,7 +77,7 @@ class FrozenGame:
 
     def read(self, path):
         object_id = self.files[path]
-        current = ROOT / self.prefix / path
+        current = ROOT / "reference" / self.prefix / path
         if current.is_file():
             data = current.read_bytes()
             if blob(data) == object_id:
@@ -189,7 +189,7 @@ def check_readme(source):
 
 
 def check_browser(source):
-    folder = ROOT / "docs/puzzle-nine/browser" / source.slug
+    folder = ROOT / "reference/docs/puzzle-nine/browser" / source.slug
     recorded = json.loads((folder / "browser.json").read_bytes())
     exact_dist = {p.removeprefix("dist/"): digest(source.read(p)) for p in source.files if p.startswith("dist/")}
     require(recorded["dist"] == exact_dist, f"SDK run did not use the frozen {source.slug} dist")

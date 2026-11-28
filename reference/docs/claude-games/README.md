@@ -14,7 +14,7 @@ Gabriel同一绘画入口中的8种玩法、Treant的相近棋类变体、ROMANC
 
 优先选择具有明确操作、规则、反馈、计分／胜负／进度，以及可运行入口的项目；同时查看玩法差异、源码结构、项目维护情况和公开演示。星标用于辅助了解关注度，低星但规则完整的作品也可能收录。清单以参考条目计数：同仓库中有独立源码入口的不同游戏可分别列出；Ink Arcade 的 Ink Rail 与 Ink Dash 共用一条项目入口，合并计一项。同一游戏的重命名、镜像或多个版本不重复计数。
 
-这是一份源码与资料初筛清单。演示链接的 HTTP 检查只说明检查时能够取得页面，不代表完成了游戏试玩，更不代表已适配 Android TV、macOS 或 pureTV 手柄。部分作者公开截图经过目视检查，仍与本轮实玩区分；Gale Kart的AI宣传插画明确不作为实机画面证据。已交付的独立手柄游戏见[手柄游戏目录](../../reference/joystick-games/README.md)。
+这是一份源码与资料初筛清单。演示链接的 HTTP 检查只说明检查时能够取得页面，不代表完成了游戏试玩，更不代表已适配 Android TV、macOS 或 pureTV 手柄。部分作者公开截图经过目视检查，仍与本轮实玩区分；Gale Kart的AI宣传插画明确不作为实机画面证据。已交付的独立手柄游戏见[手柄游戏目录](../../joystick-games/README.md)。
 
 ## 可核查数据
 
@@ -39,8 +39,8 @@ Gabriel同一绘画入口中的8种玩法、Treant的相近棋类变体、ROMANC
 新增条目时更新 [catalog.json](catalog.json)，从仓库根目录执行以下命令生成并核对两份文档。
 
 ```sh
-python3 docs/claude-games/render-catalog.py
-python3 docs/claude-games/render-catalog.py --check
+python3 reference/docs/claude-games/render-catalog.py
+python3 reference/docs/claude-games/render-catalog.py --check
 ```
 
-2026-11-19 的 380 项快照还可运行 `python3 docs/claude-games/expansion-2026-11-19/verify-catalog.py`，核对原 301 项和新增 79 项的来源。重新核对仓库是否迁移、源码是否仍完整，以及运行时是否需要服务器、AI API、WebGPU 或外部 CDN；不要把搜索摘要和聚合站评分直接写成已验证的玩法结论。参考清单不改变 pureTV 已发布游戏数量、商城目录或安装包。
+2026-11-19 的 380 项快照还可运行 `python3 reference/docs/claude-games/expansion-2026-11-19/verify-catalog.py`，核对原 301 项和新增 79 项的来源。重新核对仓库是否迁移、源码是否仍完整，以及运行时是否需要服务器、AI API、WebGPU 或外部 CDN；不要把搜索摘要和聚合站评分直接写成已验证的玩法结论。参考清单不改变 pureTV 已发布游戏数量、商城目录或安装包。

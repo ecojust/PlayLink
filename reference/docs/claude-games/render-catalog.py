@@ -38,7 +38,7 @@ def render(data):
              '优先看看 **Voxel Musou（体素无双）、Inkline Town、Fall Line、Hollow Crown、Demolition Derby、Spirit Call、Solder & Rain、Rainglass**：分别是三国无双、城市经营、开放雪山滑雪、像素 RPG、碰撞赛车、元素小队动作、电子维修和雨窗休闲。', '',
              '按玩法完整度、实际源码、可运行入口和画面资料初筛，核对作者制作说明或确实修改游戏源码的 Claude 署名提交。Claude 参与不表示全部代码、美术和音乐均由它独立生成。**尚未逐款完整试玩；HTTP 可达不等于游戏运行通过。⭐ 是各条目检查时的仓库星标，新增项检查于 2026-11-19，原301项保留2026-11-17快照。**', '',
              '镜像、迁址、重命名和同一游戏的多个版本不重复计数；合集中的独立玩法可分列，相近模式按一项合并。许可证和运行条件分别标明，清单包含网页、原生引擎与特殊宿主项目，不代表均能直接安装到电视。核查与筛选记录见[来源说明](README.md)。', '',
-             '九款赛车选自本次扩充前已登记的 **31 个候选**，见[赛车对比与三平台适配记录](../racing-nine/README.md)。原93项已完成[逐项评估](tv-assessment.md)，其余批量适配按用户要求暂停；新增参考不会自动加入适配任务。已交付安装包见[手柄游戏目录](../../reference/joystick-games/README.md)，参考条目数不等于已发布游戏数。', '']
+             '九款赛车选自本次扩充前已登记的 **31 个候选**，见[赛车对比与三平台适配记录](../racing-nine/README.md)。原93项已完成[逐项评估](tv-assessment.md)，其余批量适配按用户要求暂停；新增参考不会自动加入适配任务。已交付安装包见[手柄游戏目录](../../joystick-games/README.md)，参考条目数不等于已发布游戏数。', '']
     for category, count in data['categoryCounts'].items():
         lines += [f'<a id="{GENRES[category][0]}"></a>', '', '<details open>' if category == '竞速与体育' else '<details>',
                   f'<summary><strong>{category}（{count}）</strong></summary>', '',
@@ -70,7 +70,7 @@ def render(data):
         '', '## Sources and scope', '',
         'The November 19, 2026 expansion added 79 references, including Voxel Musou, Inkline Town, Fall Line, Hollow Crown, Demolition Derby, Spirit Call, Solder & Rain and Rainglass. Repository stars are dated snapshots from November 17 for the preceding 301 entries and November 19 for the expansion.', '',
         'The selection draws on original code, author statements or Claude-signed commits that changed game code, and available visual material. Demo availability was checked separately from playtesting, TV compatibility and redistribution rights. [Source and review records](README.md) · [Machine-readable catalog](catalog.json)', '',
-        'The [nine-racer project](../racing-nine/README.md) selected games from 31 candidates. The remaining bulk ports from the original 93-entry [assessment](tv-assessment.md) are paused. Downloadable adaptations are listed in the [controller game directory](../../reference/joystick-games/README.md).',
+        'The [nine-racer project](../racing-nine/README.md) selected games from 31 candidates. The remaining bulk ports from the original 93-entry [assessment](tv-assessment.md) are paused. Downloadable adaptations are listed in the [controller game directory](../../joystick-games/README.md).',
     ]
     return {'catalog.md': '\n'.join(lines) + '\n', 'catalog.en.md': '\n'.join(english) + '\n'}
 

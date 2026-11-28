@@ -7,9 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-catalog_path = ROOT / 'docs/claude-games/catalog.json'
+catalog_path = HERE.parent / 'catalog.json'
 data = json.loads(catalog_path.read_text())
 inputs = [HERE / (name + '-research.json') for name in ('root', 'karts', 'strategy', 'arcade')]
 new = [game for path in inputs for game in json.loads(path.read_text())['games']]
@@ -39,7 +38,7 @@ data['expansion'] = {'checkedAt': '2026-11-19', 'previousCount': 301, 'addedCoun
                      'researchDirectory': 'expansion-2026-11-19/'}
 
 receipt = json.loads((HERE / 'assembly-inputs.json').read_text())
-assert receipt['inputs'] == {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
+assert receipt['inputs'] == {str(p.relative_to(HERE.parents[2])): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
 assert receipt['categoryCounts'] == data['categoryCounts'] and receipt['count'] == len(games)
 reconstructed = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
 if catalog_path.read_text() != reconstructed:

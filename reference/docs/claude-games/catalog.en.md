@@ -19,4 +19,4 @@ The November 19, 2026 expansion added 79 references, including Voxel Musou, Inkl
 
 The selection draws on original code, author statements or Claude-signed commits that changed game code, and available visual material. Demo availability was checked separately from playtesting, TV compatibility and redistribution rights. [Source and review records](README.md) · [Machine-readable catalog](catalog.json)
 
-The [nine-racer project](../racing-nine/README.md) selected games from 31 candidates. The remaining bulk ports from the original 93-entry [assessment](tv-assessment.md) are paused. Downloadable adaptations are listed in the [controller game directory](../../reference/joystick-games/README.md).
+The [nine-racer project](../racing-nine/README.md) selected games from 31 candidates. The remaining bulk ports from the original 93-entry [assessment](tv-assessment.md) are paused. Downloadable adaptations are listed in the [controller game directory](../../joystick-games/README.md).

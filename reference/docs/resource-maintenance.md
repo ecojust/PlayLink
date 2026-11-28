@@ -1,22 +1,24 @@
 # 维护 APK 资源
 
-电脑管理器与公共资源入口位于根目录，第三方小体积 APK 独立收录于 [reference/fork/](../reference/fork/README.md)，维护方式见其 [MAINTENANCE.md](../reference/fork/MAINTENANCE.md)。下列 resource 约定用于原有启动器与应用目录；fork 不计入自研资源目录或自动上架商城。
+电脑管理器与公共资源入口位于根目录，第三方小体积 APK 独立收录于 [reference/fork/](../fork/README.md)，维护方式见其 [MAINTENANCE.md](../fork/MAINTENANCE.md)。下列 resource 约定用于原有启动器与应用目录；fork 不计入自研资源目录或自动上架商城。
 
-Android 启动器位于 `resource/launcher/<ID>/`，影音和工具应用位于 `resource/apps/<ID>/`，游戏位于 `reference/joystick-games/<ID>/`。各目录直接存放对应 APK。每个软件目录必须有实际 APK、resource.json、README、LICENSE 和 SHA256SUMS.txt。源码可直接放在目录中，也可附对应源码归档；封面使用 thumb.png。
+Android 启动器位于 `resource/launcher/<ID>/`，影音和其他电视应用位于 `resource/apps/<ID>/`。发布的软件目录存放实际 APK、`resource.json`、README、LICENSE、`SHA256SUMS.txt` 和封面 `thumb.png`。源码可直接放在目录中，也可附对应版本的源码归档。
 
-新应用还必须随 APK 提供同目录的 `logo.svg`：`width="64"`、`height="64"`、`viewBox="0 0 64 64"`，UTF-8 文件不超过 8192 字节，遵循 layout.json 的静态 SVG 子集。README 链接图标，SHA256SUMS.txt 记录其校验值；第三方图标保留来源及许可说明。完整要求、市场多版本目录示例及缓存到布局 `icon` 的流程见 [应用资源与 logo.svg 约定](../reference/README-development.md#应用资源与-logosvg-约定)。历史商店资源没有图标时仍可下载安装。
+游戏工程和已有的发行包按游戏保存在 `reference/joystick-games/<ID>/`。电脑管理器从独立的「游戏」栏目加载网页游戏。用户选择「部署到电视」时，管理器在本机准备对应的电视 APK，再通过 ADB 安装。支持离线部署的游戏首次需要取得网页资源，后续可在没有互联网的局域网中部署。《Kart Rush》和《CF 运输船》在部署电视时单独下载已有的正式 APK。[从网页游戏准备电视 APK](guide/README.md#从网页游戏准备电视-apk)
+
+新应用还必须随 APK 提供同目录的 `logo.svg`：`width="64"`、`height="64"`、`viewBox="0 0 64 64"`，UTF-8 文件不超过 8192 字节，遵循 layout.json 的静态 SVG 子集。README 链接图标，SHA256SUMS.txt 记录其校验值；第三方图标保留来源及许可说明。完整要求、市场多版本目录示例及缓存到布局 `icon` 的流程见 [应用资源与 logo.svg 约定](../README-development.md#应用资源与-logosvg-约定)。历史商店资源没有图标时仍可下载安装。
 
 市场按 APK 同目录的固定名称 `logo.svg` 发现图标，不读取 resource.json 中的图标 URL。同目录的多个 APK 共用图标；需要区分版本时，在市场仓库中将各版本 APK 与图标放入独立版本目录。管理器会保存下载时的图标，在新增应用块或明确切换 action 时填入 SVG，已有布局的自定义图标不会因刷新列表而改变。
 
-Gitee 市场仓库的影音资源放在 `apps/media/<软件>/`，游戏放在 `apps/game/<软件>/`，启动器放在 `launcher/<软件>/`。管理器按目录分类，并依次显示「启动器」「影音」「游戏」三个 tab，无需修改客户端中的软件名单；旧版未分目录的 `apps/<软件>/` 兼容显示于影音。本源码仓库的 `resource/apps/` 目录结构保持不变。
+线上应用目录使用 `apps.b14f.com/launcher/` 和 `apps.b14f.com/media/`。前者收录启动器，后者收录影音和其他电视应用。当前源码版的电视商城和电脑管理器「电视应用」按这两类显示。网页游戏使用管理器里的游戏库和本地游戏入口。[电视商城目录和下载说明](../../resource/apps/putrtv-store/README.md#目录下载与检查)
 
-Gitee 市场的每款软件可在 APK 同目录提供 `manifest.json`，管理器将 `provider` 原文显示在卡片应用名右侧，不额外显示“作者”标签；同目录多个 APK 共用该作者，不从软件名或仓库拥有者推测。示例：
+线上应用可在 APK 同目录提供 `manifest.json`，管理器在卡片上展示 `provider`。同目录多个 APK 共用该作者。示例文件如下。
 
 ```json
 {"provider": "桔子桑"}
 ```
 
-作者信息只用于显示，不替代 APK 的版本、大小或内容校验。读取固定目录提交中的文件，刷新市场后更新；缺少 manifest、provider 为空或无法读取时显示「未提供」，不影响正常浏览和下载。
+管理器刷新目录时读取作者信息。缺少 manifest 或 provider 为空时，卡片显示「未提供」。
 
 第三方 APK 保留上游原始二进制、证书与许可证。自研应用使用固定的 pureTV 发布证书，旧证书安装包不能直接覆盖安装，更新前按各目录说明处理。密钥与密码不能进入 Git、源码归档或 Release。
 
@@ -26,13 +28,13 @@ python tools/update-resource-index.py
 python tools/update-tv-store-catalog.py --build-tools "$ANDROID_HOME/build-tools/34.0.0"
 ```
 
-[完整资源目录](../resource/README.md)中的启动器、影音应用和工具各组按制作顺序倒序展示。`tools/resource-order.json` 按**从早到晚**记录每组资源目录；新增资源时追加到所属数组末尾，版本更新、重新截图或目录文件修改不调整位置。索引生成器逆序展示，并检查重复、缺失和分类错误，不使用文件修改时间或最近发布版本排序。
+[完整资源目录](../../resource/README.md)中的启动器、影音应用和工具各组按制作顺序倒序展示。`tools/resource-order.json` 按**从早到晚**记录每组资源目录；新增资源时追加到所属数组末尾，版本更新、重新截图或目录文件修改不调整位置。索引生成器逆序展示，并检查重复、缺失和分类错误，不使用文件修改时间或最近发布版本排序。
 
-现有顺序依据首次新增资源的 Git 历史（目录搬迁前的条目继续追溯原路径）。`game` 组供首页独立游戏专栏使用，记录相对于仓库根目录的 `reference/joystick-games/<ID>` 路径。影音从早到晚为 ShortVideo TV、WebTV、HIFINi TV、CCTV Live。同一提交批量新增、无法证明独立制作先后的条目按目录名固定登记，不把这些条目之间的位置视为精确的时间先后。新资源尚未提交时也须先登记，因此浅克隆或源码归档中重新生成索引会得到相同顺序。
+现有顺序依据首次新增资源的 Git 历史（目录搬迁前的条目继续追溯原路径）。`game` 组供首页独立游戏专栏使用，记录相对于仓库根目录的 `reference/joystick-games/<ID>` 路径。同一提交批量新增、无法证明独立制作先后的条目按目录名固定登记，不把这些条目之间的位置视为精确的时间先后。新资源尚未提交时也须先登记，因此浅克隆或源码归档中重新生成索引会得到相同顺序。
 
-中英文首页将管理工具和应用工具合并展示，接着列出启动器和影音应用。所有卡片每行四格。分隔线后的游戏专栏按玩法分组，每款游戏只占一张卡，Android TV、macOS 和 Windows x64 的可用下载放在同一张卡上。[首页游戏专栏](../README.md#games)
+中英文首页将管理工具和应用工具合并展示，接着列出启动器和影音应用。所有卡片每行四格。分隔线后的游戏专栏按玩法分组，每款游戏只占一张卡，Android TV、macOS 和 Windows x64 的可用下载放在同一张卡上。[首页游戏专栏](../../README.md#games)
 
-新增游戏、调整分类或更新下载入口时，修改两种语言共用的游戏清单，再运行 `python tools/update-resource-index.py`。核对两份首页的分类、游戏数量和平台链接是否一致。引用游戏专栏时使用固定锚点 `#games`。[首页游戏清单](../tools/readme-app-games.json)
+新增游戏、调整分类或更新下载入口时，修改两种语言共用的游戏清单，再运行 `python tools/update-resource-index.py`。核对两份首页的分类、游戏数量和平台链接是否一致。引用游戏专栏时使用固定锚点 `#games`。[首页游戏清单](../../tools/readme-app-games.json)
 
 ## 更新 Android APK
 
@@ -63,6 +65,6 @@ python tools/prepare-launcher-resource.py \
 
 ## 电视商城目录
 
-putrtv商城使用本仓库的 `resource/tv-store-catalog.json`，按真实包名、versionCode、最低系统和证书判断更新。它与电脑管理器的 Gitee 上架目录分别发布。新增或更新 APK 时，在严格资源校验通过后重新生成电视目录；具体命令见商城构建说明。目录和 APK 必须在同一个提交中可读取，不能只修改显示版本而没有对应安装包。
+电视商城刷新线上启动器与影音应用目录，离线时可使用上次成功获取的目录或随应用提供的快照。仓库中的 `resource/tv-store-catalog.json` 与 `resource/tv-store-catalog-v2.json` 为兼容客户端提供已发布电视应用的包名、versionCode、最低系统、证书及 APK 路径。新增或更新 APK 时，在严格资源校验通过后重新生成兼容目录，确保目录和安装包可从同一提交读取。[电视商城构建与快照](../../resource/apps/putrtv-store/docs/BUILD.md)
 
-工具应用在 `tools/resource-order.json` 的 `tools` 数组登记，仍按创建顺序倒序展示。商城和完整资源目录均包含所有已登记的游戏。
+工具应用在 `tools/resource-order.json` 的 `tools` 数组登记，按创建顺序倒序展示。游戏的首页清单、网页资源与电视部署入口由独立游戏库维护。[游戏使用指南](guide/README.md#安装游戏与连接手柄)

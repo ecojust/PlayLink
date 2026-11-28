@@ -11,6 +11,6 @@
 在包含上述生产提交与本批文档的仓库检出中，从根目录使用 Python 3.9 或更新版本运行以下命令。脚本使用本地 Git 对象，以及 GitHub 公开的固定提交、原始文件与云测归档。它逐一核对冻结分发文件、三次导出的手柄记录、图像和上游来源。游戏说明中的本地链接按当时的文档版本复核，安装包下载另有独立核验。
 
 ```sh
-python3 docs/puzzle-nine/source-audit/verify.py --output /tmp/puretv-puzzle-source-audit.json
-git diff --no-index docs/puzzle-nine/source-audit/report.json /tmp/puretv-puzzle-source-audit.json
+python3 reference/docs/puzzle-nine/source-audit/verify.py --output /tmp/puretv-puzzle-source-audit.json
+git diff --no-index reference/docs/puzzle-nine/source-audit/report.json /tmp/puretv-puzzle-source-audit.json
 ```

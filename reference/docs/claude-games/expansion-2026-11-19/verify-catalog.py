@@ -8,11 +8,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
 BASE = 'dbb84be8f6a981606ec9f2c7436d43c9486fb9ea'
 old = json.loads(subprocess.check_output(['git', 'show', BASE + ':docs/claude-games/catalog.json'], cwd=ROOT))
-current = json.loads((ROOT / 'docs/claude-games/catalog.json').read_text())
+current = json.loads((HERE.parent / 'catalog.json').read_text())
 games = current['games']
 assert current['count'] == len(games) == 380
 assert current['repositoryCount'] == len({g['repository'].lower() for g in games}) == 236
@@ -32,7 +32,7 @@ assembly = json.loads((HERE / 'assembly-inputs.json').read_text())
 citation = json.loads((HERE / 'independent-final79.json').read_text())
 assert citation['count'] == citation['passed'] == 79
 for name, digest in assembly['inputs'].items():
-    assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+    assert hashlib.sha256((ROOT / 'reference' / name).read_bytes()).hexdigest() == digest
     assert citation['inputs'][name] == digest, 'Final citations must bind the same research input'
 added = set(mapped) - {g['id'] for g in old['games']}
 assert len(added) == 79 and added == {r['id'] for r in citation['results']}
@@ -44,7 +44,7 @@ for result in citation['results']:
 directory = HERE.parent
 for name in ['porting-baseline-93.json', 'tv-assessment.json', 'tv-assessment.md']:
     path = directory / name
-    assert path.read_bytes() == subprocess.check_output(['git', 'show', BASE + ':' + str(path.relative_to(ROOT))], cwd=ROOT)
+    assert path.read_bytes() == subprocess.check_output(['git', 'show', BASE + ':' + str(path.relative_to(ROOT / 'reference'))], cwd=ROOT)
 subprocess.run([sys.executable, str(directory / 'render-catalog.py'), '--check'], check=True)
 cn = (directory / 'catalog.md').read_text()
 en = (directory / 'catalog.en.md').read_text()
@@ -59,7 +59,7 @@ assert '380 项 / 236 个仓库' in cn and '380 games from 236 GitHub repositori
 assert '[full catalog](catalog.md)' in en
 for homepage, entry in [('README.md', 'catalog.md'), ('README.en.md', 'catalog.en.md')]:
     text = (ROOT / homepage).read_text()
-    assert f'](docs/claude-games/{entry})' in text, f'{homepage} is missing its catalog link'
+    assert f'](reference/docs/claude-games/{entry})' in text, f'{homepage} is missing its catalog link'
     assert '| 游戏与源码 | 玩法与看点 | 运行方式 / 入口 | Claude 依据 / 许可 |' not in text
 
 for page in [directory / 'catalog.md', directory / 'catalog.en.md', directory / 'README.md', HERE / 'README.md']:
