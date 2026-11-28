@@ -2,12 +2,17 @@ name: Horizon Drive Android TV controller verification
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   gameplay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 32
+    timeout-minutes: 40
+    env:
+      OMP_THREAD_LIMIT: '1'
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-evidence
       - name: Boot Android TV with KVM
         run: |
           set -euo pipefail
@@ -23,8 +28,10 @@ jobs:
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk/sdkmanager" 'emulator' 'platform-tools' 'build-tools;34.0.0' 'system-images;android-36;android-tv;x86_64' >/dev/null
           echo no | "$sdk/avdmanager" create avd -n horizon -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
+          echo 'vm.heapSize=768' >> "$ANDROID_AVD_HOME/horizon.avd/config.ini"
+          free -h
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep '^horizon$'
-          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 2048 -cores 2 -gpu lavapipe >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          xvfb-run -a "$ANDROID_HOME/emulator/emulator" -avd horizon -port 5554 -no-window -no-snapshot -noaudio -no-boot-anim -memory 4608 -cores 4 -gpu swiftshader >"$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           for i in {1..100}; do
             if ! kill -0 "$pid"; then tail -70 "$RUNNER_TEMP/emulator.log"; exit 1; fi
@@ -61,6 +68,8 @@ jobs:
           adb shell dumpsys webviewupdate | head -40 > webview.txt || true
           adb shell getprop ro.build.fingerprint > fingerprint.txt
           adb shell pm list features > features.txt
+          adb shell cat /proc/meminfo | head -5 > guest-memory.txt
+          adb shell dumpsys SurfaceFlinger | grep -i 'GLES:' | head -3 > renderer.txt || true
           python -m venv "$RUNNER_TEMP/game-tests"
           "$RUNNER_TEMP/game-tests/bin/pip" -q install playwright Pillow zxing-cpp
       - name: Capture the first rendered screen and WebView logs
@@ -100,6 +109,8 @@ jobs:
           cd "$RUNNER_TEMP/evidence"
           adb logcat -d | grep -Ei 'INFO:CONSOLE|FATAL EXCEPTION|chromium.*error|WebGL' | tail -100 > graphics-log.txt || true
           adb shell dumpsys activity activities | grep 'mResumedActivity\|topResumedActivity' | head -5 | tee foreground.txt
+          adb logcat -b all -d | grep -Ei 'kill.*puretv|lowmemorykiller|lmkd|out of memory|Fatal signal|ANR in|has died|renderer process|processgone' | tail -160 > tv-process-log.txt || true
+          adb shell dumpsys activity exit-info com.puretv.g546dcb567a > exit-info.txt
           adb exec-out screencap -p > tv-final-state.png
           adb shell input gamepad keyevent KEYCODE_BUTTON_START
           sleep 5
@@ -115,3 +126,15 @@ jobs:
           path: ${{ runner.temp }}/evidence/
           if-no-files-found: warn
           retention-days: 30
+      - name: Save TV test evidence for review
+        if: always() && !cancelled()
+        run: |
+          out="qa-evidence/$GITHUB_RUN_ID"
+          mkdir -p "$out"
+          for file in "$RUNNER_TEMP"/evidence/*; do
+            case "$file" in *.png|*.txt|*.json) cp "$file" "$out/";; esac
+          done
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add --sparse "$out" && git commit -m "Save Android TV gameplay evidence from $GITHUB_RUN_ID"
+          git push origin HEAD:"$GITHUB_REF_NAME"
