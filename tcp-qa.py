@@ -2,6 +2,7 @@
 import importlib.util
 import io
 import json
+import os
 import re
 import socket
 import subprocess as sp
@@ -43,13 +44,16 @@ def capture(name):
     Path(name + ".png").write_bytes(raw)
     return Image.open(io.BytesIO(raw)).convert("RGB")
 
-def visible_text(image):
-    # Upsample for the 11px gamepad identity badge rendered beside the HUD.
-    image = image.resize((image.width * 2, image.height * 2))
+def visible_text(image, scale=1):
+    if scale != 1:
+        image = image.resize((image.width * scale, image.height * scale))
     buf = io.BytesIO()
     image.save(buf, format="PNG")
-    return sp.check_output(["tesseract", "stdin", "stdout", "--psm", "11"], input=buf.getvalue(),
-                           stderr=sp.DEVNULL, timeout=15).decode()
+    try:
+        return sp.check_output(["tesseract", "stdin", "stdout", "--psm", "11"], input=buf.getvalue(),
+                               env={**os.environ, "OMP_THREAD_LIMIT":"1"}, stderr=sp.DEVNULL, timeout=12).decode()
+    except sp.TimeoutExpired:
+        return ""
 
 def ui_labels():
     try:
@@ -80,8 +84,15 @@ def observe(name, predicate, timeout=65):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         image = capture(name)
-        text = visible_text(image)
         labels = ui_labels()
+        w, h = image.size
+        identity_panel = image.crop((0,h//7,w//4,h*2//3))
+        center = image.crop((w//3,h//4,w*2//3,h*4//5))
+        # Only magnify the small ID card; modern emulators expose driving labels via accessibility.
+        text = visible_text(center) + " " + visible_text(identity_panel,2)
+        if not labels:
+            text += " " + visible_text(image.crop((0,0,w//3,h//3))) + " " + visible_text(image.crop((w*2//3,h//2,w,h)))
+
         # Keep tokens, LAN URLs, etc. out of the result.
         data = {"paused":paused(text) or paused(" ".join(labels)), "speed":current_speed(labels),
                 "identity":"HORIZON77" in re.sub(r"\W+","",text.upper()+" "+" ".join(labels).upper()),
@@ -90,7 +101,7 @@ def observe(name, predicate, timeout=65):
         if predicate(data):
             report[name] = data
             return data
-        time.sleep(.7)
+        time.sleep(2.5)
     raise RuntimeError("Screen assertion failed: "+name)
 
 def settle(seq):
