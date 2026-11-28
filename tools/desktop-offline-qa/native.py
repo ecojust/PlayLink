@@ -403,10 +403,6 @@ def deploy(samples):
     see("操作成功")
     click(node)
     button("断开")
-    # Check the launcher shortcut last. Entering that page starts a separate ADB
-    # layout read; it must not overlap the next card's installation.
-    for example, sample in samples.items():
-        deploy_local(sample, example)
     click(button("游戏"))
     if samples:
         choose_game_source("线上游戏")
@@ -534,6 +530,10 @@ if __name__ == "__main__":
     tv = boot_tv()
     try:
         deploy(samples)
+        # Return directly from the launcher to a local card while its automated
+        # layout read may still be running. Local deployments must work here too.
+        for example, sample in samples.items():
+            deploy_local(sample, example)
         record("status", "passed")
     finally:
         tv.terminate()

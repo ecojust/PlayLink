@@ -8,6 +8,7 @@ type GameApk = {path:string};
 
 export interface GameDeployment {
   target():DeviceTarget | undefined;
+  backgroundRead():Promise<void> | undefined;
   connect():void;
   install(gameId:string, kind:GameKind, name:string, path:string, target:DeviceTarget):void;
 }
@@ -85,8 +86,19 @@ export class WebGamePackaging {
       closeButton.textContent = t('取消');
       status.classList.remove('error');
       if (steps) steps.innerHTML = deploymentSteps(kind, 'pack');
-      status.textContent = online ? t('正在获取正式 APK…') : t('正在打包 APK…');
       try {
+        let read = deployment.backgroundRead();
+        while (read) {
+          status.textContent = t('正在等待后台读取完成…');
+          await read;
+          if (!dialog.open) return;
+          read = deployment.backgroundRead();
+        }
+        const current = deployment.target();
+        if (current?.serial !== device.serial || current.userId !== device.userId) {
+          throw new Error(t('目标电视已变化，请重新确认安装。'));
+        }
+        status.textContent = online ? t('正在获取正式 APK…') : t('正在打包 APK…');
         let firstProgress = true;
         const onProgress:Channel<MarketProgress> = new Channel(event => {
           if (preparing !== onProgress) return;

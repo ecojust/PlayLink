@@ -278,6 +278,49 @@ try {
     await incomplete.getByRole('button', {name:'前往启动器'}).waitFor();
     assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(entry => entry.command)), ['build_local_game_apk','build_local_game_apk']);
   }, snapshot(), {localGames:[localSnake]});
+  for (const scenario of ['continue', 'change TV user', 'cancel']) {
+    await check('local game deployment after visiting Launchers waits for its background read: ' + scenario, async p => {
+      await nav(p, 'games');
+      await p.locator('[data-deploy-game="tetris"]').click();
+      const live = p.locator('dialog.operation-feedback[open]');
+      await live.getByRole('button', {name:'前往启动器'}).waitFor();
+      await p.evaluate(() => window.__holdNextOperation('getLayout'));
+      await live.getByRole('button', {name:'前往启动器'}).click();
+      await p.waitForFunction(() => window.__pendingOperations.some(item => item.action === 'getLayout'));
+      await localGamesTab(p);
+      await p.locator('[data-deploy-local]').click();
+      const deploy = p.locator('dialog.game-apk-dialog[open]');
+      assert.equal(await deploy.locator('[data-apk-status]').innerText(), '正在等待后台读取完成…');
+      assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(r => r.command)), ['build_web_game_apk']);
+      if (scenario === 'cancel') await deploy.locator('[data-apk-close]').click();
+      if (scenario === 'change TV user') {
+        const switched = snapshot(); switched.device.userId++; switched.revision += 10;
+        await p.evaluate(value => window.__emitMcp('mcp-operation', {running:false,tool:'get_state',snapshot:value}), switched);
+      }
+      await release(p, 'getLayout');
+      if (scenario === 'continue') {
+        await live.getByRole('button', {name:'前往启动器'}).waitFor();
+        assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(r => r.command)), ['build_web_game_apk','build_local_game_apk']);
+      } else {
+        if (scenario === 'change TV user') await deploy.getByText(/目标电视已变化/).waitFor();
+        else await p.waitForFunction(() => !document.querySelector('.busy-bar'));
+        assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(r => r.command)), ['build_web_game_apk']);
+      }
+      assert.equal((await requests(p)).filter(r => r.action === 'install').length, scenario === 'continue' ? 2 : 1);
+    }, snapshot(), {localGames:[localSnake]});
+  }
+  await check('local game deployment waits for an automatic market catalog lookup', async p => {
+    await p.evaluate(() => window.__holdNextOperation('getMarketCatalog'));
+    await nav(p, 'market');
+    await p.waitForFunction(() => window.__pendingOperations.some(item => item.action === 'getMarketCatalog'));
+    await localGamesTab(p);
+    await p.locator('[data-deploy-local]').click();
+    await p.getByText('正在等待后台读取完成…').waitFor();
+    assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
+    await release(p, 'getMarketCatalog');
+    await p.locator('dialog.operation-feedback[open]').getByRole('button', {name:'前往启动器'}).waitFor();
+    assert.equal((await requests(p)).filter(r => r.action === 'install').length, 1);
+  }, snapshot(), {localGames:[localSnake]});
   await check('local games import a web folder, show MCP setup and launch with the controller socket', async p => {
     await nav(p, 'games');
     await p.getByRole('tab', {name:'线上游戏'}).press('ArrowRight');

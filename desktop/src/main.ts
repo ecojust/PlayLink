@@ -67,8 +67,17 @@ function marketActive(): boolean {
 function launcherTabActive(): boolean {
   return page === 'market' && apkMarketFilter.category === 'launcher';
 }
+// Page visits may start a read that still owns the native operation slot after navigation.
+let backgroundRead:Promise<void> | undefined;
+function trackBackgroundRead(read:Promise<unknown>):void {
+  const settled = read.then(finish, finish);
+  function finish():void {
+    if (backgroundRead === settled) backgroundRead = undefined;
+  }
+  backgroundRead = settled;
+}
 function readLauncherLayout(): void {
-  if (launcherTabActive() && online() && !busy) void launcherOperation({action:'getLayout'}, true);
+  if (launcherTabActive() && online() && !busy) trackBackgroundRead(launcherOperation({action:'getLayout'}, true));
 }
 let marketCatalog: MarketCatalog | null = null, marketError = '';
 const marketCategories = ['launcher', 'media'] as const;
@@ -156,6 +165,7 @@ function matchesDeploymentTarget(target:DeviceTarget):boolean {
 }
 const games = new Games({
   target: deploymentTarget,
+  backgroundRead: () => backgroundRead,
   connect: () => { page = 'connect'; render(); },
   install: (gameId, kind, name, path, target) => {
     if (!matchesDeploymentTarget(target)) throw new Error(t('目标电视已变化，请重新确认安装。'));
@@ -470,7 +480,7 @@ function syncMarketVisit(): void {
   if (visit.pending && !busy && !marketLoading && (api.desktop || api.demo)) queueMicrotask(() => {
     if (marketVisit === visit && marketActive() && visit.pending && !busy && !marketLoading) {
       visit.pending = false;
-      void loadMarketCatalog(false, visit);
+      trackBackgroundRead(loadMarketCatalog(false, visit));
     }
   });
 }
