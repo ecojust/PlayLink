@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=pureTV Manager Local Games
+Signer #1 certificate SHA-256 digest: 536338676007c0f6c27ca0ee570a67116fa0164cd0e57c0c26b7abc2e5604a91
+Signer #1 certificate SHA-1 digest: 7f9e2360a1c4b95c4ab701b9248fb686aef9480f
+Signer #1 certificate MD5 digest: f7146a5c024682489c0ed1b37943339c
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 9d3bbd9a6faa271376cd20f00971a4c561e80fd1f2dece0511dd986bfd81d5bb
+Signer #1 public key SHA-1 digest: 9400e9992977721dd7a1422f785791647fe7aecf
+Signer #1 public key MD5 digest: 632e96ba5152e1d3940a49bebdbf02be

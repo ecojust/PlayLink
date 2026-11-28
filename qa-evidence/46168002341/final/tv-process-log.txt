@@ -1,0 +1,40 @@
+11-28 17:00:09.957   201   201 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+11-28 17:00:09.959   201   201 I lowmemorykiller: Using psi monitors for memory pressure detection
+11-28 17:00:09.959   201   201 I lowmemorykiller: Process polling is supported
+11-28 17:00:09.960   201   201 I lowmemorykiller: Process reaper initialized with 2 threads in the pool
+11-28 17:00:31.472   201   201 I lowmemorykiller: lmkd data connection established
+11-28 17:00:31.472   622   667 I ActivityManager: Connection with lmkd established
+11-28 17:00:37.073   622   712 I ActivityManager: Process WebViewLoader-x86_64 (pid 1003) has died: psvc PER 
+11-28 17:00:38.090   201   201 I lowmemorykiller: lmkd data connection established
+11-28 17:00:38.091   201   201 E lmkd    : memevent failed to attach bpf program to android_vendor_lmk/android_trigger_vendor_lmk_kill tracepoint: No such file or directory
+11-28 17:00:38.091   201   201 I lowmemorykiller: Failed to register android_vendor_kill memevents
+11-28 17:00:38.091   201   201 E lmkd    : memevent failed to attach bpf program to kmem/mm_calculate_totalreserve_pages tracepoint: No such file or directory
+11-28 17:00:38.091   201   201 I lowmemorykiller: update_zoneinfo memevents are not supported
+11-28 17:00:38.091   201   201 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection
+11-28 17:00:38.097   201   201 I lowmemorykiller: lmkd data connection dropped
+11-28 17:00:38.097   201   201 I lowmemorykiller: closing lmkd data connection
+11-28 17:01:11.445   201   201 I lowmemorykiller: lmkd data connection established
+11-28 17:01:11.652   201   201 I lowmemorykiller: Wakeup counter is reset from 55 to 0
+11-28 17:01:11.652   201   201 I lowmemorykiller: Using psi monitors for memory pressure detection
+11-28 17:01:11.652   201   201 I lowmemorykiller: Properties reinitilized
+11-28 17:01:11.652  3072  3072 I lowmemorykiller: lmkd updated properties successfully
+11-28 17:01:11.653   201   201 I lowmemorykiller: lmkd data connection dropped
+11-28 17:01:11.653   201   201 I lowmemorykiller: closing lmkd data connection
+11-28 17:01:31.592   201   201 I lowmemorykiller: lmkd data connection established
+11-28 17:01:31.620   201   201 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+11-28 17:01:31.620   201   201 I lowmemorykiller: Using psi monitors for memory pressure detection
+11-28 17:01:31.620   201   201 I lowmemorykiller: Properties reinitilized
+11-28 17:01:31.620  3294  3294 I lowmemorykiller: lmkd updated properties successfully
+11-28 17:01:31.621   201   201 I lowmemorykiller: lmkd data connection dropped
+11-28 17:01:31.621   201   201 I lowmemorykiller: closing lmkd data connection
+11-28 17:06:41.649   622   736 I WindowManager: ANR in Window{6ebe304 u0 com.puretv.g546dcb567a/com.ecojust.gamekit.MainActivity}. Reason:Input dispatching timed out (6ebe304 com.puretv.g546dcb567a/com.ecojust.gamekit.MainActivity is not responding. Waited 5000ms for KeyEvent).
+11-28 17:06:42.050   622  3768 E ActivityManager: ANR in com.puretv.g546dcb567a (com.puretv.g546dcb567a/com.ecojust.gamekit.MainActivity)
+11-28 17:06:42.058   622   657 I ActivityManager: Killing 2646:com.puretv.g546dcb567a/u0a88 (adj 0): user request after error
+11-28 17:06:42.058   622   657 I am_kill : [0,2646,com.puretv.g546dcb567a,0,user request after error,352856]
+11-28 17:08:07.687   201   201 I lowmemorykiller: lmkd data connection established
+11-28 17:08:07.716   201   201 I lowmemorykiller: Wakeup counter is reset from 11 to 0
+11-28 17:08:07.716   201   201 I lowmemorykiller: Using psi monitors for memory pressure detection
+11-28 17:08:07.716   201   201 I lowmemorykiller: Properties reinitilized
+11-28 17:08:07.716  4099  4099 I lowmemorykiller: lmkd updated properties successfully
+11-28 17:08:07.716   201   201 I lowmemorykiller: lmkd data connection dropped
+11-28 17:08:07.716   201   201 I lowmemorykiller: closing lmkd data connection
