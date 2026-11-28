@@ -6,7 +6,7 @@ pureTV Manager runs on your computer and manages Android TV and Google TV device
 
 ## Install or upgrade the desktop manager
 
-Download **pureTV Manager 0.9.0** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.9.0](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0)
+Download **pureTV Manager 0.10.0** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.10.0](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0)
 
 | Platform | Installation |
 | --- | --- |
@@ -14,7 +14,7 @@ Download **pureTV Manager 0.9.0** for your computer. The release lists file size
 | macOS 11 or later | Choose the Apple Silicon ARM64 or Intel x86_64 DMG. Drag `pureTV Manager.app` to Applications and open it there. The manager uses an ad-hoc signature and has no Apple notarization. [First launch and file verification (Chinese)](../../../desktop/README.md#macos-安装与首次打开) |
 | Linux x64 | Download the DEB. The in-app updater uses the system's `pkexec` and `dpkg`. |
 
-**When upgrading from 0.5.7 or earlier, install 0.9.0 manually.** Quit the old manager and replace it. You can keep its settings and the apps on your TV. The older client retains its original download address. Version 0.5.9 uses `apps.b14f.com` for the APK market and client updates. It checks once after startup or when you choose **Check for updates** next to the version in the sidebar. **Download and install** downloads and verifies the selected package before handing it to the installer and restarting the manager. In-app availability depends on which packages the update server provides for your platform. [Client directory](https://apps.b14f.com/client/) · [Update behavior and troubleshooting](../../../desktop/docs/client-updates.md#update-behavior-english)
+**When upgrading from 0.5.7 or earlier, install 0.10.0 manually.** Quit the old manager and replace it. You can keep its settings and the apps on your TV. The older client retains its original download address. Version 0.5.9 uses `apps.b14f.com` for the APK market and client updates. It checks once after startup or when you choose **Check for updates** next to the version in the sidebar. **Download and install** downloads and verifies the selected package before handing it to the installer and restarting the manager. In-app availability depends on which packages the update server provides for your platform. [Client directory](https://apps.b14f.com/client/) · [Update behavior and troubleshooting](../../../desktop/docs/client-updates.md#update-behavior-english)
 
 Version 0.8.1 includes the offline game library. Earlier updaters have a 256 MiB file limit. If the updater rejects the file size, download the installer for your platform directly from the release and install it over your current copy.
 
@@ -44,13 +44,13 @@ Under **TV Apps → Launchers**, set the installed launcher as the default and c
 
 Cards for compatible launchers display their Home background even when inactive. Change that background in **Adjust layout**. The pending-APK preview reads the embedded Home background and falls back to a sibling `thumb.png` or `APK-name.thumb.png` if it cannot read one.
 
-Current source builds of the TV store and the desktop **TV Apps** view read the media and launcher directories. To deploy a web game to your TV, open **Games** in the desktop manager. Open a card to choose from up to five versions. The TV store works with updated launchers to let you choose the position of an app on the home screen. To use English on supported launchers and first-party TV apps, select English in the TV system settings. User-provided app names, playlists and media titles retain their original text. [TV store guide](../../../tv-apps/apps/putrtv-store/README.en.md) · [Full resource catalog](../../../tv-apps/README.md)
+In Manager 0.10.0, **TV Apps** reads the media and launcher directories. Current source builds of the TV store use the same categories. The published TV store 0.1.3 still shows its older Games category. To deploy a web game to your TV, open **Games** in the desktop manager. Open a card to choose from up to five versions. The TV store works with updated launchers to let you choose the position of an app on the home screen. To use English on supported launchers and first-party TV apps, select English in the TV system settings. User-provided app names, playlists and media titles retain their original text. [TV store guide](../../../tv-apps/apps/putrtv-store/README.en.md) · [Full resource catalog](../../../tv-apps/README.md)
 
 ## Install a game and connect a controller
 
 ### Play on a computer
 
-These instructions describe builds from source after 0.9.0. The published 0.9.0 installers still open remote pages for eight titles.
+These instructions apply to 0.10.0. Version 0.9.0 opens remote pages for eight of these games.
 
 Open **Games → Online games** and select a playable cover. On first launch, the manager downloads the game files from `apps.b14f.com/game-library/web/`, verifies them and starts the game from your computer. During download, the player shows the percentage, the amount received and the total needed for this download. If interrupted, the next attempt reuses complete, verified files. When **Downloaded** appears in the lower-right corner of the cover, you can open the game again offline. Playing on the computer needs no TV connection.
 

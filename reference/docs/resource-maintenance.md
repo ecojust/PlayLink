@@ -10,7 +10,7 @@ Android 启动器位于 `tv-apps/launcher/<ID>/`，影音和其他电视应用�
 
 市场按 APK 同目录的固定名称 `logo.svg` 发现图标，不读取 resource.json 中的图标 URL。同目录的多个 APK 共用图标；需要区分版本时，在市场仓库中将各版本 APK 与图标放入独立版本目录。管理器会保存下载时的图标，在新增应用块或明确切换 action 时填入 SVG，已有布局的自定义图标不会因刷新列表而改变。
 
-线上应用目录使用 `apps.b14f.com/launcher/` 和 `apps.b14f.com/media/`。前者收录启动器，后者收录影音和其他电视应用。当前源码版的电视商城和电脑管理器「电视应用」按这两类显示。网页游戏使用管理器里的游戏库和本地游戏入口。[电视商城目录和下载说明](../../tv-apps/apps/putrtv-store/README.md#目录下载与检查)
+线上应用目录使用 `apps.b14f.com/launcher/` 和 `apps.b14f.com/media/`。前者收录启动器，后者收录影音和其他电视应用。电脑管理器 0.10.0 的「电视应用」和电视商城的当前源码按这两类显示。网页游戏使用管理器里的游戏库和本地游戏入口。[电视商城目录和下载说明](../../tv-apps/apps/putrtv-store/README.md#目录下载与检查)
 
 线上应用可在 APK 同目录提供 `manifest.json`，管理器在卡片上展示 `provider`。同目录多个 APK 共用该作者。示例文件如下。
 
