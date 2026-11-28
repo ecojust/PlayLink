@@ -33,6 +33,8 @@ Starting with 0.10.0, Manager provides two stdio services. Copy the configuratio
 
 The published 0.9.0 release shows the same `puretv` configuration on both pages and includes both game and device tools. [Configuration, tool parameters and game examples (Chinese)](../../../desktop/docs/mcp.md)
 
+For a local game targeting the current source, put `index.html`, `game.json` and a cover image in the static build folder. A manifest can contain `{"title":"Orchard Snake","cover":"cover.png"}`. Select the cover to play on your computer or choose **Deploy to TV** to package the same folder for an authorized TV. On either device, read `puretvSocket` from the launch URL and open that WebSocket to receive `puretv:controller-state` messages. MCP test inputs target the desktop session. [Ready-to-add game example](../../../desktop/docs/examples/snake/) · [Controller protocol (Chinese)](../../../desktop/docs/mcp.md#接入自制网页游戏)
+
 ## Custom launcher layouts
 
 The TV launcher and the manager's visual editor use the same `layout.json`. The version 5 users/system interface describes independent layouts, backgrounds and navigation for Home and Apps. User app tiles are editable. System components are read-only. Before writing, the manager checks installed user apps, icons, bounds and the system list. It reads the saved layout back from the TV after applying it. [Layout editor and compatibility (Chinese)](../../../desktop/docs/launcher-layout.md)

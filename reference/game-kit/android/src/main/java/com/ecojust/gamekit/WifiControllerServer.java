@@ -116,6 +116,15 @@ public final class WifiControllerServer implements AutoCloseable {
 
     /** Deep JSON snapshot; each physical controller has a stable independent seat. */
     public String snapshot() {
+        return snapshot(false);
+    }
+
+    /** Browser game protocol reports the held level and every down edge separately. */
+    public String gamepadSnapshot() {
+        return snapshot(true);
+    }
+
+    private String snapshot(boolean gamepad) {
         synchronized (lock) {
             try {
                 JSONArray players = new JSONArray();
@@ -125,7 +134,12 @@ public final class WifiControllerServer implements AutoCloseable {
                     boolean connected = p != null && !p.closed;
                     if (connected) connections++;
                     JSONObject buttons = new JSONObject();
-                    for (int k = 0; k < KEYS.length; k++) buttons.put(KEYS[k], connected && p.input(k));
+                    JSONObject counters = new JSONObject();
+                    for (int k = 0; k < KEYS.length; k++) {
+                        buttons.put(KEYS[k], connected && (gamepad
+                            ? inputActive && p.held[k] && !p.blocked[k] : p.input(k)));
+                        if (gamepad) counters.put(KEYS[k], connected ? p.counters[k] : 0);
+                    }
                     JSONObject player = new JSONObject().put("id", i + 1).put("transport", "wifi")
                             .put("controllerId", seat.controllerId).put("session", seat.session)
                             .put("connected", connected).put("cancelSeq", seat.cancelSeq).put("inputActive", inputActive)
@@ -136,8 +150,9 @@ public final class WifiControllerServer implements AutoCloseable {
                             .put("b", connected && (p.input(6) || (!ySelect && p.input(8))))
                             .put("start", connected && p.input(4)).put("select", connected && ySelect && p.input(8))
                             .put("buttons", buttons);
+                    if (gamepad) player.put("buttonCounters", counters);
                     players.put(player);
-                    if (connected) p.clearPulses();
+                    if (connected && !gamepad) p.clearPulses();
                 }
                 return new JSONObject().put("players", players).put("connections", connections).put("inputActive", inputActive).toString();
             } catch (JSONException impossible) { return "{\"players\":[],\"connections\":0}"; }
@@ -224,6 +239,7 @@ public final class WifiControllerServer implements AutoCloseable {
         final boolean[] held = new boolean[KEYS.length];
         final boolean[] blocked = new boolean[KEYS.length];
         final boolean[] pulse = new boolean[KEYS.length];
+        final long[] counters = new long[KEYS.length];
         volatile boolean closed;
         volatile long writeStarted;
         String controllerId;
@@ -299,7 +315,10 @@ public final class WifiControllerServer implements AutoCloseable {
                 // must be released before they may produce an edge or drift reward.
                 if (key >= 4 && !before) blocked[key] = true;
             } else if ("down".equals(m.action)) {
-                if (!before && !blocked[key]) pulse[key] = true;
+                if (!before && !blocked[key]) {
+                    pulse[key] = true;
+                    counters[key]++;
+                }
             } else if (!before) {
                 // long_press is a continuation, not a new press when down is absent.
                 blocked[key] = true;
@@ -367,7 +386,7 @@ public final class WifiControllerServer implements AutoCloseable {
         if ("hello".equals(kind) || "ping".equals(kind)) return new Message(kind, seq, id, -1, false, "");
         if (!"button".equals(kind) || !(value.opt("key") instanceof String)
                 || !(value.opt("action") instanceof String) || !(value.opt("pressed") instanceof Boolean)) return null;
-        long duration = integer(value, "duration_ms");
+        long duration = value.has("duration_ms") ? integer(value, "duration_ms") : 0;
         String key = (String) value.opt("key"), action = (String) value.opt("action");
         boolean pressed = (Boolean) value.opt("pressed");
         if (duration < 0) return null;
@@ -376,7 +395,7 @@ public final class WifiControllerServer implements AutoCloseable {
         if (index == -1) return null;
         if ("down".equals(action)) { if (!pressed || duration != 0) return null; }
         else if ("long_press".equals(action)) { if (!pressed) return null; }
-        else if ("tap".equals(action) || "long_release".equals(action)) { if (pressed) return null; }
+        else if ("up".equals(action) || "tap".equals(action) || "long_release".equals(action)) { if (pressed) return null; }
         else if ("sync".equals(action)) { if (duration != 0) return null; }
         else return null;
         return new Message(kind, seq, id, index, pressed, action);

@@ -106,6 +106,15 @@ fn prepare_project(
         cancel,
     )
     .map_err(|e| format!("组装游戏 APK 失败: {e}"))?;
+    cache_built_apk(directory, id, output, cancel)
+}
+
+pub(crate) fn cache_built_apk(
+    directory: &Path,
+    id: &str,
+    mut output: NamedTempFile,
+    cancel: &AtomicBool,
+) -> Result<GameApk, String> {
     check_cancel(cancel)?;
     output.rewind().map_err(|e| e.to_string())?;
     let mut digest = Sha256::new();

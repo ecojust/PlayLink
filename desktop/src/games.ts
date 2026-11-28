@@ -13,7 +13,7 @@ const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {category:string; kind:GameKind; files:Asset[]; downloaded?:boolean; controls?:{zh:string; en:string}};
+type Game = Group & {category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; downloaded?:boolean; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
 function hasWebPackage(game:Game):boolean {
@@ -47,7 +47,13 @@ async function browserCatalog():Promise<Catalog> {
   throw new Error(t('无法读取游戏列表，请检查网络后重试。'));
 }
 
-type LocalGame = {id:string; title:string; directory:string};
+type LocalGame = {
+  id:string; title:string; directory:string; cover:string | null; coverUrl:string | null; metadataError:string | null;
+};
+type GameCard = {
+  id:string; title:string; cover:string | null; source:GameSource; playable:boolean; deployable:boolean;
+  details?:string; downloaded?:boolean;
+};
 type GameSource = 'online' | 'local';
 type ControllerSession = {webSocketUrl?:string; session:string; port:number; addresses:string[]; discovery:boolean};
 type ControllerPlayer = {id:number; connected:boolean; controllerId:string};
@@ -76,6 +82,7 @@ export class Games {
   private listing = 0;
   private localLoading = false;
   private localError = '';
+  private registrationError = '';
   private choosing = false;
   private configOpen = false;
   private player = document.createElement('dialog');
@@ -145,14 +152,14 @@ export class Games {
   async chooseLocal():Promise<void> {
     if (this.choosing) return;
     this.choosing = true;
-    this.localError = '';
+    this.registrationError = '';
     this.changed();
     let added:LocalGame | null = null;
     try {
       added = await invoke<LocalGame | null>('choose_local_game');
       if (added) await this.refreshLocal();
     } catch (error) {
-      this.localError = String(error);
+      this.registrationError = error instanceof Error ? error.message : String(error);
     } finally {
       this.choosing = false;
       this.changed();
@@ -176,10 +183,15 @@ export class Games {
         <p>${t('用 Agent 注册并打开本地网页游戏，读取手柄协议、查看状态和测试按键。')}</p>
         ${mcpConfig}
       </section>
-      ${this.localError ? `<div role="alert">${escape(message(this.localError))} <button data-refresh-local>${t('重试')}</button></div>` : ''}
-      ${this.localGames.length ? `<div class="local-games-list">${this.localGames.map(game =>
-        `<button class="local-game-entry" data-play-local="${escape(game.id)}"><span><strong>${escape(game.title)}</strong><small>${escape(game.directory)}</small></span><span aria-hidden="true">▶</span></button>`).join('')}</div>` :
-        `<p class="hint">${this.localLoading ? t('正在读取游戏列表…') : t('选择包含 index.html 的文件夹，即可从这里启动游戏。')}</p>`}
+      ${this.registrationError ? `<p role="alert">${escape(message(this.registrationError))}</p>` : ''}
+      ${this.localError ? `<p role="alert">${escape(message(this.localError))} <button data-refresh-local>${t('重试')}</button></p>` : ''}
+      ${this.localGames.length ? `<div class="web-game-grid">${this.localGames.map(game => {
+        const error = game.metadataError || (!game.coverUrl ? t('请补充 game.json 和封面，然后重新添加此文件夹。') : '');
+        const details = error ? `${message(error)} · ${game.directory}` : '';
+        return this.gameCard({id:game.id, title:game.title, source:'local', cover:game.coverUrl,
+          playable:true, deployable:!error, details});
+      }).join('')}</div>` :
+        `<p class="hint">${this.localLoading ? t('正在读取游戏列表…') : t('选择包含 index.html、game.json 和封面图片的文件夹。')}</p>`}
       </div>`;
   }
 
@@ -206,8 +218,8 @@ export class Games {
     }
   }
 
-  private downloadedBadge(game:Game):string {
-    return `<span class="web-game-downloaded" id="downloaded-${escape(game.id)}" data-downloaded-game="${escape(game.id)}">${t('已下载')}</span>`;
+  private downloadedBadge(id:string):string {
+    return `<span class="web-game-downloaded" id="downloaded-${escape(id)}" data-downloaded-game="${escape(id)}">${t('已下载')}</span>`;
   }
 
   private markDownloaded(game:Game, revision:string):void {
@@ -217,7 +229,7 @@ export class Games {
     if (!catalog || !current || !hasWebPackage(current) || packageRevision(catalog, current) !== revision || current.downloaded) return;
     current.downloaded = true;
     const cover = document.querySelector<HTMLButtonElement>(`[data-play-game="${CSS.escape(game.id)}"]`);
-    cover?.querySelector('.web-game-image')?.insertAdjacentHTML('beforeend', this.downloadedBadge(current));
+    cover?.querySelector('.web-game-image')?.insertAdjacentHTML('beforeend', this.downloadedBadge(current.id));
     cover?.setAttribute('aria-describedby', 'downloaded-' + game.id);
   }
 
@@ -230,6 +242,22 @@ export class Games {
       <section class="game-source-panel" id="game-source-panel" role="tabpanel" aria-labelledby="game-source-${this.source}">${this.source === 'local' ? this.renderLocal(mcpConfig) : this.renderOnline()}</section>`;
   }
 
+  private gameCard(game:GameCard):string {
+    const id = escape(game.id), title = escape(game.title);
+    const local = game.source === 'local';
+    const suffix = local ? 'local' : 'game';
+    const detailsId = `unavailable-${suffix}-${id}`;
+    const description = game.details ? detailsId : game.downloaded ? 'downloaded-' + id : '';
+    const badge = game.downloaded ? this.downloadedBadge(game.id) : '';
+    const image = game.cover ? `<img loading="lazy" src="${escape(game.cover)}" alt="">` :
+      `<span class="web-game-missing-cover">${t('缺少封面')}</span>`;
+    return `<article class="web-game-card"><button type="button" class="web-game-cover" data-play-${suffix}="${id}" aria-label="${title}"${game.playable ? '' : ' disabled'}${description ? ` aria-describedby="${description}"` : ''}>
+      <span class="web-game-image">${image}${badge}</span><strong>${title}</strong></button>
+      ${game.details ? `<small class="web-game-unavailable" id="${detailsId}">${escape(game.details)}</small>` : ''}
+      ${desktop ? `<div class="web-game-actions"><button type="button" class="primary" data-deploy-${suffix}="${id}"
+        aria-label="${title} · ${t('部署到电视')}"${game.deployable ? '' : ` disabled aria-describedby="${detailsId}"`}>${t('部署到电视')}</button></div>` : ''}</article>`;
+  }
+
   private renderOnline():string {
     if (!this.catalog && !this.loading && !this.catalogError) void this.refresh();
     const reload = `<button type="button" data-refresh-games${this.loading ? ' disabled' : ''}>${this.loading ? t('正在读取游戏列表…') : this.catalogError ? t('重试') : t('刷新列表')}</button>`;
@@ -239,18 +267,11 @@ export class Games {
     const options = groups.map(group => `<option value="${escape(group.id)}"${group.id === this.group ? ' selected' : ''}>${escape(locale() === 'en' ? group.en : t(group.zh))}</option>`).join('');
     const listed = games.filter(game => !this.group || game.category === this.group);
     const card = (game:Game) => {
-      const id = escape(game.id);
-      const cover = game.kind === 'hosted' ? 'thumb.webp' : 'thumb.png';
-      const imagePath = encodeURIComponent(game.id) + '/' + cover;
-      const name = escape(gameName(game));
+      const imagePath = encodeURIComponent(game.id) + (game.kind === 'hosted' ? '/thumb.webp' : '/thumb.png');
       const playable = hasWebPackage(game);
-      const downloaded = desktop && playable && game.downloaded;
-      const availability = playable ? '' : `<small class="web-game-unavailable" id="unavailable-${id}">${t('暂无可下载的游戏包')}</small>`;
-      const deploy = desktop ? `<div class="web-game-actions"><button type="button" class="primary" data-deploy-game="${id}"
-        aria-label="${name} · ${t('部署到电视')}">${t('部署到电视')}</button></div>` : '';
-      return `<article class="web-game-card"><button type="button" class="web-game-cover" data-play-game="${id}" aria-label="${name}"${playable ? '' : ` disabled aria-describedby="unavailable-${id}"`}${downloaded ? ` aria-describedby="downloaded-${id}"` : ''}>
-        <span class="web-game-image"><img loading="lazy" src="${escape(libraryWeb + imagePath)}" alt="">${downloaded ? this.downloadedBadge(game) : ''}</span>
-        <strong>${name}</strong></button>${availability}${deploy}</article>`;
+      return this.gameCard({id:game.id, title:gameName(game), cover:libraryWeb + imagePath, source:'online',
+        playable, deployable:true, downloaded:desktop && playable && game.downloaded,
+        details:playable ? '' : t('暂无可下载的游戏包')});
     };
     return `<div class="web-game-tools"><label>${t('游戏分类')} <select name="gameGroup"><option value="">${t('全部游戏')}</option>${options}</select></label><span>${t('游戏数量')} · ${listed.length}</span>${reload}</div>${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(card).join('')}</div>`;
   }
@@ -258,9 +279,15 @@ export class Games {
   setGroup(group:string):void { this.group = group; }
 
   deploy(id:string, opener:HTMLButtonElement):void {
+    if (!desktop || this.active) return;
+    if (this.source === 'local') {
+      const game = this.localGames.find(entry => entry.id === id);
+      if (game?.coverUrl && !game.metadataError) this.packaging.open(id, game.title, 'local', opener);
+      return;
+    }
     const catalog = this.catalog;
     const game = catalog?.games.find(entry => entry.id === id);
-    if (!desktop || !catalog || !game || this.active) return;
+    if (!catalog || !game) return;
     const revision = packageRevision(catalog, game);
     this.packaging.open(id, gameName(game), game.kind, opener, () => this.markDownloaded(game, revision));
   }

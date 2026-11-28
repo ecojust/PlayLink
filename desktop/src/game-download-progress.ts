@@ -1,12 +1,12 @@
 import type {MarketProgress} from './types';
 import {t} from './i18n';
 
-export function gameDownloadMeter():string {
-  return `<progress aria-label="${t('下载进度')}"></progress><span></span>`;
+export function gameDownloadMeter(label = t('下载进度')):string {
+  return `<progress aria-label="${label}"></progress><span></span>`;
 }
 
-export function updateGameDownloadMeter(element:HTMLElement, event:MarketProgress):void {
-  element.hidden = event.stage !== 'downloading';
+export function updateGameDownloadMeter(element:HTMLElement, event:MarketProgress, stage:MarketProgress['stage'] = 'downloading'):void {
+  element.hidden = event.stage !== stage;
   if (element.hidden) return;
 
   const bar = element.querySelector('progress')!;

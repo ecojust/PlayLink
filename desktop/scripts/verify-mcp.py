@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import queue
 import select
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -227,8 +228,9 @@ def verify_session_isolation(binary, env, device_path, game_path):
 
 def verify_local_game(client, root):
     folder = root / 'Local game 本地'
-    folder.mkdir()
-    game_html = (Path(__file__).resolve().parents[1] / 'docs/examples/button-race/index.html').read_text()
+    example = Path(__file__).resolve().parents[1] / 'docs/examples/button-race'
+    shutil.copytree(example, folder)
+    game_html = (folder / 'index.html').read_text()
     # A browser-side observer requests a same-origin asset only after the sample
     # actually advances. This checks rendering in the real management window.
     observer = """
@@ -254,7 +256,9 @@ def verify_local_game(client, root):
         game = client.call('register_local_game', {'directory': str(folder), 'title': 'Button race'})
         opened = client.call('open_local_game', {'id': game['id']})
         assert opened['requested'] and opened['id'] == game['id']
+        manifest = json.loads((folder / 'game.json').read_text())
         assert game['title'] == 'Button race' and Path(game['directory']) == folder
+        assert game['cover'] == manifest['cover'] and 'coverUrl' not in game
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
             state = client.call('get_gamepad_state')
@@ -269,6 +273,17 @@ def verify_local_game(client, root):
         empty = root / 'Empty game'
         empty.mkdir()
         client.call('register_local_game', {'directory': str(empty)}, failure=True)
+        incomplete = root / 'Incomplete project'
+        incomplete.mkdir()
+        (incomplete / 'index.html').write_text('<!doctype html><title>Game</title>')
+        bad_manifest = incomplete / 'game.json'
+        cover = folder / manifest['cover']
+        shutil.copyfile(cover, incomplete / cover.name)
+        for metadata in [{'title': 'Missing cover'}, {'cover': cover.name},
+                         {'title': 'Broken cover', 'cover': 'broken.png'}]:
+            bad_manifest.write_text(json.dumps(metadata))
+            (incomplete / 'broken.png').write_bytes(b'This is not an image')
+            client.call('register_local_game', {'directory': str(incomplete)}, failure=True)
         client.call('open_local_game', {'id': 'missing'}, failure=True)
         assert client.call('list_local_games') == [game]
         client.call('test_gamepad_button', {'session': 'expired', 'key': 'A'}, failure=True)

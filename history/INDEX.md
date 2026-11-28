@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-11-28-013](2026-11-28-013.md) | in_progress | 本地游戏注册前校验封面与名称，统一卡片并支持部署到电视 | 已复现 0.10.0 缺口、实现登记校验和同款卡片，通过本地签名 APK 验包；待 Android TV 端到端验收。 |
 | [2026-11-28-012](2026-11-28-012.md) | completed | 发布含独立游戏 MCP 的桌面客户端 | [0.10.0 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) 已设为 Latest，五包校验通过。正式 Linux 客户端已通过独立游戏 MCP 验证贪吃蛇和模拟手柄。[发布验收](../desktop/docs/release-0.10.0-evidence/README.md) |
 | [2026-11-28-011](2026-11-28-011.md) | completed | 用本地贪吃蛇验证 MCP 并拆分游戏与设备服务 | 游戏 MCP `puretv-games` 的 6 个工具与设备 MCP `puretv` 的 34 个工具独立。在无电视或 ADB 连接时通过游戏服务实玩贪吃蛇，设备配置向后兼容。[冷启动修复](https://github.com/ecojust/pureTV/pull/118) · [服务拆分](https://github.com/ecojust/pureTV/pull/119) |
 | [2026-11-28-010](2026-11-28-010.md) | completed | 首页游戏卡片直接打开网页，与网页游戏库的数量和分类同步 | 双语首页 50 款、6 类与网页清单一致。封面和名称共用游玩链接，已验证 100 个中英文 HTML 入口。[PR #115](https://github.com/ecojust/pureTV/pull/115) |

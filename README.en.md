@@ -80,7 +80,7 @@
 
 ## Game catalog
 
-Open **Games → Online games** in pureTV Manager and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. Open **Local games** to load your own web game. In 0.10.0, copy the dedicated `puretv-games` MCP configuration from this tab to load games and test controller input. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
+Open **Games → Online games** in pureTV Manager and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. In 0.10.0, **Local games** lets you load your own web game and test controller input with the dedicated `puretv-games` MCP service. Builds from the current source also let you register a title and cover, then package and install your game on a TV from its card. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
 
 <!-- game-index:start -->
 
