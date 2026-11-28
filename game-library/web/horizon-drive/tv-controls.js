@@ -163,7 +163,7 @@ function tick() {
   const frame = host.poll();
   const target = app && currentMenu();
   host.setPlaying(!!app && !target);
-  const pad = !frame.connected && focused && !document.hidden && browserPad();
+  const pad = !frame.connected && focused && !document.hidden ? browserPad() : null;
   const identity = pad ? pad.index + ':' + pad.id : '';
   if (identity !== activePad) {
     if (activePad) suspend();
@@ -173,6 +173,7 @@ function tick() {
   }
   padStatus.hidden = !pad;
   if (target !== menu) {
+    if (target) app.controls.release();
     document.querySelector('[data-pad-focus]')?.removeAttribute('data-pad-focus');
     menu = target;
   }

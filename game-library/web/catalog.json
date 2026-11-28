@@ -5551,8 +5551,8 @@
         },
         {
           "path": "web/horizon-drive/tv-controls.js",
-          "bytes": 8721,
-          "sha256": "cc4ec6b3b28f90098f09b75eac3270d3d05a32546c6365456ee90013b0fe2820"
+          "bytes": 8767,
+          "sha256": "c5213cc8807d020f431849d2dcbe5b67535c379d71eaa426d904ae10d1c0a1d0"
         },
         {
           "path": "web/horizon-drive/tv.html",
