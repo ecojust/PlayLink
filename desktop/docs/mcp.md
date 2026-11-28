@@ -106,8 +106,6 @@ Windows 的 `command` 是已安装的管理器 EXE 或便携 EXE。Linux 使用�
 | `get_gamepad_state` | 无 | 返回 `active`；手柄服务就绪后还包含 `localGameId`、`session`、`players`、`revision`、TCP 手柄数 `connections` 与网页订阅数 `webSocketClients` |
 | `test_gamepad_button` | 当前 `session` 和 `key` | 占用一个空闲玩家位，通过 TCP 测试一次按下与释放，然后断开。返回服务实际观察到的 `afterPress`、`afterRelease` |
 
-已发布的 0.9.0 安装包在冷启动时可能错过首个打开请求。如果 `get_gamepad_state` 持续返回 `active: false`，等管理器主界面显示后再调用一次 `open_local_game`。当前源码会保留请求，界面就绪后自动处理。
-
 游戏页通过启动 URL 的 `puretvSocket` 参数连接本次手柄服务。收到的每条 JSON 消息都带有当前玩家状态。下面的页面可以直接保存成 `index.html` 来检查按键、计数与断开。
 
 ```html
