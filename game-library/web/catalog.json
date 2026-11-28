@@ -9123,78 +9123,6 @@
       ]
     },
     {
-      "id": "bandit",
-      "zh": "金库大盗",
-      "en": "Vault Breakers (formerly Bandit)",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "《Bandit》现为多人版《Vault Breakers》。金库模式至少需要两人，可创建或加入房间。原作支持键鼠和标准手柄。",
-        "en": "Bandit is now Vault Breakers. Heist needs at least two players. Create or join a room. Play with keyboard and mouse or a standard gamepad."
-      },
-      "files": [
-        {
-          "path": "web/bandit/thumb.webp",
-          "bytes": 48898,
-          "sha256": "2f952e0803606e3aa942019ac57312aa4e63d55efa9a7e3ab6956539b2fc3dff"
-        }
-      ]
-    },
-    {
-      "id": "noir-extreme",
-      "zh": "黑色侦探：雨夜",
-      "en": "NOIR EXTREME",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "在「NOIR CITY」标题页开始，进入《NOIR EXTREME》第一章餐馆。WASD 移动、鼠标观察、E 交互。支持标准手柄。",
-        "en": "Start from the NOIR CITY title screen to enter the original NOIR EXTREME diner chapter. Move with WASD, look with the mouse and interact with E. Standard gamepads are supported."
-      },
-      "files": [
-        {
-          "path": "web/noir-extreme/thumb.webp",
-          "bytes": 34578,
-          "sha256": "a62d84d3c5856d4999354b52dce2f86bc706e01d3cb3e990274d55a15c424a55"
-        }
-      ]
-    },
-    {
-      "id": "vespertine",
-      "zh": "暮海点灯人",
-      "en": "Vespertine",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "选标题页第一项开始、续玩或重玩，再选「ROW OUT」出航。移动指针划船，靠近微光收集。点击或按空格放出灯火，Esc 回岸。",
-        "en": "Choose the first title-menu option to start, continue or replay, then ROW OUT. Move the pointer to row near wisps and collect them. Click or press Space to flare. Esc returns to shore."
-      },
-      "files": [
-        {
-          "path": "web/vespertine/thumb.webp",
-          "bytes": 2564,
-          "sha256": "a117e173fa9e38702c5ac9bbdfbb819397f1e2b7810c7617e807ccdc445937a3"
-        }
-      ]
-    },
-    {
-      "id": "daejeon-campus",
-      "zh": "大田都市科学高中专业探索",
-      "en": "Daejeon Urban Science High School Department Tour",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "选「입장하기」参观学校，「미니게임」体验小游戏。点击、空格或回车推进韩语对白，选「시작」开始小游戏。",
-        "en": "Choose 입장하기 for the campus tour or 미니게임 for minigames. Click, press Space or Enter to advance Korean dialogue. 시작 starts the selected minigame."
-      },
-      "files": [
-        {
-          "path": "web/daejeon-campus/thumb.webp",
-          "bytes": 52324,
-          "sha256": "44a86f4ddbc67fd55958981b80cae8bce69743e45e0239212066965046e450a2"
-        }
-      ]
-    },
-    {
       "id": "openaero-dfw",
       "zh": "达拉斯飞行模拟",
       "en": "OpenAero DFW",
@@ -9820,24 +9748,6 @@
           "path": "web/openaero-dfw/tv.html",
           "bytes": 48186,
           "sha256": "89ea082965f82716ef193aae8b786833304993b7f908f0e8c99fa7192a6f0615"
-        }
-      ]
-    },
-    {
-      "id": "struggle-bus",
-      "zh": "飞天涂色巴士",
-      "en": "Struggle Bus",
-      "category": "flight",
-      "kind": "hosted",
-      "controls": {
-        "zh": "方向键或 WASD 驾驶，S 爬升，W 俯冲。空格喷漆，长按蓄力，E、Q 换挡。",
-        "en": "Steer with the arrows or WASD. S climbs and W dives. Press or hold Space to paint, and shift gears with E or Q."
-      },
-      "files": [
-        {
-          "path": "web/struggle-bus/thumb.webp",
-          "bytes": 56880,
-          "sha256": "aa10b47fb3c123c1102766a21994a6bdd04ef1fe684d50a336b475a5ce929710"
         }
       ]
     },
@@ -16092,24 +16002,6 @@
           "path": "web/bloom-hop/tv.html",
           "bytes": 225338,
           "sha256": "9a2cd649982b7355cae725b83f0d82bd91647f95bd16309d3aafbfa7aa4cb30a"
-        }
-      ]
-    },
-    {
-      "id": "fish-loop",
-      "zh": "鱼群环线",
-      "en": "Fish Loop",
-      "category": "puzzle",
-      "kind": "hosted",
-      "controls": {
-        "zh": "点鱼车，把车尾相连的同色鱼放进环形管道。鱼会自动进入车尾同色且有空位的车，没有匹配的车时可进入空车。",
-        "en": "Click or tap a bus to send its tail group of same-colour fish into the pipe. Fish board buses with a matching tail and room. If none match, they can enter an empty bus."
-      },
-      "files": [
-        {
-          "path": "web/fish-loop/thumb.webp",
-          "bytes": 84904,
-          "sha256": "d6c0d8434d88041506c09de2d44cdfe800bdf89f470eda38bbc51c10a8a300c7"
         }
       ]
     }

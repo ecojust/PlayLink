@@ -84,7 +84,7 @@
 
 Open **Games → Online games** in pureTV Manager and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. Open **Local games** to load your own web game and test its controller input with MCP. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Play in a browser](https://ecojust.github.io/pureTV/)
 
-Standalone game packages start in Simplified Chinese. The six games hosted by their authors retain their original in-game languages.
+Standalone game packages start in Simplified Chinese.
 
 <!-- game-index:start -->
 
@@ -232,11 +232,7 @@ Standalone game packages start in Simplified Chinese. The six games hosted by th
 
 <img src="docs/branding/platforms/android-tv.png" width="22" height="22" alt=""> Android TV · <img src="docs/branding/platforms/macos.png" width="22" height="22" alt=""> macOS · <img src="docs/branding/platforms/windows.png" width="22" height="22" alt=""> Windows x64 · <img src="docs/branding/platforms/controller.png" width="22" height="22" alt=""> Controller supported · <img src="docs/branding/platforms/upstream.png" width="22" height="22" alt=""> Original repository
 
-### Play the original games online
-
-[Vault Breakers (formerly Bandit)](https://ecojust.github.io/pureTV/games/bandit/tv.html) · [Fish Loop](https://ecojust.github.io/pureTV/games/fish-loop/tv.html) · [NOIR EXTREME](https://ecojust.github.io/pureTV/games/noir-extreme/tv.html) · [Struggle Bus](https://ecojust.github.io/pureTV/games/struggle-bus/tv.html) · [Vespertine](https://ecojust.github.io/pureTV/games/vespertine/tv.html) · [Daejeon Urban Science High School Department Tour](https://ecojust.github.io/pureTV/games/daejeon-campus/tv.html)
-
-[Download the Android TV app for all six games](resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1) · [TV controls](resource/apps/hosted-games/)
+[Android TV app for the author-hosted games](resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1) · [TV controls](resource/apps/hosted-games/)
 
 <!-- game-index:end -->
 

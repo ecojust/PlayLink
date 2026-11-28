@@ -8,9 +8,8 @@ from zipfile import ZipFile
 from pathlib import PurePosixPath
 
 from host import ALIASES
-from hosted_games import hosted_cover, hosted_games
 from launcher import matching_file
-from prepare_standalone import source_revision, tracked_file
+from prepare_standalone import source_revision
 from stage_web_games import write_player_assets
 
 
@@ -45,12 +44,6 @@ def stage(apks, output):
     output.mkdir(parents=True, exist_ok=True)
     for name in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
         shutil.copyfile(source / name, output / name)
-
-    # Browsing the online section also works without contacting the authors' sites.
-    for game in hosted_games():
-        target = output / game['id']
-        target.mkdir()
-        (target / 'thumb.webp').write_bytes(hosted_cover(game, tracked_file))
 
     for game in catalog:
         slug = game['id']

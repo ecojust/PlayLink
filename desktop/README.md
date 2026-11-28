@@ -146,7 +146,7 @@ python3 tools/pc-games/web_index.py /tmp/puretv-site
 python3 -m http.server --directory /tmp/puretv-site 8080
 ```
 
-发布时把验证过的站点内容同步到 `gh-pages` 根目录，保留根目录的 `.nojekyll`。`tools/pc-games/catalog.json` 和 `hosted-games.json` 提供 56 张卡片及来源。桌面客户端根据 `apps.b14f.com` 游戏清单中的 `web/<id>/tv.html` 判断能否下载游玩。桌面界面的浏览器预览可从同一游戏库预览已提供的游戏。[线上游戏目录](https://ecojust.github.io/pureTV/)
+发布时把验证过的站点内容同步到 `gh-pages` 根目录，保留根目录的 `.nojekyll`。`tools/pc-games/catalog.json` 提供网页游戏站的 50 张卡片及来源。桌面客户端根据 `apps.b14f.com` 游戏清单中的 `web/<id>/tv.html` 判断能否下载游玩。桌面界面的浏览器预览可从同一游戏库预览已提供的游戏。[线上游戏目录](https://ecojust.github.io/pureTV/)
 
 ## 论坛
 

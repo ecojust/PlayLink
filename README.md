@@ -84,7 +84,7 @@
 
 在 pureTV Manager 的「游戏 → 线上游戏」中点击封面即可游玩，支持离线的游戏会在首次打开时下载。用「部署到电视」可将目录中的游戏安装到已连接的电视。「本地游戏」可载入自己的网页游戏，并通过 MCP 检验手柄输入。[开发者接入说明](desktop/docs/mcp.md) · [电脑游玩与电视部署](docs/guide/README.md#从网页游戏准备电视-apk) · [浏览器游戏入口](https://ecojust.github.io/pureTV/)
 
-独立安装的游戏默认使用简体中文。六款作者在线原作保留游戏内原文。
+独立安装的游戏默认使用简体中文。
 
 <!-- game-index:start -->
 
@@ -232,11 +232,7 @@
 
 <img src="docs/branding/platforms/android-tv.png" width="22" height="22" alt=""> Android TV · <img src="docs/branding/platforms/macos.png" width="22" height="22" alt=""> macOS · <img src="docs/branding/platforms/windows.png" width="22" height="22" alt=""> Windows x64 · <img src="docs/branding/platforms/controller.png" width="22" height="22" alt=""> 支持手柄 · <img src="docs/branding/platforms/upstream.png" width="22" height="22" alt=""> 原作仓库
 
-### 作者在线原版
-
-[金库大盗](https://ecojust.github.io/pureTV/games/bandit/tv.html) · [鱼群环线](https://ecojust.github.io/pureTV/games/fish-loop/tv.html) · [黑色侦探：雨夜](https://ecojust.github.io/pureTV/games/noir-extreme/tv.html) · [飞天涂色巴士](https://ecojust.github.io/pureTV/games/struggle-bus/tv.html) · [暮海点灯人](https://ecojust.github.io/pureTV/games/vespertine/tv.html) · [大田都市科学高中专业探索](https://ecojust.github.io/pureTV/games/daejeon-campus/tv.html)
-
-[下载六款共用的 Android TV 安装包](resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1) · [电视操作说明](resource/apps/hosted-games/)
+[作者托管游戏 Android TV 合集](resource/apps/hosted-games/hosted-games-0.1.0.apk?raw=1) · [电视操作说明](resource/apps/hosted-games/)
 
 <!-- game-index:end -->
 

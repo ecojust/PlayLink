@@ -640,8 +640,14 @@ mod tests {
     #[test]
     fn download_requires_a_web_entry_independent_of_apk_kind() {
         let directory = tempfile::tempdir().unwrap();
-        let mut catalog =
-            from_listing(br#"<a href="kart-rush/">K</a><a href="fish-loop/">F</a>"#).unwrap();
+        let mut catalog = from_listing(br#"<a href="kart-rush/">K</a>"#).unwrap();
+        catalog.games.push(
+            serde_json::from_value(serde_json::json!({
+                "id": "fish-loop", "zh": "鱼群环线", "en": "Fish Loop", "category": "puzzle",
+                "kind": "hosted", "files": []
+            }))
+            .unwrap(),
+        );
         catalog.shared.clear();
         assert_eq!(catalog.games.len(), 2);
         for game in &mut catalog.games {

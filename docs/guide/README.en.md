@@ -56,15 +56,9 @@ Open **Games → Online games** and select a playable cover. On first launch, th
 
 To play your own web game, open **Games → Local games**, add the folder containing its `index.html`, and select the new card. The game can read pureTV controller input over WebSocket. Copy the MCP configuration from the same tab to send test button presses and inspect the session from your development tool. [Controller protocol and MCP tools](../../desktop/docs/mcp.md)
 
-Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files. The original web player opens the authors’ sites for the six titles below. Those sites serve the game code and assets. The pureTV packaging script copies only the covers, so their cards show “No downloadable game package yet.” You can still play them on the project’s web game site or choose **Deploy to TV** on a card.
+Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files.
 
-| Category | Games |
-| --- | --- |
-| Action, RPGs and exploration | Vault Breakers (formerly Bandit), NOIR EXTREME, Vespertine, Daejeon Urban Science High School Department Tour |
-| Flight simulation | Struggle Bus |
-| Puzzles and brainteasers | Fish Loop |
-
-When playing these six games on the web game site, choose **Game guide** for objectives, controls and the meaning of on-screen terms. Each game supports the input devices chosen by its author. To use a pureTV Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open. Choose **Back to games** to return to the catalog.
+To use a pureTV Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open. Choose **Back to games** to return to the catalog.
 
 To play from the project homepage, select **Play in browser** on a game card. The browser version supports keyboard play without installing the manager. [Browse web games](https://ecojust.github.io/pureTV/)
 
@@ -96,7 +90,7 @@ python3 -m venv .venv
 
 Choose a game on the homepage, select its TV icon to download the signed APK, and install it on the television. If you downloaded the source archive, extract it and install the APK from `joystick-games/<game-id>/`. [Browse the homepage game catalog](../../README.en.md#games) · [Download the six updated and new games](../../joystick-games/README.md#game-expansion)
 
-The six author-hosted games are also available together in one Android TV app, linked from the homepage. Open pureTV Online Games and select a title with the remote or scan the code with a phone on the same network. Press Back during play to see the Chinese guide and controls. [TV app and controls](../../resource/apps/hosted-games/)
+The six author-hosted games are also available together in one Android TV app, listed under the management tools on the homepage. Open pureTV Online Games and select a title with the remote or scan the code with a phone on the same network. Press Back during play to see the Chinese guide and controls. [TV app and controls](../../resource/apps/hosted-games/)
 
 Open the game on the TV. Connect your phone to the same LAN and scan the QR code on the game's menu. The page on the phone becomes a virtual controller. Use its direction pad and action buttons while watching the TV. The connection display shows the occupied seat. Open the menu or pause screen to view connection details.
 
