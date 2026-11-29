@@ -118,7 +118,14 @@
       songTime - naturalStart.position >= 1;
     const meters={engine:engineMeter?.(),rawWorklet:workletMeter?.(),fallback:fallbackMeter?.(),mix:mixMeter?.(),music:musicMeter?.(),decodedSong:songBufferMeter?.()};
     const params=Object.fromEntries([...(audio?.engine?.node?.parameters || [])].map(([name,param])=>[name,param.value]));
-    const snapshot = {
+    const canvas = document.querySelector('#view');
+    const scene = {
+      canvas: canvas && [canvas.width,canvas.height,canvas.clientWidth,canvas.clientHeight],
+      visibility: document.visibilityState, documentMs: Math.round(performance.now()),
+      renderer: app?.ctx?.renderer?.info?.render?.calls ?? null,
+      resources: performance.getEntriesByType('resource').filter(r=>r.duration>350 || r.name.endsWith('.js')).map(r=>({file:r.name.split('/').pop().split('?')[0],ms:Math.round(r.duration),end:Math.round(r.responseEnd),bytes:r.transferSize})).slice(-20)
+    };
+    const snapshot = {scene,
       type: 'horizon', documentId, nativePads: nativePads(), unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
       autopilot: state?.autopilot ?? null, focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
       paused: state?.paused ?? null, audioReady: audio?.ready ?? false,

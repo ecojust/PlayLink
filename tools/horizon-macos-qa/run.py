@@ -95,6 +95,7 @@ def observe(label,seconds):
     print('::notice title='+label+'::'+json.dumps(intervals[-1]),flush=True)
 intervals=[]
 rapid_taps={}
+scenes=[]
 seen=set()
 try:
     until('shell',lambda:shell().get('nav'),90)
@@ -111,8 +112,19 @@ try:
         if not shell().get('dialog'):
             print('::warning title=Native card click missed::'+json.dumps(native()),flush=True)
             cmd('js',js="document.querySelector('[data-play-game=\"horizon-drive\"]').click()")
+        until('player opened',lambda:shell().get('dialog'))
+        foreground(str(n)+' player open')
         until('new game document',lambda:game().get('ready') and game().get('documentId') not in seen,120)
         seen.add(game()['documentId']);time.sleep(2.4)
+        if info['CFBundleShortVersionString']=='0.10.5':
+            def first_frame():
+                if not native().get('key') or not native().get('appActive'):
+                    foreground(str(n)+' during scene startup')
+                return shell().get('start',{}).get('puretv:game-first-frame') and shell().get('playerReady')
+            until('first visible game frame',first_frame,120)
+        scene=dict(round=n,doc=game()['documentId'],shell=shell().get('start'),scene=game().get('scene'),native=native())
+        scenes.append(scene)
+        print('::notice title=Scene ready '+str(n)+'::'+json.dumps({'shell':scene['shell'],'canvas':(scene['scene'] or {}).get('canvas'),'nativeActive':native()['appActive']}),flush=True)
         foreground(str(n)+' before pad')
         time.sleep(1)
         until('TCP status',lambda:re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']),50)
@@ -175,7 +187,7 @@ try:
         until('game closed',lambda:not shell()['dialog'])
         stream.close();sock.close();stream=None
         observe(f'{n}-closed',3)
-    (wd/'result.json').write_text(json.dumps(dict(appVersion=info['CFBundleShortVersionString'],revision=revision,rapidTcpCamera=rapid_taps,intervals=intervals),indent=2))
+    (wd/'result.json').write_text(json.dumps(dict(appVersion=info['CFBundleShortVersionString'],revision=revision,rapidTcpCamera=rapid_taps,sceneStartup=scenes,intervals=intervals),indent=2))
 finally:
     (wd/'intervals.json').write_text(json.dumps(intervals))
     if stream:stream.close();sock.close()
