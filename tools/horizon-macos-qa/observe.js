@@ -5,7 +5,7 @@
   if (!handler || !location.pathname.endsWith('/horizon-drive/tv.html')) return;
 
   const assetHashes = {};
-  for (const file of ['tv-controls.js','game-config.json','traveling-light.mp3']) {
+  for (const file of ['tv-controls.js','game-config.json','traveling-light.mp3','horizon-drive.js','engine-worklet.js']) {
     fetch(file).then(r => r.arrayBuffer()).then(bytes => crypto.subtle.digest('SHA-256',bytes)).then(hash => {
       assetHashes[file] = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2,'0')).join('');
     }).catch(e => recordError('Hash check: '+e));
