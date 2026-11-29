@@ -56,7 +56,7 @@ static void movePointer(WKWebView *view, double x, double y) {
             NSDictionary *c = [NSJSONSerialization JSONObjectWithData:cmd options:0 error:nil];
             [NSFileManager.defaultManager removeItemAtPath:path(@"command.json") error:nil];
             NSString *op=c[@"op"];
-            if ([op isEqual:@"front"]) { [NSApp activateIgnoringOtherApps:YES]; [w makeKeyAndOrderFront:nil]; }
+            if ([op isEqual:@"front"]) { [NSRunningApplication.currentApplication activateWithOptions:NSApplicationActivateIgnoringOtherApps]; [NSApp activateIgnoringOtherApps:YES]; [w makeKeyAndOrderFront:nil]; }
             if ([op isEqual:@"fullscreen"]) [w toggleFullScreen:nil];
             if ([op isEqual:@"move"]) movePointer(view,[c[@"x"] doubleValue],[c[@"y"] doubleValue]);
             if ([op isEqual:@"click"]) {
@@ -84,7 +84,7 @@ static void movePointer(WKWebView *view, double x, double y) {
         [view evaluateJavaScript:@"window.audioQaShell?.()" completionHandler:^(id page,NSError *err){
             if ([page isKindOfClass:NSDictionary.class]) {
                 save(@"state.json",@{@"nativeFullscreen":@((w.styleMask&NSWindowStyleMaskFullScreen)!=0),
-                    @"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
+                    @"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"appActive":@(NSApp.isActive),@"pid":@(NSProcessInfo.processInfo.processIdentifier),@"frontPid":@(NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),@"screen":NSStringFromRect(w.screen.frame),
                     @"windowFrame":NSStringFromRect(w.frame),@"page":page});
             }
         }];

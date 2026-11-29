@@ -15,8 +15,9 @@
       assetHashes[file] = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2,'0')).join('');
     }).catch(e => recordError('Hash check: '+e));
   }
-  let controls = null;
+  let controls = null, activity = null;
   window.addEventListener('message', e => {
+    if (e.data?.type === 'puretv:game-activity') activity = {active:e.data.active,time:Date.now(),origin:e.origin,parent:e.source===window.parent};
     if (e.data?.type === 'puretv:controller-state') {
       controls = {origin:e.origin, parent:e.source === window.parent, revision:e.data.state?.revision,
         Y:e.data.state?.players?.[0]?.buttonCounters?.Y, pressed:e.data.state?.players?.[0]?.buttons?.Y};
@@ -129,7 +130,7 @@
       musicPeak: meters.decodedSong?.peak ?? meters.music?.peak ?? null, songPlaying, songAdvanced: advanced,
       songRoute:decodedPlayer?'buffer':'element',songTime, songVolume: song?.volume ?? null,
       songMuted: song?.muted ?? null, songError: lastPlayError,
-      controls, errors: errors.slice()
+      controls, activity, hostActive:window.PureTVPC?.active ?? null, hostInfo:window.PureGameHost?.getInfo?.() ?? null, errors: errors.slice()
     };
     // A WKScriptMessage can carry non-finite numbers; JSON evidence must preserve them by name.
     handler.postMessage(JSON.parse(JSON.stringify(snapshot, (_key,value) =>

@@ -54,6 +54,17 @@ def until(label,fn,seconds=18):
     raise RuntimeError(label+' timed out')
 def shell():return native().get('page',{})
 def game():return states().get('horizon',{})
+def foreground(label):
+    def front():
+        state=native()
+        return state.get('key') and state.get('appActive') and state.get('frontPid')==p.pid
+    if not front():
+        print('::notice title=Restoring foreground '+label+'::'+json.dumps(native()),flush=True)
+    for _ in range(4):
+        if front():break
+        cmd('front');time.sleep(.8)
+    until(label+' active key window',front,8)
+    until(label+' tauri focus',lambda:shell().get('tauriFocused') is True,8)
 def click(key,selector):
     until(key+' exists',lambda:shell().get(key),60)
     cmd('js',js="document.querySelector("+json.dumps(selector)+")?.scrollIntoView({block:'center',inline:'nearest'})")
@@ -80,16 +91,16 @@ def observe(label,seconds):
             records.append(game())
         if stream:msg('ping')
         time.sleep(.7)
-    intervals.append(dict(label=label,start=start,end=stamp(),pid=p.pid,doc=game().get('documentId'),full=native().get('nativeFullscreen'),samples=len(records),focus=[s.get('focused') for s in records],paused=[s.get('paused') for s in records],camera=[s.get('camera') for s in records],engine=[round(s.get('enginePeak') or 0,5) for s in records],throttle=[s.get('throttle') for s in records],songAdvanced=[s.get('songAdvanced') for s in records],nonfinite=[s.get('meters',{}).get('engine',{}).get('nonfinite') for s in records]))
+    intervals.append(dict(label=label,start=start,end=stamp(),pid=p.pid,doc=game().get('documentId'),full=native().get('nativeFullscreen'),native=native(),active=game().get('hostActive'),activity=game().get('activity'),samples=len(records),focus=[s.get('focused') for s in records],paused=[s.get('paused') for s in records],camera=[s.get('camera') for s in records],engine=[round(s.get('enginePeak') or 0,5) for s in records],throttle=[s.get('throttle') for s in records],songAdvanced=[s.get('songAdvanced') for s in records],nonfinite=[s.get('meters',{}).get('engine',{}).get('nonfinite') for s in records]))
     print('::notice title='+label+'::'+json.dumps(intervals[-1]),flush=True)
 intervals=[]
 seen=set()
 try:
     until('shell',lambda:shell().get('nav'),90)
-    cmd('front')
-    until('front',lambda:native().get('key'))
+    foreground('library')
     cmd('js',js='document.querySelector(\'[data-page="games"]\').click()')
     for n in range(1,4):
+        foreground(str(n)+' library')
         if n==3 and not native()['nativeFullscreen']:
             cmd('fullscreen');until('fullscreen before third entry',lambda:native()['nativeFullscreen']);time.sleep(1.2)
         click('card','[data-play-game="horizon-drive"]')
@@ -101,6 +112,8 @@ try:
             cmd('js',js="document.querySelector('[data-play-game=\"horizon-drive\"]').click()")
         until('new game document',lambda:game().get('ready') and game().get('documentId') not in seen,120)
         seen.add(game()['documentId']);time.sleep(2.4)
+        foreground(str(n)+' before pad')
+        time.sleep(1)
         until('TCP status',lambda:re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']),50)
         port=int(re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']).group(1))
         sock=socket.create_connection(('127.0.0.1',port),timeout=5);stream=sock.makefile('rwb')
@@ -108,7 +121,8 @@ try:
         msg('hello')
 
         print('::notice title=entry-'+str(n)+'::'+json.dumps({'native':native(),'game':game()},ensure_ascii=False),flush=True)
-        if game()['paused']:tap('START')
+        if game()['paused']:
+            tap('START');time.sleep(1.4)
         if game().get('camera')=='cockpit':tap('Y')
         button('UP',True);observe(f'{n}-motor',8);button('UP',False)
         for _ in range(7):
@@ -123,6 +137,8 @@ try:
             was=native()['nativeFullscreen'];cmd('fullscreen')
             until('toggled fullscreen',lambda:native()['nativeFullscreen']!=was)
             time.sleep(2.0)
+            foreground(str(n)+' fullscreen transition')
+            time.sleep(1)
             # Do not focus, click into the game or resume missed events inside the iframe.
             button('UP',True);observe(f'{n}-toggled',8);button('UP',False)
         if n==3:
@@ -149,6 +165,9 @@ try:
             # Record the inaccessible native toolbar before invoking its ordinary action.
             # The capture for this game has ended. Continue collecting the third launch.
             print('::warning title=Library return control::'+json.dumps(native()),flush=True)
+            cmd('js',js="document.querySelector('[data-close-game]').click()")
+        time.sleep(.8)
+        if shell().get('dialog'):
             cmd('js',js="document.querySelector('[data-close-game]').click()")
         until('game closed',lambda:not shell()['dialog'])
         stream.close();sock.close();stream=None
