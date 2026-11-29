@@ -2,7 +2,15 @@
 
 这套设计用 M12 自复位按钮、硅胶堵头和可拆面板组成可重排的手柄，内部容纳 ESP32 DevKitC。用户通过换位按钮、堵头和接线调整布局。当前交付为可继续编辑的 Blender 机械样机。
 
-![整机](images/assembled.png)
+## M12-R2 改进版
+
+[下载可编辑的 M12-R2 Blender 模型](M12-R2.blend)。模型包含整机、装配分解、肩键与 USB、面板背面四个场景。握把延长约 13 mm，25 孔阵列居中，面板背面增加两条加强筋。两侧摇杆使用独立可拆托架，ESP32 向 USB 开口移动 7.25 mm。托架按 28 × 25 × 1.6 mm 参考板建模，实际板型、摇杆行程和握感仍需打样校核。
+
+![M12-R2 整机、装配分解及孔位图](images/M12-R2-design.png)
+
+以下尺寸、生成脚本及装配说明对应原版 M12-Modular-Grid。
+
+![原版整机](images/assembled.png)
 
 ## 设计思路
 
@@ -16,7 +24,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `M12-Modular-Grid.blend` | 最新装配模型，包含外壳、25 孔面板、按钮、堵头、双摇杆参考、ESP32 及紧固件参考 |
+| `M12-Modular-Grid.blend` | 原版装配模型，包含外壳、25 孔面板、按钮、堵头、双摇杆参考、ESP32 及紧固件参考 |
 | `build_controller.py` | 生成同目录模型和预览的 Blender 脚本 |
 | `images/assembled.png` | 合壳视图 |
 | `images/exploded.png` | 分解视图 |
