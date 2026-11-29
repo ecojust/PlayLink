@@ -153,6 +153,18 @@ class GripForm:
         return result
 
 
+def triangulate_boss_lands(mesh):
+    """Fix the planar tessellation around the screw roots before lifting the floor."""
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    lands = [f for f in bm.faces if len(f.verts)>4 and all(v.co.z < -12 for v in f.verts)
+             and any((abs(v.co.x)-63.)**2+(v.co.y+37.5)**2 < 4.5**2 for v in f.verts)]
+    bmesh.ops.triangulate(bm,faces=lands,ngon_method='EAR_CLIP')
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+
+
 def reinforce_floor(mesh, points, pads):
     """Add internal grip-floor stock without displacing the outer palm face."""
     normal = np.empty(len(mesh.vertices)*3,dtype=np.float32)
@@ -284,9 +296,12 @@ def build(code):
         attachments.append((pad,pts,heights))
     for shell in (top,base):
         palm_stations(shell.data)
+        stock = profile['params'].get('cavity_lift') if shell==base else None
+        if stock:
+            triangulate_boss_lands(shell.data)
         points = form.deform(sampled(shell.data))
-        if shell == base and profile['params'].get('cavity_lift'):
-            reinforce_floor(shell.data,points,profile['params']['cavity_lift'])
+        if stock:
+            reinforce_floor(shell.data,points,stock)
         update(shell.data,points)
     bpy.context.view_layer.update()
     for pad,pts,heights in attachments:
