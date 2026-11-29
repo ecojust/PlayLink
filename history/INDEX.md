@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-11-29-003](2026-11-29-003.md) | in_progress | 地平线驾驶重复进入、全屏与开场闪烁 | 正在核对 macOS 播放器与游戏运行时 |
 | [2026-11-29-002](2026-11-29-002.md) | completed | Manager 全屏游玩、游戏卡片与全局排版 | [PR #131](https://github.com/ecojust/pureTV/pull/131) 已合并，已发布并校验 [Manager 0.10.4](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.4)，210 项界面回归与[正式 Mac 安装包全屏验证](https://github.com/ecojust/pureTV/actions/runs/46236163579)通过 |
 | [2026-11-29-001](2026-11-29-001.md) | completed | 地平线驾驶车内音乐、游戏来源表及新版发布 | 已发布 [Manager 0.10.3](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.3) 并校验五个安装文件；[macOS 系统录音](https://github.com/ecojust/pureTV/actions/runs/46233013896/job/141253315827)确认键盘与纯手柄均可听到车内音乐和引擎；已列出 51 款游戏来源 |
 | [2026-11-28-014](2026-11-28-014.md) | completed | 接入 Horizon Drive、手柄、实玩封面及电视打包 | [PR #124](https://github.com/ecojust/pureTV/pull/124) 增加双语游戏卡片和实玩封面。已上线网页版，已在 Android 16 TV 模拟器安装签名 APK 并通过扫码手柄驾驶。[截图与下载](../reference/docs/guide/horizon-drive/README.md) |
