@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-28-015](2026-11-28-015.md) | in_progress | 盘点缺封面的网页游戏并补实际画面 | 保留 2,297 条网页候选，已核实 835 条实际画面。部分外部入口返回 HTTP 503。[清单](../reference/joystick-games/todo1128.md) |
+| [2026-11-28-015](2026-11-28-015.md) | in_progress | 盘点缺封面的网页游戏并补实际画面 | 保留 2,297 条网页候选，已核实 837 条实际画面。部分外部入口返回 HTTP 503。[清单](../reference/joystick-games/todo1128.md) |
 | [2026-11-28-014](2026-11-28-014.md) | completed | 接入 Horizon Drive、手柄、实玩封面及电视打包 | [PR #124](https://github.com/ecojust/pureTV/pull/124) 增加双语游戏卡片和实玩封面。已上线网页版，已在 Android 16 TV 模拟器安装签名 APK 并通过扫码手柄驾驶。[截图与下载](../reference/docs/guide/horizon-drive/README.md) |
 | [2026-11-28-013](2026-11-28-013.md) | completed | 本地游戏注册前校验封面与名称，统一卡片并支持部署到电视 | [PR #122](https://github.com/ecojust/pureTV/pull/122) 完成注册校验和同款卡片，两款本地游戏在离线 Android 16 TV 模拟器安装、启动并响应手柄按键。[截图与验收记录](../desktop/docs/local-game-tv-verification/README.md) |
 | [2026-11-28-012](2026-11-28-012.md) | completed | 发布含独立游戏 MCP 的桌面客户端 | [0.10.0 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) 已设为 Latest，五包校验通过。正式 Linux 客户端已通过独立游戏 MCP 验证贪吃蛇和模拟手柄。[发布验收](../desktop/docs/release-0.10.0-evidence/README.md) |
