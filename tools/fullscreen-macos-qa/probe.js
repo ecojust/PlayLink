@@ -16,12 +16,20 @@
       if(signature!==last && timeline.length<160){timeline.push({t:Math.round(performance.now()),...state});last=signature;}
       return state;
     };
-    const start=performance.now();
-    function observePaint(){observe();if(performance.now()-start<15000) requestAnimationFrame(observePaint);}
+    let rafCount=0, lastRAF=0, stopped=false;
+    addEventListener('pagehide',()=>{stopped=true;});
+    function observePaint(){
+      rafCount++;lastRAF=Date.now();
+      if(rafCount<240 || rafCount%15===0)observe();
+      if(!stopped)requestAnimationFrame(observePaint);
+    }
     requestAnimationFrame(observePaint);
     setInterval(()=>{
       const state=observe(), app=window.__app;
       parent.postMessage({fullscreenQaChild:true,url:location.href,epoch,state,timeline,beat:Date.now(),errors:errors.slice(-12),scriptEvents:scriptEvents.slice(-12),
+        docState:document.readyState,rafCount,lastRAF,errorText:document.querySelector('.horizon-startup-error,pre')?.textContent?.slice(0,1300)||'',
+        scriptTags:[...document.scripts].filter(s=>s.src).map(s=>s.src.split('/').pop()),
+        moduleTimings:performance.getEntriesByType('resource').filter(r=>/\/(manager-bridge|horizon-drive|tv-controls)\.js(?:[?#]|$)/.test(r.name)).map(r=>({file:new URL(r.name).pathname.split('/').pop(),start:r.startTime,end:r.responseEnd,duration:r.duration,bytes:r.encodedBodySize})),
         resources:performance.getEntriesByType('resource').filter(r=>/\/(manager-bridge|horizon-drive|tv-controls)\.js(?:[?#]|$)/.test(r.name)).map(r=>new URL(r.name).pathname.split('/').pop()),
         frame:app?.frame?.count, ready:!!app || (document.readyState==='complete' && !!document.querySelector('#battlefield'))},'*');
     },180);
@@ -53,7 +61,9 @@
   });
   setInterval(()=>queryFullscreen('poll'),750);
   let child=null, currentFrame=null, lastSignature='', paints=[], events=[];
+  let parentRaf=0,lastParentRAF=0;
   function parentPaint() {
+    parentRaf++;lastParentRAF=Date.now();
     const dialog=document.querySelector('dialog.game-player[open]'), frame=dialog?.querySelector('iframe');
     if(frame && frame!==currentFrame){currentFrame=frame;lastSignature='';paints=[];events=[];child=null;}
     if(frame){
@@ -88,7 +98,7 @@
     const hit=(x,y)=>element(document.elementFromPoint(x,y));
     const exitButton=dialog?.querySelector('[data-close-game]'),e=rect(exitButton);
     const cover=Array.from(document.querySelectorAll('[data-play-game] img'));
-    return {pointerEvents,fullscreenQueries,paints,events,toggle:rect(dialog?.querySelector("[data-toggle-game-fullscreen]")),card:rect(q('[data-play-game="horizon-drive"]')),nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
+    return {wall:Date.now(),parentRaf,lastParentRAF,pointerEvents,fullscreenQueries,paints,events,toggle:rect(dialog?.querySelector("[data-toggle-game-fullscreen]")),card:rect(q('[data-play-game="horizon-drive"]')),nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
       exitHit:!!exitButton && document.elementFromPoint(e.x+e.w/2,e.y+e.h/2)?.closest('[data-close-game]')===exitButton,active:element(document.activeElement),frame:rect(frame),url:frame?.src || '',
       child:child?.url===frame?.src ? child : null,toolbar:rect(dialog?.querySelector('.game-player-toolbar')),exit:rect(dialog?.querySelector('[data-close-game]')),
       middleTop:hit(innerWidth/2,10),innerTop:hit(innerWidth/2,31),leftTop:hit(15,10),
