@@ -1,0 +1,52 @@
+[
+  {
+    "title": "",
+    "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+    "annotation_level": "warning"
+  },
+  {
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "annotation_level": "failure"
+  },
+  {
+    "title": "Failed audio intervals",
+    "message": "[\"incomplete capture or missing calibration\", \"2-toggled\"]",
+    "annotation_level": "failure"
+  },
+  {
+    "title": "Mac system 2-toggled",
+    "message": "{\"full\": 0, \"pid\": 1403, \"doc\": \"64dc6c02-7383-4caf-a93c-69285022f385\", \"rms\": 0.00101, \"focus\": 0, \"samples\": 8, \"drive\": 0, \"finiteEngine\": 8, \"cockpit\": 8, \"songAdvanced\": 0, \"matches\": [[0.086, 94.12], [0.099, 15.31], [0.094, 105.24], [0.105, 93.63], [0.099, 13.31], [0.091, 13.32], [0.093, 80.28], [0.093, 15.3]], \"passed\": false}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 2-cockpit",
+    "message": "{\"full\": 1, \"pid\": 1403, \"doc\": \"64dc6c02-7383-4caf-a93c-69285022f385\", \"rms\": 0.15421, \"focus\": 5, \"samples\": 5, \"drive\": 5, \"finiteEngine\": 5, \"cockpit\": 5, \"songAdvanced\": 5, \"matches\": [[0.931, 1.21], [0.868, 2.21], [0.831, 3.21], [0.828, 4.21], [0.771, 5.21], [0.81, 6.21], [0.776, 7.21], [0.805, 8.21]], \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 2-motor",
+    "message": "{\"full\": 1, \"pid\": 1403, \"doc\": \"64dc6c02-7383-4caf-a93c-69285022f385\", \"rms\": 0.0665, \"focus\": 3, \"samples\": 3, \"drive\": 3, \"finiteEngine\": 2, \"cockpit\": 0, \"songAdvanced\": 0, \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 1-closed",
+    "message": "{\"full\": 0, \"pid\": 1403, \"doc\": \"442b867c-a210-471b-8faa-5b8fe49fdc48\", \"rms\": 0.0, \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 1-cockpit",
+    "message": "{\"full\": 1, \"pid\": 1403, \"doc\": \"442b867c-a210-471b-8faa-5b8fe49fdc48\", \"rms\": 0.15438, \"focus\": 6, \"samples\": 6, \"drive\": 5, \"finiteEngine\": 6, \"cockpit\": 6, \"songAdvanced\": 6, \"matches\": [[0.964, 1.01], [0.891, 2.01], [0.842, 3.01], [0.846, 4.01], [0.806, 5.01], [0.864, 6.01], [0.839, 7.01], [0.815, 8.01]], \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 1-motor",
+    "message": "{\"full\": 1, \"pid\": 1403, \"doc\": \"442b867c-a210-471b-8faa-5b8fe49fdc48\", \"rms\": 0.09137, \"focus\": 4, \"samples\": 4, \"drive\": 4, \"finiteEngine\": 3, \"cockpit\": 0, \"songAdvanced\": 0, \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "CoreAudio capture",
+    "message": "{\"calibration\": true, \"seconds\": 214.35925, \"intervals\": 6}",
+    "annotation_level": "notice"
+  }
+]
