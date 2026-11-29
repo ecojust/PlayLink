@@ -278,7 +278,8 @@ def disconnected_and_play(samples):
     box = canvas.queryComponent().getExtents(at.DESKTOP_COORDS)
     assert box.width > 128 and box.height > 120 and box.x >= 0 and box.y >= 0, tuple(box)
     command("xdotool", "mousemove", str(box.x + box.width // 2), str(box.y + box.height // 2), "click", "1")
-    command("xdotool", "mousemove", "0", "0")
+    # Park inside the game so the fullscreen controls stay collapsed during play.
+    command("xdotool", "mousemove", str(box.x + box.width - 8), str(box.y + box.height - 8))
     time.sleep(2)
 
     def board(filename):
@@ -308,6 +309,8 @@ def disconnected_and_play(samples):
     record("offlineDesktop", {"game": "Tetris", "input": ["START", "Right", "Pause"],
                               "menuToBoardChangedFraction": round(changed, 4),
                               "boardToPauseChangedFraction": round(changed_again, 4)})
+    # Reveal the fullscreen toolbar using the same top-edge gesture as a player.
+    command("xdotool", "mousemove", str(box.x + box.width // 2), "1")
     back = wait("player toolbar", lambda: next((n for r, name, _, n in entries()
                 if r in ("button", "push button") and "返回游戏列表" in name), None), 15)
     click(back)

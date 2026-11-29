@@ -317,6 +317,8 @@ async function verify(browser, game) {
       if (game.id === 'vespertine') evidence.visibleUI.savedProgress = await inspectSavedNights(page,author,game.url);
     }
     assert.equal(page.context().pages().length,1);
+    const handle = dialog.locator('[data-reveal-game-controls]');
+    if (await handle.isVisible()) await handle.focus();
     await dialog.locator('[data-close-game]').click();
     await page.waitForFunction(() => !window.__windowFullscreen && !document.querySelector('dialog.game-player[open]'));
     assert.equal(await card.evaluate(el => el === document.activeElement),true);

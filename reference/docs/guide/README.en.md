@@ -60,14 +60,16 @@ To load games or send test inputs to the desktop game from an agent, copy the `p
 
 Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files.
 
-To use a pureTV Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open. Choose **Back to games** to return to the catalog.
+The toolbar hides when a fullscreen game is ready. Move the pointer to the top edge, tap the handle at the top center, or use the keyboard to focus the toolbar. Choose **Back to games** to return to the library. A window that was already fullscreen stays fullscreen when you leave the game.
+
+To use a pureTV Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open.
 
 Select a game’s cover or title on the project homepage to open it in your browser. Follow the in-game keyboard controls. [Choose a game by genre](../../../README.en.md#games) · [Browse all web games](https://ecojust.github.io/pureTV/)
 
 #### Prepare a TV APK from a web game
 
 1. Connect and authorize your TV under **Connection** and check the selected Android user. A local network with no internet access is sufficient for an established ADB connection.
-2. Choose **Deploy to TV** on the game card. The manager prepares the APK and shows installation progress. For online catalog games that support offline play, it downloads any missing files the first time you deploy. Once downloaded, you can deploy over your local network without internet access or the Android SDK. Version 0.10.3 also offers this button on local game cards. The manager packages the local web files into an APK and uses the registered title and cover for the TV app name and icon.
+2. Select the TV icon beside the game title to **Deploy to TV**. Touchscreens also show the action name. The manager prepares the APK and shows installation progress. For online catalog games that support offline play, it downloads any missing files the first time you deploy. Once downloaded, you can deploy over your local network without internet access or the Android SDK. Version 0.10.3 also offers this button on local game cards. The manager packages the local web files into an APK and uses the registered title and cover for the TV app name and icon.
 3. When installation succeeds, open the TV launcher’s app list, choose the game and add it to the home screen. You can also open it directly from the app list.
 
 Local game APKs require Android 8.0 or later. The TV loads web assets from the installed package. Before deploying, copy dependencies hosted on CDNs or other servers into your game’s build folder and reference them with relative URLs.

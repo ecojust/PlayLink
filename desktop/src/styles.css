@@ -1965,9 +1965,10 @@ select { box-sizing:border-box; height:38px; min-height:38px; line-height:normal
   .sidebar nav { margin-bottom: 10px; }
 }
 @media (max-width: 700px) {
-  .sidebar { width: 120px; padding-inline: 6px; }
-  main { margin-left: 120px; padding: 15px 10px 10px; }
-  .nav-item { gap: 6px; font-size: 12px; }
+  .sidebar { width: 136px; padding-inline: 6px; }
+  main { margin-left: 136px; padding: 15px 10px 10px; }
+  .nav-item { gap: 6px; font-size: 13px; }
+  .nav-item span { min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: start; }
   .nav-item .icon { width: 16px; height: 16px; }
   .sidebar > .brand { margin-inline: 2px; font-size: 22px; }
   .sidebar > .brand img { width: 26px; height: 26px; margin-right: 2px; }
