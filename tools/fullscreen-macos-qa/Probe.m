@@ -1,0 +1,63 @@
+#import <Cocoa/Cocoa.h>
+#import <WebKit/WebKit.h>
+#import <objc/runtime.h>
+
+static NSString *root(void) { return NSProcessInfo.processInfo.environment[@"PURETV_FULLSCREEN_QA"]; }
+static NSString *path(NSString *name) { return [root() stringByAppendingPathComponent:name]; }
+static void save(NSString *name, id body) {
+    NSData *bytes = [NSJSONSerialization dataWithJSONObject:body options:0 error:nil];
+    if (bytes) [bytes writeToFile:path(name) atomically:YES];
+}
+static void movePointer(WKWebView *view, double x, double y) {
+    NSPoint p = NSMakePoint(x, view.isFlipped ? y : NSHeight(view.bounds) - y);
+    NSPoint win = [view convertPoint:p toView:nil];
+    NSPoint screen = [view.window convertPointToScreen:win];
+    CGWarpMouseCursorPosition(CGPointMake(screen.x,NSMaxY([NSScreen screens].firstObject.frame)-screen.y));
+    NSEvent *move = [NSEvent mouseEventWithType:NSEventTypeMouseMoved location:win modifierFlags:0
+        timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:view.window.windowNumber
+        context:nil eventNumber:0 clickCount:0 pressure:0];
+    [NSApp sendEvent:move];
+}
+@interface WKWebView (ManagerQA) @end
+@implementation WKWebView (ManagerQA)
++ (void)load {
+    if (root()) method_exchangeImplementations(class_getInstanceMethod(self,@selector(initWithFrame:configuration:)),
+        class_getInstanceMethod(self,@selector(qa_initWithFrame:configuration:)));
+}
+- (instancetype)qa_initWithFrame:(CGRect)frame configuration:(WKWebViewConfiguration *)configuration {
+    NSString *script = [NSString stringWithContentsOfFile:path(@"probe.js") encoding:NSUTF8StringEncoding error:nil];
+    [configuration.userContentController addUserScript:[[WKUserScript alloc] initWithSource:script
+        injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO]];
+    WKWebView *view = [self qa_initWithFrame:frame configuration:configuration];
+    [NSTimer scheduledTimerWithTimeInterval:.2 repeats:YES block:^(NSTimer *timer){
+        NSWindow *w = view.window;
+        if (!w) return;
+        NSData *cmd = [NSData dataWithContentsOfFile:path(@"command.json")];
+        if (cmd) {
+            NSDictionary *c = [NSJSONSerialization JSONObjectWithData:cmd options:0 error:nil];
+            [NSFileManager.defaultManager removeItemAtPath:path(@"command.json") error:nil];
+            NSString *op=c[@"op"];
+            if ([op isEqual:@"front"]) { [NSApp activateIgnoringOtherApps:YES]; [w makeKeyAndOrderFront:nil]; }
+            if ([op isEqual:@"fullscreen"]) [w toggleFullScreen:nil];
+            if ([op isEqual:@"move"]) movePointer(view,[c[@"x"] doubleValue],[c[@"y"] doubleValue]);
+            if ([op isEqual:@"js"]) [view evaluateJavaScript:c[@"js"] completionHandler:nil];
+            if ([op isEqual:@"snapshot"]) {
+                [view takeSnapshotWithConfiguration:nil completionHandler:^(NSImage *img,NSError *err){
+                    if (!img) { NSLog(@"QA snapshot failed: %@",err);return; }
+                    NSBitmapImageRep *bitmap=[NSBitmapImageRep imageRepWithData:img.TIFFRepresentation];
+                    [[bitmap representationUsingType:NSBitmapImageFileTypePNG properties:@{}]
+                        writeToFile:path([c[@"name"] stringByAppendingString:@"-webview.png"]) atomically:YES];
+                }];
+            }
+        }
+        [view evaluateJavaScript:@"window.puretvFullscreenQA?.state()" completionHandler:^(id page,NSError *err){
+            if ([page isKindOfClass:NSDictionary.class]) {
+                save(@"state.json",@{@"nativeFullscreen":@((w.styleMask&NSWindowStyleMaskFullScreen)!=0),
+                    @"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
+                    @"windowFrame":NSStringFromRect(w.frame),@"page":page});
+            }
+        }];
+    }];
+    return view;
+}
+@end
