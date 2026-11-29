@@ -66,6 +66,14 @@ static void movePointer(WKWebView *view, double x, double y) {
                     [NSApp sendEvent:click];
                 }
             }
+            if ([op isEqual:@"escape"]) {
+                for (NSNumber *type in @[@(NSEventTypeKeyDown),@(NSEventTypeKeyUp)]) {
+                    NSEvent *event=[NSEvent keyEventWithType:type.integerValue location:NSZeroPoint modifierFlags:0
+                     timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:w.windowNumber context:nil
+                     characters:@"\033" charactersIgnoringModifiers:@"\033" isARepeat:NO keyCode:53];
+                    [NSApp sendEvent:event];
+                }
+            }
             if ([op isEqual:@"js"]) [view evaluateJavaScript:c[@"js"] completionHandler:nil];
             if ([op isEqual:@"snapshot"]) {
                 [view takeSnapshotWithConfiguration:nil completionHandler:^(NSImage *img,NSError *err){
@@ -79,7 +87,7 @@ static void movePointer(WKWebView *view, double x, double y) {
         [view evaluateJavaScript:@"window.puretvFullscreenQA?.state()" completionHandler:^(id page,NSError *err){
             if ([page isKindOfClass:NSDictionary.class]) {
                 save(@"state.json",@{@"nativeFullscreen":@((w.styleMask&NSWindowStyleMaskFullScreen)!=0),
-                    @"nativeEvents":nativeEvents,@"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
+                    @"webviewBounds":NSStringFromRect(view.bounds),@"contentLayout":NSStringFromRect(w.contentLayoutRect),@"flipped":@(view.isFlipped),@"nativeEvents":nativeEvents,@"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
                     @"windowFrame":NSStringFromRect(w.frame),@"page":page});
             }
         }];

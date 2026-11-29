@@ -22,6 +22,12 @@
     return;
   }
   if (location.protocol !== 'tauri:') return;
+  const pointerEvents=[];
+  for(const type of ['pointerdown','pointerup','click'])addEventListener(type,event=>{
+    pointerEvents.push({wall:Date.now(),type,tag:event.target?.tagName,button:event.target?.closest?.('button')?.outerHTML.slice(0,200),
+      x:event.clientX,y:event.clientY});
+    if(pointerEvents.length>60)pointerEvents.shift();
+  },true);
   const fullscreenQueries=[];
   let requestNumber=0;
   const wall=()=>Math.round(performance.timeOrigin+performance.now());
@@ -76,7 +82,7 @@
     const hit=(x,y)=>element(document.elementFromPoint(x,y));
     const exitButton=dialog?.querySelector('[data-close-game]'),e=rect(exitButton);
     const cover=Array.from(document.querySelectorAll('[data-play-game] img'));
-    return {fullscreenQueries,paints,events,toggle:rect(dialog?.querySelector("[data-toggle-game-fullscreen]")),card:rect(q('[data-play-game="horizon-drive"]')),nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
+    return {pointerEvents,fullscreenQueries,paints,events,toggle:rect(dialog?.querySelector("[data-toggle-game-fullscreen]")),card:rect(q('[data-play-game="horizon-drive"]')),nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
       exitHit:!!exitButton && document.elementFromPoint(e.x+e.w/2,e.y+e.h/2)?.closest('[data-close-game]')===exitButton,active:element(document.activeElement),frame:rect(frame),url:frame?.src || '',
       child:child?.url===frame?.src ? child : null,toolbar:rect(dialog?.querySelector('.game-player-toolbar')),exit:rect(dialog?.querySelector('[data-close-game]')),
       middleTop:hit(innerWidth/2,10),innerTop:hit(innerWidth/2,31),leftTop:hit(15,10),

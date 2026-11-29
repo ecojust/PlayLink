@@ -164,7 +164,19 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
         cmd('move',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
         time.sleep(.25)
         cmd('click',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
-        returned=until(name+' returned to library',lambda s,p:not p['dialog'] and p['online'],20)
+        try:
+            returned=until(name+' returned to library',lambda s,p:not p['dialog'] and p['online'],6)
+            pocket['returnMethod']='native pointer'
+        except RuntimeError:
+            if states()['page'].get('toggle'): raise
+            cmd('escape')
+            try:
+                returned=until(name+' legacy Escape',lambda s,p:not p['dialog'] and p['online'],4)
+                pocket['returnMethod']='native Escape'
+            except RuntimeError:
+                cmd('js',js="document.querySelector('[data-close-game]')?.click()")
+                returned=until(name+' legacy return recovery',lambda s,p:not p['dialog'] and p['online'],12)
+                pocket['returnMethod']='baseline script recovery'
         time.sleep(1.6)
         returned=states()
         pocket.update(returnedFullscreen=returned['nativeFullscreen'],returnedFrame=returned['windowFrame'],returnedToLibrary=True)
