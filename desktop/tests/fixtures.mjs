@@ -157,6 +157,8 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
     window.__gameApkRequests = [];
     window.__gameApkError = options.gameApkError || null;
     window.__windowFullscreen = false;
+    window.__fullscreenRequests = [];
+    window.__windowFocused = true;
     let gameSession = 0;
     window.__TAURI_EVENT_PLUGIN_INTERNALS__ = {
       unregisterListener(event, id) {
@@ -177,7 +179,12 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
         }
         if (command === 'plugin:event|unlisten') return;
         if (command === 'plugin:window|is_fullscreen') return window.__windowFullscreen;
-        if (command === 'plugin:window|set_fullscreen') { window.__windowFullscreen = args.value; return; }
+        if (command === 'plugin:window|is_focused') return window.__windowFocused;
+        if (command === 'plugin:window|set_fullscreen') {
+          window.__fullscreenRequests.push(args.value);
+          window.__windowFullscreen = args.value;
+          return;
+        }
         if (command === 'cancel_web_game_apk') {
           window.__gameApkRequests.push({command, channelId:args.channelId});
           return;

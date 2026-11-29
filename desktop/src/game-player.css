@@ -1,5 +1,31 @@
 .game-player-content { position: relative; }
 
+.game-player-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #05070a;
+}
+.game-player .game-player-stage iframe { height: 100%; background: #05070a; }
+.game-player[data-awaiting-game-frame] .game-player-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #05070a;
+}
+.game-player[data-awaiting-game-frame] [data-game-download-progress] {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  color: #fff;
+}
+/* Allocate the fullscreen playfield before WebGL renders its first frame. */
+.game-player[data-awaiting-game-frame][data-native-fullscreen] .game-player-content,
+.game-player[data-awaiting-game-frame][data-browser-fullscreen] .game-player-content {
+  --controls-position: absolute;
+}
+
 /* The game frame keeps the full playfield when the controls are revealed. */
 .game-player[data-game-ready][data-native-fullscreen] .game-player-content,
 .game-player[data-game-ready][data-browser-fullscreen] .game-player-content {
@@ -8,6 +34,7 @@
   --handle-display: grid;
 }
 @media (display-mode: fullscreen) {
+  .game-player[data-awaiting-game-frame] .game-player-content { --controls-position: absolute; }
   .game-player[data-game-ready] .game-player-content {
     --controls-position: absolute;
     --controls-offset: -100%;

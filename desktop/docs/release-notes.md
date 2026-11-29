@@ -1,19 +1,22 @@
-# pureTV Manager 0.10.4
+# pureTV Manager 0.10.5
 
 ## 简体中文
 
-- 全屏游戏加载完成后，顶部工具栏会自动收起。将指针移到窗口上沿或点按顶部短横条，即可显示「返回游戏列表」。
-- 线上和本地游戏都可以点击封面开始游玩。「部署到电视」收为卡片上的电视图标，触屏设备会同时显示文字。
-- 管理器参照《地平线驾驶》的菜单调整了字体、字号和控件间距，让标题、按钮和状态信息更容易区分。
+- 《地平线驾驶》启动时沿用当前窗口状态。想全屏游玩，可在游戏工具栏选择「进入全屏」。
+- 修复在 Mac 上退出后再次进入游戏时，pureTV Wi-Fi 手柄或手机手柄可能无法操控车辆、引擎声或车内配乐《Traveling Light》可能消失的问题。
+- 修复《地平线驾驶》开场画面反复闪烁的问题。
+- 升级管理器后，首次打开《地平线驾驶》时请保持联网。管理器会下载并校验游戏 0.1.3，之后可离线游玩。
 
 ## 繁體中文
 
-- 全螢幕遊戲載入完成後，頂部工具列會自動收起。將游標移到視窗上緣或點按頂端的短橫條，即可顯示「返回遊戲列表」。
-- 線上與本機遊戲都可以點選封面開始遊玩。「部署到電視」改為卡片上的電視圖示，觸控裝置會同時顯示文字。
-- 管理器參考《地平線駕駛》的選單，調整字型、字級和控制項間距，讓標題、按鈕與狀態資訊更容易區分。
+- 《地平線駕駛》啟動時會沿用目前的視窗狀態。想全螢幕遊玩，可在遊戲工具列選擇「進入全螢幕」。
+- 修正在 Mac 上離開後再次進入遊戲時，pureTV Wi-Fi 手把或手機手把可能無法操控車輛、引擎聲或車內配樂〈Traveling Light〉可能消失的問題。
+- 修正《地平線駕駛》開場畫面反覆閃爍的問題。
+- 升級管理器後，首次開啟《地平線駕駛》時請保持連線。管理器會下載並驗證遊戲 0.1.3，之後即可離線遊玩。
 
 ## English
 
-- The toolbar hides once a fullscreen game is ready. Move the pointer to the top edge or tap the handle at the top to show **Back to games**.
-- Select the cover of an online or local game to play. **Deploy to TV** now uses a TV icon on the card, with a visible label on touchscreens.
-- Typography and control spacing across Manager now draw on Horizon Drive’s menus, making headings, buttons and status messages easier to distinguish.
+- Horizon Drive opens in the current window mode. Choose **Enter fullscreen** on the game toolbar to play in fullscreen.
+- Fixed an issue on Mac where reopening the game could interrupt input from a pureTV Wi-Fi or phone controller, or silence the engine and cockpit music (“Traveling Light”).
+- Fixed repeated flashes while Horizon Drive starts.
+- After upgrading Manager, open Horizon Drive once while online to download and verify game version 0.1.3. You can then play it offline.

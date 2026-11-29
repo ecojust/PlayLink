@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { checkGameDeployment } from './game-deployment.mjs';
 import { verifyGameApkCancellation } from './game-apk-cancel.mjs';
+import { checkHorizonPlayer } from './horizon-player.mjs';
 import { mockBridge, snapshot, gameLibrary, marketCatalog, packageInsight, clientUpdate, forumPage, forumDetail, forumReplies } from './fixtures.mjs';
 
 const directory = fileURLToPath(new URL('..', import.meta.url));
@@ -67,7 +68,7 @@ async function check(name, run, state = snapshot(), options = {}) {
   try {
     if (state) await mockBridge(p, state, options);
     else await p.route(url + '/game-library/web/catalog.json', route => route.fulfill({
-      json:gameLibrary
+      json:options.gameCatalog ?? gameLibrary
     }));
     await p.route('https://apps.b14f.com/game-library/web/**/thumb.*', route => route.fulfill({status:204}));
     await p.goto(url);
@@ -602,6 +603,7 @@ try {
   }, snapshot(), {gameApkError:'下载失败'});
   await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation, snapshot(), {gameCatalog:legacyCatalog});
   await checkGameDeployment(check, snapshot, withoutAdb);
+  await checkHorizonPlayer(check, withoutAdb);
   await check('games open fullscreen in the same browser tab and exit from the game', async p => {
     await p.route(browserGamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');

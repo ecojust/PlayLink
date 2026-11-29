@@ -5493,7 +5493,7 @@
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/pureTV/games/horizon-drive/tv.html",
-      "versionCode": 3,
+      "versionCode": 4,
       "kind": "project",
       "files": [
         {
@@ -5503,8 +5503,8 @@
         },
         {
           "path": "web/horizon-drive/android-entry.html",
-          "bytes": 527,
-          "sha256": "893f6e33173e4dfd635b2c5e169f934d05fc01c30f6ef4397a1eb89904896290"
+          "bytes": 618,
+          "sha256": "44d19b0f92f29862ff7b2e4265e2a0ada0813c357955f5a0c457c8ffdd9cf5e3"
         },
         {
           "path": "web/horizon-drive/controller-clients.js",
@@ -5534,22 +5534,27 @@
         {
           "path": "web/horizon-drive/game-config.json",
           "bytes": 616,
-          "sha256": "b5a5a42a92b23d9565ec945ca2cd6a5f80d3c697d449686c99b6fdb1ea54c1c9"
+          "sha256": "d5940fdd289f2af72dc0a26cc79e2d101780bc74c88570066f5e41ddb36b0555"
         },
         {
           "path": "web/horizon-drive/horizon-drive.css",
-          "bytes": 33346,
-          "sha256": "c8b0bbc83b086f52f11ad05e1015ae6dcf328a8ad7012bceed0e8fdfa88e72a5"
+          "bytes": 33578,
+          "sha256": "7a2706cfb47746f0c049a039d3abb44f00220ff79e33a82790bdd169240f7c9e"
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1498855,
-          "sha256": "00079e778b3536dd7bc859ffefd7f07da12991f7ecd7ed5879b25eb230adc244"
+          "bytes": 1500980,
+          "sha256": "174cf5f6abfb4d108705fbdea2ca3f90fa8cead9923ee970bd575a591947e6d3"
         },
         {
           "path": "web/horizon-drive/input.js",
-          "bytes": 13578,
-          "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+          "bytes": 13874,
+          "sha256": "a9bc9da3edb4f06acb641c51411bf1297ca45db8eb6e823ffa3e1bd5084e65df"
+        },
+        {
+          "path": "web/horizon-drive/manager-bridge.js",
+          "bytes": 5572,
+          "sha256": "cf48e98fd2803489dfbb14b9eb6eb54473cd1571538e3940376c09ee37dd5717"
         },
         {
           "path": "web/horizon-drive/thumb.png",
@@ -5563,13 +5568,13 @@
         },
         {
           "path": "web/horizon-drive/tv-controls.js",
-          "bytes": 11508,
-          "sha256": "bb2fcffccd610a5656811821e0d437970447deb53f5b82d4e0bc8d1ee14d81ee"
+          "bytes": 12798,
+          "sha256": "ed5fcafd2a12c118298076feb789fb2bc7127549dc6d32ac24b5cbbec71d6473"
         },
         {
           "path": "web/horizon-drive/tv.html",
-          "bytes": 658,
-          "sha256": "3b755cc7fe5cb8f071c03e6e3c144ca6f4395a969880ffd0707932085debc2b3"
+          "bytes": 753,
+          "sha256": "ee4626a594c93de5c1561a5c3b409ce6640a3a587ab04b8acb0b4a3756546c1d"
         }
       ]
     },
