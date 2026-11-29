@@ -114,7 +114,11 @@ try:
             cmd('js',js="document.querySelector('[data-play-game=\"horizon-drive\"]').click()")
         until('player opened',lambda:shell().get('dialog'))
         foreground(str(n)+' player open')
-        until('new game document',lambda:game().get('ready') and game().get('documentId') not in seen,120)
+        def started():
+            if not native().get('key') or not native().get('appActive'):
+                foreground(str(n)+' during game initialization')
+            return game().get('ready') and game().get('documentId') not in seen
+        until('new game document',started,120)
         seen.add(game()['documentId']);time.sleep(2.4)
         if info['CFBundleShortVersionString']=='0.10.5':
             def first_frame():
