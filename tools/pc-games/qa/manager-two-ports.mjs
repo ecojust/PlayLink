@@ -225,6 +225,8 @@ async function verify(browser, game) {
     }
     evidence.status.disconnected = await statusOutsideFrame(dialog, frame);
     assert.match(evidence.status.disconnected, /搜索键/);
+    const handle = dialog.locator('[data-reveal-game-controls]');
+    if (await handle.isVisible()) await handle.focus();
     await dialog.locator('[data-close-game]').click();
     await page.waitForFunction(() => !window.__windowFullscreen && !document.querySelector('dialog.game-player[open]'));
     evidence.restoredWindow = true;

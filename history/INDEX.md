@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-11-29-002](2026-11-29-002.md) | in_progress | Manager 全屏游玩、游戏卡片与全局排版 | 检查全屏导航栏、卡片操作和地平线游戏菜单的视觉细节 |
 | [2026-11-29-001](2026-11-29-001.md) | completed | 地平线驾驶车内音乐、游戏来源表及新版发布 | 已发布 [Manager 0.10.3](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.3) 并校验五个安装文件；[macOS 系统录音](https://github.com/ecojust/pureTV/actions/runs/46233013896/job/141253315827)确认键盘与纯手柄均可听到车内音乐和引擎；已列出 51 款游戏来源 |
 | [2026-11-28-014](2026-11-28-014.md) | completed | 接入 Horizon Drive、手柄、实玩封面及电视打包 | [PR #124](https://github.com/ecojust/pureTV/pull/124) 增加双语游戏卡片和实玩封面。已上线网页版，已在 Android 16 TV 模拟器安装签名 APK 并通过扫码手柄驾驶。[截图与下载](../reference/docs/guide/horizon-drive/README.md) |
 | [2026-11-28-013](2026-11-28-013.md) | completed | 本地游戏注册前校验封面与名称，统一卡片并支持部署到电视 | [PR #122](https://github.com/ecojust/pureTV/pull/122) 完成注册校验和同款卡片，两款本地游戏在离线 Android 16 TV 模拟器安装、启动并响应手柄按键。[截图与验收记录](../desktop/docs/local-game-tv-verification/README.md) |
