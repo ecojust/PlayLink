@@ -32,80 +32,93 @@ def states():
         try: s=json.loads(line);last[s['type']]=s
         except (ValueError,KeyError): pass
     return last
-sock=None
+native_file=wd/'state.json'
+def native():
+    try:return json.loads(native_file.read_bytes())
+    except (ValueError,OSError):return {}
+def cmd(op,**fields):
+    target=wd/'command.json'
+    for _ in range(100):
+        if not target.exists():break
+        time.sleep(.05)
+    assert not target.exists()
+    temp=target.with_suffix('.tmp');temp.write_text(json.dumps(dict(op=op,**fields)));temp.replace(target)
+def until(label,fn,seconds=18):
+    end=time.monotonic()+seconds
+    while time.monotonic()<end:
+        if p.poll() is not None:raise RuntimeError('Manager exited')
+        value=fn()
+        if value:return value
+        time.sleep(.2)
+    raise RuntimeError(label+' timed out, native='+str(native())+' game='+str(game()))
+def shell():return native().get('page',{})
+def game():return states().get('horizon',{})
+def click(key,selector):
+    cmd('js',js="document.querySelector("+json.dumps(selector)+")?.scrollIntoView({block:'center',inline:'nearest'})")
+    until(key,lambda:shell().get(key,{} ) and shell()[key]['hit'])
+    item=shell()[key];cmd('click',x=item['x'],y=item['y'])
+seq=0
+stream=None
+def msg(kind,**fields):
+    global seq
+    seq+=1
+    stream.write(json.dumps({'controller_id':'WK-AUDIO-CI','seq':seq,'type':kind,**fields}).encode()+b'\n');stream.flush()
+    assert json.loads(stream.readline())['seq']==seq
+def button(key,pressed):
+    msg('button',key=key,pressed=pressed,action='down' if pressed else 'up',duration_ms=150)
+def tap(key):
+    button(key,True);time.sleep(.35);button(key,False);time.sleep(.65)
+def stamp(): return time.time_ns()//1000000
+def observe(label,seconds):
+    start=stamp()
+    end=time.monotonic()+seconds
+    records=[]
+    while time.monotonic()<end:
+        if not records or records[-1].get('unixMs')!=game().get('unixMs'):
+            records.append(game())
+        msg('ping');time.sleep(.7)
+    intervals.append(dict(label=label,start=start,end=stamp(),pid=p.pid,doc=game().get('documentId'),full=native().get('nativeFullscreen'),samples=len(records),focus=[s.get('focused') for s in records],paused=[s.get('paused') for s in records],camera=[s.get('camera') for s in records],engine=[round(s.get('enginePeak') or 0,5) for s in records],throttle=[s.get('throttle') for s in records],songAdvanced=[s.get('songAdvanced') for s in records],nonfinite=[s.get('meters',{}).get('engine',{}).get('nonfinite') for s in records]))
+    print('::notice title='+label+'::'+json.dumps(intervals[-1]),flush=True)
+intervals=[]
+seen=set()
 try:
-    for n in range(95):
-        time.sleep(1)
-        state=states()
-        if n%10==0: print(state,flush=True)
-        if state.get('horizon',{}).get('ready') and state.get('shell',{}).get('status'): break
-        if p.poll() is not None: raise RuntimeError('Manager exited early')
-    else: raise RuntimeError(f'Horizon did not start: {states()}')
-    print('Input started at',time.time(),flush=True)
-    if mode=='keyboard':
-        (wd/'key').touch()
-    else:
-        # Calling .click() on the card did not activate the GUI app. Bring its
-        # existing game window forward without sending a keyboard or pointer gesture.
-        (wd/'key').write_text('front')
-        for _ in range(15):
-            time.sleep(1)
-            if states().get('horizon',{}).get('focused'): break
-        assert states()['horizon']['focused'],states()
-        status=state['shell']['status']
-        port=int(re.search(r'(?:TCP\s+|:)(\d+)\b',status).group(1))
-        sock=socket.create_connection(('127.0.0.1',port),timeout=5)
-        stream=sock.makefile('rwb')
-        seq=0
-        def msg(kind,**fields):
-            global seq
-            seq+=1
-            stream.write(json.dumps({'controller_id':'WK-AUDIO-CI','seq':seq,'type':kind,**fields}).encode()+b'\n');stream.flush()
-            assert json.loads(stream.readline())['seq']==seq
-        msg('hello')
-        def tap(key):
-            for press in [True,False]:
-                msg('button',key=key,pressed=press,action='down' if press else 'up',duration_ms=150)
-                time.sleep(.3)
-        time.sleep(1)
-        if state['horizon']['paused']: tap('START')
-        for _ in range(6):
-            prev=states()['horizon']['camera']
-            if prev=='cockpit': break
-            tap('Y')
-            for tick in range(12):
-                time.sleep(1)
-                if tick%3==0: msg('ping')
-                if states()['horizon']['camera']!=prev: break
-            if states()['horizon'].get('paused'): tap('START')
-    for _ in range(15):
-        time.sleep(1)
-        if states().get('horizon',{}).get('camera')=='cockpit':break
-    assert states()['horizon']['camera']=='cockpit',states()
-    if mode=='keyboard':
-        (wd/'key').write_text('Wdown')
-    else:
-        msg('button',key='UP',pressed=True,action='down',duration_ms=0)
-    observed=[]
-    for tick in range(60):
-        time.sleep(1)
-        if sock and tick%3==0: msg('ping')
-        snap=states().get('horizon',{})
-        if not observed or observed[-1].get('unixMs')!=snap.get('unixMs'):
-            observed.append(snap)
-        audible=[s for s in observed if s.get('camera')=='cockpit' and s.get('audioReady') and not s.get('paused')
-                 and s.get('throttle') and s.get('meters',{}).get('engine',{}).get('nonfinite')==0
-                 and (s.get('enginePeak') or 0)>.001 and (s.get('songAdvanced') or s.get('musicPeak'))]
-        if len(audible)>=6 and audible[-1]['unixMs']-audible[0]['unixMs']>=5500: break
-    summary={'sourceRevision':revision,'samples':len(observed),'finiteAudibleSamples':len(audible),
-             'invalidSamples':sum(s.get('meters',{}).get('engine',{}).get('nonfinite',0)>0 for s in observed),
-             'durationMs':audible[-1]['unixMs']-audible[0]['unixMs'] if audible else 0}
-    print('::notice::'+json.dumps(summary),flush=True)
-    print('Observed',states(),flush=True)
-    (wd/'result.json').write_text(json.dumps(states(),indent=2))
+    until('shell',lambda:shell().get('nav'),90)
+    cmd('front')
+    until('front',lambda:native().get('key'))
+    click('nav','[data-page="games"]')
+    until('TCP status',lambda:re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']),50)
+    port=int(re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']).group(1))
+    sock=socket.create_connection(('127.0.0.1',port),timeout=5);stream=sock.makefile('rwb')
+    msg('hello')
+    for n in range(1,4):
+        click('card','[data-play-game="horizon-drive"]')
+        until('new game document',lambda:game().get('ready') and game().get('documentId') not in seen,120)
+        seen.add(game()['documentId']);time.sleep(2.4)
+        print('::notice title=entry-'+str(n)+'::'+json.dumps({'native':native(),'game':game()},ensure_ascii=False),flush=True)
+        if game()['paused']:tap('START')
+        if game().get('camera')=='cockpit':tap('Y')
+        button('UP',True);observe(f'{n}-motor',4.6);button('UP',False)
+        for _ in range(5):
+            if game()['camera']=='cockpit':break
+            tap('Y');time.sleep(.8)
+        button('UP',True);observe(f'{n}-cockpit',9);button('UP',False)
+        if n==2:
+            was=native()['nativeFullscreen'];cmd('fullscreen')
+            until('toggled fullscreen',lambda:native()['nativeFullscreen']!=was)
+            time.sleep(2.0)
+            # Do not focus, click into the game or resume missed events inside the iframe.
+            button('UP',True);observe(f'{n}-toggled',8);button('UP',False)
+        # Touch the Manager's real native window edge only when returning to its library.
+        if not (shell().get('exit') or {}).get('hit'):
+            cmd('move',x=shell()['width']/2,y=2)
+        until('exit control',lambda:(shell().get('exit') or {}).get('hit'),10)
+        item=shell()['exit'];cmd('click',x=item['x'],y=item['y'])
+        until('game closed',lambda:not shell()['dialog'])
+        observe(f'{n}-closed',2.5)
+    (wd/'result.json').write_text(json.dumps(dict(appVersion=info['CFBundleShortVersionString'],revision=revision,intervals=intervals),indent=2))
 finally:
-    print('::notice::'+json.dumps(states(),ensure_ascii=False),flush=True)
-    if sock:sock.close()
+    (wd/'intervals.json').write_text(json.dumps(intervals))
+    if stream:stream.close();sock.close()
     p.terminate()
     try:p.wait(8)
     except subprocess.TimeoutExpired:p.kill()

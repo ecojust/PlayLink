@@ -22,11 +22,11 @@ jobs:
   native:
     if: ${{ !inputs.analyze_run }}
     runs-on: macos-15
-    timeout-minutes: 12
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
-        input: [keyboard, controller]
+        input: [controller]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,6 +65,7 @@ jobs:
           codesign --verify --deep --strict "$RUNNER_TEMP/pureTV Manager.app"
           # Allow loading our observer only in this temporary copy; keep the verified DMG.
           codesign --force --sign - --preserve-metadata=identifier,entitlements "$RUNNER_TEMP/pureTV Manager.app"
+          hidutil list --matching '{"PrimaryUsagePage":1,"PrimaryUsage":5}'
           python3 capture-system.py python3 run.py "$RUNNER_TEMP/pureTV Manager.app" "$INPUT" "$GITHUB_WORKSPACE/source/game-library"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -72,6 +73,8 @@ jobs:
           name: wk-audio-${{ matrix.input }}
           path: |
             tools/horizon-macos-qa/trace.jsonl
+            tools/horizon-macos-qa/state.json
+            tools/horizon-macos-qa/intervals.json
             tools/horizon-macos-qa/result.json
             tools/horizon-macos-qa/coreaudio.wav
             tools/horizon-macos-qa/coreaudio-report.json

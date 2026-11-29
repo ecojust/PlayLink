@@ -5,6 +5,7 @@
   if (!handler || !location.pathname.endsWith('/horizon-drive/tv.html')) return;
 
   const assetHashes = {};
+  const documentId = crypto.randomUUID();
   for (const file of ['tv-controls.js','game-config.json','traveling-light.mp3','horizon-drive.js','engine-worklet.js']) {
     fetch(file).then(r => r.arrayBuffer()).then(bytes => crypto.subtle.digest('SHA-256',bytes)).then(hash => {
       assetHashes[file] = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2,'0')).join('');
@@ -113,7 +114,7 @@
     const meters={engine:engineMeter?.(),rawWorklet:workletMeter?.(),fallback:fallbackMeter?.(),mix:mixMeter?.(),music:musicMeter?.(),decodedSong:songBufferMeter?.()};
     const params=Object.fromEntries([...(audio?.engine?.node?.parameters || [])].map(([name,param])=>[name,param.value]));
     const snapshot = {
-      type: 'horizon', unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
+      type: 'horizon', documentId, nativePads: [...(navigator.getGamepads?.() || [])].filter(Boolean).map(pad=>[pad.id,pad.mapping]), unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
       focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
       paused: state?.paused ?? null, audioReady: audio?.ready ?? false,
       nodes: {bank: !!audio?._bank, mixer: !!audio?.mixer, engine: !!audio?.engine,
