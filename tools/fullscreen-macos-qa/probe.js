@@ -1,7 +1,24 @@
 (() => {
   if (window !== top) {
-    setInterval(()=>parent.postMessage({fullscreenQaChild:true,url:location.href,ready:!!window.__app ||
-      (document.readyState==='complete' && !!document.querySelector('#battlefield'))},'*'),500);
+    const epoch = performance.timeOrigin;
+    const timeline = [];
+    let last = '';
+    const observe=()=>{
+      const canvas=document.getElementById('view'), load=document.querySelector('.hd-loading');
+      const state={size:[innerWidth,innerHeight],canvas:canvas ? [canvas.width,canvas.height] : null,
+        load:load?.className || '',app:!!window.__app, focus:document.hasFocus(),hidden:document.hidden};
+      const signature=JSON.stringify(state);
+      if(signature!==last && timeline.length<160){timeline.push({t:Math.round(performance.now()),...state});last=signature;}
+      return state;
+    };
+    const start=performance.now();
+    function observePaint(){observe();if(performance.now()-start<15000) requestAnimationFrame(observePaint);}
+    requestAnimationFrame(observePaint);
+    setInterval(()=>{
+      const state=observe(), app=window.__app;
+      parent.postMessage({fullscreenQaChild:true,url:location.href,epoch,state,timeline,
+        frame:app?.frame?.count, ready:!!app || (document.readyState==='complete' && !!document.querySelector('#battlefield'))},'*');
+    },180);
     return;
   }
   if (location.protocol !== 'tauri:') return;
@@ -23,7 +40,7 @@
     const hit=(x,y)=>element(document.elementFromPoint(x,y));
     const exitButton=dialog?.querySelector('[data-close-game]'),e=rect(exitButton);
     const cover=Array.from(document.querySelectorAll('[data-play-game] img'));
-    return {nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
+    return {card:rect(q('[data-play-game="horizon-drive"]')),nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
       exitHit:!!exitButton && document.elementFromPoint(e.x+e.w/2,e.y+e.h/2)?.closest('[data-close-game]')===exitButton,active:element(document.activeElement),frame:rect(frame),url:frame?.src || '',
       child:child?.url===frame?.src ? child : null,toolbar:rect(dialog?.querySelector('.game-player-toolbar')),exit:rect(dialog?.querySelector('[data-close-game]')),
       middleTop:hit(innerWidth/2,10),innerTop:hit(innerWidth/2,31),leftTop:hit(15,10),

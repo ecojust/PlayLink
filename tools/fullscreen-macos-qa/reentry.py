@@ -1,0 +1,115 @@
+import hashlib
+import io
+import json
+import math
+import re
+import subprocess
+import threading
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageStat
+
+def run_reentry(cmd, until, states, shot, wd, revision, result, game):
+    seq = wd/'sequence'
+    seq.mkdir(exist_ok=True)
+    result['reentry'] = []
+    result['catalogRevision'] = revision
+    epochs = set()
+    def write():
+        (wd/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
+
+    def capture(name, state, stop, frames, started):
+        n = 0
+        while not stop.is_set() and time.monotonic()-started < 55:
+            arrival = time.monotonic()-started
+            f = seq/f'{name}-{n:03}.jpg'
+            try:
+                subprocess.run(['screencapture','-x','-o','-l',str(state['window']),'-t','jpg',str(f)],
+                       timeout=5,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                with Image.open(f) as raw:
+                    w,h = raw.size
+                    sample=raw.convert('RGB').resize((192,128))
+                    crop=sample.crop((18,22,174,110))
+                    stat=ImageStat.Stat(crop)
+                    info=states() or {}
+                    child=(info.get('page',{}).get('child') or {})
+                    frames.append({'t':round(arrival,2),'duration':round(time.monotonic()-started-arrival,2),
+                        'file':f.name,'windowPixels':[w,h], 'nativeFullscreen':info.get('nativeFullscreen'),
+                        'windowFrame':info.get('windowFrame'), 'viewport':info.get('page',{}).get('viewport'),
+                        'state':child.get('state'), 'gameFrame':child.get('frame'),
+                        'mean':[round(v,1) for v in stat.mean],'std':[round(v,1) for v in stat.stddev]})
+                    sample.save(f, quality=88)
+                n+=1
+            except (OSError, subprocess.SubprocessError):
+                pass
+            stop.wait(max(0,.105-(time.monotonic()-started-arrival)))
+    def sheet(name, frames):
+        if not frames: return
+        count=min(len(frames),72)
+        # Dense sampling across startup, then keep a visible sample of the road.
+        focus=[f for f in frames if f['t']<=8]
+        chosen=focus if len(focus)<=count-6 else [focus[round(i*(len(focus)-1)/(count-7))] for i in range(count-6)]
+        tail=[f for f in frames if f['t']>8]
+        if tail:chosen += [tail[round(i*(len(tail)-1)/5)] for i in range(6)]
+        board=Image.new('RGB',(6*192,math.ceil(len(chosen)/6)*148),'#232323')
+        pen=ImageDraw.Draw(board)
+        for i,f in enumerate(chosen):
+            img=Image.open(seq/f['file']);x=(i%6)*192;y=(i//6)*148;board.paste(img,(x,y))
+            pen.text((x+4,y+129),f"{f['t']:.2f}s  {f['windowPixels']}  F{f['gameFrame']}",fill='white')
+        board.save(seq/(name+'-contact.jpg'),quality=86)
+    source_file=next(a for a in game['files'] if a['path'].endswith('/horizon-drive.js'))
+    for name, prior, change in [('windowed-first', False, False),('windowed-reentry-toggle',False,True),
+                                 ('already-fullscreen',True,False),('windowed-return',False,False)]:
+        before=until(name+' library',lambda s,p:not p['dialog'] and p['card'] and p['online'])
+        if before['nativeFullscreen']!=prior:
+            cmd('fullscreen')
+            before=until(name+' library window state',lambda s,p:s['nativeFullscreen']==prior)
+            time.sleep(1.2)
+        before=states()
+        frames=[];start=time.monotonic();stop=threading.Event()
+        t=threading.Thread(target=capture,args=(name,before,stop,frames,start),daemon=True);t.start()
+        pocket={'name':name,'before':before['windowFrame'],'initialFullscreen':prior,'frames':frames}
+        result['reentry'].append(pocket)
+        try:
+            b=before['page']['card'];cmd('click',x=b['x']+min(b['w']*.3,90),y=b['y']+min(b['h']*.3,70))
+            active=until(name+' fresh road',lambda s,p:p['dialog'] and p.get('child') and
+                  p['child'].get('frame',0)>8 and p['child']['epoch'] not in epochs,100)
+            child=active['page']['child'];epochs.add(child['epoch'])
+            with urllib.request.urlopen(urllib.parse.urljoin(child['url'],'horizon-drive.js'),timeout=15) as resp:
+                actual=hashlib.sha256(resp.read()).hexdigest()
+            pocket['servedGameSHA']=actual
+            assert actual==source_file['sha256'],(actual,source_file)
+            pocket['playingFullscreen']=active['nativeFullscreen']
+            settled=until(name+' loading complete',lambda s,p:p.get('child') and
+                not p['child']['state']['load'] and p['child'].get('frame',0)>15,65)
+            w,h=settled['page']['viewport']; cmd('move',x=w*.6,y=h*.75)
+            time.sleep(.9)
+            if change:
+                native=states()['nativeFullscreen']
+                cmd('fullscreen');post=until(name+' user changed fullscreen',lambda s,p:s['nativeFullscreen']!=native)
+                time.sleep(1.4)
+                toggled=until(name+' game after manual toggle',lambda s,p:p.get('child') and p['child']['frame']>settled['page']['child']['frame'])
+                pocket['manuallyToggledFullscreen']=toggled['nativeFullscreen']
+                pocket['manualFrame']=toggled['windowFrame']
+                w,h=toggled['page']['viewport']
+            pocket['timeline']=states()['page']['child']['timeline']
+            pocket['frameCount']=states()['page']['child']['frame']
+            shot(name+'-road')
+        finally:
+            stop.set();t.join(timeout=8)
+            sheet(name,frames)
+            write()
+        w,h=states()['page']['viewport']
+        cmd('move',x=w/2,y=2)
+        e=until(name+' exit available',lambda s,p:p['exitHit'],12)['page']['exit']
+        cmd('move',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
+        time.sleep(.25)
+        cmd('click',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
+        returned=until(name+' returned to library',lambda s,p:not p['dialog'] and p['online'],20)
+        time.sleep(1.6)
+        returned=states()
+        pocket.update(returnedFullscreen=returned['nativeFullscreen'],returnedFrame=returned['windowFrame'],returnedToLibrary=True)
+        write()
+    print('REENTRY',[(r['name'],len(r['frames']),r['before'],r['playingFullscreen'],r['returnedFrame']) for r in result['reentry']])

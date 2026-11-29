@@ -82,6 +82,11 @@ try:
     cmd('front');click('[data-page="games"]')
     until('Chinese online game library',lambda s,p:p['online'] and p['lang']=='zh-CN',55)
     time.sleep(4);shot('online-library')
+    if expected=='reentry':
+        from reentry import run_reentry
+        run_reentry(cmd,until,states,shot,wd,rev,result,game)
+        result['passed']=True
+        sys.exit(0)
     checkRound('online',False)
     cmd('fullscreen');until('user entered native fullscreen',lambda s,p:s['nativeFullscreen'] and not p['dialog'])
     time.sleep(1);click('[data-game-source="local"]')
