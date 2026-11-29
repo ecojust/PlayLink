@@ -25,6 +25,7 @@ style.textContent = `
   #puretv-controller-panel {max-height:78vh}
   #puretv-controller-panel:has(.horizon-pad-status:not([hidden])) .ptv-status {display:none}
   .horizon-pad-status {background:#0c192bee;color:white;padding:3px 6px;border-radius:4px}
+  .hd .hd-sound-hint.is-visible {pointer-events:auto;cursor:pointer}
   .hd [data-pad-focus] {outline:3px solid #ffb866;outline-offset:2px}
   .hd .horizon-controls {font-size:clamp(11px,1.4vw,14px);color:#d9e3e7;margin:10px 0 0;max-width:35em}
 `;
@@ -119,6 +120,8 @@ radio.preload = 'none';
 radio.loop = true;
 radio.src = new URL('./traveling-light.mp3', import.meta.url).href;
 let radioActive = false;
+let radioRequest = 0;
+let radioError = '';
 
 function syncRadio(retry = false) {
   const active = !!app && app.ctx.state.cameraMode === 'cockpit' && !app.ctx.state.paused
@@ -126,18 +129,42 @@ function syncRadio(retry = false) {
   if (active && radio.volume !== app.audio.volume) radio.volume = app.audio.volume;
   if (active === radioActive && !(active && retry && radio.paused)) return;
   radioActive = active;
-  if (active) {
-    // A controller can select the cockpit before the browser grants media playback.
-    radio.play().catch(() => {});
-  } else {
+  const request = ++radioRequest;
+  radioError = '';
+  if (!active) {
     radio.pause();
+    return;
   }
+  if (radio.error) radio.load();
+  radio.play().catch(error => {
+    if (request !== radioRequest) return; // A later camera or pause event superseded this play.
+    radioError = error.name === 'NotAllowedError' ? 'blocked' : 'failed';
+  });
+}
+
+function enableSound() {
+  if (!app || app.audio.muted || document.hidden) return;
+  // Request both outputs in this input callback; WebKit can require a gesture for either.
+  app.audio.resume();
+  syncRadio(true);
+}
+
+function updateSoundHint() {
+  const hint = app.hud.soundHint;
+  const retryTrack = radioActive && radioError === 'failed';
+  const label = retryTrack
+    ? (english ? 'Retry cockpit music' : '重新播放车内音乐')
+    : (english ? 'Enable game audio' : '点击启用游戏声音');
+  if (hint.textContent !== label) hint.textContent = label;
+  const needsGesture = !app.audio.muted && !app.audio.started;
+  hint.classList.toggle('is-visible', focused && !document.hidden && (needsGesture || !!radioError));
 }
 
 window.addEventListener('keydown', () => syncRadio(true), true);
 window.addEventListener('pointerup', () => syncRadio(true), true);
 window.addEventListener('blur', () => syncRadio());
-document.addEventListener('visibilitychange', () => syncRadio());
+window.addEventListener('focus', enableSound);
+document.addEventListener('visibilitychange', () => document.hidden ? syncRadio() : enableSound());
 
 function browserPad() {
   try {
@@ -171,6 +198,12 @@ function readPad(pad, inMenu) {
 
 function install(engine) {
   app = engine;
+  app.hud.soundHint.addEventListener('click', enableSound);
+  // Camera controls update the resolved camera synchronously in these handlers.
+  // Play inside the original keyboard/click event when it grants media activation.
+  for (const event of ['camera:set', 'camera:cycle', 'photo:toggle', 'pause:toggle', 'audio:toggle']) {
+    app.ctx.events.on(event, () => syncRadio(true));
+  }
   // update() merges this source with the game's own keyboard and touch controls.
   // Having one owner for the browser pad also prevents camera and autopilot double toggles.
   app.controls._readGamepad = () => drive;
@@ -181,12 +214,16 @@ function install(engine) {
     : '↑ 油门 · ↓ 刹车 / 倒车 · ← → 转向 · A 手刹 / 确认 · B 复位 / 返回 · X 自动驾驶 · Y 视角 · START 暂停 / 继续';
   app.hud.pauseMenu.el.querySelector('.hd-pause__panel').append(guide);
   if (window.PureGameHost && !window.PureTVPC) pause(); // Offer phone pairing before the first drive on TV.
+  if (!app.ctx.state.paused) enableSound();
 }
 
 function tick() {
   requestAnimationFrame(tick);
   if (!app && window.__app) install(window.__app);
-  syncRadio();
+  if (app) {
+    syncRadio();
+    updateSoundHint();
+  }
   const frame = host.poll();
   const target = app && currentMenu();
   host.setPlaying(!!app && !target);
@@ -219,6 +256,7 @@ function tick() {
   drive = neutralDrive();
   if (!app || !focused || document.hidden || frame.cancelled || input.cancelled) return;
   const pressed = input.pressed;
+  if (!app.audio.started && Object.values(pressed).some(Boolean)) enableSound();
   if (pressed.START || (target && pressed.B)) { back(); return; }
   if (target) {
     if (app.hud.photo.open && Object.values(pressed).some(Boolean)) app.hud.photo.idle = 0;
