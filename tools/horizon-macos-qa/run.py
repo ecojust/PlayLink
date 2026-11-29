@@ -43,6 +43,13 @@ try:
     if mode=='keyboard':
         (wd/'key').touch()
     else:
+        # Calling .click() on the card did not activate the GUI app. Bring its
+        # existing game window forward without sending a keyboard or pointer gesture.
+        (wd/'key').write_text('front')
+        for _ in range(15):
+            time.sleep(1)
+            if states().get('horizon',{}).get('focused'): break
+        assert states()['horizon']['focused'],states()
         status=state['shell']['status']
         port=int(re.search(r'(?:TCP\s+|:)(\d+)\b',status).group(1))
         sock=socket.create_connection(('127.0.0.1',port),timeout=5)

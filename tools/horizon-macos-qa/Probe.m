@@ -41,6 +41,10 @@ static NSString *folder(void) { return NSProcessInfo.processInfo.environment[@"P
         [[NSFileManager defaultManager] removeItemAtPath:cmd error:nil];
         NSWindow *w = view.window;
         [NSApp activateIgnoringOtherApps:YES]; [w makeKeyAndOrderFront:nil];
+        if ([command isEqual:@"front"]) {
+            [view evaluateJavaScript:@"document.querySelector('iframe[src*=\"/horizon-drive/\"]')?.focus()" completionHandler:nil];
+            return;
+        }
         for (NSNumber *type in events) {
             NSEvent *e=[NSEvent keyEventWithType:type.unsignedIntegerValue location:NSZeroPoint modifierFlags:0 timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:w.windowNumber context:nil characters:character charactersIgnoringModifiers:character isARepeat:NO keyCode:[character isEqual:@"w"]?13:21];
             [NSApp sendEvent:e];
