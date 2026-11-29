@@ -164,16 +164,23 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             if name=='already-fullscreen' and active['page'].get('toggle'):
                 external=[]
                 for target in (False,True):
+                    requested=time.time()*1000
+                    note='NSWindowDidEnterFullScreenNotification' if target else 'NSWindowDidExitFullScreenNotification'
                     cmd('fullscreen')
                     until(name+' AppKit mode switch',lambda s,p:s['nativeFullscreen']==target)
                     synchronized=until(name+' Manager recognizes AppKit mode',lambda s,p:
                         s['nativeFullscreen']==target and p['nativeClass']==target and
                         p['fullscreenQueries'] and p['fullscreenQueries'][-1].get('tauri')==target,8)
-                    time.sleep(.65)
-                    synchronized=states()
+                    transitioned=until(name+' completed AppKit animation',lambda s,p:any(
+                        n['type']==note and n['wall']>=requested for n in s['nativeEvents']),16)
+                    frame_before=transitioned['page']['child']['frame']
+                    synchronized=until(name+' resumed visible game rendering',lambda s,p:
+                        s['nativeFullscreen']==target and p['nativeClass']==target and p.get('child') and
+                        not p['child']['state']['hidden'] and p['child']['frame']>=frame_before+3 and
+                        p['child']['state']['size']==[round(p['frame']['w']),round(p['frame']['h'])],22)
                     external.append({'actual':synchronized['nativeFullscreen'],'attribute':synchronized['page']['nativeClass'],
                         'tauri':next(z.get('tauri') for z in reversed(synchronized['page']['fullscreenQueries']) if 'tauri' in z),
-                        'rect':synchronized['windowFrame'],'child':synchronized['page']['child']['state']})
+                        'rect':synchronized['windowFrame'],'frameBefore':frame_before,'resumedFrame':synchronized['page']['child']['frame'],'child':synchronized['page']['child']['state']})
                 pocket['externalToggles']=external
             pocket['timeline']=states()['page']['child']['timeline']
             p=states()['page']
