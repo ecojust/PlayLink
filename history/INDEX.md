@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-29-007](2026-11-29-007.md) | completed | 模块化手柄方向键排距 | [R7 模型与尺寸图](../reference/joystick-design/README.md#m12-r7-方形四向按键布局)将上下两排各收拢 2.5 mm，四向和 ABXY 的横纵对角线均为 32 mm，验证 25 孔与套筒间隙。 |
+| [2026-11-29-007](2026-11-29-007.md) | completed | 收紧方向键和 ABXY 的组内间距 | [R8 模型与对比图](../reference/joystick-design/README.md#m12-r8-收紧方向键与-abxy)将两组相邻键中心距各缩至 18.74 mm，已核对 25 个孔心及背面工具空间。 |
 | [2026-11-29-006](2026-11-29-006.md) | completed | 归档模块化手柄机械设计 | reference/joystick-design 已包含 Blender 模型、生成脚本、预览、尺寸及装配验证边界。 |
 | [2026-11-29-005](2026-11-29-005.md) | completed | 保留 Web 游戏原版操作与界面 | 移除地平线驾驶额外按钮，两款射击游戏通过键鼠、模拟手柄和混合输入回归。[PR #136](https://github.com/ecojust/pureTV/pull/136) |
 | [2026-11-29-004](2026-11-29-004.md) | completed | 收录四款手柄网页游戏 | 55 款目录及双语卡片已更新，四款新增游戏通过浏览器手柄验证。[PR #135](https://github.com/ecojust/pureTV/pull/135) · [游戏入口](https://ecojust.github.io/pureTV/) |
