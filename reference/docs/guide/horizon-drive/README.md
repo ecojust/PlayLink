@@ -19,11 +19,13 @@
 
 按键盘 4 可直接进入车内视角，手柄按 Y 可循环切换镜头。在车内驾驶时会循环播放 Joel Hanson 的《Traveling Light》。切到其他镜头、暂停、进入拍照模式或静音会暂停歌曲，回到车内驾驶后从上次位置续播。音量随游戏设置调整。[曲目来源](https://www.gequbao.com/music/157719)
 
+在 macOS 上使用 pureTV Manager 0.10.3 或更新版本。升级后，首次在「游戏 → 线上游戏」打开《地平线驾驶》时保持联网，管理器会校验新版游戏文件。如果游戏画面出现「点击启用游戏声音」，点一下即可开启声音。
+
 菜单中用方向键选择，A 确认，B 返回。标准手柄的按键名称按 Xbox 布局标注。手机和 pureTV Wi-Fi 手柄需与游戏设备处于同一局域网。[手柄连接指南](../game-controls.md)
 
 ## 在电视上运行
 
-在 pureTV Manager 0.10.2 的「游戏 → 线上游戏」找到《地平线驾驶》，连接目标电视并点击「部署到电视」。管理器会校验游戏和配乐文件，再生成可离线游玩的独立 APK。首次下载需要联网。[电视连接与部署](../README.md#从网页游戏准备电视-apk)
+在 pureTV Manager 的「游戏 → 线上游戏」找到《地平线驾驶》，连接目标电视并点击「部署到电视」。管理器会校验游戏和配乐文件，再生成可离线游玩的独立 APK。首次下载需要联网。[电视连接与部署](../README.md#从网页游戏准备电视-apk)
 
 管理器当前的电视宿主面向 Android 10。部分 Android 16 TV 系统首次安装时会显示应用面向旧版 Android 的提示。
 
@@ -32,6 +34,12 @@
 网页来自 vuyp 的 Horizon Drive，移植基于提交 `e5268c2`。上游的第三方声明列出了 three.js 和 Vite 等依赖的许可；该版本没有另附游戏整体许可证。[上游版本](https://github.com/vuyp/horizon-drive/tree/e5268c2f6b5ba4d916cccf08026a398b77bc1c85) · [随包声明](../../../../game-library/web/horizon-drive/THIRD-PARTY-NOTICES.txt)
 
 ## 验证记录
+
+### macOS 驾驶音效和车内配乐 · Manager 0.10.3
+
+在 macOS 15（Apple Silicon）上分别用键盘和 Wi-Fi 手柄协议操作 Manager。键盘按 4、手柄按 Y 进入车内后加速。两条路径的 CoreAudio 系统输出录音各有七个连续的一秒片段与原曲匹配，同时测到独立的引擎输出。手柄场景全程没有点击游戏或按键盘。两次独立运行均通过，并核对了游戏窗口实际加载的引擎脚本和曲目哈希。测试使用虚拟音频输出设备。[系统录音和比对结果](https://github.com/ecojust/pureTV/actions/runs/46231661029/job/141249158017) · [重复测试](https://github.com/ecojust/pureTV/actions/runs/46231640586/job/141249099363)
+
+对公开发行构建生成的 Apple Silicon DMG 再次测试时，键盘和纯手柄的录音均连续七秒与原曲匹配，两组引擎采样均无非有限值。[发行安装包的系统录音](https://github.com/ecojust/pureTV/actions/runs/46233013896/job/141253315827)
 
 ### 车内配乐 · Manager 0.10.2
 
