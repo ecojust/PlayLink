@@ -21,9 +21,10 @@
   window.puretvFullscreenQA={state() {
     const dialog=q('dialog.game-player[open]'), frame=dialog?.querySelector('iframe');
     const hit=(x,y)=>element(document.elementFromPoint(x,y));
+    const exitButton=dialog?.querySelector('[data-close-game]'),e=rect(exitButton);
     const cover=Array.from(document.querySelectorAll('[data-play-game] img'));
     return {nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
-      active:element(document.activeElement),frame:rect(frame),url:frame?.src || '',
+      exitHit:!!exitButton && document.elementFromPoint(e.x+e.w/2,e.y+e.h/2)?.closest('[data-close-game]')===exitButton,active:element(document.activeElement),frame:rect(frame),url:frame?.src || '',
       child:child?.url===frame?.src ? child : null,toolbar:rect(dialog?.querySelector('.game-player-toolbar')),exit:rect(dialog?.querySelector('[data-close-game]')),
       middleTop:hit(innerWidth/2,10),innerTop:hit(innerWidth/2,31),leftTop:hit(15,10),
       reveal:[...(dialog?.querySelectorAll('button')||[])].map(b=>({text:b.textContent,aria:b.getAttribute('aria-label'),rect:rect(b),html:b.outerHTML.slice(0,350)})),

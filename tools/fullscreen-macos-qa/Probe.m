@@ -40,6 +40,18 @@ static void movePointer(WKWebView *view, double x, double y) {
             if ([op isEqual:@"front"]) { [NSApp activateIgnoringOtherApps:YES]; [w makeKeyAndOrderFront:nil]; }
             if ([op isEqual:@"fullscreen"]) [w toggleFullScreen:nil];
             if ([op isEqual:@"move"]) movePointer(view,[c[@"x"] doubleValue],[c[@"y"] doubleValue]);
+            if ([op isEqual:@"click"]) {
+                double x=[c[@"x"] doubleValue], y=[c[@"y"] doubleValue];
+                movePointer(view,x,y);
+                NSPoint local=NSMakePoint(x,view.isFlipped ? y : NSHeight(view.bounds)-y);
+                NSPoint loc=[view convertPoint:local toView:nil];
+                for (NSNumber *type in @[@(NSEventTypeLeftMouseDown),@(NSEventTypeLeftMouseUp)]) {
+                    NSEvent *click=[NSEvent mouseEventWithType:type.integerValue location:loc modifierFlags:0
+                        timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:w.windowNumber
+                        context:nil eventNumber:0 clickCount:1 pressure:1];
+                    [NSApp sendEvent:click];
+                }
+            }
             if ([op isEqual:@"js"]) [view evaluateJavaScript:c[@"js"] completionHandler:nil];
             if ([op isEqual:@"snapshot"]) {
                 [view takeSnapshotWithConfiguration:nil completionHandler:^(NSImage *img,NSError *err){

@@ -68,10 +68,13 @@ def checkRound(source,prior):
         else:x,y=w/2,1
         cmd('move',x=x,y=y)
         until('toolbar revealed',lambda s,p:p['exit'] and p['exit']['pointer']!='none' and p['exit']['b']>8 and p['exit']['visibility']!='hidden',12)
+        cmd('move',x=w*.35,y=24)
+        time.sleep(1.4)
         shot(source+'-revealed')
     # Exercise the actual return button, and require it be available for pointer hit testing.
-    js="""(()=>{let b=document.querySelector('[data-close-game]'),r=b.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(hit?.closest('[data-close-game]')===b)b.click()})();"""
-    cmd('js',js=js)
+    visible=until('exit control hit test',lambda s,p:p['exitHit'])
+    e=visible['page']['exit']
+    cmd('click',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
     until('return to '+source,lambda s,p:not p['dialog'] and p['activeSource']==source and s['nativeFullscreen']==prior,20)
     time.sleep(1);shot(source+'-returned')
 try:
