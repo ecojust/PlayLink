@@ -74,10 +74,14 @@
   }
 
   let engineMeter, workletMeter, fallbackMeter, mixMeter, musicMeter, songBufferMeter;
+  let decodedPlayer;
   const startBuffer = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function(...args) {
     if (Math.abs((this.buffer?.duration || 0)-208.64)<1) {
       songBufferMeter = meter(this);
+      decodedPlayer={node:this,when:Math.max(args[0] || 0,this.context.currentTime),offset:args[1] || 0,ended:false};
+      naturalStart=null;
+      this.addEventListener('ended',()=>{ if(decodedPlayer?.node===this) decodedPlayer.ended=true; });
     }
     return startBuffer.apply(this,args);
   };
@@ -95,13 +99,17 @@
     } catch (error) {
       recordError(error);
     }
-    const songPlaying = !!song && reachedPlaying && !song.paused && !song.seeking;
+    const bufferPlaying = !!decodedPlayer && !decodedPlayer.ended && decodedPlayer.node.context.state === 'running';
+    const songPlaying = bufferPlaying || (!!song && reachedPlaying && !song.paused && !song.seeking);
+    const songTime = decodedPlayer
+      ? (Math.max(0,decodedPlayer.node.context.currentTime-decodedPlayer.when)+decodedPlayer.offset)%decodedPlayer.node.buffer.duration
+      : song?.currentTime ?? null;
     if (songPlaying && naturalStart === null) {
-      naturalStart = { position: song.currentTime, time: performance.now() };
+      naturalStart = { position: songTime, time: performance.now() };
     }
     const advanced = songPlaying && naturalStart !== null &&
       performance.now() - naturalStart.time >= 1000 &&
-      song.currentTime - naturalStart.position >= 1;
+      songTime - naturalStart.position >= 1;
     const meters={engine:engineMeter?.(),rawWorklet:workletMeter?.(),fallback:fallbackMeter?.(),mix:mixMeter?.(),music:musicMeter?.(),decodedSong:songBufferMeter?.()};
     const params=Object.fromEntries([...(audio?.engine?.node?.parameters || [])].map(([name,param])=>[name,param.value]));
     const snapshot = {
@@ -114,7 +122,7 @@
       gain: audio?.engine?.output?.gain?.value ?? null, rpm: audio?.world?.state?.rpm ?? null, throttle: audio?.world?.throttle ?? null, hidden: document.hidden, contextState: audio?.ac?.state ?? null, gameMuted: audio?.muted ?? null,
       meters, params, enginePeak: meters.engine?.peak ?? null, mixPeak: meters.mix?.peak ?? null,
       musicPeak: meters.decodedSong?.peak ?? meters.music?.peak ?? null, songPlaying, songAdvanced: advanced,
-      songTime: song?.currentTime ?? null, songVolume: song?.volume ?? null,
+      songRoute:decodedPlayer?'buffer':'element',songTime, songVolume: song?.volume ?? null,
       songMuted: song?.muted ?? null, songError: lastPlayError,
       controls, errors: errors.slice()
     };
