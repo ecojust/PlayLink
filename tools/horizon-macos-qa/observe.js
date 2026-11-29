@@ -119,7 +119,7 @@
     const params=Object.fromEntries([...(audio?.engine?.node?.parameters || [])].map(([name,param])=>[name,param.value]));
     const snapshot = {
       type: 'horizon', documentId, nativePads: nativePads(), unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
-      focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
+      autopilot: state?.autopilot ?? null, focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
       paused: state?.paused ?? null, audioReady: audio?.ready ?? false,
       nodes: {bank: !!audio?._bank, mixer: !!audio?.mixer, engine: !!audio?.engine,
         worklet: !!audio?.engine?.node, fallback: !!audio?.engine?.simple, tyres: !!audio?.tyres,

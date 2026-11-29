@@ -104,10 +104,14 @@ try:
         print('::notice title=entry-'+str(n)+'::'+json.dumps({'native':native(),'game':game()},ensure_ascii=False),flush=True)
         if game()['paused']:tap('START')
         if game().get('camera')=='cockpit':tap('Y')
-        button('UP',True);observe(f'{n}-motor',4.6);button('UP',False)
-        for _ in range(5):
-            if game()['camera']=='cockpit':break
-            tap('Y');time.sleep(.8)
+        button('UP',True);observe(f'{n}-motor',8);button('UP',False)
+        for _ in range(7):
+            previous=game()['camera']
+            if previous=='cockpit':break
+            tap('Y')
+            for _ in range(12):
+                time.sleep(.5);msg('ping')
+                if game()['camera']!=previous:break
         button('UP',True);observe(f'{n}-cockpit',9);button('UP',False)
         if n==2:
             was=native()['nativeFullscreen'];cmd('fullscreen')
@@ -118,7 +122,10 @@ try:
         # Touch the Manager's real native window edge only when returning to its library.
         if not (shell().get('exit') or {}).get('hit'):
             cmd('move',x=shell()['width']/2,y=2)
-        until('exit control',lambda:(shell().get('exit') or {}).get('hit'),10)
+        time.sleep(.8)
+        if not (shell().get('exit') or {}).get('hit') and (shell().get('edge') or {}).get('hit'):
+            edge=shell()['edge'];cmd('click',x=edge['x'],y=edge['y'])
+        until('exit control',lambda:(shell().get('exit') or {}).get('hit'),12)
         item=shell()['exit'];cmd('click',x=item['x'],y=item['y'])
         until('game closed',lambda:not shell()['dialog'])
         stream.close();sock.close();stream=None

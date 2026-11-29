@@ -38,7 +38,7 @@ for folder in raws:
         if phase=='closed':
             passed=bool(bins) and result['rms']<.0005
         else:
-            result.update(focus=sum(d['focused'] for d in obs),samples=len(obs),drive=sum((d['throttle'] or 0)>.15 for d in obs),finiteEngine=sum(d.get('meters',{}).get('engine',{}).get('nonfinite')==0 and (d.get('enginePeak') or 0)>.001 for d in obs),cockpit=sum(d['camera']=='cockpit' for d in obs),songAdvanced=sum(d['songAdvanced'] for d in obs))
+            result.update(focus=sum(d['focused'] for d in obs),samples=len(obs),drive=sum((d['throttle'] or 0)>.85 and not d.get('autopilot') and not d['paused'] for d in obs),finiteEngine=sum(d.get('meters',{}).get('engine',{}).get('nonfinite')==0 and (d.get('enginePeak') or 0)>.001 for d in obs),cockpit=sum(d['camera']=='cockpit' for d in obs),songAdvanced=sum(d['songAdvanced'] for d in obs))
             active=result['drive']>=2 and result['finiteEngine']>=2 and (result['rms'] or 0)>.0005
             if phase=='motor':
                 passed=active and result['songAdvanced']==0
