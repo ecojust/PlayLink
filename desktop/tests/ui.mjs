@@ -687,7 +687,7 @@ try {
     await nav(p,'apps');assert.equal(await p.locator('h1').innerText(),'Apps');assert.match(await p.locator('.apps-table').innerText(),/厂商推荐/);
     assert.equal(await act(p,'scan').innerText(),'Scan again');assert.match(await p.locator('.apps-table').innerText(),/APK size/);
     await p.locator('[name="theme"]').selectOption('graphite');assert.equal(await p.locator('html').getAttribute('data-theme'),'graphite');
-    assert.equal(await p.locator('.panel').first().evaluate(element=>getComputedStyle(element).backgroundColor),'rgb(32, 42, 57)');
+    assert.equal(await p.locator('.panel').first().evaluate(element=>getComputedStyle(element).backgroundColor),'rgb(25, 31, 38)');
     await p.locator('[name="locale"]').selectOption('zh-TW');assert.equal(await p.locator('html').getAttribute('lang'),'zh-TW');assert.match(await p.locator('h1').innerText(),/應用/);
     assert.deepEqual(await requests(p),[],'Appearance changes do not change the TV');await p.reload();await p.locator('.connection-strip').waitFor();
     assert.equal(await p.locator('html').getAttribute('lang'),'zh-TW');assert.equal(await p.locator('html').getAttribute('data-theme'),'graphite');
