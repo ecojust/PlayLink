@@ -154,6 +154,9 @@ export class Games {
       if (event.data?.type === 'puretv:game-ready') {
         active.ready = true;
         if (!active.hostSplash) this.revealGame();
+        else if (this.player.hasAttribute('data-awaiting-game-frame')) {
+          this.status('[data-frame-status]', t('正在渲染赛道…'));
+        }
         this.forward(active);
         if (event.data.keepFocus !== true) active.frame.focus({preventScroll:true});
         this.syncActivity();
@@ -532,7 +535,8 @@ export class Games {
       if (active.hostSplash) url.searchParams.set('hostSplash', '1');
       if (!desktop || active.hostSplash) this.readyTimeout = window.setTimeout(() => {
         if (this.active !== active) return;
-        if (!active.ready) this.player.removeAttribute('data-awaiting-game-frame');
+        if (active.hostSplash && active.ready) return;
+        this.player.removeAttribute('data-awaiting-game-frame');
         this.status('[data-frame-status]', t('游戏加载较慢，请检查网络。'));
       }, 25000);
       active.frame.src = url.href;

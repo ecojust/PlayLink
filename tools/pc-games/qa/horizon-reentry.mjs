@@ -35,7 +35,7 @@ try {
     };
   });
   await page.route(parentOrigin + '/', route => route.fulfill({contentType:'text/html',
-    body:'<button id="toolbar">Toolbar</button><script>window.ready=0;window.addEventListener("message", e => {if(e.data.type === "puretv:game-ready") window.ready++;});</script>'}));
+    body:'<button id="toolbar">Toolbar</button><script>window.ready=0;window.departures=[];window.addEventListener("message", e => {if(e.data.type === "puretv:game-ready") window.ready++;if(e.data.type === "left") departures.push(e.data);});</script>'}));
   await page.route(gameOrigin + '/**', async route => {
     const path = new URL(route.request().url()).pathname.slice(1);
     if (!/^(horizon-drive\/)?[\w.-]+$/.test(path)) return route.abort();
@@ -74,6 +74,11 @@ try {
     const driving = () => window.__app.controls._readGamepad().throttle > 0;
     const playing = () => !window.__app.ctx.state.paused && window.__app.audio.started && !window.testRadio.paused;
     await wait(playing);
+    await wait(() => window.testRadio.currentTime > 0);
+    // A sibling or the child itself cannot impersonate the Manager.
+    await frame.evaluate(() => window.postMessage({type:'puretv:game-activity', active:false}, location.origin));
+    await frame.evaluate(() => new Promise(requestAnimationFrame));
+    assert.equal(await frame.evaluate(() => window.PureTVPC.active), true);
     await state({UP:true}, {UP:1});
     await wait(driving);
     await activity(false);
@@ -102,11 +107,19 @@ try {
     await frame.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await state({}, {START:1});
     await wait(playing);
+    await frame.evaluate(() => window.addEventListener('pagehide', () => {
+      parent.postMessage({type:'left', detachedControls:!window.PureGame,
+        releasedRadio:window.testRadio.paused && !window.testRadio.hasAttribute('src')}, '*');
+    }, {once:true}));
     await page.locator('iframe').evaluate(frame => frame.remove());
     assert.equal(frame.isDetached(), true);
+    await page.waitForFunction(round => departures.length === round, round);
+    assert.deepEqual(await page.evaluate(() => departures.at(-1)), {
+      type:'left', detachedControls:true, releasedRadio:true
+    });
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: three cross-origin Horizon sessions recover Wi-Fi input, cockpit radio and Web Audio while the toolbar holds focus.');
+  console.log('PASS: three cross-origin Horizon sessions recover wireless input, cockpit radio and Web Audio while the toolbar holds focus.');
 } finally {
   await browser.close();
 }
