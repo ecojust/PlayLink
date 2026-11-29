@@ -8,8 +8,12 @@ static void save(NSString *name, id body) {
     NSData *bytes = [NSJSONSerialization dataWithJSONObject:body options:0 error:nil];
     if (bytes) [bytes writeToFile:path(name) atomically:YES];
 }
+static NSPoint pointForPage(WKWebView *view, double x, double y) {
+    NSRect visible = NSIntersectionRect(view.bounds,[view convertRect:view.window.contentLayoutRect fromView:nil]);
+    return NSMakePoint(NSMinX(visible)+x, view.isFlipped ? NSMinY(visible)+y : NSMaxY(visible)-y);
+}
 static void movePointer(WKWebView *view, double x, double y) {
-    NSPoint p = NSMakePoint(x, view.isFlipped ? y : NSHeight(view.bounds) - y);
+    NSPoint p = pointForPage(view,x,y);
     NSPoint win = [view convertPoint:p toView:nil];
     NSPoint screen = [view.window convertPointToScreen:win];
     CGWarpMouseCursorPosition(CGPointMake(screen.x,NSMaxY([NSScreen screens].firstObject.frame)-screen.y));
@@ -57,7 +61,7 @@ static void movePointer(WKWebView *view, double x, double y) {
             if ([op isEqual:@"click"]) {
                 double x=[c[@"x"] doubleValue], y=[c[@"y"] doubleValue];
                 movePointer(view,x,y);
-                NSPoint local=NSMakePoint(x,view.isFlipped ? y : NSHeight(view.bounds)-y);
+                NSPoint local=pointForPage(view,x,y);
                 NSPoint loc=[view convertPoint:local toView:nil];
                 for (NSNumber *type in @[@(NSEventTypeLeftMouseDown),@(NSEventTypeLeftMouseUp)]) {
                     NSEvent *click=[NSEvent mouseEventWithType:type.integerValue location:loc modifierFlags:0
