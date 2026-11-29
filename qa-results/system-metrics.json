@@ -1,0 +1,280 @@
+{
+  "calibration": true,
+  "rapidTcpCamera": {
+    "start": "cockpit",
+    "expected": "orbit",
+    "observed": "orbit",
+    "received": {
+      "revision": 15,
+      "Y": 5,
+      "pressed": false,
+      "origin": "tauri://localhost",
+      "parent": true
+    },
+    "passed": true
+  },
+  "measurements": [
+    {
+      "label": "1-motor",
+      "full": 0,
+      "pid": 4597,
+      "doc": "8ef8c79f-c900-455b-b0d0-44406137f926",
+      "rms": 0.09145,
+      "focus": 5,
+      "samples": 5,
+      "drive": 5,
+      "finiteEngine": 4,
+      "cockpit": 0,
+      "songAdvanced": 0,
+      "passed": true
+    },
+    {
+      "label": "1-cockpit",
+      "full": 0,
+      "pid": 4597,
+      "doc": "8ef8c79f-c900-455b-b0d0-44406137f926",
+      "rms": 0.16247,
+      "focus": 8,
+      "samples": 8,
+      "drive": 7,
+      "finiteEngine": 8,
+      "cockpit": 8,
+      "songAdvanced": 7,
+      "matches": [
+        [
+          0.909,
+          0.56
+        ],
+        [
+          0.901,
+          1.56
+        ],
+        [
+          0.823,
+          2.56
+        ],
+        [
+          0.813,
+          3.56
+        ],
+        [
+          0.813,
+          4.56
+        ],
+        [
+          0.827,
+          5.56
+        ],
+        [
+          0.838,
+          6.56
+        ],
+        [
+          0.854,
+          7.56
+        ],
+        [
+          0.816,
+          8.56
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "label": "1-closed",
+      "full": 0,
+      "pid": 4597,
+      "doc": "8ef8c79f-c900-455b-b0d0-44406137f926",
+      "rms": 0.0,
+      "passed": true
+    },
+    {
+      "label": "2-motor",
+      "full": 0,
+      "pid": 4597,
+      "doc": "b405c19f-b247-4742-b5dc-9cb81737b8ac",
+      "rms": 0.09608,
+      "focus": 6,
+      "samples": 6,
+      "drive": 6,
+      "finiteEngine": 6,
+      "cockpit": 0,
+      "songAdvanced": 0,
+      "passed": true
+    },
+    {
+      "label": "2-cockpit",
+      "full": 0,
+      "pid": 4597,
+      "doc": "b405c19f-b247-4742-b5dc-9cb81737b8ac",
+      "rms": 0.16462,
+      "focus": 6,
+      "samples": 6,
+      "drive": 6,
+      "finiteEngine": 6,
+      "cockpit": 6,
+      "songAdvanced": 6,
+      "matches": [
+        [
+          0.906,
+          0.82
+        ],
+        [
+          0.86,
+          1.82
+        ],
+        [
+          0.828,
+          2.82
+        ],
+        [
+          0.833,
+          3.82
+        ],
+        [
+          0.787,
+          4.82
+        ],
+        [
+          0.814,
+          5.82
+        ],
+        [
+          0.815,
+          6.82
+        ],
+        [
+          0.83,
+          7.82
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "label": "2-toggled",
+      "full": 1,
+      "pid": 4597,
+      "doc": "b405c19f-b247-4742-b5dc-9cb81737b8ac",
+      "rms": 0.19095,
+      "focus": 6,
+      "samples": 6,
+      "drive": 6,
+      "finiteEngine": 6,
+      "cockpit": 6,
+      "songAdvanced": 6,
+      "matches": [
+        [
+          0.883,
+          12.13
+        ],
+        [
+          0.893,
+          13.13
+        ],
+        [
+          0.896,
+          14.13
+        ],
+        [
+          0.873,
+          15.13
+        ],
+        [
+          0.898,
+          16.13
+        ],
+        [
+          0.885,
+          17.13
+        ],
+        [
+          0.854,
+          18.13
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "label": "2-closed",
+      "full": 1,
+      "pid": 4597,
+      "doc": "b405c19f-b247-4742-b5dc-9cb81737b8ac",
+      "rms": 0.0,
+      "passed": true
+    },
+    {
+      "label": "3-motor",
+      "full": 1,
+      "pid": 4597,
+      "doc": "c2b5b951-241e-4063-8061-65056b2207ac",
+      "rms": 0.0835,
+      "focus": 5,
+      "samples": 5,
+      "drive": 4,
+      "finiteEngine": 3,
+      "cockpit": 0,
+      "songAdvanced": 0,
+      "passed": true
+    },
+    {
+      "label": "3-cockpit",
+      "full": 1,
+      "pid": 4597,
+      "doc": "c2b5b951-241e-4063-8061-65056b2207ac",
+      "rms": 0.15426,
+      "focus": 7,
+      "samples": 7,
+      "drive": 7,
+      "finiteEngine": 7,
+      "cockpit": 7,
+      "songAdvanced": 7,
+      "matches": [
+        [
+          0.931,
+          0.74
+        ],
+        [
+          0.878,
+          1.74
+        ],
+        [
+          0.842,
+          2.74
+        ],
+        [
+          0.827,
+          3.74
+        ],
+        [
+          0.814,
+          4.74
+        ],
+        [
+          0.808,
+          5.74
+        ],
+        [
+          0.789,
+          6.74
+        ],
+        [
+          0.843,
+          7.74
+        ],
+        [
+          0.778,
+          8.74
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "label": "3-closed",
+      "full": 1,
+      "pid": 4597,
+      "doc": "c2b5b951-241e-4063-8061-65056b2207ac",
+      "rms": 0.0,
+      "passed": true
+    }
+  ]
+}
