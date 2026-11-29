@@ -42,7 +42,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                         raw.convert('RGB').save(seq/'track-loading.jpg',quality=90)
                     frames.append({'t':round(arrival,2),'duration':round(time.monotonic()-started-arrival,2),
                         'file':f.name,'windowPixels':[w,h], 'nativeFullscreen':info.get('nativeFullscreen'),
-                        'windowFrame':info.get('windowFrame'), 'viewport':info.get('page',{}).get('viewport'),
+                        'windowFrame':info.get('windowFrame'),'frontApp':info.get('frontApp'),'windowKey':info.get('key'),'viewport':info.get('page',{}).get('viewport'),
                         'state':child.get('state'), 'gameFrame':child.get('frame'),'hostCover':status.get('waiting'),'hostStatus':status.get('status'),
                         'mean':[round(v,1) for v in stat.mean],'std':[round(v,1) for v in stat.stddev]})
                     sample.save(f, quality=88)

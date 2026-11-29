@@ -6,7 +6,7 @@
     const observe=()=>{
       const canvas=document.getElementById('view'), load=document.querySelector('.hd-loading');
       const state={size:[innerWidth,innerHeight],canvas:canvas ? [canvas.width,canvas.height] : null,
-        load:load?.className || '',app:!!window.__app, focus:document.hasFocus(),hidden:document.hidden};
+        load:load?.className || '',app:!!window.__app, paused:window.__app?.ctx?.state?.paused??null, focus:document.hasFocus(),hidden:document.hidden};
       const signature=JSON.stringify(state);
       if(signature!==last && timeline.length<160){timeline.push({t:Math.round(performance.now()),...state});last=signature;}
       return state;

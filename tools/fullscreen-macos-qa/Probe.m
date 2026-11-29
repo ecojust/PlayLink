@@ -104,7 +104,7 @@ static void movePointer(WKWebView *view, double x, double y) {
         [view evaluateJavaScript:@"window.puretvFullscreenQA?.state()" completionHandler:^(id page,NSError *err){
             if ([page isKindOfClass:NSDictionary.class]) {
                 save(@"state.json",@{@"nativeFullscreen":@((w.styleMask&NSWindowStyleMaskFullScreen)!=0),
-                    @"webviewBounds":NSStringFromRect(view.bounds),@"contentLayout":NSStringFromRect(w.contentLayoutRect),@"flipped":@(view.isFlipped),@"appActive":@(NSApp.isActive),@"canSystemClick":@(CGPreflightPostEventAccess()),@"clicks":clicks,@"nativeEvents":nativeEvents,@"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
+                    @"webviewBounds":NSStringFromRect(view.bounds),@"contentLayout":NSStringFromRect(w.contentLayoutRect),@"flipped":@(view.isFlipped),@"frontApp":NSWorkspace.sharedWorkspace.frontmostApplication.bundleIdentifier?:@"",@"appActive":@(NSApp.isActive),@"canSystemClick":@(CGPreflightPostEventAccess()),@"clicks":clicks,@"nativeEvents":nativeEvents,@"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
                     @"windowFrame":NSStringFromRect(w.frame),@"page":page});
             }
         }];
