@@ -1,0 +1,20 @@
+Starry Nightrider — 星空夜骑
+Original game and assets by @ebbyamir · https://x.com/ebbyamir
+Official release: https://starrynightrider.com/
+Imported 2026-11-29 from the site's Vite release index-CQrjeIkV.js.
+No public original source repository or redistribution license was identified for
+the game or its assets. The pureTV license covers the pureTV integration.
+The independent Chinese mirror credits the same author in its README.
+https://github.com/ByteRax/Starrynightrider
+Three.js r187 is distributed under the MIT license (THREE-LICENSE.txt).
+
+Single-player offline port. Requires WebGL 2. Paintings, side games and voice
+clips load locally.
+The original online leaderboard is replaced by a personal best on this device.
+Presence, shared riders and Vercel analytics are disabled.
+
+Directions or left stick to pedal, brake and steer. A jumps (tap three times
+to fly), B mounts/dismounts, X performs a trick, Y toggles theater mode.
+START enters, pauses and resumes. Use directions and A to choose menu items.
+Keyboard: Enter to enter, WASD/arrows to ride, Space to jump, E for a trick,
+F to mount/dismount, T for theater mode, P to pause, Esc for the gallery.
