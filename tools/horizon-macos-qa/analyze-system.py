@@ -3,12 +3,13 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import imageio_ffmpeg
 import numpy as np
 from scipy import signal
 
 
 def decode(path, limit=None):
-    args=['ffmpeg','-v','error','-i',str(path)]
+    args=[imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-i',str(path)]
     if limit:
         args += ['-t', str(limit)]
     args += ['-af','highpass=f=600,lowpass=f=4500','-ac','1','-ar','12000','-f','f32le','-']

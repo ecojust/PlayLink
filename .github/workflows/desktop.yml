@@ -88,5 +88,5 @@ jobs:
           github-token: ${{ github.token }}
       - run: |
           python3 -m venv "$RUNNER_TEMP/metrics"
-          "$RUNNER_TEMP/metrics/bin/pip" install -q numpy scipy
+          "$RUNNER_TEMP/metrics/bin/pip" install -q numpy scipy imageio-ffmpeg
           "$RUNNER_TEMP/metrics/bin/python" tools/horizon-macos-qa/analyze-system.py source/game-library/web/horizon-drive/traveling-light.mp3 recordings
