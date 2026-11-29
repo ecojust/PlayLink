@@ -108,6 +108,12 @@ jobs:
           "$RUNNER_TEMP/metrics/bin/pip" install -q numpy scipy imageio-ffmpeg
           "$RUNNER_TEMP/metrics/bin/python" tools/horizon-macos-qa/analyze-system.py source/game-library/web/horizon-drive/traveling-light.mp3 recordings
 
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coreaudio-metrics
+          path: recordings/wk-audio-controller/system-metrics.json
+
   collect:
     if: ${{ inputs.collect_only }}
     runs-on: ubuntu-latest
@@ -124,6 +130,13 @@ jobs:
           path: evidence
           run-id: ${{ inputs.collect_only }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: coreaudio-metrics
+          path: evidence
+          run-id: ${{ inputs.collect_only }}
+          github-token: ${{ github.token }}
       - env:
           SOURCE_RUN: ${{ inputs.collect_only }}
           GH_TOKEN: ${{ github.token }}
@@ -132,6 +145,7 @@ jobs:
           [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
           mkdir -p qa-results
           cp evidence/intervals.json evidence/trace.jsonl evidence/coreaudio-report.json evidence/coreaudio-device.log qa-results/
+          test ! -e evidence/system-metrics.json || cp evidence/system-metrics.json qa-results/
           test ! -e evidence/result.json || cp evidence/result.json qa-results/
           (cd evidence && sha256sum coreaudio.wav) > qa-results/audio-checksum.txt
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs" > "$RUNNER_TEMP/jobs.json"

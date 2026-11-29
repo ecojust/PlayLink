@@ -24,6 +24,7 @@ for folder in raws:
     report=json.loads((folder/'coreaudio-report.json').read_bytes())
     trace=[json.loads(line) for line in (folder/'trace.jsonl').read_text().splitlines()]
     first=int(re.search(r'firstBufferUnixMs=(\d+)',(folder/'coreaudio-device.log').read_text())[1])
+    measurements=[]
     intervals=json.loads((folder/'intervals.json').read_text())
     actual=decode(folder/'coreaudio.wav')
     calibration=report['calibrationDetected']
@@ -56,8 +57,10 @@ for folder in raws:
                 linear=sum(l[0]>.5 and r[0]>.5 and abs(r[1]-l[1]-1)<.04 for l,r in zip(clips,clips[1:]))
                 passed=active and result['cockpit']>=2 and result['songAdvanced']>=2 and linear>=2
         result['passed']=bool(passed)
+        measurements.append({'label':label,**result})
         print('::notice title=Mac system '+label+'::'+json.dumps(result))
         if not passed:failures.append(label)
+    (folder/'system-metrics.json').write_text(json.dumps({'calibration':calibration,'measurements':measurements},indent=2))
 if failures:
     print('::error title=Failed audio intervals::'+json.dumps(failures))
     sys.exit(1)

@@ -94,6 +94,7 @@ def observe(label,seconds):
     intervals.append(dict(label=label,start=start,end=stamp(),pid=p.pid,doc=game().get('documentId'),full=native().get('nativeFullscreen'),native=native(),active=game().get('hostActive'),activity=game().get('activity'),samples=len(records),focus=[s.get('focused') for s in records],paused=[s.get('paused') for s in records],camera=[s.get('camera') for s in records],engine=[round(s.get('enginePeak') or 0,5) for s in records],throttle=[s.get('throttle') for s in records],songAdvanced=[s.get('songAdvanced') for s in records],nonfinite=[s.get('meters',{}).get('engine',{}).get('nonfinite') for s in records]))
     print('::notice title='+label+'::'+json.dumps(intervals[-1]),flush=True)
 intervals=[]
+rapid_taps={}
 seen=set()
 try:
     until('shell',lambda:shell().get('nav'),90)
@@ -149,7 +150,9 @@ try:
             for _ in range(24):
                 if game()['camera']==expect:break
                 time.sleep(.35);msg('ping')
-            print('::notice title=Consecutive TCP camera taps::'+json.dumps(dict(start=start,expected=expect,observed=game()['camera'],received=game()['controls'])),flush=True)
+            rapid_taps=dict(start=start,expected=expect,observed=game()['camera'],received=game()['controls'])
+            rapid_taps['passed']=rapid_taps['observed']==expect
+            print('::notice title=Consecutive TCP camera taps::'+json.dumps(rapid_taps),flush=True)
         # Touch the Manager's real native window edge only when returning to its library.
         if not (shell().get('exit') or {}).get('hit'):
             cmd('move',x=shell()['width']/2,y=2)
@@ -172,7 +175,7 @@ try:
         until('game closed',lambda:not shell()['dialog'])
         stream.close();sock.close();stream=None
         observe(f'{n}-closed',3)
-    (wd/'result.json').write_text(json.dumps(dict(appVersion=info['CFBundleShortVersionString'],revision=revision,intervals=intervals),indent=2))
+    (wd/'result.json').write_text(json.dumps(dict(appVersion=info['CFBundleShortVersionString'],revision=revision,rapidTcpCamera=rapid_taps,intervals=intervals),indent=2))
 finally:
     (wd/'intervals.json').write_text(json.dumps(intervals))
     if stream:stream.close();sock.close()
