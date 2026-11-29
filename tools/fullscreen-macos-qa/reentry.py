@@ -22,8 +22,10 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
 
     def capture(name, state, stop, frames, started):
         n = 0
+        measured_asset=False
         while not stop.is_set() and time.monotonic()-started < 115:
             arrival = time.monotonic()-started
+            cadence=.14
             f = seq/f'{name}-{n:03}.jpg'
             try:
                 subprocess.run(['screencapture','-x','-o','-l',str(state['window']),'-t','jpg',str(f)],
@@ -37,6 +39,20 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                     child=(info.get('page',{}).get('child') or {})
                     pg=info.get('page',{})
                     status=(pg.get('paints') or [{}])[-1]
+                    if arrival>5 and status.get('waiting') and not child.get('ready'):
+                        cadence=.5
+                    if arrival>30 and not measured_asset and child.get('url') and not child.get('ready'):
+                        measured_asset=True
+                        checktime=time.monotonic()
+                        try:
+                            with urllib.request.urlopen(urllib.parse.urljoin(child['url'],'horizon-drive.js'),timeout=8) as resp:
+                                payload=resp.read()
+                            receipt={'bytes':len(payload),'hash':hashlib.sha256(payload).hexdigest(),'duration':time.monotonic()-checktime}
+                        except Exception as error: receipt={'error':str(error)}
+                        processes=subprocess.run(['ps','-axo','pid,pcpu,rss,command'],capture_output=True,text=True,timeout=4)
+                        (seq/(name+'-pending.json')).write_text(json.dumps({'t':arrival,'localFetch':receipt,'child':child,
+                           'processes':[line[:230] for line in processes.stdout.splitlines() if 'WebKit' in line or 'Manager.app' in line][:25]}))
+
                     rendering='渲染' in (status.get('loadingText','')+status.get('status','')+pg.get('status',''))
                     if name=='windowed-first' and rendering and status.get('waiting') and not (seq/'track-loading.jpg').exists():
                         raw.convert('RGB').save(seq/'track-loading.jpg',quality=90)
@@ -49,7 +65,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                 n+=1
             except (OSError, subprocess.SubprocessError):
                 pass
-            stop.wait(max(0,.105-(time.monotonic()-started-arrival)))
+            stop.wait(max(0,cadence-(time.monotonic()-started-arrival)))
     def sheet(name, frames):
         if not frames: return
         count=min(len(frames),72)
@@ -116,7 +132,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                 cmd('js',js="document.querySelector('[data-play-game=horizon-drive]').click()")
                 pocket['openMethod']='DOM button after no native click delivery'
             active=until(name+' fresh road',lambda s,p:p['dialog'] and p.get('child') and
-                  p['child'].get('frame',0)>8 and p['child']['epoch'] not in epochs,165)
+                  p['child'].get('frame',0)>8 and p['child']['epoch'] not in epochs,240)
             child=active['page']['child'];epochs.add(child['epoch'])
             with urllib.request.urlopen(urllib.parse.urljoin(child['url'],'horizon-drive.js'),timeout=15) as resp:
                 actual=hashlib.sha256(resp.read()).hexdigest()
@@ -197,6 +213,8 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             shot(name+'-road')
         finally:
             stop.set();t.join(timeout=8)
+            pending=seq/(name+'-pending.json')
+            if pending.exists():pocket['coldStartup']=json.loads(pending.read_text())
             sheet(name,frames)
             write()
         foreground(name+' controls')

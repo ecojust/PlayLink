@@ -1,6 +1,11 @@
 (() => {
   if (window !== top) {
     const epoch = performance.timeOrigin;
+    const errors=[], scriptEvents=[];
+    addEventListener('error',e=>errors.push({t:performance.now(),text:e.message||e.target?.src||'resource error'}),true);
+    addEventListener('unhandledrejection',e=>errors.push({t:performance.now(),text:String(e.reason)}));
+    addEventListener('load',e=>{if(e.target?.tagName==='SCRIPT')scriptEvents.push({t:performance.now(),src:e.target.src});},true);
+    addEventListener('webglcontextlost',()=>errors.push({t:performance.now(),text:'WebGL context lost'}),true);
     const timeline = [];
     let last = '';
     const observe=()=>{
@@ -16,7 +21,7 @@
     requestAnimationFrame(observePaint);
     setInterval(()=>{
       const state=observe(), app=window.__app;
-      parent.postMessage({fullscreenQaChild:true,url:location.href,epoch,state,timeline,
+      parent.postMessage({fullscreenQaChild:true,url:location.href,epoch,state,timeline,beat:Date.now(),errors:errors.slice(-12),scriptEvents:scriptEvents.slice(-12),
         resources:performance.getEntriesByType('resource').filter(r=>/\/(manager-bridge|horizon-drive|tv-controls)\.js(?:[?#]|$)/.test(r.name)).map(r=>new URL(r.name).pathname.split('/').pop()),
         frame:app?.frame?.count, ready:!!app || (document.readyState==='complete' && !!document.querySelector('#battlefield'))},'*');
     },180);

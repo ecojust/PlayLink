@@ -25,7 +25,7 @@ jobs:
   native:
     if: ${{ !inputs.collect }}
     runs-on: macos-15
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
