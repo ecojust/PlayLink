@@ -15,6 +15,11 @@
     const message = String(reason?.message || reason);
     if (!errors.includes(message) && errors.length < 20) errors.push(message);
   }
+  const warn = console.warn;
+  console.warn = function(...args) {
+    if (String(args[0]).includes('[audio]')) recordError(args.map(a => a?.stack || String(a)).join(' '));
+    return warn.apply(this,args);
+  };
   window.addEventListener('error', event => {
     if (event.message) recordError(event.message);
   });
@@ -82,7 +87,10 @@
       type: 'horizon', unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
       focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
       paused: state?.paused ?? null, audioReady: audio?.ready ?? false,
-      contextState: audio?.ac?.state ?? null, gameMuted: audio?.muted ?? null,
+      nodes: {bank: !!audio?._bank, mixer: !!audio?.mixer, engine: !!audio?.engine,
+        worklet: !!audio?.engine?.worklet, fallback: !!audio?.engine?.fallback, tyres: !!audio?.tyres,
+        indicator: !!audio?.indicator}, hint: app?.hud?.soundHint?.classList?.contains('is-visible') ?? false,
+      hidden: document.hidden, contextState: audio?.ac?.state ?? null, gameMuted: audio?.muted ?? null,
       enginePeak: engineMeter?.() ?? null, mixPeak: mixMeter?.() ?? null,
       musicPeak: musicMeter?.() ?? null, songPlaying, songAdvanced: advanced,
       songTime: song?.currentTime ?? null, songVolume: song?.volume ?? null,

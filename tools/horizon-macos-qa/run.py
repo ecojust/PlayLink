@@ -36,7 +36,7 @@ try:
         time.sleep(1)
         state=states()
         if n%10==0: print(state,flush=True)
-        if state.get('horizon',{}).get('ready'): break
+        if state.get('horizon',{}).get('ready') and state.get('shell',{}).get('status'): break
         if p.poll() is not None: raise RuntimeError('Manager exited early')
     else: raise RuntimeError(f'Horizon did not start: {states()}')
     print('Input started at',time.time(),flush=True)
@@ -60,14 +60,22 @@ try:
                 time.sleep(.3)
         time.sleep(1)
         if state['horizon']['paused']: tap('START')
-        for _ in range(7):
-            if states()['horizon']['camera']=='cockpit': break
-            tap('Y');time.sleep(1.1)
+        for _ in range(6):
+            prev=states()['horizon']['camera']
+            if prev=='cockpit': break
+            tap('Y')
+            for _ in range(12):
+                time.sleep(1)
+                if states()['horizon']['camera']!=prev: break
+            if states()['horizon'].get('paused'): tap('START')
     for _ in range(15):
         time.sleep(1)
         if states().get('horizon',{}).get('camera')=='cockpit':break
     assert states()['horizon']['camera']=='cockpit',states()
-    time.sleep(12)
+    for _ in range(35):
+        time.sleep(1)
+        snap=states().get('horizon',{})
+        if (snap.get('enginePeak') or 0)>0 and (snap.get('musicPeak') or 0)>0: break
     print('Observed',states(),flush=True)
     (wd/'result.json').write_text(json.dumps(states(),indent=2))
 finally:
