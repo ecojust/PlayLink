@@ -1,0 +1,52 @@
+[
+  {
+    "title": "",
+    "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+    "annotation_level": "warning"
+  },
+  {
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "annotation_level": "failure"
+  },
+  {
+    "title": "Native observer timeout",
+    "message": "{\"label\": \"new game document\", \"native\": {\"screen\": \"{{0, 0}, {1024, 768}}\", \"page\": {\"status\": \"\", \"dialog\": false, \"height\": 617, \"card\": {\"x\": 847.828125, \"y\": 399.40625, \"hit\": true}, \"width\": 1012, \"edge\": null, \"nav\": {\"x\": 88.5, \"y\": 175, \"hit\": true}, \"exit\": null, \"error\": \"\", \"focused\": \"BUTTON\"}, \"key\": false, \"windowFrame\": \"{{6, 89}, {1012, 645}}\", \"window\": 25, \"nativeFullscreen\": 0}, \"game\": {\"songVolume\": null, \"meters\": {\"mix\": {\"nonfinite\": 0, \"peak\": 0.1655045449733734, \"samples\": 4096}, \"engine\": {\"nonfinite\": 0, \"peak\": 0.08169996738433838, \"samples\": 4096}, \"rawWorklet\": {\"nonfinite\": 0, \"peak\": 0.08169996738433838, \"samples\": 4096}}, \"hint\": false, \"songMuted\": null, \"controls\": {\"revision\": 19, \"Y\": 7, \"pressed\": false, \"origin\": \"tauri://localhost\", \"parent\": true}, \"activated\": false, \"songAdvanced\": false, \"unixMs\": 1795937503694, \"errors\": [], \"camera\": \"chase\", \"documentId\": \"a22760a6-88cf-4ead-aee4-bae1b850e02c\", \"hidden\": false, \"enginePeak\": 0.08169996738433838, \"assetHashes\": {\"game-config.json\": \"b5a5a42a92b23d9565ec945ca2cd6a5f80d3c697d449686c99b6fdb1ea54c1c9\", \"traveling-light.mp3\": \"dee78d50650a853a82407331ba071fd7440e8e0e79c6ad22c7aa1b9a31186572\", \"horizon-drive.js\": \"00079e778b3536dd7bc859ffefd7f07da12991f7ecd7ed5879b25eb230adc244\", \"engine-worklet.js\": \"7219972ae839f06087acbcddc756e9893a567825f25a7b2f99c7edef0111671d\", \"tv-controls.js\": \"bb2fcffccd610a5656811821e0d437970447deb53f5b82d4e0bc8d1ee14d81ee\"}, \"musicPeak\": null, \"type\": \"horizon\", \"gain\": 1, \"params\": {\"load\": 0.28104057908058167, \"overrun\": 0, \"cut\": 0, \"rpm\": 2123.9873046875}, \"throttle\": 0.28104056653433107, \"phase\": \"natural\", \"paused\": false, \"gameMuted\": false, \"nodes\": {\"engine\": true, \"indicator\": true, \"worklet\": true, \"bank\": true, \"fallback\": false, \"mixer\": true, \"tyres\": true}, \"songTime\": null, \"songRoute\": \"element\", \"autopilot\": true, \"songPlaying\": false, \"songError\": null, \"focused\": false, \"contextState\": \"running\", \"mixPeak\": 0.1655045449733734, \"nativePads\": [], \"audioReady\": true, \"ready\": true, \"rpm\": 2125.7070272726846}}",
+    "annotation_level": "failure"
+  },
+  {
+    "title": "1-closed",
+    "message": "{\"label\": \"1-closed\", \"start\": 1795937504565, \"end\": 1795937507805, \"pid\": 9201, \"doc\": \"a22760a6-88cf-4ead-aee4-bae1b850e02c\", \"full\": 0, \"samples\": 1, \"focus\": [false], \"paused\": [false], \"camera\": [\"chase\"], \"engine\": [0.0817], \"throttle\": [0.28104056653433107], \"songAdvanced\": [false], \"nonfinite\": [0]}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Library return control",
+    "message": "{\"screen\": \"{{0, 0}, {1024, 768}}\", \"page\": {\"status\": \"Wi-Fi controllers connected \\u00b7 1 \\u00b7 P1 WK-AUDIO-CI \\u00b7 192.168.64.14:63485\", \"dialog\": true, \"height\": 768, \"card\": {\"x\": 857.828125, \"y\": 415.53125, \"hit\": false}, \"width\": 1024, \"edge\": {\"x\": 512, \"y\": 6, \"hit\": true}, \"nav\": {\"x\": 88.5, \"y\": 175, \"hit\": false}, \"exit\": {\"x\": 83.8125, \"y\": -26, \"hit\": false}, \"error\": \"\", \"focused\": \"IFRAME\"}, \"key\": false, \"windowFrame\": \"{{0, 0}, {1024, 768}}\", \"window\": 25, \"nativeFullscreen\": 1}",
+    "annotation_level": "warning"
+  },
+  {
+    "title": "1-cockpit",
+    "message": "{\"label\": \"1-cockpit\", \"start\": 1795937489086, \"end\": 1795937498808, \"pid\": 9201, \"doc\": \"a22760a6-88cf-4ead-aee4-bae1b850e02c\", \"full\": 1, \"samples\": 8, \"focus\": [false, false, false, false, false, false, false, false], \"paused\": [false, false, false, false, false, false, false, false], \"camera\": [\"chase\", \"chase\", \"chase\", \"chase\", \"chase\", \"chase\", \"chase\", \"chase\"], \"engine\": [0.08758, 0.0834, 0.08253, 0.08207, 0.08196, 0.08483, 0.08342, 0.08599], \"throttle\": [0.31260885348153034, 0.29750439463065204, 0.2897782607236701, 0.28997900051129755, 0.2945892769043661, 0.3006418077724678, 0.30635812198799184, 0.310434466133905], \"songAdvanced\": [false, false, false, false, false, false, false, false], \"nonfinite\": [0, 0, 0, 0, 0, 0, 0, 0]}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "1-motor",
+    "message": "{\"label\": \"1-motor\", \"start\": 1795937419744, \"end\": 1795937427908, \"pid\": 9201, \"doc\": \"a22760a6-88cf-4ead-aee4-bae1b850e02c\", \"full\": 1, \"samples\": 5, \"focus\": [false, false, false, false, false], \"paused\": [false, false, false, false, false], \"camera\": [\"chase\", \"chase\", \"chase\", \"chase\", \"chase\"], \"engine\": [0, 0, 0, 0.08436, 0.07987], \"throttle\": [0, 0, 0.2252496943841857, 0.22264299033714433, 0.21857645145771798], \"songAdvanced\": [false, false, false, false, false], \"nonfinite\": [null, null, 0, 0, 0]}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "entry-1",
+    "message": "{\"native\": {\"screen\": \"{{0, 0}, {1024, 768}}\", \"page\": {\"status\": \"On the same LAN, press the search button on your controller. · 192.168.64.14:63485\", \"dialog\": true, \"height\": 768, \"card\": {\"x\": 857.828125, \"y\": 415.53125, \"hit\": false}, \"width\": 1024, \"edge\": {\"x\": 512, \"y\": 6, \"hit\": true}, \"nav\": {\"x\": 88.5, \"y\": 175, \"hit\": false}, \"exit\": {\"x\": 83.8125, \"y\": -26, \"hit\": false}, \"error\": \"\", \"focused\": \"IFRAME\"}, \"key\": false, \"windowFrame\": \"{{0, 0}, {1024, 768}}\", \"window\": 25, \"nativeFullscreen\": 1}, \"game\": {\"songVolume\": null, \"meters\": {\"mix\": {\"nonfinite\": 0, \"peak\": 0, \"samples\": 4096}}, \"hint\": false, \"songMuted\": null, \"controls\": {\"origin\": \"tauri://localhost\", \"parent\": true, \"revision\": 0}, \"activated\": false, \"songAdvanced\": false, \"unixMs\": 1795937418274, \"errors\": [], \"camera\": \"chase\", \"documentId\": \"a22760a6-88cf-4ead-aee4-bae1b850e02c\", \"hidden\": false, \"enginePeak\": null, \"assetHashes\": {\"game-config.json\": \"b5a5a42a92b23d9565ec945ca2cd6a5f80d3c697d449686c99b6fdb1ea54c1c9\", \"traveling-light.mp3\": \"dee78d50650a853a82407331ba071fd7440e8e0e79c6ad22c7aa1b9a31186572\", \"horizon-drive.js\": \"00079e778b3536dd7bc859ffefd7f07da12991f7ecd7ed5879b25eb230adc244\", \"engine-worklet.js\": \"7219972ae839f06087acbcddc756e9893a567825f25a7b2f99c7edef0111671d\", \"tv-controls.js\": \"bb2fcffccd610a5656811821e0d437970447deb53f5b82d4e0bc8d1ee14d81ee\"}, \"musicPeak\": null, \"type\": \"horizon\", \"gain\": null, \"params\": {}, \"throttle\": 0, \"phase\": \"natural\", \"paused\": false, \"gameMuted\": false, \"nodes\": {\"engine\": false, \"indicator\": false, \"worklet\": false, \"bank\": true, \"fallback\": false, \"mixer\": true, \"tyres\": false}, \"songTime\": null, \"songRoute\": \"element\", \"autopilot\": true, \"songPlaying\": false, \"songError\": null, \"focused\": false, \"contextState\": \"running\", \"mixPeak\": 0, \"nativePads\": [], \"audioReady\": false, \"ready\": true, \"rpm\": null}}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Tested DMG",
+    "message": "3a08b925e82cbde030cbd514fda0c656c95d7db0b7d3fbb0f6e6dce2156cd733  ./pureTV-Manager-0.10.4-macos-arm64.dmg",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "",
+    "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+    "annotation_level": "notice"
+  }
+]
