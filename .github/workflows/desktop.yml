@@ -2,6 +2,9 @@ name: macOS Manager Horizon Drive audio observation
 on:
   workflow_dispatch:
     inputs:
+      analyze_run:
+        description: Optional existing system capture run to analyze
+        type: string
       candidate:
         description: Optional desktop build run with a macOS arm64 artifact
         type: string
@@ -14,6 +17,7 @@ permissions:
   actions: read
 jobs:
   native:
+    if: ${{ !inputs.analyze_run }}
     runs-on: macos-15
     timeout-minutes: 12
     strategy:
@@ -61,3 +65,28 @@ jobs:
             tools/horizon-macos-qa/coreaudio.wav
             tools/horizon-macos-qa/coreaudio-report.json
             tools/horizon-macos-qa/coreaudio-device.log
+
+  analyze:
+    if: ${{ always() && (inputs.analyze_run || needs.native.result != 'skipped') }}
+    needs: native
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/horizon-macos-qa
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          ref: ${{ inputs.ref }}
+          sparse-checkout: game-library/web/horizon-drive
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wk-audio-*
+          path: recordings
+          run-id: ${{ inputs.analyze_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/metrics"
+          "$RUNNER_TEMP/metrics/bin/pip" install -q numpy scipy
+          "$RUNNER_TEMP/metrics/bin/python" tools/horizon-macos-qa/analyze-system.py source/game-library/web/horizon-drive/traveling-light.mp3 recordings
