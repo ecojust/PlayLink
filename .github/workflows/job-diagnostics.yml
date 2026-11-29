@@ -1,45 +1,58 @@
-name: Read failed job diagnostics
+name: Read 0.10.3 offline TV job failures
 on:
   workflow_dispatch:
-    inputs:
-      job_id:
-        description: Failed GitHub Actions job ID
-        required: true
 permissions:
   actions: read
 jobs:
-  diagnostics:
-    runs-on: ubuntu-latest
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {job: '141251224261', run: '46231712731', artifact: '15298598013', label: PR}
+          - {job: '141252818509', run: '46231918221', artifact: '15299086135', label: tag}
+    name: Read ${{ matrix.label }} failure
     steps:
-      - name: Report verification log tail
+      - name: Extract the complete failing traceback and last recorded stages
         env:
-          GH_TOKEN: ${{ github.token }}
-          JOB_ID: ${{ inputs.job_id }}
-          REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{github.token}}
+          JOB: ${{matrix.job}}
+        run: |
+          set -euo pipefail
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs" > source.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          lines=Path('source.log').read_text(errors='replace').splitlines()
+          def notice(label,s):
+              s=re.sub(r'https?://\S+','[url]',s)
+              s=re.sub(r'\b(?:gh[pousr]_\w+|github_pat_\w+)\b','[token]',s)
+              print('::notice title='+label+'::'+s.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+          traces=[i for i,l in enumerate(lines) if 'Traceback (most recent call last):' in l]
+          if traces:
+              tail=lines[traces[-1]:traces[-1]+35]
+              notice('Python traceback','\n'.join(tail).split('##[error]')[0][:5500])
+          else:
+              ends=[i for i,l in enumerate(lines) if '##[error]' in l]
+              i=ends[-1] if ends else len(lines)
+              notice('Error context','\n'.join(lines[max(0,i-27):i+2])[-5000:])
+          notice('Recorded steps','\n'.join([l for l in lines if 'PURETV_OFFLINE_TV {' in l][-7:])[-3300:])
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{github.token}}
+          run-id: ${{matrix.run}}
+          artifact-ids: ${{matrix.artifact}}
+          path: evidence
+      - name: Read the partial installed-program report
         run: |
           python - <<'PY'
-          import os, re, subprocess
-          job = os.environ['JOB_ID']
-          assert job.isdigit()
-          result = subprocess.run(['gh', 'api', '--allow-escape-sequences', f"repos/{os.environ['REPOSITORY']}/actions/jobs/{job}/logs"], capture_output=True, text=True)
-          log = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', result.stdout + result.stderr)
-          # Diagnostics need error context, never credential-bearing download URLs.
-          log = re.sub(r"https?://[^\s<>\"']+", '[URL omitted]', log)
-          log = re.sub(r'\b(?:gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)\b', '[token omitted]', log)
-          log = re.sub(r'(?im)((?:authorization|(?:gh|github)[_-]token)\s*[:=]\s*)(?:bearer\s+|basic\s+)?[^\s]+', r'\1[token omitted]', log)
-          log = re.sub(r'(?im)^.*androidboot\.qemu\.adb\.pubkey=.*$', '[emulator public key omitted]', log)
-          lines = log.splitlines()
-          primary = [i for i, line in enumerate(lines) if re.search(r'FAILURE: Build failed|\* What went wrong:', line) and '##[error]' not in line]
-          fallback = [i for i, line in enumerate(lines) if re.search(r'(?:error:|Error:|TimeoutError|ui\.mjs:|> Task .+ FAILED|Execution failed for task|failed with exit code|emulator: ERROR)', line)]
-          # Boot polling can log transient adb failures before the fatal step.
-          fatal = [i for i in fallback if '##[error]' in lines[i]]
-          matches = primary or fatal or fallback
-          if matches:
-              before = '\n'.join(lines[max(0, matches[0] - 50):matches[0]])[-3500:]
-              print('::notice title=Failure preceding context::' + before.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
-              start = max(0, matches[0] - 2)
-              selected = '\n'.join(lines[start:start + 65])[:3500]
-          else:
-              selected = log[-3500:]
-          print('::notice title=Failed job log::' + selected.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+          import json, pathlib
+          files=list(pathlib.Path('evidence').rglob('*'))
+          print('::notice title=Evidence files::'+', '.join(p.name for p in files if p.is_file())[:2700])
+          for p in files:
+              if p.name=='native.json':
+                  d=json.loads(p.read_text())
+                  print('::notice title=Native report::'+json.dumps(d,ensure_ascii=False)[:3500].replace('%','%25'))
           PY
