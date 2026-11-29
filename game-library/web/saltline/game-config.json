@@ -1,0 +1,20 @@
+{
+  "id": "saltline",
+  "name": "盐线",
+  "nameEn": "Saltline",
+  "category": "action",
+  "packageName": "com.puretv.gbe4fb16fa0",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "射击 / 确认",
+  "actionAEn": "Fire / Confirm",
+  "actionB": "瞄准",
+  "actionBEn": "Aim",
+  "phoneControllerButtons": 9,
+  "upstream": "https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA",
+  "storageKeys": [
+    "saltline.settings.v1"
+  ]
+}
