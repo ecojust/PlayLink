@@ -113,6 +113,32 @@ window.addEventListener('keyup', event => {
 window.addEventListener('blur', () => { focused = false; claimed.clear(); });
 window.addEventListener('focus', () => { focused = true; });
 
+// Use the resolved camera mode so keyboard, settings, touch and controller switches agree.
+const radio = new Audio();
+radio.preload = 'none';
+radio.loop = true;
+radio.src = new URL('./traveling-light.mp3', import.meta.url).href;
+let radioActive = false;
+
+function syncRadio(retry = false) {
+  const active = !!app && app.ctx.state.cameraMode === 'cockpit' && !app.ctx.state.paused
+    && !app.hud.photo.open && focused && !document.hidden && !app.audio.muted;
+  if (active && radio.volume !== app.audio.volume) radio.volume = app.audio.volume;
+  if (active === radioActive && !(active && retry && radio.paused)) return;
+  radioActive = active;
+  if (active) {
+    // A controller can select the cockpit before the browser grants media playback.
+    radio.play().catch(() => {});
+  } else {
+    radio.pause();
+  }
+}
+
+window.addEventListener('keydown', () => syncRadio(true), true);
+window.addEventListener('pointerup', () => syncRadio(true), true);
+window.addEventListener('blur', () => syncRadio());
+document.addEventListener('visibilitychange', () => syncRadio());
+
 function browserPad() {
   try {
     const pads = Array.from(navigator.getGamepads?.() || []).filter(pad => pad?.connected);
@@ -160,6 +186,7 @@ function install(engine) {
 function tick() {
   requestAnimationFrame(tick);
   if (!app && window.__app) install(window.__app);
+  syncRadio();
   const frame = host.poll();
   const target = app && currentMenu();
   host.setPlaying(!!app && !target);

@@ -20,8 +20,13 @@ use tauri::Manager;
 use tempfile::NamedTempFile;
 
 const SOURCE: &str = "https://apps.b14f.com/game-library/";
+const RELEASE_SOURCE: &str = concat!(
+    "https://raw.githubusercontent.com/ecojust/pureTV/desktop-v",
+    env!("CARGO_PKG_VERSION"),
+    "/game-library/"
+);
 const INDEX_LIMIT: u64 = 4 * 1024 * 1024;
-// Receipts for servers still exposing the web/ directory without a manifest.
+// Release receipts for directory listings and published projects awaiting a mirror sync.
 const ORIGINAL_INDEX: &[u8] = include_bytes!("../../../game-library/web/catalog.json");
 const INVALID: &str = "游戏库清单无效";
 
@@ -50,6 +55,14 @@ pub(crate) struct Game {
     pub(crate) en: String,
     category: String,
     pub kind: String,
+    #[serde(rename = "playUrl", skip_serializing)]
+    play_url: Option<String>,
+    #[serde(
+        rename = "releaseBase",
+        skip_deserializing,
+        skip_serializing_if = "Option::is_none"
+    )]
+    release_base: Option<&'static str>,
     #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
     downloaded: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -116,6 +129,29 @@ impl Catalog {
             .iter()
             .find(|game| game.id == id)
             .ok_or_else(|| "游戏不在目录中".into())
+    }
+
+    fn with_release_projects(mut self) -> Result<Self, String> {
+        let release = Self::parse(ORIGINAL_INDEX)?;
+        for mut game in release.games {
+            let official_page =
+                format!("https://ecojust.github.io/pureTV/games/{}/tv.html", game.id);
+            if game.kind == "project"
+                && game.play_url.as_deref() == Some(official_page.as_str())
+                && !self.games.iter().any(|entry| entry.id == game.id)
+            {
+                game.release_base = Some(RELEASE_SOURCE);
+                self.games.push(game);
+            }
+        }
+        for group in release.groups {
+            if !self.groups.iter().any(|entry| entry.id == group.id)
+                && self.games.iter().any(|game| game.category == group.id)
+            {
+                self.groups.push(group);
+            }
+        }
+        Ok(self)
     }
 
     fn parse(bytes: &[u8]) -> Result<Self, String> {
@@ -266,7 +302,7 @@ fn remote_catalog(client: &Client, base: &str) -> Result<Catalog, String> {
 fn saved(directory: &Path) -> Result<Catalog, String> {
     let file =
         File::open(directory.join("game-library/catalog.json")).map_err(|_| "本地尚无游戏目录")?;
-    Catalog::parse(&read_index(file)?)
+    Catalog::parse(&read_index(file)?)?.with_release_projects()
 }
 
 fn refresh(directory: &Path, remote: Result<Catalog, String>) -> Result<Catalog, String> {
@@ -277,11 +313,12 @@ fn refresh(directory: &Path, remote: Result<Catalog, String>) -> Result<Catalog,
     let directory = directory.join("game-library");
     fs::create_dir_all(&directory).map_err(|_| "无法创建游戏缓存目录")?;
     let mut temporary = NamedTempFile::new_in(&directory).map_err(|_| "无法创建游戏目录缓存")?;
+    // Cache only the mirror response. Each Manager release supplies its own missing projects.
     serde_json::to_writer(&mut temporary, &index).map_err(|_| "无法写入游戏目录缓存")?;
     temporary
         .persist(directory.join("catalog.json"))
         .map_err(|_| "无法保存游戏目录缓存")?;
-    Ok(index)
+    index.with_release_projects()
 }
 
 pub(crate) fn catalog(directory: &Path) -> Result<Catalog, String> {
@@ -376,9 +413,9 @@ fn verified_copy(
     Ok(bytes == asset.bytes && format!("{:x}", sha.finalize()) == asset.sha256)
 }
 
-fn response(client: &Client, file: &Asset) -> Result<Response, String> {
+fn response(client: &Client, base: &str, file: &Asset) -> Result<Response, String> {
     let response = client
-        .get(format!("{SOURCE}{}", file.path))
+        .get(format!("{base}{}", file.path))
         .header(reqwest::header::ACCEPT_ENCODING, "identity")
         .send()
         .map_err(|_| "无法连接游戏库服务器")?;
@@ -500,13 +537,19 @@ pub(crate) fn ensure_with_catalog(
     cancel: &AtomicBool,
     report: impl FnMut(Progress) -> Result<(), String>,
 ) -> Result<PathBuf, String> {
+    let release_base = index.game(id)?.release_base;
+    let prefix = format!("web/{id}/");
     let mut connection = None;
     install(directory, index, id, cancel, report, |asset| {
         let connection = match &connection {
             Some(client) => client,
             None => connection.insert(client()?),
         };
-        Ok(Box::new(response(connection, asset)?))
+        // Shared files follow the active mirror manifest for every project.
+        let base = release_base
+            .filter(|_| asset.path.starts_with(&prefix))
+            .unwrap_or(SOURCE);
+        Ok(Box::new(response(connection, base, asset)?))
     })
 }
 
@@ -553,6 +596,33 @@ mod tests {
         assert_eq!(index.games.len(), 1);
         assert_eq!(index.games[0].id, "new-game");
         responder.join().unwrap();
+    }
+
+    #[test]
+    fn published_project_supplements_the_mirror_and_old_cache_until_the_mirror_lists_it() {
+        let old = from_listing(br#"<a href="tetris/">Tetris</a>"#).unwrap();
+        let directory = tempfile::tempdir().unwrap();
+        let index = refresh(directory.path(), Ok(old)).unwrap();
+        assert_eq!(index.game("horizon-drive").unwrap().release_base, Some(RELEASE_SOURCE));
+        assert!(index.game("tetris").unwrap().release_base.is_none());
+        assert!(index.game("neon-rush").is_err());
+
+        // The saved data has the old server format and must work after upgrading offline.
+        let cached = catalog(directory.path()).unwrap();
+        assert_eq!(cached.game("horizon-drive").unwrap().release_base, Some(RELEASE_SOURCE));
+
+        // A mirror may publish its own receipt, but cannot supply a new download host.
+        let mut remote: serde_json::Value = serde_json::from_slice(ORIGINAL_INDEX).unwrap();
+        let game = remote["games"].as_array_mut().unwrap().iter_mut()
+            .find(|game| game["id"] == "horizon-drive").unwrap();
+        game["en"] = "Updated on mirror".into();
+        game["releaseBase"] = "https://example.org/".into();
+        game["playUrl"] = "https://example.org/play".into();
+        let index = Catalog::parse(&serde_json::to_vec(&remote).unwrap()).unwrap();
+        let index = refresh(directory.path(), Ok(index)).unwrap();
+        assert_eq!(index.game("horizon-drive").unwrap().en, "Updated on mirror");
+        assert!(index.game("horizon-drive").unwrap().release_base.is_none());
+        assert_eq!(index.games.iter().filter(|game| game.id == "horizon-drive").count(), 1);
     }
 
     #[test]

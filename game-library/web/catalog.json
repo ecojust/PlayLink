@@ -5497,8 +5497,8 @@
       "files": [
         {
           "path": "web/horizon-drive/THIRD-PARTY-NOTICES.txt",
-          "bytes": 3903,
-          "sha256": "f37147f4ffb1bcdeec939e07e789096bb9baf1f5806436041df3e1e73a58d142"
+          "bytes": 4250,
+          "sha256": "4b9977a7a68408268d821845246d8efcffd2390d82689611437d4e22a7d76aba"
         },
         {
           "path": "web/horizon-drive/android-entry.html",
@@ -5528,7 +5528,7 @@
         {
           "path": "web/horizon-drive/game-config.json",
           "bytes": 616,
-          "sha256": "68757791c1f07f8db6ce6a3fd866f94c71e697290467c5324096671fd454437c"
+          "sha256": "84b22ef88c0a661024bc556a07f6eecaeaa0cedcb84d1bbdd0d83521a32c9181"
         },
         {
           "path": "web/horizon-drive/horizon-drive.css",
@@ -5551,9 +5551,14 @@
           "sha256": "ce589bec81ba3d74a7326443dd239ff22da53141b99e8ad07fcc6e6162eed50e"
         },
         {
+          "path": "web/horizon-drive/traveling-light.mp3",
+          "bytes": 3338912,
+          "sha256": "dee78d50650a853a82407331ba071fd7440e8e0e79c6ad22c7aa1b9a31186572"
+        },
+        {
           "path": "web/horizon-drive/tv-controls.js",
-          "bytes": 8767,
-          "sha256": "c5213cc8807d020f431849d2dcbe5b67535c379d71eaa426d904ae10d1c0a1d0"
+          "bytes": 9850,
+          "sha256": "e8916129b60e6bfac7ed1ba28ba4f4910b31fe518b16270fa2491e89664b5db6"
         },
         {
           "path": "web/horizon-drive/tv.html",

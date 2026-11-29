@@ -13,7 +13,7 @@ const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; downloaded?:boolean; controls?:{zh:string; en:string}};
+type Game = Group & {category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; downloaded?:boolean; releaseBase?:string; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
 function hasWebPackage(game:Game):boolean {
@@ -269,7 +269,8 @@ export class Games {
     const card = (game:Game) => {
       const imagePath = encodeURIComponent(game.id) + (game.kind === 'hosted' ? '/thumb.webp' : '/thumb.png');
       const playable = hasWebPackage(game);
-      return this.gameCard({id:game.id, title:gameName(game), cover:libraryWeb + imagePath, source:'online',
+      const coverBase = desktop && game.releaseBase ? game.releaseBase + 'web/' : libraryWeb;
+      return this.gameCard({id:game.id, title:gameName(game), cover:coverBase + imagePath, source:'online',
         playable, deployable:true, downloaded:desktop && playable && game.downloaded,
         details:playable ? '' : t('暂无可下载的游戏包')});
     };
