@@ -1,0 +1,1 @@
+1ec4268f69dc470c8e26ace104c57fb02ef989e6a3909b551ac087ecb1c82d83  pureTV-Manager-0.10.4-macos-arm64.dmg
