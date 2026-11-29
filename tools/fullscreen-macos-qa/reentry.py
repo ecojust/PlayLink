@@ -111,6 +111,8 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             pocket['frameCount']=p['child']['frame']
             pocket['hostPaints']=p.get('paints',[])
             pocket['bridgeEvents']=p.get('events',[])
+            pocket['tauriFullscreenQueries']=p.get('fullscreenQueries',[])
+            pocket['nativeEvents']=states().get('nativeEvents',[])
             if p.get('toggle'):
                 assert any(event['type']=='puretv:game-first-frame' for event in p['events']),p['events']
                 first=next(e['t'] for e in p['events'] if e['type']=='puretv:game-first-frame')

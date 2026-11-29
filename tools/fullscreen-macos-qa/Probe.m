@@ -29,9 +29,23 @@ static void movePointer(WKWebView *view, double x, double y) {
     [configuration.userContentController addUserScript:[[WKUserScript alloc] initWithSource:script
         injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO]];
     WKWebView *view = [self qa_initWithFrame:frame configuration:configuration];
+    NSMutableArray *nativeEvents=[NSMutableArray array];
+    __block BOOL observing=NO;
     [NSTimer scheduledTimerWithTimeInterval:.2 repeats:YES block:^(NSTimer *timer){
         NSWindow *w = view.window;
         if (!w) return;
+        if (!observing) {
+            observing=YES;
+            for (NSString *kind in @[NSWindowWillEnterFullScreenNotification,NSWindowDidEnterFullScreenNotification,
+                NSWindowWillExitFullScreenNotification,NSWindowDidExitFullScreenNotification,NSWindowDidResizeNotification]) {
+                [NSNotificationCenter.defaultCenter addObserverForName:kind object:w queue:NSOperationQueue.mainQueue
+                    usingBlock:^(NSNotification *note){
+                        [nativeEvents addObject:@{@"type":note.name,@"wall":@(NSDate.date.timeIntervalSince1970*1000),
+                            @"full":@((w.styleMask&NSWindowStyleMaskFullScreen)!=0),@"rect":NSStringFromRect(w.frame)}];
+                        if(nativeEvents.count>350)[nativeEvents removeObjectAtIndex:0];
+                    }];
+            }
+        }
         NSData *cmd = [NSData dataWithContentsOfFile:path(@"command.json")];
         if (cmd) {
             NSDictionary *c = [NSJSONSerialization JSONObjectWithData:cmd options:0 error:nil];
@@ -65,7 +79,7 @@ static void movePointer(WKWebView *view, double x, double y) {
         [view evaluateJavaScript:@"window.puretvFullscreenQA?.state()" completionHandler:^(id page,NSError *err){
             if ([page isKindOfClass:NSDictionary.class]) {
                 save(@"state.json",@{@"nativeFullscreen":@((w.styleMask&NSWindowStyleMaskFullScreen)!=0),
-                    @"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
+                    @"nativeEvents":nativeEvents,@"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
                     @"windowFrame":NSStringFromRect(w.frame),@"page":page});
             }
         }];

@@ -22,6 +22,24 @@
     return;
   }
   if (location.protocol !== 'tauri:') return;
+  const fullscreenQueries=[];
+  let requestNumber=0;
+  const wall=()=>Math.round(performance.timeOrigin+performance.now());
+  async function queryFullscreen(trigger){
+    const core=window.__TAURI_INTERNALS__, label=core?.metadata?.currentWindow?.label;
+    if(!core || !label) return;
+    const row={number:++requestNumber,trigger,requested:wall(),viewport:[innerWidth,innerHeight],
+      attr:document.querySelector('dialog.game-player[open]')?.hasAttribute('data-native-fullscreen')??null};
+    fullscreenQueries.push(row);
+    if(fullscreenQueries.length>450)fullscreenQueries.shift();
+    try{row.tauri=await core.invoke('plugin:window|is_fullscreen',{label});}catch(error){row.error=String(error);}
+    row.resolved=wall();
+  }
+  addEventListener('resize',()=>{
+    queryFullscreen('resize');
+    for(const delay of [150,600,1300])setTimeout(()=>queryFullscreen('resize+'+delay),delay);
+  });
+  setInterval(()=>queryFullscreen('poll'),750);
   let child=null, currentFrame=null, lastSignature='', paints=[], events=[];
   function parentPaint() {
     const dialog=document.querySelector('dialog.game-player[open]'), frame=dialog?.querySelector('iframe');
@@ -58,7 +76,7 @@
     const hit=(x,y)=>element(document.elementFromPoint(x,y));
     const exitButton=dialog?.querySelector('[data-close-game]'),e=rect(exitButton);
     const cover=Array.from(document.querySelectorAll('[data-play-game] img'));
-    return {paints,events,toggle:rect(dialog?.querySelector("[data-toggle-game-fullscreen]")),card:rect(q('[data-play-game="horizon-drive"]')),nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
+    return {fullscreenQueries,paints,events,toggle:rect(dialog?.querySelector("[data-toggle-game-fullscreen]")),card:rect(q('[data-play-game="horizon-drive"]')),nativeClass:!!dialog?.hasAttribute('data-native-fullscreen'),readyClass:!!dialog?.hasAttribute('data-game-ready'),lang:document.documentElement.lang,viewport:[innerWidth,innerHeight],dialog:!!dialog,
       exitHit:!!exitButton && document.elementFromPoint(e.x+e.w/2,e.y+e.h/2)?.closest('[data-close-game]')===exitButton,active:element(document.activeElement),frame:rect(frame),url:frame?.src || '',
       child:child?.url===frame?.src ? child : null,toolbar:rect(dialog?.querySelector('.game-player-toolbar')),exit:rect(dialog?.querySelector('[data-close-game]')),
       middleTop:hit(innerWidth/2,10),innerTop:hit(innerWidth/2,31),leftTop:hit(15,10),
