@@ -1,4 +1,4 @@
-// Feed the game's existing movement, look and action pipeline once per game frame.
+// Saltline polls the standard Gamepad API. Present the pureTV controller at that boundary.
 (() => {
   'use strict';
   let lastSource = null;
@@ -16,15 +16,16 @@
   const host = window.createSaltlineHost({
     onSuspend() {
       reset = true;
-      pause();
+      if (lastSource) pause();
     }
   });
   window.addEventListener('blur', () => { suspended = true; });
   window.addEventListener('focus', () => { suspended = false; });
 
+  const nativeGamepads = navigator.getGamepads?.bind(navigator);
   function standardPad() {
     let pads;
-    try { pads = navigator.getGamepads?.(); } catch { return null; }
+    try { pads = nativeGamepads?.(); } catch { return null; }
     return Array.from(pads || []).find(pad => pad?.connected && pad.mapping === 'standard');
   }
 
@@ -35,7 +36,7 @@
       const y = Number(keys.DOWN) - Number(keys.UP);
       // Use the four directions both as a movement stick and as a look stick with B.
       return {
-        source: frame.source || 'keypad',
+        source: frame.source || 'remote',
         axes: keys.B ? [0, 0, x * 0.8, y * 0.8] : [x, y, 0, 0],
         buttons: [keys.X && !keys.B, keys.B && keys.X, keys.B && keys.Y, !keys.B && keys.Y,
           false, false, keys.B, keys.A, false, keys.START],
@@ -45,6 +46,8 @@
     const pad = standardPad();
     if (!pad) return null;
     const buttons = Array.from(pad.buttons, b => b.pressed || b.value > 0.4);
+    // The game binds both buttons to one melee action and reads them in order.
+    buttons[5] = buttons[11] = !!(buttons[5] || buttons[11]);
     const [x, y] = pad.axes;
     return {
       source: 'gamepad:' + pad.index + ':' + pad.id,
@@ -83,19 +86,21 @@
     host.setPlaying(game?.state === 'playing' || game?.state === 'intro');
     const pad = read(frame);
     const source = pad?.source || '';
-    const lost = lastSource && source !== lastSource && lastSource !== 'keypad';
+    const lost = lastSource && source !== lastSource && lastSource !== 'remote';
     if (lost) {
       pause();
       reconnecting = true;
     }
     const quarantine = reset || reconnecting || document.hidden || suspended || frame.cancelled;
+    const released = lastSource && !pad;
     lastSource = source;
     reset = false;
     if (!pad) {
       previous = [];
       blocked.clear();
       previousMenu = '';
-      return null;
+      // Release the game's pad actions even for momentary TV remote buttons.
+      return released ? { axes: [0, 0, 0, 0], buttons: [] } : null;
     }
 
     reconnecting = false;
@@ -123,5 +128,17 @@
     return { axes: inMenu || quarantine || axesBlocked ? [0, 0, 0, 0] : pad.axes, buttons };
   }
 
-  window.saltlineControllers = { sample };
+  Object.defineProperty(navigator, 'getGamepads', {
+    configurable: true,
+    value() {
+      const pad = sample();
+      if (!pad) return [];
+      return [{
+        connected: true,
+        mapping: 'standard',
+        axes: pad.axes,
+        buttons: pad.buttons.map(pressed => ({ pressed, value: Number(pressed) }))
+      }];
+    }
+  });
 })();

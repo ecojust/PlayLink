@@ -3,7 +3,6 @@ import { gameLibrary } from './fixtures.mjs';
 
 const play = '[data-play-game="horizon-drive"]';
 const dialog = 'dialog.game-player[open]';
-const toggle = '[data-toggle-game-fullscreen]';
 const local = 'http://127.0.0.1:48731/games/horizon-drive/tv.html';
 const online = 'https://apps.b14f.com/game-library/web/horizon-drive/tv.html';
 
@@ -124,6 +123,7 @@ export async function checkHorizonPlayer(check, withoutAdb) {
         }
       }
       const bar = playing.locator('.game-player-toolbar');
+      assert.deepEqual(await bar.locator('button').allTextContents(), ['← 返回游戏列表']);
       if (fullscreen) {
         await page.mouse.move(initial.width / 2, initial.height / 2);
         await page.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().bottom <= 1);
@@ -147,16 +147,6 @@ export async function checkHorizonPlayer(check, withoutAdb) {
         });
         await playing.locator('[data-reveal-game-controls]').waitFor({state:'hidden'});
       }
-      if (round === 2) {
-        await playing.locator(toggle).click();
-        await page.waitForFunction(() => window.__windowFullscreen);
-        await page.waitForFunction(frameHasFocus);
-        await reveal(page);
-        await playing.locator(toggle).press('Enter');
-        await page.waitForFunction(() => !window.__windowFullscreen);
-        await page.waitForFunction(frameHasFocus);
-        assert.deepEqual(await playing.locator('iframe').boundingBox(), initial);
-      }
       await reveal(page);
       await playing.locator('[data-close-game]').click();
       await page.waitForFunction(id => window.__gameCommands.some(c => c.command === 'stop_game_controllers' && c.session === id), session);
@@ -164,10 +154,10 @@ export async function checkHorizonPlayer(check, withoutAdb) {
       assert.equal(await card.evaluate(el => document.activeElement === el), true);
       assert.equal(await page.evaluate(() => window.__windowFullscreen), fullscreen);
     }
-    assert.deepEqual(await page.evaluate(() => window.__fullscreenRequests), [true, false]);
+    assert.deepEqual(await page.evaluate(() => window.__fullscreenRequests), []);
   }, withoutAdb(), {gameCatalog:catalogVersion(4)});
 
-  await check('Horizon browser preview toggles fullscreen on demand and reveals game startup errors', async page => {
+  await check('Horizon browser preview respects the current window mode and reveals game startup errors', async page => {
     const card = await prepare(page, online);
     await card.click();
     const frame = await loadedFrame(page, online);
@@ -176,11 +166,7 @@ export async function checkHorizonPlayer(check, withoutAdb) {
     await send(frame, 'puretv:game-start-error');
     const child = page.locator(dialog + ' iframe');
     await page.locator(dialog + ':not([data-awaiting-game-frame])').waitFor();
-    await page.locator(dialog + ' ' + toggle).click();
-    await page.waitForFunction(() => !!document.fullscreenElement);
-    await reveal(page);
-    await page.locator(dialog + ' ' + toggle).press('Enter');
-    await page.waitForFunction(() => !document.fullscreenElement);
+    assert.deepEqual(await page.locator(dialog + ' .game-player-toolbar button').allTextContents(), ['← 返回游戏列表']);
     assert.ok(await child.isVisible());
     await send(frame, 'puretv:game-exit');
     await page.locator(dialog).waitFor({state:'detached'});

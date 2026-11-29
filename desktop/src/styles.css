@@ -2097,7 +2097,6 @@ button.web-game-deploy:disabled { background:transparent; color:var(--disabled-t
   display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,2fr);
   align-items:center; gap:6px 12px; padding:6px 12px; border-bottom:1px solid var(--line);
 }
-.game-player-toolbar:has([data-toggle-game-fullscreen]) { grid-template-columns:auto minmax(0,1fr) auto minmax(0,2fr); }
 .game-player-toolbar h2 { margin:0; font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .game-status {
   display:flex; flex-direction:column; justify-self:end; max-width:100%; height:38px;
@@ -2108,7 +2107,6 @@ button.web-game-deploy:disabled { background:transparent; color:var(--disabled-t
 .game-status [data-frame-status]:not(:empty) { margin-inline-end:6px; }
 @media (max-width:640px) {
   .game-player-toolbar { grid-template-columns:auto minmax(0,1fr); padding:4px 8px; row-gap:4px; }
-  .game-player-toolbar:has([data-toggle-game-fullscreen]) { grid-template-columns:auto minmax(0,1fr) auto; }
   .game-status { grid-column:1 / -1; justify-self:stretch; }
 }
 .game-player iframe { width:100%; flex:1; min-height:0; border:0; background:#161923; }

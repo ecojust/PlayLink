@@ -67,7 +67,6 @@ type ActiveGame = {
   origin:string;
   ready:boolean;
   hostSplash:boolean;
-  wasFullscreen?:boolean;
   enteredFullscreen?:boolean;
   localMount?:string;
   controller?:ControllerSession;
@@ -122,7 +121,6 @@ export class Games {
     this.player.addEventListener('click', event => {
       const target = event.target as HTMLElement;
       if (target.closest('[data-close-game]')) this.close();
-      else if (target.closest('[data-toggle-game-fullscreen]')) this.toggleFullscreen();
       else if (target.closest('[data-reveal-game-controls]')) {
         this.player.querySelector<HTMLButtonElement>('[data-close-game]')?.focus({preventScroll:true});
       }
@@ -395,40 +393,12 @@ export class Games {
 
   private setFullscreenState(kind:'native' | 'browser', full:boolean):void {
     this.player.toggleAttribute('data-' + kind + '-fullscreen', full);
-    const button = this.player.querySelector<HTMLButtonElement>('[data-toggle-game-fullscreen]');
-    if (button) button.textContent = this.player.matches('[data-native-fullscreen],[data-browser-fullscreen]')
-      ? t('退出全屏') : t('进入全屏');
   }
 
   private syncBrowserFullscreen():void {
     const doc = document as Document & {webkitFullscreenElement?:Element};
     this.setFullscreenState('browser', !!(doc.fullscreenElement || doc.webkitFullscreenElement));
     this.syncActivity();
-  }
-
-  private toggleFullscreen():void {
-    const active = this.active;
-    if (!active) return;
-    active.frame.focus({preventScroll:true});
-    if (desktop) {
-      this.windowWork = this.windowWork.then(async () => {
-        if (this.active !== active) return;
-        const win = getCurrentWindow();
-        const full = !(await win.isFullscreen());
-        if (this.active !== active) return;
-        await win.setFullscreen(full);
-        active.enteredFullscreen = full && !active.wasFullscreen;
-        if (this.active === active) {
-          this.setFullscreenState('native', full);
-          this.syncActivity();
-          this.scheduleWindowSync();
-        }
-      }).catch(() => {});
-    } else if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {});
-    } else {
-      void this.player.querySelector('.game-player-content')?.requestFullscreen?.().catch(() => {});
-    }
   }
 
   private createPlayer(id:string, title:string, loading:string, hint:string, versionCode = 0):ActiveGame {
@@ -439,7 +409,6 @@ export class Games {
     content.innerHTML = `<div class="game-player-controls"><div class="game-player-toolbar">
       <button type="button" data-close-game>← ${t('返回游戏列表')}</button>
       <h2 id="game-player-title">${escape(title)}</h2>
-      ${keepWindow ? `<button type="button" data-toggle-game-fullscreen>${t('进入全屏')}</button>` : ''}
       <div class="game-status" role="status" aria-label="${t('游戏状态')}" tabindex="0">
         <p><span data-frame-status></span> <span data-socket-status></span></p>
       </div>
@@ -470,7 +439,6 @@ export class Games {
         const appWindow = getCurrentWindow();
         const alreadyFullscreen = await appWindow.isFullscreen();
         if (this.active !== active) return;
-        active.wasFullscreen = alreadyFullscreen;
         if (!keepWindow && !alreadyFullscreen) {
           await appWindow.setFullscreen(true);
           active.enteredFullscreen = true;

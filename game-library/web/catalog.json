@@ -10905,13 +10905,13 @@
       "category": "action",
       "upstream": "https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA",
       "playUrl": "https://ecojust.github.io/pureTV/games/saltline/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
           "path": "web/saltline/NOTICE.md",
-          "bytes": 1883,
-          "sha256": "6cb8dbe09acd431841cb22a69bcc26c4c747019db51158bc0a8bc024b160d33b"
+          "bytes": 2007,
+          "sha256": "bdd3c9895be7659b380a133ef688819f950e1df87026f8388b3be99602a1a16a"
         },
         {
           "path": "web/saltline/THREE-LICENSE.txt",
@@ -10940,8 +10940,8 @@
         },
         {
           "path": "web/saltline/controls.js",
-          "bytes": 22107,
-          "sha256": "dfae59b817ccd40e26076c748e95ecc786e2b729c55ac9765cab2da05402be65"
+          "bytes": 20762,
+          "sha256": "b20adaf1f11edff913acf73d929d0957669f9e935039c398abf20c61f18f3d35"
         },
         {
           "path": "web/saltline/fonts/barlow-condensed-400.woff2",
@@ -10991,12 +10991,12 @@
         {
           "path": "web/saltline/game-config.json",
           "bytes": 467,
-          "sha256": "7c7fe7fd6eccb5e9f5b0f876fc29cc7483fd367057e84ef0a73fd6398ce4620c"
+          "sha256": "0468d450c0a348a391ec906bdd6263d1acb5d5b480b63bcadcd61755dcadc5c0"
         },
         {
           "path": "web/saltline/saltline-controls.js",
-          "bytes": 4808,
-          "sha256": "0214482c1fa16043525763c7143b0834975512b381d2250e9b7d45881aede860"
+          "bytes": 5501,
+          "sha256": "555d658c702441ed015811a7d00fd51a95a8b183031a58e58959cea40c7fabc4"
         },
         {
           "path": "web/saltline/saltline.css",
@@ -11005,8 +11005,8 @@
         },
         {
           "path": "web/saltline/saltline.js",
-          "bytes": 1392076,
-          "sha256": "6e04b221099941787d8f32f3f32453f5ac0219ae833b6d220e15f6f966d66e96"
+          "bytes": 1391985,
+          "sha256": "8d0057dc4d6dac77e20be2ef1f2b623e19346b5803fde1b3dbabbab508d75d9d"
         },
         {
           "path": "web/saltline/thumb.png",
@@ -11015,8 +11015,8 @@
         },
         {
           "path": "web/saltline/tv.html",
-          "bytes": 850,
-          "sha256": "76bfcfbcfc28d0bd5b8334f2eb8f4198e398e5255f18486cd6dc82ff5c2e3f84"
+          "bytes": 905,
+          "sha256": "22f1ddb32250f6f36653d97a212d4cf56d7bb04f56c1414d91729166805ce90b"
         }
       ]
     },
@@ -11027,7 +11027,7 @@
       "category": "action",
       "upstream": "https://github.com/Leonxlnx/valle-morta",
       "playUrl": "https://ecojust.github.io/pureTV/games/valle-morta/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -11042,8 +11042,8 @@
         },
         {
           "path": "web/valle-morta/README.md",
-          "bytes": 2158,
-          "sha256": "9965e454fe7f27a2fcc491f9482caab0291543354e0f0a4cdd1137e19d15bdbd"
+          "bytes": 2082,
+          "sha256": "7c247d487d248891ff98b07f09b5c514d84180e097fc26947898ebf9452a753b"
         },
         {
           "path": "web/valle-morta/THREE-LICENSE.txt",
@@ -11057,8 +11057,8 @@
         },
         {
           "path": "web/valle-morta/android-entry.html",
-          "bytes": 1582,
-          "sha256": "6bf5bbcd2d58c9da963bfd4ea95901920853a7d612c44b3b4fb8206186109ddf"
+          "bytes": 1533,
+          "sha256": "8f6ed161a268a6f1dac7dead29b84ee41030af59c6c2bc234d87581de15299d3"
         },
         {
           "path": "web/valle-morta/assets/audio/CREDITS.md",
@@ -11731,14 +11731,14 @@
           "sha256": "89c653ab74b4367b8fc8d6c544c76911720aea4c9acdccf20f6da375e4d0143c"
         },
         {
-          "path": "web/valle-morta/assets/buildings-HQKsTe9z.js",
+          "path": "web/valle-morta/assets/buildings-BNv2-JNM.js",
           "bytes": 93459,
-          "sha256": "444c0f9dfb7bb09dd32d9ccbe605b4eb4478599a9fcd3159705e4f52db070e53"
+          "sha256": "5859c0e45893a13142f08d1999d5d96e3c1a14bb2bc6aca2a99a4a77ea1e5e63"
         },
         {
-          "path": "web/valle-morta/assets/index-BiRJ23l4.js",
-          "bytes": 530758,
-          "sha256": "6f18003b63c7219fa403657da6d38b7a531e8f5b68d10dc4c639e2116993a842"
+          "path": "web/valle-morta/assets/index-CaE-fSPD.js",
+          "bytes": 531926,
+          "sha256": "fbd3e913b18dd66a4bc4b02728830fdc10f78ec44823875cc5ceff4e26ed49e8"
         },
         {
           "path": "web/valle-morta/assets/index-DvFC06Uc.css",
@@ -12221,9 +12221,49 @@
           "sha256": "957cd095997bf6bf99d01443bddecfdb4614b932995e7006fcf4d2c38f192b25"
         },
         {
+          "path": "web/valle-morta/assets/models/boss.glb",
+          "bytes": 10228408,
+          "sha256": "73c2f282a7b54354246ad106572493fd1c2d1118b2a78f726f3c6ec985220bb5"
+        },
+        {
+          "path": "web/valle-morta/assets/models/boss_col_b.jpg",
+          "bytes": 1002346,
+          "sha256": "2b585d3995fb05451e518abc157c6ceda89d996b471b96e3b1bf3740029e7d97"
+        },
+        {
+          "path": "web/valle-morta/assets/models/boss_col_c.jpg",
+          "bytes": 1001272,
+          "sha256": "0fc1f25af80089ccf67253bd344634539217fbba656e011106ee8c65639e6c4d"
+        },
+        {
+          "path": "web/valle-morta/assets/models/brute.glb",
+          "bytes": 9221672,
+          "sha256": "f3a08787bf345241358cef4b45f62375feb9c5020b13ccbc92ea96248bfbe76a"
+        },
+        {
+          "path": "web/valle-morta/assets/models/brute_col_b.jpg",
+          "bytes": 937502,
+          "sha256": "b91418b4a529b7c05a91645d25679e74ba1596dddf073a4a42a0de99888c7cd7"
+        },
+        {
+          "path": "web/valle-morta/assets/models/brute_col_c.jpg",
+          "bytes": 898403,
+          "sha256": "1a7187aed9e341c05e70b5da6df427b84d918a6ce91a6721aea57259917d412f"
+        },
+        {
+          "path": "web/valle-morta/assets/models/heli.glb",
+          "bytes": 11607804,
+          "sha256": "536676eac5e45c6d91d537cefa65a672c277ec602804a35a61ba0ea57a5cb635"
+        },
+        {
           "path": "web/valle-morta/assets/models/pistol.anim.json",
           "bytes": 1701,
           "sha256": "12d699cff08581e74ff7451dc7217b8566bb9e0f6faabd1c0aaf083b6895310c"
+        },
+        {
+          "path": "web/valle-morta/assets/models/pistol.glb",
+          "bytes": 4911644,
+          "sha256": "d3fc61042cfd9c3d48cab5e90fe60a9bc3375f2679281324596066d71b9aed35"
         },
         {
           "path": "web/valle-morta/assets/models/rifle.anim.json",
@@ -12231,14 +12271,64 @@
           "sha256": "5f69cd0cfcbc5afd51a9b8a17f956b386e3613efdc89629dddeb6c679a914774"
         },
         {
+          "path": "web/valle-morta/assets/models/rifle.glb",
+          "bytes": 6662168,
+          "sha256": "182b1f8654329e1d19c22839f31f7065f60c0ac11833b02f47aebe7bc9ccdc26"
+        },
+        {
+          "path": "web/valle-morta/assets/models/runner.glb",
+          "bytes": 8851532,
+          "sha256": "22cc13fcb0427ccf696efdbee8ffacee4219ea271f176b8a5a69db2189aa92f5"
+        },
+        {
+          "path": "web/valle-morta/assets/models/runner_col_b.jpg",
+          "bytes": 1000965,
+          "sha256": "8bca2d7a130f637b8913ff6b0235a7b0a438ad283248f47a92286989c3f5ff2d"
+        },
+        {
+          "path": "web/valle-morta/assets/models/runner_col_c.jpg",
+          "bytes": 996454,
+          "sha256": "6827041958af1f36fc3bc9bb5af59e160cf3321d10351afebc5707bb6bb8bfce"
+        },
+        {
           "path": "web/valle-morta/assets/models/sniper.anim.json",
           "bytes": 2353,
           "sha256": "847e9fd6fa1201095cb7037bc19c206e634c59b0a2c6370ea0083b3445977df8"
         },
         {
-          "path": "web/valle-morta/assets/props-CUs248E9.js",
+          "path": "web/valle-morta/assets/models/sniper.glb",
+          "bytes": 6352016,
+          "sha256": "9cd46fb89633d898a3f5a8c1265796de60d1172c850577ebfeb16e87e011bbce"
+        },
+        {
+          "path": "web/valle-morta/assets/models/tank.glb",
+          "bytes": 6064708,
+          "sha256": "91005396745fec5307e6041d991de5953db3dd06f4dc84042f02c7d7433dba12"
+        },
+        {
+          "path": "web/valle-morta/assets/models/tank_wreck.glb",
+          "bytes": 5511132,
+          "sha256": "f3e92fc5ee8efb23e0ad44274d422e69befe7a7cd5df27e37f38e378f5588512"
+        },
+        {
+          "path": "web/valle-morta/assets/models/zombie.glb",
+          "bytes": 8725920,
+          "sha256": "c1deed4e19213b3bfecf36908168816b0e3d489960a035406b9077ff10988c31"
+        },
+        {
+          "path": "web/valle-morta/assets/models/zombie_col_b.jpg",
+          "bytes": 1043038,
+          "sha256": "5c34b42e4438370576690fa9fac856db660289a52f3cf6e8880b3d1a4f2f315f"
+        },
+        {
+          "path": "web/valle-morta/assets/models/zombie_col_c.jpg",
+          "bytes": 1126965,
+          "sha256": "c924884eb194a9eb59ab23374f343e2bd50021f4fc03391fbd7191513c17315b"
+        },
+        {
+          "path": "web/valle-morta/assets/props-HVDstjAo.js",
           "bytes": 29727,
-          "sha256": "b32d09662d908fbe49fb35825bacd2dec116741fb2f9704051024616b23c4f3d"
+          "sha256": "bc74aee70883fcf0415da4d06d0472f06c3bc1a5a30c92d0317c04ec557564f2"
         },
         {
           "path": "web/valle-morta/assets/shared-Dvr2FXsw.js",
@@ -12246,9 +12336,29 @@
           "sha256": "faac8600e2632ed636fe881f21ee39ca4cd2fa909a4ec7404c66ead3eae85183"
         },
         {
+          "path": "web/valle-morta/assets/terrain/far_h.png",
+          "bytes": 8727099,
+          "sha256": "702558b300954dfce34d63cd014c5a5e3c1257e249e4249e10026b1d442b5c11"
+        },
+        {
+          "path": "web/valle-morta/assets/terrain/far_mesh.bin",
+          "bytes": 7800200,
+          "sha256": "33a9bf307559b1e78e408554ba70228bb63bd725003b842e2d37d2371d5b0162"
+        },
+        {
+          "path": "web/valle-morta/assets/terrain/far_n.png",
+          "bytes": 11327269,
+          "sha256": "7404b59614d57d90bbe1201dff826d418cdb96a4eccde14b726601ef324e92b7"
+        },
+        {
           "path": "web/valle-morta/assets/terrain/local_h.png",
           "bytes": 8209489,
           "sha256": "1c8cad256a17a0170a250294b531b06e8d55428b27461f8af9612aa86c45cd44"
+        },
+        {
+          "path": "web/valle-morta/assets/terrain/local_n.png",
+          "bytes": 9185463,
+          "sha256": "6894b2163a585d23d445a995cd5920009d0e9640f1500d2c4a083cd9d0f04a6d"
         },
         {
           "path": "web/valle-morta/assets/terrain/mask_a.png",
@@ -12266,9 +12376,349 @@
           "sha256": "ca947f3b819b2b72d907fac0f125e0d7a8f71990f55c307fe89306d636c77763"
         },
         {
+          "path": "web/valle-morta/assets/terrain/terrain.json",
+          "bytes": 224,
+          "sha256": "02884d4b2c4bb181f53165f3864448392c720a0bc6dd21a5cb5f754452f1f26e"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/bark_conifer_arh.jpg",
+          "bytes": 806853,
+          "sha256": "7dba032d30f528acb2c1e8cf50a02d1093dad898f709ff698882091635e57c34"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/bark_conifer_col.jpg",
+          "bytes": 382113,
+          "sha256": "939240eccd20199604cd184c5ee6a6c485a2230802397dfb5198fbbbd153b852"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/bark_conifer_nrm.jpg",
+          "bytes": 1450723,
+          "sha256": "715589278db480558bbb4ff8a11ab2229ff82eee0e44c8ad57f2334566a98d10"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/bark_deciduous_arh.jpg",
+          "bytes": 538103,
+          "sha256": "c1088582ea8f46e9e2ff9db4ab2f973e921fe58d4a6c5e3d5f66780e9d22701b"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/bark_deciduous_col.jpg",
+          "bytes": 387319,
+          "sha256": "e5be13538a7e085c45fcdafd123adc0b13f521c5d8d1c9e6a19d2f08f48e3818"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/bark_deciduous_nrm.jpg",
+          "bytes": 1010094,
+          "sha256": "546dd8a7794b73a309c829529a1cd611e2cdb7cdbd42c1c801a197770693c1f0"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/cobblestone_arh.jpg",
+          "bytes": 3378383,
+          "sha256": "b9ebcee6c6d3e49f04b2a70c41fccf014307f5fa2866e85107ec72dc44a85617"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/cobblestone_col.jpg",
+          "bytes": 1758540,
+          "sha256": "85222150c2b0778870e1695163c9b1d0b0738684f2796f4915a0761a302bd10c"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/cobblestone_nrm.jpg",
+          "bytes": 5357551,
+          "sha256": "00b9420ee8360d72fa98f2fb1497fe0f6380349b972c0298701d7867df16a57e"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/concrete_old_arh.jpg",
+          "bytes": 482088,
+          "sha256": "48e30a5ab434536e87e7d4ce71747838281fd066a42c11575bb6c1b303e30799"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/concrete_old_col.jpg",
+          "bytes": 275110,
+          "sha256": "321b207ffeea6cdfa1fa58439c4fadd5e319990438253f1ecba6cccac33189f1"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/concrete_old_nrm.jpg",
+          "bytes": 1005684,
+          "sha256": "d38b7d485f6b6a475967790de626715d3cac2db7f752b97cf8b285089f35a948"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/dirt_mud_arh.jpg",
+          "bytes": 2626278,
+          "sha256": "50aa9dc556584ef62a33c7e1e0eb13f39090c5967f8c5e956f94f01a3cf22286"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/dirt_mud_col.jpg",
+          "bytes": 1207190,
+          "sha256": "a7fb024b19742b30e5d5ad9adf5d00bc885fe0d10f1e56cadd4805ec6722e06f"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/dirt_mud_nrm.jpg",
+          "bytes": 4057857,
+          "sha256": "d0e0636ae1b3cdbb49667b0ece435120a64c7c30b6da16ed4db0c4fdd287d0f7"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/forest_floor_arh.jpg",
+          "bytes": 3186154,
+          "sha256": "611ab63d692bcd5284bb818394b216935c85e7f21baff5b0fce3d3a45f55b163"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/forest_floor_col.jpg",
+          "bytes": 2095965,
+          "sha256": "0cb64b17c952efac553c34ae412175bbee4701fdf7f20d21dc5f83f55a9f30c3"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/forest_floor_nrm.jpg",
+          "bytes": 6181775,
+          "sha256": "88b66cec1c1108dc2db5bef762a09f09aa23d29b85e13a404977c8bb4a0a585f"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/grass_ground_arh.jpg",
+          "bytes": 4532741,
+          "sha256": "a4c10c396e4439d55dc58caa9a33c3f59e3aa887bc26ff1ccd0d8e3bd3c56bcd"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/grass_ground_col.jpg",
+          "bytes": 2293094,
+          "sha256": "2f1cdb72f5aefad8aa63127aab2a0eef8652784e6488b308f0de30ebd14fed35"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/grass_ground_nrm.jpg",
+          "bytes": 7263149,
+          "sha256": "3dddc37b22d417cc71a6e504747cd6f897245ec8d089fd1195b9ff7ce5d93099"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/gravel_road_arh.jpg",
+          "bytes": 2955437,
+          "sha256": "cc8e537bbd75d6658f03624e5a3712f0113d6a1206a4c8d3060161cc6e28e1a3"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/gravel_road_col.jpg",
+          "bytes": 1821297,
+          "sha256": "7113e38da6af4ad8a04b6797784e759023a430dd0727c29e93d345937c0a9d27"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/gravel_road_nrm.jpg",
+          "bytes": 5404441,
+          "sha256": "159b9b26748329dc1a62454eab6eb00c35ac9f7232ea45ffbc087cbb663e890f"
+        },
+        {
           "path": "web/valle-morta/assets/tex/materials.json",
           "bytes": 2161,
           "sha256": "3d6ee66ed51e89dcd2d4d94c38c2b9058e155b218844d78a8bd1ce55996c3410"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/moss_arh.jpg",
+          "bytes": 1026143,
+          "sha256": "c6ce70fab963046af5f6b697d8ff3ca3decf727a8d588d4157baaadfd49805b6"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/moss_col.jpg",
+          "bytes": 422102,
+          "sha256": "c3c025ed87bb9f0e89fa49f3194c411c95caf0d36f19adedb212eb4ea5e608d3"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/moss_nrm.jpg",
+          "bytes": 1800818,
+          "sha256": "68d8f50395419c6a7c4dc8de7cbb3fb6dd3258b896ab68b778840fe0f477cfed"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/plaster_damaged_arh.jpg",
+          "bytes": 2419598,
+          "sha256": "efc85b3c81dc20967b02057ad79cb98e19fdda6392995a4a2cb6919bff5826ba"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/plaster_damaged_col.jpg",
+          "bytes": 1371109,
+          "sha256": "82e3e6b86ee3966a7e4d1f60f4172fea060823074e6c614ed1d33ea0c93ad459"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/plaster_damaged_nrm.jpg",
+          "bytes": 5823020,
+          "sha256": "db2f00b0655b886a03820100b4664b95e94d8361ceb30202cbb35385db3307d5"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/plaster_old_arh.jpg",
+          "bytes": 1563834,
+          "sha256": "e0858092a65a72e4c62ad861bec5e5bc1b10170ddb05356efd46c5414b1fb55c"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/plaster_old_col.jpg",
+          "bytes": 1059328,
+          "sha256": "f56893d618bc2715776e542403af3439f90a08a0c1a2266e47637648a2d05515"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/plaster_old_nrm.jpg",
+          "bytes": 5389790,
+          "sha256": "1cb2506e0cecda89a92da272b091ca81b1d3624d82bc98aa5190ffc412e1e88a"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/riverbed_pebbles_arh.jpg",
+          "bytes": 3017396,
+          "sha256": "3498438eb1f1a1bc51c8b838f37a006395ab4ee233cdc02de77972e2dbb6652a"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/riverbed_pebbles_col.jpg",
+          "bytes": 1764416,
+          "sha256": "bf670920bebb906c8589739e541f2f9882b15d149085797b0813b29073ae4eea"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/riverbed_pebbles_nrm.jpg",
+          "bytes": 3478654,
+          "sha256": "71464f8f789ad6ec467f309760a31f72aad8c67b3d7a6ce236dd1c01938d5a14"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rock_limestone_arh.jpg",
+          "bytes": 2452977,
+          "sha256": "10d548a2477b12a63cfe7ae1df57046702e9e9dd31023e2979247908e34add21"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rock_limestone_col.jpg",
+          "bytes": 1208984,
+          "sha256": "28fb123fd1d7428496364df43fe74b6310e40cb287e04ff0f20ba2319da99149"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rock_limestone_nrm.jpg",
+          "bytes": 5305712,
+          "sha256": "cd28bca257541013bb97aba80a779ab21477dafec90c67cf5867aa1df5db4d0e"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/roof_tiles_arh.jpg",
+          "bytes": 1989498,
+          "sha256": "94e56896199d27cff4f48ad9cc1983721f7a19415d4020b9c274be8d365292db"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/roof_tiles_col.jpg",
+          "bytes": 1121506,
+          "sha256": "942c651dfb2eef8b224cfdffd0deb6dac61c915fdd479ee4eb1703cdcb0d4445"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/roof_tiles_nrm.jpg",
+          "bytes": 3234873,
+          "sha256": "113e17edbff1ff0a96218d23b85b2895e587052819ccd1ac91300f8793a6d717"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rubble_arh.jpg",
+          "bytes": 2369461,
+          "sha256": "ed820f8ad2de9936808b8bac4c82f1d10d110eaa062f83b4500d1b56cb39141e"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rubble_col.jpg",
+          "bytes": 1578056,
+          "sha256": "0b35430dc4bc13712dd0754bb78ddfdf38763ea7325c19f84588a3da0c7c4f67"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rubble_nrm.jpg",
+          "bytes": 5445828,
+          "sha256": "38bb7e29532d2e7d1db867a2ee6fa334145fcc0d2a8910626707ed6a02575aa9"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rust_metal_arh.jpg",
+          "bytes": 2104390,
+          "sha256": "bcaf2e0406f05b6c3b54a18cb48a93289c0fa3a542dcb217d9c57ee75dffaf32"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rust_metal_col.jpg",
+          "bytes": 1458995,
+          "sha256": "a26b52fe1a2b655772d053e8a76858aa26643a49351be08284b43837ec1115bf"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rust_metal_mask.jpg",
+          "bytes": 986708,
+          "sha256": "65c5a9d4df1f9835d6c8eb01dd45b9dbecc9b35149b8327c5951a08ecf1fc5f5"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/rust_metal_nrm.jpg",
+          "bytes": 5270934,
+          "sha256": "d439bca2471d9cce4fc4687ab99dd7cf0a9f3970b92d4f3bf65a152354684d88"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/slate_dark_arh.jpg",
+          "bytes": 751798,
+          "sha256": "82b9ec5294f0191cd3d5123f34327c715e2916076b7b4158973d4062a80ae37d"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/slate_dark_col.jpg",
+          "bytes": 291584,
+          "sha256": "565c1a6ac8c410bf504936b8f43d237d3e74f7688bcdfd80e36c72c41a676586"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/slate_dark_nrm.jpg",
+          "bytes": 745287,
+          "sha256": "4166e35986b21aa1be12dc0b17f30e8480c0a9d9188f508d7c1960e0e3b1afcb"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/stone_blocks_arh.jpg",
+          "bytes": 2038594,
+          "sha256": "9db62fb2f0ac672108473d0eb47f4367199b3fda5fdc5fb3fece31f33ec48344"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/stone_blocks_col.jpg",
+          "bytes": 1170556,
+          "sha256": "56c9ed7f102aa613181de28525dbf95ad7803368906b175e1a21d4704ec0831c"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/stone_blocks_nrm.jpg",
+          "bytes": 4879033,
+          "sha256": "3f07f71bcaeb17671fc0a7bf89ab8f888f0e579a4e84a96427095b4dac89fcc0"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/stone_masonry_arh.jpg",
+          "bytes": 2883564,
+          "sha256": "3c0a16f830f97609782233a0d57378ae6799af373ed3d227ff1de851b7c51d2b"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/stone_masonry_col.jpg",
+          "bytes": 1857519,
+          "sha256": "764d1bc4f2af56256787520adc265226d28e1fc338453af31ac6725d8b64fc6e"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/stone_masonry_nrm.jpg",
+          "bytes": 6059293,
+          "sha256": "a39af5b213b59a00afc96f5de766e55f7a21288d228245113dc2fc1fdb882067"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_beam_arh.jpg",
+          "bytes": 380765,
+          "sha256": "c0bfe25ff362c2fcfb5ac3cba85a3607778b76471e13a80e4a675fa699a9c58f"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_beam_col.jpg",
+          "bytes": 328016,
+          "sha256": "72d9a0110ffc98f61569b03e398c6c60034da98951a97c3064fee0548c39a798"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_beam_nrm.jpg",
+          "bytes": 757325,
+          "sha256": "2847131a4e0507dea6b4b7e93c4708e5958f54642518e2ee30be1a795d6ad3d1"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_charred_arh.jpg",
+          "bytes": 684919,
+          "sha256": "b2bd8454e6bc283608be33ebeab05739e6bacfeaf82ef9d9cf33730dc5f41cc9"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_charred_col.jpg",
+          "bytes": 289012,
+          "sha256": "0d14e93398149149a115409cea175f835b8dd680ac179dffeb30021683e3de7c"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_charred_nrm.jpg",
+          "bytes": 1048145,
+          "sha256": "4960e91184cdaf417a4464a689fb6762ee363de04063ab1c2bceb4390e2dc01f"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_planks_arh.jpg",
+          "bytes": 1717930,
+          "sha256": "a6b8ddfe4e09570e90401733b2f1b99d4a0aa527c019c81dd17ecab0aa82f380"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_planks_col.jpg",
+          "bytes": 1440603,
+          "sha256": "d936c2362dea3125548663c3c68d20d9b74278083fc5a7c07a5b256dfdf54944"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/wood_planks_nrm.jpg",
+          "bytes": 3344283,
+          "sha256": "eff94bae024b0566c1aafe31dca789e656e67076b0708ebb1782cf699c064e0f"
         },
         {
           "path": "web/valle-morta/assets/three.core-BF58tRDi.js",
@@ -12276,9 +12726,9 @@
           "sha256": "2a7443fb04c485eac7af9e2ffab7f114570c29dbb45921d8af899c7ceece1c34"
         },
         {
-          "path": "web/valle-morta/assets/vegetation-CM82EyYh.js",
-          "bytes": 57081,
-          "sha256": "2f8dafeeefe7ba20c012c726e33e9b8dca128fab58dd69dd64858eb62a0e2a04"
+          "path": "web/valle-morta/assets/vegetation-DCulKNKD.js",
+          "bytes": 57033,
+          "sha256": "3dc4a4abb457813b3d9d494590ac86bf4706d53f0bbf2f271026880e8cd2b222"
         },
         {
           "path": "web/valle-morta/assets/water-ywNFRIXT.js",
@@ -12303,17 +12753,12 @@
         {
           "path": "web/valle-morta/game-config.json",
           "bytes": 608,
-          "sha256": "af688d2ccc319fc79d9fb516a74ca29bd4832020ffb442da75851d1e36efa2c9"
-        },
-        {
-          "path": "web/valle-morta/gamepad.css",
-          "bytes": 365,
-          "sha256": "5f7a00363d9f392d063f2fb1fc444e87bc024a1e9b6b80d1556494cda92b5838"
+          "sha256": "ab48ff9614ad3719df67ed0bcb2ccc6011237727cb8567f9210c79a97ef85189"
         },
         {
           "path": "web/valle-morta/gamepad.js",
-          "bytes": 6389,
-          "sha256": "fc8fcc82c4ea18cbd18fb32cf0da41c0a71d7c142488c519b8c1ba2de44111ee"
+          "bytes": 5629,
+          "sha256": "72a7d5469ff43599051ed0df80204b7ab3970998bc0aa28804c4caeb715f13fb"
         },
         {
           "path": "web/valle-morta/host/controller-clients.js",
@@ -12322,8 +12767,8 @@
         },
         {
           "path": "web/valle-morta/host/input.js",
-          "bytes": 13578,
-          "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+          "bytes": 12348,
+          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
         },
         {
           "path": "web/valle-morta/host/standard-gamepad.js",
@@ -12357,13 +12802,13 @@
         },
         {
           "path": "web/valle-morta/tv.html",
-          "bytes": 1746,
-          "sha256": "4adcc598c009b7885746ba5e532702985aeeba6a302a2c55950abbcc90023e1a"
+          "bytes": 1754,
+          "sha256": "f52e46b368993898ed2441f910142517fec21cf498f9b2fb057624356329d317"
         },
         {
           "path": "web/valle-morta/upstream-changes.txt",
-          "bytes": 5974,
-          "sha256": "34aee1ae69166615b4abd0e2ba2b7cbeddbda36c4bf78013467b3d92f22ca4be"
+          "bytes": 1024,
+          "sha256": "3a3734ea595ed2e42ffd951d5e6d409404a4974817c74160ed7ebb2719256268"
         }
       ]
     },
