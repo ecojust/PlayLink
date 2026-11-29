@@ -1,0 +1,75 @@
+import hashlib,json,os,plistlib,re,shutil,socket,subprocess,sys,time
+from pathlib import Path
+app,mode,library=Path(sys.argv[1]),sys.argv[2],Path(sys.argv[3])
+wd=Path.cwd()
+with (app/'Contents/Info.plist').open('rb') as f:
+    info=plistlib.load(f)
+profile=Path.home()/'Library/Application Support'/info['CFBundleIdentifier']
+assert not profile.exists(), 'Expected a fresh CI profile'
+catalog=json.loads((library/'web/catalog.json').read_text())
+game=next(g for g in catalog['games'] if g['id']=='horizon-drive')
+files=[catalog['shared'],game['files']]
+cache=profile/'game-library'
+cache.mkdir(parents=True)
+shutil.copy(library/'web/catalog.json',cache/'catalog.json')
+revision=hashlib.sha256(json.dumps(files,separators=(',',':')).encode()).hexdigest()
+for f in files[0]+files[1]:
+    src=library/f['path']; dst=cache/'games/horizon-drive'/revision/f['path']
+    assert hashlib.sha256(src.read_bytes()).hexdigest()==f['sha256'],src
+    dst.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy(src,dst)
+print('Testing',info['CFBundleShortVersionString'],mode,revision,flush=True)
+env=dict(os.environ,PURETV_AUDIO_QA=str(wd),DYLD_INSERT_LIBRARIES=str(wd/'observer.dylib'))
+p=subprocess.Popen([app/'Contents/MacOS'/info['CFBundleExecutable']],env=env)
+trace=wd/'trace.jsonl'
+def states():
+    if not trace.exists(): return {}
+    last={}
+    for line in trace.read_text().splitlines():
+        try: s=json.loads(line);last[s['type']]=s
+        except (ValueError,KeyError): pass
+    return last
+sock=None
+try:
+    for n in range(95):
+        time.sleep(1)
+        state=states()
+        if n%10==0: print(state,flush=True)
+        if state.get('horizon',{}).get('ready'): break
+        if p.poll() is not None: raise RuntimeError('Manager exited early')
+    else: raise RuntimeError(f'Horizon did not start: {states()}')
+    if mode=='keyboard':
+        (wd/'key').touch()
+    else:
+        status=state['shell']['status']
+        port=int(re.search(r'(?:TCP\s+|:)(\d+)\b',status).group(1))
+        sock=socket.create_connection(('127.0.0.1',port),timeout=5)
+        stream=sock.makefile('rwb')
+        seq=0
+        def msg(kind,**fields):
+            global seq
+            seq+=1
+            stream.write(json.dumps({'controller_id':'WK-AUDIO-CI','seq':seq,'type':kind,**fields}).encode()+b'\n');stream.flush()
+            assert json.loads(stream.readline())['seq']==seq
+        msg('hello')
+        def tap(key):
+            for press in [True,False]:
+                msg('button',key=key,pressed=press,action='down' if press else 'up',duration_ms=150)
+                time.sleep(.3)
+        time.sleep(1)
+        if state['horizon']['paused']: tap('START')
+        for _ in range(7):
+            if states()['horizon']['camera']=='cockpit': break
+            tap('Y');time.sleep(1.1)
+    for _ in range(15):
+        time.sleep(1)
+        if states().get('horizon',{}).get('camera')=='cockpit':break
+    assert states()['horizon']['camera']=='cockpit',states()
+    time.sleep(9)
+    print('Observed',states(),flush=True)
+    (wd/'result.json').write_text(json.dumps(states(),indent=2))
+finally:
+    if sock:sock.close()
+    p.terminate()
+    try:p.wait(8)
+    except subprocess.TimeoutExpired:p.kill()
