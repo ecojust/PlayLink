@@ -16,6 +16,13 @@ const CYLINDER_GAIN = [1.0, 0.84, 0.95, 1.1, 0.88, 1.03];
 const CYLINDERS = FIRING.length;
 const REDLINE = 7200;
 
+// k-rate parameters are read once per render quantum. Never feed an invalid
+// value into the recursive pipe and filter state.
+function boundedParameter(values, previous, max) {
+  const value = values?.[0];
+  return Number.isFinite(value) ? Math.max(0, Math.min(max, value)) : previous;
+}
+
 class Biquad {
   constructor() { this.b0 = 1; this.b1 = 0; this.b2 = 0; this.a1 = 0; this.a2 = 0; this.z1 = 0; this.z2 = 0; }
 
@@ -167,16 +174,17 @@ class HorizonEngine extends AudioWorkletProcessor {
 
   process(inputs, outputs, parameters) {
     const output = outputs[0];
+    if (!output?.[0]?.length) return true;
     const left = output[0];
     const right = output[1] || output[0];
     const n = left.length;
     const dt = n / sampleRate;
 
     const rpm0 = this.rpm;
-    this.rpm += (parameters.rpm[0] - this.rpm) * (1 - Math.exp(-dt / 0.028));
-    this.load += (parameters.load[0] - this.load) * (1 - Math.exp(-dt / 0.045));
-    this.overrun += (parameters.overrun[0] - this.overrun) * (1 - Math.exp(-dt / 0.08));
-    this.cut += (parameters.cut[0] - this.cut) * (1 - Math.exp(-dt / 0.012));
+    this.rpm += (boundedParameter(parameters.rpm, this.rpm, 12000) - this.rpm) * (1 - Math.exp(-dt / 0.028));
+    this.load += (boundedParameter(parameters.load, this.load, 1) - this.load) * (1 - Math.exp(-dt / 0.045));
+    this.overrun += (boundedParameter(parameters.overrun, this.overrun, 1) - this.overrun) * (1 - Math.exp(-dt / 0.08));
+    this.cut += (boundedParameter(parameters.cut, this.cut, 1) - this.cut) * (1 - Math.exp(-dt / 0.012));
 
     const rpm = Math.max(300, this.rpm);
     const load = this.load;
@@ -266,8 +274,18 @@ class HorizonEngine extends AudioWorkletProcessor {
       this.dcOut = clean;
 
       const side = (headerA - headerB) * 0.07;
-      left[i] = (clean + side) * level;
-      right[i] = (clean - side) * level;
+      const l = Math.fround((clean + side) * level);
+      const r = Math.fround((clean - side) * level);
+      if (!Number.isFinite(l) || !Number.isFinite(r)) {
+        // A recursive filter cannot recover from non-finite state. Silence the
+        // remainder before it reaches the mixer and let the host replace us.
+        left.fill(0, i);
+        right.fill(0, i);
+        this.port.postMessage('fallback');
+        return false;
+      }
+      left[i] = l;
+      right[i] = r;
     }
 
     if (this.position > 1024) {

@@ -5528,8 +5528,8 @@
         },
         {
           "path": "web/horizon-drive/engine-worklet.js",
-          "bytes": 11136,
-          "sha256": "3f7c8941eebaa3937f00295a7e5a0f4faf7791893fd5f6e0b5157d128aa5d1d1"
+          "bytes": 11993,
+          "sha256": "7219972ae839f06087acbcddc756e9893a567825f25a7b2f99c7edef0111671d"
         },
         {
           "path": "web/horizon-drive/game-config.json",
@@ -5543,8 +5543,8 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1498469,
-          "sha256": "27ccba29f25fcc1562523ada29a95292adadd736b5e53006856963e148220830"
+          "bytes": 1498855,
+          "sha256": "00079e778b3536dd7bc859ffefd7f07da12991f7ecd7ed5879b25eb230adc244"
         },
         {
           "path": "web/horizon-drive/input.js",
