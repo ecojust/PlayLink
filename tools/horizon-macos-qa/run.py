@@ -119,6 +119,15 @@ try:
             time.sleep(2.0)
             # Do not focus, click into the game or resume missed events inside the iframe.
             button('UP',True);observe(f'{n}-toggled',8);button('UP',False)
+        if n==3:
+            modes=['chase','far','hood','cockpit','cinematic','orbit']
+            start=game()['camera'];expect=modes[(modes.index(start)+2)%len(modes)]
+            for _ in range(2):
+                button('Y',True);time.sleep(.035);button('Y',False);time.sleep(.055)
+            for _ in range(24):
+                if game()['camera']==expect:break
+                time.sleep(.35);msg('ping')
+            print('::notice title=Consecutive TCP camera taps::'+json.dumps(dict(start=start,expected=expect,observed=game()['camera'],received=game()['controls'])),flush=True)
         # Touch the Manager's real native window edge only when returning to its library.
         if not (shell().get('exit') or {}).get('hit'):
             cmd('move',x=shell()['width']/2,y=2)
