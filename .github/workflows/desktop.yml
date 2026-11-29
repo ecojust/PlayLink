@@ -50,7 +50,7 @@ jobs:
           codesign --verify --deep --strict "$RUNNER_TEMP/pureTV Manager.app"
           # Allow loading our observer only in this temporary copy; keep the verified DMG.
           codesign --force --sign - --preserve-metadata=identifier,entitlements "$RUNNER_TEMP/pureTV Manager.app"
-          python3 run.py "$RUNNER_TEMP/pureTV Manager.app" "$INPUT" "$GITHUB_WORKSPACE/source/game-library"
+          python3 capture-system.py python3 run.py "$RUNNER_TEMP/pureTV Manager.app" "$INPUT" "$GITHUB_WORKSPACE/source/game-library"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,3 +58,6 @@ jobs:
           path: |
             tools/horizon-macos-qa/trace.jsonl
             tools/horizon-macos-qa/result.json
+            tools/horizon-macos-qa/coreaudio.wav
+            tools/horizon-macos-qa/coreaudio-report.json
+            tools/horizon-macos-qa/coreaudio-device.log
