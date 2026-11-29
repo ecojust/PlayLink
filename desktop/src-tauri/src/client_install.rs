@@ -1072,28 +1072,8 @@ fn install_deb(payload: &Path, version: &str, cancel: &AtomicBool) -> Result<(),
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::time::{SystemTime, UNIX_EPOCH};
+    use tempfile::tempdir;
 
-    struct Temp(PathBuf);
-    impl Temp {
-        fn new() -> Self {
-            let path = std::env::temp_dir().join(format!(
-                "puretv-install-test-{}-{}",
-                std::process::id(),
-                SystemTime::now()
-                    .duration_since(UNIX_EPOCH)
-                    .unwrap()
-                    .as_nanos()
-            ));
-            fs::create_dir(&path).unwrap();
-            Self(path)
-        }
-    }
-    impl Drop for Temp {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.0);
-        }
-    }
     fn bundle(path: &Path, data: &str) {
         fs::create_dir(path).unwrap();
         fs::write(path.join("marker"), data).unwrap();
@@ -1101,8 +1081,8 @@ mod tests {
 
     #[test]
     fn package_integrity_rejects_changed_size_hash_and_cancellation() {
-        let root = Temp::new();
-        let path = root.0.join("payload");
+        let root = tempdir().unwrap();
+        let path = root.path().join("payload");
         fs::write(&path, b"fixture").unwrap();
         assert_eq!(
             hash_file(&path, Some(7), &AtomicBool::new(false)).unwrap(),
@@ -1112,7 +1092,7 @@ mod tests {
         assert!(hash_file(&path, None, &AtomicBool::new(true)).is_err());
         #[cfg(unix)]
         {
-            let link = root.0.join("link");
+            let link = root.path().join("link");
             std::os::unix::fs::symlink(&path, &link).unwrap();
             assert!(hash_file(&link, None, &AtomicBool::new(false)).is_err());
         }
@@ -1137,11 +1117,11 @@ mod tests {
 
     #[test]
     fn replacement_failure_restores_the_original_bundle() {
-        let root = Temp::new();
-        let target = root.0.join("current.app");
-        let backup = root.0.join("backup.app");
+        let root = tempdir().unwrap();
+        let target = root.path().join("current.app");
+        let backup = root.path().join("backup.app");
         bundle(&target, "old");
-        let error = replace_bundle(&root.0.join("missing.app"), &target, &backup).unwrap_err();
+        let error = replace_bundle(&root.path().join("missing.app"), &target, &backup).unwrap_err();
         assert!(error.contains("已恢复原版本"));
         assert_eq!(fs::read_to_string(target.join("marker")).unwrap(), "old");
         assert!(!backup.exists());
@@ -1149,10 +1129,10 @@ mod tests {
 
     #[test]
     fn a_preexisting_backup_is_never_overwritten() {
-        let root = Temp::new();
-        let target = root.0.join("current.app");
-        let backup = root.0.join("backup.app");
-        let staged = root.0.join("new.app");
+        let root = tempdir().unwrap();
+        let target = root.path().join("current.app");
+        let backup = root.path().join("backup.app");
+        let staged = root.path().join("new.app");
         bundle(&target, "old");
         bundle(&backup, "previous");
         bundle(&staged, "new");
@@ -1166,10 +1146,10 @@ mod tests {
 
     #[test]
     fn launch_failure_rolls_back_and_success_keeps_the_new_bundle() {
-        let root = Temp::new();
-        let target = root.0.join("current.app");
-        let backup = root.0.join("backup.app");
-        let failed = root.0.join("failed.app");
+        let root = tempdir().unwrap();
+        let target = root.path().join("current.app");
+        let backup = root.path().join("backup.app");
+        let failed = root.path().join("failed.app");
         bundle(&target, "new");
         bundle(&backup, "old");
         assert!(launch_or_restore(
@@ -1197,10 +1177,10 @@ mod tests {
 
     #[test]
     fn privileged_restore_uses_authorization_and_denial_preserves_both_versions() {
-        let root = Temp::new();
-        let target = root.0.join("current.app");
-        let backup = root.0.join("backup.app");
-        let failed = root.0.join("failed.app");
+        let root = tempdir().unwrap();
+        let target = root.path().join("current.app");
+        let backup = root.path().join("backup.app");
+        let failed = root.path().join("failed.app");
         bundle(&target, "new");
         bundle(&backup, "old");
         assert!(
@@ -1227,11 +1207,11 @@ mod tests {
 
     #[test]
     fn abandoned_preparation_is_cleaned_without_touching_other_files() {
-        let root = Temp::new();
-        let job = root.0.join("job");
+        let root = tempdir().unwrap();
+        let job = root.path().join("job");
         fs::create_dir(&job).unwrap();
         fs::write(job.join("payload"), b"fixture").unwrap();
-        fs::write(root.0.join("keep"), b"keep").unwrap();
+        fs::write(root.path().join("keep"), b"keep").unwrap();
         let prepared = Prepared {
             version: "0.4.11".into(),
             platform: platform().into(),
@@ -1242,18 +1222,18 @@ mod tests {
         };
         drop(prepared);
         assert!(!job.exists());
-        assert!(root.0.join("keep").exists());
+        assert!(root.path().join("keep").exists());
     }
 
     #[test]
     fn handoff_failure_does_not_mark_a_preparation_as_dispatched() {
-        let root = Temp::new();
+        let root = tempdir().unwrap();
         let prepared = Prepared {
             version: "0.4.11".into(),
             platform: platform().into(),
             method: "test",
             destination: "test".into(),
-            directory: root.0.join("missing-helper"),
+            directory: root.path().join("missing-helper"),
             handed_off: AtomicBool::new(false),
         };
         assert!(handoff(&prepared).is_err());
@@ -1262,28 +1242,28 @@ mod tests {
 
     #[test]
     fn update_result_is_bounded_and_consumed_once() {
-        let root = Temp::new();
+        let root = tempdir().unwrap();
         let result = InstallResult {
             version: "0.4.11".into(),
             success: true,
             message: "fixture".into(),
         };
-        save_result(&root.0, &result);
-        assert!(read_result(&root.0).unwrap().unwrap().success);
-        assert!(read_result(&root.0).unwrap().is_none());
-        let receipt = root.0.join("client-update-last-result.json");
+        save_result(root.path(), &result);
+        assert!(read_result(root.path()).unwrap().unwrap().success);
+        assert!(read_result(root.path()).unwrap().is_none());
+        let receipt = root.path().join("client-update-last-result.json");
         let saved: InstallResult = serde_json::from_slice(&fs::read(&receipt).unwrap()).unwrap();
         assert_eq!(saved.version, "0.4.11");
         let updated = InstallResult {
             version: "0.4.12".into(),
             ..result
         };
-        save_result(&root.0, &updated);
+        save_result(root.path(), &updated);
         let saved: InstallResult = serde_json::from_slice(&fs::read(&receipt).unwrap()).unwrap();
         assert_eq!(saved.version, "0.4.12");
-        assert_eq!(read_result(&root.0).unwrap().unwrap().version, "0.4.12");
-        fs::write(root.0.join("client-update-result.json"), vec![b'x'; 8193]).unwrap();
-        assert!(read_result(&root.0).is_err());
+        assert_eq!(read_result(root.path()).unwrap().unwrap().version, "0.4.12");
+        fs::write(root.path().join("client-update-result.json"), vec![b'x'; 8193]).unwrap();
+        assert!(read_result(root.path()).is_err());
     }
 
     #[cfg(target_os = "macos")]

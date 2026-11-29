@@ -5493,7 +5493,7 @@
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/pureTV/games/horizon-drive/tv.html",
-      "versionCode": 2,
+      "versionCode": 3,
       "kind": "project",
       "files": [
         {
@@ -5527,9 +5527,14 @@
           "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
         },
         {
+          "path": "web/horizon-drive/engine-worklet.js",
+          "bytes": 11993,
+          "sha256": "7219972ae839f06087acbcddc756e9893a567825f25a7b2f99c7edef0111671d"
+        },
+        {
           "path": "web/horizon-drive/game-config.json",
           "bytes": 616,
-          "sha256": "84b22ef88c0a661024bc556a07f6eecaeaa0cedcb84d1bbdd0d83521a32c9181"
+          "sha256": "b5a5a42a92b23d9565ec945ca2cd6a5f80d3c697d449686c99b6fdb1ea54c1c9"
         },
         {
           "path": "web/horizon-drive/horizon-drive.css",
@@ -5538,8 +5543,8 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1509661,
-          "sha256": "3dd230b0485321c105a256e7e2d2ad96409bc49485854f4a32324639128b2556"
+          "bytes": 1498855,
+          "sha256": "00079e778b3536dd7bc859ffefd7f07da12991f7ecd7ed5879b25eb230adc244"
         },
         {
           "path": "web/horizon-drive/input.js",
@@ -5558,8 +5563,8 @@
         },
         {
           "path": "web/horizon-drive/tv-controls.js",
-          "bytes": 9850,
-          "sha256": "e8916129b60e6bfac7ed1ba28ba4f4910b31fe518b16270fa2491e89664b5db6"
+          "bytes": 11508,
+          "sha256": "bb2fcffccd610a5656811821e0d437970447deb53f5b82d4e0bc8d1ee14d81ee"
         },
         {
           "path": "web/horizon-drive/tv.html",
