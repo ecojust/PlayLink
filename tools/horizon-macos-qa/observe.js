@@ -1,7 +1,105 @@
+// WKUserScript injected at document start by the macOS audio QA host.
 (() => {
- if(!location.pathname.includes('horizon-drive')) return;
- setInterval(()=>{
- const a=window.__app;
- window.webkit.messageHandlers.puretvAudioQA.postMessage({type:'horizon',ready:!!a,camera:a?.ctx.state.cameraMode||'',paused:!!a?.ctx.state.paused,engine:a?.audio?.ready||false,state:a?.audio?.ac?.state || '',focused:document.hasFocus(),active:navigator.userActivation?.hasBeenActive||false});
- },1000);
+  window.__puretvAudioQATapDecodedMusic = true;
+  const handler = window.webkit?.messageHandlers?.puretvAudioQA;
+  if (!handler || !location.pathname.endsWith('/horizon-drive/tv.html')) return;
+
+  const errors = [];
+  function recordError(reason) {
+    const message = String(reason?.message || reason);
+    if (!errors.includes(message) && errors.length < 20) errors.push(message);
+  }
+  window.addEventListener('error', event => {
+    if (event.message) recordError(event.message);
+  });
+  window.addEventListener('unhandledrejection', event => recordError(event.reason));
+
+  // The game owns a detached Audio element. Observe its existing play() call
+  // without starting it, resuming its context or suppressing failures in the caller.
+  let song;
+  let lastPlayError = null;
+  let naturalStart = null;
+  let reachedPlaying = false;
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (...args) {
+    if (this.src && new URL(this.src).pathname.endsWith('/traveling-light.mp3') && song !== this) {
+      song = this;
+      song.addEventListener('playing', () => { reachedPlaying = true; });
+      for (const event of ['pause', 'waiting', 'seeking', 'ended']) {
+        song.addEventListener(event, () => { reachedPlaying = false; naturalStart = null; });
+      }
+      song.addEventListener('error', () => recordError(song.error?.message || 'Media load failed'));
+    }
+    const promise = play.apply(this, args);
+    if (this === song) promise?.catch(error => { lastPlayError = String(error); });
+    return promise;
+  };
+
+  // AnalyserNodes are parallel, unconnected outputs. Their readings do not
+  // add a second audible signal to the existing game mix.
+  function meter(node) {
+    if (!node) return null;
+    const analyser = node.context.createAnalyser();
+    analyser.fftSize = 4096;
+    node.connect(analyser);
+    const samples = new Float32Array(analyser.fftSize);
+    return () => {
+      if (node.context.state !== 'running') return 0;
+      analyser.getFloatTimeDomainData(samples);
+      let peak = 0;
+      for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+      return peak;
+    };
+  }
+
+  let engineMeter, mixMeter, musicMeter;
+  let tapAttempted = false;
+  let phase = 'natural';
+  function observe() {
+    const app = window.__app;
+    const audio = app?.audio;
+    const state = app?.ctx?.state;
+    try {
+      engineMeter ??= meter(audio?.engine?.output);
+      mixMeter ??= meter(audio?.mixer?.fade);
+    } catch (error) {
+      recordError(error);
+    }
+    const songPlaying = !!song && reachedPlaying && !song.paused && !song.seeking;
+    if (songPlaying && naturalStart === null) {
+      naturalStart = { position: song.currentTime, time: performance.now() };
+    }
+    const advanced = songPlaying && naturalStart !== null &&
+      performance.now() - naturalStart.time >= 1000 &&
+      song.currentTime - naturalStart.position >= 1;
+    handler.postMessage({
+      type: 'horizon', phase, ready: !!state, camera: state?.cameraMode ?? null,
+      focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
+      paused: state?.paused ?? null, audioReady: audio?.ready ?? false,
+      contextState: audio?.ac?.state ?? null, gameMuted: audio?.muted ?? null,
+      enginePeak: engineMeter?.() ?? null, mixPeak: mixMeter?.() ?? null,
+      musicPeak: musicMeter?.() ?? null, songPlaying, songAdvanced: advanced,
+      songTime: song?.currentTime ?? null, songVolume: song?.volume ?? null,
+      songMuted: song?.muted ?? null, songError: lastPlayError,
+      errors: errors.slice()
+    });
+
+    // This optional second phase changes the media route *after* the natural
+    // playback evidence above. Its musicPeak measures decoded song samples in
+    // WebKit and cannot establish what reached the system output beforehand.
+    if (window.__puretvAudioQATapDecodedMusic !== true || tapAttempted ||
+        !advanced || state?.cameraMode !== 'cockpit' || state.paused ||
+        audio?.ac?.state !== 'running') return;
+    tapAttempted = true;
+    try {
+      const source = audio.ac.createMediaElementSource(song);
+      source.connect(audio.ac.destination);
+      phase = 'post-play-decode-tap';
+      musicMeter = meter(source);
+    } catch (error) {
+      recordError(error);
+    }
+  }
+  observe();
+  window.setInterval(observe, 1000);
 })();
