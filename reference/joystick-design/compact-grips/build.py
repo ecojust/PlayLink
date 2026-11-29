@@ -154,12 +154,26 @@ class GripForm:
 
 
 def triangulate_boss_lands(mesh):
-    """Fix the planar tessellation around the screw roots before lifting the floor."""
+    """Retain each valid floor diagonal around the screw roots before adding stock."""
     bm = bmesh.new()
     bm.from_mesh(mesh)
-    lands = [f for f in bm.faces if len(f.verts)>4 and all(v.co.z < -12 for v in f.verts)
-             and any((abs(v.co.x)-63.)**2+(v.co.y+37.5)**2 < 4.5**2 for v in f.verts)]
-    bmesh.ops.triangulate(bm,faces=lands,ngon_method='EAR_CLIP')
+    bm.faces.ensure_lookup_table()
+    bm.verts.ensure_lookup_table()
+    lands = {f.index:f for f in bm.faces if len(f.verts)>3 and all(v.co.z < -12 for v in f.verts)
+             and any((abs(v.co.x)-63.)**2+(v.co.y+37.5)**2 < 4.5**2 for v in f.verts)}
+    mesh.calc_loop_triangles()
+    triangles = {}
+    for tri in mesh.loop_triangles:
+        if tri.polygon_index in lands:
+            triangles.setdefault(tri.polygon_index, []).append(tuple(bm.verts[i] for i in tri.vertices))
+    for i,polys in triangles.items():
+        original = lands[i]
+        smooth_face, material = original.smooth, original.material_index
+        bm.faces.remove(original)
+        for poly in polys:
+            face = bm.faces.new(poly)
+            face.smooth = smooth_face
+            face.material_index = material
     bm.to_mesh(mesh)
     bm.free()
     mesh.update()
@@ -297,11 +311,15 @@ def build(code):
     for shell in (top,base):
         palm_stations(shell.data)
         stock = profile['params'].get('cavity_lift') if shell==base else None
-        if stock:
-            triangulate_boss_lands(shell.data)
         points = form.deform(sampled(shell.data))
         if stock:
-            reinforce_floor(shell.data,points,stock)
+            # Preserve the triangulation of the unreinforced, already-shaped
+            # lands. Their concave boundaries follow the two circular towers.
+            reinforced = points.copy()
+            reinforce_floor(shell.data,reinforced,stock)
+            update(shell.data,points)
+            triangulate_boss_lands(shell.data)
+            points = reinforced
         update(shell.data,points)
     bpy.context.view_layer.update()
     for pad,pts,heights in attachments:
