@@ -123,7 +123,23 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             write()
         w,h=states()['page']['viewport']
         cmd('move',x=w/2,y=2)
-        e=until(name+' exit available',lambda s,p:p['exitHit'],12)['page']['exit']
+        try:
+            exit_state=until(name+' exit by hover',lambda s,p:p['exitHit'],3)
+            pocket['revealMethod']='pointer'
+        except RuntimeError:
+            handle=next((b['rect'] for b in states()['page']['reveal']
+                    if b['aria'] and '显示' in b['aria'] and b['rect']['h']>0), None)
+            if handle:cmd('click',x=handle['x']+handle['w']/2,y=handle['y']+min(5,handle['h']/2))
+            try:
+                exit_state=until(name+' exit by handle click',lambda s,p:p['exitHit'],3)
+                pocket['revealMethod']='handle click'
+            except RuntimeError:
+                # Retain the failing baseline in the report and recover focus to collect later trials.
+                if states()['page'].get('toggle'): raise
+                cmd('js',js="document.querySelector('[data-reveal-game-controls]')?.click()")
+                exit_state=until(name+' recover baseline toolbar',lambda s,p:p['exitHit'],8)
+                pocket['revealMethod']='baseline recovery using accessible handle'
+        e=exit_state['page']['exit']
         cmd('move',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
         time.sleep(.25)
         cmd('click',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
