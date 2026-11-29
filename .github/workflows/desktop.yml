@@ -2,6 +2,9 @@ name: macOS Manager fullscreen visual QA
 on:
   workflow_dispatch:
     inputs:
+      collect:
+        description: Copy screenshots from a completed visual QA run to its evidence branch
+        type: string
       release_tag:
         description: Published Manager tag (leave empty for a CI artifact)
         type: string
@@ -17,6 +20,7 @@ permissions:
   actions: read
 jobs:
   native:
+    if: ${{ !inputs.collect }}
     runs-on: macos-15
     timeout-minutes: 12
     steps:
@@ -67,3 +71,44 @@ jobs:
             tools/fullscreen-macos-qa/result.json
             tools/fullscreen-macos-qa/app.log
             tools/fullscreen-macos-qa/dmg-sha256.txt
+
+  evidence:
+    if: ${{ inputs.collect }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/fullscreen-macos-qa
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-fullscreen-observations
+          path: proof
+          run-id: ${{ inputs.collect }}
+          github-token: ${{ github.token }}
+      - env:
+          SOURCE_RUN: ${{ inputs.collect }}
+        run: |
+          set -eu
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          mkdir -p qa-results
+          cp proof/result.json proof/dmg-sha256.txt qa-results/
+          for stage in online-library online-idle online-revealed local-library local-idle local-revealed; do
+            for kind in window webview; do
+              source="proof/$stage-$kind.png"
+              if [ -f "$source" ]; then cp "$source" qa-results/; fi
+            done
+          done
+          python - <<'PYCODE'
+          import json
+          data=json.load(open('qa-results/result.json'))
+          for phase,state in data['states'].items():
+              page=state['page'];print(phase,state['nativeFullscreen'],page['frame'],page['toolbar'],page['innerTop'])
+          PYCODE
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add qa-results
+          git commit -m "Capture macOS Manager fullscreen QA from $SOURCE_RUN"
+          git push origin "HEAD:refs/heads/qa/fullscreen-evidence-$SOURCE_RUN"
