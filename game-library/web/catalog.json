@@ -5553,8 +5553,8 @@
         },
         {
           "path": "web/horizon-drive/manager-bridge.js",
-          "bytes": 4601,
-          "sha256": "753c9c722a3bf373609873e9be092adb80ff59ac3767fb3c23bfd18678664a6f"
+          "bytes": 5572,
+          "sha256": "cf48e98fd2803489dfbb14b9eb6eb54473cd1571538e3940376c09ee37dd5717"
         },
         {
           "path": "web/horizon-drive/thumb.png",

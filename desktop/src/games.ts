@@ -389,7 +389,7 @@ export class Games {
     this.resizeTimeout = window.setTimeout(() => {
       readWindow();
       // AppKit can deliver its final resize before the Space transition commits.
-      this.resizeTimeout = window.setTimeout(readWindow, 900);
+      this.resizeTimeout = window.setTimeout(readWindow, 1800);
     }, 150);
   }
 

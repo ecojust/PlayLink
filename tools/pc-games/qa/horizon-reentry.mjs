@@ -11,7 +11,11 @@ const root = new URL('../../../game-library/web/', import.meta.url);
 const scene = `
   const events = new EventTarget(), state = {paused:false, cameraMode:'cockpit'};
   const bus = {on:(name, fn) => events.addEventListener(name, fn), emit:name => events.dispatchEvent(new Event(name))};
-  bus.on('pause:toggle', () => {state.paused = !state.paused;});
+  window.pauseChanges = [];
+  bus.on('pause:toggle', () => {state.paused = !state.paused; pauseChanges.push(state.paused);});
+  window.addEventListener('message', event => {
+    if (event.source === parent && event.data?.type === 'puretv:controller-state') window.lastRevision = event.data.state.revision;
+  });
   const pause = document.createElement('aside');
   pause.innerHTML = '<div class="hd-pause__panel"><button>Resume</button></div>';
   document.body.append(pause);
@@ -71,6 +75,18 @@ try {
     await state();
     await activity(true);
     const wait = predicate => frame.waitForFunction(predicate, undefined, {timeout:5000});
+    const received = () => frame.waitForFunction(number => window.lastRevision === number, revision - 1, {polling:10});
+    // Native full-screen transitions can deliver several host events without an intervening paint.
+    const holdFrames = () => frame.evaluate(() => {
+      const raf = window.requestAnimationFrame.bind(window), callbacks = [];
+      window.requestAnimationFrame = callback => callbacks.push(callback);
+      window.releaseFrames = () => {
+        window.requestAnimationFrame = raf;
+        callbacks.forEach(callback => raf(callback));
+      };
+      return new Promise(raf);
+    });
+    const releaseFrames = () => frame.evaluate(() => window.releaseFrames());
     const driving = () => window.__app.controls._readGamepad().throttle > 0;
     const playing = () => !window.__app.ctx.state.paused && window.__app.audio.started && !window.testRadio.paused;
     await wait(playing);
@@ -91,21 +107,36 @@ try {
     await wait(driving);
     await state({}, {START:1});
     await wait(() => window.__app.ctx.state.paused && window.testRadio.paused);
+    await holdFrames();
     await activity(false);
-    await wait(() => !window.PureTVPC.active);
+    await frame.waitForFunction(() => !window.PureTVPC.active, undefined, {polling:10});
     await activity(true);
-    await wait(() => window.PureTVPC.active);
+    await frame.waitForFunction(() => window.PureTVPC.active, undefined, {polling:10});
     assert.equal(await frame.evaluate(() => window.__app.ctx.state.paused), true, 'manual pause survives focus');
     await state({}, {START:1});
+    await received();
+    await releaseFrames();
+    await wait(playing);
+    const beforeTaps = await frame.evaluate(() => window.pauseChanges.length);
+    await holdFrames();
+    await state({START:true}, {START:1});
+    await state();
+    await state({START:true}, {START:1});
+    await state();
+    await received();
+    await releaseFrames();
+    await frame.waitForFunction(count => window.pauseChanges.length >= count + 2, beforeTaps, {timeout:5000});
+    assert.deepEqual(await frame.evaluate(count => window.pauseChanges.slice(count), beforeTaps), [true, false]);
     await wait(playing);
     await state({}, {}, false);
     await wait(() => window.__app.ctx.state.paused);
     // A reconnected controller may resume without a keyboard or mouse gesture.
     player.session += '-new';
+    await holdFrames();
     await state();
-    await frame.waitForFunction(() => window.PureGameHost && JSON.parse(window.PureGameHost.getInfo()).wifiController.connected);
-    await frame.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await state({}, {START:1});
+    await received();
+    await releaseFrames();
     await wait(playing);
     await frame.evaluate(() => window.addEventListener('pagehide', () => {
       parent.postMessage({type:'left', detachedControls:!window.PureGame,

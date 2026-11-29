@@ -137,7 +137,7 @@ export async function checkHorizonPlayer(check, withoutAdb) {
         // AppKit's last resize can arrive before the native fullscreen flag changes.
         await page.evaluate(() => {
           window.dispatchEvent(new Event('resize'));
-          setTimeout(() => { window.__windowFullscreen = true; }, 450);
+          setTimeout(() => { window.__windowFullscreen = true; }, 1200);
         });
         await playing.locator('[data-reveal-game-controls]').waitFor({state:'visible'});
         assert.equal((await playing.locator('iframe').boundingBox()).y, 0);

@@ -15,7 +15,8 @@
 
   function cancel(seat) {
     seat.epoch++;
-    seat.pending.clear();
+    seat.baseline = true;
+    seat.pending = {};
     seat.blocked = new Set(keys.filter(key => seat.player?.buttons[key]));
   }
 
@@ -25,6 +26,7 @@
     active = next;
     info.wifiController.inputActive = active;
     if (!active) seats.forEach(cancel);
+    else seats.forEach(seat => { seat.baseline = true; });
     window.PureGame?.focus?.(active);
   }
 
@@ -44,7 +46,7 @@
       let seat = seats.get(next.id);
       const prior = seat?.player;
       if (!seat) {
-        seat = { epoch: 0, pending: new Set(), blocked: new Set() };
+        seat = { epoch: 0, pending: {}, last: {}, baseline: true, blocked: new Set() };
         seats.set(next.id, seat);
       }
       const changed = prior && (prior.session !== next.session || prior.connected !== next.connected ||
@@ -52,10 +54,16 @@
       if (changed) cancel(seat);
       for (const key of keys) {
         const down = !!next.buttons[key];
+        const count = next.buttonCounters?.[key];
+        const presses = prior ? count - (prior.buttonCounters?.[key] || 0) : Math.min(count, 1);
         if (!down) seat.blocked.delete(key);
-        if (down && (!active || changed || revision < 0)) seat.blocked.add(key);
-        if (active && !changed && revision >= 0 && !seat.blocked.has(key) &&
-            (next.buttonCounters?.[key] || 0) > (prior?.buttonCounters?.[key] || 0)) seat.pending.add(key);
+        if (!active || changed || revision < 0) {
+          if (down) seat.blocked.add(key);
+        } else if (Number.isSafeInteger(presses) && presses > 0) {
+          // A new down counter also proves release/repress when TCP updates were coalesced.
+          seat.blocked.delete(key);
+          seat.pending[key] = (seat.pending[key] || 0) + presses;
+        }
       }
       seat.player = next;
     }
@@ -71,9 +79,18 @@
   window.PureGameHost = Object.freeze({
     snapshot() {
       const players = Array.from(seats.values(), seat => {
-        const buttons = Object.fromEntries(keys.map(key => [key, active && !seat.blocked.has(key) &&
-          (!!seat.player.buttons[key] || seat.pending.has(key))]));
-        seat.pending.clear();
+        // The game's first sample across a focus/session boundary cancels old input.
+        // Deliver a neutral sample there, leaving post-boundary taps for the next poll.
+        const buttons = {};
+        for (const key of keys) {
+          const pending = seat.pending[key] || 0;
+          buttons[key] = active && !seat.baseline && !seat.blocked.has(key) &&
+            !(pending && seat.last[key]) && (!!seat.player.buttons[key] || pending > 0);
+          // Adjacent taps need an intervening release sample for the game's edge detector.
+          if (buttons[key] && pending) seat.pending[key] = pending - 1;
+        }
+        seat.baseline = false;
+        seat.last = buttons;
         return { ...seat.player, buttons, inputActive: active, cancelSeq: seat.epoch,
           x: Number(buttons.RIGHT) - Number(buttons.LEFT), y: Number(buttons.DOWN) - Number(buttons.UP),
           aimX: 0, aimY: 0, a: buttons.A, b: buttons.B, start: buttons.START, select: buttons.Y };
@@ -97,7 +114,12 @@
   info.wifiController.inputActive = active;
   info.wifiController.connected = false;
   unsubscribe = pureTVPCConfig.subscribe(receive);
-  addEventListener('blur', () => { focused = false; updateActivity(); });
+  addEventListener('blur', () => {
+    focused = false;
+    updateActivity();
+    // DOM blur also clears local controls when the native Manager stays foreground.
+    if (active) seats.forEach(cancel);
+  });
   addEventListener('focus', () => { focused = true; updateActivity(); });
   document.addEventListener('visibilitychange', () => { focused = document.hasFocus(); updateActivity(); });
   addEventListener('pagehide', () => {
