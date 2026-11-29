@@ -39,11 +39,11 @@ def main():
     games = GAMES if args.scope == 'games' else (args.scope,)
     packages = []
     for game in games:
-        folder = root / 'joystick-games' / game
+        folder = root / 'reference/joystick-games' / game
         metadata_file = folder / 'resource.json'
         metadata = json.loads(metadata_file.read_text())
         assert metadata['sourceCommit'] == args.source_sha, f'{game}: incorrect build provenance'
-        old_path = f'{args.source_sha}:joystick-games/{game}/resource.json'
+        old_path = f'{args.source_sha}:reference/joystick-games/{game}/resource.json'
         has_previous = subprocess.run(['git', 'cat-file', '-e', old_path], cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
         old = json.loads(subprocess.check_output(['git', 'show', old_path], cwd=root)) if has_previous else None
         validate_version_transition(game, args.scope, metadata, old)
@@ -71,11 +71,11 @@ def main():
     changed = subprocess.check_output(['git', 'diff', '--name-only', '-z', 'HEAD'], cwd=root).decode().split('\0')
     untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z'], cwd=root).decode().split('\0')
     paths = sorted(set(filter(None, changed + untracked)))
-    allowed_files = {'README.md', 'README.en.md', 'resource/README.md', 'docs/previews/en/native-captures.json'}
+    allowed_files = {'README.md', 'README.en.md', 'tv-apps/README.md', 'reference/docs/previews/en/native-captures.json'}
     for game in games:
-        allowed_files.add(f'docs/previews/en/app-{game}.png')
+        allowed_files.add(f'reference/docs/previews/en/app-{game}.png')
     def allowed(path):
-        return path in allowed_files or any(path.startswith(f'joystick-games/{game}/') and not path.startswith(f'joystick-games/{game}/src/') for game in games)
+        return path in allowed_files or any(path.startswith(f'reference/joystick-games/{game}/') and not path.startswith(f'reference/joystick-games/{game}/src/') for game in games)
     assert paths and all(allowed(path) for path in paths), 'Publication changed files outside the game resource scope'
     output = Path(os.environ['RUNNER_TEMP']) / 'published-game-resources'
     output.mkdir(exist_ok=False)

@@ -314,7 +314,10 @@ mod tests {
             Some(path) => vec![std::path::PathBuf::from(path)],
             None => {
                 let project = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-                vec![project.join("resource/apps"), project.join("joystick-games")]
+                vec![
+                    project.join("tv-apps/apps"),
+                    project.join("reference/joystick-games"),
+                ]
             }
         };
         let cache = std::env::temp_dir().join(format!(

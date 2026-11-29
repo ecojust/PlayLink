@@ -17,7 +17,7 @@
 ## 接手任务
 
 1. 接手或断线恢复时，从 `history/INDEX.md` 找到最新记录及相关未完成记录，核对用户原话、已完成事项、限制和下一步。如有新 prompt，先按上节登记并推送。
-2. 执行 `git status --short`、`git branch --show-current`、`git log -5 --oneline`，核对实际分支和未提交改动。继续百款游戏时同时读 `resource/game-kit/progress.json`。
+2. 执行 `git status --short`、`git branch --show-current`、`git log -5 --oneline`，核对实际分支和未提交改动。继续百款游戏时同时读 `reference/game-kit/progress.json`。
 3. 日志是交接线索，当前代码、提交和可复查证据才是状态依据。路径不存在、历史结果过期或日志与代码冲突时，先核实并记录差异，不能把计划当成完成。
 4. 保留用户及其他 agent 的修改，不擅自重置、覆盖、清理或强推。多人协作先划分文件范围，最终由主 agent 汇总验证和日志。
 5. 按需阅读下面的文档，无须每次重读所有游戏的巨大验证报告。跨会话 scratch 缓存可能消失，应能从仓库说明重建。
@@ -25,10 +25,10 @@
 ## 项目结构与改动范围
 
 - `desktop/`：电脑端 Android TV / Google TV 管理器；开发入口为 `desktop/README.md`。
-- `resource/launcher/<id>/`：独立启动器；`resource/apps/<id>/`：独立电视应用。游戏的源码、素材和 APK 统一放在 `joystick-games/<id>/`。
-- `fork/<分类>/<id>/`：第三方小体积 APK 归档；保留上游原包和证书，按 `fork/MAINTENANCE.md` 生成来源、图标、封面与校验清单，不计入自研资源或自动上架商城。
-- `resource/game-kit/`：小游戏原生宿主、局域网手机手柄、公共 Web 运行时、渲染器、构建和验证工具。
-- `tools/`：资源目录、签名证书及索引维护；`docs/`：公共说明与预览；`history/`：用户请求和可复查的行动记录。
+- `tv-apps/launcher/<id>/`：独立启动器；`tv-apps/apps/<id>/`：独立电视应用。游戏的源码、素材和 APK 统一放在 `reference/joystick-games/<id>/`。
+- `reference/fork/<分类>/<id>/`：第三方小体积 APK 归档；保留上游原包和证书，按 `reference/fork/MAINTENANCE.md` 生成来源、图标、封面与校验清单，不计入自研资源或自动上架商城。
+- `reference/game-kit/`：小游戏原生宿主、局域网手机手柄、公共 Web 运行时、渲染器、构建和验证工具。
+- `tools/`：资源目录、签名证书及索引维护；`reference/docs/`：公共说明与预览；`history/`：用户请求和可复查的行动记录。
 - 新游戏的规则、素材、测试和说明放在自己的目录。只有确有共性需求或缺陷时才改公共组件，修改后运行相关共享回归。
 - 优先沿用仓库现有技术和接口，避免无关重构、依赖升级或全仓库格式调整。查找文件和文本优先使用 `rg`。
 
@@ -37,21 +37,23 @@
 - 桌面端沿用 TypeScript／Vite 与 Tauri／Rust 结构。修改界面时维护既有中英文文案与焦点、滚动、等待和结果反馈；模拟设备界面不能描述为真实设备执行。
 - 在 `desktop/` 中按改动选择 `npm run build`、`npm run test:ui`、`npm run test:svg`、`npm run test:network`；Rust 核心和宿主分别使用 `cargo test --locked --manifest-path core/Cargo.toml`、`cargo test --locked --manifest-path src-tauri/Cargo.toml`。依赖安装和浏览器要求见其 README，不因修改文档而重跑全部检查。
 - ADB 操作保留既有核心组件与当前默认启动器保护，明确目标设备；不能把模拟成功、下载成功或命令发出当作设备上的操作成功。
-- 启动器与管理器共享 `layout.json` v5 协议。修改协议时同时核对两端兼容性、默认布局、导入导出和实际渲染，遵循 `resource/README-development.md`；Android 构建／测试使用对应软件目录的说明。
+- 启动器与管理器共享 `layout.json` v5 协议。修改协议时同时核对两端兼容性、默认布局、导入导出和实际渲染，遵循 `reference/README-development.md`；Android 构建／测试使用对应软件目录的说明。
 
 ## 百款游戏与验收
 
-当前上架游戏以首页清单为准。原百款计划已下架，历史计数可在[归档交付清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)复核。公共组件、草稿和未签名构建不计数。
+当前客户端按 `game-library/web/catalog.json` 加载网页游戏。新增网页工程交付游戏文件、入口和资源清单，部署时由管理器准备电视 APK。操作见[游戏部署说明](reference/docs/guide/README.md#从网页游戏准备电视-apk)。
 
-每款游戏必须具备独立可玩的规则，完成规则回归、浏览器实际输入回归及画面检查，提供严格小于 **10,000,000 字节**的正式签名 APK、实际游玩录像，并完成该款的独立 GitHub 提交后，才能计入完成数。不得为了达到数量复制换皮、虚构结果或提前增加计数。
+原百款计划已下架，历史计数可在[归档交付清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)复核。公共组件、草稿和未签名构建不计数。
 
-- 基础接口、取消输入和手机控制约定：`resource/game-kit/README.md`。
+原百款计划按以下标准验收。每款游戏必须具备独立可玩的规则，完成规则回归、浏览器实际输入回归及画面检查，提供严格小于 **10,000,000 字节**的正式签名 APK、实际游玩录像，并完成该款的独立 GitHub 提交后，才能计入完成数。不得为了达到数量复制换皮、虚构结果或提前增加计数。
+
+- 基础接口、取消输入和手机控制约定：`reference/game-kit/README.md`。
 - 模型实现 `PureModel.create(seed, difficulty)` / `step(state, dt, input)`；终局冻结。界面通过 `GameDef` 和公共运行时接入。
-- 每款目录维护 `game.json`、`src/main/assets/game-model.js`、`game.js`、说明、许可证、测试、`logo.svg`、实际画面 `thumb.png`、验证记录和发布资源。图标和资源约定见 `resource/README-development.md`、`docs/resource-maintenance.md`。
-- 各平台的游戏客户端图标使用该游戏实际游玩时的画面。按[客户端游戏图标说明](docs/branding/game-icons.md)用 `tools/game_icons.py` 从同一帧输出方形图标、Windows ICO 和 Android TV 横幅。默认取游戏目录的 `thumb.png`，需要换帧或调整方形裁剪时分别登记在 `tools/game-icon-sources.json` 和 `tools/game-icon-crops.json`。首页收录从外部仓库封装的游戏时，在游戏清单提供上游仓库根地址，由中英文 README 生成器显示来源图标。
+- 每款目录维护 `game.json`、`src/main/assets/game-model.js`、`game.js`、说明、许可证、测试、`logo.svg`、实际画面 `thumb.png`、验证记录和发布资源。图标和资源约定见 `reference/README-development.md`、`reference/docs/resource-maintenance.md`。
+- 各平台的游戏客户端图标使用该游戏实际游玩时的画面。按[客户端游戏图标说明](reference/docs/branding/game-icons.md)用 `tools/game_icons.py` 从同一帧输出方形图标、Windows ICO 和 Android TV 横幅。默认取游戏目录的 `thumb.png`，需要换帧或调整方形裁剪时分别登记在 `tools/game-icon-sources.json` 和 `tools/game-icon-crops.json`。首页收录从外部仓库封装的游戏时，在游戏清单保留上游仓库根地址。中英文首页的游戏卡片只显示封面和名称，两者均直接链接到该游戏的 HTML 入口。
 - 模型测试覆盖该款核心规则、资源边界、成功与失败、输入取消和终局。测试求解器不随游戏资产打包。
 - 美术预览、源码冻结与最终 QA 前核对实际加载资产的 SHA256；最终测试资产必须与冻结源码及正式签名 APK 一致。渲染代码变更后旧录像不能冒充新版本证据。
-- 浏览器 QA 与录像使用正常输入推进，不写入模型或强制获胜。录像、性能观测和合成协议测试分别说明，具体要求见 `resource/game-kit/qa/README.md`。
+- 浏览器 QA 与录像使用正常输入推进，不写入模型或强制获胜。录像、性能观测和合成协议测试分别说明，具体要求见 `reference/game-kit/qa/README.md`。
 - 保留标准验证工具的原始报告；补充通关总结另存文件，不覆盖标准报告。失败后重试时保留失败记录，并明确哪些检查重跑、哪些证据复用及其来源哈希。
 - 保留实际执行的测试／录制脚本版本及来源。冻结后修改测试前先确定归档方式；发布时不能把旧冻结tests误当作实际运行版本。只改测试不等于生产资产变化，但仍要保证证据可重现。
 - 有意义地检查 960×540、1280×720 的文字、控件、侧栏与实际游戏画面。预览阶段同时测量侧栏滚动尺寸与文字边界，记录是否需要滚动或发生越界；自动截图通过不能代替目视检查。
@@ -62,17 +64,17 @@
 
 ## 游戏输入与连接显示
 
-新开发及移植的游戏必须按[游戏输入与连接显示规范](docs/guide/game-controls.md)设计。发布前按其清单分别验证电脑键盘、电脑无线手柄、电视扫码手机和电视无线手柄，并在逐款记录中核对玩家加入、断开前后的画布与连接提示。
+新开发及移植的游戏必须按[游戏输入与连接显示规范](reference/docs/guide/game-controls.md)设计。发布前按其清单分别验证电脑键盘、电脑无线手柄、电视扫码手机和电视无线手柄，并在逐款记录中核对玩家加入、断开前后的画布与连接提示。
 
 开发或验收支持手柄的游戏时，参考 [puretv-joystick/README.md](puretv-joystick/README.md) 中的服务发现、TCP 协议和虚拟手柄测试说明。
 
 ## 构建、签名与资源同步
 
-以 `resource/game-kit/BUILD.md` 为准。Game Kit 使用 JDK 17、Android Platform 35、Build Tools 34.0.0、固定哈希的 ZXing 3.5.3。工具链放仓库外，构建输出也不得写入游戏源码或公共组件目录。
+单独发行 Game Kit 原生 APK 时，以 `reference/game-kit/BUILD.md` 为准。Game Kit 使用 JDK 17、Android Platform 35、Build Tools 34.0.0、固定哈希的 ZXing 3.5.3。工具链放仓库外，构建输出也不得写入游戏源码或公共组件目录。
 
 ```bash
-python3 resource/game-kit/build.py \
-  --game joystick-games/<id> --output /absolute/scratch/<id>/build \
+python3 reference/game-kit/build.py \
+  --game reference/joystick-games/<id> --output /absolute/scratch/<id>/build \
   --sdk /absolute/android-sdk --jdk /absolute/jdk17 \
   --zxing /absolute/core-3.5.3.jar
 ```
@@ -87,7 +89,7 @@ python3 tools/update-resource-index.py
 python3 tools/update-tv-store-catalog.py --build-tools /absolute/android-sdk/build-tools/34.0.0
 ```
 
-电视商城 0.1.3 起和桌面 APK 市场共同读取 `apps.b14f.com` 的影音、游戏和启动器目录。冻结新商城版本时用 `tools/freeze-tv-market.py` 从服务器核验 APK 并生成内置快照。更新仓库资源时仍须运行 `tools/update-tv-store-catalog.py`，让旧版商城从 GitHub 兼容目录取得签名升级。
+电视商城和桌面「电视应用」读取 `apps.b14f.com` 的影音和启动器目录。管理器从单独的「游戏」栏目准备并部署游戏 APK。冻结新商城版本时用 `tools/freeze-tv-market.py` 从服务器核验 APK 并生成内置快照。更新仓库资源时仍须运行 `tools/update-tv-store-catalog.py`，确保仓库清单中的新路径与已签名 APK 一致。商城 0.1.0–0.1.2 的升级方法见[商城说明](tv-apps/apps/putrtv-store/README.md)。
 
 `tools/verify-game-publication.py` 仅支持其注册的旧游戏，不要直接套用于新 Game Kit 游戏。签名产物、GitHub 提交、GitHub Release 和 Gitee 市场发布是不同状态，分别如实记录。
 

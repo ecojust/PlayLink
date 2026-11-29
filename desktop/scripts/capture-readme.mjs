@@ -12,7 +12,7 @@ import {chromium} from 'playwright';
 import {mockBridge,snapshot} from '../tests/fixtures.mjs';
 
 const desktop=fileURLToPath(new URL('..',import.meta.url));
-const outputDirectory=fileURLToPath(new URL('../../docs/previews/',import.meta.url));
+const outputDirectory=fileURLToPath(new URL('../../reference/docs/previews/',import.meta.url));
 const port=1437,url=`http://127.0.0.1:${port}`;
 const state=snapshot();
 state.device.model='Demo TV';
@@ -30,7 +30,7 @@ for(const [folder,label] of [
   ['launcher/nova','Nova TV'],['launcher/puretv','pureTV Launcher'],
   ['apps/shortvideo','ShortVideo TV'],['apps/webtv','WebTV'],
 ]){
-  const resource=JSON.parse(await readFile(new URL(`../../resource/${folder}/resource.json`,import.meta.url),'utf8'));
+  const resource=JSON.parse(await readFile(new URL(`../../tv-apps/${folder}/resource.json`,import.meta.url),'utf8'));
   state.packages.push({packageName:resource.packageName,label,system:false,enabled:true,installed:true,protectedReason:folder==='launcher/nova'?'Current default launcher':null,apkSizeBytes:resource.apkBytes});
 }
 state.defaultHome='com.ecojust.novatv/.MainActivity';

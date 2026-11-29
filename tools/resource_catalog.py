@@ -97,51 +97,70 @@ def child(directory,name):
     path=directory/name;assert path.is_file() and not path.is_symlink(),f'Missing regular resource file: {path}'
     return path
 
+def committed_tv_apps_dir(root, ref):
+    """Resolve the TV application tree in the commit that produced an artifact."""
+    names = subprocess.check_output(
+        ['git', 'ls-tree', '-d', '--name-only', ref, '--', 'tv-apps', 'resource'], cwd=root, text=True
+    ).splitlines()
+    if 'tv-apps' in names:
+        return 'tv-apps'
+    if 'resource' in names:
+        return 'resource'
+    raise ValueError(f'No TV application tree in {ref}')
+
+
 # Only build inputs participate in the source fingerprint; APKs and resource metadata do not.
 LAUNCHER_INPUTS=('FONT-LICENSE-OFL.txt','app','build-and-install.ps1','build-and-install.sh','build.gradle','gradle.properties','gradle','gradlew','gradlew.bat','settings.gradle')
 def launcher_source_tree(root,ref='HEAD'):
-    source_path='resource/launcher/puretv'
+    tv_apps = committed_tv_apps_dir(root, ref)
+    source_path = tv_apps + '/launcher/puretv'
     if subprocess.run(['git','cat-file','-e',ref+':'+source_path],cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
-        source_path='resource/launcher' # Historical APK provenance before per-launcher folders.
+        source_path=tv_apps+'/launcher' # Historical APK provenance before per-launcher folders.
     tree=subprocess.check_output(['git','ls-tree',ref+':'+source_path],cwd=root)
     selected=b''.join(line+b'\n' for line in tree.splitlines() if line.split(b'\t',1)[1].decode() in LAUNCHER_INPUTS)
     assert len(selected.splitlines())==len(LAUNCHER_INPUTS),'Missing launcher build inputs'
     # New launcher builds compile this sibling source tree. Historical refs do
     # not have it and keep their original source fingerprint unchanged.
-    shared=subprocess.run(['git','rev-parse','--verify',ref+':resource/launcher/shared'],cwd=root,capture_output=True,text=True)
+    shared=subprocess.run(['git','rev-parse','--verify',ref+':'+tv_apps+'/launcher/shared'],cwd=root,capture_output=True,text=True)
     if shared.returncode==0:
         selected+=('040000 tree '+shared.stdout.strip()+'\tshared\n').encode()
     return subprocess.check_output(['git','mktree'],cwd=root,input=selected).decode().strip()
 
+def committed_game_dir(root, commit, slug):
+    """Look up the game's directory in the production commit named by a receipt."""
+    for directory in ('reference/joystick-games', 'joystick-games'):
+        candidate = f'{directory}/{slug}'
+        exists = subprocess.run(['git', 'cat-file', '-e', commit + ':' + candidate + '/src/main/assets'],
+                                cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if exists.returncode == 0:
+            return candidate
+    return 'resource/apps/' + slug
+
+
 def catalog_identity(root, directory):
     relative = directory.relative_to(root)
-    return relative.relative_to('resource').as_posix() if relative.parts[0] == 'resource' else relative.as_posix()
+    return relative.relative_to('tv-apps').as_posix() if relative.parts[0] == 'tv-apps' else relative.as_posix()
 
 def catalog_directories(root):
-    directories={p.name for p in (root/'resource').iterdir() if p.is_dir()}
-    assert {'launcher','apps'} <= directories <= {'launcher','apps','game-kit'},'Classify software under resource/launcher or resource/apps'
-    # Shared game source/build tools are infrastructure, never a catalog item.
-    kit=root/'resource/game-kit'
-    if kit.exists():
-        assert kit.is_dir() and not kit.is_symlink(),'Game Kit must be a regular source directory'
-        assert not (kit/'resource.json').exists() and not any(kit.glob('*.apk')),'Publish games under joystick-games'
+    directories={p.name for p in (root/'tv-apps').iterdir() if p.is_dir()}
+    assert directories == {'launcher','apps'},'Classify software under tv-apps/launcher or tv-apps/apps'
     # Registered store games remain required even when metadata or a directory is missing.
-    joystick = root / 'joystick-games'
+    joystick = root / 'reference/joystick-games'
     games = {metadata.parent for metadata in joystick.glob('*/resource.json')}
     order = root / 'tools/resource-order.json'
     if order.is_file():
         for key in json.loads(order.read_text())['game']:
-            assert re.fullmatch(r'(?:apps|joystick-games)/[a-z0-9][a-z0-9-]*', key), f'Invalid game catalog key: {key}'
-            if key.startswith('joystick-games/'):
+            assert re.fullmatch(r'(?:apps|reference/joystick-games)/[a-z0-9][a-z0-9-]*', key), f'Invalid game catalog key: {key}'
+            if key.startswith('reference/joystick-games/'):
                 games.add(root / key)
     for directory in sorted(games):
         assert directory.is_dir() and not directory.is_symlink(), f'Invalid resource directory: {directory}'
         yield directory
     for category in ('launcher','apps'):
-        parent=root/'resource'/category
-        assert parent.is_dir(),f'Missing resource/{category}'
+        parent=root/'tv-apps'/category
+        assert parent.is_dir(),f'Missing tv-apps/{category}'
         for directory in sorted(parent.iterdir()):
-            if directory==root/'resource/launcher/shared':
+            if directory==root/'tv-apps/launcher/shared':
                 assert directory.is_dir() and not directory.is_symlink(),'Shared launcher sources must be a regular directory'
                 assert not (directory/'resource.json').exists() and not any(directory.glob('*.apk')),'Publish launcher APKs under their own directories'
                 continue
@@ -158,9 +177,9 @@ def verify_catalog(root,tools,*,allow_unpublished_used_car=False,allow_unpublish
     entries=[]
     for directory in catalog_directories(root):
         metadata=directory/'resource.json'
-        source_only = ((allow_unpublished_used_car and directory in (root/'joystick-games/used-car-racing', root/'resource/apps/used-car-racing'))
-                       or (allow_unpublished_alien_shooter and directory in (root/'joystick-games/alien-shooter', root/'resource/apps/alien-shooter'))
-                       or (allow_unpublished_putrtv_store and directory==root/'resource/apps/putrtv-store'))
+        source_only = ((allow_unpublished_used_car and directory in (root/'reference/joystick-games/used-car-racing', root/'tv-apps/apps/used-car-racing'))
+                       or (allow_unpublished_alien_shooter and directory in (root/'reference/joystick-games/alien-shooter', root/'tv-apps/apps/alien-shooter'))
+                       or (allow_unpublished_putrtv_store and directory==root/'tv-apps/apps/putrtv-store'))
         if (source_only
                 and not directory.is_symlink()
                 and not metadata.exists() and not metadata.is_symlink()

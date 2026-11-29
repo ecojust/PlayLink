@@ -1,0 +1,48 @@
+# 地平线驾驶 · Horizon Drive
+
+沿着山谷公路驾驶，途中会遇到车流、天气和昼夜变化。电脑端开场时车辆由自动驾驶控制，踩油门或转向即可接手。电视端从暂停菜单开始，按 START 继续，也可以先扫描手机手柄二维码。
+
+![山谷公路上的红色轿车，追车视角](../../../../game-library/web/horizon-drive/thumb.png)
+
+## 单人操作
+
+| 操作 | pureTV 手柄 / 手机 | 标准游戏手柄 | 键盘 |
+| --- | --- | --- | --- |
+| 加速 | ↑ | RT 或方向键 ↑ | W 或 ↑ |
+| 刹车、停车后倒车 | ↓ | LT 或方向键 ↓ | S 或 ↓ |
+| 转向 | ← / → | 左摇杆或方向键 | A / D 或 ← / → |
+| 手刹 | A | A | 空格 |
+| 车辆复位 | B | B | R |
+| 切换自动驾驶 | X | X | P |
+| 切换镜头 | Y | Y | C |
+| 暂停 / 继续 | START | Start / Menu | Esc |
+
+菜单中用方向键选择，A 确认，B 返回。标准手柄的按键名称按 Xbox 布局标注。手机和 pureTV Wi-Fi 手柄需与游戏设备处于同一局域网。[手柄连接指南](../game-controls.md)
+
+## 在电视上运行
+
+可直接下载下方已验证的测试 APK。在管理器使用的资源服务器同步这款游戏后，也可以在 pureTV Manager 的「游戏 → 线上游戏」找到《地平线驾驶》，连接目标电视并点击「部署到电视」。管理器使用网页清单中的资源生成独立 APK。安装后从电视的应用列表打开游戏，车辆、道路、天气和音效均由包内代码生成。[电视连接与部署](../README.md#从网页游戏准备电视-apk)
+
+管理器当前的电视宿主面向 Android 10。部分 Android 16 TV 系统首次安装时会显示应用面向旧版 Android 的提示。
+
+游戏需要支持 WebGL 2 的 Android System WebView。电视默认使用低画质，减少云层采样、远景模型和草地细节，首次进入需要生成场景。暂停时屏幕保留最后一帧，手柄和配对菜单继续工作。可以在游戏设置中调整画质。
+
+网页来自 vuyp 的 Horizon Drive，移植基于提交 `e5268c2`。上游的第三方声明列出了 three.js 和 Vite 等依赖的许可；该版本没有另附游戏整体许可证。[上游版本](https://github.com/vuyp/horizon-drive/tree/e5268c2f6b5ba4d916cccf08026a398b77bc1c85) · [随包声明](../../../../game-library/web/horizon-drive/THIRD-PARTY-NOTICES.txt)
+
+## 验证记录
+
+- 浏览器冷启动后，通过键盘 W 接管车辆，用 pureTV 手柄协议同时踩油门、右转和拉手刹。松开按键后油门和手刹回到零。Y 切换镜头，START 暂停和恢复，断开已连接的手柄会暂停游戏。标准手柄使用模拟 Gamepad API 检查了左摇杆和 RT 的连续输入。
+- 在 960×540 和 1280×720 两种窗口下实测，车辆画面铺满窗口，暂停菜单与键位说明均在可见区域。游戏、样式和输入模块从本地 HTTP 加载。按钮和菜单测试使用 Chromium 软件渲染；这些测试不测量实体电视帧率。
+- 手机控制测试在独立 Chromium 触控页面打开游戏房间二维码指向的地址，经 Java 房间服务连接实际运行的游戏。实测 START 恢复、手刹和方向操作、切换镜头，以及断线后重新显示二维码。
+
+### Android TV 安装与驾驶
+
+测试使用 Android 16 TV 模拟器、系统 WebView 143 和 768×432 逻辑分辨率。通过管理器的 Android 宿主打包器生成 APK，核对 12 份包内游戏文件和启动器封面，通过 APK v2 验签及 zipalign。ADB 安装后从 Leanback 入口冷启动，Activity 启动耗时 830 毫秒；场景生成和着色器编译另需时间。
+
+从电视屏幕解码二维码，在 Chromium 手机触屏模拟中通过房间的 HTTP/WebSocket 连接车辆。按 START 恢复后仪表显示 3 km/h，持续给油达到 32 km/h，同时向右转向时达到 55 km/h。随后切换镜头并重新暂停。Android 原生按键另测了恢复、持续加速和暂停，仪表显示 49 km/h，应用保持前台，系统退出记录没有新增 ANR。测试使用模拟器、虚拟手柄和手机浏览器模拟，未使用实体电视、手机或手柄。[电视截图和原始输入记录](https://github.com/ecojust/pureTV/tree/0e40d3f678af540802ff424076791d3e3d430420/qa-evidence/46169722857)
+
+![Android TV 模拟器中，手机手柄控制车辆以 55 km/h 转向](android-tv-driving.png)
+
+独立 Wi-Fi 手柄使用仓库的 Python SDK，经 TCP 连接同一 APK。电视显示手柄 ID `HORIZON77`，按 START 恢复，给油时仪表显示 12 km/h，同时向右转向时显示 30 km/h。松开两个按键并断开连接后，游戏自动暂停，手柄 ID 从画面消失。36 条协议消息均收到确认。[电视 Wi-Fi 手柄截图和原始记录](https://github.com/ecojust/pureTV/tree/b18e2de87c6241bd8e246f5b59eb7e71706dac2b/qa-evidence/46172858946)
+
+测试包为 1,646,856 字节，包名 `com.puretv.g546dcb567a`，SHA-256 为 `f03f42fcb72436b245760f33e7d98f68b21d47cb614a861c36ce62a2b9a1ee54`。APK 由本次管理器实例签名。[下载已验证的测试 APK](https://raw.githubusercontent.com/ecojust/pureTV/1c419d2f61321120c669c7a8f8cc658a4533b5a9/horizon-drive-compact.apk)

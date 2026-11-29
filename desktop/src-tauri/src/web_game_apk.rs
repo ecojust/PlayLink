@@ -76,16 +76,20 @@ fn prepare_project(
     cancel: &AtomicBool,
     mut report: impl FnMut(Progress) -> Result<(), String>,
 ) -> Result<GameApk, String> {
-    let stage = |stage: &str| Progress {
-        stage: stage.into(),
+    let game = catalog.game(id)?;
+    let root = crate::offline_game_library::ensure_with_catalog(
+        directory,
+        catalog,
+        id,
+        cancel,
+        &mut report,
+    )?;
+    report(Progress {
+        stage: "preparing".into(),
         downloaded: 0,
         total: 0,
         item_id: Some(id.into()),
-    };
-    let game = catalog.game(id)?;
-    report(stage("downloading"))?;
-    let root = crate::offline_game_library::ensure_with_catalog(directory, catalog, id, cancel)?;
-    report(stage("preparing"))?;
+    })?;
     let mut output = NamedTempFile::new_in(directory).map_err(|e| e.to_string())?;
     let files = game
         .files
@@ -102,6 +106,15 @@ fn prepare_project(
         cancel,
     )
     .map_err(|e| format!("组装游戏 APK 失败: {e}"))?;
+    cache_built_apk(directory, id, output, cancel)
+}
+
+pub(crate) fn cache_built_apk(
+    directory: &Path,
+    id: &str,
+    mut output: NamedTempFile,
+    cancel: &AtomicBool,
+) -> Result<GameApk, String> {
     check_cancel(cancel)?;
     output.rewind().map_err(|e| e.to_string())?;
     let mut digest = Sha256::new();
@@ -415,15 +428,29 @@ mod tests {
     fn embedded_packages_prepare_offline_and_repair_corrupt_cache() {
         let directory = tempdir().unwrap();
         let root = directory.path();
-        seed_catalog(root);
-        for id in [
+        let ids = [
             "bandit",
             "noir-extreme",
             "daejeon-campus",
             "vespertine",
             "fish-loop",
             "struggle-bus",
-        ] {
+        ];
+        // This cache predates removal of the hosted entries from the published web catalog.
+        let games: Vec<_> = ids
+            .iter()
+            .map(|id| {
+                serde_json::json!({
+                    "id":id, "zh":id, "en":id, "category":"action", "kind":"hosted", "files":[]
+                })
+            })
+            .collect();
+        let catalog = serde_json::json!({"version":1, "shared":[], "games":games,
+            "groups":[{"id":"action", "zh":"动作", "en":"Action"}]});
+        let library = root.join("game-library");
+        fs::create_dir_all(&library).unwrap();
+        fs::write(library.join("catalog.json"), catalog.to_string()).unwrap();
+        for id in ids {
             let entry = embedded_game(id).unwrap();
             let first = prepare(root, id, &cancel(), |p| {
                 assert_ne!(p.stage, "downloading");

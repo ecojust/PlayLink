@@ -120,6 +120,12 @@ class CommittedAssetBoundaries(unittest.TestCase):
         actual = dict(self.actual(),**{'tv.html':b'shared shell','game-config.json':(json.dumps(self.config,separators=(',',':'))+'\n').encode()})
         actual['assets-index.json'] = (json.dumps(sorted(actual),separators=(',',':'))+'\n').encode()
         release.verify_committed_assets(self.slug,'game-kit',self.corrected,actual)
+        (self.root/'reference').mkdir()
+        self.git('mv', 'resource/game-kit', 'reference/game-kit')
+        self.git('mv', 'joystick-games', 'reference/joystick-games')
+        self.git('-c','user.name=Boundary test','-c','user.email=qa@example.invalid','commit','-q','-m','Move shared sources')
+        relocated = self.git('rev-parse','HEAD').strip()
+        release.verify_committed_assets(self.slug,'game-kit',relocated,actual)
         actual['game-config.json'] = b'{"version":"wrong"}\n'
         with self.assertRaises(AssertionError):
             release.verify_committed_assets(self.slug,'game-kit',self.corrected,actual)

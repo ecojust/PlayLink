@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "game": "starbase-spooky",
+  "android": {
+    "file": "starbase-spooky-0.1.5.apk",
+    "version": "0.1.5",
+    "packageName": "com.ecojust.joystick.starbasespooky",
+    "versionCode": 6,
+    "versionName": "0.1.5",
+    "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+    "bytes": 11394809,
+    "sha256": "cc8f6c791cbd0d1ea3e4cba23c4afe4772181d87d61fc7bbe9cd9b7865f98dd6",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
+    "buildRunId": 45517718424,
+    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517718424",
+    "payloadMatchesCurrentDist": true,
+    "signatureVerified": true,
+    "status": "verified",
+    "previousVerified": [
+      {
+        "version": "0.1.2",
+        "releaseId": 452563278,
+        "releaseTag": "joystick-starbase-spooky-v0.1.2",
+        "sourceCommit": "a370be712a803cb65d6b9077399c9ae718bb0b6b",
+        "status": "verified",
+        "verification": "docs/android-delivery.json",
+        "file": "starbase-spooky-0.1.2.apk",
+        "bytes": 11251431,
+        "sha256": "c0f1aab1fc3eb8918fd30c1ae34d521aa8cefb401ffdcde31f97a685ab72564b",
+        "assetId": 771432039,
+        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/starbase-spooky/starbase-spooky-0.1.2.apk",
+        "versionName": "0.1.2",
+        "versionCode": 3,
+        "packageName": "com.ecojust.joystick.starbasespooky",
+        "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+        "minAndroidApi": 26,
+        "nativeRuntimePassed": true,
+        "modes": [
+          "normal",
+          "default-port-occupied"
+        ],
+        "buildRunId": "44717252135",
+        "runtimeRunId": "44717252135"
+      }
+    ]
+  },
+  "macos": {
+    "version": "0.1.5",
+    "releaseId": 457489608,
+    "releaseTag": "games-zh-cn-2026.11.25",
+    "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
+    "buildRunId": 45517684294,
+    "status": "verified",
+    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starbase-spooky-macos-verification.json",
+    "files": [
+      {
+        "file": "starbase-spooky-macos.dmg",
+        "bytes": 13279207,
+        "sha256": "ef65ffbecaa3dbf5b9a1615e0c964b91dc468879f512783b4b890bc4dd21108d",
+        "assetId": 789423030,
+        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starbase-spooky-macos.dmg",
+        "storage": "github-release-asset"
+      }
+    ],
+    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/starbase-spooky/packages.json"
+  },
+  "windows": {
+    "version": "0.1.5",
+    "releaseId": 457489608,
+    "releaseTag": "games-zh-cn-2026.11.25",
+    "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
+    "buildRunId": 45519045348,
+    "status": "verified",
+    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starbase-spooky-windows-verification.json",
+    "files": [
+      {
+        "file": "starbase-spooky-windows-x64-setup.exe",
+        "bytes": 11702460,
+        "sha256": "26901466e5cb482f6fb5f39f50f5545551e77f9a6a42e2368e3131e2044942de",
+        "assetId": 789480520,
+        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starbase-spooky-windows-x64-setup.exe",
+        "storage": "github-release-asset"
+      }
+    ],
+    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/starbase-spooky/packages.json"
+  },
+  "physicalTvTested": false,
+  "physicalEsp32Tested": false
+}

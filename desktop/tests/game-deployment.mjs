@@ -52,7 +52,9 @@ export async function checkGameDeployment(check, snapshot, withoutAdb) {
     await page.evaluate(()=>window.__gameBuildProgress());
     assert.deepEqual(await dialog(page).locator('[data-deploy-step]').evaluateAll(steps=>steps.map(s=>s.dataset.state)),['active','pending','pending']);
     assert.equal(await dialog(page).locator('[data-apk-status]').innerText(),'正在下载游戏资源…');
-    assert.equal(await dialog(page).locator('progress').isVisible(),true);
+    const meter = dialog(page).getByRole('progressbar', {name:'下载进度'});
+    assert.deepEqual(await meter.evaluate(element => [element.value, element.max]), [10,20]);
+    assert.match(await dialog(page).locator('[data-apk-progress]').innerText(), /50%/);
     assert.match(await dialog(page).locator('[data-deployment-device]').innerText(),/当前用户 0/);
     await page.evaluate(()=>window.__resumeGameBuild());
     await page.waitForFunction(()=>window.__pendingOperations.some(op=>op.action==='install'));
@@ -96,6 +98,7 @@ export async function checkGameDeployment(check, snapshot, withoutAdb) {
     await feedback(page).getByRole('button',{name:'前往启动器'}).waitFor();
     assert.equal(await feedback(page).locator('[data-deploy-step="complete"]').getAttribute('data-state'),'done');
     assert.deepEqual(await page.evaluate(()=>window.__deployInstalls.map(v=>v.request.paths)),[['/cache/games/kart-rush-0.1.0.apk']]);
+    assert.equal(await page.locator('[data-downloaded-game="kart-rush"]').count(),0, 'Fetching a TV APK does not download the desktop web package');
   });
 
   await check('game deployment retries an unconfirmed APK without suggesting a launcher first',async page=>{

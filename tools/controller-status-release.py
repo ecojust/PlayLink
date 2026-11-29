@@ -22,7 +22,7 @@ from urllib.request import Request, urlopen
 from resource_catalog import apk_info
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLLOUT = ROOT / 'docs/controller-client-status/rollout.json'
+ROLLOUT = ROOT / 'reference/docs/controller-client-status/rollout.json'
 SCOPE = 'controller client status acceptance'
 _spec = importlib.util.spec_from_file_location('controller_status_batch', ROOT/'tools/controller-emulator-batch.py')
 batch = importlib.util.module_from_spec(_spec);_spec.loader.exec_module(batch)
@@ -102,13 +102,23 @@ def verify_signed_identity(choice, row, receipt, identity, certificate):
         assert identity['sha256'] == choice['packageSha256'], 'APK differs from the explicitly selected digest'
 
 
+def baseline_directory(game):
+    """Locate the same archived release files after moving their game project."""
+    path = Path(game['baseline'])
+    for root in ('reference/joystick-games', 'joystick-games', 'resource/apps'):
+        old_game = Path(root) / game['id']
+        if path.is_relative_to(old_game) and '..' not in path.parts:
+            return ROOT / 'reference/joystick-games' / game['id'] / path.relative_to(old_game)
+    raise ValueError(f"Unexpected release baseline for {game['id']}: {path}")
+
+
 def verify_committed_assets(slug, host, source_sha, actual):
     """Bind the selected APK to its own source commit, including Kit-generated JSON."""
     assert re.fullmatch('[0-9a-f]{40}', source_sha)
     game_dir = batch.release.committed_game_dir(ROOT, source_sha, slug)
     prefixes = [game_dir+'/src/main/assets/']
     if host == 'game-kit':
-        prefixes.append('resource/game-kit/web/')
+        prefixes.extend(('reference/game-kit/web/', 'resource/game-kit/web/'))
     names = subprocess.check_output(['git','ls-tree','-r','--name-only',source_sha,'--',*prefixes],cwd=ROOT,text=True).splitlines()
     expected = {}
     for name in names:
@@ -135,13 +145,13 @@ def prepare_requests(args):
     for game in read(ROLLOUT)['games']:
         if game['id'] not in games or game['host'] != 'game-kit':
             continue
-        app = ROOT / 'joystick-games' / game['id']
-        prefixes = ['resource/game-kit/android/src/main', 'resource/game-kit/web',
+        app = ROOT / 'reference/joystick-games' / game['id']
+        prefixes = ['reference/game-kit/android/src/main', 'reference/game-kit/web',
                     str(app.relative_to(ROOT) / 'src'), str(app.relative_to(ROOT) / 'game.json'),
                     str(app.relative_to(ROOT) / 'icon.xml')]
         assert not subprocess.check_output(['git', 'diff', args.source_sha, '--', *prefixes], cwd=ROOT)
         output = args.output / 'builds' / game['id']
-        command = ['python3', str(ROOT/'resource/game-kit/build.py'), '--game', str(app),
+        command = ['python3', str(ROOT/'reference/game-kit/build.py'), '--game', str(app),
                    '--output', str(output), '--cache', str(args.output/'dex-cache'),
                    '--sdk', str(args.sdk), '--jdk', str(args.jdk), '--zxing', str(args.zxing)]
         output.mkdir(parents=True)
@@ -149,7 +159,7 @@ def prepare_requests(args):
             run = subprocess.run(command, cwd=ROOT, stdout=stdout, stderr=stderr)
         write(output/'execution.json', {'argv':command, 'exitCode':run.returncode, 'sourceSha':args.source_sha})
         assert run.returncode == 0, str(output/'build.stderr.log')
-        request = ['python3', str(ROOT/'resource/game-kit/prepare-signing-request.py'), '--build', str(output),
+        request = ['python3', str(ROOT/'reference/game-kit/prepare-signing-request.py'), '--build', str(output),
                    '--source-sha', args.source_sha, '--output', str(args.output/'requests-tree')]
         subprocess.run(request, cwd=ROOT, check=True)
         rows.append({'game':game['id'], 'build':str(output), 'request':str(args.output/'requests-tree/requests'/game['id'])})
@@ -195,9 +205,9 @@ def stage(args):
         assert {n:hashlib.sha256(v).hexdigest() for n,v in actual.items()} == expected_assets
         verify_committed_assets(slug, games[slug]['host'], receipt['sourceSha'], actual)
         for name, data in actual.items():
-            local = ROOT/'joystick-games'/slug/'src/main/assets'/name
+            local = ROOT/'reference/joystick-games'/slug/'src/main/assets'/name
             if not local.exists() and games[slug]['host'] == 'game-kit':
-                local = ROOT/'resource/game-kit/web'/name
+                local = ROOT/'reference/game-kit/web'/name
             if local.is_file():
                 assert local.read_bytes() == data, 'Production asset changed since signing: '+str(local)
         model_path = batch.release.committed_game_dir(ROOT, rollout['baseCommit'], slug)+'/src/main/assets/game-model.js'
@@ -235,15 +245,15 @@ def stage(args):
         assert case['artifactSourceSha'] == receipt['sourceSha']
         assert case['packageSha256'] == binding['package']['sha256'] == sha(apk)
         assert case['observerSourceSha'] == binding['observerSourceSha'] and case['observerSha256'] == binding['observerSha256']
-        old = read(ROOT/'joystick-games'/slug/'resource.json');baseline = ROOT/game['baseline']
+        old = read(ROOT/'reference/joystick-games'/slug/'resource.json');baseline = baseline_directory(game)
         assert old['version'] == game['previousVersion'] and old['versionCode'] == game['previousVersionCode']
         for name, record in game['baselineFiles'].items():
-            assert sha(baseline/name) == record['sha256'] and (baseline/name).read_bytes() == (ROOT/'joystick-games'/slug/name).read_bytes()
+            assert sha(baseline/name) == record['sha256'] and (baseline/name).read_bytes() == (ROOT/'reference/joystick-games'/slug/name).read_bytes()
         identity = binding['package']
         assert identity['packageName'] == old['packageName'] == game['packageName']
         assert identity['versionName'] == game['version'] and identity['versionCode'] == game['versionCode'] > old['versionCode']
         assert identity['certificateSha256'] == old['certificateSha256']
-        preview = ROOT/'docs/previews/en'/('app-'+slug+'.png')
+        preview = ROOT/'reference/docs/previews/en'/('app-'+slug+'.png')
         assert sha(preview) == game['baselineFiles']['thumb.png']['sha256'], 'Preserve changed English preview separately before staging'
         image = case_dir/'gameplay/controller-connected-android.png'
         assert image.name in driver['screenshots'] and image.read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
@@ -255,8 +265,8 @@ def stage(args):
         assert decode.returncode == 0 and not decode.stderr, decode.stderr
         prepared.append((slug, game, old, binding, receipt, receipt_file, case, driver, image, video, export, choice, probe))
     # Everything above is validation. Preserve immutable raw evidence before metadata writes.
-    archive_root = ROOT/'docs/controller-client-status/android'
-    input_archive = ROOT/'docs/controller-client-status/signed-input-verification'
+    archive_root = ROOT/'reference/docs/controller-client-status/android'
+    input_archive = ROOT/'reference/docs/controller-client-status/signed-input-verification'
     for item in input_records:
         preserve(item['folder']/'input-verification.json', input_archive/(item['sha256']+'.json'))
     write(input_archive/'selection.json', {
@@ -269,14 +279,14 @@ def stage(args):
         for name in ['export-manifest.json', *manifest['files']]:
             preserve(relative(source, name), relative(target, name))
     results = []
-    progress = read(ROOT/'resource/game-kit/progress.json')
+    progress = read(ROOT/'reference/game-kit/progress.json')
     progress_by_id = {g['id']:g for g in progress['games']}
     for slug, game, old, binding, receipt, receipt_file, case, driver, image, video, export, choice, probe in prepared:
-        app = ROOT/'joystick-games'/slug;release = app/'docs/releases'/game['version'];run = str(export['runId'])
+        app = ROOT/'reference/joystick-games'/slug;release = app/'docs/releases'/game['version'];run = str(export['runId'])
         original = (archive_root/run/'evidence'/choice['group']/slug).relative_to(ROOT).as_posix()
         preserve(signed[slug][0], app/game['apk']);preserve(receipt_file, release/'signing-receipt.json')
         preserve(image, release/'connected.png');preserve(video, release/'controller-status.mp4')
-        shutil.copy2(image, app/'thumb.png');shutil.copy2(image, ROOT/'docs/previews/en'/('app-'+slug+'.png'))
+        shutil.copy2(image, app/'thumb.png');shutil.copy2(image, ROOT/'reference/docs/previews/en'/('app-'+slug+'.png'))
         captures = {}
         for name in driver['screenshots']:
             source = image.parent/name
@@ -301,8 +311,9 @@ def stage(args):
             'apkSha256':binding['package']['sha256'],'artifactSourceSha':receipt['sourceSha'],'qaSourceSha':export['qaSourceSha'],
             'physicalTvTested':False,'physicalPhoneTested':False,'physicalEsp32Tested':False}
         write(release/'controller-status.json', recording)
+        baseline = baseline_directory(game).relative_to(app)
         previous = copy.deepcopy(old);previous.pop('previousReleases', None)
-        previous.update(cover=str(Path(game['baseline']).relative_to(app.relative_to(ROOT))/'thumb.png'),metadata=str(Path(game['baseline']).relative_to(app.relative_to(ROOT))/'resource.json'))
+        previous.update(cover=str(baseline/'thumb.png'),metadata=str(baseline/'resource.json'))
         current = copy.deepcopy(old)
         current.update(version=game['version'],versionCode=game['versionCode'],apk=game['apk'],apkBytes=binding['package']['bytes'],sha256=binding['package']['sha256'],sourceCommit=receipt['sourceSha'],buildRun='https://github.com/ecojust/pureTV/actions/runs/'+str(receipt.get('workflowRun',receipt.get('runId'))),cover='thumb.png',coverSource='Unmodified connected-controller screenshot of this signed APK running in an Android TV emulator.',controllerStatusVideo='docs/releases/'+game['version']+'/controller-status.mp4',controllerStatusMetadata='docs/releases/'+game['version']+'/controller-status.json')
         if 'gameplayVideo' in current:
@@ -319,10 +330,10 @@ def stage(args):
             entry['previousReleases'] = entry.get('previousReleases',[])+[previous_entry]
         game.update(status='signed_apk_status_verified',sourceCommit=receipt['sourceSha'],sha256=binding['package']['sha256'],verification='../../joystick-games/'+slug+'/docs/releases/'+game['version']+'/verification.json')
         results.append({'game':slug,'runId':run,'artifactSourceSha':receipt['sourceSha'],'qaSourceSha':export['qaSourceSha'],'apkSha256':binding['package']['sha256'],'scope':SCOPE})
-    write(ROOT/'resource/game-kit/progress.json', progress)
+    write(ROOT/'reference/game-kit/progress.json', progress)
     rollout.update(status='signed_apks_status_verified_pending_publication',acceptanceScope=SCOPE,fullGameplayAcceptancePerformedInThisUpdate=False)
     write(ROLLOUT, rollout)
-    write(ROOT/'docs/controller-client-status/acceptance-set.json', {'status':'passed','scope':SCOPE,'games':results,'fullGameplayAcceptancePerformedInThisUpdate':False,'physicalTvTested':False,'physicalPhoneTested':False,'physicalEsp32Tested':False})
+    write(ROOT/'reference/docs/controller-client-status/acceptance-set.json', {'status':'passed','scope':SCOPE,'games':results,'fullGameplayAcceptancePerformedInThisUpdate':False,'physicalTvTested':False,'physicalPhoneTested':False,'physicalEsp32Tested':False})
     print(json.dumps({'gamesStaged':len(results),'published':False,'scope':SCOPE}))
 
 
@@ -332,7 +343,7 @@ def checksums(args):
     assert rollout['status'] == 'signed_apks_status_verified_pending_publication'
     results = []
     for game in rollout['games']:
-        app = ROOT/'joystick-games'/game['id']
+        app = ROOT/'reference/joystick-games'/game['id']
         names = subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard','--',str(app.relative_to(ROOT))],cwd=ROOT).decode().split('\0')
         output = app/'SHA256SUMS.txt';lines = []
         for name in sorted(set(n for n in names if n)):
@@ -344,23 +355,23 @@ def checksums(args):
         output.write_text('\n'.join(lines)+'\n')
         subprocess.run(['sha256sum','--check','--quiet','SHA256SUMS.txt'],cwd=app,check=True)
         results.append({'game':game['id'],'filesVerified':len(lines),'manifestSha256':sha(output)})
-    write(ROOT/'docs/controller-client-status/checksum-verification.json',{'status':'passed','games':results})
+    write(ROOT/'reference/docs/controller-client-status/checksum-verification.json',{'status':'passed','games':results})
     print(json.dumps({'appsVerified':len(results),'filesVerified':sum(r['filesVerified'] for r in results)}))
 
 
 def public_verify(args):
     assert re.fullmatch('[0-9a-f]{40}', args.ref) and not args.output.exists()
     rollout = read(ROLLOUT)
-    paths = {'README.md','README.en.md','resource/README.md','resource/tv-store-catalog.json',
-             'docs/controller-client-status/README.md','docs/controller-client-status/rollout.json'}
+    paths = {'README.md','README.en.md','tv-apps/README.md','tv-apps/tv-store-catalog.json',
+             'reference/docs/controller-client-status/README.md','reference/docs/controller-client-status/rollout.json'}
     for game in rollout['games']:
         if game['id'] not in batch.release.ALL_SLUGS:
             continue
-        base = 'joystick-games/'+game['id']+'/'
+        base = 'reference/joystick-games/'+game['id']+'/'
         paths.update(base+n for n in [game['apk'],'resource.json','thumb.png','SHA256SUMS.txt','README.md'])
         paths.update(base+'docs/releases/'+game['version']+'/'+n for n in ['verification.json','controller-status.mp4','controller-status.json','connected.png'])
-        paths.add('docs/previews/en/app-'+game['id']+'.png')
-    mac = 'joystick-games/neon-rush/macos/'
+        paths.add('reference/docs/previews/en/app-'+game['id']+'.png')
+    mac = 'reference/joystick-games/neon-rush/macos/'
     paths.update(mac+'NeonRush-'+rollout['macos']['version']+'-macos-universal.'+extension for extension in ['dmg','zip'])
     paths.update(mac+n for n in ['README.md','SHA256SUMS.txt'])
     for name in paths:

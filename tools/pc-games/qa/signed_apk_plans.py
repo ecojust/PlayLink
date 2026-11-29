@@ -20,7 +20,7 @@ ROOT = PC.parents[1]
 sys.path.insert(0, str(PC))
 from verify_resource_inputs import desktop, pad  # noqa: E402 - repository-local host and SDK fixtures
 
-plan_spec = importlib.util.spec_from_file_location("qa_plan", ROOT / "joystick-games/tools/qa-plan.py")
+plan_spec = importlib.util.spec_from_file_location("qa_plan", ROOT / "reference/joystick-games/tools/qa-plan.py")
 qa = importlib.util.module_from_spec(plan_spec)
 plan_spec.loader.exec_module(qa)
 
@@ -81,7 +81,7 @@ def signature(apk, verifier):
 
 def run(browser, row, verifier):
     slug = row["id"]
-    directory = ROOT / "joystick-games" / slug
+    directory = ROOT / "reference/joystick-games" / slug
     apk = directory / Path(urlsplit(row["url"]).path).name
     sha = digest(apk)
     assert apk.stat().st_size == row["bytes"] and sha == row["sha256"], f"Catalog mismatch for {apk}"

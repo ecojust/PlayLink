@@ -4,37 +4,37 @@ on:
   push:
     branches: [master, feat/putrtv-store]
     paths:
-      - 'resource/apps/putrtv-store/**'
-      - 'resource/tv-store-catalog*.json'
-      - 'joystick-games/*/resource.json'
-      - 'joystick-games/*/*.apk'
+      - 'tv-apps/apps/putrtv-store/**'
+      - 'tv-apps/tv-store-catalog*.json'
+      - 'reference/joystick-games/*/resource.json'
+      - 'reference/joystick-games/*/*.apk'
       - 'tools/update-tv-store-catalog.py'
       - 'tools/test_tv_store_catalog.py'
       - 'tools/freeze-tv-market.py'
       - 'tools/test_freeze_tv_market.py'
       - 'tools/resource_catalog.py'
       - 'tools/puretv-release-certificate-v2.sha256'
-      - 'resource/launcher/puretv/settings.gradle'
-      - 'resource/launcher/puretv/build.gradle'
-      - 'resource/launcher/puretv/gradle.properties'
-      - 'resource/launcher/puretv/gradle/**'
+      - 'tv-apps/launcher/puretv/settings.gradle'
+      - 'tv-apps/launcher/puretv/build.gradle'
+      - 'tv-apps/launcher/puretv/gradle.properties'
+      - 'tv-apps/launcher/puretv/gradle/**'
       - '.github/workflows/putrtv-store.yml'
   pull_request:
     paths:
-      - 'resource/apps/putrtv-store/**'
-      - 'resource/tv-store-catalog*.json'
-      - 'joystick-games/*/resource.json'
-      - 'joystick-games/*/*.apk'
+      - 'tv-apps/apps/putrtv-store/**'
+      - 'tv-apps/tv-store-catalog*.json'
+      - 'reference/joystick-games/*/resource.json'
+      - 'reference/joystick-games/*/*.apk'
       - 'tools/update-tv-store-catalog.py'
       - 'tools/test_tv_store_catalog.py'
       - 'tools/freeze-tv-market.py'
       - 'tools/test_freeze_tv_market.py'
       - 'tools/resource_catalog.py'
       - 'tools/puretv-release-certificate-v2.sha256'
-      - 'resource/launcher/puretv/settings.gradle'
-      - 'resource/launcher/puretv/build.gradle'
-      - 'resource/launcher/puretv/gradle.properties'
-      - 'resource/launcher/puretv/gradle/**'
+      - 'tv-apps/launcher/puretv/settings.gradle'
+      - 'tv-apps/launcher/puretv/build.gradle'
+      - 'tv-apps/launcher/puretv/gradle.properties'
+      - 'tv-apps/launcher/puretv/gradle/**'
       - '.github/workflows/putrtv-store.yml'
   workflow_dispatch:
 
@@ -74,7 +74,7 @@ jobs:
       - name: Verify catalog matches the published resource identities
         run: python3 tools/update-tv-store-catalog.py --check --allow-unpublished-store
       - name: Build, test, lint and capture native UI
-        working-directory: resource/launcher/puretv
+        working-directory: tv-apps/launcher/puretv
         env:
           # Robolectric downloads large Android runtime jars separately from Gradle.
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
@@ -91,12 +91,12 @@ jobs:
           def report(title, message):
               escaped = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
               print('::error title='+title+'::'+escaped)
-          for path in Path('resource/apps/putrtv-store/build/test-results').rglob('TEST-*.xml'):
+          for path in Path('tv-apps/apps/putrtv-store/build/test-results').rglob('TEST-*.xml'):
               for case in ET.parse(path).getroot().iter('testcase'):
                   for failure in case.findall('failure')+case.findall('error'):
                       name = case.get('classname', '')+'.'+case.get('name', '')
                       report('putrtv Store test', name+'\n'+(failure.text or failure.get('message', ''))[:5000])
-          for path in Path('resource/apps/putrtv-store/build/reports').glob('lint-results*.xml'):
+          for path in Path('tv-apps/apps/putrtv-store/build/reports').glob('lint-results*.xml'):
               for issue in ET.parse(path).getroot().findall('issue'):
                   if issue.get('severity') in ('Error', 'Fatal'):
                       locations = ['{file}:{line}'.format(file=item.get('file', ''), line=item.get('line', '')) for item in issue.findall('location')]
@@ -110,10 +110,10 @@ jobs:
           sys.path.insert(0, 'tools')
           from resource_catalog import apk_info
           tools = Path(os.environ['ANDROID_HOME']) / 'build-tools/34.0.0'
-          apks = list(Path('resource/apps/putrtv-store/build/outputs/apk/release').glob('*.apk'))
+          apks = list(Path('tv-apps/apps/putrtv-store/build/outputs/apk/release').glob('*.apk'))
           assert len(apks) == 1, 'Expected one release APK'
           info = apk_info(apks[0], tools, allow_unsigned=True)
-          gradle = Path('resource/apps/putrtv-store/build.gradle').read_text()
+          gradle = Path('tv-apps/apps/putrtv-store/build.gradle').read_text()
           assert info['packageName'] == 'com.ecojust.putrtvstore'
           assert info['versionName'] == re.search(r"versionName '([^']+)'", gradle)[1]
           assert info['versionCode'] == int(re.search(r'versionCode (\d+)', gradle)[1])
@@ -145,8 +145,8 @@ jobs:
         with:
           name: putrtv-store-test-reports
           path: |
-            resource/apps/putrtv-store/build/reports/
-            resource/apps/putrtv-store/build/test-results/
+            tv-apps/apps/putrtv-store/build/reports/
+            tv-apps/apps/putrtv-store/build/test-results/
             ${{ runner.temp }}/putrtv-store-build.log
             ${{ runner.temp }}/putrtv-store-previews/
           if-no-files-found: warn

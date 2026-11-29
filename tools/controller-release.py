@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
-from resource_catalog import apk_info, digest, expected_release_certificate
+from resource_catalog import apk_info, committed_game_dir, digest, expected_release_certificate
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
@@ -37,30 +37,22 @@ def scoped_games(slugs, scope):
 
 
 
-def committed_game_dir(root, commit, slug):
-    """Look up the game's directory in the production commit named by a receipt."""
-    current = 'joystick-games/' + slug
-    exists = subprocess.run(['git', 'cat-file', '-e', commit + ':' + current + '/src/main/assets'],
-                            cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return current if exists.returncode == 0 else 'resource/apps/' + slug
-
-
 def checkout_inputs(scope='home-8'):
     """Populate scoped product sources and the matching published upgrade APKs."""
     patterns = [
         '/.github/workflows/controller*.yml', '/tools/', '/desktop/package*.json',
-        '/docs/controller-client-status/rollout.json', '/puretv-joystick/*.py', '/puretv-joystick/*.html',
-        '/resource/game-kit/*.py', '/resource/game-kit/android/', '/resource/game-kit/web/',
-        '/resource/game-kit/legacy-controller-native/', '/resource/game-kit/legacy-controller-web/',
-        '/resource/game-kit/qa/', '/resource/launcher/puretv/*.gradle', '/resource/launcher/puretv/gradlew',
-        '/resource/launcher/puretv/gradle/', '/resource/launcher/puretv/gradle.properties',
-        '/resource/launcher/puretv/app/build.gradle', '/joystick-games/*/build.gradle', '/resource/apps/*/build.gradle',
+        '/reference/docs/controller-client-status/rollout.json', '/puretv-joystick/*.py', '/puretv-joystick/*.html',
+        '/reference/game-kit/*.py', '/reference/game-kit/android/', '/reference/game-kit/web/',
+        '/reference/game-kit/legacy-controller-native/', '/reference/game-kit/legacy-controller-web/',
+        '/reference/game-kit/qa/', '/tv-apps/launcher/puretv/*.gradle', '/tv-apps/launcher/puretv/gradlew',
+        '/tv-apps/launcher/puretv/gradle/', '/tv-apps/launcher/puretv/gradle.properties',
+        '/tv-apps/launcher/puretv/app/build.gradle', '/reference/joystick-games/*/build.gradle', '/tv-apps/apps/*/build.gradle',
         # Gradle configures every included app, even when only one app is built.
-        '/joystick-games/jackal/tools/preview-png.gradle', '/joystick-games/jackal/src/main/assets/scene-update-paths.json',
-        '/joystick-games/*/src/main/AndroidManifest.xml', '/resource/apps/*/src/main/AndroidManifest.xml', '/joystick-games/tools/android-zxing.py',
+        '/reference/joystick-games/jackal/tools/preview-png.gradle', '/reference/joystick-games/jackal/src/main/assets/scene-update-paths.json',
+        '/reference/joystick-games/*/src/main/AndroidManifest.xml', '/tv-apps/apps/*/src/main/AndroidManifest.xml', '/reference/joystick-games/tools/android-zxing.py',
     ]
     for slug in sorted(scoped_games(ALL_SLUGS, scope)):
-        directory = 'joystick-games/' + slug + '/'
+        directory = 'reference/joystick-games/' + slug + '/'
         metadata = json.loads(subprocess.check_output(['git', 'show', 'HEAD:' + directory + 'resource.json'], cwd=ROOT))
         apk = metadata['apk']
         assert re.fullmatch(r'[a-z0-9][a-z0-9.-]*\.apk', apk), (slug, apk)
@@ -96,7 +88,7 @@ def info(path, build_tools, unsigned=False):
 
 
 def identity(slug):
-    gradle = (ROOT/'joystick-games'/slug/'build.gradle').read_text()
+    gradle = (ROOT/'reference/joystick-games'/slug/'build.gradle').read_text()
     def match(pattern):
         result = re.search(pattern, gradle)
         assert result, (slug, pattern)
@@ -107,7 +99,7 @@ def identity(slug):
 
 
 def upgrade(slug, candidate, build_tools):
-    directory = ROOT/'joystick-games'/slug
+    directory = ROOT/'reference/joystick-games'/slug
     resource = json.loads((directory/'resource.json').read_text())
     assert '/' not in resource['apk'] and '\\' not in resource['apk']
     old = info(directory/resource['apk'], build_tools)
@@ -129,7 +121,7 @@ def assets(apk, slug):
         assert len(names) == len(set(names)), 'Duplicate ZIP entry'
         assert all(not n.startswith('/') and '..' not in Path(n).parts for n in names)
         actual = {n[7:]: archive.read(n) for n in names if n.startswith('assets/') and not n.endswith('/')}
-    folder = ROOT/'joystick-games'/slug/'src/main/assets'
+    folder = ROOT/'reference/joystick-games'/slug/'src/main/assets'
     expected = {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob('*') if p.is_file()}
     assert expected and all(actual.get(n) == data for n, data in expected.items()), 'APK assets differ from source'
     extra = set(actual) - set(expected)
@@ -140,12 +132,12 @@ def assets(apk, slug):
 
 
 def source_inputs(slug, commit):
-    prefixes = ('joystick-games/'+slug+'/src/', 'joystick-games/'+slug+'/tools/',
-                'resource/game-kit/android/src/main/', 'resource/game-kit/legacy-controller-native/', 'resource/game-kit/legacy-controller-web/',
-                'resource/launcher/puretv/gradle/')
-    exact = {'joystick-games/'+slug+'/build.gradle', 'joystick-games/'+slug+'/proguard-rules.pro',
-             'resource/launcher/puretv/build.gradle', 'resource/launcher/puretv/settings.gradle',
-             'resource/launcher/puretv/gradle.properties', 'resource/launcher/puretv/gradlew',
+    prefixes = ('reference/joystick-games/'+slug+'/src/', 'reference/joystick-games/'+slug+'/tools/',
+                'reference/game-kit/android/src/main/', 'reference/game-kit/legacy-controller-native/', 'reference/game-kit/legacy-controller-web/',
+                'tv-apps/launcher/puretv/gradle/')
+    exact = {'reference/joystick-games/'+slug+'/build.gradle', 'reference/joystick-games/'+slug+'/proguard-rules.pro',
+             'tv-apps/launcher/puretv/build.gradle', 'tv-apps/launcher/puretv/settings.gradle',
+             'tv-apps/launcher/puretv/gradle.properties', 'tv-apps/launcher/puretv/gradlew',
              'tools/controller-release.py', '.github/workflows/controller-games.yml'}
     paths = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
     result = {}
@@ -163,7 +155,7 @@ def source_inputs(slug, commit):
 def stage(args):
     commit = source()
     for slug in scoped_games(GROUPS[args.group], args.scope):
-        found = list((ROOT/'joystick-games'/slug/'build/outputs/apk/release').glob('*.apk'))
+        found = list((ROOT/'reference/joystick-games'/slug/'build/outputs/apk/release').glob('*.apk'))
         assert len(found) == 1, slug
         value = info(found[0], args.build_tools, True)
         assert value['certificateSha256'] is None, 'Build job must not sign'
@@ -195,7 +187,7 @@ def sign_observers(args, commit, key, temporary, pin):
         observer = folder/('observer-'+slug+'-unsigned.apk')
         assert receipt['game'] == slug and receipt['signed'] is False and receipt['modelWrites'] is False
         assert receipt['packageName'] == 'com.ecojust.controllerqa.'+slug.replace('-', '')
-        game = ROOT/'joystick-games'/slug
+        game = ROOT/'reference/joystick-games'/slug
         target = json.loads((game/'game.json').read_text())['packageName'] if slug in KIT_SLUGS else identity(slug)['packageName']
         assert receipt['targetPackage'] == target
         assert receipt['instrumentationRunner'] == 'com.ecojust.controllerqa.Observer'

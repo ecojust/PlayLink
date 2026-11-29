@@ -2,8 +2,8 @@
 plugins { id 'com.android.application' version '8.5.2' }
 
 def repo = file('../../..')
-def appSources = new File(repo, 'resource/apps/hosted-games/src/main')
-def gameKit = new File(repo, 'resource/game-kit')
+def appSources = new File(repo, 'reference/hosted-games/src/main')
+def gameKit = new File(repo, 'reference/game-kit')
 def catalog = tasks.register('stageCatalog', Sync) {
     from(new File(repo, 'tools/pc-games/hosted-games.json'))
     into(layout.buildDirectory.dir('catalog'))

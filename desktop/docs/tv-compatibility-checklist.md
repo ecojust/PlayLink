@@ -2,7 +2,7 @@
 
 本清单用于给 pureTV Manager 的每项能力建立可复查的兼容结果，适用于连接、读取、应用管理、HOME 和布局操作。**品牌、Android 版本或“ADB 已连接”都不能单独证明全部功能可用。** 结论必须限定到型号、销售地区、固件、实际 Android API、电视 ABI、管理器版本及电脑环境。
 
-本轮测试从 Manager 0.5.2 出发，0.5.3 收录后续兼容修复。已有[0.5.2 发布验证](release-0.5.2-validation.md)和[本轮源码验证](tv-compatibility-validation-2026-11-05.md)分别记录准确版本与检查范围；它们不构成任何品牌的实体电视通过记录。0.5.3 的安装包状态以[对应发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.3)为准。本文件是待执行清单，不新增实机通过结论。命令语义与已知限制见[ADB 调研](adb-research.md)，布局协议见[开发约定](../../resource/README-development.md)。
+本轮测试从 Manager 0.5.2 出发，0.5.3 收录后续兼容修复。已有[0.5.2 发布验证](release-0.5.2-validation.md)和[本轮源码验证](tv-compatibility-validation-2026-11-05.md)分别记录准确版本与检查范围；它们不构成任何品牌的实体电视通过记录。0.5.3 的安装包状态以[对应发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.3)为准。本文件是待执行清单，不新增实机通过结论。命令语义与已知限制见[ADB 调研](adb-research.md)，布局协议见[开发约定](../../reference/README-development.md)。
 
 当前用户查询的版本边界必须随证据记录，不能把新源码能力套到旧安装包：
 

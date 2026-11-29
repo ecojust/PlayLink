@@ -1,22 +1,26 @@
-import {invoke} from '@tauri-apps/api/core';
+import {Channel, invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
-import {desktop, type McpInfo} from './bridge';
+import {desktop} from './bridge';
 import {locale, message, t} from './i18n';
+import type {MarketProgress} from './types';
+import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-packaging';
 
-const gamesBase = 'https://ecojust.github.io/pureTV/games/';
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
 const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
-const libraryBase = 'https://apps.b14f.com/game-library/';
-const repositoryBase = 'https://raw.githubusercontent.com/ecojust/pureTV/master/game-library/';
+const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {category:string; kind:GameKind; files:Asset[]; downloaded?:boolean; controls?:{zh:string; en:string}};
+type Game = Group & {category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; downloaded?:boolean; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
-function projectRevision(catalog:Catalog, game:Game):string {
+function hasWebPackage(game:Game):boolean {
+  return game.files.some(file => file.path === `web/${game.id}/tv.html` && file.bytes > 0);
+}
+
+function packageRevision(catalog:Catalog, game:Game):string {
   return JSON.stringify([catalog.shared, game.files]);
 }
 
@@ -24,29 +28,32 @@ function validCatalog(catalog:Catalog):boolean {
   const named = (entry:Group) => entry && typeof entry.id === 'string' && /^[a-z0-9-]+$/.test(entry.id) &&
     typeof entry.zh === 'string' && typeof entry.en === 'string';
   return catalog?.version === 1 && Array.isArray(catalog.groups) && catalog.groups.every(named) &&
-    Array.isArray(catalog.games) && catalog.games.every(game => named(game) &&
+    Array.isArray(catalog.shared) && Array.isArray(catalog.games) && catalog.games.every(game => named(game) &&
+      Array.isArray(game.files) && game.files.every(file => file && typeof file.path === 'string' && Number.isSafeInteger(file.bytes)) &&
       catalog.groups.some(group => group.id === game.category) &&
       ['project', 'online', 'hosted'].includes(game.kind) && (!game.controls ||
         typeof game.controls.zh === 'string' && typeof game.controls.en === 'string'));
 }
 
-async function browserCatalog():Promise<{catalog:Catalog; base:string}> {
-  for (const base of [libraryBase, repositoryBase]) {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch(base + 'web/catalog.json', {cache:'no-cache', signal:controller.signal});
-      if (response.ok) {
-        const catalog:Catalog = await response.json();
-        if (validCatalog(catalog)) return {catalog, base};
-      }
-    } catch { /* The repository also serves the published catalog. */ }
-    finally { window.clearTimeout(timer); }
-  }
+async function browserCatalog():Promise<Catalog> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 12000);
+  try {
+    // Vite proxies this catalog from apps.b14f for browser previews (cross-origin reads are disabled there).
+    const response = await fetch('/game-library/web/catalog.json', {cache:'no-cache', signal:controller.signal});
+    if (response.ok) return await response.json();
+  } catch { /* Show the same retry message for network and parsing errors. */ }
+  finally { window.clearTimeout(timer); }
   throw new Error(t('无法读取游戏列表，请检查网络后重试。'));
 }
 
-type LocalGame = {id:string; title:string; directory:string};
+type LocalGame = {
+  id:string; title:string; directory:string; cover:string | null; coverUrl:string | null; metadataError:string | null;
+};
+type GameCard = {
+  id:string; title:string; cover:string | null; source:GameSource; playable:boolean; deployable:boolean;
+  details?:string; downloaded?:boolean;
+};
 type GameSource = 'online' | 'local';
 type ControllerSession = {webSocketUrl?:string; session:string; port:number; addresses:string[]; discovery:boolean};
 type ControllerPlayer = {id:number; connected:boolean; controllerId:string};
@@ -75,13 +82,13 @@ export class Games {
   private listing = 0;
   private localLoading = false;
   private localError = '';
+  private registrationError = '';
   private choosing = false;
   private configOpen = false;
   private player = document.createElement('dialog');
   private active?:ActiveGame;
   private readyTimeout?:number;
   private catalog?:Catalog;
-  private coverBase = libraryBase;
   private loading = false;
   private catalogError = '';
   private completedDuringRefresh = new Map<string,string>();
@@ -145,14 +152,14 @@ export class Games {
   async chooseLocal():Promise<void> {
     if (this.choosing) return;
     this.choosing = true;
-    this.localError = '';
+    this.registrationError = '';
     this.changed();
     let added:LocalGame | null = null;
     try {
       added = await invoke<LocalGame | null>('choose_local_game');
       if (added) await this.refreshLocal();
     } catch (error) {
-      this.localError = String(error);
+      this.registrationError = error instanceof Error ? error.message : String(error);
     } finally {
       this.choosing = false;
       this.changed();
@@ -167,22 +174,24 @@ export class Games {
     document.querySelector<HTMLElement>('[data-game-config]')?.focus({preventScroll:true});
   }
 
-  private renderLocal(info:McpInfo | null, error:string):string {
+  private renderLocal(mcpConfig:string):string {
     if (!desktop) return `<p>${t('请在桌面客户端中添加和游玩本地游戏。')}</p>`;
-    const config = info ? `<pre tabindex="0" class="mcp-config">${escape(JSON.stringify(info.config, null, 2))}</pre>` :
-      `<p class="hint">${escape(error || t('正在读取 MCP 配置…'))}</p>`;
     return `<div class="web-game-tools"><button type="button" class="primary" data-choose-local${this.choosing ? ' disabled' : ''}>${t('添加游戏文件夹')}</button>
-      <button type="button" data-game-config aria-expanded="${this.configOpen}" aria-controls="game-mcp-config">MCP · ${t('游戏开发')}</button></div>
+      <button type="button" data-game-config aria-expanded="${this.configOpen}" aria-controls="game-mcp-config">${t('游戏 MCP')}</button></div>
       <div class="local-games-scroll" data-scroll="local-games">
       <section class="panel" id="game-mcp-config" ${this.configOpen ? '' : 'hidden'}>
-        <p>${t('保持管理器打开，将以下配置加入 Agent 的 MCP 设置：')}</p>${config}
-        <p>${t('调用以下工具读取手柄协议、注册游戏和测试按键。')}</p>
-        <code>get_gamepad_protocol · register_local_game · test_gamepad_button</code>
+        <p>${t('用 Agent 注册并打开本地网页游戏，读取手柄协议、查看状态和测试按键。')}</p>
+        ${mcpConfig}
       </section>
-      ${this.localError ? `<div role="alert">${escape(message(this.localError))} <button data-refresh-local>${t('重试')}</button></div>` : ''}
-      ${this.localGames.length ? `<div class="local-games-list">${this.localGames.map(game =>
-        `<button class="local-game-entry" data-play-local="${escape(game.id)}"><span><strong>${escape(game.title)}</strong><small>${escape(game.directory)}</small></span><span aria-hidden="true">▶</span></button>`).join('')}</div>` :
-        `<p class="hint">${this.localLoading ? t('正在读取游戏列表…') : t('选择包含 index.html 的文件夹，即可从这里启动游戏。')}</p>`}
+      ${this.registrationError ? `<p role="alert">${escape(message(this.registrationError))}</p>` : ''}
+      ${this.localError ? `<p role="alert">${escape(message(this.localError))} <button data-refresh-local>${t('重试')}</button></p>` : ''}
+      ${this.localGames.length ? `<div class="web-game-grid">${this.localGames.map(game => {
+        const error = game.metadataError || (!game.coverUrl ? t('请补充 game.json 和封面，然后重新添加此文件夹。') : '');
+        const details = error ? `${message(error)} · ${game.directory}` : '';
+        return this.gameCard({id:game.id, title:game.title, source:'local', cover:game.coverUrl,
+          playable:true, deployable:!error, details});
+      }).join('')}</div>` :
+        `<p class="hint">${this.localLoading ? t('正在读取游戏列表…') : t('选择包含 index.html、game.json 和封面图片的文件夹。')}</p>`}
       </div>`;
   }
 
@@ -191,15 +200,14 @@ export class Games {
     this.loading = true;
     this.catalogError = '';
     try {
-      const result = desktop ? {catalog:await invoke<Catalog>('game_library_catalog'), base:libraryBase} : await browserCatalog();
-      if (!validCatalog(result.catalog)) throw new Error(t('游戏列表格式无效。'));
+      const catalog = desktop ? await invoke<Catalog>('game_library_catalog') : await browserCatalog();
+      if (!validCatalog(catalog)) throw new Error(t('游戏列表格式无效。'));
       // A download may finish after the native command snapshots its cache status.
-      for (const game of result.catalog.games) {
+      for (const game of catalog.games) {
         const completed = this.completedDuringRefresh.get(game.id);
-        if (completed && completed === projectRevision(result.catalog, game)) game.downloaded = true;
+        if (completed && completed === packageRevision(catalog, game)) game.downloaded = true;
       }
-      this.catalog = result.catalog;
-      this.coverBase = result.base;
+      this.catalog = catalog;
       if (!this.catalog.groups.some(group => group.id === this.group)) this.group = '';
     } catch (error) {
       this.catalogError = error instanceof Error ? error.message : String(error);
@@ -210,28 +218,44 @@ export class Games {
     }
   }
 
-  private downloadedBadge(game:Game):string {
-    return `<span class="web-game-downloaded" id="downloaded-${escape(game.id)}" data-downloaded-game="${escape(game.id)}">${t('已下载')}</span>`;
+  private downloadedBadge(id:string):string {
+    return `<span class="web-game-downloaded" id="downloaded-${escape(id)}" data-downloaded-game="${escape(id)}">${t('已下载')}</span>`;
   }
 
   private markDownloaded(game:Game, revision:string):void {
     if (this.loading) this.completedDuringRefresh.set(game.id, revision);
     const catalog = this.catalog;
     const current = catalog?.games.find(entry => entry.id === game.id);
-    if (!catalog || current?.kind !== 'project' || projectRevision(catalog, current) !== revision || current.downloaded) return;
+    if (!catalog || !current || !hasWebPackage(current) || packageRevision(catalog, current) !== revision || current.downloaded) return;
     current.downloaded = true;
     const cover = document.querySelector<HTMLButtonElement>(`[data-play-game="${CSS.escape(game.id)}"]`);
-    cover?.querySelector('.web-game-image')?.insertAdjacentHTML('beforeend', this.downloadedBadge(current));
+    cover?.querySelector('.web-game-image')?.insertAdjacentHTML('beforeend', this.downloadedBadge(current.id));
     cover?.setAttribute('aria-describedby', 'downloaded-' + game.id);
   }
 
-  render(info:McpInfo | null, error:string):string {
+  render(mcpConfig:string):string {
     const tabs = (['online', 'local'] as const).map(source => {
       const selected = this.source === source;
       return `<button type="button" id="game-source-${source}" role="tab" data-game-source="${source}" aria-controls="game-source-panel" aria-selected="${selected}" tabindex="${selected ? 0 : -1}" class="${selected ? 'primary' : ''}">${source === 'online' ? t('线上游戏') : t('本地游戏')}</button>`;
     }).join('');
     return `<div class="application-tabs" role="tablist" aria-label="${t('游戏来源')}">${tabs}</div>
-      <section class="game-source-panel" id="game-source-panel" role="tabpanel" aria-labelledby="game-source-${this.source}">${this.source === 'local' ? this.renderLocal(info, error) : this.renderOnline()}</section>`;
+      <section class="game-source-panel" id="game-source-panel" role="tabpanel" aria-labelledby="game-source-${this.source}">${this.source === 'local' ? this.renderLocal(mcpConfig) : this.renderOnline()}</section>`;
+  }
+
+  private gameCard(game:GameCard):string {
+    const id = escape(game.id), title = escape(game.title);
+    const local = game.source === 'local';
+    const suffix = local ? 'local' : 'game';
+    const detailsId = `unavailable-${suffix}-${id}`;
+    const description = game.details ? detailsId : game.downloaded ? 'downloaded-' + id : '';
+    const badge = game.downloaded ? this.downloadedBadge(game.id) : '';
+    const image = game.cover ? `<img loading="lazy" src="${escape(game.cover)}" alt="">` :
+      `<span class="web-game-missing-cover">${t('缺少封面')}</span>`;
+    return `<article class="web-game-card"><button type="button" class="web-game-cover" data-play-${suffix}="${id}" aria-label="${title}"${game.playable ? '' : ' disabled'}${description ? ` aria-describedby="${description}"` : ''}>
+      <span class="web-game-image">${image}${badge}</span><strong>${title}</strong></button>
+      ${game.details ? `<small class="web-game-unavailable" id="${detailsId}">${escape(game.details)}</small>` : ''}
+      ${desktop ? `<div class="web-game-actions"><button type="button" class="primary" data-deploy-${suffix}="${id}"
+        aria-label="${title} · ${t('部署到电视')}"${game.deployable ? '' : ` disabled aria-describedby="${detailsId}"`}>${t('部署到电视')}</button></div>` : ''}</article>`;
   }
 
   private renderOnline():string {
@@ -243,16 +267,11 @@ export class Games {
     const options = groups.map(group => `<option value="${escape(group.id)}"${group.id === this.group ? ' selected' : ''}>${escape(locale() === 'en' ? group.en : t(group.zh))}</option>`).join('');
     const listed = games.filter(game => !this.group || game.category === this.group);
     const card = (game:Game) => {
-      const id = escape(game.id);
-      const cover = game.kind === 'hosted' ? 'thumb.webp' : 'thumb.png';
-      const imagePath = encodeURIComponent(game.id) + '/' + cover;
-      const name = escape(gameName(game));
-      const downloaded = desktop && game.kind === 'project' && game.downloaded;
-      const deploy = desktop ? `<div class="web-game-actions"><button type="button" class="primary" data-deploy-game="${id}"
-        aria-label="${name} · ${t('部署到电视')}">${t('部署到电视')}</button></div>` : '';
-      return `<article class="web-game-card"><button type="button" class="web-game-cover" data-play-game="${id}" aria-label="${name}"${downloaded ? ` aria-describedby="downloaded-${id}"` : ''}>
-        <span class="web-game-image"><img loading="lazy" src="${escape(this.coverBase + 'web/' + imagePath)}" alt="">${downloaded ? this.downloadedBadge(game) : ''}</span>
-        <strong>${name}</strong></button>${deploy}</article>`;
+      const imagePath = encodeURIComponent(game.id) + (game.kind === 'hosted' ? '/thumb.webp' : '/thumb.png');
+      const playable = hasWebPackage(game);
+      return this.gameCard({id:game.id, title:gameName(game), cover:libraryWeb + imagePath, source:'online',
+        playable, deployable:true, downloaded:desktop && playable && game.downloaded,
+        details:playable ? '' : t('暂无可下载的游戏包')});
     };
     return `<div class="web-game-tools"><label>${t('游戏分类')} <select name="gameGroup"><option value="">${t('全部游戏')}</option>${options}</select></label><span>${t('游戏数量')} · ${listed.length}</span>${reload}</div>${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(card).join('')}</div>`;
   }
@@ -260,10 +279,16 @@ export class Games {
   setGroup(group:string):void { this.group = group; }
 
   deploy(id:string, opener:HTMLButtonElement):void {
+    if (!desktop || this.active) return;
+    if (this.source === 'local') {
+      const game = this.localGames.find(entry => entry.id === id);
+      if (game?.coverUrl && !game.metadataError) this.packaging.open(id, game.title, 'local', opener);
+      return;
+    }
     const catalog = this.catalog;
     const game = catalog?.games.find(entry => entry.id === id);
-    if (!desktop || !catalog || !game || this.active) return;
-    const revision = projectRevision(catalog, game);
+    if (!catalog || !game) return;
+    const revision = packageRevision(catalog, game);
     this.packaging.open(id, gameName(game), game.kind, opener, () => this.markDownloaded(game, revision));
   }
 
@@ -276,7 +301,8 @@ export class Games {
       <div class="game-status" role="status" aria-label="${t('游戏状态')}" tabindex="0">
         <p><span data-frame-status></span> <span data-socket-status></span></p>
       </div>
-    </div>`;
+    </div>
+    <div class="game-download-progress" data-game-download-progress hidden>${gameDownloadMeter()}</div>`;
     const frame = document.createElement('iframe');
     frame.title = title;
     frame.allow = 'gamepad; fullscreen; autoplay';
@@ -302,10 +328,9 @@ export class Games {
     return active;
   }
 
-  openLocal(id:string):void {
-    const game = this.localGames.find(entry => entry.id === id);
-    if (!desktop || !game || this.active || this.source !== 'local') return;
-    const active = this.createPlayer(id, game.title, t('正在加载游戏…'), t('正在启动无线手柄服务…'));
+  async openLocal(id:string, title = this.localGames.find(entry => entry.id === id)?.title):Promise<void> {
+    if (!desktop || !title || this.active || this.source !== 'local') return;
+    const active = this.createPlayer(id, title, t('正在加载游戏…'), t('正在启动无线手柄服务…'));
     this.socketWork = this.socketWork.then(async () => {
       if (this.active !== active) return;
       const mount = await invoke<string>('play_local_game', {id});
@@ -340,19 +365,25 @@ export class Games {
         this.status('[data-socket-status]', '');
       }
     });
+    await this.socketWork;
   }
 
   open(id:string):void {
     const game = this.catalog?.games.find(entry => entry.id === id);
-    if (!game || this.active) return;
-    const local = desktop && game.kind === 'project';
-    const loading = local && !game.downloaded ? t('正在准备本地游戏，首次使用需要下载…') : t('正在加载游戏…');
+    if (!game || this.active || !hasWebPackage(game)) return;
+    const loading = desktop && !game.downloaded ? t('正在准备本地游戏，首次使用需要下载…') : t('正在加载游戏…');
     const hint = game.controls ? game.controls[gameLanguage()] : desktop ? t('正在启动无线手柄服务…') : t('可使用键盘游玩。');
     const active = this.createPlayer(id, gameName(game), loading, hint);
     const frame = active.frame;
-    if (local) {
-      const revision = projectRevision(this.catalog!, game);
-      void invoke<string>('local_game_base', {gameId:id}).then(base => {
+    if (desktop) {
+      const revision = packageRevision(this.catalog!, game);
+      const transfer = this.player.querySelector<HTMLElement>('[data-game-download-progress]')!;
+      const onProgress = new Channel<MarketProgress>(event => {
+        if (this.active !== active) return;
+        updateGameDownloadMeter(transfer, event);
+        this.status('[data-frame-status]', event.stage === 'verifying' ? t('正在校验游戏文件…') : t('正在下载游戏资源…'));
+      });
+      void invoke<string>('local_game_base', {gameId:id, onProgress}).then(base => {
         const url = new URL(base);
         if (!localOrigins.has(url.origin) || !url.pathname.startsWith('/games/') || !url.pathname.endsWith('/')) {
           throw new Error(t('本地游戏资源暂不可用。'));
@@ -367,14 +398,17 @@ export class Games {
         if (this.active === active) {
           this.status('[data-frame-status]', message(error instanceof Error ? error.message : String(error)));
         }
+      }).finally(() => {
+        onProgress.onmessage = () => {};
+        transfer.hidden = true;
       });
     } else {
-      active.origin = new URL(gamesBase).origin;
-      frame.src = gameUrl(gamesBase, id);
+      active.origin = new URL(libraryWeb).origin;
+      frame.src = gameUrl(libraryWeb, id);
+      this.readyTimeout = window.setTimeout(() => {
+        this.status('[data-frame-status]', t('游戏加载较慢，请检查网络。'));
+      }, 25000);
     }
-    if (!local) this.readyTimeout = window.setTimeout(() => {
-      this.status('[data-frame-status]', t('游戏加载较慢，请检查网络。'));
-    }, 25000);
     if (desktop && game.kind !== 'hosted') {
       this.socketWork = this.socketWork.then(() => this.startControllers(active)).catch(() => {
         if (this.active === active) this.status('[data-socket-status]', t('无线手柄服务不可用，仍可使用键盘游玩。'));

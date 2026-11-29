@@ -5,22 +5,24 @@ import re
 from pathlib import PurePosixPath
 
 
-def launcher_projects(git, commit):
-    settings = git('show', commit + ':resource/launcher/puretv/settings.gradle').decode()
+def launcher_projects(git, commit, tv_apps):
+    settings = git('show', commit + ':' + tv_apps + '/launcher/puretv/settings.gradle').decode()
     assigned = re.findall(r"project\('(:[^']+)'\)\.projectDir\s*=\s*file\('([^']+)'\)", settings)
     assert {name for name, _ in assigned} | {':app'} == set(re.findall(r"include\s+'(:[^']+)'", settings))
     modules = []
     for name, relative in assigned:
-        path = posixpath.normpath('resource/launcher/puretv/' + relative)
+        path = posixpath.normpath(tv_apps + '/launcher/puretv/' + relative)
         slug = name.removeprefix(':')
-        assert re.fullmatch('[a-z0-9-]+', slug) and path in ('resource/apps/' + slug, 'joystick-games/' + slug)
+        assert re.fullmatch('[a-z0-9-]+', slug) and path in (tv_apps + '/apps/' + slug, 'joystick-games/' + slug, 'reference/joystick-games/' + slug)
         modules.append(path)
-    games = [path for path in modules if path.startswith('joystick-games/')]
+    games = [path for path in modules if path.startswith(('joystick-games/', 'reference/joystick-games/'))]
     shared = []
     if games:
-        shared = ['resource/game-kit/legacy-controller-native/integration.gradle',
-                  'resource/game-kit/legacy-controller-native/src/main/java',
-                  'resource/game-kit/android/src/main/java', 'tools/game_icons.py',
+        # Reproduce exports from both sides of the Game Kit directory move.
+        kit, = git('ls-tree', '--name-only', commit, '--', 'reference/game-kit', 'resource/game-kit').decode().splitlines()
+        shared = [kit + '/legacy-controller-native/integration.gradle',
+                  kit + '/legacy-controller-native/src/main/java',
+                  kit + '/android/src/main/java', 'tools/game_icons.py',
                   'tools/game-icon-sources.json', 'tools/game-icon-crops.json']
         sources = json.loads(git('show', commit + ':tools/game-icon-sources.json'))
         for game in games:

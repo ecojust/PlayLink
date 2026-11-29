@@ -91,9 +91,9 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - id: select
@@ -136,7 +136,7 @@ jobs:
           out=Path(os.environ['RUNNER_TEMP'])/'provenance';out.mkdir()
           (out/'requested-inputs.json').write_text(json.dumps({'qaSourceSha':os.environ['GITHUB_SHA'],'artifactSourceSha':os.environ['ARTIFACT_SOURCE'],'artifactExportCommit':os.environ['ARTIFACT_EXPORT'],'artifactRunId':os.environ['ARTIFACT_RUN'],'artifactId':os.environ['ARTIFACT_ID'],'artifactRunAttempt':os.environ['ARTIFACT_ATTEMPT'],'batch':os.environ['BATCH'],'games':os.environ['GAMES'],'confirmBackroadInstall':os.environ['CONFIRM_BACKROAD_INSTALL']=='true','supervisePonEmulator':os.environ['SUPERVISE_PON_EMULATOR']=='true','ponDisableVulkan':os.environ['PON_DISABLE_VULKAN']=='true','ponCaptureQemuStack':os.environ['PON_CAPTURE_QEMU_STACK']=='true','nativeAcceptanceAllowed':os.environ['PON_CAPTURE_QEMU_STACK']!='true'},indent=2)+'\n')
           PY
-          python3 joystick-games/tools/android-catalog.py select --batch "$BATCH" --games "$GAMES" | tee "$RUNNER_TEMP/provenance/selection.json"
+          python3 reference/joystick-games/tools/android-catalog.py select --batch "$BATCH" --games "$GAMES" | tee "$RUNNER_TEMP/provenance/selection.json"
       - uses: actions/checkout@v4
         if: inputs.artifact_export != ''
         with:
@@ -174,7 +174,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GAMES: ${{ steps.select.outputs.games }}
         run: >-
-          python3 joystick-games/tools/android-runtime-artifact.py
+          python3 reference/joystick-games/tools/android-runtime-artifact.py
           --run "$ARTIFACT_RUN" --attempt "$ARTIFACT_ATTEMPT" --source "$ARTIFACT_SOURCE"
           --artifact "$ARTIFACT_ID" --games "$GAMES" --metadata-only
           --output "$RUNNER_TEMP/provenance/actions-artifact"
@@ -205,9 +205,9 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/checkout@v4
@@ -221,7 +221,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          python3 joystick-games/tools/android-runtime-artifact.py
+          python3 reference/joystick-games/tools/android-runtime-artifact.py
           --run "$ARTIFACT_RUN" --attempt "$ARTIFACT_ATTEMPT" --source "$ARTIFACT_SOURCE"
           --artifact "$ARTIFACT_ID" --games "$GAME" --output "$RUNNER_TEMP/original-signed"
       - uses: actions/setup-java@v4
@@ -234,12 +234,12 @@ jobs:
       - name: Check generic input and read-only observation contracts
         run: |
           set -euo pipefail
-          python3 joystick-games/qa/android/test_runner.py 2>&1 | tee "$RUNNER_TEMP/qa-contracts.log"
-          python3 joystick-games/tools/android-tests.py 2>&1 | tee "$RUNNER_TEMP/artifact-contracts.log"
-          python3 joystick-games/tools/android-runtime-artifact-tests.py 2>&1 | tee "$RUNNER_TEMP/reuse-contracts.log"
-          python3 -B joystick-games/qa/android/test_environment_diagnostics.py 2>&1 | tee "$RUNNER_TEMP/environment-diagnostics-tests.log"
-          python3 -B joystick-games/qa/android/test_install_confirmation.py 2>&1 | tee "$RUNNER_TEMP/install-confirmation-tests.log"
-          python3 -B joystick-games/qa/android/test_emulator_supervisor.py 2>&1 | tee "$RUNNER_TEMP/emulator-supervisor-tests.log"
+          python3 reference/joystick-games/qa/android/test_runner.py 2>&1 | tee "$RUNNER_TEMP/qa-contracts.log"
+          python3 reference/joystick-games/tools/android-tests.py 2>&1 | tee "$RUNNER_TEMP/artifact-contracts.log"
+          python3 reference/joystick-games/tools/android-runtime-artifact-tests.py 2>&1 | tee "$RUNNER_TEMP/reuse-contracts.log"
+          python3 -B reference/joystick-games/qa/android/test_environment_diagnostics.py 2>&1 | tee "$RUNNER_TEMP/environment-diagnostics-tests.log"
+          python3 -B reference/joystick-games/qa/android/test_install_confirmation.py 2>&1 | tee "$RUNNER_TEMP/install-confirmation-tests.log"
+          python3 -B reference/joystick-games/qa/android/test_emulator_supervisor.py 2>&1 | tee "$RUNNER_TEMP/emulator-supervisor-tests.log"
       - name: Bind original signed packages to their frozen source and current QA checkout
         run: |
           set -euo pipefail
@@ -249,7 +249,7 @@ jobs:
           else
             origin_args=(--export-commit "$ARTIFACT_EXPORT" --artifact "$GITHUB_WORKSPACE/artifact")
           fi
-          python3 joystick-games/tools/android-runtime-inputs.py --games "$GAME" \
+          python3 reference/joystick-games/tools/android-runtime-inputs.py --games "$GAME" \
             --artifact-source "$ARTIFACT_SOURCE" --artifact-run-id "$ARTIFACT_RUN" "${origin_args[@]}" \
             --output "$RUNNER_TEMP/input" --build-tools "$ANDROID_HOME/build-tools/34.0.0" \
             2>&1 | tee "$RUNNER_TEMP/input-verification.log"
@@ -274,9 +274,9 @@ jobs:
           set -euo pipefail
           test -x /usr/bin/gdb
           command -v cc >/dev/null
-          python3 -B joystick-games/qa/android/test_qemu_stack_integration.py \
+          python3 -B reference/joystick-games/qa/android/test_qemu_stack_integration.py \
             2>&1 | tee "$RUNNER_TEMP/qemu-stack-integration-tests.log"
-          python3 -B joystick-games/qa/android/test_qemu_permission.py \
+          python3 -B reference/joystick-games/qa/android/test_qemu_permission.py \
             --output "$RUNNER_TEMP/qemu-permission-gate" \
             2>&1 | tee "$RUNNER_TEMP/qemu-permission-gate.log"
       - name: Enable disposable emulator acceleration
@@ -305,20 +305,20 @@ jobs:
           # Optional controlled Vulkan-off comparison; not an established crash cause or fix.
           emulator-options: -no-window -memory 2048 -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot${{ inputs.pon_disable_vulkan && ' -feature -Vulkan' || '' }}
           pre-emulator-launch-script: >-
-            python3 joystick-games/tools/android-emulator-supervisor.py prepare
+            python3 reference/joystick-games/tools/android-emulator-supervisor.py prepare
             --sdk "$ANDROID_HOME" --output "$RUNNER_TEMP/runtime/$GAME/emulator-launch-supervisor"
           script: >-
-            python3 joystick-games/tools/android-emulator-supervisor.py assert-ready
+            python3 reference/joystick-games/tools/android-emulator-supervisor.py assert-ready
             --output "$RUNNER_TEMP/runtime/$GAME/emulator-launch-supervisor" &&
-            python3 joystick-games/tools/android-environment-diagnostics.py
+            python3 reference/joystick-games/tools/android-environment-diagnostics.py
             --output "$RUNNER_TEMP/runtime/$GAME/environment-diagnostics" --
-            python3 joystick-games/tools/android-catalog.py runtime --game "$GAME"
+            python3 reference/joystick-games/tools/android-catalog.py runtime --game "$GAME"
             --input "$RUNNER_TEMP/input" --output "$RUNNER_TEMP/runtime" --adb "$ANDROID_HOME/platform-tools/adb"
             --confirm-backroad-install "$CONFIRM_BACKROAD_INSTALL"
       - name: Restore the exact disposable SDK launcher after optional supervision
         if: always() && inputs.supervise_pon_emulator
         run: >-
-          python3 joystick-games/tools/android-emulator-supervisor.py restore
+          python3 reference/joystick-games/tools/android-emulator-supervisor.py restore
           --output "$RUNNER_TEMP/runtime/$GAME/emulator-launch-supervisor"
       - name: Preserve both immutable source identities, every result and exact executed scripts
         if: always()
@@ -331,7 +331,7 @@ jobs:
           original_origin=scratch/'original-signed/artifact/actions-artifact-origin.json'
           if original_origin.is_file():shutil.copyfile(original_origin,out/'original-actions-artifact-origin.json')
           if inputs.is_dir():
-              spec=importlib.util.spec_from_file_location('runtime_inputs',Path('joystick-games/tools/android-runtime-inputs.py'))
+              spec=importlib.util.spec_from_file_location('runtime_inputs',Path('reference/joystick-games/tools/android-runtime-inputs.py'))
               verifier=importlib.util.module_from_spec(spec);spec.loader.exec_module(verifier)
               verifier.preserve_evidence(inputs,out/'verified-inputs')
           for name in ['qa-contracts.log','artifact-contracts.log','reuse-contracts.log','environment-diagnostics-tests.log','install-confirmation-tests.log','emulator-supervisor-tests.log','input-verification.log']:
@@ -340,11 +340,11 @@ jobs:
           if (scratch/'qemu-debugger-setup.log').is_file():shutil.copyfile(scratch/'qemu-debugger-setup.log',out/'qemu-debugger-setup.log')
           if (scratch/'qemu-stack-integration-tests.log').is_file():shutil.copyfile(scratch/'qemu-stack-integration-tests.log',out/'qemu-stack-integration-tests.log')
           if (scratch/'qemu-permission-gate').is_dir():shutil.copytree(scratch/'qemu-permission-gate',out/'qemu-permission-gate')
-          paths=list(Path('joystick-games/qa/android').rglob('*.py'))+list(Path('joystick-games/qa/android').rglob('*.java'))+list(Path('joystick-games/qa/android/fixtures').glob('*.json'))
-          paths+=list(Path('joystick-games/tools').glob('android-*.py'))
-          paths+=[Path('joystick-games/tools/artifact-draft-transfer.py'),Path('joystick-games/tools/asset-policy.py')]
-          paths+=list(Path('joystick-games/tools/fixtures/android-runtime-artifact').glob('*.json'))
-          paths += [Path('puretv-joystick/joystick_sdk.py'),Path('tools/resource_catalog.py'),Path('.github/workflows/joystick-catalog-android-runtime.yml'),Path('joystick-games/catalog-registry.json'),Path('joystick-games/tools/qa-plan.py'),Path('joystick-games')/os.environ['GAME']/'qa-plan.json']
+          paths=list(Path('reference/joystick-games/qa/android').rglob('*.py'))+list(Path('reference/joystick-games/qa/android').rglob('*.java'))+list(Path('reference/joystick-games/qa/android/fixtures').glob('*.json'))
+          paths+=list(Path('reference/joystick-games/tools').glob('android-*.py'))
+          paths+=[Path('reference/joystick-games/tools/artifact-draft-transfer.py'),Path('reference/joystick-games/tools/asset-policy.py')]
+          paths+=list(Path('reference/joystick-games/tools/fixtures/android-runtime-artifact').glob('*.json'))
+          paths += [Path('puretv-joystick/joystick_sdk.py'),Path('tools/resource_catalog.py'),Path('.github/workflows/joystick-catalog-android-runtime.yml'),Path('reference/joystick-games/catalog-registry.json'),Path('reference/joystick-games/tools/qa-plan.py'),Path('reference/joystick-games')/os.environ['GAME']/'qa-plan.json']
           files={}
           for path in paths:
               target=out/'executed-source'/path;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)
@@ -379,7 +379,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
+            reference/joystick-games
             puretv-joystick
             tools
       - uses: actions/download-artifact@v4
@@ -403,7 +403,7 @@ jobs:
           PY
       - name: Record whether declared execution and frozen source copies survived upload
         run: >-
-          python3 joystick-games/tools/android-runtime-copies.py --games "$GAMES"
+          python3 reference/joystick-games/tools/android-runtime-copies.py --games "$GAMES"
           --evidence "$RUNNER_TEMP/export/evidence" --output "$RUNNER_TEMP/export/archive-verification.json"
           --record-only
       - name: Export untouched failures and successes with both source identities

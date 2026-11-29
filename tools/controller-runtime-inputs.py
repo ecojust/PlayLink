@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 release=module('controller_release',ROOT/'tools/controller-release.py')
-fetch=module('gamekit_fetch',ROOT/'resource/game-kit/fetch-signed.py')
+fetch=module('gamekit_fetch',ROOT/'reference/game-kit/fetch-signed.py')
 def source_bindings(manifest,slug,receipt,observer):
     assert slug in release.ALL_SLUGS, 'Only registered controller games are accepted'
     kit_source=manifest['sourceSha'];legacy_source=manifest.get('legacySourceSha',kit_source)
@@ -95,7 +95,7 @@ def main():
             assert value==fingerprint if isinstance(value,str) else value=={'bytes':len(data),'sha256':fingerprint}
         game_dir=release.committed_game_dir(ROOT,artifact_source,slug)
         prefixes=[game_dir+'/src/main/assets/']
-        if slug in release.KIT_SLUGS:prefixes.append('resource/game-kit/web/')
+        if slug in release.KIT_SLUGS:prefixes.extend(('reference/game-kit/web/', 'resource/game-kit/web/'))
         paths=subprocess.check_output(['git','ls-tree','-r','--name-only',artifact_source,'--',*prefixes],cwd=ROOT,text=True).splitlines()
         expected={}
         for name in paths:

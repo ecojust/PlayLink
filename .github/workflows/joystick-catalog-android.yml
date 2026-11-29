@@ -41,9 +41,9 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - id: select
@@ -59,7 +59,7 @@ jobs:
           assert re.fullmatch('[a-f0-9]{40}',source)
           assert source==os.environ['GITHUB_SHA']==subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), 'Select the frozen source as the workflow ref'
           PY_SOURCE
-          python3 joystick-games/tools/android-catalog.py select --batch "$BATCH" --games "$GAMES" | tee "$RUNNER_TEMP/selection.json"
+          python3 reference/joystick-games/tools/android-catalog.py select --batch "$BATCH" --games "$GAMES" | tee "$RUNNER_TEMP/selection.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -83,9 +83,9 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - name: Install the gameplay artwork renderer
@@ -101,7 +101,7 @@ jobs:
         with:
           packages: platforms;android-35 build-tools;34.0.0
       - name: Verify the committed Web payload and Android boundary contracts
-        working-directory: joystick-games/${{ matrix.game }}
+        working-directory: reference/joystick-games/${{ matrix.game }}
         run: |
           set -euo pipefail
           npm ci --ignore-scripts --no-audit --no-fund
@@ -111,8 +111,8 @@ jobs:
           python3 ../qa/android/test_runner.py 2>&1 | tee "$RUNNER_TEMP/qa-contract-tests.log"
           python3 ../tools/android-tests.py 2>&1 | tee "$RUNNER_TEMP/android-contract-tests.log"
           python3 ../tools/android-url-tests.py --jdk "$JAVA_HOME" 2>&1 | tee "$RUNNER_TEMP/android-url-tests.log"
-          cp ../../resource/game-kit/build-strings-test.py "$RUNNER_TEMP/executed-string-resource-test.py"
-          python3 ../../resource/game-kit/build-strings-test.py --sdk "$ANDROID_HOME" | tee "$RUNNER_TEMP/string-resource-tests.json"
+          cp "$GITHUB_WORKSPACE/reference/game-kit/build-strings-test.py" "$RUNNER_TEMP/executed-string-resource-test.py"
+          python3 "$GITHUB_WORKSPACE/reference/game-kit/build-strings-test.py" --sdk "$ANDROID_HOME" | tee "$RUNNER_TEMP/string-resource-tests.json"
       - name: Restore the pinned QR encoder cache
         uses: actions/cache@v4
         with:
@@ -121,11 +121,11 @@ jobs:
       - name: Verify the Maven Central QR encoder
         run: |
           set -euo pipefail
-          cp joystick-games/tools/android-zxing.py "$RUNNER_TEMP/executed-zxing-download.py"
-          cp joystick-games/tools/android-zxing-tests.py "$RUNNER_TEMP/executed-zxing-tests.py"
-          python3 joystick-games/tools/android-zxing-tests.py 2>&1 | tee "$RUNNER_TEMP/zxing-tests.log"
+          cp reference/joystick-games/tools/android-zxing.py "$RUNNER_TEMP/executed-zxing-download.py"
+          cp reference/joystick-games/tools/android-zxing-tests.py "$RUNNER_TEMP/executed-zxing-tests.py"
+          python3 reference/joystick-games/tools/android-zxing-tests.py 2>&1 | tee "$RUNNER_TEMP/zxing-tests.log"
           cache_file="$HOME/.cache/puretv/zxing-core-3.5.3.jar"
-          verify=(python3 joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
+          verify=(python3 reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
           if [[ -f "$cache_file" ]] && "${verify[@]}" --archive "$cache_file" --receipt "$RUNNER_TEMP/zxing-cache.json"; then
             cp "$RUNNER_TEMP/zxing-cache.json" "$RUNNER_TEMP/zxing-download.json"
           else
@@ -137,11 +137,11 @@ jobs:
           GAME: ${{ matrix.game }}
         run: |
           set -euo pipefail
-          python3 joystick-games/tools/android-build.py --game "$GAME" \
+          python3 reference/joystick-games/tools/android-build.py --game "$GAME" \
             --output "$RUNNER_TEMP/unsigned/$GAME" --cache "$RUNNER_TEMP/dex-cache" \
             --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" --zxing "$RUNNER_TEMP/zxing.jar" \
             --require-committed 2>&1 | tee "$RUNNER_TEMP/build.log"
-          python3 joystick-games/qa/android/build-observer.py --game "$GAME" \
+          python3 reference/joystick-games/qa/android/build-observer.py --game "$GAME" \
             --output "$RUNNER_TEMP/unsigned/$GAME/observer" --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" \
             2>&1 | tee "$RUNNER_TEMP/observer-build.log"
       - uses: actions/upload-artifact@v4
@@ -187,9 +187,9 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -211,7 +211,7 @@ jobs:
           PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          python3 joystick-games/tools/android-release.py sign --games "$GAMES" \
+          python3 reference/joystick-games/tools/android-release.py sign --games "$GAMES" \
             --input "$RUNNER_TEMP/unsigned" --output "$RUNNER_TEMP/signed" \
             --build-tools "$ANDROID_HOME/build-tools/34.0.0" 2>&1 | tee "$RUNNER_TEMP/sign.log"
       - uses: actions/upload-artifact@v4
@@ -245,9 +245,9 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -263,7 +263,7 @@ jobs:
           path: ${{ runner.temp }}/signed
       - name: Independently verify signed inputs before installing
         run: >-
-          python3 joystick-games/tools/android-release.py verify --games "$GAMES"
+          python3 reference/joystick-games/tools/android-release.py verify --games "$GAMES"
           --input "$RUNNER_TEMP/signed" --build-tools "$ANDROID_HOME/build-tools/34.0.0"
       - name: Enable disposable emulator acceleration
         run: |
@@ -285,7 +285,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -memory 3072 -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: >-
-            python3 joystick-games/tools/android-catalog.py runtime --game '${{ matrix.game }}'
+            python3 reference/joystick-games/tools/android-catalog.py runtime --game '${{ matrix.game }}'
             --input "$RUNNER_TEMP/signed" --output "$RUNNER_TEMP/runtime" --adb "$ANDROID_HOME/platform-tools/adb"
       - name: Preserve exact executed QA scripts and emulator description
         if: always()
@@ -296,8 +296,8 @@ jobs:
           import hashlib,json,os,shutil,subprocess
           from pathlib import Path
           out=Path(os.environ['RUNNER_TEMP'])/'runtime'/os.environ['GAME'];out.mkdir(parents=True,exist_ok=True)
-          paths=list(Path('joystick-games/qa/android').rglob('*.py'))+list(Path('joystick-games/qa/android').rglob('*.java'))
-          paths += [Path('puretv-joystick/joystick_sdk.py'),Path('.github/workflows/joystick-catalog-android.yml'),Path('joystick-games/catalog-registry.json'),Path('joystick-games/tools/qa-plan.py'),Path('joystick-games')/os.environ['GAME']/'qa-plan.json']+list(Path('joystick-games/tools').glob('android-*.py'))
+          paths=list(Path('reference/joystick-games/qa/android').rglob('*.py'))+list(Path('reference/joystick-games/qa/android').rglob('*.java'))
+          paths += [Path('puretv-joystick/joystick_sdk.py'),Path('.github/workflows/joystick-catalog-android.yml'),Path('reference/joystick-games/catalog-registry.json'),Path('reference/joystick-games/tools/qa-plan.py'),Path('reference/joystick-games')/os.environ['GAME']/'qa-plan.json']+list(Path('reference/joystick-games/tools').glob('android-*.py'))
           files={}
           for path in paths:
               target=out/'executed-source'/path;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)
@@ -330,9 +330,9 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -355,7 +355,7 @@ jobs:
       - name: Reverify signed artifacts independently of runtime results
         if: needs.sign.result == 'success'
         run: >-
-          python3 joystick-games/tools/android-release.py verify --games "$GAMES"
+          python3 reference/joystick-games/tools/android-release.py verify --games "$GAMES"
           --input "$RUNNER_TEMP/export" --build-tools "$ANDROID_HOME/build-tools/34.0.0"
       - name: Record independent acceptance of every original runtime report
         env:
@@ -401,7 +401,7 @@ jobs:
           python3 - <<'PY'
           import hashlib,json,os,importlib.util,shutil
           from pathlib import Path
-          spec=importlib.util.spec_from_file_location('catalog_build','joystick-games/tools/android-build.py')
+          spec=importlib.util.spec_from_file_location('catalog_build','reference/joystick-games/tools/android-build.py')
           build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)
           out=Path(os.environ['RUNNER_TEMP'])/'export';out.mkdir(exist_ok=True)
           if os.environ['SIGN_RESULT']=='success':

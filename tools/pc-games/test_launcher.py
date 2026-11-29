@@ -41,7 +41,7 @@ class CatalogDownloadTests(unittest.TestCase):
     def test_source_archive_launches_verified_repository_apk_offline(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            apk = root / 'joystick-games' / 'demo' / 'demo.apk'
+            apk = root / 'reference/joystick-games' / 'demo' / 'demo.apk'
             apk.parent.mkdir(parents=True)
             apk.write_bytes(self.data)
             with (patch.object(launcher, '__file__', str(root / 'tools/pc-games/launcher.py')),
@@ -55,6 +55,19 @@ class CatalogDownloadTests(unittest.TestCase):
         self.assertEqual(paths[0], paths[1])
         with patch.object(launcher, 'urlopen', side_effect=AssertionError('offline')):
             self.assertEqual(self.fetch().read_bytes(), self.data)
+
+    def test_frozen_pre_move_catalog_seeds_the_same_cache(self):
+        repository = 'https://github.com/ecojust/pureTV/raw/'
+        artifact = 'joystick-games/kart-rush/kart-rush-0.1.3.apk'
+        old_url = repository + '91da348a470b2dc45a86662c3d972bebf0d23e70/' + artifact
+        current_url = repository + 'refs/heads/master/reference/' + artifact
+        self.game.update(id='kart-rush', url=old_url)
+        with patch.object(launcher, 'urlopen', return_value=io.BytesIO(self.data)) as download:
+            saved = self.fetch()
+            self.assertEqual(download.call_args.args[0].full_url, old_url)
+        self.game['url'] = current_url
+        with patch.object(launcher, 'urlopen', side_effect=AssertionError('offline')):
+            self.assertEqual(self.fetch(), saved)
 
     def test_invalid_download_never_enters_cache(self):
         for body in (self.data[:-1], b'X' * len(self.data), self.data + b'!'):

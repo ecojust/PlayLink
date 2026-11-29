@@ -1,0 +1,48 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "pureTV"
+include ':app'
+include ':shortvideo'
+project(':shortvideo').projectDir = file('../../apps/shortvideo')
+include ':webtv'
+project(':webtv').projectDir = file('../../apps/webtv')
+include ':hifini'
+project(':hifini').projectDir = file('../../apps/hifini')
+include ':cctv'
+project(':cctv').projectDir = file('../../apps/cctv')
+include ':bilibili'
+project(':bilibili').projectDir = file('../../apps/bilibili')
+include ':tank'
+project(':tank').projectDir = file('../../../reference/joystick-games/tank')
+include ':jackal'
+project(':jackal').projectDir = file('../../../reference/joystick-games/jackal')
+include ':jewel'
+project(':jewel').projectDir = file('../../../reference/joystick-games/jewel')
+include ':tetris'
+project(':tetris').projectDir = file('../../../reference/joystick-games/tetris')
+include ':super-mario'
+project(':super-mario').projectDir = file('../../../reference/joystick-games/super-mario')
+
+include ':used-car-racing'
+project(':used-car-racing').projectDir = file('../../../reference/joystick-games/used-car-racing')
+
+include ':alien-shooter'
+project(':alien-shooter').projectDir = file('../../../reference/joystick-games/alien-shooter')
+
+include ':putrtv-store'
+project(':putrtv-store').projectDir = file('../../apps/putrtv-store')
+
+include ':opera'
+project(':opera').projectDir = file('../../apps/opera')

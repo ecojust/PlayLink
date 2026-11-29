@@ -61,12 +61,12 @@ async function check(name, run, state = snapshot(), options = {}) {
   p.on('pageerror', e => errors.push(e.message));
   try {
     if (state) await mockBridge(p, state, options);
-    else await p.route('https://apps.b14f.com/game-library/web/catalog.json', route => route.fulfill({
-      json:gameLibrary, headers:{'Access-Control-Allow-Origin':'*'}
+    else await p.route(url + '/game-library/web/catalog.json', route => route.fulfill({
+      json:gameLibrary
     }));
     await p.route('https://apps.b14f.com/game-library/web/**/thumb.*', route => route.fulfill({status:204}));
     await p.goto(url);
-    await p.locator('.connection-strip').waitFor();
+    await p.locator(options.pendingLocalGame ? 'dialog.game-player[open]' : '.connection-strip').waitFor();
     if (state?.device) await p.getByText(state.device.model, { exact:true }).first().waitFor();
     await run(p);
     assert.deepEqual(errors, [], 'No uncaught JavaScript errors');
@@ -88,9 +88,16 @@ try {
     assert.equal(await act(p,'download-adb').isDisabled(), true);
     await nav(p,'apps'); assert.equal(await p.locator('input[data-select-package]').count(),0);
   }, null);
-  const gamesOrigin = 'https://ecojust.github.io';
+  await check('browser opens the TV apps repository from the install page', async p => {
+    await p.evaluate(() => {
+      window.open = url => { window.openedCatalog = url; return null; };
+    });
+    await nav(p, 'install');
+    await act(p, 'resource-catalog').click();
+    assert.equal(await p.evaluate(() => window.openedCatalog), 'https://github.com/ecojust/pureTV/tree/master/tv-apps');
+  }, null);
   const gamePage = 'http://127.0.0.1:48731/games/tetris/tv.html';
-  const browserGamePage = gamesOrigin + '/pureTV/games/tetris/tv.html';
+  const browserGamePage = 'https://apps.b14f.com/game-library/web/tetris/tv.html';
   // The message exchange crosses origins even offline. The staged game site has its own gameplay checks.
   const gameFrameHtml = `<!doctype html><html><body><script>
     window.received = [];
@@ -155,6 +162,165 @@ try {
     await nav(p, 'apps');
     assert.equal(await p.locator('iframe').count(), 0);
   }, withoutAdb());
+  await check('device and game MCP panels copy their own configurations to the clipboard', async p => {
+    await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin:url});
+    async function checkCopy(label, key, flag, session) {
+      const button = p.getByRole('button', {name:label});
+      const visible = await p.locator('.mcp-config:visible').innerText();
+      await button.click();
+      await p.getByText('已复制配置。', {exact:true}).waitFor();
+      const copied = await p.evaluate(() => navigator.clipboard.readText());
+      assert.equal(copied, visible);
+      assert.deepEqual(JSON.parse(copied), {mcpServers:{
+        [key]:{command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop', args:[flag, '/Users/test/' + session]}
+      }});
+    }
+    await p.getByRole('heading', {name:'设备 MCP'}).waitFor();
+    await checkCopy('复制设备 MCP 配置', 'puretv', '--mcp', 'mcp-session.json');
+    await nav(p, 'games');
+    await p.getByRole('tab', {name:'本地游戏'}).click();
+    await p.getByRole('button', {name:'游戏 MCP', exact:true}).click();
+    assert.equal(await p.getByText('已复制配置。', {exact:true}).count(), 0);
+    await checkCopy('复制游戏 MCP 配置', 'puretv-games', '--game-mcp', 'game-mcp-session.json');
+  }, withoutAdb());
+  for (const gameFails of [false, true]) {
+    const failed = gameFails ? 'game_mcp_info' : 'mcp_info';
+    await check('MCP loading and errors stay in the ' + (gameFails ? 'game' : 'device') + ' panel', async p => {
+      async function visitGame() {
+        await nav(p, 'games');
+        await p.getByRole('tab', {name:'本地游戏'}).click();
+        await p.getByRole('button', {name:'游戏 MCP', exact:true}).click();
+      }
+      if (gameFails) {
+        await p.getByRole('button', {name:'复制设备 MCP 配置'}).waitFor();
+        await visitGame();
+      } else {
+        await visitGame();
+        await p.getByRole('button', {name:'复制游戏 MCP 配置'}).waitFor();
+        await nav(p, 'connect');
+      }
+      await p.getByText(gameFails ? '正在读取游戏 MCP 配置…' : '正在读取设备 MCP 配置…').waitFor();
+      assert.equal(await p.locator('[data-copy-mcp]:visible').count(), 0);
+      await p.evaluate(() => window.__releaseMcpInfo());
+      await p.getByRole('alert').filter({hasText:failed + ' unavailable'}).waitFor();
+      assert.equal(await p.locator('.mcp-config:visible').count(), 0);
+    }, withoutAdb(), {holdMcpInfo:failed, failMcpInfo:failed});
+  }
+  const snakeFolder = new URL('../docs/examples/snake/', import.meta.url);
+  const localSnake = {id:'tetris', directory:'/games/Snake', ...JSON.parse(await readFile(new URL('game.json', snakeFolder), 'utf8')),
+    coverUrl:'data:image/png;base64,' + (await readFile(new URL('cover.png', snakeFolder))).toString('base64'), metadataError:null};
+  async function localGamesTab(p) {
+    await nav(p, 'games');
+    await p.getByRole('tab', {name:'本地游戏'}).click();
+  }
+  await check('local game registration displays the native validation error and lets the user repair the folder', async p => {
+    await localGamesTab(p);
+    const choose = p.getByRole('button', {name:'添加游戏文件夹'});
+    await choose.click();
+    await p.getByRole('alert').filter({hasText:'封面必须是可解码的 PNG 或 JPEG 图片。'}).waitFor();
+    assert.equal(await p.locator('[data-play-local]').count(), 0);
+    await p.evaluate(() => {window.__registrationError = null;});
+    await choose.click();
+    await p.locator('[data-play-local="tetris"]').waitFor();
+    assert.equal(await p.getByRole('alert').count(), 0);
+    const image = p.locator('.web-game-card .web-game-image img');
+    await image.evaluate(el => el.decode());
+    assert.equal(await image.getAttribute('src'), localSnake.coverUrl);
+    assert.equal(await p.locator('.web-game-card .web-game-cover strong').innerText(), localSnake.title);
+    assert.equal(await p.locator('[data-deploy-local="tetris"]').isEnabled(), true);
+    await p.getByRole('tab', {name:'线上游戏'}).click();
+    await p.locator('[data-deploy-game="tetris"]').waitFor();
+    assert.equal(await p.locator('[data-play-local], [data-deploy-local]').count(), 0);
+  }, withoutAdb(), {registrationError:'封面必须是可解码的 PNG 或 JPEG 图片。', chosenLocalGame:localSnake});
+  await check('an existing local game with invalid metadata keeps desktop play and explains the disabled TV action', async p => {
+    await localGamesTab(p);
+    const card = p.locator('.web-game-card');
+    assert.equal(await card.locator('[data-play-local]').isEnabled(), true);
+    assert.equal(await card.locator('[data-deploy-local]').isDisabled(), true);
+    assert.equal(await card.locator('.web-game-image img').count(), 0);
+    assert.match(await card.locator('.web-game-unavailable').innerText(), /重新添加此文件夹/);
+    assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
+  }, snapshot(), {localGames:[{...localSnake, cover:null, coverUrl:null, metadataError:'请补充 game.json 和封面，然后重新添加此文件夹。'}]});
+  await check('local game deployment asks for an authorized TV before packaging', async p => {
+    await localGamesTab(p);
+    await p.locator('[data-deploy-local]').click();
+    const dialog = p.locator('.game-apk-dialog[open]');
+    assert.match(await dialog.innerText(), /请先连接电视并完成 ADB 授权/);
+    assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
+    await dialog.getByRole('button', {name:'前往设备连接'}).click();
+    await p.locator('.connection-strip').waitFor();
+  }, withoutAdb(), {localGames:[localSnake]});
+  await check('local game deployment retries its local package and reports the TV install result', async p => {
+    await localGamesTab(p);
+    await p.locator('[data-deploy-local]').click();
+    const dialog = p.locator('.game-apk-dialog[open]');
+    await dialog.getByText(/部署未完成.*图片已更改/).waitFor();
+    assert.equal(await p.evaluate(() => window.__requests.filter(r => r.action === 'install').length), 0);
+    await p.evaluate(() => { window.__gameApkError = null; window.__holdNextOperation('install'); });
+    await dialog.locator('[data-apk-retry]').click();
+    await p.waitForFunction(() => window.__pendingOperations.some(op => op.action === 'install'));
+    await p.evaluate(() => window.__releaseOperation('install'));
+    const success = await result(p, 'success');
+    await success.getByRole('button', {name:'前往启动器'}).waitFor();
+    assert.equal(await success.locator('[data-deploy-step="complete"]').getAttribute('data-state'), 'done');
+    const build = {command:'build_local_game_apk', id:localSnake.id};
+    assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), [build, build]);
+    assert.deepEqual((await requests(p)).filter(r => r.action === 'install').map(r => r.paths), [['/cache/games/tetris-0.1.0.apk']]);
+  }, snapshot(), {localGames:[localSnake], gameApkError:'图片已更改'});
+  await check('local game installation retries a missing confirmation with the local packager', async p => {
+    await localGamesTab(p);
+    await p.evaluate(() => window.__holdNextOperation('install'));
+    await p.locator('[data-deploy-local]').click();
+    await p.waitForFunction(() => window.__pendingOperations.some(op => op.action === 'install'));
+    await p.evaluate(() => window.__releaseOperation('install', {response:{installResults:[]}}));
+    const incomplete = p.locator('dialog.operation-feedback[open]');
+    await incomplete.getByRole('button', {name:'重试'}).click();
+    await incomplete.getByRole('button', {name:'前往启动器'}).waitFor();
+    assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(entry => entry.command)), ['build_local_game_apk','build_local_game_apk']);
+  }, snapshot(), {localGames:[localSnake]});
+  for (const scenario of ['continue', 'change TV user', 'cancel']) {
+    await check('local game deployment after visiting Launchers waits for its background read: ' + scenario, async p => {
+      await nav(p, 'games');
+      await p.locator('[data-deploy-game="tetris"]').click();
+      const live = p.locator('dialog.operation-feedback[open]');
+      await live.getByRole('button', {name:'前往启动器'}).waitFor();
+      await p.evaluate(() => window.__holdNextOperation('getLayout'));
+      await live.getByRole('button', {name:'前往启动器'}).click();
+      await p.waitForFunction(() => window.__pendingOperations.some(item => item.action === 'getLayout'));
+      await localGamesTab(p);
+      await p.locator('[data-deploy-local]').click();
+      const deploy = p.locator('dialog.game-apk-dialog[open]');
+      assert.equal(await deploy.locator('[data-apk-status]').innerText(), '正在等待后台读取完成…');
+      assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(r => r.command)), ['build_web_game_apk']);
+      if (scenario === 'cancel') await deploy.locator('[data-apk-close]').click();
+      if (scenario === 'change TV user') {
+        const switched = snapshot(); switched.device.userId++; switched.revision += 10;
+        await p.evaluate(value => window.__emitMcp('mcp-operation', {running:false,tool:'get_state',snapshot:value}), switched);
+      }
+      await release(p, 'getLayout');
+      if (scenario === 'continue') {
+        await live.getByRole('button', {name:'前往启动器'}).waitFor();
+        assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(r => r.command)), ['build_web_game_apk','build_local_game_apk']);
+      } else {
+        if (scenario === 'change TV user') await deploy.getByText(/目标电视已变化/).waitFor();
+        else await p.waitForFunction(() => !document.querySelector('.busy-bar'));
+        assert.deepEqual(await p.evaluate(() => window.__gameApkRequests.map(r => r.command)), ['build_web_game_apk']);
+      }
+      assert.equal((await requests(p)).filter(r => r.action === 'install').length, scenario === 'continue' ? 2 : 1);
+    }, snapshot(), {localGames:[localSnake]});
+  }
+  await check('local game deployment waits for an automatic market catalog lookup', async p => {
+    await p.evaluate(() => window.__holdNextOperation('getMarketCatalog'));
+    await nav(p, 'market');
+    await p.waitForFunction(() => window.__pendingOperations.some(item => item.action === 'getMarketCatalog'));
+    await localGamesTab(p);
+    await p.locator('[data-deploy-local]').click();
+    await p.getByText('正在等待后台读取完成…').waitFor();
+    assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
+    await release(p, 'getMarketCatalog');
+    await p.locator('dialog.operation-feedback[open]').getByRole('button', {name:'前往启动器'}).waitFor();
+    assert.equal((await requests(p)).filter(r => r.action === 'install').length, 1);
+  }, snapshot(), {localGames:[localSnake]});
   await check('local games import a web folder, show MCP setup and launch with the controller socket', async p => {
     await nav(p, 'games');
     await p.getByRole('tab', {name:'线上游戏'}).press('ArrowRight');
@@ -162,8 +328,8 @@ try {
     const play = p.locator('[data-play-local="my-game"]');
     await play.waitFor();
     assert.equal(await p.locator('[data-deploy-game], [data-play-game]').count(), 0);
-    await p.getByRole('button', {name:'MCP · 游戏开发'}).click();
-    assert.match(await p.locator('#game-mcp-config').innerText(), /--mcp/);
+    await p.getByRole('button', {name:'游戏 MCP'}).click();
+    assert.match(await p.locator('#game-mcp-config').innerText(), /--game-mcp/);
     const url = 'http://127.0.0.1:48735/games/' + 'a'.repeat(32) + '/index.html';
     await p.route(url + '*', route => route.fulfill({contentType:'text/html', body:'<button>Play</button>'}));
     const dialog = p.locator('dialog.game-player[open]');
@@ -179,12 +345,24 @@ try {
     assert.equal(await play.evaluate(button => document.activeElement === button), true);
     assert.equal(await p.evaluate(() => window.__releasedGame), url);
     await nav(p, 'apps');
-    await p.evaluate(() => window.__emitMcp('play-local-game', {id:'my-game'}));
+    await p.evaluate(() => window.__requestLocalGame('my-game'));
     await p.frameLocator('dialog iframe').getByRole('button', {name:'Play'}).waitFor();
     await dialog.locator('[data-close-game]').click();
     await p.getByRole('tab', {name:'线上游戏'}).click();
     assert.equal(await p.locator('[data-play-local]').count(), 0);
   }, withoutAdb(), {gameControllerInfo:{webSocketUrl:'ws://127.0.0.1:49201/test'}});
+  for (const notifyDuringGameListen of [false, true]) {
+    await check('local games open a pending cold-start request once ' + (notifyDuringGameListen ? 'with a simultaneous notification' : 'without a notification'), async p => {
+      await p.locator('dialog.game-player[open] iframe[src^="http://127.0.0.1:48735/"]').waitFor();
+      await p.waitForFunction(reads => window.__localGameReads >= reads && window.__localGameFinishes.length > 0,
+        notifyDuringGameListen ? 2 : 1);
+      assert.deepEqual(await p.evaluate(() => window.__localGameFinishes), ['snake']);
+      assert.equal(await p.evaluate(() => window.__gameCommands.filter(op => op.command === 'start_game_controllers').length), 1);
+    }, withoutAdb(), {
+      pendingLocalGame:{id:'snake', title:'Snake', directory:'/games/snake'}, notifyDuringGameListen,
+      gameControllerInfo:{webSocketUrl:'ws://127.0.0.1:49201/test'}
+    });
+  }
   await check('game library retries a failed catalog and displays the entries returned by the server', async p => {
     await p.evaluate(() => window.__holdNextOperation('game_library_catalog'));
     await nav(p, 'games');
@@ -214,7 +392,13 @@ try {
     await card.waitFor({state:'detached'});
     assert.match(await p.locator('.web-game-tools').innerText(), /游戏数量 · 0/);
   }, withoutAdb());
-  await check('game cards open on click, show a successful download on the cover and retain the badge after refresh', async p => {
+  function emitGameProgress(p, stage, downloaded, total, requestIndex=0) {
+    return p.evaluate(({stage, downloaded, total, requestIndex}) => {
+      const request = window.__pendingOperations.filter(op => op.action === 'local_game_base')[requestIndex];
+      request.progress({stage, downloaded, total});
+    }, {stage, downloaded, total, requestIndex});
+  }
+  await check('game cards show download progress, recover after failure and reuse the downloaded package', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');
     const play = p.locator('[data-play-game="tetris"]');
@@ -225,14 +409,33 @@ try {
     await p.evaluate(() => window.__holdNextOperation('local_game_base'));
     await play.click();
     await p.waitForFunction(() => window.__pendingOperations.some(op => op.action === 'local_game_base'));
+    const progress = dialog.locator('[data-game-download-progress]');
+    const meter = progress.locator('progress');
+    const mib = 1024 * 1024;
+    for (const received of [mib, 3 * mib]) {
+      await emitGameProgress(p, 'downloading', received, 4 * mib);
+      await progress.waitFor();
+      assert.deepEqual(await meter.evaluate(el => [el.value, el.max]), [received, 4 * mib]);
+      assert.match(await progress.innerText(), new RegExp((received / (4 * mib) * 100) + '%'));
+      assert.match(await progress.innerText(), /MiB/);
+    }
     assert.equal(await badge.count(), 0);
     await release(p, 'local_game_base', {error:'测试网络中断'});
     await dialog.getByText('测试网络中断', {exact:false}).waitFor();
+    assert.ok(await progress.isHidden());
+    assert.equal(await dialog.locator('iframe').getAttribute('src'), null);
     await dialog.locator('[data-close-game]').click();
     assert.equal(await badge.count(), 0);
 
+    await p.evaluate(() => window.__holdNextOperation('local_game_base'));
     await play.press('Enter');
+    await p.waitForFunction(() => window.__pendingOperations.length === 1);
+    await emitGameProgress(p, 'downloading', 4 * mib, 4 * mib);
+    await progress.waitFor();
+    assert.match(await progress.innerText(), /100%/);
+    await release(p, 'local_game_base');
     await dialog.locator('iframe[src]').waitFor();
+    assert.ok(await progress.isHidden());
     await dialog.locator('[data-close-game]').click();
     assert.equal(await badge.innerText(), '已下载');
     assert.equal(await p.locator('[data-downloaded-game]').count(), 1);
@@ -247,12 +450,40 @@ try {
     assert.equal(await badge.innerText(), '已下载');
     await play.scrollIntoViewIfNeeded();
     const refreshed = await badge.boundingBox();
+    await p.evaluate(() => window.__holdNextOperation('local_game_base'));
     await p.mouse.click(refreshed.x + refreshed.width / 2, refreshed.y + refreshed.height / 2);
+    await p.waitForFunction(() => window.__pendingOperations.length === 1);
+    await emitGameProgress(p, 'verifying', 0, 4 * mib);
+    assert.ok(await progress.isHidden());
+    assert.match(await dialog.locator('[data-frame-status]').innerText(), /校验/);
+    await release(p, 'local_game_base');
     await dialog.locator('iframe[src]').waitFor();
     assert.equal(await dialog.locator('iframe').getAttribute('src'), gamePage + '?lang=zh');
     assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests.filter(r => r.command !== 'game_library_catalog')),
       Array.from({length:3}, () => ({command:'local_game_base', gameId:'tetris'})));
     assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
+  }, withoutAdb());
+  await check('game download progress from a closed player cannot overwrite a new session', async p => {
+    const dialog = p.locator('dialog.game-player[open]');
+    const meter = dialog.locator('[data-game-download-progress] progress');
+    await nav(p, 'games');
+    for (const [index, id] of ['tetris', 'jewel'].entries()) {
+      await p.evaluate(() => window.__holdNextOperation('local_game_base'));
+      await p.locator(`[data-play-game="${id}"]`).click();
+      await p.waitForFunction(n => window.__pendingOperations.length === n, index + 1);
+      await emitGameProgress(p, 'downloading', 10, 50, index);
+      assert.equal(await meter.evaluate(el => el.value), 10);
+      if (id === 'tetris') await dialog.locator('[data-close-game]').click();
+    }
+    await emitGameProgress(p, 'downloading', 40, 50, 0);
+    await release(p, 'local_game_base', {error:'前一款游戏的连接已断开'});
+    assert.equal(await meter.evaluate(el => el.value), 10);
+    assert.doesNotMatch(await dialog.innerText(), /前一款游戏的连接已断开/);
+    assert.equal(await dialog.locator('iframe').getAttribute('src'), null);
+    await emitGameProgress(p, 'downloading', 25, 50);
+    assert.equal(await meter.evaluate(el => el.value), 25);
+    await release(p, 'local_game_base', {error:'游戏连接中断'});
+    await dialog.locator('[data-frame-status]').getByText(/游戏连接中断/).waitFor();
   }, withoutAdb());
   await check('games show the actual controller port when discovery is unavailable', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
@@ -270,60 +501,80 @@ try {
     await dialog.getByRole('status').getByText(/无线手柄服务不可用，仍可使用键盘游玩/).waitFor();
     assert.equal(await dialog.locator('iframe').isVisible(), true);
   }, withoutAdb(), {gameControllerError:'TCP 63485: bind failed'});
-  await check('games retain the Pages player and wireless controller for both online-only Android titles', async p => {
-    const ids = gameLibrary.games.filter(game => game.kind === 'online').map(game => game.id);
+  await check('games with online Android APKs download the web package and play locally with wireless controllers', async p => {
+    const ids = ['cf-transport-ship', 'kart-rush'];
     await nav(p, 'games');
-    assert.deepEqual([...ids].sort(), ['cf-transport-ship','kart-rush']);
     for (const id of ids) {
       const card = p.locator(`[data-play-game="${id}"]`);
       assert.equal(await card.locator('img').getAttribute('src'), `https://apps.b14f.com/game-library/web/${id}/thumb.png`);
       assert.equal(await card.locator('[data-downloaded-game]').count(), 0);
-      const source = gamesOrigin + '/pureTV/games/' + id + '/tv.html';
-      await p.route(source+'*', route=>route.fulfill({contentType:'text/html',body:gameFrameHtml}));
+      const source = `http://127.0.0.1:48731/games/${id}/tv.html`;
+      await p.route(source + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
       await card.click();
       const player = p.locator('dialog.game-player[open]');
-      assert.equal(await player.locator('iframe').getAttribute('src'),source+'?lang=zh');
-      const frame = p.frame({url:u=>u.href.startsWith(source)}) || await p.waitForEvent('framenavigated',{predicate:f=>f.url().startsWith(source)});
-      await frame.waitForFunction(()=>window.received?.some(state=>state.revision===0));
+      await player.locator('iframe[src]').waitFor();
+      assert.equal(await player.locator('iframe').getAttribute('src'), source + '?lang=zh');
+      const frame = p.frame({url:u => u.href.startsWith(source)}) || await p.waitForEvent('framenavigated', {predicate:f => f.url().startsWith(source)});
+      await frame.waitForFunction(() => window.received?.some(state => state.revision === 0));
       await player.locator('[data-close-game]').click();
+      assert.equal(await card.locator('[data-downloaded-game]').innerText(), '已下载');
     }
-    await p.waitForFunction(()=>window.__gameCommands.filter(item=>item.command==='stop_game_controllers').length===2);
+    await p.waitForFunction(() => window.__gameCommands.filter(item => item.command === 'stop_game_controllers').length === 2);
+    assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests.filter(r => r.command === 'local_game_base')),
+      ids.map(gameId => ({command:'local_game_base', gameId})));
   }, withoutAdb());
-  await check('games hosted by the author open from their category with Chinese controls and return to the selected card', async p => {
-    const hosted = gameLibrary.games.filter(game => game.kind === 'hosted');
-    const categories = {
-      bandit: 'action', 'fish-loop': 'puzzle', 'noir-extreme': 'action',
-      'struggle-bus': 'flight', vespertine: 'action', 'daejeon-campus': 'action',
-    };
+  const hosted = JSON.parse(await readFile(new URL('../../tools/pc-games/hosted-games.json', import.meta.url), 'utf8'));
+  const legacyCatalog = {...gameLibrary, games:[...gameLibrary.games,
+    ...hosted.map(({id, zh, en, category, controls}) => ({id, zh, en, category, controls, kind:'hosted', files:[]}))]};
+  await check('game covers without a published web entry are disabled and keep the TV action', async p => {
+    // Include an old cached Android-only listing as well as a hosted title.
+    const ids = ['kart-rush', 'bandit'];
+    await p.evaluate(ids => {
+      for (const game of window.__gameCatalog.games.filter(game => ids.includes(game.id))) {
+        game.files = game.files.filter(file => file.path.includes('/thumb.'));
+      }
+    }, ids);
     await nav(p, 'games');
-    assert.equal(await p.locator('html').getAttribute('lang'), 'zh-CN');
-    const group = p.getByRole('combobox', {name:'游戏分类'});
-    for (const [id, category] of Object.entries(categories)) {
-      const game = hosted.find(item => item.id === id);
-      assert.ok(game, id);
-      const target = `${gamesOrigin}/pureTV/games/${id}/tv.html?lang=zh`;
-      await p.route(target, route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
-      await group.selectOption(category);
-      const card = p.getByRole('button', {name:game.zh, exact:true});
-      assert.equal(await card.getAttribute('data-play-game'), id);
-      await card.click();
-      const dialog = p.locator('dialog.game-player[open]');
-      await dialog.getByRole('heading', {name:game.zh, exact:true}).waitFor();
-      const frame = dialog.locator('iframe');
-      assert.equal(await frame.getAttribute('title'), game.zh);
-      assert.equal(await frame.getAttribute('src'), target);
-      await p.waitForFunction(() => window.__windowFullscreen && !document.querySelector('[data-frame-status]').textContent);
-      assert.equal(await dialog.getByRole('status').count(), 1);
-      assert.equal(await dialog.locator('[data-socket-status]').innerText(), game.controls.zh);
-      await dialog.locator('[data-close-game]').click();
-      await p.waitForFunction(() => !window.__windowFullscreen);
-      assert.equal(await group.inputValue(), category);
-      assert.equal(await card.evaluate(button => document.activeElement === button), true, id);
+    for (const id of ids) {
+      const cover = p.locator(`[data-play-game="${id}"]`);
+      await cover.waitFor();
+      assert.ok(await cover.isDisabled());
+      assert.match(await cover.locator('..').innerText(), /暂无可下载的游戏包/);
+      assert.ok(await p.locator(`[data-deploy-game="${id}"]`).isEnabled());
     }
-    const commands = await p.evaluate(() => window.__gameCommands.map(item => item.command));
-    assert.ok(!commands.includes('start_game_controllers'));
-    assert.deepEqual(await requests(p), [], 'Hosted games do not send device operations');
-  }, withoutAdb());
+    assert.equal(await p.locator('dialog.game-player[open]').count(), 0);
+    assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests), [{command:'game_library_catalog'}]);
+  }, withoutAdb(), {gameCatalog:legacyCatalog});
+  await check('hosted games with a published web entry use the local player and retain their controls', async p => {
+    const game = hosted.find(game => game.id === 'bandit');
+    await p.evaluate(id => {
+      const catalog = window.__gameCatalog;
+      const target = catalog.games.find(game => game.id === id);
+      const source = catalog.games.find(game => game.id === 'tetris');
+      target.files = source.files.map(file => ({...file, path:file.path.replace('/tetris/', '/' + id + '/')}));
+    }, game.id);
+    const target = `http://127.0.0.1:48731/games/${game.id}/tv.html?lang=zh`;
+    await p.route(target, route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
+    await nav(p, 'games');
+    const group = p.getByRole('combobox', {name:'游戏分类'});
+    await group.selectOption(game.category);
+    const card = p.getByRole('button', {name:game.zh, exact:true});
+    await card.click();
+    const dialog = p.locator('dialog.game-player[open]');
+    await dialog.locator('iframe[src]').waitFor();
+    assert.equal(await dialog.locator('iframe').getAttribute('src'), target);
+    await p.waitForFunction(() => window.__windowFullscreen && !document.querySelector('[data-frame-status]').textContent);
+    assert.equal(await dialog.locator('[data-socket-status]').innerText(), game.controls.zh);
+    await dialog.locator('[data-close-game]').click();
+    await p.waitForFunction(() => !window.__windowFullscreen);
+    assert.equal(await group.inputValue(), game.category);
+    assert.equal(await card.evaluate(button => document.activeElement === button), true);
+    assert.equal(await card.locator('[data-downloaded-game]').innerText(), '已下载');
+    assert.deepEqual(await p.evaluate(() => window.__gameCommands), []);
+    assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests), [
+      {command:'game_library_catalog'}, {command:'local_game_base', gameId:game.id}
+    ]);
+  }, withoutAdb(), {gameCatalog:legacyCatalog});
   await check('game deployment can retry failed APK preparation and install the requested title', async p => {
     await nav(p, 'games');
     await p.locator('[data-deploy-game="tetris"]').click();
@@ -338,7 +589,7 @@ try {
       Array.from({length:2}, () => ({command:'build_web_game_apk', id:'tetris'})));
     assert.deepEqual((await requests(p)).filter(r => r.action === 'install').map(r => r.paths), [['/cache/games/tetris-0.1.0.apk']]);
   }, snapshot(), {gameApkError:'下载失败'});
-  await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation);
+  await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation, snapshot(), {gameCatalog:legacyCatalog});
   await checkGameDeployment(check, snapshot, withoutAdb);
   await check('games open fullscreen in the same browser tab and exit from the game', async p => {
     await p.route(browserGamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
@@ -1183,8 +1434,8 @@ try {
     await p.locator('[data-close-json]').click();await p.locator('[data-u-node="user-0"]').click();await p.locator('[data-u-field="action"]').selectOption('com.example.extra');
     assert.equal(await p.locator('[data-u-field="name"]').inputValue(),'Extra TV');assert.equal(await p.locator('[data-u-field="text"]').inputValue(),'Extra TV');assert.equal(await p.locator('[data-u-field="color"]').inputValue(),'#ffffff');
   },addState,{layoutSupported:true,layout:unifiedLayout,layoutApps:[...unifiedApps,{packageName:'com.example.extra',label:'Extra TV'}]});
-  const modernLayout=JSON.parse(await readFile(new URL('../../resource/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
-  const mossTemplate=JSON.parse(await readFile(new URL('../../resource/launcher/moss/app/src/main/assets/layout.json',import.meta.url),'utf8'));
+  const modernLayout=JSON.parse(await readFile(new URL('../../tv-apps/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
+  const mossTemplate=JSON.parse(await readFile(new URL('../../tv-apps/launcher/moss/app/src/main/assets/layout.json',import.meta.url),'utf8'));
   const cctvApp={packageName:'com.ecojust.cctvlive',label:'CCTV Live',installed:true,enabled:true,system:false,protectedReason:null};
   const mossState=structuredClone(unifiedState);
   mossState.defaultHome='com.ecojust.mosstv/.MainActivity';
@@ -1636,7 +1887,7 @@ try {
     await shot(p,'layout-v5-properties-036');
     await p.locator('[data-u-act="apply"]').click();await p.locator('#confirm-operation').click();await p.waitForFunction(()=>window.__launcherRequests.some(r=>r.action==='applyLayout'));const applied=await p.evaluate(()=>window.__launcherRequests.find(r=>r.action==='applyLayout'));assert.equal(applied.layout.version,5);
   },unifiedState,{layoutSupported:true,layout:modernLayout,layoutApps:unifiedApps});
-  const novaLayout=JSON.parse(await readFile(new URL('../../resource/launcher/nova/layout.example.json',import.meta.url),'utf8'));
+  const novaLayout=JSON.parse(await readFile(new URL('../../tv-apps/launcher/nova/layout.example.json',import.meta.url),'utf8'));
   const novaComponent='com.ecojust.novatv/.MainActivity';
   const novaState=structuredClone(unifiedState);novaState.defaultHome=novaComponent;
   novaState.launchers.forEach(l=>l.isDefault=false);
@@ -1688,8 +1939,8 @@ try {
     assert.deepEqual(applied.layout.home.background,novaLayout.home.background);assert.deepEqual(applied.layout.apps.background,novaLayout.apps.background);
   },novaState,{layoutSupported:true,layout:novaLayout,layoutApps:novaApps});
   for(const name of ['aster','sol','moss','forma','mono','drift','circuit','pixel']){
-    const layout=JSON.parse(await readFile(new URL(`../../resource/launcher/${name}/layout.example.json`,import.meta.url),'utf8'));
-    const template=JSON.parse(await readFile(new URL(`../../resource/launcher/${name}/app/src/main/assets/layout.json`,import.meta.url),'utf8'));
+    const layout=JSON.parse(await readFile(new URL(`../../tv-apps/launcher/${name}/layout.example.json`,import.meta.url),'utf8'));
+    const template=JSON.parse(await readFile(new URL(`../../tv-apps/launcher/${name}/app/src/main/assets/layout.json`,import.meta.url),'utf8'));
     for(const section of ['home','apps'])for(const field of ['system','background','navigation'])assert.deepEqual(layout[section][field],template[section][field],`${name} example preserves shipped ${section}.${field}`);
     const packageName=`com.ecojust.${name}tv`,component=`${packageName}/.MainActivity`,state=snapshot();
     state.defaultHome=component;state.launchers.forEach(launcher=>launcher.isDefault=false);
@@ -1841,7 +2092,7 @@ try {
     assert.equal(await pending('/tmp/legacy.apk').locator('img.launcher-card-background').getAttribute('src'),updatedHomeCover);
     assert.deepEqual(await requests(p),[],'Import previews do not modify any television layout');
   },snapshot(),{launcherApks:[{path:'/tmp/with-image.apk',homeBackgroundColor:'#223344',homeBackground:homeCover,cover:updatedHomeCover},{path:'/tmp/color-only.apk',homeBackgroundColor:'#334455',cover:updatedHomeCover},{path:'/tmp/legacy.apk',cover:updatedHomeCover}]});
-  const protocolExample=JSON.parse(await readFile(new URL('../../resource/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
+  const protocolExample=JSON.parse(await readFile(new URL('../../tv-apps/launcher/puretv/layout.example.json',import.meta.url),'utf8'));
   await check('documented v5 file and Home/Apps previews use identical configuration',async p=>{
     await nav(p,'launchers');await settled(p);await act(p,'open-layout').click();await p.locator('[data-unified-editor]').waitFor();await shot(p,'layout-v5-home');await p.locator('[data-u-page="apps"]').click();await shot(p,'layout-v5-apps');await p.locator('[data-u-act="json"]').click();assert.deepEqual(JSON.parse(await p.locator('.layout-json-viewer pre').innerText()),protocolExample);
   },unifiedState,{layoutSupported:true,layout:protocolExample,layoutApps:unifiedApps});
@@ -1885,8 +2136,8 @@ try {
   const topVersions=['0.10.0','0.9.0','0.8.0','0.7.0','0.6.0'].map(versionedItem);
   const versionSelect=(p,item)=>marketCard(p,item).locator('select[data-market-version]');
   const mockVersionCovers=p=>p.route('https://apps.b14f.com/**',route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=','base64')}));
-  const allowedCovers=['https://apps.b14f.com/media/hifini/thumb.png','https://apps.b14f.com/game/prism-relay/thumb.png','https://apps.b14f.com/launcher/nova/thumb.png'];
-  const rejectedCovers=['https://apps.b14f.com.evil.example/media/thumb.png','http://apps.b14f.com/media/thumb.png','https://user:secret@apps.b14f.com/media/thumb.png','https://apps.b14f.com:8443/media/thumb.png','https://apps.b14f.com/client/thumb.png','https://apps.b14f.com/media/../../client/thumb.png','https://apps.b14f.com/media/x%2f..%2fclient/thumb.png','https://gitee.com/juzisang331/pure-tv-store/raw/main/media/thumb.png'];
+  const allowedCovers=['https://apps.b14f.com/media/hifini/thumb.png','https://apps.b14f.com/launcher/nova/thumb.png'];
+  const rejectedCovers=['https://apps.b14f.com/game/prism-relay/thumb.png','https://apps.b14f.com.evil.example/media/thumb.png','http://apps.b14f.com/media/thumb.png','https://user:secret@apps.b14f.com/media/thumb.png','https://apps.b14f.com:8443/media/thumb.png','https://apps.b14f.com/client/thumb.png','https://apps.b14f.com/media/../../client/thumb.png','https://apps.b14f.com/media/x%2f..%2fclient/thumb.png','https://gitee.com/juzisang331/pure-tv-store/raw/main/media/thumb.png'];
   const coverItems=[...allowedCovers,...rejectedCovers].map((coverUrl,index)=>({...store.items[0],id:`media/cover-${index}/cover.apk`,name:`Cover ${index}`,fileName:'cover.apk',coverUrl}));
   await check('market server covers load only from the exact HTTPS host and application directories',async p=>{
     const remote=[];
@@ -1898,9 +2149,8 @@ try {
     assert.equal(await p.locator('.app-footer').innerText(),'apps.b14f.com');
   },withoutAdb(),{marketCatalog:{...store,items:coverItems}});
   const categorizedMedia={...store.items[0],id:'media/hifini/hifini-0.1.3.apk',name:'游戏影评 TV',folderUrl:store.items[0].folderUrl};
-  const categorizedGame=version=>({...store.items[1],id:`game/prism-relay/prism-relay-${version}.apk`,name:'镜光接力',provider:'演示游戏工作室',version,fileName:`prism-relay-${version}.apk`,folderUrl:store.items[1].folderUrl.replace('/media/webtv','/game/prism-relay')});
-  const latestGame=categorizedGame('0.2.1'),olderGame=categorizedGame('0.2.0');
-  const categorizedStore={...store,items:[categorizedMedia,store.items[1],olderGame,latestGame,store.items[2]]};
+  const legacyGame=(folder,version)=>({...store.items[1],id:`${folder}/prism-relay/prism-relay-${version}.apk`,name:'镜光接力',version,fileName:`prism-relay-${version}.apk`});
+  const categorizedStore={...store,items:[categorizedMedia,store.items[1],legacyGame('game','0.2.1'),legacyGame('apps/game','0.2.0'),legacyGame('apps/hosted-games','0.1.0'),legacyGame('media/hosted-games','0.1.0'),store.items[2]]};
   await check('games show the website list directly with only play and deploy on each card', async p => {
     await nav(p, 'games');
     await p.locator('[data-play-game]').first().waitFor();
@@ -1918,61 +2168,33 @@ try {
     const ids = await p.locator('[data-play-game]').evaluateAll(buttons => buttons.map(button => button.dataset.playGame));
     assert.deepEqual(ids, gameLibrary.games.filter(game => game.category === 'puzzle').map(game => game.id));
   }, withoutAdb());
-  await check('market media and game tabs isolate search and grouped counts while preserving versions and the app download queue',async p=>{
+  await check('TV application market keeps media and launchers when a stale catalog still lists games',async p=>{
     await openMarket(p);
-    assert.deepEqual(await p.locator('[data-market-category]').evaluateAll(tabs=>tabs.map(tab=>tab.dataset.marketCategory)),['launcher','media','game']);
-    assert.deepEqual(await p.locator('[data-market-category] span').allTextContents(),['1','2','1'],'Counts represent applications, not the number of APK versions');
+    assert.deepEqual(await p.locator('[data-market-category]').evaluateAll(tabs=>tabs.map(tab=>tab.dataset.marketCategory)),['launcher','media']);
+    assert.deepEqual(await p.locator('[data-market-category] span').allTextContents(),['1','2']);
     assert.equal(await p.locator('[data-market-category="media"]').getAttribute('aria-selected'),'true');
-    assert.equal(await marketCard(p,categorizedMedia).count(),1,'A media path stays in Media even when its display name contains 游戏');
-    assert.equal(await marketCard(p,store.items[1]).count(),1,'Other media folders remain available in Media');
-    assert.equal(await marketCard(p,latestGame).count(),0);
-    assert.equal(await marketCard(p,categorizedMedia).locator('.market-category').innerText(),'影音');
+    assert.equal(await marketCard(p,categorizedMedia).count(),1,'The media title may contain 游戏');
     assert.equal(await marketAuthor(p,categorizedMedia).innerText(),categorizedMedia.provider);
-    assert.equal(await marketAuthor(p,store.items[1]).innerText(),'未提供','Old catalogs without provider do not invent an author');
-    await shot(p,'market-media-tab-zh');
+    assert.equal(await marketAuthor(p,store.items[1]).innerText(),'未提供');
     await p.locator('[name="marketSearch"]').fill('镜光接力');
-    assert.equal(await p.locator('.market-card').count(),0,'Media search cannot expose game cards');
+    assert.equal(await p.locator('.market-card').count(),0);
     assert.match(await p.locator('#market-count').innerText(),/0\s*\/\s*2/);
-    await p.locator('[data-market-category="game"]').click();
-    assert.equal(await p.locator('[name="marketSearch"]').inputValue(),'');
-    assert.equal(await p.locator('[data-market-category="game"]').getAttribute('aria-selected'),'true');
-    assert.equal(await p.locator('.market-card').count(),1);
-    assert.equal(await marketCard(p,latestGame).locator('.market-category').innerText(),'游戏');
-    assert.equal(await marketAuthor(p,latestGame).innerText(),latestGame.provider);
-    assert.equal(await marketCard(p,categorizedMedia).count(),0);
-    assert.match(await p.locator('#market-count').innerText(),/1\s*\/\s*1/);
-    assert.deepEqual(await versionSelect(p,latestGame).locator('option').evaluateAll(options=>options.map(option=>option.value)),[latestGame.id,olderGame.id]);
-    await versionSelect(p,latestGame).selectOption(olderGame.id);
+    await p.locator('[data-market-category="launcher"]').click();
+    assert.deepEqual(await p.locator('.market-card').evaluateAll(cards=>cards.map(card=>card.dataset.marketId)),[store.items[2].id]);
     await p.locator('[data-market-category="media"]').click();
-    await p.locator('[data-market-category="game"]').click();
-    assert.equal(await versionSelect(p,olderGame).inputValue(),olderGame.id,'Switching tabs preserves the selected game version');
-    await p.locator('[name="marketSearch"]').fill('0.2.0');
-    assert.equal(await marketCard(p,olderGame).count(),1);
-    await p.locator('[name="marketSearch"]').fill('WebTV');
-    assert.equal(await p.locator('.market-card').count(),0,'Game search cannot expose media cards');
-    assert.equal(await p.locator('[data-market-category="game"] span').innerText(),'1','Search does not change the tab total');
-    await p.locator('[name="marketSearch"]').fill('');
-    for(const [language,labels,badge] of [['en',['Launchers','Media','Games'],'Games'],['zh-TW',['啟動器','影音','遊戲'],'遊戲'],['zh-CN',['启动器','影音','游戏'],'游戏']]) {
+    for(const [language,labels] of [['en',['Launchers','Media']],['zh-TW',['啟動器','影音']],['zh-CN',['启动器','影音']]]) {
       await p.locator('[name="locale"]').selectOption(language);
       const tabs=await p.locator('[data-market-category]').allTextContents();
       assert.deepEqual(tabs.map(text=>text.replace(/\d+\s*$/,'').trim()),labels);
-      assert.equal(await marketCard(p,olderGame).locator('.market-category').innerText(),badge);
-      assert.equal(await marketAuthor(p,olderGame).innerText(),olderGame.provider,'Provider stays as repository text in every language and selected version');
-      await inlineProvider(p,olderGame);
-      assert.equal(await versionSelect(p,olderGame).inputValue(),olderGame.id);
     }
-    assert.equal((await marketRequests(p)).filter(request=>request.command==='get_market_catalog').length,1,'Switching tabs, search and locale reuse the same catalog visit');
-    await shot(p,'market-games-tab-zh');
-    await marketCard(p,olderGame).locator('[data-act="download-market"]').click();await result(p,'success');await acknowledge(p);
-    assert.deepEqual((await marketRequests(p)).filter(request=>request.command==='download_market_item'),[{command:'download_market_item',id:olderGame.id,revision:categorizedStore.revision}]);
-    assert.equal(await marketCard(p,olderGame).locator('.market-downloaded').count(),1);
-    await p.locator('[data-act="market-pending"][data-kind="app"]').click();
-    assert.equal(await p.locator('.apk-item').count(),1);
-    assert.match(await p.locator('.apk-item').innerText(),/prism-relay-0\.2\.0\.apk/,'Games still use the application install queue');
-    await nav(p,'launchers');await settled(p);
-    assert.equal(await p.locator('[data-launcher-apk]').count(),0,'Downloading a game cannot add a launcher');
-    assert.deepEqual(await requests(p),[],'Browsing and downloading games do not invoke ADB');
-  },withoutAdb(),{marketCatalog:categorizedStore});
+    assert.equal((await marketRequests(p)).filter(request=>request.command==='get_market_catalog').length,1);
+    // A late result from an older market client cannot repopulate the app queue.
+    await p.evaluate(item=>window.__emitMcp('mcp-operation',{running:false,tool:'download_market_item',
+      marketResult:{operation:'download',installed:false,download:{item,path:'/cache/game.apk'}}}),legacyGame('game','0.2.1'));
+    await result(p,'error'); await acknowledge(p);
+    await p.getByRole('button',{name:'待安装应用 · 0'}).waitFor();
+    await shot(p,'market-media-tab-zh');
+  },withoutAdb(),{marketCatalog:{...categorizedStore,stale:true}});
   const sameNameOtherFolder={...versionedItem('0.10.0'),id:'media/another/hifini-0.10.0.apk',provider:'其他目录演示作者',folderUrl:store.items[0].folderUrl.replace('/hifini','/another')};
   const sameFolderOtherApp={...versionedItem('0.10.0'),id:'media/hifini/hifini-lite-0.10.0.apk',fileName:'hifini-lite-0.10.0.apk'};
   const sameNameLauncher={...versionedItem('0.99.0'),kind:'launcher',id:'launcher/hifini/hifini-0.99.0.apk',folderUrl:store.items[0].folderUrl.replace('/media/','/launcher/')};
@@ -2353,16 +2575,14 @@ try {
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await shot(p,'market-inline-names-min-card-en');
   },withoutAdb(),{marketCatalog:largeMarket});
-  const scrollMarket={...largeMarket,items:[...largeMarket.items,...largeMarket.items.map(item=>({...item,id:item.id.replace(/^media\//,'game/')})),...largeMarket.items.map(item=>({...item,kind:'launcher',id:item.id.replace(/^media\//,'launcher/')}))]};
+  const scrollMarket={...largeMarket,items:[...largeMarket.items,...largeMarket.items.map(item=>({...item,kind:'launcher',id:item.id.replace(/^media\//,'launcher/')}))]};
   await check('market updates preserve scroll within a visit and show new cards at the top after reentry',async p=>{
     await p.setViewportSize({width:960,height:640});await openMarket(p);
-    const apps=p.locator('[data-scroll="market-media"]'),games=p.locator('[data-scroll="market-game"]'),launchers=p.locator('[data-scroll="market-launcher"]');
+    const apps=p.locator('[data-scroll="market-media"]'),launchers=p.locator('[data-scroll="market-launcher"]');
     await apps.evaluate(element=>{element.scrollTop=1000;});const appScroll=await apps.evaluate(element=>element.scrollTop);assert.ok(appScroll>0);
     await nav(p,'market');assert.equal(await apps.evaluate(element=>element.scrollTop),appScroll,'Clicking the current navigation item keeps the current position');
-    await p.locator('[data-market-category="game"]').click();await games.evaluate(element=>{element.scrollTop=650;});const gameScroll=await games.evaluate(element=>element.scrollTop);assert.ok(gameScroll>0);
     await p.locator('[data-market-category="launcher"]').click();await launchers.evaluate(element=>{element.scrollTop=900;});const launcherScroll=await launchers.evaluate(element=>element.scrollTop);assert.ok(launcherScroll>0);
     await p.locator('[data-market-category="media"]').click();assert.equal(await apps.evaluate(element=>element.scrollTop),appScroll);
-    await p.locator('[data-market-category="game"]').click();assert.equal(await games.evaluate(element=>element.scrollTop),gameScroll,'Games retain their own scroll position independently of Media');
     await p.locator('[data-market-category="launcher"]').click();assert.equal(await launchers.evaluate(element=>element.scrollTop),launcherScroll,'Categories retain their independent positions during one visit');
     await p.locator('[data-market-category="media"]').click();
     await nav(p,'apps');await p.evaluate(value=>window.__marketCatalog=value,{...scrollMarket,revision:'f'.repeat(64),items:[...scrollMarket.items,newMarketApp]});
@@ -2370,7 +2590,6 @@ try {
     const first=p.locator('.market-card').first();assert.equal(await first.getAttribute('data-market-id'),newMarketApp.id);assert.equal(await first.locator('.market-new').count(),1);
     const bounds=await first.evaluate(card=>({card:card.getBoundingClientRect().toJSON(),list:card.closest('.market-grid').getBoundingClientRect().toJSON()}));
     assert.ok(bounds.card.top>=bounds.list.top&&bounds.card.top<bounds.list.bottom,'The newly published app is immediately visible');
-    await p.locator('[data-market-category="game"]').click();assert.equal(await games.evaluate(element=>element.scrollTop),0,'The game category also resets when reentering the market');
     await p.locator('[data-market-category="launcher"]').click();assert.equal(await launchers.evaluate(element=>element.scrollTop),0,'The inactive category’s old position is also reset for a new visit');
   },withoutAdb(),{marketCatalog:scrollMarket});
   await check('market MCP results synchronize catalog and download/install queues with the window',async p=>{

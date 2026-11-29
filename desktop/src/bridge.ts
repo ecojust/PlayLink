@@ -113,7 +113,7 @@ export async function installPlatformTools(onProgress: (progress: DownloadProgre
 }
 export async function openResource(resource: 'catalog' | 'market' | 'client' | 'forum' | 'forumCreate' | 'repository' | 'releases' | 'platformTools' | 'platformToolsLicense'): Promise<void> {
   if (demo || !desktop) {
-    const url = resource === 'repository' ? 'https://github.com/ecojust/pureTV' : resource === 'forumCreate' ? 'https://gitee.com/juzisang331/pure-tv-store/issues/new' : resource === 'forum' ? 'https://gitee.com/juzisang331/pure-tv-store/issues' : resource === 'client' ? 'https://apps.b14f.com/client/' : resource === 'market' ? 'https://apps.b14f.com/launcher/' : resource === 'catalog' ? 'https://github.com/ecojust/pureTV/tree/master/resource' : resource === 'releases' ? 'https://github.com/ecojust/pureTV/releases' : resource === 'platformToolsLicense' ? 'https://developer.android.com/studio/terms' : 'https://developer.android.com/tools/releases/platform-tools';
+    const url = resource === 'repository' ? 'https://github.com/ecojust/pureTV' : resource === 'forumCreate' ? 'https://gitee.com/juzisang331/pure-tv-store/issues/new' : resource === 'forum' ? 'https://gitee.com/juzisang331/pure-tv-store/issues' : resource === 'client' ? 'https://apps.b14f.com/client/' : resource === 'market' ? 'https://apps.b14f.com/launcher/' : resource === 'catalog' ? 'https://github.com/ecojust/pureTV/tree/master/tv-apps' : resource === 'releases' ? 'https://github.com/ecojust/pureTV/releases' : resource === 'platformToolsLicense' ? 'https://developer.android.com/studio/terms' : 'https://developer.android.com/tools/releases/platform-tools';
     window.open(url, '_blank', 'noopener,noreferrer'); return;
   }
   await invoke('open_resource', { resource });
@@ -222,9 +222,10 @@ export async function clientUpdateResult(): Promise<ClientUpdateResult | null> {
 
 export interface McpInfo { config: { mcpServers: Record<string, { command: string; args: string[] }> }; sessionPath: string }
 export interface McpOperation { running: boolean; tool: string; snapshot?: Snapshot; error?: string; launcherResult?: import('./types').LauncherLayoutInfo; marketResult?: MarketEventResult }
-export async function mcpInfo(): Promise<McpInfo | null> {
+export type McpService = 'device' | 'game';
+export async function mcpInfo(service: McpService): Promise<McpInfo | null> {
   if (!desktop || demo) return null;
-  return invoke<McpInfo>('mcp_info');
+  return invoke<McpInfo>(service === 'game' ? 'game_mcp_info' : 'mcp_info');
 }
 export async function watchMcp(operation: (value: McpOperation) => void, progress: (value: DownloadProgress) => void, marketProgress?: (value: MarketProgress) => void): Promise<void> {
   if (!desktop || demo) return;
@@ -237,7 +238,6 @@ const demoMarket: MarketCatalog = {
   sourceUrl: 'https://apps.b14f.com/', revision: 'demo', fetchedAt: Date.now(), stale: false,
   items: [
     {id: 'media/demo/Demo-Music-1.0.apk', kind: 'app', name: 'Demo Music', provider: 'Demo Studio', version: '1.0', fileName: 'Demo-Music-1.0.apk', bytes: 4194304, blobSha: 'demo-music', folderUrl: ''},
-    {id: 'game/demo/Demo-Game-1.0.apk', kind: 'app', name: 'Demo Game', provider: 'Demo Games', version: '1.0', fileName: 'Demo-Game-1.0.apk', bytes: 786432, blobSha: 'demo-game', folderUrl: ''},
     {id: 'launcher/demo/Demo-Home-1.0.apk', kind: 'launcher', name: 'Demo Home', provider: 'Demo Home Team', version: '1.0', fileName: 'Demo-Home-1.0.apk', bytes: 786432, blobSha: 'demo-home', folderUrl: ''},
   ],
 };

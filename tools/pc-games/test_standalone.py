@@ -8,7 +8,55 @@ from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
+import prepare_standalone
 import standalone
+
+
+class StandaloneInputsTests(unittest.TestCase):
+    def test_rejects_urls_outside_the_game_and_invalid_filenames(self):
+        base = prepare_standalone.REPOSITORY_RAW
+        urls = ['https://example.com/tetris-0.5.9.apk',
+                base + 'reference/joystick-games/jewel/tetris-0.5.9.apk',
+                base + 'reference/joystick-games/tetris/../tetris-0.5.9.apk',
+                base + 'reference/joystick-games/tetris/tetris-0.5.9.apk?other']
+        for url in urls:
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                prepare_standalone.prepare({'id': 'tetris', 'url': url}, Path('.'))
+
+    def test_catalog_prepares_game_without_a_readme_card(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog = root / 'tools/pc-games/catalog.json'
+            catalog.parent.mkdir(parents=True)
+            (root / 'LICENSE').write_text('host license')
+            cases = [('reference/joystick-games/tetris', 'reference/joystick-games/tetris'),
+                     ('joystick-games/tetris', 'joystick-games/tetris'),
+                     ('joystick-games/tetris', 'resource/apps/tetris')]
+            for directory, project in cases:
+                with self.subTest(directory=directory, project=project):
+                    resource = project.removeprefix('resource/')
+                    (root / 'tools/resource-order.json').write_text(json.dumps({'game': [resource]}))
+                    (root / project).mkdir(parents=True, exist_ok=True)
+                    (root / project / 'resource.json').write_text('{"author":"test author"}')
+                    apk = root / directory / 'tetris-0.5.9.apk'
+                    apk.parent.mkdir(parents=True, exist_ok=True)
+                    with ZipFile(apk, 'w') as archive:
+                        archive.writestr('AndroidManifest.xml', 'manifest')
+                        archive.writestr('classes.dex', b'dex')
+                        archive.writestr('assets/tv.html', '<head></head>')
+                    game = dict(id='tetris', en='Tetris', zh='俄罗斯方块',
+                                url=prepare_standalone.REPOSITORY_RAW + apk.relative_to(root).as_posix(),
+                                bytes=apk.stat().st_size, sha256=hashlib.sha256(apk.read_bytes()).hexdigest())
+                    catalog.write_text(json.dumps([game]))
+                    out = root / 'out'
+                    args = ['prepare_standalone.py', '--output', str(out), '--game', 'tetris']
+                    with patch.object(prepare_standalone, 'ROOT', root), patch('sys.argv', args):
+                        prepare_standalone.main()
+                    self.assertEqual((out / 'tetris/game.apk').read_bytes(), apk.read_bytes())
+                    source = json.loads((out / 'tetris/licenses/source.json').read_text())
+                    self.assertEqual(source['source_apk'], game['url'])
+                    self.assertTrue(source['game_directory'].endswith('/' + project))
+                    self.assertEqual(source['author'], 'test author')
 
 
 class StandaloneTests(unittest.TestCase):

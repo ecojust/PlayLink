@@ -120,11 +120,14 @@ fn valid_path(value: &str) -> bool {
             .split('/')
             .all(|part| !part.is_empty() && part != "." && part != ".." && part.len() <= 255)
 }
+fn game_path(path: &str) -> bool {
+    path.starts_with("game/") || path.starts_with("media/hosted-games/")
+}
 fn apk_kind(path: &str) -> Option<&'static str> {
-    if !valid_path(path) || !path.to_ascii_lowercase().ends_with(".apk") {
+    if !valid_path(path) || game_path(path) || !path.to_ascii_lowercase().ends_with(".apk") {
         return None;
     }
-    if path.starts_with("game/") || path.starts_with("media/") {
+    if path.starts_with("media/") {
         Some("app")
     } else if path.starts_with("launcher/") {
         Some("launcher")
@@ -346,17 +349,24 @@ fn build_catalog(
     }
     Ok(catalog)
 }
-fn validate_catalog(catalog: &Catalog) -> bool {
+fn validate_catalog(mut catalog: Catalog) -> Option<Catalog> {
     if catalog.source_url != SOURCE_URL
         || !valid_sha(&catalog.revision)
         || catalog.items.len() > MAX_ITEMS
         || catalog.fetched_at == 0
         || catalog_revision(&catalog.items).ok().as_ref() != Some(&catalog.revision)
     {
-        return false;
+        return None;
+    }
+    // Older HTTP catalogs included game APKs. Verify their original revision above,
+    // then derive the revision callers can use to select the remaining TV apps.
+    let previous_count = catalog.items.len();
+    catalog.items.retain(|item| !game_path(&item.id));
+    if catalog.items.len() != previous_count {
+        catalog.revision = catalog_revision(&catalog.items).ok()?;
     }
     let mut ids = HashSet::new();
-    catalog.items.iter().all(|item| {
+    let valid = catalog.items.iter().all(|item| {
         let Some(kind) = apk_kind(&item.id) else {
             return false;
         };
@@ -398,7 +408,8 @@ fn validate_catalog(catalog: &Catalog) -> bool {
                 .cover_url
                 .as_ref()
                 .is_none_or(|url| covers.iter().any(|p| p.as_ref() == Some(url)))
-    })
+    });
+    valid.then_some(catalog)
 }
 fn temporary_path(directory: &Path, extension: &str) -> PathBuf {
     directory.join(format!(
@@ -423,10 +434,8 @@ fn read_cache(directory: &Path) -> Option<Catalog> {
     {
         return None;
     }
-    let mut catalog: Catalog = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
-    if !validate_catalog(&catalog) {
-        return None;
-    }
+    let catalog = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
+    let mut catalog = validate_catalog(catalog)?;
     catalog.stale = false;
     catalog.warning = None;
     Some(catalog)
@@ -613,7 +622,7 @@ pub fn catalog(
         cancel,
         report,
         || {
-            app_store::list_files_with(&["launcher", "media", "game"], cancel, |url| {
+            app_store::list_files_with(&["launcher", "media"], cancel, |url| {
                 fetch_bytes(&client, url, cancel, MAX_DIRECTORY)
             })
         },
@@ -1003,26 +1012,20 @@ mod tests {
         build(&["media/example/Example-1.2.3.apk"]).items.remove(0)
     }
     #[test]
-    fn discovers_three_categories_multiple_versions_and_named_covers() {
+    fn discovers_launchers_and_media_with_multiple_versions_and_named_covers() {
         let result = build(&[
             "launcher/home/Home-1.0.apk",
             "game/中国游戏/中国游戏-2.0.apk",
+            "media/hosted-games/hosted-games-0.1.0.apk",
             "media/music/Music-1.0.apk",
             "media/music/Music-2.0.APK",
             "media/music/Music-1.0.thumb.png",
             "media/music/thumb.png",
             "client/not-an-app.exe",
         ]);
-        assert_eq!(result.items.len(), 4);
-        assert!(validate_catalog(&result));
-        let game = result
-            .items
-            .iter()
-            .find(|i| i.id.starts_with("game/"))
-            .unwrap();
-        assert_eq!(game.kind, "app");
-        assert_eq!(game.name, "中国游戏");
-        assert!(game.folder_url.starts_with("https://apps.b14f.com/game/"));
+        assert_eq!(result.items.len(), 3);
+        assert!(validate_catalog(result.clone()).is_some());
+        assert!(!result.items.iter().any(|i| i.id.starts_with("game/")));
         let launcher = result
             .items
             .iter()
@@ -1052,7 +1055,7 @@ mod tests {
             "media/music/Music-2.0.apk",
             "media/music/manifest.json",
             "media/music/logo.svg",
-            "game/other/Other.apk",
+            "launcher/other/Other.apk",
             "media/manifest.json",
         ];
         let mut requests = Vec::new();
@@ -1091,12 +1094,12 @@ mod tests {
             result
                 .items
                 .iter()
-                .find(|i| i.id.starts_with("game/"))
+                .find(|i| i.id.starts_with("launcher/"))
                 .unwrap()
                 .provider,
             None
         );
-        assert!(validate_catalog(&result));
+        assert!(validate_catalog(result.clone()).is_some());
         for value in [
             json!({"provider":""}),
             json!({"provider":123}),
@@ -1221,7 +1224,7 @@ mod tests {
     }
     #[test]
     fn cached_catalog_rejects_changed_urls_source_and_metadata() {
-        let original = build(&["game/a/A-1.0.apk", "game/a/thumb.png"]);
+        let original = build(&["media/a/A-1.0.apk", "media/a/thumb.png"]);
         for mutate in [0, 1, 2, 3, 4] {
             let mut value = original.clone();
             match mutate {
@@ -1232,14 +1235,21 @@ mod tests {
                 _ => value.items[0].provider = Some("bad\nname".into()),
             }
             value.revision = catalog_revision(&value.items).unwrap();
-            assert!(!validate_catalog(&value), "mutation {mutate}");
+            assert!(validate_catalog(value).is_none(), "mutation {mutate}");
         }
     }
     #[test]
     fn new_cache_is_fresh_or_explicitly_stale_and_never_uses_legacy_gitee_data() {
         let root = temp();
-        let cached = build(&["media/a.apk"]);
-        write_cache(&root.0, &cached).unwrap();
+        let cached = build(&["media/a.apk", "launcher/home/Home.apk"]);
+        let mut previous = cached.clone();
+        let mut game = item();
+        game.id = "game/example/Example-1.2.3.apk".into();
+        game.folder_url = "https://apps.b14f.com/game/example/".into();
+        game.blob_sha = app_store::fingerprint(&game.id, &game.download_metadata);
+        previous.items.push(game);
+        previous.revision = catalog_revision(&previous.items).unwrap();
+        write_cache(&root.0, &previous).unwrap();
         let result = catalog_with(
             &root.0,
             false,
@@ -1250,6 +1260,7 @@ mod tests {
             |_, _| unreachable!(),
         )
         .unwrap();
+        assert_eq!(result.items, cached.items);
         assert_eq!(result.revision, cached.revision);
         assert!(!result.stale);
         let failed = catalog_with(
@@ -1263,6 +1274,8 @@ mod tests {
         )
         .unwrap();
         assert!(failed.stale);
+        assert_eq!(failed.items, cached.items);
+        assert_eq!(failed.revision, cached.revision);
         assert!(failed.warning.unwrap().contains("network offline"));
         fs::rename(
             root.0.join("market").join(CACHE_NAME),
@@ -1333,6 +1346,8 @@ mod tests {
         for id in [
             "../a.apk",
             "apps/old/a.apk",
+            "game/old/a.apk",
+            "media/hosted-games/hosted-games-0.1.0.apk",
             "client/a.apk",
             "media//a.apk",
             "media/a.exe",
@@ -1584,7 +1599,7 @@ mod tests {
         let root = temp();
         let cancellation = cancel();
         let result = catalog(&root.0, true, &cancellation, |_| Ok(())).unwrap();
-        assert!(validate_catalog(&result));
+        assert!(validate_catalog(result.clone()).is_some());
         assert!(!result.stale);
         assert!(!result.items.is_empty());
         if let Ok(path) = std::env::var("PURETV_MARKET_CATALOG_OUTPUT") {

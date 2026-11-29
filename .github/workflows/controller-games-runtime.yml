@@ -226,7 +226,7 @@ jobs:
               path=root/name
               if path.is_file():shutil.copy2(path,out/path.name)
           source=out/'executed-sources';source.mkdir(exist_ok=True)
-          paths=[Path('tools/controller-emulator-batch.py'),Path('tools/controller-runtime-diagnostics.py'),Path('tools/controller-runtime-inputs.py'),Path('.github/workflows/controller-games-runtime.yml'),Path('tools/controller-release.py'),Path('tools/resource_catalog.py'),Path('resource/game-kit/fetch-signed.py'),Path('resource/game-kit/qa/common.mjs'),Path('tools/readme-controller-qa/baseline-inventory.json')]
+          paths=[Path('tools/controller-emulator-batch.py'),Path('tools/controller-runtime-diagnostics.py'),Path('tools/controller-runtime-inputs.py'),Path('.github/workflows/controller-games-runtime.yml'),Path('tools/controller-release.py'),Path('tools/resource_catalog.py'),Path('reference/game-kit/fetch-signed.py'),Path('reference/game-kit/qa/common.mjs'),Path('tools/readme-controller-qa/baseline-inventory.json')]
           paths += [p for p in Path('tools/readme-controller-qa').rglob('*') if p.is_file() and p.suffix in ['.py','.mjs']]
           records={}
           for p in paths:

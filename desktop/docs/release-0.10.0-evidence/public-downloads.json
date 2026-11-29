@@ -1,0 +1,78 @@
+{
+  "release": "https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0",
+  "published": "2026-11-28T15:33:06Z",
+  "latestTag": "desktop-v0.10.0",
+  "commit": "3d1f5ff4451bd0d1d2eada963c6c1c92614619a0",
+  "verifiedAt": "2026-11-28T15:34:06Z",
+  "verification": {
+    "latestEndpoint": "https://api.github.com/repos/ecojust/pureTV/releases/latest",
+    "manifest": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.0/SHA256SUMS.txt",
+    "manifestSha256": "0908984a31be931317d73c5ec0e05e391269bcbe7fbb034aa32998fa6ed999c2",
+    "checkedAgainst": [
+      "SHA256SUMS.txt",
+      "GitHub release asset digest and size"
+    ],
+    "latestRedirect": "https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0"
+  },
+  "files": [
+    {
+      "name": "pureTV-Manager-0.10.0-linux-x64.deb",
+      "size": 8365406,
+      "sha256": "4cce932e04695d58b7c95d1ae209c7a15190c5101cecb3774adfb01db48ea990",
+      "package": {
+        "format": "DEB",
+        "package": "pure-tv-manager",
+        "version": "0.10.0",
+        "architecture": "amd64",
+        "executable": "ELF64 x86-64"
+      }
+    },
+    {
+      "name": "pureTV-Manager-0.10.0-macos-arm64.dmg",
+      "size": 13537143,
+      "sha256": "a3b9dadb0a5e7025e92845ba28dbfcef33cf019a9a9c3c578582b7cb4018aa09",
+      "package": {
+        "format": "UDIF (HFS+)",
+        "bundleIdentifier": "com.ecojust.puretv.manager",
+        "version": "0.10.0",
+        "architecture": "arm64",
+        "executable": "Mach-O 64-bit"
+      }
+    },
+    {
+      "name": "pureTV-Manager-0.10.0-macos-x64.dmg",
+      "size": 13553585,
+      "sha256": "9afae58d212d20b75b16de7b9858a204100194fa306c32cfe76bc4f847a3e93e",
+      "package": {
+        "format": "UDIF (HFS+)",
+        "bundleIdentifier": "com.ecojust.puretv.manager",
+        "version": "0.10.0",
+        "architecture": "x86_64",
+        "executable": "Mach-O 64-bit"
+      }
+    },
+    {
+      "name": "pureTV-Manager-0.10.0-windows-x64-portable.exe",
+      "size": 13793280,
+      "sha256": "abf1cd576289aa0c039216affc80ea78b9f7082bb732681da0bbb60f1ea9580b",
+      "package": {
+        "format": "PE32+",
+        "version": "0.10.0",
+        "architecture": "x86_64"
+      }
+    },
+    {
+      "name": "pureTV-Manager-0.10.0-windows-x64-setup.exe",
+      "size": 5632956,
+      "sha256": "744e607377b71fcc193f4407ee22dedbb8dcd565c2c1ea4792daf868fcfae5f2",
+      "package": {
+        "format": "NSIS",
+        "version": "0.10.0",
+        "stubArchitecture": "i386",
+        "architecture": "x86_64",
+        "payloadSha256": "d4f66867546443bf8bd2e7eeef042eaff5c7898e37b347a7dd90b0895def04b0",
+        "payloadComparison": "Only the three bytes of the Tauri bundle-type marker differ from the portable executable (UNK to NSS)."
+      }
+    }
+  ]
+}

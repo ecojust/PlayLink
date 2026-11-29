@@ -5,13 +5,14 @@ import {PackageInfoDialog} from './package-info';
 import {ClientUpdater} from './client-updater';
 import {Games} from './games';
 import {listen} from '@tauri-apps/api/event';
+import {invoke} from '@tauri-apps/api/core';
 import {deploymentDevice, deploymentSteps, type GameKind} from './web-game-packaging';
 import {Forum} from './forum';
 import {adbInfoPage} from './adb-info';
 import {unavailableLayoutApps} from './layout-apps';
 import {validUnified,systemUnchanged} from './unified-layout';
 import {sameSubnet} from './subnet';
-import {groupMarketItems, marketSeenEntries, newMarketGroups, marketCoverUrl, type MarketGroup, type MarketCategory} from './market';
+import {groupMarketItems, isTvMarketItem, tvMarketCatalog, marketSeenEntries, newMarketGroups, marketCoverUrl, type MarketGroup, type MarketCategory} from './market';
 import {validGeometry,validScene,sceneLabels,autoFrame,sceneNode,frameStyle} from './scene';
 import {version as appVersion} from '../package.json';
 import * as api from './bridge';
@@ -30,7 +31,12 @@ const pages: Record<Page, [string, string, string]> = {
   info: ['兼容性方案', '查看每项操作的 ADB 命令、参数与 Android 兼容性', 'info'],
 };
 let snapshot = emptySnapshot();
-let mcpInfo: api.McpInfo | null = null, mcpError = "";
+type McpSettings = {info:api.McpInfo | null; error:string; copyStatus:string};
+const mcpSettings:Record<api.McpService, McpSettings> = {
+  device:{info:null, error:'', copyStatus:''},
+  game:{info:null, error:'', copyStatus:''},
+};
+let deviceAgentError = '';
 let localBusy = false, agentOperation: api.McpOperation | null = null, agentProgress: DownloadProgress | null = null;
 let localOperationRequiresTelevision = true;
 function applySnapshot(value: Snapshot): boolean {
@@ -61,13 +67,22 @@ function marketActive(): boolean {
 function launcherTabActive(): boolean {
   return page === 'market' && apkMarketFilter.category === 'launcher';
 }
+// Page visits may start a read that still owns the native operation slot after navigation.
+let backgroundRead:Promise<void> | undefined;
+function trackBackgroundRead(read:Promise<unknown>):void {
+  const settled = read.then(finish, finish);
+  function finish():void {
+    if (backgroundRead === settled) backgroundRead = undefined;
+  }
+  backgroundRead = settled;
+}
 function readLauncherLayout(): void {
-  if (launcherTabActive() && online() && !busy) void launcherOperation({action:'getLayout'}, true);
+  if (launcherTabActive() && online() && !busy) trackBackgroundRead(launcherOperation({action:'getLayout'}, true));
 }
 let marketCatalog: MarketCatalog | null = null, marketError = '';
-const marketCategories = ['launcher', 'media', 'game'] as const;
-const marketCategoryLabels: Record<MarketCategory, string> = {media: '影音', game: '游戏', launcher: '启动器'};
-const marketCategoryIcons: Record<MarketCategory, string> = {media: 'video', game: 'gamepad', launcher: 'home'};
+const marketCategories = ['launcher', 'media'] as const;
+const marketCategoryLabels: Record<MarketCategory, string> = {media: '影音', launcher: '启动器'};
+const marketCategoryIcons: Record<MarketCategory, string> = {media: 'video', launcher: 'home'};
 let marketLoading = false, marketWorking = false, marketProgress: MarketProgress | null = null, agentMarketProgress: MarketProgress | null = null;
 let marketGroups: MarketGroup[] = [];
 type MarketVisit = {pending: boolean; baseline: MarketSeenEntry[] | null | undefined; newIds: Set<string>; readWarning: string; saveWarning: string};
@@ -150,6 +165,7 @@ function matchesDeploymentTarget(target:DeviceTarget):boolean {
 }
 const games = new Games({
   target: deploymentTarget,
+  backgroundRead: () => backgroundRead,
   connect: () => { page = 'connect'; render(); },
   install: (gameId, kind, name, path, target) => {
     if (!matchesDeploymentTarget(target)) throw new Error(t('目标电视已变化，请重新确认安装。'));
@@ -204,7 +220,7 @@ function dismissFeedback(): void {
 feedbackDialog.addEventListener('click', event => {
   const target = event.target as HTMLElement;
   if (target.closest('[data-game-install-next]') && feedback?.gameInstall) {
-    const {gameId,target:device,installed} = feedback.gameInstall;
+    const {gameId,kind,target:device,installed} = feedback.gameInstall;
     if (!matchesDeploymentTarget(device) || busy) return;
     closeFeedback();
     if (installed) {
@@ -214,7 +230,7 @@ feedbackDialog.addEventListener('click', event => {
       root.querySelector<HTMLElement>('#launcher-management')?.scrollIntoView({block:'start'});
       readLauncherLayout();
     } else {
-      root.querySelector<HTMLButtonElement>(`[data-deploy-game="${CSS.escape(gameId)}"]`)?.click();
+      root.querySelector<HTMLButtonElement>(`[data-deploy-${kind === 'local' ? 'local' : 'game'}="${CSS.escape(gameId)}"]`)?.click();
     }
     return;
   }
@@ -347,9 +363,43 @@ function downloadMeter(progress: {stage:string;downloaded:number;total:number} |
   const value = Math.min(Math.max(0, progress.downloaded), progress.total);
   return `<progress class="download-meter" max="${progress.total}" value="${value}" aria-label="${esc(label)}"></progress>`;
 }
-function mcpPanel(): string {
+function mcpConfig(service:api.McpService):string {
+  if (api.demo) return '';
+  const {info, error, copyStatus} = mcpSettings[service];
+  if (error) return `<p role="alert">${esc(message(error))}</p>`;
+  if (!info) return `<p role="status">${t(service === 'game' ? '正在读取游戏 MCP 配置…' : '正在读取设备 MCP 配置…')}</p>`;
+  return `<div data-mcp-settings="${service}"><p class="hint">${t(service === 'game' ? '游戏 MCP 已就绪。' : '设备 MCP 已就绪。')}
+    ${t('保持管理器打开，将以下配置加入 Agent 的 MCP 设置：')}</p>
+    <pre tabindex="0" class="mcp-config">${esc(JSON.stringify(info.config, null, 2))}</pre>
+    <button type="button" data-copy-mcp="${service}">${t(service === 'game' ? '复制游戏 MCP 配置' : '复制设备 MCP 配置')}</button>
+    <span role="status">${t(copyStatus)}</span></div>`;
+}
+async function copyMcpConfig(service:api.McpService):Promise<void> {
+  const settings = mcpSettings[service];
+  if (!settings.info) return;
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(settings.info.config, null, 2));
+    settings.copyStatus = '已复制配置。';
+  } catch {
+    // Some desktop WebViews expose the clipboard only through a user selection.
+    const config = root.querySelector(`[data-mcp-settings="${service}"] pre`);
+    const selection = window.getSelection();
+    if (!config || !selection) return;
+    const range = document.createRange();
+    range.selectNodeContents(config);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    const copied = document.execCommand('copy');
+    settings.copyStatus = copied ? '已复制配置。' : '复制失败，请手动复制上方配置。';
+    selection.removeAllRanges();
+  }
+  render();
+}
+function deviceMcpPanel():string {
   if (!api.desktop || api.demo) return '';
-  return ui`<section class="panel mcp-panel"><h2>MCP · Agent 调试</h2><p>Agent 可操作当前窗口的全部电视管理功能，状态和结果同步显示。</p>${mcpInfo ? ui`<p class="hint">保持管理器打开，将以下配置加入 Agent 的 MCP 设置：</p><pre class="mcp-config" tabindex="0">${esc(JSON.stringify(mcpInfo.config, null, 2))}</pre><p class="hint">仅本机连接；关闭管理器后停止服务。操作沿用设备保护规则，批量结果请查看操作记录。</p>` : `<p class="hint">${esc(mcpError || t('正在读取 MCP 配置…'))}</p>`}</section>`;
+  return ui`<section class="panel mcp-panel"><h2>设备 MCP</h2><p>通过 Agent 连接电视、管理应用和启动器，操作结果同步显示在管理器中。</p>
+    ${mcpConfig('device')}<p class="hint">仅本机连接；关闭管理器后停止服务。操作沿用设备保护规则，批量结果请查看操作记录。</p>
+    ${deviceAgentError ? `<p role="alert">${esc(deviceAgentError)}</p>` : ''}</section>`;
 }
 function adbPanel(): string {
   const unavailable = busy || toolsPreparing || (!api.desktop && !api.demo), connected = !!snapshot.device;
@@ -393,10 +443,10 @@ function render(): void {
 }
 function content(): string {
   switch (page) {
-    case 'connect': return connectionPage() + mcpPanel();
+    case 'connect': return connectionPage() + deviceMcpPanel();
     case 'apps': return appTabs() + appsPage();
     case 'market': return marketPage();
-    case 'games': return games.render(mcpInfo, mcpError);
+    case 'games': return games.render(mcpConfig('game'));
     case 'forum': return forum.render();
     case 'install': return appTabs() + installPage();
     case 'history': return historyPage();
@@ -430,7 +480,7 @@ function syncMarketVisit(): void {
   if (visit.pending && !busy && !marketLoading && (api.desktop || api.demo)) queueMicrotask(() => {
     if (marketVisit === visit && marketActive() && visit.pending && !busy && !marketLoading) {
       visit.pending = false;
-      void loadMarketCatalog(false, visit);
+      trackBackgroundRead(loadMarketCatalog(false, visit));
     }
   });
 }
@@ -561,7 +611,7 @@ async function loadMarketCatalog(refresh = false, visit = marketVisit): Promise<
     }
     if (marketVisit !== visit || !marketActive()) return;
     if (cancelling) throw new Error(t('市场检查已取消。'));
-    const catalog = await api.getMarketCatalog(true, updateMarketProgress);
+    const catalog = tvMarketCatalog(await api.getMarketCatalog(true, updateMarketProgress));
     if (cancelling) throw new Error(t('市场检查已取消。'));
     if (marketVisit === visit && marketActive()) {
       acceptMarketCatalog(catalog);
@@ -1142,6 +1192,8 @@ document.addEventListener('click', event => {
   }
   if (target.closest('[data-choose-local]')) { void games.chooseLocal(); return; }
   if (target.closest('[data-refresh-local]')) { void games.refreshLocal(); return; }
+  const copyService = target.closest<HTMLElement>('[data-copy-mcp]')?.dataset.copyMcp;
+  if (copyService === 'device' || copyService === 'game') { void copyMcpConfig(copyService); return; }
   if (target.closest('[data-game-config]')) { games.toggleConfig(); return; }
   const localGame = target.closest<HTMLElement>('[data-play-local]');
   if (localGame) { games.openLocal(localGame.dataset.playLocal!); return; }
@@ -1153,8 +1205,8 @@ document.addEventListener('click', event => {
     });
     return;
   }
-  const deployGame = target.closest<HTMLButtonElement>('[data-deploy-game]');
-  if (deployGame) { games.deploy(deployGame.dataset.deployGame!, deployGame); return; }
+  const deployGame = target.closest<HTMLButtonElement>('[data-deploy-game], [data-deploy-local]');
+  if (deployGame) { games.deploy(deployGame.dataset.deployLocal ?? deployGame.dataset.deployGame!, deployGame); return; }
   const playGame = target.closest<HTMLButtonElement>('[data-play-game]');
   if (playGame) { games.open(playGame.dataset.playGame!); return; }
   const forumButton = target.closest<HTMLButtonElement>('[data-forum-action]');
@@ -1239,12 +1291,24 @@ if (api.desktop) {
   void listen('local-games-changed', () => {
     if (page === 'games' && games.source === 'local') void games.refreshLocal();
   }).catch(error => showNotice(String(error), 'error'));
-  void listen<{id:string}>('play-local-game', async ({payload}) => {
-    if (games.playing) return;
-    page = 'games';
-    await games.setSource('local');
-    if (page === 'games') games.openLocal(payload.id);
-  }).catch(error => showNotice(String(error), 'error'));
+  // The MCP server may accept an open before WebKit has installed this listener.
+  let launchWork = Promise.resolve();
+  function openPendingGame():void {
+    launchWork = launchWork.then(async () => {
+      const game = await invoke<{id:string; title:string} | null>('pending_local_game_open');
+      if (!game) return;
+      try {
+        if (!games.playing) {
+          page = 'games';
+          await games.setSource('local');
+          if (page === 'games') await games.openLocal(game.id, game.title);
+        }
+      } finally {
+        await invoke('finish_local_game_open', {id:game.id});
+      }
+    }).catch(error => showNotice(String(error), 'error'));
+  }
+  void listen('play-local-game', openPendingGame).then(openPendingGame).catch(error => showNotice(String(error), 'error'));
 }
 render();
 clientUpdater.start();
@@ -1255,8 +1319,17 @@ void api.execute({ action: 'getState' }).then(value => {
   void refreshToolsInfo().then(render);
 }).catch(e => showNotice(e instanceof Error ? e.message : String(e), 'error', true));
 
-void api.mcpInfo().then(value => { mcpInfo = value; render(); }).catch(error => { mcpError = String(error); render(); });
+for (const service of ['device', 'game'] as const) {
+  void api.mcpInfo(service).then(info => { mcpSettings[service].info = info; })
+    .catch(error => { mcpSettings[service].error = String(error); }).finally(render);
+}
 void api.watchMcp(value => {
+  const result = value.marketResult;
+  if (result?.operation === 'catalog') {
+    value = {...value, marketResult:{...result, catalog:tvMarketCatalog(result.catalog)}};
+  } else if (result && !isTvMarketItem(result.download.item)) {
+    value = {...value, marketResult:undefined, error:t('市场项目已变化，请刷新后重试。')};
+  }
   const wasCancelling = cancelling, marketOperation = marketTools.includes(value.tool);
   let seenCatalog: {visit: MarketVisit; entries: MarketSeenEntry[]} | null = null;
   let acceptedSnapshot = false;
@@ -1317,7 +1390,7 @@ void api.watchMcp(value => {
   agentMarketProgress = value;
   const bar = root.querySelector<HTMLElement>('.busy-bar'); if (bar) bar.outerHTML = busyIndicator();
   renderFeedback();
-}).catch(error => { mcpError = ui`无法订阅 Agent 状态：${String(error)}`; render(); });
+}).catch(error => { deviceAgentError = ui`无法订阅 Agent 状态：${String(error)}`; render(); });
 
 root.addEventListener('error', event => {
   const image = event.target;

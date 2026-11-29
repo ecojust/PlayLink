@@ -54,7 +54,10 @@ jobs:
           assert original['path']=='.github/workflows/joystick-catalog-android.yml' and original['event']=='workflow_dispatch'
           assert original['head_sha']==source and original['run_attempt']==int(attempt)
           assert original['repository']['full_name']==original['head_repository']['full_name']=='ecojust/pureTV'
-          registry_file=api('contents/joystick-games/catalog-registry.json?ref='+source)
+          root_contents=api('contents?ref='+source)
+          game_root='joystick-games' if any(item['name']=='joystick-games' and item['type']=='dir' for item in root_contents) else 'reference/joystick-games'
+          with open(os.environ['GITHUB_ENV'],'a') as env:env.write('FROZEN_GAME_ROOT='+game_root+'\n')
+          registry_file=api('contents/'+game_root+'/catalog-registry.json?ref='+source)
           assert registry_file['encoding']=='base64'
           registry=json.loads(base64.b64decode(registry_file['content']))
           assert registry['schemaVersion']==1 and game in registry['games']
@@ -94,7 +97,7 @@ jobs:
           source=json.loads((artifact/game/'executed-source.json').read_text())
           assert source['sourceSha']==os.environ['SOURCE_SHA'] and str(source['runId'])==os.environ['SOURCE_RUN']
           assert isinstance(source['files'],dict) and source['files']
-          assert 'joystick-games/'+game+'/qa-plan.json' in source['files']
+          assert os.environ['FROZEN_GAME_ROOT']+'/'+game+'/qa-plan.json' in source['files']
           for name,expected in source['files'].items():
               assert isinstance(name,str) and name and not any(ord(c)<32 for c in name)
               relative=Path(name)

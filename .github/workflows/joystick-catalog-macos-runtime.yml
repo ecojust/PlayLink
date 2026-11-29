@@ -39,7 +39,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           sparse-checkout: |
-            joystick-games
+            reference/joystick-games
             puretv-joystick
             .github/workflows
       - uses: actions/checkout@v4
@@ -47,6 +47,7 @@ jobs:
           ref: ${{ inputs.source_sha }}
           path: artifact-source
           sparse-checkout: |
+            reference/joystick-games
             joystick-games
             puretv-joystick
             .github/workflows
@@ -58,9 +59,9 @@ jobs:
         run: |
           set -euo pipefail
           for test_name in catalog-reuse catalog-tools native-observation local-network-prompts capability coverage; do
-            python3 "joystick-games/shared/macos/tests/$test_name.test.py" 2>&1 | tee "$RUNNER_TEMP/$test_name-tests.log"
+            python3 "reference/joystick-games/shared/macos/tests/$test_name.test.py" 2>&1 | tee "$RUNNER_TEMP/$test_name-tests.log"
           done
-          python3 joystick-games/tools/macos-catalog-reuse.py plan \
+          python3 reference/joystick-games/tools/macos-catalog-reuse.py plan \
             --source-run "$ARTIFACT_SOURCE_RUN" --source-sha "$ARTIFACT_SOURCE_COMMIT" \
             --source-attempt "$ARTIFACT_SOURCE_ATTEMPT" --batches "$REQUESTED_BATCHES" \
             --artifact-source-checkout artifact-source --output "$RUNNER_TEMP/plan"
@@ -72,22 +73,24 @@ jobs:
           assert provenance['artifactSourceCommit']==source and provenance['qaSourceCommit']==qa_source
           assert provenance['artifactRunId']==int(os.environ['ARTIFACT_SOURCE_RUN']) and provenance['artifactRunAttempt']==int(os.environ['ARTIFACT_SOURCE_ATTEMPT'])
           assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==qa_source
-          spec=importlib.util.spec_from_file_location('qa_plan','joystick-games/tools/qa-plan.py');qa_plan=importlib.util.module_from_spec(spec);spec.loader.exec_module(qa_plan)
-          spec=importlib.util.spec_from_file_location('coverage','joystick-games/tools/macos-coverage.py');coverage=importlib.util.module_from_spec(spec);spec.loader.exec_module(coverage)
-          registry_path=Path('joystick-games/catalog-registry.json');registry=json.loads(registry_path.read_text())
-          assert registry_path.read_bytes()==(Path('artifact-source')/registry_path).read_bytes(), 'Registry must match original packages'
+          spec=importlib.util.spec_from_file_location('qa_plan','reference/joystick-games/tools/qa-plan.py');qa_plan=importlib.util.module_from_spec(spec);spec.loader.exec_module(qa_plan)
+          spec=importlib.util.spec_from_file_location('coverage','reference/joystick-games/tools/macos-coverage.py');coverage=importlib.util.module_from_spec(spec);spec.loader.exec_module(coverage)
+          registry_path=Path('reference/joystick-games/catalog-registry.json');registry=json.loads(registry_path.read_text())
+          artifact_games=Path('artifact-source/reference/joystick-games')
+          if not artifact_games.is_dir():artifact_games=Path('artifact-source/joystick-games')
+          assert registry_path.read_bytes()==(artifact_games/'catalog-registry.json').read_bytes(), 'Registry must match original packages'
           selected=provenance['batches'];games=provenance['games'];renderers={};test_scripts={};coverage_policies={}
-          paths=[Path('joystick-games/shared/macos/tools/allow-local-network.py'),registry_path,Path('.github/workflows/joystick-catalog-macos-runtime.yml'),Path('joystick-games/tools/qa-plan.py'),Path('puretv-joystick/joystick_sdk.py'),*sorted(Path('joystick-games/tools').glob('macos-*.py'))]
-          paths.append(Path('joystick-games/shared/macos/tools/webgl-probe.swift'))
-          paths += [Path('joystick-games/shared/macos/Sources/LocalAssetServer.swift'),Path('joystick-games/shared/macos/tests/local-assets.test.py')]
-          paths += [path for path in sorted(Path('joystick-games/tools/fixtures/audio').glob('*')) if path.is_file()]
+          paths=[Path('reference/joystick-games/shared/macos/tools/allow-local-network.py'),registry_path,Path('.github/workflows/joystick-catalog-macos-runtime.yml'),Path('reference/joystick-games/tools/qa-plan.py'),Path('puretv-joystick/joystick_sdk.py'),*sorted(Path('reference/joystick-games/tools').glob('macos-*.py'))]
+          paths.append(Path('reference/joystick-games/shared/macos/tools/webgl-probe.swift'))
+          paths += [Path('reference/joystick-games/shared/macos/Sources/LocalAssetServer.swift'),Path('reference/joystick-games/shared/macos/tests/local-assets.test.py')]
+          paths += [path for path in sorted(Path('reference/joystick-games/tools/fixtures/audio').glob('*')) if path.is_file()]
           for game in games:
               assert game in registry['games'] and game not in ['cf-transport-ship','qq-speed']
-              plan_path=Path('joystick-games')/game/'qa-plan.json';renderers[game]=qa_plan.accepted_renderers(qa_plan.load_plan(plan_path));paths.append(plan_path)
+              plan_path=Path('reference/joystick-games')/game/'qa-plan.json';renderers[game]=qa_plan.accepted_renderers(qa_plan.load_plan(plan_path));paths.append(plan_path)
               coverage_policies[game]=coverage.policy(game,registry['games'][game],renderers[game])
-              test_scripts[game]=json.loads((Path('artifact-source/joystick-games')/game/'package.json').read_text()).get('scripts',{}).get('test') or None
-          paths += [Path('joystick-games/shared/macos/tests')/(name+'.test.py') for name in ['catalog-reuse','catalog-tools','native-observation','local-network-prompts','capability','coverage']]
-          paths += [Path('joystick-games/shared/macos/tests/fixtures/catalog-webgl-versions.json'),Path('joystick-games/shared/macos/tests/fixtures/catalog-network-prompts-44152197128.json')]
+              test_scripts[game]=json.loads((artifact_games/game/'package.json').read_text()).get('scripts',{}).get('test') or None
+          paths += [Path('reference/joystick-games/shared/macos/tests')/(name+'.test.py') for name in ['catalog-reuse','catalog-tools','native-observation','local-network-prompts','capability','coverage']]
+          paths += [Path('reference/joystick-games/shared/macos/tests/fixtures/catalog-webgl-versions.json'),Path('reference/joystick-games/shared/macos/tests/fixtures/catalog-network-prompts-44152197128.json')]
           for name in ['catalog-reuse','catalog-tools','native-observation','local-network-prompts','capability','coverage']:shutil.copy2(Path(os.environ['RUNNER_TEMP'])/(name+'-tests.log'),out/(name+'-tests.log'))
           files={}
           for p in paths:
@@ -126,7 +129,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           sparse-checkout: |
-            joystick-games
+            reference/joystick-games
             puretv-joystick
             .github/workflows
       - uses: actions/checkout@v4
@@ -134,6 +137,7 @@ jobs:
           ref: ${{ inputs.source_sha }}
           path: artifact-source
           sparse-checkout: |
+            reference/joystick-games
             joystick-games
             puretv-joystick
             .github/workflows
@@ -156,9 +160,9 @@ jobs:
           import datetime,hashlib,importlib.util,json,os,signal,subprocess,sys,traceback
           from pathlib import Path
           temp=Path(os.environ['RUNNER_TEMP']);out=temp/'qa';out.mkdir();source=os.environ['ARTIFACT_SOURCE_COMMIT'];qa_source=os.environ['GITHUB_SHA']
-          spec=importlib.util.spec_from_file_location('qa_plan','joystick-games/tools/qa-plan.py');qa_plan=importlib.util.module_from_spec(spec);spec.loader.exec_module(qa_plan)
-          spec=importlib.util.spec_from_file_location('coverage','joystick-games/tools/macos-coverage.py');coverage=importlib.util.module_from_spec(spec);spec.loader.exec_module(coverage)
-          registry=json.loads(Path('joystick-games/catalog-registry.json').read_text())
+          spec=importlib.util.spec_from_file_location('qa_plan','reference/joystick-games/tools/qa-plan.py');qa_plan=importlib.util.module_from_spec(spec);spec.loader.exec_module(qa_plan)
+          spec=importlib.util.spec_from_file_location('coverage','reference/joystick-games/tools/macos-coverage.py');coverage=importlib.util.module_from_spec(spec);spec.loader.exec_module(coverage)
+          registry=json.loads(Path('reference/joystick-games/catalog-registry.json').read_text())
           assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==qa_source
           arm=os.environ['RUNNER_KIND']=='macos-latest';expected_arch='arm64' if arm else 'x86_64'
           assert subprocess.check_output(['uname','-m'],text=True).strip()==expected_arch, 'Runner architecture changed'
@@ -178,15 +182,15 @@ jobs:
           # Reuse jobs do not execute the build's shared suite. Compile and run
           # the unchanged production HTTP server on this actual QA runner too.
           asset_inputs={}
-          asset_sources=['.github/workflows/joystick-catalog-macos-runtime.yml','joystick-games/shared/macos/Sources/LocalAssetServer.swift','joystick-games/shared/macos/tests/local-assets.test.py']
-          asset_sources += [path.as_posix() for path in sorted(Path('joystick-games/tools/fixtures/audio').glob('*')) if path.is_file()]
+          asset_sources=['.github/workflows/joystick-catalog-macos-runtime.yml','reference/joystick-games/shared/macos/Sources/LocalAssetServer.swift','reference/joystick-games/shared/macos/tests/local-assets.test.py']
+          asset_sources += [path.as_posix() for path in sorted(Path('reference/joystick-games/tools/fixtures/audio').glob('*')) if path.is_file()]
           for name in asset_sources:
             data=Path(name).read_bytes();assert data==subprocess.check_output(['git','show',qa_source+':'+name]), 'Uncommitted asset HTTP test input'
             target=out/'executed-source'/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
             asset_inputs[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
           (out/'local-assets-source-inputs.json').write_text(json.dumps({'qaSourceCommit':qa_source,'artifactSourceCommit':source,'runnerArchitecture':expected_arch,'files':asset_inputs},indent=2)+'\n')
           os.environ['PURETV_ASSET_TEST_EVIDENCE']=str(out/'local-assets-compile')
-          report['localAssetHttp']=execute(['python3','joystick-games/shared/macos/tests/local-assets.test.py'],out/'local-assets.log')
+          report['localAssetHttp']=execute(['python3','reference/joystick-games/shared/macos/tests/local-assets.test.py'],out/'local-assets.log')
           save()
           if arm:
             available=subprocess.run(['/usr/bin/arch','-x86_64','/usr/bin/true'],capture_output=True).returncode==0
@@ -197,15 +201,15 @@ jobs:
             package=temp/'packages'/game;game_out=out/game;game_out.mkdir()
             try:
               meta=json.loads((package/'build-manifest.json').read_text());assert meta['sourceCommit']==source and meta['game']==game
-              renderers=qa_plan.accepted_renderers(qa_plan.load_plan(Path('joystick-games')/game/'qa-plan.json'))
+              renderers=qa_plan.accepted_renderers(qa_plan.load_plan(Path('reference/joystick-games')/game/'qa-plan.json'))
               coverage_policy=coverage.policy(game,registry['games'][game],renderers)
-              install=execute(['python3','joystick-games/tools/macos-packages.py','--directory',str(package),'--artifact-source-checkout',str(Path('artifact-source').resolve()),'--output',str(game_out/'package-verification.json')],game_out/'package-verification.log');record['checks'].append(install);save()
+              install=execute(['python3','reference/joystick-games/tools/macos-packages.py','--directory',str(package),'--artifact-source-checkout',str(Path('artifact-source').resolve()),'--output',str(game_out/'package-verification.json')],game_out/'package-verification.log');record['checks'].append(install);save()
               if install['status']=='passed':
                 app=package/'installed'/meta['appName']
                 if coverage_policy!='full-v1':
-                  record['capability']={'before':execute(['python3','joystick-games/tools/macos-capability.py','--game',game,'--phase','before','--manifest',str(package/'build-manifest.json'),'--output',str(game_out/'capability/before')],game_out/'capability-before.log')};save()
+                  record['capability']={'before':execute(['python3','reference/joystick-games/tools/macos-capability.py','--game',game,'--phase','before','--manifest',str(package/'build-manifest.json'),'--output',str(game_out/'capability/before')],game_out/'capability-before.log')};save()
                 for mode,extra in [('native',[]),*([('occupied-port',['--occupy-default-port']),('rosetta',['--launch-architecture','x86_64'])] if arm else [])]:
-                  result=execute(['python3','joystick-games/tools/macos-verify.py','--game',game,'--app',str(app),'--output',str(game_out/mode),*extra],game_out/(mode+'.log'));record['checks'].append(result);save()
+                  result=execute(['python3','reference/joystick-games/tools/macos-verify.py','--game',game,'--app',str(app),'--output',str(game_out/mode),*extra],game_out/(mode+'.log'));record['checks'].append(result);save()
                   if result['status']=='passed':
                     try:
                       observed=json.loads((game_out/mode/'report.json').read_text())
@@ -215,7 +219,7 @@ jobs:
                     except Exception:result.update(status='failed',error=traceback.format_exc())
                     save()
                 if coverage_policy!='full-v1':
-                  record['capability']['after']=execute(['python3','joystick-games/tools/macos-capability.py','--game',game,'--phase','after','--manifest',str(package/'build-manifest.json'),'--output',str(game_out/'capability/after')],game_out/'capability-after.log');save()
+                  record['capability']['after']=execute(['python3','reference/joystick-games/tools/macos-capability.py','--game',game,'--phase','after','--manifest',str(package/'build-manifest.json'),'--output',str(game_out/'capability/after')],game_out/'capability-after.log');save()
               record['status']='passed' if record['checks'] and all(item['status']=='passed' for item in record['checks']) else 'failed'
             except Exception:record.update(status='failed',error=traceback.format_exc())
             save()
@@ -242,7 +246,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           sparse-checkout: |
-            joystick-games/tools
+            reference/joystick-games/tools
             .github/workflows
       - uses: actions/download-artifact@v4
         with:
@@ -281,10 +285,10 @@ jobs:
             plan=json.loads((out/'provenance/plan.json').read_text());assert plan['sourceCommit']==source and plan['qaSourceCommit']==qa_source and plan['artifactRunId']==int(os.environ['ARTIFACT_SOURCE_RUN']) and plan['artifactRunAttempt']==int(os.environ['ARTIFACT_SOURCE_ATTEMPT']) and plan['runId']==int(run) and plan['runAttempt']==int(attempt)
             registry=json.loads((out/'provenance/catalog-registry.json').read_text())
             def matches(path,item):return path.is_file() and not path.is_symlink() and path.stat().st_size==item['bytes'] and hashlib.sha256(path.read_bytes()).hexdigest()==item['sha256']
-            assert matches(out/'provenance/catalog-registry.json',plan['inputFiles']['joystick-games/catalog-registry.json'])
+            assert matches(out/'provenance/catalog-registry.json',plan['inputFiles']['reference/joystick-games/catalog-registry.json'])
             assert matches(out/'provenance/executed-workflow.yml',plan['inputFiles']['.github/workflows/joystick-catalog-macos-runtime.yml'])
-            coverage_source=Path('joystick-games/tools/macos-coverage.py')
-            assert matches(coverage_source,plan['inputFiles']['joystick-games/tools/macos-coverage.py']), 'Coverage source differs from frozen plan'
+            coverage_source=Path('reference/joystick-games/tools/macos-coverage.py')
+            assert matches(coverage_source,plan['inputFiles']['reference/joystick-games/tools/macos-coverage.py']), 'Coverage source differs from frozen plan'
             (out/'provenance/executed-macos-coverage.py').write_bytes(coverage_source.read_bytes())
             spec=importlib.util.spec_from_file_location('coverage',coverage_source);coverage=importlib.util.module_from_spec(spec);spec.loader.exec_module(coverage)
             count=0

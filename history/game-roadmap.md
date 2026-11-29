@@ -1,6 +1,6 @@
 # 第63–100款候选路线
 
-状态：百款任务已完成，本表保留为历史候选规划，原暂定名称及描述不回写成最终规格。最终100款见[实际进度](../resource/game-kit/progress.json)和[审计说明](../resource/game-kit/docs/delivery-audits/README.md)。本表不构成新待办，也不作为验收计数证据。
+状态：百款任务已完成，本表保留为历史候选规划，原暂定名称及描述不回写成最终规格。最终100款见[实际进度](../reference/game-kit/progress.json)和[审计说明](../reference/game-kit/docs/delivery-audits/README.md)。本表不构成新待办，也不作为验收计数证据。
 
 | 编号 | 暂定ID／名称 | 独立规则核心 |
 | --- | --- | --- |

@@ -21,8 +21,8 @@ class Response(BytesIO):
 class FreezeTests(unittest.TestCase):
     def test_directory_only_follows_direct_app_folders(self):
         pages = {
-            'media/': '<a href="../">parent</a><a href="bbll/">app</a><a href="https://other/">remote</a>',
-            'launcher/': '', 'game/': '',
+            'media/': '<a href="../">parent</a><a href="bbll/">app</a><a href="hosted-games/">archived games</a><a href="https://other/">remote</a>',
+            'launcher/': '',
             'media/bbll/': '<a href="%E5%AE%BD%E5%B8%A6%20TV.apk">APK</a><a href="a%2Fb.apk">bad</a>'
                            '<a href="docs/">not an application folder</a>',
         }

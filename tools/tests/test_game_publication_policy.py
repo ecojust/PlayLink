@@ -1,7 +1,9 @@
 """Independent game releases cannot widen collection scopes or skip upgrade rules."""
 import importlib.util
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -18,6 +20,26 @@ publish = load('publish_android_release_policy', 'publish-android-release.py')
 verify = load('verify_game_publication_policy', 'verify-game-publication.py')
 
 class GamePublicationPolicyTest(unittest.TestCase):
+    def test_release_inputs_survive_directory_move_but_detect_changed_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            project = Path('tv-apps/apps/demo')
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=repo, text=True).strip()
+            git('init', '-q')
+            for name in ['resource/apps/demo/src/main.xml', 'resource/launcher/puretv/build.gradle']:
+                path = repo / name
+                path.parent.mkdir(parents=True)
+                path.write_text('original')
+            git('add', '.')
+            before = publish.release_build_inputs(repo, git('write-tree'), project)
+            self.assertEqual(set(before), {('project', 'src'), ('launcher', 'build.gradle')})
+            git('mv', 'resource', 'tv-apps')
+            self.assertEqual(before, publish.release_build_inputs(repo, git('write-tree'), project))
+            (repo / project / 'src/main.xml').write_text('updated')
+            git('add', '.')
+            self.assertNotEqual(before, publish.release_build_inputs(repo, git('write-tree'), project))
+
     def test_independent_tag_only_selects_the_new_game(self):
         self.assertEqual(publish.release_scope('android-used-car-v0.1.0', 'used-car-racing'),
                          ('0.1.0', {'com.ecojust.usedcartv'}))
@@ -49,7 +71,7 @@ class GamePublicationPolicyTest(unittest.TestCase):
         self.assertIn('com.ecojust.usedcartv', all_packages)
         self.assertNotIn('com.ecojust.music', all_packages)
         self.assertIn('com.ecojust.alienshootertv', all_packages)
-        resources = TOOLS.parent / 'resource'
+        resources = TOOLS.parent / 'tv-apps'
         published_packages = {
             json.loads(metadata.read_text())['packageName']
             for kind in ('apps', 'launcher')
@@ -57,7 +79,7 @@ class GamePublicationPolicyTest(unittest.TestCase):
         }
         self.assertSetEqual(publish.release_scope('android-v0.6.0', 'non-games')[1], published_packages)
         games = {json.loads(meta.read_text())['packageName']
-                 for meta in (TOOLS.parent / 'joystick-games').glob('*/resource.json')}
+                 for meta in (TOOLS.parent / 'reference/joystick-games').glob('*/resource.json')}
         self.assertTrue(games.isdisjoint(published_packages))
         self.assertSetEqual(all_packages, published_packages | games)
 

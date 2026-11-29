@@ -102,11 +102,11 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
       if(index<0)throw new Error('No held operation: '+action);
       window.__pendingOperations.splice(index,1)[0].resolve(outcome);
     };
-    const holdOperation=async action=>{
+    const holdOperation=async (action, progress)=>{
       const once=heldOnce.delete(action);if(!once&&!options.holdActions?.includes(action))return {};
       const modal=document.querySelector('dialog.operation-feedback[open]');
       const feedback={phase:modal?.dataset.phase,modal:!!modal?.matches(':modal'),text:modal?.textContent || ''};
-      const outcome=await new Promise(resolve=>window.__pendingOperations.push({action,resolve,feedback}));
+      const outcome=await new Promise(resolve=>window.__pendingOperations.push({action,resolve,feedback,progress}));
       if(outcome.error)throw new Error(outcome.error);
       return outcome;
     };
@@ -142,7 +142,15 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
     let clientUpdateCancelled=false;
     window.__emitMcp = (event, payload) => { for (const callback of (window.__eventListeners?.[event] || [])) callbacks.get(callback)?.({event, payload, id:callback}); };
     window.__eventListeners = {};
-    window.__localGames = [];
+    let pendingLocalGame = options.pendingLocalGame || null;
+    window.__localGames = options.localGames || (pendingLocalGame ? [pendingLocalGame] : []);
+    window.__registrationError = options.registrationError;
+    window.__localGameReads = 0;
+    window.__localGameFinishes = [];
+    window.__requestLocalGame = id => {
+      pendingLocalGame = window.__localGames.find(game => game.id === id);
+      window.__emitMcp('play-local-game');
+    };
     window.__gameCommands = [];
     window.__gameLibraryRequests = [];
     window.__gameCatalog = options.gameCatalog ?? defaultGameLibrary;
@@ -162,7 +170,11 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
       transformCallback: callback => { const id = nextCallback++; callbacks.set(id, callback); return id; },
       unregisterCallback: id => { callbacks.delete(id); },
       invoke: async (command, args = {}) => {
-        if (command === 'plugin:event|listen') { (window.__eventListeners[args.event] ||= []).push(args.handler); return args.handler; }
+        if (command === 'plugin:event|listen') {
+          (window.__eventListeners[args.event] ||= []).push(args.handler);
+          if (args.event === 'play-local-game' && options.notifyDuringGameListen) window.__emitMcp(args.event);
+          return args.handler;
+        }
         if (command === 'plugin:event|unlisten') return;
         if (command === 'plugin:window|is_fullscreen') return window.__windowFullscreen;
         if (command === 'plugin:window|set_fullscreen') { window.__windowFullscreen = args.value; return; }
@@ -170,19 +182,30 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
           window.__gameApkRequests.push({command, channelId:args.channelId});
           return;
         }
-        if (command === 'build_web_game_apk' || command === 'save_web_game_apk') {
+        if (command === 'build_web_game_apk' || command === 'save_web_game_apk' || command === 'build_local_game_apk') {
           const id = args.gameId;
-          if (command === 'build_web_game_apk' && !args.onProgress) throw new Error('Missing progress channel');
+          if (command !== 'save_web_game_apk' && !args.onProgress) throw new Error('Missing progress channel');
           window.__gameApkRequests.push({command, id});
           if (window.__gameApkError) throw new Error(window.__gameApkError);
           if (command === 'save_web_game_apk') return options.gameApkDestination || null;
           return {path:`/cache/games/${id}-0.1.0.apk`, packageName:null, sha256:'a'.repeat(64)};
         }
         if (command === 'choose_local_game') {
-          const game = {id:'my-game', title:'My game', directory:'/games/My game'};
-          window.__localGames = [game];
+          if (window.__registrationError) throw new Error(window.__registrationError);
+          const game = options.chosenLocalGame || {id:'my-game', title:'My game', directory:'/games/My game', cover:'cover.png',
+            coverUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=', metadataError:null};
+          window.__localGames = [...window.__localGames.filter(entry => entry.id !== game.id), game];
           window.__emitMcp('local-games-changed', null);
           return game;
+        }
+        if (command === 'pending_local_game_open') {
+          window.__localGameReads++;
+          return structuredClone(pendingLocalGame);
+        }
+        if (command === 'finish_local_game_open') {
+          window.__localGameFinishes.push(args.id);
+          if (pendingLocalGame?.id === args.id) pendingLocalGame = null;
+          return;
         }
         if (command === 'list_local_games') return structuredClone(window.__localGames);
         if (command === 'release_local_game') { window.__releasedGame = args.url; return; }
@@ -194,9 +217,16 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
         }
         if (command === 'download_library_game' || command === 'local_game_base') {
           window.__gameLibraryRequests.push({command, gameId:args.gameId});
-          await holdOperation(command);
+          if (command === 'local_game_base') {
+            let index = 0;
+            const send = message => callbacks.get(args.onProgress.id)({index:index++, message});
+            try { await holdOperation(command, send); }
+            finally { callbacks.get(args.onProgress.id)?.({index, end:true}); }
+          } else {
+            await holdOperation(command);
+          }
           const entry = window.__gameCatalog.games.find(game => game.id === args.gameId);
-          if (!entry || entry.kind !== 'project') throw new Error('游戏不可下载');
+          if (!entry?.files.some(file => file.path === `web/${entry.id}/tv.html` && file.bytes > 0)) throw new Error('游戏不可下载');
           entry.downloaded = true;
           if (command === 'local_game_base') return options.localGameBase || 'http://127.0.0.1:48731/games/';
           return;
@@ -215,7 +245,14 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
         if(command==='get_local_network'){window.__networkReads++;return structuredClone(options.preflightNetwork || state.localNetwork || {addresses:[],error:null});}
         if(command==='get_interface_preferences')return structuredClone(window.__interfacePreferences);
         if(command==='set_interface_preferences'){Object.assign(window.__interfacePreferences,args.preferences);window.__emitMcp('interface-preferences',structuredClone(window.__interfacePreferences));return structuredClone(window.__interfacePreferences);}
-        if (command === 'mcp_info') return {config:{mcpServers:{puretv:{command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop',args:['--mcp','/Users/test/mcp-session.json']}}},sessionPath:'/Users/test/mcp-session.json'};
+        if (command === 'mcp_info' || command === 'game_mcp_info') {
+          if (command === options.holdMcpInfo) await new Promise(resolve => { window.__releaseMcpInfo = resolve; });
+          if (command === options.failMcpInfo) throw new Error(command + ' unavailable');
+          const game = command === 'game_mcp_info';
+          const sessionPath = game ? '/Users/test/game-mcp-session.json' : '/Users/test/mcp-session.json';
+          const server = {command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop', args:[game ? '--game-mcp' : '--mcp', sessionPath]};
+          return {config:{mcpServers:{[game ? 'puretv-games' : 'puretv']:server}}, sessionPath};
+        }
         if(command==='get_launcher_covers')return structuredClone(covers);
         if(command==='choose_launcher_cover'){if(args.remove)delete covers[args.key];else covers[args.key]='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=';return structuredClone(covers);}
         if(command==='choose_launcher_apks')return options.launcherApks || [{path:'/tmp/pureTV.apk',cover:options.thumbnail?'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=':null}];

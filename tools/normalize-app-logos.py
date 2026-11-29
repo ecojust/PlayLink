@@ -133,7 +133,7 @@ def main():
     args = parser.parse_args()
     rows = []
     manual = []
-    directories = [p.parent for folder in ('resource/apps', 'joystick-games')
+    directories = [p.parent for folder in ('tv-apps/apps', 'reference/joystick-games')
                    for p in (ROOT / folder).glob('*/resource.json')]
     for path in sorted(d / 'logo.svg' for d in directories if (d / 'logo.svg').is_file()):
         before = path.read_bytes()

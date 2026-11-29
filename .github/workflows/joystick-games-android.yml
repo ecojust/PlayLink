@@ -25,9 +25,9 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
       - name: Install the gameplay artwork renderer
         run: python3 -m pip install Pillow==11.3.0
@@ -42,7 +42,7 @@ jobs:
         with:
           packages: platforms;android-35 build-tools;34.0.0
       - name: Verify the committed Web payload and Android boundary contracts
-        working-directory: joystick-games/${{ matrix.game }}
+        working-directory: reference/joystick-games/${{ matrix.game }}
         run: |
           set -euo pipefail
           npm ci --ignore-scripts --no-audit --no-fund
@@ -61,11 +61,11 @@ jobs:
           GAME: ${{ matrix.game }}
         run: |
           set -euo pipefail
-          python3 joystick-games/tools/android-build.py --game "$GAME" \
+          python3 reference/joystick-games/tools/android-build.py --game "$GAME" \
             --output "$RUNNER_TEMP/unsigned/$GAME" --cache "$RUNNER_TEMP/dex-cache" \
             --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" --zxing "$RUNNER_TEMP/zxing.jar" \
             --require-committed 2>&1 | tee "$RUNNER_TEMP/build.log"
-          python3 joystick-games/qa/android/build-observer.py --game "$GAME" \
+          python3 reference/joystick-games/qa/android/build-observer.py --game "$GAME" \
             --output "$RUNNER_TEMP/unsigned/$GAME/observer" --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" \
             2>&1 | tee "$RUNNER_TEMP/observer-build.log"
       - uses: actions/upload-artifact@v4
@@ -99,9 +99,9 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
       - uses: actions/setup-java@v4
         with:
@@ -121,7 +121,7 @@ jobs:
           PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          python3 joystick-games/tools/android-release.py sign \
+          python3 reference/joystick-games/tools/android-release.py sign \
             --input "$RUNNER_TEMP/unsigned" --output "$RUNNER_TEMP/signed" \
             --build-tools "$ANDROID_HOME/build-tools/34.0.0" 2>&1 | tee "$RUNNER_TEMP/sign.log"
       - uses: actions/upload-artifact@v4
@@ -152,9 +152,9 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -170,7 +170,7 @@ jobs:
           path: ${{ runner.temp }}/signed
       - name: Independently verify signed inputs before installing
         run: >-
-          python3 joystick-games/tools/android-release.py verify
+          python3 reference/joystick-games/tools/android-release.py verify
           --input "$RUNNER_TEMP/signed" --build-tools "$ANDROID_HOME/build-tools/34.0.0"
       - name: Resolve the verified APK for this game version
         env:
@@ -199,11 +199,11 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -memory 3072 -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: >-
-            python3 joystick-games/qa/android/run.py --game '${{ matrix.game }}'
+            python3 reference/joystick-games/qa/android/run.py --game '${{ matrix.game }}'
             --apk "$VERIFIED_GAME_APK"
             --observer "$RUNNER_TEMP/signed/observers/${{ matrix.game }}/observer-${{ matrix.game }}.apk"
             --output "$RUNNER_TEMP/runtime/${{ matrix.game }}-normal" --adb "$ANDROID_HOME/platform-tools/adb" &&
-            python3 joystick-games/qa/android/run.py --game '${{ matrix.game }}'
+            python3 reference/joystick-games/qa/android/run.py --game '${{ matrix.game }}'
             --apk "$VERIFIED_GAME_APK"
             --observer "$RUNNER_TEMP/signed/observers/${{ matrix.game }}/observer-${{ matrix.game }}.apk"
             --output "$RUNNER_TEMP/runtime/${{ matrix.game }}-occupied" --adb "$ANDROID_HOME/platform-tools/adb" --occupy-default-port
@@ -216,7 +216,7 @@ jobs:
           import hashlib,json,os,shutil,subprocess
           from pathlib import Path
           out=Path(os.environ['RUNNER_TEMP'])/'runtime'/os.environ['GAME'];out.mkdir(parents=True,exist_ok=True)
-          paths=list(Path('joystick-games/qa/android').rglob('*.py'))+list(Path('joystick-games/qa/android').rglob('*.java'))
+          paths=list(Path('reference/joystick-games/qa/android').rglob('*.py'))+list(Path('reference/joystick-games/qa/android').rglob('*.java'))
           paths += [Path('puretv-joystick/joystick_sdk.py'),Path('.github/workflows/joystick-games-android.yml')]
           files={}
           for path in paths:
@@ -246,9 +246,9 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
-            docs/puzzle-nine/browser
+            reference/joystick-games
+            reference/game-kit
+            reference/docs/puzzle-nine/browser
             tools
       - uses: actions/setup-java@v4
         with:
@@ -269,7 +269,7 @@ jobs:
       - name: Reverify signed artifacts independently of runtime results
         if: needs.sign.result == 'success'
         run: >-
-          python3 joystick-games/tools/android-release.py verify
+          python3 reference/joystick-games/tools/android-release.py verify
           --input "$RUNNER_TEMP/export" --build-tools "$ANDROID_HOME/build-tools/34.0.0"
       - name: Export original reports and packages to an isolated branch
         env:

@@ -237,7 +237,7 @@ async function verify(browser, game) {
     assert.ok(evidence.files['tv.html']);
     if (tanks) assert.ok(evidence.files['web-layout.js'] && evidence.files['claude-of-tanks.js']);
     if (game.assets) {
-      const manifest = new URL('../../../joystick-games/' + game.id + '/packages.json', import.meta.url);
+      const manifest = new URL('../../../reference/joystick-games/' + game.id + '/packages.json', import.meta.url);
       const {android} = JSON.parse(await readFile(manifest, 'utf8'));
       evidence.signedRelease = {version:android.version, sourceCommit:android.sourceCommit,
         sha256:android.sha256, buildRunId:android.buildRunId};
@@ -245,7 +245,7 @@ async function verify(browser, game) {
       assert.equal(createHash('sha256').update(localApk).digest('hex'), android.sha256);
     }
     for (const file of game.assets || []) {
-      const local = new URL('../../../joystick-games/' + game.id + '/dist/' + file, import.meta.url);
+      const local = new URL('../../../reference/joystick-games/' + game.id + '/dist/' + file, import.meta.url);
       const expected = createHash('sha256').update(await readFile(local)).digest('hex');
       assert.equal(evidence.files[file]?.sha256, expected, 'Pages differs from the local release for ' + file);
     }

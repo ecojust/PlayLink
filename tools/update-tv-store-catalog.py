@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GitHub upgrade feeds used by TV Store 0.1.0 through 0.1.2.
+"""Build both repository feed formats under tv-apps/.
 
 Refresh after publishing repository APKs. TV Store 0.1.3 and later discover
 their market directly. Freeze their offline asset with tools/freeze-tv-market.py.
@@ -17,10 +17,10 @@ from pathlib import Path
 from resource_catalog import catalog_identity, child, verify_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-FEED = 'resource/tv-store-catalog-v2.json'
-LEGACY_FEED = 'resource/tv-store-catalog.json'
+FEED = 'tv-apps/tv-store-catalog-v2.json'
+LEGACY_FEED = 'tv-apps/tv-store-catalog.json'
 CATEGORIES = ('launcher', 'media', 'game', 'tools')
-STORE_CATEGORIES = ('media', 'game', 'tools')
+STORE_CATEGORIES = ('media', 'tools')
 SVG_NS = 'http://www.w3.org/2000/svg'
 SVG_TAGS = {'svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon'}
 SVG_ATTRS = {'viewBox', 'width', 'height', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'd', 'points', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'fill-rule', 'clip-rule', 'opacity', 'fill-opacity', 'stroke-opacity', 'transform', 'color'}
@@ -120,7 +120,7 @@ def generate(root, tools, allow_unpublished_store=False):
         for identity in reversed(order[category]):
             if identity in pending:
                 continue
-            assert re.fullmatch(r'(?:apps|launcher|joystick-games)/[a-z0-9][a-z0-9-]*', identity), 'Unsafe catalog identity'
+            assert re.fullmatch(r'(?:apps|launcher|reference/joystick-games)/[a-z0-9][a-z0-9-]*', identity), 'Unsafe catalog identity'
             info = indexed[identity]
             assert (category == 'launcher') == (info['kind'] == 'launcher'), 'Mismatched launcher category'
             assert info['packageName'] not in packages, 'Duplicate package identity'
@@ -149,8 +149,8 @@ def generate(root, tools, allow_unpublished_store=False):
                 'minSdk': min_sdk(apk, tools),
             }
             assert 0 < entry['versionCode'] <= 9223372036854775807
-            # Keep launchers in every validation above, including creation order,
-            # metadata and APK identity. Only the public store listing excludes them.
+            # Launchers and games have separate entry points. Their signed
+            # resources still participate in repository validation.
             if category in STORE_CATEGORIES:
                 entries.append(entry)
     return {'schemaVersion': 1, 'entries': entries}, lint
@@ -164,8 +164,8 @@ def main():
     args = parser.parse_args()
     catalog, lint = generate(ROOT, args.build_tools, args.allow_unpublished_store)
     changed = write_if_changed(ROOT / FEED, encode(catalog), args.check)
-    # Released store clients only accept resource/apps paths. Keep their live feed usable.
-    legacy = {**catalog, 'entries': [entry for entry in catalog['entries'] if entry['apkPath'].startswith('resource/apps/')]}
+    # The original feed format lists TV applications only.
+    legacy = {**catalog, 'entries': [entry for entry in catalog['entries'] if entry['apkPath'].startswith('tv-apps/apps/')]}
     changed = write_if_changed(ROOT / LEGACY_FEED, encode(legacy), args.check) or changed
     report = {'entries': len(catalog['entries']), 'changed': changed, 'logoWarnings': lint}
     print(json.dumps(report, ensure_ascii=False, indent=2))

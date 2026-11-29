@@ -9,7 +9,7 @@ use openssl::{
 use sha2::{Digest, Sha256};
 use std::{
     fs,
-    io::{self, Cursor, Read, Write},
+    io::{self, Cursor, Read, Seek, SeekFrom, Write},
     path::Path,
     sync::atomic::{AtomicBool, Ordering},
 };
@@ -64,11 +64,15 @@ fn replace_labels(table: &mut Vec<u8>, zh: &str, en: &str) -> Result<()> {
                 continue;
             }
         };
-        if label.is_empty() || label.len() > 127 || label.contains('\0') {
+        if label.is_empty() || label.len() > 0x7fff || label.contains('\0') {
             return Err("游戏名称无效".into());
         }
-        strings.push(label.encode_utf16().count() as u8);
-        strings.push(label.len() as u8);
+        for length in [label.encode_utf16().count(), label.len()] {
+            if length > 127 {
+                strings.push(0x80 | (length >> 8) as u8);
+            }
+            strings.push(length as u8);
+        }
         strings.extend_from_slice(label.as_bytes());
         strings.push(0);
     }
@@ -113,22 +117,41 @@ fn length_prefixed(data: &[u8]) -> Vec<u8> {
     [(data.len() as u32).to_le_bytes().as_slice(), data].concat()
 }
 
-fn signed_apk(mut zip: Vec<u8>, key: &PKey<Private>, cert: &X509) -> Result<Vec<u8>> {
-    // ZipWriter emits an uncommented ZIP32 EOCD. In the APK v2 digest its
-    // central directory offset is the position where the signing block starts.
-    let end = zip.len().checked_sub(22).ok_or("invalid APK ZIP")?;
-    if &zip[end..end + 4] != b"PK\x05\x06" {
-        return Err("invalid APK ZIP".into());
+// Android v2 hashes three separate regions in 1 MiB chunks. Stream the archive
+// so exporting large web bundles never needs a second copy of the APK in RAM.
+fn sign(
+    mut zip: fs::File,
+    key: &PKey<Private>,
+    cert: &X509,
+    mut output: impl Write,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let end = zip.seek(SeekFrom::End(-22))?;
+    let mut eocd = [0; 22];
+    zip.read_exact(&mut eocd)?;
+    if &eocd[..4] != b"PK\x05\x06" || end > u32::MAX as u64 {
+        return Err("游戏超出 Android APK 的 ZIP32 格式上限".into());
     }
-    let central = u32::from_le_bytes(zip[end + 16..end + 20].try_into()?) as usize;
+    let central = u32::from_le_bytes(eocd[16..20].try_into()?) as u64;
+    let central_bytes = end
+        .checked_sub(central)
+        .ok_or("invalid APK central directory")?;
+    zip.rewind()?;
+    let mut buffer = vec![0; 1024 * 1024];
     let mut chunks = Vec::new();
-    for region in [&zip[..central], &zip[central..end], &zip[end..]] {
-        for chunk in region.chunks(1024 * 1024) {
+    for mut remaining in [central, central_bytes, 22] {
+        while remaining != 0 {
+            if cancel.load(Ordering::Acquire) {
+                return Err("游戏 APK 操作已取消".into());
+            }
+            let count = remaining.min(buffer.len() as u64) as usize;
+            zip.read_exact(&mut buffer[..count])?;
             let mut hash = Sha256::new();
             hash.update([0xa5]);
-            hash.update((chunk.len() as u32).to_le_bytes());
-            hash.update(chunk);
+            hash.update((count as u32).to_le_bytes());
+            hash.update(&buffer[..count]);
             chunks.extend_from_slice(&hash.finalize());
+            remaining -= count as u64;
         }
     }
     let mut hash = Sha256::new();
@@ -172,26 +195,28 @@ fn signed_apk(mut zip: Vec<u8>, key: &PKey<Private>, cert: &X509) -> Result<Vec<
         b"APK Sig Block 42",
     ]
     .concat();
-    zip[end + 16..end + 20].copy_from_slice(&u32::try_from(central + block.len())?.to_le_bytes());
-    zip.splice(central..central, block);
-    Ok(zip)
+    eocd[16..20].copy_from_slice(&u32::try_from(central + block.len() as u64)?.to_le_bytes());
+    zip.rewind()?;
+    io::copy(&mut (&mut zip).take(central), &mut output)?;
+    output.write_all(&block)?;
+    io::copy(&mut zip.take(central_bytes), &mut output)?;
+    output.write_all(&eocd)?;
+    Ok(())
 }
 
-pub(crate) fn build(
+pub(crate) fn archive(
     directory: &Path,
-    root: &Path,
+    template: &[u8],
     id: &str,
-    files: &[String],
     labels: (&str, &str),
-    mut output: impl Write,
-    cancel: &AtomicBool,
-) -> Result<()> {
-    let mut skeleton = ZipArchive::new(Cursor::new(HOST))?;
-    let mut archive = ZipWriter::new(Cursor::new(Vec::new()));
+    icon: &[u8],
+) -> Result<ZipWriter<fs::File>> {
+    let mut skeleton = ZipArchive::new(Cursor::new(template))?;
+    let mut archive = ZipWriter::new(tempfile::tempfile_in(directory)?);
     let stored = SimpleFileOptions::default()
         .compression_method(CompressionMethod::Stored)
+        .last_modified_time(zip::DateTime::default())
         .with_alignment(4);
-    let compressed = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
     let original = utf16(ORIGINAL);
     let package = utf16(&package_name(id));
     for i in 0..skeleton.len() {
@@ -209,11 +234,36 @@ pub(crate) fn build(
         if name == "resources.arsc" {
             replace_labels(&mut bytes, labels.0, labels.1)?;
         } else if name.ends_with(".png") {
-            bytes = fs::read(root.join("web").join(id).join("thumb.png"))?;
+            bytes = icon.to_vec();
         }
         archive.start_file(name, stored)?;
         archive.write_all(&bytes)?;
     }
+    Ok(archive)
+}
+
+pub(crate) fn finish(
+    directory: &Path,
+    archive: ZipWriter<fs::File>,
+    output: impl Write,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let (key, cert) = identity(directory)?;
+    sign(archive.finish()?, &key, &cert, output, cancel)
+}
+
+pub(crate) fn build(
+    directory: &Path,
+    root: &Path,
+    id: &str,
+    files: &[String],
+    labels: (&str, &str),
+    output: impl Write,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let icon = fs::read(root.join("web").join(id).join("thumb.png"))?;
+    let mut archive = archive(directory, HOST, id, labels, &icon)?;
+    let compressed = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
     let prefix = format!("web/{id}/");
     let mut index = Vec::new();
     for path in files {
@@ -240,7 +290,5 @@ pub(crate) fn build(
     }
     archive.start_file("assets/assets-index.json", compressed)?;
     serde_json::to_writer(&mut archive, &index)?;
-    let (key, cert) = identity(directory)?;
-    output.write_all(&signed_apk(archive.finish()?.into_inner(), &key, &cert)?)?;
-    Ok(())
+    finish(directory, archive, output, cancel)
 }

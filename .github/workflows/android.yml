@@ -41,28 +41,28 @@ jobs:
           python -m unittest discover -s tools/tests -p 'test_release_certificates.py'
           python -m unittest discover -s tools/tests -p 'test_game_publication_policy.py'
       - name: Verify official login form autofill
-        run: node --test resource/apps/hifini/src/test/js/login-autofill.test.mjs
+        run: node --test tv-apps/apps/hifini/src/test/js/login-autofill.test.mjs
       - name: Verify CCTV website player presentation
-        run: node --test resource/apps/cctv/src/test/js/player-focus.test.mjs
+        run: node --test tv-apps/apps/cctv/src/test/js/player-focus.test.mjs
       - name: Verify Tank TV game rules
-        run: node --test joystick-games/tank/tests/game.test.cjs
+        run: node --test reference/joystick-games/tank/tests/game.test.cjs
       - name: Verify Jackal TV game rules
         run: |
-          node joystick-games/jackal/tools/build-levels.cjs --check
-          node --test joystick-games/jackal/tests/game.test.cjs joystick-games/jackal/tests/enemies.test.cjs joystick-games/jackal/tests/scenes.test.cjs
+          node reference/joystick-games/jackal/tools/build-levels.cjs --check
+          node --test reference/joystick-games/jackal/tests/game.test.cjs reference/joystick-games/jackal/tests/enemies.test.cjs reference/joystick-games/jackal/tests/scenes.test.cjs
       - name: Verify classic puzzle game rules
-        run: node --test joystick-games/jewel/tests/*.test.cjs joystick-games/tetris/tests/*.test.cjs
+        run: node --test reference/joystick-games/jewel/tests/*.test.cjs reference/joystick-games/tetris/tests/*.test.cjs
       - name: Verify Super Mario TV game rules
-        run: node --test joystick-games/super-mario/tests/*.test.cjs
+        run: node --test reference/joystick-games/super-mario/tests/*.test.cjs
       - name: Verify Used Car Racing physics and track rules
-        run: node --test joystick-games/used-car-racing/tests/*.test.cjs
+        run: node --test reference/joystick-games/used-car-racing/tests/*.test.cjs
       - name: Verify Alien Shooter rules and baked resources
         run: |
-          node --test joystick-games/alien-shooter/tests/*.test.cjs
-          node joystick-games/alien-shooter/tools/bake-materials.mjs --verify
+          node --test reference/joystick-games/alien-shooter/tests/*.test.cjs
+          node reference/joystick-games/alien-shooter/tools/bake-materials.mjs --verify
       - name: Prepare verified Jackal preview artwork
         run: |
-          python joystick-games/jackal/tools/extract-artwork.py --output "$RUNNER_TEMP/puretv-jackal-art"
+          python reference/joystick-games/jackal/tools/extract-artwork.py --output "$RUNNER_TEMP/puretv-jackal-art"
           echo "JACKAL_ART_DIR=$RUNNER_TEMP/puretv-jackal-art" >> "$GITHUB_ENV"
       - name: Install game browser test tools
         timeout-minutes: 5
@@ -80,7 +80,7 @@ jobs:
             node -e 'console.log("CHROMIUM_PATH="+require("playwright").chromium.executablePath())' >> "$GITHUB_ENV"
           fi
       - name: Build and test Neon Rush game content
-        working-directory: joystick-games/neon-rush
+        working-directory: reference/joystick-games/neon-rush
         run: |
           npm ci --no-audit --no-fund
           npm install --prefix "$RUNNER_TEMP/neon-test-tools" --no-audit --no-fund --no-package-lock pngjs@7.0.0
@@ -119,62 +119,62 @@ jobs:
         env:
           TANK_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-tank-previews
         run: |
-          node joystick-games/tank/tests/compatibility.mjs
-          node joystick-games/tank/tests/controller.mjs
-          node joystick-games/tank/tests/capture.mjs
+          node reference/joystick-games/tank/tests/compatibility.mjs
+          node reference/joystick-games/tank/tests/controller.mjs
+          node reference/joystick-games/tank/tests/capture.mjs
       - name: Verify Jackal TV phone controls and capture actual game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
           JACKAL_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-jackal-previews
         run: |
-          node joystick-games/jackal/tests/compatibility.mjs
-          node joystick-games/jackal/tests/controller.mjs
-          node joystick-games/jackal/tests/capture.mjs
+          node reference/joystick-games/jackal/tests/compatibility.mjs
+          node reference/joystick-games/jackal/tests/controller.mjs
+          node reference/joystick-games/jackal/tests/capture.mjs
       - name: Verify Magic Jewelry TV controls, compatibility and game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
           JEWEL_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-jewel-previews
         run: |
-          node joystick-games/jewel/tests/compatibility.mjs
-          node joystick-games/jewel/tests/controller.mjs
-          node joystick-games/jewel/tests/capture.mjs
+          node reference/joystick-games/jewel/tests/compatibility.mjs
+          node reference/joystick-games/jewel/tests/controller.mjs
+          node reference/joystick-games/jewel/tests/capture.mjs
       - name: Verify Tetris TV controls, compatibility and game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
           TETRIS_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-tetris-previews
         run: |
-          node joystick-games/tetris/tests/compatibility.mjs
-          node joystick-games/tetris/tests/controller.mjs
-          node joystick-games/tetris/tests/capture.mjs
+          node reference/joystick-games/tetris/tests/compatibility.mjs
+          node reference/joystick-games/tetris/tests/controller.mjs
+          node reference/joystick-games/tetris/tests/capture.mjs
       - name: Verify Super Mario TV controls, compatibility and game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
           SUPER_MARIO_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-super-mario-previews
         run: |
-          node joystick-games/super-mario/tests/compatibility.mjs
-          node joystick-games/super-mario/tests/controller.mjs
-          node joystick-games/super-mario/tests/capture.mjs
+          node reference/joystick-games/super-mario/tests/compatibility.mjs
+          node reference/joystick-games/super-mario/tests/controller.mjs
+          node reference/joystick-games/super-mario/tests/capture.mjs
       - name: Verify Used Car Racing controls, 3D runtime and bilingual previews
         env:
           USED_CAR_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-used-car-racing-previews
           GAME_RENDER_OUTPUT: ${{ runner.temp }}/puretv-used-car-rendering-checks
         run: |
-          node joystick-games/used-car-racing/tests/compatibility.mjs
-          node joystick-games/used-car-racing/tests/rendering.mjs
-          node joystick-games/used-car-racing/tests/gallery.mjs
-          node joystick-games/used-car-racing/tests/controller.mjs
-          node joystick-games/used-car-racing/tests/secure-controller.mjs
-          node joystick-games/used-car-racing/tests/integration.mjs
+          node reference/joystick-games/used-car-racing/tests/compatibility.mjs
+          node reference/joystick-games/used-car-racing/tests/rendering.mjs
+          node reference/joystick-games/used-car-racing/tests/gallery.mjs
+          node reference/joystick-games/used-car-racing/tests/controller.mjs
+          node reference/joystick-games/used-car-racing/tests/secure-controller.mjs
+          node reference/joystick-games/used-car-racing/tests/integration.mjs
       - name: Verify Alien Shooter phone controls and actual game scenes
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' || inputs.resource_scope == 'alien-shooter' }}
         env:
           ALIEN_SHOOTER_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-alien-shooter-previews
         run: |
-          node joystick-games/alien-shooter/tests/controller.mjs
-          node joystick-games/alien-shooter/tests/performance.mjs --samples 6 --warmup 1 --regressions --output "$RUNNER_TEMP/puretv-alien-shooter-performance"
-          node joystick-games/alien-shooter/tests/integration.mjs
-          node joystick-games/alien-shooter/tests/runtime-performance.mjs
-          node joystick-games/alien-shooter/tests/animation.mjs --output "$RUNNER_TEMP/puretv-alien-shooter-animation"
+          node reference/joystick-games/alien-shooter/tests/controller.mjs
+          node reference/joystick-games/alien-shooter/tests/performance.mjs --samples 6 --warmup 1 --regressions --output "$RUNNER_TEMP/puretv-alien-shooter-performance"
+          node reference/joystick-games/alien-shooter/tests/integration.mjs
+          node reference/joystick-games/alien-shooter/tests/runtime-performance.mjs
+          node reference/joystick-games/alien-shooter/tests/animation.mjs --output "$RUNNER_TEMP/puretv-alien-shooter-animation"
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
@@ -183,8 +183,8 @@ jobs:
         run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
       - name: Build the Neon Rush Android APK
         run: |
-          python joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar" --receipt "$RUNNER_TEMP/zxing.json"
-          python resource/game-kit/build.py --game joystick-games/neon-rush --output "$RUNNER_TEMP/neon-rush" --cache "$RUNNER_TEMP/neon-rush-cache" --zxing "$RUNNER_TEMP/zxing.jar"
+          python reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar" --receipt "$RUNNER_TEMP/zxing.json"
+          python reference/game-kit/build.py --game reference/joystick-games/neon-rush --output "$RUNNER_TEMP/neon-rush" --cache "$RUNNER_TEMP/neon-rush-cache" --zxing "$RUNNER_TEMP/zxing.jar"
       # Staged game builds stay unsigned; the game publication workflow owns signing.
       - name: Prepare release signing
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.stage_resources }}
@@ -212,7 +212,7 @@ jobs:
           SHORTVIDEO_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-shortvideo-previews
           WEBTV_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-webtv-previews
           CCTV_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-cctv-previews
-        working-directory: resource/launcher/puretv
+        working-directory: tv-apps/launcher/puretv
         run: |
           set -o pipefail
           ./gradlew --no-daemon --continue "-PjackalArtworkDir=$JACKAL_ART_DIR" assembleDebug assembleRelease lintDebug testDebugUnitTest :hifini:verifyReleaseSize :hifini:lintDebug :hifini:testDebugUnitTest :shortvideo:verifyReleaseSize :shortvideo:lintDebug :shortvideo:testDebugUnitTest :webtv:verifyReleaseSize :webtv:lintDebug :webtv:testDebugUnitTest :cctv:verifyReleaseSize :cctv:lintDebug :cctv:testDebugUnitTest :tank:verifyReleaseSize :tank:lintDebug :tank:testDebugUnitTest :jackal:verifyReleaseSize :jackal:lintDebug :jackal:testDebugUnitTest :jewel:verifyReleaseSize :tetris:verifyReleaseSize :super-mario:verifyReleaseSize :used-car-racing:verifyReleaseSize :used-car-racing:lintDebug :used-car-racing:testDebugUnitTest :used-car-racing:assembleDebugAndroidTest :alien-shooter:verifyReleaseSize :alien-shooter:lintDebug :alien-shooter:testDebugUnitTest 2>&1 | tee "$RUNNER_TEMP/android-build.log"
@@ -222,7 +222,7 @@ jobs:
           python - <<'PYTHON'
           import os, pathlib, xml.etree.ElementTree as ET
           messages=[]
-          modules = [pathlib.Path('resource/launcher/puretv/app'), *pathlib.Path('resource/apps').iterdir(), *pathlib.Path('joystick-games').iterdir()]
+          modules = [pathlib.Path('tv-apps/launcher/puretv/app'), *pathlib.Path('tv-apps/apps').iterdir(), *pathlib.Path('reference/joystick-games').iterdir()]
           for report in (xml for module in modules for xml in module.glob('build/test-results/*/TEST-*.xml')):
               for case in ET.parse(report).getroot().iter('testcase'):
                   for failure in case.findall('failure'):
@@ -239,7 +239,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-release-metadata
-          path: resource/launcher/puretv/release-metadata.json
+          path: tv-apps/launcher/puretv/release-metadata.json
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-tv-previews
@@ -248,11 +248,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-debug
-          path: resource/launcher/puretv/app/build/outputs/apk/debug/*.apk
+          path: tv-apps/launcher/puretv/app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: pureTV-release
-          path: resource/launcher/puretv/release-output/*.apk
+          path: tv-apps/launcher/puretv/release-output/*.apk
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
@@ -293,35 +293,35 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: hifini-tv
-          path: resource/apps/hifini/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/hifini/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: shortvideo-tv
-          path: resource/apps/shortvideo/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/shortvideo/build/outputs/apk/**/*.apk
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: webtv
-          path: resource/apps/webtv/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/webtv/build/outputs/apk/**/*.apk
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: cctv-tv
-          path: resource/apps/cctv/build/outputs/apk/**/*.apk
+          path: tv-apps/apps/cctv/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: tank-tv
-          path: joystick-games/tank/build/outputs/apk/**/*.apk
+          path: reference/joystick-games/tank/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: jackal-tv
-          path: joystick-games/jackal/build/outputs/apk/**/*.apk
+          path: reference/joystick-games/jackal/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
@@ -333,7 +333,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: jewel-tv
-          path: joystick-games/jewel/build/outputs/apk/**/*.apk
+          path: reference/joystick-games/jewel/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
@@ -345,7 +345,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: tetris-tv
-          path: joystick-games/tetris/build/outputs/apk/**/*.apk
+          path: reference/joystick-games/tetris/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
@@ -357,7 +357,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: super-mario-tv
-          path: joystick-games/super-mario/build/outputs/apk/**/*.apk
+          path: reference/joystick-games/super-mario/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
@@ -367,7 +367,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: used-car-racing-tv
-          path: joystick-games/used-car-racing/build/outputs/apk/**/*.apk
+          path: reference/joystick-games/used-car-racing/build/outputs/apk/**/*.apk
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
@@ -392,7 +392,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' || inputs.resource_scope == 'alien-shooter' }}
         with:
           name: alien-shooter-tv
-          path: joystick-games/alien-shooter/build/outputs/apk/**/*.apk
+          path: reference/joystick-games/alien-shooter/build/outputs/apk/**/*.apk
           if-no-files-found: error
 
   lan-tls-platform:

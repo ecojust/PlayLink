@@ -10,12 +10,12 @@ on:
       - 'tools/controller-runtime-inputs.py'
       - 'tools/controller-emulator-batch.py'
       - 'tools/readme-controller-qa/**'
-      - 'resource/game-kit/android/**'
-      - 'resource/game-kit/legacy-controller-native/**'
-      - 'resource/game-kit/legacy-controller-web/**'
-      - 'joystick-games/**/game.json'
-      - 'joystick-games/**/src/**'
-      - 'joystick-games/**/build.gradle'
+      - 'reference/game-kit/android/**'
+      - 'reference/game-kit/legacy-controller-native/**'
+      - 'reference/game-kit/legacy-controller-web/**'
+      - 'reference/joystick-games/**/game.json'
+      - 'reference/joystick-games/**/src/**'
+      - 'reference/joystick-games/**/build.gradle'
   workflow_dispatch:
     inputs:
       scope:
@@ -59,11 +59,11 @@ jobs:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
         run: |
           set -euo pipefail
-          resource/launcher/puretv/gradlew --no-daemon --project-dir resource/game-kit/android testDebugUnitTest lintDebug 2>&1 | tee "$RUNNER_TEMP/shared-host.log"
+          tv-apps/launcher/puretv/gradlew --no-daemon --project-dir reference/game-kit/android testDebugUnitTest lintDebug 2>&1 | tee "$RUNNER_TEMP/shared-host.log"
       - name: Prepare the unsigned Neon Rush Game Kit request from this checkout
         if: inputs.scope == 'home-8'
         run: |
-          python3 joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar" --receipt "$RUNNER_TEMP/zxing-receipt.json"
+          python3 reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar" --receipt "$RUNNER_TEMP/zxing-receipt.json"
           python3 tools/controller-status-release.py requests --scope home-8 --source-sha "$GITHUB_SHA" \
             --output "$RUNNER_TEMP/home-kit" --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" --zxing "$RUNNER_TEMP/zxing.jar"
       - uses: actions/upload-artifact@v4
@@ -88,8 +88,8 @@ jobs:
         with:
           name: controller-shared-reports
           path: |
-            resource/game-kit/android/build/reports/
-            resource/game-kit/android/build/test-results/
+            reference/game-kit/android/build/reports/
+            reference/game-kit/android/build/test-results/
             ${{ runner.temp }}/shared-host.log
           if-no-files-found: warn
 
@@ -125,7 +125,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends fonts-wqy-zenhei
           fc-cache -f
           if [ '${{ matrix.group }}' = arcade ]; then
-            python3 joystick-games/jackal/tools/extract-artwork.py --output "$RUNNER_TEMP/jackal-art"
+            python3 reference/joystick-games/jackal/tools/extract-artwork.py --output "$RUNNER_TEMP/jackal-art"
           fi
       - name: Check game models and generated resources
         env:
@@ -135,13 +135,13 @@ jobs:
           import os, pathlib, subprocess, sys
           slugs=subprocess.check_output(['python3','tools/controller-release.py','list','--group',os.environ['CONTROLLER_GROUP']],text=True).split()
           for slug in slugs:
-              tests=sorted(pathlib.Path('joystick-games',slug,'tests').glob('*.test.cjs'))
+              tests=sorted(pathlib.Path('reference/joystick-games',slug,'tests').glob('*.test.cjs'))
               assert tests, slug
               subprocess.run(['node','--test',*map(str,tests)],check=True)
           if 'jackal' in slugs:
-              subprocess.run(['node','joystick-games/jackal/tools/build-levels.cjs','--check'],check=True)
+              subprocess.run(['node','reference/joystick-games/jackal/tools/build-levels.cjs','--check'],check=True)
           if 'alien-shooter' in slugs:
-              subprocess.run(['node','joystick-games/alien-shooter/tools/bake-materials.mjs','--verify'],check=True)
+              subprocess.run(['node','reference/joystick-games/alien-shooter/tools/bake-materials.mjs','--verify'],check=True)
           PY
       - name: Build unsigned release APKs, native tests and lint
         env:
@@ -157,7 +157,7 @@ jobs:
                   print(':'+slug+':'+task)
           PY
           )
-          cd resource/launcher/puretv
+          cd tv-apps/launcher/puretv
           ./gradlew --no-daemon --continue "-PjackalArtworkDir=$RUNNER_TEMP/jackal-art" "${targets[@]}" 2>&1 | tee "$RUNNER_TEMP/controller-${CONTROLLER_GROUP}-build.log"
       - name: Bind unsigned APKs to source and previous release certificates
         run: >-
@@ -174,8 +174,8 @@ jobs:
         with:
           name: controller-build-reports-${{ matrix.group }}
           path: |
-            joystick-games/*/build/reports/
-            joystick-games/*/build/test-results/
+            reference/joystick-games/*/build/reports/
+            reference/joystick-games/*/build/test-results/
             ${{ runner.temp }}/controller-*-build.log
           if-no-files-found: warn
 

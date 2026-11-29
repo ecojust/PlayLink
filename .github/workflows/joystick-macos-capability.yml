@@ -30,7 +30,7 @@ jobs:
           path: workflow-source
           sparse-checkout: |
             .github/workflows
-            joystick-games/qa/tools
+            reference/joystick-games/qa/tools
       - name: Validate the exact probe source
         run: |
           python3 - <<'PY'
@@ -44,6 +44,7 @@ jobs:
           ref: ${{ inputs.source_sha }}
           path: probe-source
           sparse-checkout: |
+            reference/joystick-games
             joystick-games
             puretv-joystick
             .github/workflows
@@ -93,8 +94,10 @@ jobs:
           from pathlib import Path
           source=Path('probe-source').resolve();temp=Path(os.environ['RUNNER_TEMP']);out=temp/'capability';out.mkdir()
           expected=os.environ['PROBE_SOURCE'];assert subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()==expected
-          probe=source/'joystick-games/shared/macos/tools/webgl-probe.swift';data=probe.read_bytes()
-          assert data==subprocess.check_output(['git','-C',str(source),'show',expected+':joystick-games/shared/macos/tools/webgl-probe.swift'])
+          probe_games=source/'reference/joystick-games'
+          if not probe_games.is_dir():probe_games=source/'joystick-games'
+          probe=probe_games/'shared/macos/tools/webgl-probe.swift';data=probe.read_bytes()
+          assert data==subprocess.check_output(['git','-C',str(source),'show',expected+':'+probe.relative_to(source).as_posix()])
           shutil.copy2(probe,out/'executed-webgl-probe.swift')
           shutil.copy2('workflow-source/.github/workflows/joystick-macos-capability.yml',out/'executed-workflow.yml')
           report={'sourceCommit':expected,'workflowSourceCommit':os.environ['GITHUB_SHA'],'runId':int(os.environ['GITHUB_RUN_ID']),'runAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'runner':os.environ['RUNNER_KIND'],'architecture':platform.machine(),'probeSourceSha256':hashlib.sha256(data).hexdigest(),'status':'running','gamesOpened':False,'gameAssetsChanged':False,'installationPackagesIncluded':False,'observations':[]}
@@ -148,10 +151,12 @@ jobs:
           import hashlib,json,os,shutil,subprocess,traceback
           from pathlib import Path
           temp=Path(os.environ['RUNNER_TEMP']);out=temp/'capability';out.mkdir(exist_ok=True)
-          source=Path('probe-source').resolve();original=Path('artifact-source').resolve();tools=Path('workflow-source/joystick-games/qa/tools').resolve()
+          source=Path('probe-source').resolve();original=Path('artifact-source').resolve();tools=Path('workflow-source/reference/joystick-games/qa/tools').resolve()
+          probe_games=source/'reference/joystick-games'
+          if not probe_games.is_dir():probe_games=source/'joystick-games'
           shutil.copy2(temp/'original-package-selection.json',out/'original-package-selection.json')
-          shutil.copy2(source/'joystick-games/tools/macos-packages.py',out/'executed-macos-packages.py')
-          shutil.copy2(source/'joystick-games/tools/macos-catalog-reuse.py',out/'executed-macos-catalog-reuse.py')
+          shutil.copy2(probe_games/'tools/macos-packages.py',out/'executed-macos-packages.py')
+          shutil.copy2(probe_games/'tools/macos-catalog-reuse.py',out/'executed-macos-catalog-reuse.py')
           report={'method':'Separate diagnostic rebuilt hosts; original package applications are verified but never launched or altered','sourceCommit':'a73a1976e7d38ff27b8e457b933519ea66eaa949','packageVerifierSourceCommit':os.environ['PROBE_SOURCE'],'workflowSourceCommit':os.environ['GITHUB_SHA'],'runner':os.environ['RUNNER_KIND'],'originalAppsOpened':False,'gameplayVerified':False,'games':[]}
           def save():(out/'startup-summary.json').write_text(json.dumps(report,indent=2)+'\n')
           save()
@@ -163,7 +168,7 @@ jobs:
               verification=out/(game+'-original-package-verification.json')
               env=dict(os.environ,GITHUB_SHA=os.environ['PROBE_SOURCE'],ARTIFACT_SOURCE_COMMIT=report['sourceCommit'],ARTIFACT_SOURCE_RUN='44150598155',ARTIFACT_SOURCE_ATTEMPT='1')
               with (out/(game+'-original-package-verification.log')).open('w') as stream:
-                result=subprocess.run(['python3',str(source/'joystick-games/tools/macos-packages.py'),'--directory',str(package),'--output',str(verification),'--artifact-source-checkout',str(original)],env=env,stdout=stream,stderr=subprocess.STDOUT,timeout=300)
+                result=subprocess.run(['python3',str(probe_games/'tools/macos-packages.py'),'--directory',str(package),'--output',str(verification),'--artifact-source-checkout',str(original)],env=env,stdout=stream,stderr=subprocess.STDOUT,timeout=300)
               assert result.returncode==0
               verified=json.loads(verification.read_text());assert verified['status']=='passed' and verified['originalPackageBytesReused'] is True
               assert verified['artifactSourceCommit']==report['sourceCommit'] and verified['qaSourceCommit']==os.environ['PROBE_SOURCE']

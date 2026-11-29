@@ -8,10 +8,10 @@ from zipfile import ZipFile
 from pathlib import PurePosixPath
 
 from host import ALIASES
-from hosted_games import hosted_cover, hosted_games
 from launcher import matching_file
-from prepare_standalone import ROOT, source_revision, tracked_file
-from stage_web_games import write_player_assets, write_player_cover
+from prepare_standalone import source_revision
+from stage_web_games import write_player_assets
+from web_projects import stage_web_projects, web_projects
 
 
 def adapt_android_entry(slug, target):
@@ -41,26 +41,16 @@ def adapt_android_entry(slug, target):
 def stage(apks, output):
     source = Path(__file__).resolve().parent
     catalog = json.loads((source / 'catalog.json').read_text(encoding='utf-8'))
-    online_only = set(json.loads((source / 'online-only.json').read_text(encoding='utf-8')))
     revision = source_revision()
     output.mkdir(parents=True, exist_ok=True)
     for name in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
         shutil.copyfile(source / name, output / name)
 
-    # Browsing the online section also works without contacting the authors' sites.
-    for game in hosted_games():
-        target = output / game['id']
-        target.mkdir()
-        (target / 'thumb.webp').write_bytes(hosted_cover(game, tracked_file))
-
     for game in catalog:
         slug = game['id']
         target = output / slug
         target.mkdir()
-        directory = 'joystick-games/' + slug
-        if slug in online_only:
-            write_player_cover(directory, target)
-            continue
+        directory = 'reference/joystick-games/' + slug
         filename = game['url'].rsplit('/', 1)[1]
         apk = apks / slug / filename
         if not matching_file(apk, game):
@@ -82,6 +72,8 @@ def stage(apks, output):
                     shutil.copyfileobj(source, output_file)
             adapt_android_entry(slug, target)
             write_player_assets(archive, pinned, directory, target)
+
+    stage_web_projects(output, web_projects())
 
 
 if __name__ == '__main__':

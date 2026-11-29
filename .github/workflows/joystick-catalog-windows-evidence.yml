@@ -36,7 +36,7 @@ jobs:
       - name: Verify original run and select its artifact
         id: select
         run: |
-          python3 joystick-games/tools/windows-read-evidence.py select
+          python3 reference/joystick-games/tools/windows-read-evidence.py select
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -45,4 +45,4 @@ jobs:
           path: ${{ runner.temp }}/windows-original/evidence
       - name: Preserve verified existing bytes and explicit missing original files
         run: |
-          python3 joystick-games/tools/windows-read-evidence.py export
+          python3 reference/joystick-games/tools/windows-read-evidence.py export

@@ -8,6 +8,7 @@ mod client_updates;
 mod forum;
 mod game_controllers;
 mod launcher_covers;
+mod local_game_apk;
 mod local_game_player;
 mod local_games;
 mod market;
@@ -600,6 +601,26 @@ async fn build_web_game_apk(
     app: tauri::AppHandle,
     bridge: tauri::State<'_, Bridge>,
 ) -> Result<web_game_apk::GameApk, String> {
+    run_game_apk_build(game_id, on_progress, app, bridge, false).await
+}
+
+#[tauri::command]
+async fn build_local_game_apk(
+    game_id: String,
+    on_progress: tauri::ipc::Channel<market::Progress>,
+    app: tauri::AppHandle,
+    bridge: tauri::State<'_, Bridge>,
+) -> Result<web_game_apk::GameApk, String> {
+    run_game_apk_build(game_id, on_progress, app, bridge, true).await
+}
+
+async fn run_game_apk_build(
+    game_id: String,
+    on_progress: tauri::ipc::Channel<market::Progress>,
+    app: tauri::AppHandle,
+    bridge: tauri::State<'_, Bridge>,
+    local: bool,
+) -> Result<web_game_apk::GameApk, String> {
     let directory = app.path().app_data_dir().map_err(|_| "无法定位数据目录")?;
     let guard = GameApkOperation {
         _operation: begin_market_operation(&bridge)?,
@@ -609,16 +630,17 @@ async fn build_web_game_apk(
     let bridge = bridge.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
         let _guard = guard;
-        web_game_apk::prepare(
-            &directory,
-            &game_id,
-            &bridge.cancel,
-            |progress| {
-                on_progress
-                    .send(progress)
-                    .map_err(|_| "游戏窗口已关闭".into())
-            },
-        )
+        let report = |progress| {
+            on_progress
+                .send(progress)
+                .map_err(|_| "游戏窗口已关闭".into())
+        };
+        if local {
+            let game = local_games::validated_game(&app, &game_id)?;
+            local_game_apk::prepare(&directory, &game, &bridge.cancel, report)
+        } else {
+            web_game_apk::prepare(&directory, &game_id, &bridge.cancel, report)
+        }
     })
     .await
     .map_err(|_| "游戏安装包任务异常结束".to_string())?
@@ -917,7 +939,7 @@ fn pick_adb(app: &tauri::AppHandle) -> Result<Option<String>, String> {
 fn open_resource(resource: &str, app: tauri::AppHandle) -> Result<(), String> {
     let url = match resource {
         "repository" => "https://github.com/ecojust/pureTV",
-        "catalog" => "https://github.com/ecojust/pureTV/tree/master/resource",
+        "catalog" => "https://github.com/ecojust/pureTV/tree/master/tv-apps",
         "releases" => "https://github.com/ecojust/pureTV/releases",
         "market" => "https://apps.b14f.com/launcher/",
         "client" => client_updates::SOURCE_URL,
@@ -1120,34 +1142,47 @@ fn open_package_resource(
         .map_err(|_| "无法打开浏览器".into())
 }
 
-#[tauri::command]
-fn mcp_info(info: tauri::State<'_, mcp::Info>) -> mcp::Info {
-    info.inner().clone()
+struct McpSessions {
+    device: mcp::Info,
+    games: mcp::Info,
 }
 
-fn mcp_call(
-    app: &tauri::AppHandle,
-    bridge: &Bridge,
-    name: &str,
-    args: Value,
-) -> Result<Value, String> {
-    if bridge.closing.load(Ordering::Acquire) {
+fn remove_mcp_session(info: &mcp::Info) {
+    if let Err(error) = std::fs::remove_file(&info.session_path) {
+        if error.kind() != std::io::ErrorKind::NotFound {
+            eprintln!(
+                "无法删除 MCP 会话文件 {}: {error}",
+                info.session_path.display()
+            );
+        }
+    }
+}
+
+#[tauri::command]
+fn mcp_info(sessions: tauri::State<'_, McpSessions>) -> mcp::Info {
+    sessions.device.clone()
+}
+
+#[tauri::command]
+fn game_mcp_info(sessions: tauri::State<'_, McpSessions>) -> mcp::Info {
+    sessions.games.clone()
+}
+
+fn game_mcp_call(app: &tauri::AppHandle, name: &str, args: Value) -> Result<Value, String> {
+    if app.state::<Bridge>().closing.load(Ordering::Acquire) {
         return Err("管理器正在退出".into());
     }
     match name {
-        "list_local_games" => return Ok(json!(local_games::list(app)?)),
-        "register_local_game" => {
-            return Ok(json!(local_games::register(
-                app,
-                args["directory"].as_str().ok_or("缺少游戏目录")?,
-                args["title"].as_str(),
-            )?));
-        }
+        "list_local_games" => Ok(json!(local_games::list(app)?)),
+        "register_local_game" => Ok(json!(local_games::register(
+            app,
+            args["directory"].as_str().ok_or("缺少游戏目录")?,
+            args["title"].as_str(),
+            args["cover"].as_str(),
+        )?)),
         "open_local_game" => {
             let id = args["id"].as_str().ok_or("缺少本地游戏标识")?;
-            if !local_games::list(app)?.iter().any(|game| game.id == id) {
-                return Err("找不到已登记的本地游戏".into());
-            }
+            let game = local_games::find(app, id)?;
             let controllers = app.state::<GameControllers>();
             let active = controllers.0.lock().map_err(|_| "手柄服务不可用")?;
             if let Some(server) = active.as_ref() {
@@ -1156,11 +1191,13 @@ fn mcp_call(
                 }
                 return Err("另一个游戏正在运行，请先退出当前游戏".into());
             }
-            app.emit_to("main", "play-local-game", json!({"id":id}))
-                .map_err(|error| error.to_string())?;
-            return Ok(json!({"requested":true,"id":id}));
+            app.state::<local_games::Library>().request_open(game, || {
+                app.emit_to("main", "play-local-game", ())
+                    .map_err(|error| error.to_string())
+            })?;
+            Ok(json!({"requested":true,"id":id}))
         }
-        "get_gamepad_protocol" => return Ok(mcp::gamepad_protocol()),
+        "get_gamepad_protocol" => Ok(mcp::gamepad_protocol()),
         "get_gamepad_state" | "test_gamepad_button" => {
             let controllers = app.state::<GameControllers>();
             let active = controllers.0.lock().map_err(|_| "手柄服务不可用")?;
@@ -1173,12 +1210,20 @@ fn mcp_call(
                 state["active"] = json!(true);
                 return Ok(state);
             }
-            return server.ok_or("请先打开本地游戏")?.test_button(
+            server.ok_or("请先打开本地游戏")?.test_button(
                 args["session"].as_str().ok_or("缺少手柄会话")?,
                 args["key"].as_str().ok_or("缺少按键")?,
-            );
+            )
         }
-        _ => {}
+        _ => Err("未知的游戏 MCP 工具".into()),
+    }
+}
+
+fn device_mcp_call(app: &tauri::AppHandle, name: &str, args: Value) -> Result<Value, String> {
+    let state = app.state::<Bridge>();
+    let bridge = state.inner();
+    if bridge.closing.load(Ordering::Acquire) {
+        return Err("管理器正在退出".into());
     }
     if name == "close_manager" {
         if args["confirmShutdown"] != true {
@@ -1442,11 +1487,12 @@ fn main() {
     if let Some(code) = client_install::helper_entry(&args) {
         std::process::exit(code);
     }
-    if args.get(1).is_some_and(|arg| arg == "--mcp") {
+    let flag = args.get(1).and_then(|arg| arg.to_str()).unwrap_or_default();
+    if let Some(service) = mcp::Service::from_cli_flag(flag) {
         let result = args
             .get(2)
-            .ok_or_else(|| "用法：puretv-desktop --mcp <管理器显示的会话文件路径>".to_string())
-            .and_then(|path| mcp::relay(std::path::Path::new(path)));
+            .ok_or_else(|| format!("用法：puretv-desktop {flag} <管理器显示的会话文件路径>"))
+            .and_then(|path| mcp::relay(service, std::path::Path::new(path)));
         if let Err(error) = result {
             eprintln!("{error}");
             std::process::exit(1)
@@ -1500,14 +1546,21 @@ fn main() {
                 market_progress: Arc::new(Mutex::new(None)),
                 game_apk_channel: Arc::new(Mutex::new(None)),
             };
-            let handle = app.handle().clone();
-            let service = bridge.clone();
-            let info = mcp::start(
-                &directory,
-                Arc::new(move |name, args| mcp_call(&handle, &service, name, args)),
-            )?;
-            app.manage(info);
             app.manage(bridge);
+            let device_app = app.handle().clone();
+            let device = mcp::start(
+                mcp::Service::Device,
+                &directory,
+                Arc::new(move |name, args| device_mcp_call(&device_app, name, args)),
+            )?;
+            let game_app = app.handle().clone();
+            let games = mcp::start(
+                mcp::Service::Games,
+                &directory,
+                Arc::new(move |name, args| game_mcp_call(&game_app, name, args)),
+            )
+            .inspect_err(|_| remove_mcp_session(&device))?;
+            app.manage(McpSessions { device, games });
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -1537,6 +1590,7 @@ fn main() {
             set_market_seen_apps,
             download_market_item,
             build_web_game_apk,
+            build_local_game_apk,
             cancel_web_game_apk,
             save_web_game_apk,
             install_market_item,
@@ -1556,18 +1610,25 @@ fn main() {
             local_game_player::local_game_base,
             local_games::list_local_games,
             local_games::choose_local_game,
+            local_games::pending_local_game_open,
+            local_games::finish_local_game_open,
             local_games::play_local_game,
             local_games::release_local_game,
             start_game_controllers,
             stop_game_controllers,
             game_controller_state,
-            mcp_info
+            mcp_info,
+            game_mcp_info
         ])
         .build(context)
         .expect("无法启动 pureTV 电视管理器")
         .run(|app, event| {
             if matches!(event, tauri::RunEvent::Exit) {
                 app.state::<GameControllers>().close();
+                if let Some(sessions) = app.try_state::<McpSessions>() {
+                    remove_mcp_session(&sessions.device);
+                    remove_mcp_session(&sessions.games);
+                }
             }
             if let tauri::RunEvent::ExitRequested { api, .. } = event {
                 if request_shutdown(app) {

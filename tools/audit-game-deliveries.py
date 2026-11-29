@@ -158,7 +158,9 @@ def main():
     ap.add_argument('--aapt', default='/workspace/scratch/game-toolchain/android-sdk/build-tools/34.0.0/aapt')
     args = ap.parse_args()
     root = Path(args.root).resolve()
-    progress_path = root/'resource/game-kit/progress.json'
+    # Historical audits can target a checkout predating the reference directory.
+    kit = 'reference/game-kit' if (root/'reference/game-kit').is_dir() else 'resource/game-kit'
+    progress_path = root/kit/'progress.json'
     progress_bytes = progress_path.read_bytes()
     progress = json.loads(progress_bytes)
     through = args.through or progress['completed']
@@ -276,11 +278,13 @@ def main():
                     cfg=json.loads(z.read('assets/game-config.json'))
                     for key in ['id','version','packageName']:ck('apk.gameConfig.'+key,cfg.get(key),g.get(key))
                     ck('apk.gameConfig.versionCode',cfg.get('versionCode'),game_config.get('versionCode'))
-                    for name,relative in [('game-model.js',g['path']+'/src/main/assets/game-model.js'),('game.js',g['path']+'/src/main/assets/game.js'),('renderer.js','resource/game-kit/web/renderer.js')]:
+                    for name,relative in [('game-model.js',g['path']+'/src/main/assets/game-model.js'),('game.js',g['path']+'/src/main/assets/game.js'),('renderer.js',kit+'/web/renderer.js')]:
                         source=root/relative
                         ck('publishedSource.'+name+':exists',source.is_file(),True)
                         if source.is_file():ck('apkVsPublishedSource.'+name,actual_assets.get(name),digest(source))
                         frozen=git('show',g['sourceCommit']+':'+relative)
+                        if frozen.returncode and name == 'renderer.js' and kit == 'reference/game-kit':
+                            frozen=git('show',g['sourceCommit']+':resource/game-kit/web/renderer.js')
                         ck('frozenSource.'+name+':exists',frozen.returncode,0)
                         if frozen.returncode==0:ck('apkVsFrozenSource.'+name,actual_assets.get(name),sha(frozen.stdout))
                     model_groups[actual_assets.get('game-model.js')].append(n)
@@ -463,11 +467,16 @@ def main():
                             item['temporaryReferences'].append({'field':f,'reference':v,'scope':'explicitly-not-included-in-release' if excluded else scope or 'absolute-temporary'});continue
                         if v.startswith('/workspace/pureTV/') or v.startswith('/workspace/pureTV-publish/'):
                             prefix='/workspace/pureTV-publish/' if v.startswith('/workspace/pureTV-publish/') else '/workspace/pureTV/'
-                            candidates=[root/v[len(prefix):]]
+                            relative = v[len(prefix):]
+                            candidates = [root/relative]
+                            if relative.startswith('docs/'):
+                                candidates.append(root/'reference'/relative)
                         elif v.startswith('/'):
                             item['temporaryReferences'].append({'field':f,'reference':v,'scope':'external-absolute'});continue
-                        elif v.startswith(('resource/','tools/','docs/')):
-                            candidates=[app/v,root/v] if v.startswith('docs/') else [root/v]
+                        elif v.startswith('docs/'):
+                            candidates = [app/v, root/v, root/'reference'/v]
+                        elif v.startswith(('tv-apps/', 'resource/', 'tools/', 'reference/')):
+                            candidates = [root/v]
                         else:candidates=[owner.parent/v,app/v,docs/v,root/v]
                         path=next((p.resolve() for p in candidates if p.is_file()),candidates[0].resolve())
                         present=path.is_file() and root in path.parents

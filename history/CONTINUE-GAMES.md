@@ -2,15 +2,15 @@
 
 此文档记录百款游戏计划的历史环境。复核该批交付时，使用清理前的提交 `7cba602` 及其[交付清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)。
 
-先读 [INDEX](INDEX.md)、当前任务记录、[交付队列](game-delivery-state.json)，然后核对 `master` 的 `resource/game-kit/progress.json` 与实际 Git 状态。队列是提示，不是验收证据；已发布记录以各游戏 `docs/verification.json` 和对应提交为准。
+先读 [INDEX](INDEX.md)、当前任务记录、[交付队列](game-delivery-state.json)，然后核对 `master` 的 `reference/game-kit/progress.json` 与实际 Git 状态。队列是提示，不是验收证据；已发布记录以各游戏 `docs/verification.json` 和对应提交为准。
 
-百款任务已完成，正式进度100/100，待办队列为空。[最终审计与限制](../resource/game-kit/docs/delivery-audits/README.md)已归档。下面步骤用于历史重建或后续维护，不表示仍有候选等待发布。
+百款任务已完成，正式进度100/100，待办队列为空。[最终审计与限制](../reference/game-kit/docs/delivery-audits/README.md)已归档。下面步骤用于历史重建或后续维护，不表示仍有候选等待发布。
 
 ## 环境或上下文丢失后
 
 1. 本次开发源码保存在远端 `feat/games-49-51`；该分支名称沿用早期任务，不表示仅包含49–51。正式资源在 `master`；开发分支的本地目录元数据可能是早期快照，不能替代master的交付计数。使用独立工作树，避免把全部候选一起合入发布分支。
 2. 重建已发布游戏时，从master的progress.json、resource.json和签名receipt读取确切 `sourceCommit` 与 `signingRun`；未来有新待办时才使用队列字段。只有 `draftCommit` 表示尚未完成画面冻结。不要把签名后的新模型／renderer与旧包、旧录像混用。
-3. `scratch` 是可丢弃的本次缓存。签名成功的包可凭 `signingRun`、`sourceCommit`、`id` 使用 [fetch-signed.py](../resource/game-kit/fetch-signed.py) 重新下载核验，详见 [BUILD](../resource/game-kit/BUILD.md)。正式来源由receipt和实际资产哈希确认。
+3. `scratch` 是可丢弃的本次缓存。签名成功的包可凭 `signingRun`、`sourceCommit`、`id` 使用 [fetch-signed.py](../reference/game-kit/fetch-signed.py) 重新下载核验，详见 [BUILD](../reference/game-kit/BUILD.md)。正式来源由receipt和实际资产哈希确认。
 4. 从已核验APK提取完整 `assets/` 到新的临时目录；把 `game-model.js`、`game.js` 与冻结源码逐字节比较。不要只复制两份游戏文件而遗漏公共运行时、配置与资源索引。
 5. 未完成的QA可从每款 `tests/` 重建：作者 `model-test.cjs`、独立 `independent-check.cjs`／`.mjs`、专项 `browser-checks.mjs`、共享 `qa.mjs`、`automation.mjs` 和 `recipe.json`。实际文件与脚本参数优先，阅读脚本再执行。已经通过且源码未变的检查可以复用，但必须保留原始报告及对应哈希。
 
@@ -21,14 +21,14 @@
 ```bash
 node resource/apps/<id>/tests/browser-checks.mjs \
   --assets <absolute-assets> --output <absolute-browser-output>
-node resource/game-kit/qa/qa.mjs \
+node reference/game-kit/qa/qa.mjs \
   --assets <absolute-assets> --output <absolute-shared-output> \
   --automation <absolute-game-tests>/automation.mjs \
   --recipe <absolute-game-tests>/recipe.json --record \
   --apk <absolute-signed-apk> --package <actual-package-name>
 ```
 
-依赖、录制和报告说明见 [QA README](../resource/game-kit/qa/README.md)。本次环境把 `PURETV_PACKAGE` 指向仓库外已安装Playwright的package.json；新环境需要重新配置，不依赖旧绝对路径。浏览器会话继续串行，结束后明确交接；模型检查和签名构建可并行。
+依赖、录制和报告说明见 [QA README](../reference/game-kit/qa/README.md)。本次环境把 `PURETV_PACKAGE` 指向仓库外已安装Playwright的package.json；新环境需要重新配置，不依赖旧绝对路径。浏览器会话继续串行，结束后明确交接；模型检查和签名构建可并行。
 
 ## 单款最终交付
 

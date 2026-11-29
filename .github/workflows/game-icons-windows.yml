@@ -19,8 +19,8 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             tools/pc-games
-            joystick-games/tools
-            joystick-games/shared/windows/Sources
+            reference/joystick-games/tools
+            reference/joystick-games/shared/windows/Sources
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

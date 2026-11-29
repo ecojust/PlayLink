@@ -42,7 +42,7 @@ def hints(path):
 
 
 def build():
-    fork = ROOT / 'fork'
+    fork = ROOT / 'reference/fork'
     tree = read(fork / 'upstream/tree.json')
     commit = read(fork / 'upstream/commit.json')
     archive = read(fork / 'catalog.json')
@@ -89,7 +89,7 @@ def build():
         if group['descriptionBasis'] == 'upstream-readme':
             assert evidence, key
         for entry in evidence:
-            assert entry['path'] == 'fork/upstream/README.md' and 1 <= entry['line'] <= len(readme)
+            assert entry['path'] == 'reference/fork/upstream/README.md' and 1 <= entry['line'] <= len(readme)
         records = []
         for path in sorted(group['paths']):
             assert path in expected and path not in seen, path
@@ -164,9 +164,9 @@ P1：优先验证轻量核心功能；P2：需要先确认内容/接口或较多
 
 | 方向 | 建议起点 | 已有基础 |
 | --- | --- | --- |
-| 应用管理 / 局域网传APK | [应用管家](planning/replication-notes.md#app-housekeeper)、[野草助手](planning/replication-notes.md#wild-grass-assistant) | [putrtv商城](../resource/apps/putrtv-store/)已有安装流程，可评估复用其校验和遥控器交互。 |
-| 原创儿童练习 | [宝宝趣学类功能](planning/replication-notes.md#baby-fun-learning) | [Game Kit](../resource/game-kit/README.md)已有输入和关卡机制，可用于新的数字、颜色、图形练习。 |
-| 哔哩哔哩客户端功能 | [BV](planning/replication-notes.md#bv)、[上游BiliTV](planning/replication-notes.md#bili-tv-upstream) | [现有哔哩哔哩应用](../resource/apps/bilibili/)已有搜索、登录和播放实现，可先评估完善；与上游同名软件不推定同源。 |
+| 应用管理 / 局域网传APK | [应用管家](planning/replication-notes.md#app-housekeeper)、[野草助手](planning/replication-notes.md#wild-grass-assistant) | [putrtv商城](../../tv-apps/apps/putrtv-store/)已有安装流程，可评估复用其校验和遥控器交互。 |
+| 原创儿童练习 | [宝宝趣学类功能](planning/replication-notes.md#baby-fun-learning) | [Game Kit](../game-kit/README.md)已有输入和关卡机制，可用于新的数字、颜色、图形练习。 |
+| 哔哩哔哩客户端功能 | [BV](planning/replication-notes.md#bv)、[上游BiliTV](planning/replication-notes.md#bili-tv-upstream) | [现有哔哩哔哩应用](../../tv-apps/apps/bilibili/)已有搜索、登录和播放实现，可先评估完善；与上游同名软件不推定同源。 |
 
 同类K歌产品可共用一个轻量点歌和播放内核；17个品牌条目不必对应17个新项目。上述方向尚未开工，复用也需要逐项验证。
 ''']
@@ -217,20 +217,20 @@ P1：优先验证轻量核心功能；P2：需要先确认内容/接口或较多
     writer.writeheader()
     for file in files:
         writer.writerow({key: ' | '.join(file[key]) if isinstance(file[key], list) else file[key] for key in columns})
-    outputs = {'fork/OVERSIZED.md': '\n\n'.join(overview) + '\n',
-               'fork/planning/replication-notes.md': '\n\n'.join(details).rstrip() + '\n',
-               'fork/planning/oversized-apks.md': '\n\n'.join(package_md) + '\n',
-               'fork/planning/oversized.json': json.dumps(result, ensure_ascii=False, indent=2) + '\n',
-               'fork/planning/oversized.csv': buffer.getvalue()}
+    outputs = {'reference/fork/OVERSIZED.md': '\n\n'.join(overview) + '\n',
+               'reference/fork/planning/replication-notes.md': '\n\n'.join(details).rstrip() + '\n',
+               'reference/fork/planning/oversized-apks.md': '\n\n'.join(package_md) + '\n',
+               'reference/fork/planning/oversized.json': json.dumps(result, ensure_ascii=False, indent=2) + '\n',
+               'reference/fork/planning/oversized.csv': buffer.getvalue()}
     # Tables must remain contiguous in CommonMark despite section spacing.
-    for name in ['fork/OVERSIZED.md', 'fork/planning/oversized-apks.md']:
+    for name in ['reference/fork/OVERSIZED.md', 'reference/fork/planning/oversized-apks.md']:
         outputs[name] = re.sub(r'(?m)(^\|[^\n]*\|)\n\n(?=\|)', r'\1\n', outputs[name])
     report = {'status': 'passed', 'source': source, 'statistics': stats,
               'exactCoverage': True, 'noImportedSmallApksIncluded': True,
               'eachPathAssignedOnce': True, 'validReadmeEvidenceLines': True,
               'largeApksDownloaded': bool(imported_oversized), 'physicalTvTested': False,
               'outputs': {name: hashlib.sha256(value.encode()).hexdigest() for name, value in outputs.items()}}
-    outputs['fork/planning/validation.json'] = json.dumps(report, ensure_ascii=False, indent=2) + '\n'
+    outputs['reference/fork/planning/validation.json'] = json.dumps(report, ensure_ascii=False, indent=2) + '\n'
     return outputs, stats
 
 

@@ -4704,9 +4704,199 @@
       },
       "files": [
         {
+          "path": "web/kart-rush/THIRD-PARTY-NOTICES.txt",
+          "bytes": 1675,
+          "sha256": "3fb3b1c23a17c3cc3f56653e09a9ddac845326cc26ca8b611e113ba0499bd117"
+        },
+        {
+          "path": "web/kart-rush/UPSTREAM-LICENSE.txt",
+          "bytes": 504,
+          "sha256": "b09f8d6867c7526d119423c20b7e092f9d0f680dadf8e0ecd54edd5debf490bf"
+        },
+        {
+          "path": "web/kart-rush/android-entry.html",
+          "bytes": 31299,
+          "sha256": "244a7af53a7f3786c3668fb578f19e14170652a9390fe8de957d3e731d0d2d88"
+        },
+        {
+          "path": "web/kart-rush/asset-provenance.json",
+          "bytes": 2809,
+          "sha256": "91492936e26e26d45f49d45de3a4a0b00e7e3284366442ee2bdcecea90e588cf"
+        },
+        {
+          "path": "web/kart-rush/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/kart-rush/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/kart-rush/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/kart-rush/drivers.js",
+          "bytes": 133518,
+          "sha256": "40cf40e7e8c3375ee2d532ebd6c4f8bd96af2e5f281e2611f4a55a10f6d88247"
+        },
+        {
+          "path": "web/kart-rush/game-config.json",
+          "bytes": 738,
+          "sha256": "a0642fa2c78b7b72c1ebc2f253554b8bd67881491aa8478240402a0dc8291fb4"
+        },
+        {
+          "path": "web/kart-rush/icons/apple-touch-icon.png",
+          "bytes": 28322,
+          "sha256": "1835be0194afa96351e8dca547c55b16ef434aff35f6dc9b101c9322b57c471e"
+        },
+        {
+          "path": "web/kart-rush/icons/icon-192.png",
+          "bytes": 30834,
+          "sha256": "09531fe72e6e531887f924a337e1a9ffb2cc5b4716c6b78251c339e261576a3d"
+        },
+        {
+          "path": "web/kart-rush/karts.js",
+          "bytes": 28240,
+          "sha256": "d701b824f43926ee328c463568087714da8720d8ad57b5d905167bc15383d838"
+        },
+        {
+          "path": "web/kart-rush/main.js",
+          "bytes": 566483,
+          "sha256": "0f06b66f3401f56b66f9c7761af27a460c4d9fea76c5f82e79c5082501a976f2"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
+          "bytes": 1675,
+          "sha256": "3fb3b1c23a17c3cc3f56653e09a9ddac845326cc26ca8b611e113ba0499bd117"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/apk-assets_UPSTREAM-LICENSE.txt",
+          "bytes": 504,
+          "sha256": "b09f8d6867c7526d119423c20b7e092f9d0f680dadf8e0ecd54edd5debf490bf"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/apk-assets_asset-provenance.json",
+          "bytes": 2809,
+          "sha256": "91492936e26e26d45f49d45de3a4a0b00e7e3284366442ee2bdcecea90e588cf"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/apk-assets_vendor_CANNON-LICENSE.txt",
+          "bytes": 1125,
+          "sha256": "4714d0272f50cb21fe46fe29333c7c600d3c85b5ebd2a80f4db07e8cfccbf5b2"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/apk-assets_vendor_THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/apk-res_raw_license.txt",
+          "bytes": 1121,
+          "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/desktop-host-LICENSE.txt",
+          "bytes": 1121,
+          "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/game-NOTICE.md",
+          "bytes": 1675,
+          "sha256": "3fb3b1c23a17c3cc3f56653e09a9ddac845326cc26ca8b611e113ba0499bd117"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/game-upstream.json",
+          "bytes": 2686,
+          "sha256": "4a761d52bf7eddf2cf4d8364d54af312819b0ac8323de02503938aa651f0dac2"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/source.json",
+          "bytes": 381,
+          "sha256": "5941ae15e4f716866f7f29390bf6c2cc8de06f4e0a99421d095f684c89002e87"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/zxing-LICENSE.txt",
+          "bytes": 13320,
+          "sha256": "3f62881f0566227a24b12e5a754cc79f39aaa94883038e95c94812e1f50af42f"
+        },
+        {
+          "path": "web/kart-rush/puretv-licenses/zxing-NOTICE.txt",
+          "bytes": 664,
+          "sha256": "4db4b60aace29ec6c5c4f13ca9cac1930d3c0c54bcc67dceead0c10771120e66"
+        },
+        {
+          "path": "web/kart-rush/shared/web/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/kart-rush/shared/web/input.js",
+          "bytes": 13578,
+          "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+        },
+        {
+          "path": "web/kart-rush/sound.js",
+          "bytes": 40979,
+          "sha256": "b3dda525fb5d3da4da76ba709e2ef4d5198ec0c752b710fbf043b1716b78f4e7"
+        },
+        {
+          "path": "web/kart-rush/style.css",
+          "bytes": 69435,
+          "sha256": "fdaef89fd2966cd846581eb94cbe6f2c4dd0ffe443c878520b14a847cc2d44a2"
+        },
+        {
           "path": "web/kart-rush/thumb.png",
           "bytes": 81015,
           "sha256": "7a18768a07d59fec0a2e08b5b99161395373eccccdbd8aa62b4c4ae294804da6"
+        },
+        {
+          "path": "web/kart-rush/tv-input.js",
+          "bytes": 967,
+          "sha256": "ed3d741303663c9f1ee8ba98a7fb6574afc802bc252be3f7d28ea8e8b1f2764b"
+        },
+        {
+          "path": "web/kart-rush/tv.css",
+          "bytes": 1997,
+          "sha256": "01b0935602b3e48de2fd611aec66da49dc98cd8628abab0df0c2aa03e8546551"
+        },
+        {
+          "path": "web/kart-rush/tv.html",
+          "bytes": 31448,
+          "sha256": "fe0f48129658811cad0930581e7730021e12101365a6f6591e6b8248041ac5f1"
+        },
+        {
+          "path": "web/kart-rush/tv.js",
+          "bytes": 6919,
+          "sha256": "3be0ec5450d4c40c4b2b352c03af9076ba189e91fe3bbc9672f8af35b63095ad"
+        },
+        {
+          "path": "web/kart-rush/ui-icons.js",
+          "bytes": 7958,
+          "sha256": "3b70da540f67d25553fcce18ab287a0f29455e1bc66da0be29f5b1609295e10e"
+        },
+        {
+          "path": "web/kart-rush/vendor/CANNON-LICENSE.txt",
+          "bytes": 1125,
+          "sha256": "4714d0272f50cb21fe46fe29333c7c600d3c85b5ebd2a80f4db07e8cfccbf5b2"
+        },
+        {
+          "path": "web/kart-rush/vendor/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+        },
+        {
+          "path": "web/kart-rush/vendor/cannon-es.js",
+          "bytes": 346256,
+          "sha256": "f0700cbd3a482954949b9d58c1b0f76dcc74767750297647a39d8c40dd63d37c"
+        },
+        {
+          "path": "web/kart-rush/vendor/three.module.js",
+          "bytes": 1272972,
+          "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
         }
       ]
     },
@@ -5297,6 +5487,82 @@
       ]
     },
     {
+      "id": "horizon-drive",
+      "zh": "地平线驾驶",
+      "en": "Horizon Drive",
+      "category": "racing",
+      "upstream": "https://github.com/vuyp/horizon-drive",
+      "playUrl": "https://ecojust.github.io/pureTV/games/horizon-drive/tv.html",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/horizon-drive/THIRD-PARTY-NOTICES.txt",
+          "bytes": 3903,
+          "sha256": "f37147f4ffb1bcdeec939e07e789096bb9baf1f5806436041df3e1e73a58d142"
+        },
+        {
+          "path": "web/horizon-drive/android-entry.html",
+          "bytes": 527,
+          "sha256": "893f6e33173e4dfd635b2c5e169f934d05fc01c30f6ef4397a1eb89904896290"
+        },
+        {
+          "path": "web/horizon-drive/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/horizon-drive/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/horizon-drive/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/horizon-drive/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/horizon-drive/game-config.json",
+          "bytes": 616,
+          "sha256": "68757791c1f07f8db6ce6a3fd866f94c71e697290467c5324096671fd454437c"
+        },
+        {
+          "path": "web/horizon-drive/horizon-drive.css",
+          "bytes": 33346,
+          "sha256": "c8b0bbc83b086f52f11ad05e1015ae6dcf328a8ad7012bceed0e8fdfa88e72a5"
+        },
+        {
+          "path": "web/horizon-drive/horizon-drive.js",
+          "bytes": 1509661,
+          "sha256": "3dd230b0485321c105a256e7e2d2ad96409bc49485854f4a32324639128b2556"
+        },
+        {
+          "path": "web/horizon-drive/input.js",
+          "bytes": 13578,
+          "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+        },
+        {
+          "path": "web/horizon-drive/thumb.png",
+          "bytes": 207826,
+          "sha256": "ce589bec81ba3d74a7326443dd239ff22da53141b99e8ad07fcc6e6162eed50e"
+        },
+        {
+          "path": "web/horizon-drive/tv-controls.js",
+          "bytes": 8767,
+          "sha256": "c5213cc8807d020f431849d2dcbe5b67535c379d71eaa426d904ae10d1c0a1d0"
+        },
+        {
+          "path": "web/horizon-drive/tv.html",
+          "bytes": 658,
+          "sha256": "3b755cc7fe5cb8f071c03e6e3c144ca6f4395a969880ffd0707932085debc2b3"
+        }
+      ]
+    },
+    {
       "id": "alien-shooter",
       "zh": "孤胆枪手",
       "en": "Alien Shooter",
@@ -5468,9 +5734,79 @@
       },
       "files": [
         {
+          "path": "web/cf-transport-ship/THIRD-PARTY-NOTICES.txt",
+          "bytes": 2257,
+          "sha256": "190efd7cdb014660722b4d6e0a1688d317373598e9ba8adb610dd129feb717b6"
+        },
+        {
+          "path": "web/cf-transport-ship/android-entry.html",
+          "bytes": 884381,
+          "sha256": "47374b00f9c05ab0ac3f125b0efb845fea443352663b9ba50993a951359b9ee5"
+        },
+        {
+          "path": "web/cf-transport-ship/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/cf-transport-ship/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/cf-transport-ship/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/cf-transport-ship/game-config.json",
+          "bytes": 324,
+          "sha256": "f2224166dbb9c8e047ba8716f90339a762caa126765d98b604d2f1b8b0c94465"
+        },
+        {
+          "path": "web/cf-transport-ship/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
+          "bytes": 2257,
+          "sha256": "190efd7cdb014660722b4d6e0a1688d317373598e9ba8adb610dd129feb717b6"
+        },
+        {
+          "path": "web/cf-transport-ship/puretv-licenses/apk-res_raw_license.txt",
+          "bytes": 1121,
+          "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+        },
+        {
+          "path": "web/cf-transport-ship/puretv-licenses/desktop-host-LICENSE.txt",
+          "bytes": 1121,
+          "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+        },
+        {
+          "path": "web/cf-transport-ship/puretv-licenses/game-NOTICE.md",
+          "bytes": 1157,
+          "sha256": "d1b7faefe590133d87f265215655dd9a9f781e4c79c4c937613cf0069ec1e735"
+        },
+        {
+          "path": "web/cf-transport-ship/puretv-licenses/source.json",
+          "bytes": 413,
+          "sha256": "de520c458c3c0817d55516032b2ac6beb6f735942cadf27e66cddf41d74db088"
+        },
+        {
+          "path": "web/cf-transport-ship/puretv-licenses/zxing-LICENSE.txt",
+          "bytes": 13320,
+          "sha256": "3f62881f0566227a24b12e5a754cc79f39aaa94883038e95c94812e1f50af42f"
+        },
+        {
+          "path": "web/cf-transport-ship/puretv-licenses/zxing-NOTICE.txt",
+          "bytes": 664,
+          "sha256": "4db4b60aace29ec6c5c4f13ca9cac1930d3c0c54bcc67dceead0c10771120e66"
+        },
+        {
           "path": "web/cf-transport-ship/thumb.png",
           "bytes": 178924,
           "sha256": "93d0c1e9d1d7a65ca408993020357b4b7431175fd2975ca010d11d76710d5b05"
+        },
+        {
+          "path": "web/cf-transport-ship/tv.html",
+          "bytes": 884530,
+          "sha256": "d6e042dfd471437cb4cf96e4f3088371c53c8c1639d06ed68a19dc46669c8dd7"
         }
       ]
     },
@@ -8863,78 +9199,6 @@
       ]
     },
     {
-      "id": "bandit",
-      "zh": "金库大盗",
-      "en": "Vault Breakers (formerly Bandit)",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "《Bandit》现为多人版《Vault Breakers》。金库模式至少需要两人，可创建或加入房间。原作支持键鼠和标准手柄。",
-        "en": "Bandit is now Vault Breakers. Heist needs at least two players. Create or join a room. Play with keyboard and mouse or a standard gamepad."
-      },
-      "files": [
-        {
-          "path": "web/bandit/thumb.webp",
-          "bytes": 48898,
-          "sha256": "2f952e0803606e3aa942019ac57312aa4e63d55efa9a7e3ab6956539b2fc3dff"
-        }
-      ]
-    },
-    {
-      "id": "noir-extreme",
-      "zh": "黑色侦探：雨夜",
-      "en": "NOIR EXTREME",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "在「NOIR CITY」标题页开始，进入《NOIR EXTREME》第一章餐馆。WASD 移动、鼠标观察、E 交互。支持标准手柄。",
-        "en": "Start from the NOIR CITY title screen to enter the original NOIR EXTREME diner chapter. Move with WASD, look with the mouse and interact with E. Standard gamepads are supported."
-      },
-      "files": [
-        {
-          "path": "web/noir-extreme/thumb.webp",
-          "bytes": 34578,
-          "sha256": "a62d84d3c5856d4999354b52dce2f86bc706e01d3cb3e990274d55a15c424a55"
-        }
-      ]
-    },
-    {
-      "id": "vespertine",
-      "zh": "暮海点灯人",
-      "en": "Vespertine",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "选标题页第一项开始、续玩或重玩，再选「ROW OUT」出航。移动指针划船，靠近微光收集。点击或按空格放出灯火，Esc 回岸。",
-        "en": "Choose the first title-menu option to start, continue or replay, then ROW OUT. Move the pointer to row near wisps and collect them. Click or press Space to flare. Esc returns to shore."
-      },
-      "files": [
-        {
-          "path": "web/vespertine/thumb.webp",
-          "bytes": 2564,
-          "sha256": "a117e173fa9e38702c5ac9bbdfbb819397f1e2b7810c7617e807ccdc445937a3"
-        }
-      ]
-    },
-    {
-      "id": "daejeon-campus",
-      "zh": "大田都市科学高中专业探索",
-      "en": "Daejeon Urban Science High School Department Tour",
-      "category": "action",
-      "kind": "hosted",
-      "controls": {
-        "zh": "选「입장하기」参观学校，「미니게임」体验小游戏。点击、空格或回车推进韩语对白，选「시작」开始小游戏。",
-        "en": "Choose 입장하기 for the campus tour or 미니게임 for minigames. Click, press Space or Enter to advance Korean dialogue. 시작 starts the selected minigame."
-      },
-      "files": [
-        {
-          "path": "web/daejeon-campus/thumb.webp",
-          "bytes": 52324,
-          "sha256": "44a86f4ddbc67fd55958981b80cae8bce69743e45e0239212066965046e450a2"
-        }
-      ]
-    },
-    {
       "id": "openaero-dfw",
       "zh": "达拉斯飞行模拟",
       "en": "OpenAero DFW",
@@ -9560,24 +9824,6 @@
           "path": "web/openaero-dfw/tv.html",
           "bytes": 48186,
           "sha256": "89ea082965f82716ef193aae8b786833304993b7f908f0e8c99fa7192a6f0615"
-        }
-      ]
-    },
-    {
-      "id": "struggle-bus",
-      "zh": "飞天涂色巴士",
-      "en": "Struggle Bus",
-      "category": "flight",
-      "kind": "hosted",
-      "controls": {
-        "zh": "方向键或 WASD 驾驶，S 爬升，W 俯冲。空格喷漆，长按蓄力，E、Q 换挡。",
-        "en": "Steer with the arrows or WASD. S climbs and W dives. Press or hold Space to paint, and shift gears with E or Q."
-      },
-      "files": [
-        {
-          "path": "web/struggle-bus/thumb.webp",
-          "bytes": 56880,
-          "sha256": "aa10b47fb3c123c1102766a21994a6bdd04ef1fe684d50a336b475a5ce929710"
         }
       ]
     },
@@ -15832,24 +16078,6 @@
           "path": "web/bloom-hop/tv.html",
           "bytes": 225338,
           "sha256": "9a2cd649982b7355cae725b83f0d82bd91647f95bd16309d3aafbfa7aa4cb30a"
-        }
-      ]
-    },
-    {
-      "id": "fish-loop",
-      "zh": "鱼群环线",
-      "en": "Fish Loop",
-      "category": "puzzle",
-      "kind": "hosted",
-      "controls": {
-        "zh": "点鱼车，把车尾相连的同色鱼放进环形管道。鱼会自动进入车尾同色且有空位的车，没有匹配的车时可进入空车。",
-        "en": "Click or tap a bus to send its tail group of same-colour fish into the pipe. Fish board buses with a matching tail and room. If none match, they can enter an empty bus."
-      },
-      "files": [
-        {
-          "path": "web/fish-loop/thumb.webp",
-          "bytes": 84904,
-          "sha256": "d6c0d8434d88041506c09de2d44cdfe800bdf89f470eda38bbc51c10a8a300c7"
         }
       ]
     }

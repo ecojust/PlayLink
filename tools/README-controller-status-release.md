@@ -2,7 +2,7 @@
 
 This document records the original twenty-game rollout. To build and test the eight games still on the homepage, use the [current controller release guide](README-controller-release.md). To reproduce the rollout below, use its [pre-migration checkout](https://github.com/ecojust/pureTV/tree/7cba602846e3efe6ddb499db2be258edc82ab5de).
 
-This update covers the twenty Android games listed in `docs/controller-client-status/rollout.json` and Neon Rush macOS 0.1.4. The Android scope is **controller client status acceptance**, separately from prior full gameplay acceptance. A current status screenshot/recording must never be described as a new full gameplay run. Used Car Racing retains its previous complete-Android-gameplay environment limitation.
+This update covers the twenty Android games listed in `reference/docs/controller-client-status/rollout.json` and Neon Rush macOS 0.1.4. The Android scope is **controller client status acceptance**, separately from prior full gameplay acceptance. A current status screenshot/recording must never be described as a new full gameplay run. Used Car Racing retains its previous complete-Android-gameplay environment limitation.
 
 ## Source and versions
 
@@ -19,7 +19,7 @@ python3 tools/controller-status-release.py requests \
   --zxing /workspace/scratch/game-polish-toolchain/core-3.5.3.jar
 ```
 
-The command creates unsigned builds, logs, exact request files and a request summary. It never commits, dispatches, signs, or publishes. Push only the generated `requests-tree/requests/` to a fresh `build-assets/game-kit-requests-...` branch, then dispatch `sign-game-kit.yml` once per Game Kit game with the fixed source SHA and request branch. Follow `resource/game-kit/BUILD.md` for the existing fixed-certificate signing and independent fetch verification.
+The command creates unsigned builds, logs, exact request files and a request summary. It never commits, dispatches, signs, or publishes. Push only the generated `requests-tree/requests/` to a fresh `build-assets/game-kit-requests-...` branch, then dispatch `sign-game-kit.yml` once per Game Kit game with the fixed source SHA and request branch. The [original build guide](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/BUILD.md) documents the fixed-certificate signing and independent fetch verification for this rollout.
 
 Neon Rush's macOS version/build constants are in `macos/build.py`. Its existing `neon-rush-macos.yml` creates the universal ZIP/DMG, checks the identical package on native architectures and runs native regressions. The package still uses an ad-hoc signature; Apple notarization and physical ESP32 testing are not implied.
 
@@ -47,7 +47,7 @@ Prepare an explicit selection JSON containing all twenty IDs:
 
 The example is abbreviated; staging rejects missing, duplicate or unknown games. It accepts original whole-workflow failures only when the specifically selected game passed its complete **status** acceptance, preserving the original workflow/group status.
 
-For a later correction to one game, keep both original input-verification reports intact and pass both signed input directories. When more than one signed candidate exists for a game, its selection **must** specify `artifactSourceSha`; add `packageSha256` to pin the exact already-tested package. Staging rejects missing or ambiguous source selection and verifies the chosen APK's actual certificate, digest, receipt and committed asset bytes. It never selects the newest build implicitly. This allows the original three Worlds packages to remain selected while only Cozy Island uses its corrected build. The original JSON reports are copied unchanged under `docs/controller-client-status/signed-input-verification/`, alongside an explicit per-game selection record.
+For a later correction to one game, keep both original input-verification reports intact and pass both signed input directories. When more than one signed candidate exists for a game, its selection **must** specify `artifactSourceSha`; add `packageSha256` to pin the exact already-tested package. Staging rejects missing or ambiguous source selection and verifies the chosen APK's actual certificate, digest, receipt and committed asset bytes. It never selects the newest build implicitly. This allows the original three Worlds packages to remain selected while only Cozy Island uses its corrected build. The original JSON reports are copied unchanged under `reference/docs/controller-client-status/signed-input-verification/`, alongside an explicit per-game selection record.
 
 ```json
 {
@@ -89,12 +89,12 @@ python3 tools/controller-status-release.py checksums
 
 The last command regenerates/verifies all twenty app manifests after documentation changes. It requires the referenced tracked files to be present, including files outside an initial sparse checkout.
 
-After an ordinary non-forced publication push, verify complete public downloads using the exact publication commit:
+After publication, run the verifier from a checkout of the exact publication commit. This also checks historical deliveries using the paths, package versions and verification tool recorded at that commit.
 
 ```sh
 python3 tools/controller-status-release.py public-verify \
   --ref EXACT_PUBLICATION_COMMIT \
-  --output docs/controller-client-status/public-download-verification.json
+  --output /tmp/controller-status-public-download-verification.json
 ```
 
 This verifies new Android APKs, videos, metadata, previews, checksums, README files, catalog files and both Mac install packages. GitHub delivery is separate from a GitHub Release or uploading to `apps.b14f.com`.

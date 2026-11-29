@@ -26,7 +26,7 @@ def localized(text):
 def hosted_cover(game, read_file):
     number = game['number']
     start = (number - 1) // 500 * 500 + 1
-    preview = f'joystick-games/catalog/previews/{start:04}-{start + 499:04}/{number:04}.webp'
+    preview = f'reference/joystick-games/catalog/previews/{start:04}-{start + 499:04}/{number:04}.webp'
     return read_file(preview)
 
 

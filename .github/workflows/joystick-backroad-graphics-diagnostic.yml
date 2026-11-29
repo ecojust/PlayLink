@@ -30,8 +30,8 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
+            reference/joystick-games
+            reference/game-kit
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -49,29 +49,29 @@ jobs:
           test "$GITHUB_REPOSITORY" = ecojust/pureTV
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git fetch --no-tags --depth=1 origin "$ORIGINAL_SOURCE"
-          python3 joystick-games/tools/android-runtime-artifact.py --metadata-only \
+          python3 reference/joystick-games/tools/android-runtime-artifact.py --metadata-only \
             --run "$ORIGINAL_RUN" --attempt "$ORIGINAL_ATTEMPT" --source "$ORIGINAL_SOURCE" \
             --artifact "$ORIGINAL_ARTIFACT" --games backroad-rally --output "$RUNNER_TEMP/original-producer"
-          python3 joystick-games/tools/backroad-graphics-observer-sign-tests.py 2>&1 | tee "$RUNNER_TEMP/sign-boundaries.log"
-          python3 joystick-games/tools/backroad-graphics-diagnostic-export-tests.py 2>&1 | tee "$RUNNER_TEMP/export-boundaries.log"
-          node joystick-games/qa/android/graphics-observer/tests/graphics.test.cjs 2>&1 | tee "$RUNNER_TEMP/graphics-boundaries.log"
+          python3 reference/joystick-games/tools/backroad-graphics-observer-sign-tests.py 2>&1 | tee "$RUNNER_TEMP/sign-boundaries.log"
+          python3 reference/joystick-games/tools/backroad-graphics-diagnostic-export-tests.py 2>&1 | tee "$RUNNER_TEMP/export-boundaries.log"
+          node reference/joystick-games/qa/android/graphics-observer/tests/graphics.test.cjs 2>&1 | tee "$RUNNER_TEMP/graphics-boundaries.log"
       - name: Build only the separate unsigned test Observer
         run: |
           set -euo pipefail
-          python3 joystick-games/qa/android/graphics-observer/build.py \
+          python3 reference/joystick-games/qa/android/graphics-observer/build.py \
             --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" --output "$RUNNER_TEMP/observer-unsigned" \
             --require-committed 2>&1 | tee "$RUNNER_TEMP/observer-build.log"
           mkdir -p "$RUNNER_TEMP/java-tests/events" "$RUNNER_TEMP/java-tests/header"
           javac -d "$RUNNER_TEMP/java-tests/events" \
-            joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/BoundedEvents.java \
-            joystick-games/qa/android/graphics-observer/tests/BoundedEventsTest.java
+            reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/BoundedEvents.java \
+            reference/joystick-games/qa/android/graphics-observer/tests/BoundedEventsTest.java
           java -cp "$RUNNER_TEMP/java-tests/events" com.ecojust.graphicsqa.BoundedEventsTest \
             2>&1 | tee "$RUNNER_TEMP/java-events.log"
           javac -cp "$RUNNER_TEMP/observer-unsigned/classes:$ANDROID_HOME/platforms/android-35/android.jar" \
-            -d "$RUNNER_TEMP/java-tests/header" joystick-games/qa/android/graphics-observer/tests/HeaderBudgetTest.java
+            -d "$RUNNER_TEMP/java-tests/header" reference/joystick-games/qa/android/graphics-observer/tests/HeaderBudgetTest.java
           java -cp "$RUNNER_TEMP/java-tests/header:$RUNNER_TEMP/observer-unsigned/classes:$ANDROID_HOME/platforms/android-35/android.jar" \
             com.ecojust.graphicsqa.HeaderBudgetTest 2>&1 | tee "$RUNNER_TEMP/java-headers.log"
-          python3 -B joystick-games/qa/android/graphics-observer/tests/test_driver.py \
+          python3 -B reference/joystick-games/qa/android/graphics-observer/tests/test_driver.py \
             2>&1 | tee "$RUNNER_TEMP/driver-boundaries.log"
       - name: Sign only the test Observer with the existing pinned certificate
         env:
@@ -79,7 +79,7 @@ jobs:
           PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          python3 joystick-games/tools/backroad-graphics-observer-sign.py sign \
+          python3 reference/joystick-games/tools/backroad-graphics-observer-sign.py sign \
             --input "$RUNNER_TEMP/observer-unsigned" --output "$RUNNER_TEMP/observer-signed" \
             --original-origin "$RUNNER_TEMP/original-producer/actions-artifact-origin.json" \
             --build-tools "$ANDROID_HOME/build-tools/34.0.0" 2>&1 | tee "$RUNNER_TEMP/observer-sign.log"
@@ -119,8 +119,8 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games
-            resource/game-kit
+            reference/joystick-games
+            reference/game-kit
             tools
             puretv-joystick
       - uses: actions/setup-java@v4
@@ -142,15 +142,15 @@ jobs:
           test "$GITHUB_REPOSITORY" = ecojust/pureTV
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git fetch --no-tags --depth=1 origin "$ORIGINAL_SOURCE"
-          python3 joystick-games/tools/android-runtime-artifact.py \
+          python3 reference/joystick-games/tools/android-runtime-artifact.py \
             --run "$ORIGINAL_RUN" --attempt "$ORIGINAL_ATTEMPT" --source "$ORIGINAL_SOURCE" \
             --artifact "$ORIGINAL_ARTIFACT" --games backroad-rally --output "$RUNNER_TEMP/original-signed"
-          python3 joystick-games/tools/android-runtime-inputs.py --games backroad-rally \
+          python3 reference/joystick-games/tools/android-runtime-inputs.py --games backroad-rally \
             --artifact-source "$ORIGINAL_SOURCE" --artifact-run-id "$ORIGINAL_RUN" \
             --actions-artifact-id "$ORIGINAL_ARTIFACT" --artifact-attempt "$ORIGINAL_ATTEMPT" \
             --artifact "$RUNNER_TEMP/original-signed/artifact" --output "$RUNNER_TEMP/original-input" \
             --build-tools "$ANDROID_HOME/build-tools/34.0.0" 2>&1 | tee "$RUNNER_TEMP/original-input-verification.log"
-          python3 joystick-games/tools/backroad-graphics-observer-sign.py verify \
+          python3 reference/joystick-games/tools/backroad-graphics-observer-sign.py verify \
             --input "$RUNNER_TEMP/observer-signed" --build-tools "$ANDROID_HOME/build-tools/34.0.0" \
             2>&1 | tee "$RUNNER_TEMP/observer-verification.log"
       - name: Enable disposable emulator acceleration
@@ -189,7 +189,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -memory 2048 -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: >-
-            python3 joystick-games/qa/android/graphics-observer/run.py
+            python3 reference/joystick-games/qa/android/graphics-observer/run.py
             --input "$RUNNER_TEMP/original-input" --observer-input "$RUNNER_TEMP/observer-signed"
             --output "$RUNNER_TEMP/graphics-diagnostic" --adb "$ANDROID_HOME/platform-tools/adb"
             --build-tools "$ANDROID_HOME/build-tools/34.0.0"
@@ -226,7 +226,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/workflows
-            joystick-games/tools
+            reference/joystick-games/tools
       - name: Archive only same-run small diagnostic evidence on a new immutable branch
         env:
           GH_TOKEN: ${{ github.token }}
@@ -234,7 +234,7 @@ jobs:
           set -euo pipefail
           branch="build-assets/backroad-graphics-diagnostic-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}"
           test -z "$(git ls-remote --heads origin "refs/heads/$branch")"
-          python3 joystick-games/tools/backroad-graphics-diagnostic-export.py --output "$RUNNER_TEMP/graphics-export" \
+          python3 reference/joystick-games/tools/backroad-graphics-diagnostic-export.py --output "$RUNNER_TEMP/graphics-export" \
             2>&1 | tee "$RUNNER_TEMP/export.log"
           git -C "$RUNNER_TEMP/graphics-export" init -q --initial-branch="$branch"
           git -C "$RUNNER_TEMP/graphics-export" config user.name github-actions

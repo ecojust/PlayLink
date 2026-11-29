@@ -3,12 +3,12 @@ on:
   push:
     branches: [master]
     paths: &inputs
-      - resource/apps/hosted-games/src/**
-      - resource/apps/hosted-games/build.py
-      - joystick-games/tools/android-zxing.py
-      - resource/game-kit/android/src/main/java/com/ecojust/gamekit/LanGameServer.java
-      - resource/game-kit/android/src/main/java/com/ecojust/gamekit/WifiController*.java
-      - resource/game-kit/web/controller.*
+      - reference/hosted-games/src/**
+      - reference/hosted-games/build.py
+      - reference/joystick-games/tools/android-zxing.py
+      - reference/game-kit/android/src/main/java/com/ecojust/gamekit/LanGameServer.java
+      - reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiController*.java
+      - reference/game-kit/web/controller.*
       - tools/pc-games/hosted-games.json
       - tools/puretv-release-certificate-v2.sha256
       - tools/hosted-games-tv/**
@@ -47,10 +47,10 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /resource/apps/hosted-games/
-            /joystick-games/tools/android-zxing.py
-            /resource/game-kit/android/src/main/java/
-            /resource/game-kit/web/controller.*
+            /reference/hosted-games/
+            /reference/joystick-games/tools/android-zxing.py
+            /reference/game-kit/android/src/main/java/
+            /reference/game-kit/web/controller.*
             /tools/pc-games/hosted-games.json
       - uses: actions/setup-java@v4
         with:
@@ -67,14 +67,14 @@ jobs:
         shell: bash
         run: |
           cached="$HOME/.cache/puretv/zxing-core-3.5.3.jar"
-          verify=(python3 joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
+          verify=(python3 reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
           if [[ ! -f "$cached" ]] || ! "${verify[@]}" --archive "$cached" --receipt "$RUNNER_TEMP/cache.json"; then
             "${verify[@]}" --receipt "$RUNNER_TEMP/download.json"
             install -Dm644 "$RUNNER_TEMP/zxing.jar" "$cached"
           fi
       - name: Build the unsigned game launcher
         run: |
-          python3 resource/apps/hosted-games/build.py --sdk "$ANDROID_HOME" --zxing "$RUNNER_TEMP/zxing.jar" --output "$RUNNER_TEMP/unsigned.apk"
+          python3 reference/hosted-games/build.py --sdk "$ANDROID_HOME" --zxing "$RUNNER_TEMP/zxing.jar" --output "$RUNNER_TEMP/unsigned.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: hosted-games-tv-unsigned
@@ -155,7 +155,7 @@ jobs:
           sparse-checkout: |
             /tools/hosted-games-tv/
             /tools/pc-games/hosted-games.json
-            /resource/apps/hosted-games/src/
+            /reference/hosted-games/src/
       - uses: actions/download-artifact@v4
         with:
           name: hosted-games-tv-signed

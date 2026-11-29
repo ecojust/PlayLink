@@ -1,12 +1,12 @@
 # pureTV 电视系统管理器
 
-**pureTV Manager 0.9.0** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
+**pureTV Manager 0.10.0** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
 
-下载：[0.9.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
+下载：[0.10.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
 
-在「游戏 → 线上游戏」可浏览网站游戏库。点击卡片在电脑上游玩。支持离线的游戏会在首次游玩或部署时自动下载并校验，封面右下角的「已下载」表示可以离线使用。升级管理器会保留下载。卡片上的「部署到电视」会准备 APK 并安装到已连接并授权的电视。六款由作者托管的游戏和《Kart Rush》《CF 运输船》需要联网游玩，后两款首次部署时从原发布地址获取电视安装包。[使用说明](../docs/guide/README.md#在电脑上玩)
+**0.10.0**统一从游戏库下载后游玩。在「游戏 → 线上游戏」中点击可玩的封面，管理器会从 `apps.b14f.com/game-library/web/` 下载游戏文件，校验后从本机启动。封面右下角出现「已下载」后可离线重玩，升级管理器会保留下载。尚未提供桌面游戏包的卡片会提示暂不可玩。「部署到电视」可准备 APK 并安装到已授权的电视。《Kart Rush》和《CF 运输船》首次部署时会另行下载正式电视安装包。[使用说明](../reference/docs/guide/README.md#在电脑上玩)
 
-0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，分别读取 `launcher/`、`media/`、`game/` 与 `client/` 目录，不再从 Gitee 下载这些文件。论坛仍使用 Gitee Issues。**0.5.7 及更早版本请从上方发布页手动安装 0.9.0**，旧客户端不会自动切换下载地址。
+0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，现从 `launcher/` 和 `media/` 读取电视应用，从 `client/` 读取管理器更新。论坛仍使用 Gitee Issues。**0.5.7 及更早版本请从上方发布页手动安装 0.10.0**，旧客户端不会自动切换下载地址。
 
 0.8.1 内置完整游戏资源，较早版本更新器的单文件上限为 256 MiB。若提示文件过大，可直接从发布页下载对应平台的安装文件并覆盖安装。
 
@@ -30,7 +30,7 @@
 | 应用管理 · 已安装 | 搜索／分类、包名用途与卸载风险查询、应用与启动器安装包大小、批量启用／停用、为当前用户卸载／恢复 |
 | 应用管理 · 待安装 | 导入本地 APK、逐项或勾选批量安装；成功项移出队列，失败和未执行项保留 |
 | 电视应用 | 搜索、预览和下载电视 APK。启动器分类集中提供安装、设置／恢复默认 HOME 和自定义受支持的桌面。 |
-| 游戏 | 「线上游戏」提供点击游玩与电视部署。「本地游戏」可载入含有 `index.html` 的自制网页游戏，并提供 MCP 配置、手柄接入与测试。[开发说明](docs/mcp.md) |
+| 游戏 | 「线上游戏」提供点击游玩与电视部署。「本地游戏」可载入自制网页游戏，通过游戏 MCP 测试手柄。当前源码还支持校验自制游戏的名称与封面、显示封面卡片和部署到电视。[开发说明](docs/mcp.md) |
 | 论坛 | 浏览 Gitee Issues 列表、原帖正文和跟帖；刷新、翻页、外部发帖及前往原帖回复 |
 | 操作记录 | 最近 200 项修改记录，包含目标设备／用户、逐项结果与错误 |
 | 兼容性方案 | 离线说明各操作的 ADB 命令、用法与系统兼容性，支持简体中文、繁体中文和英文 |
@@ -50,14 +50,14 @@
 应用对整个 `.app` 执行 ad-hoc 签名，最低系统版本为 macOS 11。**ad-hoc 签名不是 Developer ID 签名，也不代表通过 Apple 公证**；首次打开仍可能出现来源或开发者验证提示。
 
 - 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 pureTV Manager 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
-- 提示「已损坏，无法打开」：先从本仓库的 [0.9.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.9.0) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
+- 提示「已损坏，无法打开」：先从本仓库的 [0.10.0 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
 
   ```bash
   cd ~/Downloads
-  shasum -a 256 pureTV-Manager-0.9.0-macos-arm64.dmg
+  shasum -a 256 pureTV-Manager-0.10.0-macos-arm64.dmg
   ```
 
-  Intel Mac 将上述文件名换为 `pureTV-Manager-0.9.0-macos-x64.dmg`。
+  Intel Mac 将上述文件名换为 `pureTV-Manager-0.10.0-macos-x64.dmg`。
 
   将输出的完整 SHA256 与 `SHA256SUMS.txt` 中同名文件的一行比较；不一致时重新下载，不要打开该副本。校验一致后，重新将 DMG 中的应用拖入「应用程序」，覆盖旧版。
 
@@ -120,7 +120,7 @@
 
 ## 电视应用
 
-侧栏「电视应用」提供启动器、影音和游戏 APK。内容来自 [apps.b14f.com](https://apps.b14f.com/launcher/) 的 [launcher/](https://apps.b14f.com/launcher/)、[media/](https://apps.b14f.com/media/) 和 [game/](https://apps.b14f.com/game/) 目录，按服务器实际 APK 自动发现；新增资源无需重新发布管理器。同一目录中同名应用的多个版本合并为一张卡片，启动器同样处理。版本下拉框按数字版本号从新到旧显示最近 5 个版本，默认选中最新版；选择后，APK 大小、文件名、封面、下载状态和下载／安装目标同步更新。搜索仅作用于当前 tab，分类计数按合并后的卡片显示，各分类独立保留本次浏览中的滚动位置。
+侧栏「电视应用」提供启动器和影音 APK，读取 [launcher/](https://apps.b14f.com/launcher/) 和 [media/](https://apps.b14f.com/media/) 目录，按服务器实际 APK 自动发现；新增资源无需重新发布管理器。同一目录中同名应用的多个版本合并为一张卡片，启动器同样处理。版本下拉框按数字版本号从新到旧显示最近 5 个版本，默认选中最新版；选择后，APK 大小、文件名、封面、下载状态和下载／安装目标同步更新。搜索仅作用于当前 tab，分类计数按合并后的卡片显示，各分类独立保留本次浏览中的滚动位置。
 
 每张卡片在应用名右侧直接显示 `provider` 名称，不额外显示「作者」标签；值来自对应 APK 同目录的 `manifest.json`，保留原文。过长的应用名会省略，优先为右侧名称保留空间；右侧名称自身过长时同样省略，悬停可查看完整内容。没有可用信息时显示「未提供」。下载状态显示在文件信息行，不占用名称行。信息随目录一同缓存，刷新市场会重新获取；离线时可浏览新源的上次有效缓存。旧 Gitee 缓存不会混入新服务器目录。
 
@@ -128,7 +128,7 @@
 
 点击市场顶部“软件上架请直接提交 PR”，可查看向 [pureTV GitHub 仓库](https://github.com/ecojust/pureTV) 提交 PR 的上架说明。
 
-无需连接电视即可浏览、搜索和下载。下载完成后，影音和游戏均进入「应用管理 → 待安装」，启动器进入「电视应用 → 启动器」的待安装区。连接电视后可用本地下载安装，也可以直接选择「下载并安装」。安装失败时保留 APK，便于重试。安装后可在同一列表中选择「设为默认桌面」。支持布局编辑的当前启动器提供「自定义桌面」。
+无需连接电视即可浏览、搜索和下载。下载完成后，影音应用进入「应用管理 → 待安装」，启动器进入「电视应用 → 启动器」的待安装区。连接电视后可用本地下载安装，也可以直接选择「下载并安装」。安装失败时保留 APK，便于重试。安装后可在同一列表中选择「设为默认桌面」。支持布局编辑的当前启动器提供「自定义桌面」。
 
 每次从其他页面进入「电视应用」都会主动检查最新目录；同一页面内切换分类、搜索或重复点击当前导航不会重复请求。首次进入只建立比较基线；之后发现新增应用或更高的数字版本，会把对应卡片排到前面，并在右上角标「新」。补传旧版本、同版本替换文件或封面变化不会误标为版本升级。同一次浏览中的分类切换、搜索、版本选择及手动刷新保留本次标记；离开后再次进入时，与上次成功浏览的记录重新比较。
 
@@ -138,6 +138,14 @@
 
 ## 网页游戏
 
+在侧栏「游戏」选择「线上游戏」，点击封面即可在电脑上游玩。连接电视后，点击卡片上的「部署到电视」可准备游戏 APK 并安装到当前电视。
+
+已发布的 0.10.0 可从「本地游戏」添加含 `index.html` 的自制游戏，在电脑上游玩并用 MCP 检验手柄。使用当前源码时，选择含 `index.html`、`game.json` 和封面图片的网页发布目录。清单提供名称 `title` 和相对封面路径 `cover`。校验通过后，点击封面可在电脑上游玩。连接并授权电视后，可从同一卡片选择「部署到电视」，将本地文件打包并安装。两端都通过 `puretvSocket` 接收手柄输入。[清单示例和手柄协议](docs/mcp.md#接入自制网页游戏)
+
+0.8.3、0.8.4 和 0.9.0 的安装包使用旧仓库地址获取《Kart Rush》和《CF 运输船》的电视 APK。游戏项目迁入 `reference/` 后，这两个按钮首次下载或修复损坏缓存时会失败，已校验的 APK 缓存仍可部署。可以下载对应 APK，在「应用管理 → 待安装应用 → 添加安装包」中选中它，连接电视后点击「安装所选」。升级到 0.10.0 后，可直接从游戏卡片下载。[Kart Rush 0.1.3](../reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1) · [CF 运输船 0.1.3](../reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1)
+
+旧的 46 款通用电脑播放器（`pureTV-Games-portable.zip` 和 `pureTV-Games.exe`）也将旧地址写入了下载清单。需要重新下载时，解压便携 ZIP，在其中的 `catalog.json` 将 `/refs/heads/master/` 替换为 `/03b858753eeacfd899b679152f5c788ed828590f/`，再用其中的 `launcher.py` 运行所需游戏。播放器会校验原版本的文件大小和 SHA-256。同一用户下的旧 Windows EXE 会复用该缓存。逐款发行的 macOS 和 Windows 独立安装包自带游戏内容。[46 款便携播放器原件与校验清单](https://github.com/ecojust/pureTV/tree/03b858753eeacfd899b679152f5c788ed828590f/tools/pc-games/packages)
+
 游戏站由 `gh-pages` 分支提供。维护者可在仓库根目录使用 Python 3 和 Pillow 将当前版本的网页、封面与授权说明输出到新的暂存目录，再用浏览器打开本地站点验证。
 
 ```bash
@@ -146,19 +154,19 @@ python3 tools/pc-games/web_index.py /tmp/puretv-site
 python3 -m http.server --directory /tmp/puretv-site 8080
 ```
 
-发布时把验证过的站点内容同步到 `gh-pages` 根目录，保留根目录的 `.nojekyll`。`tools/pc-games/catalog.json` 和 `hosted-games.json` 提供 56 张卡片及来源。原生客户端区分两款联网项目、六款作者游戏及 48 款可下载游戏。浏览器站点和原生客户端分别加载各自的入口。[线上游戏目录](https://ecojust.github.io/pureTV/)
+发布时把验证过的站点内容同步到 `gh-pages` 根目录，保留根目录的 `.nojekyll`。网页游戏站的卡片来自 `game-library/web/catalog.json`。桌面客户端根据 `apps.b14f.com` 游戏清单中的 `web/<id>/tv.html` 判断能否下载游玩。桌面界面的浏览器预览可从同一游戏库预览已提供的游戏。[线上游戏目录](https://ecojust.github.io/pureTV/)
 
 ## 论坛
 
 侧栏的「论坛」读取 [pure-tv-store 的 Issues](https://gitee.com/juzisang331/pure-tv-store/issues)。列表显示标题、作者、状态、更新时间、回复数和标签，按最近更新排序，每页 20 条。点击标题在管理器内查看原帖正文及跟帖，支持返回列表、刷新和回复翻页。顶部「发布帖子」与每帖「去回复」仍由系统默认浏览器打开 Gitee；发帖、回复和登录在浏览器中完成。浏览论坛无需连接电视或安装 ADB。
 
-电视应用的影音和游戏分类、论坛和操作记录不显示常驻 ADB 提示、设备操作忙碌状态及右上角电视连接入口。市场中的实际安装操作仍会检查 ADB 与电视连接，保留必要的操作错误提示。
+电视应用的影音分类、论坛和操作记录不显示常驻 ADB 提示、设备操作忙碌状态及右上角电视连接入口。市场中的实际安装操作仍会检查 ADB 与电视连接，保留必要的操作错误提示。
 
 页面区分加载、暂无帖子和请求失败。读取失败时如有对应页的缓存，会显示已有内容并提示缓存可能过期；不会把网络失败当作空列表。帖子内容按文本显示。
 
 ## 当前启动器的自定义布局
 
-只有当前默认启动器成功返回符合协议的布局接口时才显示编辑器。Manager 0.3.7 动态检测已安装启动器的 `<包名>.layout` 协议接口，通过验证后支持编辑，无需添加包名白名单。**pureTV 0.3.7**、**Nova TV 0.1.2** 及[八款配套启动器](../resource/launcher/)均已实现；其他启动器可按[接入规范](../resource/README-development.md#第三方启动器接入与动态检测)实现。仅有 APK 内静态 layout.json、尚未实现读写接口的启动器不能保存布局。包名变化需要安装新 APK 并重新选择默认桌面。
+只有当前默认启动器成功返回符合协议的布局接口时才显示编辑器。Manager 0.3.7 动态检测已安装启动器的 `<包名>.layout` 协议接口，通过验证后支持编辑，无需添加包名白名单。**pureTV 0.3.7**、**Nova TV 0.1.2** 及[八款配套启动器](../tv-apps/launcher/)均已实现；其他启动器可按[接入规范](../reference/README-development.md#第三方启动器接入与动态检测)实现。仅有 APK 内静态 layout.json、尚未实现读写接口的启动器不能保存布局。包名变化需要安装新 APK 并重新选择默认桌面。
 
 在当前默认启动器卡片点击「调整布局」，打开电视画布弹窗。Home 与 Apps 分别定义背景和组件的位置、尺寸，支持拖动、框选、对齐、分散排列，以及文案、图标、颜色和 layout.json 导入。只能添加已安装可启动的用户应用，应用后读回复查。旧版 apps.json 不兼容。详情：[启动器布局文档](docs/launcher-layout.md)。
 
@@ -169,13 +177,16 @@ python3 -m http.server --directory /tmp/puretv-site 8080
 
 左下角支持简体中文、繁體中文、English，以及晴空、海盐、石墨三套主题；窗口和 Agent 的偏好修改实时同步并保存。
 
-根目录 [resource](../resource/README.md) 提供带实际 APK、作者、许可、源码和校验记录的资源。完整 layout.json 规范与文件／画面对照见[资源开发文档](../resource/README-development.md#layoutjson-协议规范与画面对照)。
+仓库的 `tv-apps/` 目录提供电视应用和启动器的 APK、作者、许可、源码与校验记录。0.9.0 安装包的「应用管理 → 待安装应用 → 打开资源目录」仍指向旧目录，可直接打开此处的新链接。管理器内的电视应用市场继续从 apps.b14f.com 获取安装包。[电视应用与启动器目录](../tv-apps/README.md) · [layout.json 规范与画面对照](../reference/README-development.md#layoutjson-协议规范与画面对照)
 
 ## MCP / Agent
 
-保持管理器打开，在首页「MCP · Agent 调试」复制 JSON 到客户端。标准 stdio 代理连接同一窗口，共享当前电视、Android 用户、ADB、操作锁和记录；状态、错误、布局与画面同步显示。
+0.10.0 可按任务复制配置。保持管理器窗口打开，在 Agent 客户端的 `mcpServers` 中添加对应条目。需要两类工具时可同时添加两项。
 
-从「游戏 → 本地游戏」也可以复制 MCP 配置，登记和打开自制网页游戏，通过 WebSocket 和测试接口验证手柄输入。设备管理工具覆盖现有功能，包括系统信息、连接、应用安装／卸载／启停、启动器切换／布局、市场目录／下载／安装、ADB 下载配置、用户背景图、原生文件选择器、取消和历史。详见 [MCP 接入及工具](docs/mcp.md)。
+- 在「游戏 → 本地游戏」复制 `puretv-games`（`--game-mcp`、`game-mcp-session.json`）。六个游戏工具用于登记、列出和打开本机网页游戏，读取手柄协议与状态，以及发送测试按键。
+- 在「设备连接 → 设备 MCP」复制 `puretv`（`--mcp`、`mcp-session.json`）。设备工具与窗口共用当前电视、Android 用户、ADB、操作锁和记录，支持应用管理、启动器布局和市场安装等操作。
+
+0.9.0 在两处均提供合并了游戏与设备工具的 `puretv` 配置。升级后，可保留这项配置管理电视，再从「本地游戏」复制 `puretv-games` 来开发游戏。[接入步骤、完整配置与工具](docs/mcp.md)
 
 ## 操作范围与恢复
 
@@ -185,7 +196,7 @@ python3 -m http.server --directory /tmp/puretv-site 8080
 
 ## 开发与验证
 
-游戏库位于仓库根目录的 `game-library/web/`。运行 `python3 tools/pc-games/update-library-catalog.py`（Python 3.11+）更新清单。同步整个 `web/` 到站点的 `/game-library/web/`，最后发布该目录下的 `catalog.json`。[游戏库](https://apps.b14f.com/game-library/web/)
+游戏库位于仓库根目录的 `game-library/web/`。直接收录的网页工程在自己的 `game-config.json` 中填写目录名 `id`、中英文名称 `name` 和 `nameEn`、现有分类 `category`，移植游戏还要填写上游仓库地址 `upstream`。目录中提供电脑入口 `tv.html`、电视入口 `android-entry.html` 和游玩截图 `thumb.png`。运行 `python3 tools/pc-games/update-library-catalog.py`（Python 3.11+）更新清单。同步整个 `web/` 到站点的 `/game-library/web/`，最后发布该目录下的 `catalog.json`。[游戏库](https://apps.b14f.com/game-library/web/)
 
 客户端内置一份已编译的 Android 宿主。生成的 APK 支持 Android 8.0 及以上，并使用本机应用数据目录下的 `game-apk-signing.pem` 签名。同一安装的管理器可更新以前生成的 APK。生成的包使用独立包名，可和原正式版并存。保留签名文件可在迁移管理器时继续为已有生成包签名。[骨架来源与维护方式](web-game-templates/README.md)
 

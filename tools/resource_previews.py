@@ -107,7 +107,7 @@ def write_english_previews(root, category, slug, version, source_sha, build_run,
     if apps_png is not None:
         sources.append((f'launcher-{slug}-apps.png', apps_png))
     images = [(name, *validate_png(value)) for name, value in sources]
-    destination = Path(root) / 'docs/previews/en'
+    destination = Path(root) / 'reference/docs/previews/en'
     manifest = destination / 'native-captures.json'
     records = json.loads(manifest.read_text()) if manifest.exists() else []
     if not isinstance(records, list) or any(not isinstance(item, dict) for item in records):

@@ -9,7 +9,7 @@ use std::{
 };
 
 pub const SOURCE_URL: &str = "https://apps.b14f.com";
-const ROOTS: [&str; 4] = ["game", "launcher", "media", "client"];
+const ROOTS: [&str; 3] = ["launcher", "media", "client"];
 const MAX_PAGE: usize = 4 * 1024 * 1024;
 const MAX_ENTRIES: usize = 8192;
 const MAX_DIRECTORIES: usize = 256;
@@ -419,7 +419,7 @@ pub fn check_response_metadata(headers: &HeaderMap, expected: &FileMetadata) -> 
 mod tests {
     use super::*;
     fn page(links: &str) -> Vec<u8> {
-        format!("<html><title>Index of /game/</title><pre>{links}</pre></html>").into_bytes()
+        format!("<html><title>Index of /media/</title><pre>{links}</pre></html>").into_bytes()
     }
     fn headers() -> HeaderMap {
         let mut h = HeaderMap::new();
@@ -457,11 +457,11 @@ mod tests {
     #[test]
     fn index_drops_parent_cross_origin_traversal_and_hidden_links() {
         let bytes = page("<a href=\"../\">p</a><a href=\"https://evil/a.apk\">x</a><a href=\"%2e%2e/\">p</a><a href=\"a%2fb.apk\">x</a><a href=\"a%5cb.apk\">x</a><a href=\".DS_Store\">x</a><a href=\"a.apk?x=1\">x</a><a href=\"%zz.apk\">x</a><a href=\"safe.apk\">x</a>");
-        let values = parse_directory(&bytes, "game").unwrap();
+        let values = parse_directory(&bytes, "media").unwrap();
         assert_eq!(values.len(), 1);
-        assert_eq!(values[0].path, "game/safe.apk");
-        assert!(parse_directory(b"<html>login</html>", "game").is_err());
-        assert!(parse_directory(&vec![b'x'; MAX_PAGE + 1], "game").is_err());
+        assert_eq!(values[0].path, "media/safe.apk");
+        assert!(parse_directory(b"<html>login</html>", "media").is_err());
+        assert!(parse_directory(&vec![b'x'; MAX_PAGE + 1], "media").is_err());
     }
     #[test]
     fn entity_links_and_duplicate_links_are_handled() {
@@ -472,7 +472,7 @@ mod tests {
     #[test]
     fn only_fixed_https_origin_and_category_paths_are_allowed() {
         for value in [
-            "game/",
+            "media/",
             "media/bbll/BBLL5改1.5.2.apk",
             "client/a.exe",
             "launcher/a/logo.svg",
@@ -480,15 +480,16 @@ mod tests {
             assert!(allowed_url(&Url::parse(&file_url(value).unwrap()).unwrap()));
         }
         for value in [
-            "http://apps.b14f.com/game/a.apk",
-            "https://apps.b14f.com.evil/game/a.apk",
-            "https://apps.b14f.com:8443/game/a.apk",
-            "https://user:pass@apps.b14f.com/game/a.apk",
+            "http://apps.b14f.com/media/a.apk",
+            "https://apps.b14f.com.evil/media/a.apk",
+            "https://apps.b14f.com:8443/media/a.apk",
+            "https://user:pass@apps.b14f.com/media/a.apk",
             "https://apps.b14f.com/other/a.apk",
-            "https://apps.b14f.com/game/a.apk?x=1",
-            "https://apps.b14f.com/game/a.apk#x",
-            "https://apps.b14f.com/game/a%2fb.apk",
-            "https://gitee.com/game/a.apk",
+            "https://apps.b14f.com/game/a.apk",
+            "https://apps.b14f.com/media/a.apk?x=1",
+            "https://apps.b14f.com/media/a.apk#x",
+            "https://apps.b14f.com/media/a%2fb.apk",
+            "https://gitee.com/media/a.apk",
         ] {
             assert!(!allowed_url(&Url::parse(value).unwrap()), "{value}");
         }
@@ -497,19 +498,19 @@ mod tests {
     fn listing_stops_before_source_directories_and_checks_cancel() {
         let cancel = AtomicBool::new(false);
         let mut calls = Vec::new();
-        let files = list_files_with(&["game"], &cancel, |url| {
+        let files = list_files_with(&["media"], &cancel, |url| {
             calls.push(url.to_owned());
-            Ok(if url.ends_with("/game/") {
+            Ok(if url.ends_with("/media/") {
                 page("<a href='test/'>test</a>")
             } else {
                 page("<a href='test.apk'>app</a><a href='src/'>src</a>")
             })
         })
         .unwrap();
-        assert_eq!(files, vec!["game/test/test.apk"]);
+        assert_eq!(files, vec!["media/test/test.apk"]);
         assert_eq!(calls.len(), 2);
         cancel.store(true, Ordering::Release);
-        assert!(list_files_with(&["game"], &cancel, |_| panic!(
+        assert!(list_files_with(&["media"], &cancel, |_| panic!(
             "must not fetch after cancellation"
         ))
         .is_err());
@@ -542,7 +543,7 @@ mod tests {
     fn conditional_request_uses_etag_then_timestamp() {
         let client = reqwest::blocking::Client::new();
         let mut value = metadata_from_headers(&headers(), 100_000).unwrap();
-        let request = apply_conditions(client.get(file_url("game/a.apk").unwrap()), &value)
+        let request = apply_conditions(client.get(file_url("media/a.apk").unwrap()), &value)
             .build()
             .unwrap();
         assert_eq!(
@@ -550,7 +551,7 @@ mod tests {
             value.etag.as_deref().unwrap()
         );
         value.etag = None;
-        let request = apply_conditions(client.get(file_url("game/a.apk").unwrap()), &value)
+        let request = apply_conditions(client.get(file_url("media/a.apk").unwrap()), &value)
             .build()
             .unwrap();
         assert!(request.headers().contains_key(header::IF_UNMODIFIED_SINCE));
@@ -574,13 +575,13 @@ mod tests {
     #[test]
     fn metadata_fingerprint_changes_with_source_path_size_and_validator() {
         let mut value = metadata_from_headers(&headers(), 100_000).unwrap();
-        let a = fingerprint("game/a.apk", &value);
+        let a = fingerprint("media/a.apk", &value);
         assert_eq!(a.len(), 64);
-        assert_ne!(a, fingerprint("media/a.apk", &value));
+        assert_ne!(a, fingerprint("launcher/a.apk", &value));
         value.bytes += 1;
-        assert_ne!(a, fingerprint("game/a.apk", &value));
+        assert_ne!(a, fingerprint("media/a.apk", &value));
         value.bytes -= 1;
         value.etag = Some("\"changed\"".into());
-        assert_ne!(a, fingerprint("game/a.apk", &value));
+        assert_ne!(a, fingerprint("media/a.apk", &value));
     }
 }
