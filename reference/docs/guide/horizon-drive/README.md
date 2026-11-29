@@ -17,11 +17,13 @@
 | 切换镜头 | Y | Y | C |
 | 暂停 / 继续 | START | Start / Menu | Esc |
 
+按键盘 4 可直接进入车内视角，手柄按 Y 可循环切换镜头。在车内驾驶时会循环播放 Joel Hanson 的《Traveling Light》。切到其他镜头、暂停、进入拍照模式或静音会暂停歌曲，回到车内驾驶后从上次位置续播。音量随游戏设置调整。[曲目来源](https://www.gequbao.com/music/157719)
+
 菜单中用方向键选择，A 确认，B 返回。标准手柄的按键名称按 Xbox 布局标注。手机和 pureTV Wi-Fi 手柄需与游戏设备处于同一局域网。[手柄连接指南](../game-controls.md)
 
 ## 在电视上运行
 
-可直接下载下方已验证的测试 APK。在管理器使用的资源服务器同步这款游戏后，也可以在 pureTV Manager 的「游戏 → 线上游戏」找到《地平线驾驶》，连接目标电视并点击「部署到电视」。管理器使用网页清单中的资源生成独立 APK。安装后从电视的应用列表打开游戏，车辆、道路、天气和音效均由包内代码生成。[电视连接与部署](../README.md#从网页游戏准备电视-apk)
+在 pureTV Manager 0.10.1 的「游戏 → 线上游戏」找到《地平线驾驶》，连接目标电视并点击「部署到电视」。管理器会校验游戏和配乐文件，再生成可离线游玩的独立 APK。首次下载需要联网。[电视连接与部署](../README.md#从网页游戏准备电视-apk)
 
 管理器当前的电视宿主面向 Android 10。部分 Android 16 TV 系统首次安装时会显示应用面向旧版 Android 的提示。
 
@@ -45,4 +47,4 @@
 
 独立 Wi-Fi 手柄使用仓库的 Python SDK，经 TCP 连接同一 APK。电视显示手柄 ID `HORIZON77`，按 START 恢复，给油时仪表显示 12 km/h，同时向右转向时显示 30 km/h。松开两个按键并断开连接后，游戏自动暂停，手柄 ID 从画面消失。36 条协议消息均收到确认。[电视 Wi-Fi 手柄截图和原始记录](https://github.com/ecojust/pureTV/tree/b18e2de87c6241bd8e246f5b59eb7e71706dac2b/qa-evidence/46172858946)
 
-测试包为 1,646,856 字节，包名 `com.puretv.g546dcb567a`，SHA-256 为 `f03f42fcb72436b245760f33e7d98f68b21d47cb614a861c36ce62a2b9a1ee54`。APK 由本次管理器实例签名。[下载已验证的测试 APK](https://raw.githubusercontent.com/ecojust/pureTV/1c419d2f61321120c669c7a8f8cc658a4533b5a9/horizon-drive-compact.apk)
+以下为加入车内配乐前的历史测试包。测试包为 1,646,856 字节，包名 `com.puretv.g546dcb567a`，SHA-256 为 `f03f42fcb72436b245760f33e7d98f68b21d47cb614a861c36ce62a2b9a1ee54`。APK 由本次管理器实例签名。[下载已验证的测试 APK](https://raw.githubusercontent.com/ecojust/pureTV/1c419d2f61321120c669c7a8f8cc658a4533b5a9/horizon-drive-compact.apk)
