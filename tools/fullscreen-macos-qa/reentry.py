@@ -22,7 +22,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
 
     def capture(name, state, stop, frames, started):
         n = 0
-        while not stop.is_set() and time.monotonic()-started < 55:
+        while not stop.is_set() and time.monotonic()-started < 115:
             arrival = time.monotonic()-started
             f = seq/f'{name}-{n:03}.jpg'
             try:
@@ -106,6 +106,20 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                 pocket['manuallyToggledFullscreen']=toggled['nativeFullscreen']
                 pocket['manualFrame']=toggled['windowFrame']
                 w,h=toggled['page']['viewport']
+            if name=='already-fullscreen' and active['page'].get('toggle'):
+                external=[]
+                for target in (False,True):
+                    cmd('fullscreen')
+                    until(name+' AppKit mode switch',lambda s,p:s['nativeFullscreen']==target)
+                    synchronized=until(name+' Manager recognizes AppKit mode',lambda s,p:
+                        s['nativeFullscreen']==target and p['nativeClass']==target and
+                        p['fullscreenQueries'] and p['fullscreenQueries'][-1].get('tauri')==target,8)
+                    time.sleep(.65)
+                    synchronized=states()
+                    external.append({'actual':synchronized['nativeFullscreen'],'attribute':synchronized['page']['nativeClass'],
+                        'tauri':next(z.get('tauri') for z in reversed(synchronized['page']['fullscreenQueries']) if 'tauri' in z),
+                        'rect':synchronized['windowFrame'],'child':synchronized['page']['child']['state']})
+                pocket['externalToggles']=external
             pocket['timeline']=states()['page']['child']['timeline']
             p=states()['page']
             pocket['frameCount']=p['child']['frame']
