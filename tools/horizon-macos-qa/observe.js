@@ -1,6 +1,6 @@
 // WKUserScript injected at document start by the macOS audio QA host.
 (() => {
-  window.__puretvAudioQATapDecodedMusic = true;
+  window.__puretvAudioQATapDecodedMusic = false;
   const handler = window.webkit?.messageHandlers?.puretvAudioQA;
   if (!handler || !location.pathname.endsWith('/horizon-drive/tv.html')) return;
 

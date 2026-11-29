@@ -64,8 +64,9 @@ try:
             prev=states()['horizon']['camera']
             if prev=='cockpit': break
             tap('Y')
-            for _ in range(12):
+            for tick in range(12):
                 time.sleep(1)
+                if tick%3==0: msg('ping')
                 if states()['horizon']['camera']!=prev: break
             if states()['horizon'].get('paused'): tap('START')
     for _ in range(15):
@@ -76,10 +77,11 @@ try:
         (wd/'key').write_text('Wdown')
     else:
         msg('button',key='UP',pressed=True,action='down',duration_ms=0)
-    for _ in range(35):
+    for tick in range(35):
         time.sleep(1)
+        if sock and tick%3==0: msg('ping')
         snap=states().get('horizon',{})
-        if (snap.get('enginePeak') or 0)>0 and (snap.get('musicPeak') or 0)>0: break
+        if (snap.get('enginePeak') or 0)>0 and snap.get('songAdvanced') and (snap.get('songTime') or 0)>10: break
     print('Observed',states(),flush=True)
     (wd/'result.json').write_text(json.dumps(states(),indent=2))
 finally:
