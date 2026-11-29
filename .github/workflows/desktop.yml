@@ -2,6 +2,9 @@ name: macOS Manager Horizon Drive audio observation
 on:
   workflow_dispatch:
     inputs:
+      collect_only:
+        description: Export recorded JSON evidence from the specified source run
+        type: string
       analyze_run:
         description: Optional existing system capture run to analyze
         type: string
@@ -20,7 +23,7 @@ permissions:
   actions: read
 jobs:
   native:
-    if: ${{ !inputs.analyze_run }}
+    if: ${{ !inputs.analyze_run && !inputs.collect_only }}
     runs-on: macos-15
     timeout-minutes: 18
     strategy:
@@ -81,7 +84,7 @@ jobs:
             tools/horizon-macos-qa/coreaudio-device.log
 
   analyze:
-    if: ${{ always() && (inputs.analyze_run || needs.native.result != 'skipped') }}
+    if: ${{ always() && !inputs.collect_only && (inputs.analyze_run || needs.native.result != 'skipped') }}
     needs: native
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -104,3 +107,39 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/metrics"
           "$RUNNER_TEMP/metrics/bin/pip" install -q numpy scipy imageio-ffmpeg
           "$RUNNER_TEMP/metrics/bin/python" tools/horizon-macos-qa/analyze-system.py source/game-library/web/horizon-drive/traveling-light.mp3 recordings
+
+  collect:
+    if: ${{ inputs.collect_only }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/horizon-macos-qa
+      - uses: actions/download-artifact@v4
+        with:
+          name: wk-audio-controller
+          path: evidence
+          run-id: ${{ inputs.collect_only }}
+          github-token: ${{ github.token }}
+      - env:
+          SOURCE_RUN: ${{ inputs.collect_only }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          mkdir -p qa-results
+          cp evidence/intervals.json evidence/trace.jsonl evidence/coreaudio-report.json evidence/coreaudio-device.log qa-results/
+          test ! -e evidence/result.json || cp evidence/result.json qa-results/
+          (cd evidence && sha256sum coreaudio.wav) > qa-results/audio-checksum.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs" > "$RUNNER_TEMP/jobs.json"
+          for job in $(jq -r '.jobs[].id' "$RUNNER_TEMP/jobs.json"); do
+            gh api "repos/$GITHUB_REPOSITORY/check-runs/$job/annotations?per_page=100" | jq '[.[] | {title, message, annotation_level}]' > "qa-results/job-$job.json"
+          done
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add --sparse qa-results
+          git commit -m "Preserve Mac audio and Wi-Fi controller proof from $SOURCE_RUN"
+          git push origin "HEAD:refs/heads/qa/horizon-audio-evidence-$SOURCE_RUN"
