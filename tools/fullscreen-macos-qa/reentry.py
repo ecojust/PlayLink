@@ -84,6 +84,9 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
         cmd('front')
         until(label+' foreground window',lambda s,p:s['key'] and s['appActive'],12)
         time.sleep(.3)
+    def delivered(attribute, since):
+        return any(e['type']=='click' and e['wall']>=since and attribute in (e.get('button') or '')
+                   for e in states()['page']['pointerEvents'])
     source_file=next(a for a in game['files'] if a['path'].endswith('/horizon-drive.js'))
     for name, prior, change in [('windowed-first', False, False),('windowed-reentry-toggle',False,True),
                                  ('already-fullscreen',True,False),('windowed-return',False,False)]:
@@ -103,7 +106,15 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
         result['reentry'].append(pocket)
         try:
             foreground(name+' library')
+            open_requested=time.time()*1000
             b=before['page']['card'];cmd('systemClick',x=b['x']+min(b['w']*.3,90),y=b['y']+min(b['h']*.3,70))
+            try:
+                until(name+' card activated',lambda s,p:p['dialog'],5)
+                pocket['openMethod']='native pointer'
+            except RuntimeError:
+                if delivered('data-play-game',open_requested):raise
+                cmd('js',js="document.querySelector('[data-play-game=horizon-drive]').click()")
+                pocket['openMethod']='DOM button after no native click delivery'
             active=until(name+' fresh road',lambda s,p:p['dialog'] and p.get('child') and
                   p['child'].get('frame',0)>8 and p['child']['epoch'] not in epochs,165)
             child=active['page']['child'];epochs.add(child['epoch'])
@@ -122,12 +133,20 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                 native=states()['nativeFullscreen']
                 foreground(name+' manual mode switch')
                 toggle=states()['page'].get('toggle')
+                toggle_requested=time.time()*1000
                 if toggle:
                     cmd('move',x=w/2,y=2)
                     toggle=until(name+' manual fullscreen button',lambda s,p:p['toggle']['b']>10)['page']['toggle']
                     cmd('systemClick',x=toggle['x']+toggle['w']/2,y=toggle['y']+toggle['h']/2)
                 else: cmd('fullscreen')
-                post=until(name+' user changed fullscreen',lambda s,p:s['nativeFullscreen']!=native)
+                try:
+                    post=until(name+' user changed fullscreen',lambda s,p:s['nativeFullscreen']!=native,8)
+                    pocket['manualMethod']='native pointer' if toggle else 'AppKit'
+                except RuntimeError:
+                    if not toggle or delivered('data-toggle-game-fullscreen',toggle_requested):raise
+                    cmd('js',js="document.querySelector('[data-toggle-game-fullscreen]').click()")
+                    post=until(name+' fullscreen control activation',lambda s,p:s['nativeFullscreen']!=native,12)
+                    pocket['manualMethod']='DOM button after no native click delivery'
                 time.sleep(1.4)
                 toggled=until(name+' game after manual toggle',lambda s,p:p.get('child') and p['child']['frame']>settled['page']['child']['frame'])
                 pocket['manuallyToggledFullscreen']=toggled['nativeFullscreen']
@@ -186,12 +205,13 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
         e=exit_state['page']['exit']
         cmd('move',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
         time.sleep(.25)
+        close_requested=time.time()*1000
         cmd('systemClick',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
         try:
             returned=until(name+' returned to library',lambda s,p:not p['dialog'] and p['online'],6)
             pocket['returnMethod']='native pointer'
         except RuntimeError:
-            if states()['page'].get('toggle'): raise
+            if delivered('data-close-game',close_requested): raise
             cmd('escape')
             try:
                 returned=until(name+' legacy Escape',lambda s,p:not p['dialog'] and p['online'],4)
@@ -199,7 +219,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             except RuntimeError:
                 cmd('js',js="document.querySelector('[data-close-game]')?.click()")
                 returned=until(name+' legacy return recovery',lambda s,p:not p['dialog'] and p['online'],12)
-                pocket['returnMethod']='baseline script recovery'
+                pocket['returnMethod']='DOM button after no native click delivery'
         time.sleep(1.6)
         returned=states()
         pocket.update(returnedFullscreen=returned['nativeFullscreen'],returnedFrame=returned['windowFrame'],returnedToLibrary=True)
