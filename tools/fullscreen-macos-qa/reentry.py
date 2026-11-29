@@ -35,10 +35,15 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                     stat=ImageStat.Stat(crop)
                     info=states() or {}
                     child=(info.get('page',{}).get('child') or {})
+                    pg=info.get('page',{})
+                    status=(pg.get('paints') or [{}])[-1]
+                    rendering='渲染' in (status.get('loadingText','')+status.get('status','')+pg.get('status',''))
+                    if name=='windowed-first' and rendering and status.get('waiting') and not (seq/'track-loading.jpg').exists():
+                        raw.convert('RGB').save(seq/'track-loading.jpg',quality=90)
                     frames.append({'t':round(arrival,2),'duration':round(time.monotonic()-started-arrival,2),
                         'file':f.name,'windowPixels':[w,h], 'nativeFullscreen':info.get('nativeFullscreen'),
                         'windowFrame':info.get('windowFrame'), 'viewport':info.get('page',{}).get('viewport'),
-                        'state':child.get('state'), 'gameFrame':child.get('frame'),
+                        'state':child.get('state'), 'gameFrame':child.get('frame'),'hostCover':status.get('waiting'),'hostStatus':status.get('status'),
                         'mean':[round(v,1) for v in stat.mean],'std':[round(v,1) for v in stat.stddev]})
                     sample.save(f, quality=88)
                 n+=1

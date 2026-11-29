@@ -46,7 +46,7 @@
     if(frame && frame!==currentFrame){currentFrame=frame;lastSignature='';paints=[];events=[];child=null;}
     if(frame){
       const bounds=frame.getBoundingClientRect(),style=getComputedStyle(frame);
-      const state={waiting:dialog.hasAttribute('data-awaiting-game-frame'),ready:dialog.hasAttribute('data-game-ready'),
+      const state={status:dialog.querySelector("[data-frame-status]")?.textContent || "",loadingText:dialog.querySelector(".game-player-stage [role=status], .game-player-stage p")?.textContent || "",waiting:dialog.hasAttribute('data-awaiting-game-frame'),ready:dialog.hasAttribute('data-game-ready'),
         iframeVisible:style.visibility,iframeOpacity:style.opacity, viewport:[innerWidth,innerHeight],
         rect:[bounds.x,bounds.y,bounds.width,bounds.height].map(Math.round)};
       const signature=JSON.stringify(state);
@@ -57,7 +57,7 @@
   requestAnimationFrame(parentPaint);
   addEventListener('message',e=>{
     if(e.data?.type && e.source===document.querySelector('dialog.game-player[open] iframe')?.contentWindow &&
-        ['puretv:game-ready','puretv:game-first-frame','puretv:game-startup-error'].includes(e.data.type)){
+        ['puretv:game-ready','puretv:game-first-frame','puretv:game-start-error'].includes(e.data.type)){
       events.push({t:performance.now(),type:e.data.type});
     }
     if (e.source === document.querySelector('dialog.game-player[open] iframe')?.contentWindow && e.data?.fullscreenQaChild) child=e.data;

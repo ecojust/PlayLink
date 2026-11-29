@@ -103,6 +103,8 @@ jobs:
           mkdir -p qa-results
           cp proof/result.json proof/dmg-sha256.txt qa-results/
           if [ -d proof/sequence ]; then cp proof/sequence/*-contact.jpg qa-results/; fi
+          if [ -f proof/sequence/track-loading.jpg ]; then cp proof/sequence/track-loading.jpg qa-results/; fi
+          for road in proof/*-road-window.png; do if [ -f "$road" ]; then cp "$road" qa-results/; fi; done
           for stage in online-library online-idle online-revealed local-library local-idle local-revealed; do
             for kind in window webview; do
               source="proof/$stage-$kind.png"
