@@ -26,5 +26,11 @@ jobs:
             games = [v for v in rows if v['type']=='horizon']
             shell = next((v for v in reversed(rows) if v['type']=='shell'),{})
             result={'name':p.parent.name,'shell':shell,'ready':sum(bool(v.get('ready')) for v in games),'last':games[-1] if games else {},'cameras':sorted(set(str(v.get('camera')) for v in games))}
+            bad={k for v in games for k,x in v.items() if isinstance(x,str) and x in ('NaN','Infinity','-Infinity')}
+            result.update(nonfiniteFields=sorted(bad),samples=len(games))
+            for name in ['enginePeak','mixPeak','songTime','rpm']:
+              valid=[v[name] for v in games if isinstance(v.get(name),(float,int))]
+              if valid:result[name+'Max']=max(valid)
+            result['cameraSequence']=[v['camera'] for i,v in enumerate(games) if i==0 or v['camera']!=games[i-1]['camera']]
             print('::notice::'+json.dumps(result,ensure_ascii=False))
           PY
