@@ -1,12 +1,12 @@
 # pureTV 电视系统管理器
 
-**pureTV Manager 0.10.2** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
+**pureTV Manager 0.10.3** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
 
-下载：[0.10.2 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.2)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
+下载：[0.10.3 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.3)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
 
 **0.10.0**统一从游戏库下载后游玩。在「游戏 → 线上游戏」中点击可玩的封面，管理器会从 `apps.b14f.com/game-library/web/` 下载游戏文件，校验后从本机启动。自 0.10.2 起，若服务器尚未同步《地平线驾驶》的当前配乐版本，管理器会从自己的 GitHub 版本标签下载这款游戏。封面右下角出现「已下载」后可离线重玩，升级管理器会保留下载。尚未提供桌面游戏包的卡片会提示暂不可玩。「部署到电视」可准备 APK 并安装到已授权的电视。《Kart Rush》和《CF 运输船》首次部署时会另行下载正式电视安装包。[使用说明](../reference/docs/guide/README.md#在电脑上玩)
 
-0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，现从 `launcher/` 和 `media/` 读取电视应用，从 `client/` 读取管理器更新。论坛仍使用 Gitee Issues。**0.5.7 及更早版本请从上方发布页手动安装 0.10.2**，旧客户端不会自动切换下载地址。
+0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，现从 `launcher/` 和 `media/` 读取电视应用，从 `client/` 读取管理器更新。论坛仍使用 Gitee Issues。**0.5.7 及更早版本请从上方发布页手动安装 0.10.3**，旧客户端不会自动切换下载地址。
 
 0.8.1 内置完整游戏资源，较早版本更新器的单文件上限为 256 MiB。若提示文件过大，可直接从发布页下载对应平台的安装文件并覆盖安装。
 
@@ -30,7 +30,7 @@
 | 应用管理 · 已安装 | 搜索／分类、包名用途与卸载风险查询、应用与启动器安装包大小、批量启用／停用、为当前用户卸载／恢复 |
 | 应用管理 · 待安装 | 导入本地 APK、逐项或勾选批量安装；成功项移出队列，失败和未执行项保留 |
 | 电视应用 | 搜索、预览和下载电视 APK。启动器分类集中提供安装、设置／恢复默认 HOME 和自定义受支持的桌面。 |
-| 游戏 | 「线上游戏」提供点击游玩与电视部署。「本地游戏」可载入自制网页游戏，通过游戏 MCP 测试手柄。0.10.2 还支持校验自制游戏的名称与封面、显示封面卡片和部署到电视。[开发说明](docs/mcp.md) |
+| 游戏 | 「线上游戏」提供点击游玩与电视部署。「本地游戏」可载入自制网页游戏，通过游戏 MCP 测试手柄。0.10.3 还支持校验自制游戏的名称与封面、显示封面卡片和部署到电视。[开发说明](docs/mcp.md) |
 | 论坛 | 浏览 Gitee Issues 列表、原帖正文和跟帖；刷新、翻页、外部发帖及前往原帖回复 |
 | 操作记录 | 最近 200 项修改记录，包含目标设备／用户、逐项结果与错误 |
 | 兼容性方案 | 离线说明各操作的 ADB 命令、用法与系统兼容性，支持简体中文、繁体中文和英文 |
@@ -50,14 +50,14 @@
 应用对整个 `.app` 执行 ad-hoc 签名，最低系统版本为 macOS 11。**ad-hoc 签名不是 Developer ID 签名，也不代表通过 Apple 公证**；首次打开仍可能出现来源或开发者验证提示。
 
 - 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 pureTV Manager 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
-- 提示「已损坏，无法打开」：先从本仓库的 [0.10.2 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.2) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
+- 提示「已损坏，无法打开」：先从本仓库的 [0.10.3 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.3) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
 
   ```bash
   cd ~/Downloads
-  shasum -a 256 pureTV-Manager-0.10.2-macos-arm64.dmg
+  shasum -a 256 pureTV-Manager-0.10.3-macos-arm64.dmg
   ```
 
-  Intel Mac 将上述文件名换为 `pureTV-Manager-0.10.2-macos-x64.dmg`。
+  Intel Mac 将上述文件名换为 `pureTV-Manager-0.10.3-macos-x64.dmg`。
 
   将输出的完整 SHA256 与 `SHA256SUMS.txt` 中同名文件的一行比较；不一致时重新下载，不要打开该副本。校验一致后，重新将 DMG 中的应用拖入「应用程序」，覆盖旧版。
 
@@ -140,7 +140,7 @@
 
 在侧栏「游戏」选择「线上游戏」，点击封面即可在电脑上游玩。连接电视后，点击卡片上的「部署到电视」可准备游戏 APK 并安装到当前电视。
 
-已发布的 0.10.0 可从「本地游戏」添加含 `index.html` 的自制游戏，在电脑上游玩并用 MCP 检验手柄。使用 0.10.2 时，选择含 `index.html`、`game.json` 和封面图片的网页发布目录。清单提供名称 `title` 和相对封面路径 `cover`。校验通过后，点击封面可在电脑上游玩。连接并授权电视后，可从同一卡片选择「部署到电视」，将本地文件打包并安装。两端都通过 `puretvSocket` 接收手柄输入。[清单示例和手柄协议](docs/mcp.md#接入自制网页游戏)
+已发布的 0.10.0 可从「本地游戏」添加含 `index.html` 的自制游戏，在电脑上游玩并用 MCP 检验手柄。使用 0.10.3 时，选择含 `index.html`、`game.json` 和封面图片的网页发布目录。清单提供名称 `title` 和相对封面路径 `cover`。校验通过后，点击封面可在电脑上游玩。连接并授权电视后，可从同一卡片选择「部署到电视」，将本地文件打包并安装。两端都通过 `puretvSocket` 接收手柄输入。[清单示例和手柄协议](docs/mcp.md#接入自制网页游戏)
 
 0.8.3、0.8.4 和 0.9.0 的安装包使用旧仓库地址获取《Kart Rush》和《CF 运输船》的电视 APK。游戏项目迁入 `reference/` 后，这两个按钮首次下载或修复损坏缓存时会失败，已校验的 APK 缓存仍可部署。可以下载对应 APK，在「应用管理 → 待安装应用 → 添加安装包」中选中它，连接电视后点击「安装所选」。升级到 0.10.0 后，可直接从游戏卡片下载。[Kart Rush 0.1.3](../reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1) · [CF 运输船 0.1.3](../reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1)
 

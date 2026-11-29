@@ -386,7 +386,9 @@ fn serve(
     ] {
         response.add_header(header(name, value));
     }
-    let _ = request.respond(response);
+    // AVFoundation requests media metadata separately from the byte ranges it plays.
+    // Keep the known length on HEAD, full files and large ranges while streaming from disk.
+    let _ = request.respond(response.with_chunked_threshold(usize::MAX));
 }
 
 #[cfg(test)]
@@ -446,6 +448,38 @@ mod tests {
         assert_eq!(client.get(&next).send().unwrap().status(), 200);
         player.release_project(Some(&next));
         assert_eq!(client.get(&next).send().unwrap().status(), 404);
+    }
+
+    #[test]
+    fn downloaded_audio_reports_the_length_for_metadata_and_open_ended_ranges() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path();
+        let game = root.join("web/radio");
+        std::fs::create_dir_all(&game).unwrap();
+        let data = vec![7; 65_536];
+        std::fs::write(game.join("song.mp3"), &data).unwrap();
+        let player = Player::default();
+        let base = player
+            .mount(
+                "radio".into(),
+                root.into(),
+                &root.join("port"),
+                Source::Downloaded,
+            )
+            .unwrap();
+        let url = format!("{base}radio/song.mp3");
+        let client = reqwest::blocking::Client::builder()
+            .no_proxy()
+            .build()
+            .unwrap();
+        let metadata = client.head(&url).send().unwrap();
+        assert_eq!(metadata.headers()["Content-Type"], "audio/mpeg");
+        assert_eq!(metadata.headers()["Content-Length"], "65536");
+        let part = client.get(&url).header("Range", "bytes=1-").send().unwrap();
+        assert_eq!(part.status(), 206);
+        assert_eq!(part.headers()["Content-Length"], "65535");
+        assert_eq!(part.headers()["Content-Range"], "bytes 1-65535/65536");
+        assert_eq!(part.bytes().unwrap().as_ref(), &data[1..]);
     }
 
     #[test]
