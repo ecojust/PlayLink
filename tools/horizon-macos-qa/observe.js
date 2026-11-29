@@ -4,6 +4,12 @@
   const handler = window.webkit?.messageHandlers?.puretvAudioQA;
   if (!handler || !location.pathname.endsWith('/horizon-drive/tv.html')) return;
 
+  const assetHashes = {};
+  for (const file of ['tv-controls.js','game-config.json','traveling-light.mp3']) {
+    fetch(file).then(r => r.arrayBuffer()).then(bytes => crypto.subtle.digest('SHA-256',bytes)).then(hash => {
+      assetHashes[file] = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2,'0')).join('');
+    }).catch(e => recordError('Hash check: '+e));
+  }
   const errors = [];
   function recordError(reason) {
     const message = String(reason?.message || reason);
@@ -73,7 +79,7 @@
       performance.now() - naturalStart.time >= 1000 &&
       song.currentTime - naturalStart.position >= 1;
     handler.postMessage({
-      type: 'horizon', phase, ready: !!state, camera: state?.cameraMode ?? null,
+      type: 'horizon', assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
       focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
       paused: state?.paused ?? null, audioReady: audio?.ready ?? false,
       contextState: audio?.ac?.state ?? null, gameMuted: audio?.muted ?? null,
