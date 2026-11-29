@@ -1,6 +1,16 @@
-"""Build one or more compact grips: blender -b -P build.py -- S01 [S02 ...]."""
+"""Build editable compact-grip variants from the adjacent M12-R12.blend.
+
+    blender -b -P build.py -- S01 [S02 ...]
+
+In each profile, side is the outward offset at the twelve SIDE_Y stations.
+Tail advances the grip toward the shoulders at absolute X = 50, 70 and 92.
+Back and crown entries are [abs_x, y, x_radius, y_radius, z_offset] smooth
+ellipses in the source grip's coordinates. Optional cavity_lift entries use
+the same format in the new grip's coordinates to add stock to its inner floor.
+Left may override side, tail, back and crown for the directional-button side.
+All position and displacement values are in millimeters.
+"""
 import json
-import math
 from pathlib import Path
 import re
 import sys
@@ -92,6 +102,8 @@ class GripForm:
         arclen = np.r_[0,np.cumsum(edge[:-1])]
         distances = np.abs(arclen[:,None]-arclen[None,:])
         distances = np.minimum(distances,edge.sum()-distances)
+        # Average tangent displacement along arc length to keep the shell
+        # radius smooth through transitions between profile stations.
         weight = np.exp(-.5*(distances/4.3)**2)*self.quad
         self.disp = weight@(planar(a,params)-a)/weight.sum(axis=1)[:,None]
         b = a+self.disp
@@ -106,6 +118,8 @@ class GripForm:
         x,y = np.abs(xy[:,0]),xy[:,1]
         free = smooth((np.hypot(x-63,y+37.5)-5.0)/5.5) * smooth((np.hypot(x-73.5,y-30)-5.0)/5.5)
         free *= smooth((x-38)/6) * (1-smooth((y-39)/9))
+        # Blend nearby contour translations and rotations. A continuous field
+        # carries both walls and their locating lip through a concave waist.
         inds = np.nonzero(free>.000001)[0]
         for chunk in np.array_split(inds, max(1,(len(inds)+399)//400)):
             if not len(chunk):continue

@@ -447,6 +447,45 @@ def seam():
     return {'sample_count':len(distances),'min_lateral_gap_mm':min(distances),'median_lateral_gap_mm':float(np.median(distances)),'max_lateral_gap_mm':max(distances)}
 run('sampled_grip_lip_clearance',seam)
 
+def sampled_wall(shell, bottom):
+    """Measure inward from exterior palm faces, skipping the rear screw seat."""
+    facets = point_array(shell)[triangles(shell)]
+    vectors = np.cross(facets[:, 1] - facets[:, 0], facets[:, 2] - facets[:, 0])
+    areas2 = np.linalg.norm(vectors, axis=1)
+    normals = vectors / (areas2[:, None] + 1e-15)
+    sign = -1 if bottom else 1
+    exterior = Vector((0, 0, -sign))
+    tree = world_tree(shell)
+
+    def in_grip(points):
+        x, y, z = points.T
+        clear_screw = np.hypot(abs(x) - 63, y + 37.5) > 6
+        return (abs(x) > 53) & (y < -22) & clear_screw & ((z < -10) if bottom else (z > 7))
+
+    active = (areas2 > .04) & in_grip(facets.mean(axis=1)) & (sign * normals[:, 2] > .46)
+    facets, normals = facets[active], normals[active]
+    shortest = float('inf')
+    count = 0
+    weights = ((1/3, 1/3, 1/3), (.68, .16, .16), (.16, .68, .16), (.16, .16, .68))
+    for barycentric in weights:
+        points = sum(weight * facets[:, corner] for corner, weight in enumerate(barycentric))
+        for index in np.flatnonzero(in_grip(points)):
+            p = Vector(points[index])
+            visible = tree.ray_cast(Vector((p.x, p.y, sign * 62)), exterior, 125)[0]
+            if visible is None or abs(visible.z - p.z) > .035:
+                continue
+            normal = Vector(normals[index])
+            hit, opposite, _, distance = tree.ray_cast(p - .008 * normal, -normal, 16)
+            if hit is None or normal.dot(opposite) > -.34 or distance < .02:
+                continue
+            shortest = min(shortest, distance + .008)
+            count += 1
+    assert count > 100, (shell.name, count)
+    return {'normal_chords': count, 'minimum_sampled_wall_mm': shortest}
+
+
+run('grip_wall_samples', lambda: {'upper': sampled_wall(top, False), 'lower': sampled_wall(base, True)})
+
 results['qa']['status']='pass' if all(v['status']=='pass' for v in checks.values()) else 'fail'
 def rounded(value):
     if isinstance(value,dict):return {k:rounded(v) for k,v in value.items()}
