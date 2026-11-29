@@ -1,0 +1,113 @@
+diff --git a/src/engine/assets.js b/src/engine/assets.js
+index b8eb1a7..fb2cd4a 100644
+--- a/src/engine/assets.js
++++ b/src/engine/assets.js
+@@ -38,7 +38,7 @@ let ready = null;
+ function start() {
+   if (ready) return ready;
+   const f0 = globalThis.fetch.bind(globalThis);
+-  ready = !wanted() ? Promise.resolve() : f0('./assets/m/manifest.json', { cache: 'no-cache' })
++  ready = f0('./assets/m/manifest.json', { cache: 'no-cache' })
+     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+     .then((m) => {
+       files = m.files || {};
+diff --git a/src/engine/engine.js b/src/engine/engine.js
+index 64d7b5c..56597e8 100644
+--- a/src/engine/engine.js
++++ b/src/engine/engine.js
+@@ -51,11 +51,11 @@ export const QUALITY = {
+ // Names that are already presets pass through unchanged.
+ const MOBILE_MAP = { low: 'mobile', medium: 'mobileHigh', high: 'low', ultra: 'medium' };
+ export function resolveQuality(name) {
+-  if (MOBILE && MOBILE_MAP[name]) return MOBILE_MAP[name];
++  if (MOBILE_MAP[name]) return MOBILE_MAP[name];
+   return QUALITY[name] ? name : (MOBILE ? 'mobile' : 'low');
+ }
+ // labels for a settings UI that wants to name the tiers by what they are on this device
+-export const QUALITY_CHOICES = MOBILE
++export const QUALITY_CHOICES = true
+   ? [{ id: 'low', label: 'Phone' }, { id: 'medium', label: 'Phone high' }, { id: 'high', label: 'Low' }, { id: 'ultra', label: 'Medium' }]
+   : [{ id: 'low', label: 'Low' }, { id: 'medium', label: 'Medium' }, { id: 'high', label: 'High' }, { id: 'ultra', label: 'Ultra' }];
+ // presets clamped to what the GPU can allocate
+diff --git a/src/game/player.js b/src/game/player.js
+index dfa7665..b34a2ed 100644
+--- a/src/game/player.js
++++ b/src/game/player.js
+@@ -265,6 +265,7 @@ export class Player {
+       i.ads = i.ads || !!t.ads;
+       i.reload = i.reload || !!t.reload;
+     }
++    window.valleControls?.apply(this, dt);
+   }
+ 
+   // Aim the view at a world position with a smoothing rate (for scripts).
+diff --git a/src/main.js b/src/main.js
+index 17f1704..38dae70 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -43,13 +43,15 @@ const VIEWS = {
+ async function boot() {
+   const settings = loadSettings();
+   // first start (no saved settings): a one-second benchmark at the end of loading picks the preset
+-  const firstRun = !AUTO && !params.get('q') && !hasSavedSettings();
++  if (!hasSavedSettings()) settings.quality = 'low';
++  const firstRun = false;
+   if (params.get('q')) settings.quality = params.get('q');
+   let game = null, engine = null;
+   // the player asks for raw (unaccelerated) mouse input and falls back to the plain lock
+   // on touch there is no pointer lock: the same tap goes fullscreen (and landscape) instead
+   const touchMode = () => document.body.classList.contains('touch');
+   const lock = () => {
++    if (window.valleControls?.selecting) return;
+     if (touchMode()) { if (MOBILE) enterFullscreen(); return; }
+     if (game && game.player) game.player.requestLock(); else { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* not available */ } }
+   };
+diff --git a/src/ui/ui.js b/src/ui/ui.js
+index 3b0dadc..ad1c8a3 100644
+--- a/src/ui/ui.js
++++ b/src/ui/ui.js
+@@ -451,12 +451,12 @@ export class UI {
+     const low = p.health < 40 ? ((40 - p.health) / 40) * 0.55 : 0;
+     this.hurtEl.style.opacity = String(Math.min(1, this.hurtV + low));
+     if (this.toastT > 0) { this.toastT -= dt; if (this.toastT <= 0) this.toastEl.classList.remove('on'); }
+-    set('hint', (game.playTime || 0) > 60, (v) => { this.keyhint.classList.toggle('gone', v); });
++    set('hint', window.valleControls?.connected || (game.playTime || 0) > 60, (v) => { this.keyhint.classList.toggle('gone', v); });
+ 
+     // one prompt at a time, the key first
+     let key = '', text = '';
+     if (!p.alive) text = '';
+-    else if (!p.script && !touch && document.pointerLockElement !== game.engine.canvas) text = 'Click to take aim';
++    else if (!window.valleControls?.connected && !p.script && !touch && document.pointerLockElement !== game.engine.canvas) text = 'Click to take aim';
+     else if (p.boundary > 0.3) text = 'Turn back, the valley is sealed beyond this point';
+     else if (game.interact) { key = game.interact.key; text = game.interact.text; }
+     else if (p.bandaging > 0) text = 'Applying a bandage';
+@@ -465,6 +465,7 @@ export class UI {
+     else if (w.ammo === 0 && w.reserve === 0) { key = 'Q'; text = 'Out of ammunition, switch weapon'; }
+     else if (w.ammo <= Math.max(1, w.magSize / 6) && !w.busy) { key = 'R'; text = 'Reload'; }
+     else if (p.health <= 50 && p.bandages > 0) { key = 'H'; text = 'Use a bandage'; }
++    if (window.valleControls?.connected && key) key = ({ F: 'X', R: 'X', Q: 'Y', H: 'Y+B' })[key] || key;
+     if (touch && p.vehicle) { key = ''; text = ''; }
+     set('prompt', key + '|' + text, () => {
+       // on touch the prompt itself is the button: no key cap, the whole pill is tappable
+diff --git a/src/world/vegetation.js b/src/world/vegetation.js
+index 843ef0b..b4e7146 100644
+--- a/src/world/vegetation.js
++++ b/src/world/vegetation.js
+@@ -189,7 +189,7 @@ const GT = {
+   flower: [0, 1, 2, 3].map((i) => ({ x: i * 256, y: 512, w: 256, h: 256 })),
+ };
+ function makeGrassAtlas(aniso) {
+-  const cv = makeCanvas(1024, 1024), c = cv.getContext('2d');
++  const cv = makeCanvas(1024, 1024), c = cv.getContext('2d', { willReadFrequently: true });
+   const rnd = rng32(1201);
+   c.lineCap = 'round';
+   inTile(c, GT.tuft[0], (w, h) => drawTuft(c, rnd, w, h, { n: 105, dry: 0.1, minLen: 0.3, maxLen: 0.93, spread: 0.9, bw: 7.5 }));
+@@ -419,7 +419,7 @@ function drawBark(c, rnd, w, h, o) {
+   }
+ }
+ async function makePlantAtlas(aniso, tick) {
+-  const cv = makeCanvas(1024, 1024), c = cv.getContext('2d');
++  const cv = makeCanvas(1024, 1024), c = cv.getContext('2d', { willReadFrequently: true });
+   const rnd = rng32(8803);
+   c.lineCap = 'round';
+   if (tick) await tick();
