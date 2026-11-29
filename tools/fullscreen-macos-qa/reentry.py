@@ -80,7 +80,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             img=Image.open(seq/f['file']);x=(i%6)*192;y=(i//6)*148;board.paste(img,(x,y))
             pen.text((x+4,y+129),f"{f['t']:.2f}s  {f['windowPixels']}  F{f['gameFrame']}",fill='white')
         board.save(seq/(name+'-contact.jpg'),quality=86)
-        milestones=[('Library',frames[0])]
+        milestones=[('First sample',frames[0])]
         checks=[('First dark view',lambda f: max(f['mean'])<23 and max(f['std'])<15),
                 ('Rendering status',lambda f:'渲染' in (f.get('hostStatus') or '')),
                 ('First visible game',lambda f:(f.get('gameFrame') or 0)>0 and not f.get('hostCover') and max(f['std'])>25),
