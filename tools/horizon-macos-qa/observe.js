@@ -73,7 +73,7 @@
     };
   }
 
-  let engineMeter, workletMeter, mixMeter, musicMeter, songBufferMeter;
+  let engineMeter, workletMeter, fallbackMeter, mixMeter, musicMeter, songBufferMeter;
   const startBuffer = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function(...args) {
     if (Math.abs((this.buffer?.duration || 0)-208.64)<1) {
@@ -91,6 +91,7 @@
       engineMeter ??= meter(audio?.engine?.output);
       mixMeter ??= meter(audio?.mixer?.fade);
       workletMeter ??= meter(audio?.engine?.node);
+      fallbackMeter ??= meter(audio?.engine?.simple?.output);
     } catch (error) {
       recordError(error);
     }
@@ -101,7 +102,7 @@
     const advanced = songPlaying && naturalStart !== null &&
       performance.now() - naturalStart.time >= 1000 &&
       song.currentTime - naturalStart.position >= 1;
-    const meters={engine:engineMeter?.(),rawWorklet:workletMeter?.(),mix:mixMeter?.(),music:musicMeter?.(),decodedSong:songBufferMeter?.()};
+    const meters={engine:engineMeter?.(),rawWorklet:workletMeter?.(),fallback:fallbackMeter?.(),mix:mixMeter?.(),music:musicMeter?.(),decodedSong:songBufferMeter?.()};
     const params=Object.fromEntries([...(audio?.engine?.node?.parameters || [])].map(([name,param])=>[name,param.value]));
     const snapshot = {
       type: 'horizon', unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,

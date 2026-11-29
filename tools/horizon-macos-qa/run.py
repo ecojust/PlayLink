@@ -86,11 +86,21 @@ try:
         (wd/'key').write_text('Wdown')
     else:
         msg('button',key='UP',pressed=True,action='down',duration_ms=0)
-    for tick in range(35):
+    observed=[]
+    for tick in range(60):
         time.sleep(1)
         if sock and tick%3==0: msg('ping')
         snap=states().get('horizon',{})
-        if isinstance(snap.get('enginePeak'),(float,int)) and snap['enginePeak']>0 and snap.get('songAdvanced') and (snap.get('songTime') or 0)>10: break
+        if not observed or observed[-1].get('unixMs')!=snap.get('unixMs'):
+            observed.append(snap)
+        audible=[s for s in observed if s.get('camera')=='cockpit' and s.get('audioReady') and not s.get('paused')
+                 and s.get('throttle') and s.get('meters',{}).get('engine',{}).get('nonfinite')==0
+                 and (s.get('enginePeak') or 0)>.001 and (s.get('songAdvanced') or s.get('musicPeak'))]
+        if len(audible)>=6 and audible[-1]['unixMs']-audible[0]['unixMs']>=5500: break
+    summary={'sourceRevision':revision,'samples':len(observed),'finiteAudibleSamples':len(audible),
+             'invalidSamples':sum(s.get('meters',{}).get('engine',{}).get('nonfinite',0)>0 for s in observed),
+             'durationMs':audible[-1]['unixMs']-audible[0]['unixMs'] if audible else 0}
+    print('::notice::'+json.dumps(summary),flush=True)
     print('Observed',states(),flush=True)
     (wd/'result.json').write_text(json.dumps(states(),indent=2))
 finally:
