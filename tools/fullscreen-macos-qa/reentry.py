@@ -86,20 +86,36 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             pocket['servedGameSHA']=actual
             assert actual==source_file['sha256'],(actual,source_file)
             pocket['playingFullscreen']=active['nativeFullscreen']
+            if active['page'].get('toggle'):
+                assert active['nativeFullscreen']==prior,(name,prior,active['nativeFullscreen'])
             settled=until(name+' loading complete',lambda s,p:p.get('child') and
                 not p['child']['state']['load'] and p['child'].get('frame',0)>15,65)
             w,h=settled['page']['viewport']; cmd('move',x=w*.6,y=h*.75)
             time.sleep(.9)
             if change:
                 native=states()['nativeFullscreen']
-                cmd('fullscreen');post=until(name+' user changed fullscreen',lambda s,p:s['nativeFullscreen']!=native)
+                toggle=states()['page'].get('toggle')
+                if toggle:
+                    cmd('move',x=w/2,y=2)
+                    toggle=until(name+' manual fullscreen button',lambda s,p:p['toggle']['b']>10)['page']['toggle']
+                    cmd('click',x=toggle['x']+toggle['w']/2,y=toggle['y']+toggle['h']/2)
+                else: cmd('fullscreen')
+                post=until(name+' user changed fullscreen',lambda s,p:s['nativeFullscreen']!=native)
                 time.sleep(1.4)
                 toggled=until(name+' game after manual toggle',lambda s,p:p.get('child') and p['child']['frame']>settled['page']['child']['frame'])
                 pocket['manuallyToggledFullscreen']=toggled['nativeFullscreen']
                 pocket['manualFrame']=toggled['windowFrame']
                 w,h=toggled['page']['viewport']
             pocket['timeline']=states()['page']['child']['timeline']
-            pocket['frameCount']=states()['page']['child']['frame']
+            p=states()['page']
+            pocket['frameCount']=p['child']['frame']
+            pocket['hostPaints']=p.get('paints',[])
+            pocket['bridgeEvents']=p.get('events',[])
+            if p.get('toggle'):
+                assert any(event['type']=='puretv:game-first-frame' for event in p['events']),p['events']
+                first=next(e['t'] for e in p['events'] if e['type']=='puretv:game-first-frame')
+                assert not any(evt['t']<first and evt['iframeVisible']=='visible' and not evt['waiting']
+                               for evt in p['paints']), p['paints']
             shot(name+'-road')
         finally:
             stop.set();t.join(timeout=8)
@@ -115,5 +131,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
         time.sleep(1.6)
         returned=states()
         pocket.update(returnedFullscreen=returned['nativeFullscreen'],returnedFrame=returned['windowFrame'],returnedToLibrary=True)
+        if p.get('toggle'):
+            assert returned['nativeFullscreen']==prior,(name,prior,returned['nativeFullscreen'])
         write()
     print('REENTRY',[(r['name'],len(r['frames']),r['before'],r['playingFullscreen'],r['returnedFrame']) for r in result['reentry']])
