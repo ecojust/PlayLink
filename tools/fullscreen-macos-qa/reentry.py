@@ -23,7 +23,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
     def capture(name, state, stop, frames, started):
         n = 0
         measured_asset=False
-        while not stop.is_set() and time.monotonic()-started < 115:
+        while not stop.is_set() and time.monotonic()-started < 250:
             arrival = time.monotonic()-started
             cadence=.14
             f = seq/f'{name}-{n:03}.jpg'
