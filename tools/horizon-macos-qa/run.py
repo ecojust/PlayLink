@@ -50,7 +50,8 @@ def until(label,fn,seconds=18):
         value=fn()
         if value:return value
         time.sleep(.2)
-    raise RuntimeError(label+' timed out, native='+str(native())+' game='+str(game()))
+    print('::error title=Native observer timeout::'+json.dumps(dict(label=label,native=native(),game=game())),flush=True)
+    raise RuntimeError(label+' timed out')
 def shell():return native().get('page',{})
 def game():return states().get('horizon',{})
 def click(key,selector):
