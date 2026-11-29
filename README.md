@@ -15,7 +15,7 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>pureTV Manager</a><br>在电脑上管理电视应用和启动器<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.1">下载 0.10.1</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>pureTV Manager</a><br>在电脑上管理电视应用和启动器<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.2">下载 0.10.2</a></td>
     <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="tv-apps/apps/putrtv-store/thumb.png" width="180" alt=""><br>putrtv商城</a><br>直接在电视上浏览、安装应用和检查更新<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">下载 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
@@ -80,7 +80,7 @@
 
 ## 游戏专栏
 
-在 pureTV Manager 的「游戏 → 线上游戏」中点击封面即可游玩，支持离线的游戏会在首次打开时下载。用「部署到电视」可将目录中的游戏安装到已连接的电视。在 0.10.1 的「本地游戏」可登记自制网页游戏的名称和封面，通过 `puretv-games` MCP 测试手柄，再从卡片将游戏打包安装到电视。[开发者接入说明](desktop/docs/mcp.md) · [电脑游玩与电视部署](reference/docs/guide/README.md#从网页游戏准备电视-apk) · [游戏工程与独立安装包](reference/joystick-games/README.md)
+在 pureTV Manager 的「游戏 → 线上游戏」中点击封面即可游玩，支持离线的游戏会在首次打开时下载。用「部署到电视」可将目录中的游戏安装到已连接的电视。在 0.10.2 的「本地游戏」可登记自制网页游戏的名称和封面，通过 `puretv-games` MCP 测试手柄，再从卡片将游戏打包安装到电视。[开发者接入说明](desktop/docs/mcp.md) · [电脑游玩与电视部署](reference/docs/guide/README.md#从网页游戏准备电视-apk) · [游戏工程与独立安装包](reference/joystick-games/README.md)
 
 《地平线驾驶》支持键盘、标准手柄和 pureTV 手机 / Wi-Fi 手柄。电视默认使用低画质。[操作与电视验证](reference/docs/guide/horizon-drive/README.md)
 

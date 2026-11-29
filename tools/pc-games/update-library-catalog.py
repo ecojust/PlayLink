@@ -46,7 +46,7 @@ def build(root):
             ident = game['id']
             entry = {key: game[key] for key in ('id', 'zh', 'en')}
             entry['category'] = category
-            for key in ('upstream', 'playUrl'):
+            for key in ('upstream', 'playUrl', 'versionCode'):
                 if key in game:
                     entry[key] = game[key]
             files = list((root / 'web' / ident).rglob('*'))
