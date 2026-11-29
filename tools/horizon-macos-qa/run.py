@@ -76,7 +76,8 @@ def observe(label,seconds):
     while time.monotonic()<end:
         if not records or records[-1].get('unixMs')!=game().get('unixMs'):
             records.append(game())
-        msg('ping');time.sleep(.7)
+        if stream:msg('ping')
+        time.sleep(.7)
     intervals.append(dict(label=label,start=start,end=stamp(),pid=p.pid,doc=game().get('documentId'),full=native().get('nativeFullscreen'),samples=len(records),focus=[s.get('focused') for s in records],paused=[s.get('paused') for s in records],camera=[s.get('camera') for s in records],engine=[round(s.get('enginePeak') or 0,5) for s in records],throttle=[s.get('throttle') for s in records],songAdvanced=[s.get('songAdvanced') for s in records],nonfinite=[s.get('meters',{}).get('engine',{}).get('nonfinite') for s in records]))
     print('::notice title='+label+'::'+json.dumps(intervals[-1]),flush=True)
 intervals=[]
@@ -86,14 +87,18 @@ try:
     cmd('front')
     until('front',lambda:native().get('key'))
     click('nav','[data-page="games"]')
-    until('TCP status',lambda:re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']),50)
-    port=int(re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']).group(1))
-    sock=socket.create_connection(('127.0.0.1',port),timeout=5);stream=sock.makefile('rwb')
-    msg('hello')
     for n in range(1,4):
+        if n==3 and not native()['nativeFullscreen']:
+            cmd('fullscreen');until('fullscreen before third entry',lambda:native()['nativeFullscreen']);time.sleep(1.2)
         click('card','[data-play-game="horizon-drive"]')
         until('new game document',lambda:game().get('ready') and game().get('documentId') not in seen,120)
         seen.add(game()['documentId']);time.sleep(2.4)
+        until('TCP status',lambda:re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']),50)
+        port=int(re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']).group(1))
+        sock=socket.create_connection(('127.0.0.1',port),timeout=5);stream=sock.makefile('rwb')
+        seq=0
+        msg('hello')
+
         print('::notice title=entry-'+str(n)+'::'+json.dumps({'native':native(),'game':game()},ensure_ascii=False),flush=True)
         if game()['paused']:tap('START')
         if game().get('camera')=='cockpit':tap('Y')
@@ -114,7 +119,8 @@ try:
         until('exit control',lambda:(shell().get('exit') or {}).get('hit'),10)
         item=shell()['exit'];cmd('click',x=item['x'],y=item['y'])
         until('game closed',lambda:not shell()['dialog'])
-        observe(f'{n}-closed',2.5)
+        stream.close();sock.close();stream=None
+        observe(f'{n}-closed',3)
     (wd/'result.json').write_text(json.dumps(dict(appVersion=info['CFBundleShortVersionString'],revision=revision,intervals=intervals),indent=2))
 finally:
     (wd/'intervals.json').write_text(json.dumps(intervals))
