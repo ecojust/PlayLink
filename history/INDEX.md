@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-29-006](2026-11-29-006.md) | in_progress | 归档模块化手柄机械设计 | 整理 reference/joystick-design 的模型、脚本和说明。 |
+| [2026-11-29-006](2026-11-29-006.md) | completed | 归档模块化手柄机械设计 | reference/joystick-design 已包含 Blender 模型、生成脚本、预览、尺寸及装配验证边界。 |
 | [2026-11-29-005](2026-11-29-005.md) | completed | 保留 Web 游戏原版操作与界面 | 移除地平线驾驶额外按钮，两款射击游戏通过键鼠、模拟手柄和混合输入回归。[PR #136](https://github.com/ecojust/pureTV/pull/136) |
 | [2026-11-29-004](2026-11-29-004.md) | completed | 收录四款手柄网页游戏 | 55 款目录及双语卡片已更新，四款新增游戏通过浏览器手柄验证。[PR #135](https://github.com/ecojust/pureTV/pull/135) · [游戏入口](https://ecojust.github.io/pureTV/) |
 | [2026-11-29-003](2026-11-29-003.md) | completed | 地平线驾驶重复进入、全屏与开场闪烁 | [PR #133](https://github.com/ecojust/pureTV/pull/133) 已合并，[0.10.5 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.5) 五包校验通过；Mac 正式 DMG 通过三局手柄与系统录音、四轮窗口与首帧验证 |
