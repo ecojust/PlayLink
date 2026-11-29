@@ -139,6 +139,19 @@ class GripForm:
         return result
 
 
+def reinforce_floor(mesh, points, pads):
+    """Add internal grip-floor stock without displacing the outer palm face."""
+    normal = np.empty(len(mesh.vertices)*3,dtype=np.float32)
+    mesh.vertices.foreach_get('normal',normal)
+    normals_z = normal.reshape(-1,3)[:,2]
+    x,y,z = np.abs(points[:,0]),points[:,1],points[:,2]
+    # The cavity floor's outward normals point up. The exterior, locating
+    # lip, screw bore and counterbore stay on their existing datums.
+    inside = smooth((normals_z-.03)/.46)*smooth((-9.6-z)/2.4)
+    keep_screw = smooth((np.hypot(x-63.,y+37.5)-4.8)/1.8)
+    points[:,2] += inside*keep_screw*field(x,y,pads)
+
+
 def sampled(mesh):
     coords = np.empty(len(mesh.vertices)*3,dtype=np.float32)
     mesh.vertices.foreach_get('co',coords)
@@ -257,7 +270,10 @@ def build(code):
         attachments.append((pad,pts,heights))
     for shell in (top,base):
         palm_stations(shell.data)
-        update(shell.data,form.deform(sampled(shell.data)))
+        points = form.deform(sampled(shell.data))
+        if shell == base and profile['params'].get('cavity_lift'):
+            reinforce_floor(shell.data,points,profile['params']['cavity_lift'])
+        update(shell.data,points)
     bpy.context.view_layer.update()
     for pad,pts,heights in attachments:
         new = refit_pad(pts,form)
