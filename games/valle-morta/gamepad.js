@@ -17,13 +17,14 @@ function pause() {
   }
 }
 
-const host = createController({ onCancel: pause, onSuspend: pause });
-const english = new URLSearchParams(location.search).get('lang') === 'en';
-const help = english
-  ? '↑↓ Move · ←→ Turn · Hold Y + ↑↓ to look, Y + ←→ to strafe · A Fire · B Jump · X Reload / interact · Tap Y to switch weapon · START Pause'
-  : '↑↓ 前后移动 · ←→ 转向 · 按住 Y 加 ↑↓ 抬头低头、加 ←→ 平移 · A 射击 · B 跳跃 · X 装填/互动 · 轻按 Y 换武器 · START 暂停';
+function controllerLost() {
+  if (frame?.connected) pause();
+}
+
+const host = createController({ onCancel: controllerLost, onSuspend: controllerLost });
 
 function menu(edges) {
+  if (!Object.values(edges).some(Boolean)) return;
   const screen = document.querySelector('#ui .screen.show');
   if (!screen) return;
   const items = [...screen.querySelectorAll('button:enabled, input:enabled')]
@@ -44,11 +45,9 @@ function menu(edges) {
   const forward = edges.DOWN || edges.RIGHT;
   if (forward || edges.UP || edges.LEFT) {
     index = index < 0 ? 0 : (index + (forward ? 1 : -1) + items.length) % items.length;
-    items[index].focus();
+    items[index].focus({ preventScroll: true, focusVisible: true });
   } else if (edges.A || edges.START) {
     activate(items[Math.max(0, index)]);
-  } else if (index < 0 && frame.connected) {
-    items[0].focus({ preventScroll: true });
   }
 }
 
@@ -67,9 +66,10 @@ function activate(element) {
 // Controller additions are scoped to a single simulation step, including quick taps.
 window.valleControls = {
   get selecting() { return selecting; },
-  get connected() { return frame?.connected === true; },
   apply(player, dt) {
-    if (!frame || game()?.state !== 'playing') return;
+    if (!frame || frame.cancelled || game()?.state !== 'playing') return;
+    // Android TV remotes send button edges directly, without a paired controller seat.
+    if (!pad && !Object.values(frame.buttons).some(Boolean) && !Object.keys(pending).length) return;
     const held = key => frame.buttons[key] && !suppressed.has(key);
     let horizontal = Number(held('RIGHT')) - Number(held('LEFT'));
     let vertical = Number(held('DOWN')) - Number(held('UP'));
@@ -117,8 +117,6 @@ function tick() {
   for (const key of suppressed) if (!frame.buttons[key]) suppressed.delete(key);
   if (!game() || frame.cancelled || document.hidden) return;
   if (!playing) {
-    const foot = document.querySelector('.screen.menu .foot');
-    if (foot && foot.textContent !== help) foot.textContent = help;
     menu(frame.pressed);
     return;
   }
@@ -143,12 +141,3 @@ function tick() {
   }
 }
 requestAnimationFrame(tick);
-
-// Arrow keys navigate the upstream menus; WASD and mouse keep their upstream behavior in a run.
-addEventListener('keydown', event => {
-  if (!game() || game().state === 'playing' || !frame) return;
-  const key = { ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT', Enter:'A', Escape:'B' }[event.code];
-  if (!key) return;
-  event.preventDefault();
-  if (!event.repeat) menu({ [key]: true });
-}, true);

@@ -5,11 +5,6 @@ const empty = () => Object.fromEntries(BUTTONS.map(key => [key, false]));
 const copy = value => JSON.parse(JSON.stringify(value));
 const nativeKeys = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', Enter: 'A', Start: 'START', p: 'START', b: 'B', A: 'A', B: 'B', X: 'X', Y: 'Y', Select: 'Y' };
 
-const keypad = { Numpad8: 'UP', Numpad2: 'DOWN', Numpad4: 'LEFT', Numpad6: 'RIGHT', Numpad5: 'START',
-  Numpad1: 'A', Numpad3: 'B', Numpad7: 'X', Numpad9: 'Y' };
-const keyboard = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT',
-  KeyP: 'START', KeyZ: 'A', KeyX: 'B', KeyC: 'X', KeyV: 'Y' };
-
 function controllerPlayer(player) {
   if (player.transport === 'wifi') return player;
   // Game Kit's phone room predates the transport field. Its x/y axes are
@@ -119,17 +114,6 @@ export function createController(options = {}) {
     if (!heldKeys.has(code)) localPulse[action] = true;
     heldKeys.set(code, action);
   }
-  function onKey(event) {
-    const action = keypad[event.code] || (options.keyboard === true && keyboard[event.code]);
-    if (!action || !event.isTrusted) return;
-    const code = 'dom:' + event.code;
-    if (event.type === 'keyup') {
-      if (!heldKeys.has(code)) return;
-    } else if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
-               event.target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable=false])')) return;
-    event.preventDefault(); event.stopImmediatePropagation();
-    if (!event.repeat) setKey(code, action, event.type === 'keydown');
-  }
   const hooks = {
     key(key, down) {
       const action = nativeKeys[key]; if (!action) return;
@@ -143,8 +127,6 @@ export function createController(options = {}) {
   };
   root.PureGame = hooks;
   const onVisibility = () => { if (document.hidden) suspend(); };
-  root.addEventListener('keydown', onKey, true);
-  root.addEventListener('keyup', onKey, true);
   root.addEventListener('blur', suspend);
   document.addEventListener('visibilitychange', onVisibility);
   function render() {
@@ -177,7 +159,6 @@ export function createController(options = {}) {
     const activeSeat = frame.players.filter(p => p.connected === true && p.transport === frame.transport).map(p => Number(p.id)).sort((a, b) => a - b)[0];
     let status = frame.connected ? `单人游戏 · ${activeSeat}P ${frame.transport === 'phone' ? '手机手柄' : '无线手柄'}操作` : '无线手柄按 GPIO 23 搜索连接';
     if (!root.PureGameHost) status = '浏览器预览 · 键鼠可玩\nWi-Fi 手柄需启动安装版';
-    if (!info.url) status += '\n小键盘 8/2/4/6 方向 · 5 START · 1/3/7/9 A/B/X/Y';
     if (name) status += '\n' + name;
     if (address) status += '\n' + address;
     if (root.PureGameHost) status += '\nTCP ' + port;
@@ -207,7 +188,6 @@ export function createController(options = {}) {
     setPlaying(value) { if (playing !== !!value) { playing = !!value; render(); } },
     cancel: suspend,
     destroy() {
-      root.removeEventListener('keydown', onKey, true); root.removeEventListener('keyup', onKey, true);
       root.removeEventListener('blur', suspend); document.removeEventListener('visibilitychange', onVisibility);
       if (root.PureGame === hooks) {
         root.PureGame = previousHost;

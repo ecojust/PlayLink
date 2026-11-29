@@ -150,28 +150,6 @@
   var empty = () => Object.fromEntries(BUTTONS.map((key) => [key, false]));
   var copy = (value) => JSON.parse(JSON.stringify(value));
   var nativeKeys = { ArrowUp: "UP", ArrowDown: "DOWN", ArrowLeft: "LEFT", ArrowRight: "RIGHT", Enter: "A", Start: "START", p: "START", b: "B", A: "A", B: "B", X: "X", Y: "Y", Select: "Y" };
-  var keypad = {
-    Numpad8: "UP",
-    Numpad2: "DOWN",
-    Numpad4: "LEFT",
-    Numpad6: "RIGHT",
-    Numpad5: "START",
-    Numpad1: "A",
-    Numpad3: "B",
-    Numpad7: "X",
-    Numpad9: "Y"
-  };
-  var keyboard = {
-    ArrowUp: "UP",
-    ArrowDown: "DOWN",
-    ArrowLeft: "LEFT",
-    ArrowRight: "RIGHT",
-    KeyP: "START",
-    KeyZ: "A",
-    KeyX: "B",
-    KeyC: "X",
-    KeyV: "Y"
-  };
   function controllerPlayer(player) {
     if (player.transport === "wifi") return player;
     if (player.transport !== "phone" && (player.transport || typeof player.x !== "number" || typeof player.y !== "number")) return player;
@@ -302,17 +280,6 @@
       if (!heldKeys.has(code)) localPulse[action] = true;
       heldKeys.set(code, action);
     }
-    function onKey(event) {
-      const action = keypad[event.code] || options.keyboard === true && keyboard[event.code];
-      if (!action || !event.isTrusted) return;
-      const code = "dom:" + event.code;
-      if (event.type === "keyup") {
-        if (!heldKeys.has(code)) return;
-      } else if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.target?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])")) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (!event.repeat) setKey(code, action, event.type === "keydown");
-    }
     const hooks = {
       key(key, down) {
         const action = nativeKeys[key];
@@ -337,8 +304,6 @@
     const onVisibility = () => {
       if (document.hidden) suspend();
     };
-    root.addEventListener("keydown", onKey, true);
-    root.addEventListener("keyup", onKey, true);
     root.addEventListener("blur", suspend);
     document.addEventListener("visibilitychange", onVisibility);
     function render() {
@@ -371,7 +336,6 @@
       const activeSeat = frame.players.filter((p) => p.connected === true && p.transport === frame.transport).map((p) => Number(p.id)).sort((a, b) => a - b)[0];
       let status = frame.connected ? `\u5355\u4EBA\u6E38\u620F \xB7 ${activeSeat}P ${frame.transport === "phone" ? "\u624B\u673A\u624B\u67C4" : "\u65E0\u7EBF\u624B\u67C4"}\u64CD\u4F5C` : "\u65E0\u7EBF\u624B\u67C4\u6309 GPIO 23 \u641C\u7D22\u8FDE\u63A5";
       if (!root.PureGameHost) status = "\u6D4F\u89C8\u5668\u9884\u89C8 \xB7 \u952E\u9F20\u53EF\u73A9\nWi-Fi \u624B\u67C4\u9700\u542F\u52A8\u5B89\u88C5\u7248";
-      if (!info.url) status += "\n\u5C0F\u952E\u76D8 8/2/4/6 \u65B9\u5411 \xB7 5 START \xB7 1/3/7/9 A/B/X/Y";
       if (name) status += "\n" + name;
       if (address) status += "\n" + address;
       if (root.PureGameHost) status += "\nTCP " + port;
@@ -411,8 +375,6 @@
       },
       cancel: suspend,
       destroy() {
-        root.removeEventListener("keydown", onKey, true);
-        root.removeEventListener("keyup", onKey, true);
         root.removeEventListener("blur", suspend);
         document.removeEventListener("visibilitychange", onVisibility);
         if (root.PureGame === hooks) {
