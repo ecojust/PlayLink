@@ -5,6 +5,9 @@ on:
       analyze_run:
         description: Optional existing system capture run to analyze
         type: string
+      release_tag:
+        description: Optional published desktop tag, with a checksum-verified macOS arm64 DMG
+        type: string
       candidate:
         description: Optional desktop build run with a macOS arm64 artifact
         type: string
@@ -31,21 +34,29 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: source
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.release_tag || inputs.ref }}
           sparse-checkout: |
             game-library/web/horizon-drive
       - env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
           CANDIDATE: ${{ inputs.candidate }}
           INPUT: ${{ matrix.input }}
         run: |
           set -eu
           cd tools/horizon-macos-qa
-          if [ -n "$CANDIDATE" ]; then
+          if [ -n "$RELEASE_TAG" ]; then
+            [[ "$RELEASE_TAG" =~ ^desktop-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            gh release download "$RELEASE_TAG" -p '*-macos-arm64.dmg' -p SHA256SUMS.txt
+            dmg="pureTV-Manager-${RELEASE_TAG#desktop-v}-macos-arm64.dmg"
+            awk -v name="$dmg" '$2 == name {print; matches++} END {if (matches != 1) exit 1}' SHA256SUMS.txt > selected-checksum.txt
+            shasum -a 256 -c selected-checksum.txt
+          elif [ -n "$CANDIDATE" ]; then
             gh run download "$CANDIDATE" --name puretv-manager-macos-arm64
           else
             gh release download desktop-v0.10.2 -p '*-macos-arm64.dmg'
           fi
+          echo "::notice title=Tested DMG::$(shasum -a 256 ./*.dmg)"
           clang -fobjc-arc -dynamiclib -framework Cocoa -framework WebKit Probe.m -o observer.dylib
           mkdir -p "$RUNNER_TEMP/mounted"
           hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/mounted" ./*.dmg
@@ -78,7 +89,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: source
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.release_tag || inputs.ref }}
           sparse-checkout: game-library/web/horizon-drive
       - uses: actions/download-artifact@v4
         with:
