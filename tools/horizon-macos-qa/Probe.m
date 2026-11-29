@@ -19,9 +19,11 @@ static NSString *folder(void) { return NSProcessInfo.processInfo.environment[@"P
 @implementation WKWebView (HorizonQA)
 + (void)load {
     if (!folder()) return;
+    NSLog(@"Horizon QA loaded in %@",NSProcessInfo.processInfo.processName);
     method_exchangeImplementations(class_getInstanceMethod(self,@selector(initWithFrame:configuration:)),class_getInstanceMethod(self,@selector(hqa_initWithFrame:configuration:)));
 }
 - (instancetype)hqa_initWithFrame:(CGRect)frame configuration:(WKWebViewConfiguration *)config {
+    NSLog(@"Horizon QA observed WKWebView initialization");
     WKUserContentController *u=config.userContentController;
     [u addScriptMessageHandler:[HorizonObserver new] name:@"puretvAudioQA"];
     for (NSString *name in @[@"navigate.js",@"observe.js"]) {

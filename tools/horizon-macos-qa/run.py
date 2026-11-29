@@ -4,6 +4,7 @@ app,mode,library=Path(sys.argv[1]),sys.argv[2],Path(sys.argv[3])
 wd=Path.cwd()
 with (app/'Contents/Info.plist').open('rb') as f:
     info=plistlib.load(f)
+print('App launched at',time.time(),flush=True)
 profile=Path.home()/'Library/Application Support'/info['CFBundleIdentifier']
 assert not profile.exists(), 'Expected a fresh CI profile'
 catalog=json.loads((library/'web/catalog.json').read_text())
@@ -38,6 +39,7 @@ try:
         if state.get('horizon',{}).get('ready'): break
         if p.poll() is not None: raise RuntimeError('Manager exited early')
     else: raise RuntimeError(f'Horizon did not start: {states()}')
+    print('Input started at',time.time(),flush=True)
     if mode=='keyboard':
         (wd/'key').touch()
     else:
@@ -65,7 +67,7 @@ try:
         time.sleep(1)
         if states().get('horizon',{}).get('camera')=='cockpit':break
     assert states()['horizon']['camera']=='cockpit',states()
-    time.sleep(9)
+    time.sleep(12)
     print('Observed',states(),flush=True)
     (wd/'result.json').write_text(json.dumps(states(),indent=2))
 finally:
