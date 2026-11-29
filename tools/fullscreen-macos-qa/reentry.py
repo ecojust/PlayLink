@@ -67,6 +67,10 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             cmd('fullscreen')
             before=until(name+' library window state',lambda s,p:s['nativeFullscreen']==prior)
             time.sleep(1.2)
+        cmd("js",js='document.querySelector(\'[data-play-game="horizon-drive"]\')?.scrollIntoView({block:"center",behavior:"instant"})')
+        before=until(name+' card visible',lambda s,p:p['card'] and p['card']['y']>=-3 and
+                0<p['card']['y']+min(p['card']['h']*.3,70)<p['viewport'][1])
+        time.sleep(.3)
         before=states()
         frames=[];start=time.monotonic();stop=threading.Event()
         t=threading.Thread(target=capture,args=(name,before,stop,frames,start),daemon=True);t.start()
