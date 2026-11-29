@@ -1,0 +1,23 @@
+{
+  "id": "valle-morta",
+  "name": "死亡山谷",
+  "nameEn": "Valle Morta",
+  "category": "action",
+  "packageName": "com.puretv.g0075475238",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "射击 / 确认",
+  "actionAEn": "Fire / Confirm",
+  "actionB": "跳跃 / 返回",
+  "actionBEn": "Jump / Back",
+  "phoneControllerButtons": 9,
+  "upstream": "https://github.com/Leonxlnx/valle-morta",
+  "upstreamCommit": "80da19aa250ad51e692153cdc2d88b59228a7490",
+  "storageKeys": [
+    "valle-morta-profile",
+    "valle-morta-settings",
+    "valle-morta-cheat-coins"
+  ]
+}

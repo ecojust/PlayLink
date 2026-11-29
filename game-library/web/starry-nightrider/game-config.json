@@ -1,0 +1,27 @@
+{
+  "id": "starry-nightrider",
+  "name": "星空夜骑",
+  "nameEn": "Starry Nightrider",
+  "category": "racing",
+  "packageName": "com.puretv.g40ad06211e",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "跳跃",
+  "actionAEn": "Jump",
+  "actionB": "上下车",
+  "actionBEn": "Mount / Dismount",
+  "phoneControllerButtons": 9,
+  "upstream": "https://starrynightrider.com/",
+  "storageKeys": [
+    "starry-nightrider-best-delivery",
+    "nightrider-portals",
+    "nightrider-best-wheat",
+    "nightrider-best-rhone",
+    "nightrider-best-cypress",
+    "nightrider-best-cafe",
+    "nightrider-stick-shown",
+    "nightrider-muted"
+  ]
+}
