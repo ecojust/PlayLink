@@ -10,10 +10,19 @@ let hadPad = false;
 let blockAxes = false;
 let focused = !document.hidden;
 let previousMenu = false;
+let resumeOnActive = false;
+let animationFrame;
 const blocked = new Set();
 const merged = createInputReducer();
 const english = new URLSearchParams(location.search).get('lang') === 'en';
-const host = createController({ side: 'left', top: '18%', width: 165, onSuspend: suspend, onCancel: suspend });
+const host = createController({
+  side: 'left', top: '18%', width: 165, onSuspend: suspend, onResume: resume,
+  onCancel(frame) {
+    releaseDrive();
+    // A replaced/disconnected controller still requires an intentional resume.
+    if (frame.sourceChanged) { resumeOnActive = false; pause(); }
+  }
+});
 const padStatus = document.createElement('span');
 padStatus.className = 'horizon-pad-status';
 padStatus.hidden = true;
@@ -35,12 +44,37 @@ function pause() {
   if (app && !app.ctx.state.paused) app.ctx.events.emit('pause:toggle');
 }
 
-function suspend() {
+function releaseDrive() {
   drive = neutralDrive();
   blockAxes = true;
   merged.cancel();
   app?.controls.release();
-  pause();
+}
+
+function isActive() {
+  return !document.hidden && (window.PureTVPC?.active ?? focused);
+}
+
+function suspend(reason) {
+  releaseDrive();
+  if (reason === 'network' || reason === 'suspend' || !window.PureTVPC) {
+    resumeOnActive = false;
+    pause();
+  } else if (!isActive() && app) {
+    if (!app.ctx.state.paused) {
+      pause();
+      resumeOnActive = true;
+    }
+    app.audio.ac?.suspend().catch(() => {});
+  }
+  syncRadio();
+}
+
+function resume() {
+  if (!isActive()) return;
+  if (resumeOnActive && app?.ctx.state.paused) app.ctx.events.emit('pause:toggle');
+  resumeOnActive = false;
+  enableSound();
 }
 
 function currentMenu() {
@@ -112,7 +146,7 @@ window.addEventListener('keyup', event => {
   event.stopImmediatePropagation();
 }, true);
 window.addEventListener('blur', () => { focused = false; claimed.clear(); });
-window.addEventListener('focus', () => { focused = true; });
+window.addEventListener('focus', () => { focused = true; resume(); });
 
 // Use the resolved camera mode so keyboard, settings, touch and controller switches agree.
 const radio = new Audio();
@@ -125,7 +159,7 @@ let radioError = '';
 
 function syncRadio(retry = false) {
   const active = !!app && app.ctx.state.cameraMode === 'cockpit' && !app.ctx.state.paused
-    && !app.hud.photo.open && focused && !document.hidden && !app.audio.muted;
+    && !app.hud.photo.open && isActive() && !app.audio.muted;
   if (active && radio.volume !== app.audio.volume) radio.volume = app.audio.volume;
   if (active === radioActive && !(active && retry && radio.paused)) return;
   radioActive = active;
@@ -143,7 +177,7 @@ function syncRadio(retry = false) {
 }
 
 function enableSound() {
-  if (!app || app.audio.muted || document.hidden) return;
+  if (!app || app.audio.muted || !isActive()) return;
   // Request both outputs in this input callback; WebKit can require a gesture for either.
   app.audio.resume();
   syncRadio(true);
@@ -157,14 +191,13 @@ function updateSoundHint() {
     : (english ? 'Enable game audio' : '点击启用游戏声音');
   if (hint.textContent !== label) hint.textContent = label;
   const needsGesture = !app.audio.muted && !app.audio.started;
-  hint.classList.toggle('is-visible', focused && !document.hidden && (needsGesture || !!radioError));
+  hint.classList.toggle('is-visible', isActive() && (needsGesture || !!radioError));
 }
 
 window.addEventListener('keydown', () => syncRadio(true), true);
 window.addEventListener('pointerup', () => syncRadio(true), true);
 window.addEventListener('blur', () => syncRadio());
-window.addEventListener('focus', enableSound);
-document.addEventListener('visibilitychange', () => document.hidden ? syncRadio() : enableSound());
+document.addEventListener('visibilitychange', () => document.hidden ? syncRadio() : resume());
 
 function browserPad() {
   try {
@@ -204,6 +237,7 @@ function install(engine) {
   for (const event of ['camera:set', 'camera:cycle', 'photo:toggle', 'pause:toggle', 'audio:toggle']) {
     app.ctx.events.on(event, () => syncRadio(true));
   }
+  app.ctx.events.on('pause:toggle', () => { resumeOnActive = false; });
   // update() merges this source with the game's own keyboard and touch controls.
   // Having one owner for the browser pad also prevents camera and autopilot double toggles.
   app.controls._readGamepad = () => drive;
@@ -214,11 +248,12 @@ function install(engine) {
     : '↑ 油门 · ↓ 刹车 / 倒车 · ← → 转向 · A 手刹 / 确认 · B 复位 / 返回 · X 自动驾驶 · Y 视角 · START 暂停 / 继续';
   app.hud.pauseMenu.el.querySelector('.hd-pause__panel').append(guide);
   if (window.PureGameHost && !window.PureTVPC) pause(); // Offer phone pairing before the first drive on TV.
-  if (!app.ctx.state.paused) enableSound();
+  if (isActive() && !app.ctx.state.paused) enableSound();
+  else if (!isActive() && window.PureTVPC) suspend('focus');
 }
 
 function tick() {
-  requestAnimationFrame(tick);
+  animationFrame = requestAnimationFrame(tick);
   if (!app && window.__app) install(window.__app);
   if (app) {
     syncRadio();
@@ -227,10 +262,11 @@ function tick() {
   const frame = host.poll();
   const target = app && currentMenu();
   host.setPlaying(!!app && !target);
-  const pad = !frame.connected && focused && !document.hidden ? browserPad() : null;
+  const canPollPad = !frame.connected && isActive() && focused;
+  const pad = canPollPad ? browserPad() : null;
   const identity = pad ? pad.index + ':' + pad.id : '';
-  if (identity !== activePad) {
-    if (activePad) suspend();
+  if ((canPollPad || frame.connected) && identity !== activePad) {
+    if (activePad) { releaseDrive(); resumeOnActive = false; pause(); }
     if (hadPad && identity) { merged.cancel(); blockAxes = true; }
     if (identity) hadPad = true;
     activePad = identity;
@@ -254,7 +290,7 @@ function tick() {
   previousMenu = !!target;
   const input = merged.read({}, buttons);
   drive = neutralDrive();
-  if (!app || !focused || document.hidden || frame.cancelled || input.cancelled) return;
+  if (!app || !isActive() || frame.cancelled || input.cancelled) return;
   const pressed = input.pressed;
   if (!app.audio.started && Object.values(pressed).some(Boolean)) enableSound();
   if (pressed.START || (target && pressed.B)) { back(); return; }
@@ -266,10 +302,19 @@ function tick() {
   if (pressed.B) app.ctx.events.emit('car:reset');
   if (pressed.X) app.ctx.events.emit('autopilot:toggle');
   if (pressed.Y) app.ctx.events.emit('camera:cycle');
-  drive.steer = Number(buttons.RIGHT) - Number(buttons.LEFT) || sample?.steer || 0;
-  drive.throttle = Math.max(Number(buttons.UP), sample?.throttle || 0);
-  drive.brake = Math.max(Number(buttons.DOWN), sample?.brake || 0);
-  drive.handbrake = buttons.A;
+  drive.steer = Number(input.buttons.RIGHT) - Number(input.buttons.LEFT) || sample?.steer || 0;
+  drive.throttle = Math.max(Number(input.buttons.UP), sample?.throttle || 0);
+  drive.brake = Math.max(Number(input.buttons.DOWN), sample?.brake || 0);
+  drive.handbrake = input.buttons.A;
   drive.active = drive.handbrake || Math.abs(drive.steer) > .06 || drive.throttle > .15 || drive.brake > .15;
 }
-requestAnimationFrame(tick);
+animationFrame = requestAnimationFrame(tick);
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
+  cancelAnimationFrame(animationFrame);
+  radioRequest++;
+  radio.pause();
+  radio.removeAttribute('src');
+  radio.load();
+  host.destroy();
+});
