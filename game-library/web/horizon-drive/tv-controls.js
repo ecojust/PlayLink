@@ -203,7 +203,6 @@ function readPad(pad, inMenu) {
 
 function install(engine) {
   app = engine;
-  app.cockpitRadio = radio;
   app.hud.soundHint.addEventListener('click', enableSound);
   // Camera controls update the resolved camera synchronously in these handlers.
   // Play inside the original keyboard/click event when it grants media activation.
