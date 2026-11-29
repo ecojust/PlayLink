@@ -93,6 +93,12 @@ try:
         if n==3 and not native()['nativeFullscreen']:
             cmd('fullscreen');until('fullscreen before third entry',lambda:native()['nativeFullscreen']);time.sleep(1.2)
         click('card','[data-play-game="horizon-drive"]')
+        for _ in range(20):
+            if shell().get('dialog'):break
+            time.sleep(.2)
+        if not shell().get('dialog'):
+            print('::warning title=Native card click missed::'+json.dumps(native()),flush=True)
+            cmd('js',js="document.querySelector('[data-play-game=\"horizon-drive\"]').click()")
         until('new game document',lambda:game().get('ready') and game().get('documentId') not in seen,120)
         seen.add(game()['documentId']);time.sleep(2.4)
         until('TCP status',lambda:re.search(r'(?:TCP\s+|:)(\d+)\b',shell()['status']),50)
