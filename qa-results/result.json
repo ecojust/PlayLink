@@ -1,0 +1,1042 @@
+{
+  "appVersion": "0.10.5",
+  "revision": "d8cd8948c05941deea851fed10fb465d2453649fe70f8f5d71e8f8cc5f7815db",
+  "intervals": [
+    {
+      "label": "1-motor",
+      "start": 1795938164925,
+      "end": 1795938173385,
+      "pid": 2602,
+      "doc": "e0979980-0b48-47ab-a603-e09d89abcf27",
+      "full": 0,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{6, 89}, {1012, 645}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": {
+            "x": 0,
+            "y": 0,
+            "hit": false
+          },
+          "focused": "IFRAME",
+          "error": "",
+          "width": 1012,
+          "exit": {
+            "x": 83.8125,
+            "y": 25,
+            "hit": true
+          },
+          "dialog": true,
+          "card": {
+            "x": 847.828125,
+            "y": 399.40625,
+            "hit": false
+          },
+          "height": 617,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": false
+          },
+          "tauriFocused": true,
+          "status": "Wi-Fi controllers connected \u00b7 1 \u00b7 P1 WK-AUDIO-CI \u00b7 192.168.64.8:63485",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 0,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938166271
+      },
+      "samples": 6,
+      "focus": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "paused": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "camera": [
+        "chase",
+        "chase",
+        "chase",
+        "chase",
+        "chase",
+        "chase"
+      ],
+      "engine": [
+        0,
+        0,
+        0.23793,
+        0.24019,
+        0.22934,
+        0.2441
+      ],
+      "throttle": [
+        0,
+        0.6000000000000001,
+        1,
+        1,
+        1,
+        1
+      ],
+      "songAdvanced": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "nonfinite": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "1-cockpit",
+      "start": 1795938180824,
+      "end": 1795938190043,
+      "pid": 2602,
+      "doc": "e0979980-0b48-47ab-a603-e09d89abcf27",
+      "full": 0,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{6, 89}, {1012, 645}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": {
+            "x": 0,
+            "y": 0,
+            "hit": false
+          },
+          "focused": "IFRAME",
+          "error": "",
+          "width": 1012,
+          "exit": {
+            "x": 83.8125,
+            "y": 25,
+            "hit": true
+          },
+          "dialog": true,
+          "card": {
+            "x": 847.828125,
+            "y": 399.40625,
+            "hit": false
+          },
+          "height": 617,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": false
+          },
+          "tauriFocused": true,
+          "status": "Wi-Fi controllers connected \u00b7 1 \u00b7 P1 WK-AUDIO-CI \u00b7 192.168.64.8:63485",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 0,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938166271
+      },
+      "samples": 8,
+      "focus": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "paused": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "camera": [
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit"
+      ],
+      "engine": [
+        0.04019,
+        0.04457,
+        0.23714,
+        0.24802,
+        0.26104,
+        0.2633,
+        0.25002,
+        0.25311
+      ],
+      "throttle": [
+        0,
+        0.4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "songAdvanced": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonfinite": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "1-closed",
+      "start": 1795938192045,
+      "end": 1795938195780,
+      "pid": 2602,
+      "doc": "e0979980-0b48-47ab-a603-e09d89abcf27",
+      "full": 0,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{6, 89}, {1012, 645}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": null,
+          "focused": "BUTTON",
+          "error": "",
+          "width": 1012,
+          "exit": null,
+          "dialog": false,
+          "card": {
+            "x": 847.828125,
+            "y": 399.40625,
+            "hit": true
+          },
+          "height": 617,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": true
+          },
+          "tauriFocused": true,
+          "status": "",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 0,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938166271
+      },
+      "samples": 1,
+      "focus": [
+        false
+      ],
+      "paused": [
+        false
+      ],
+      "camera": [
+        "cockpit"
+      ],
+      "engine": [
+        0.08244
+      ],
+      "throttle": [
+        0
+      ],
+      "songAdvanced": [
+        true
+      ],
+      "nonfinite": [
+        0
+      ]
+    },
+    {
+      "label": "2-motor",
+      "start": 1795938222740,
+      "end": 1795938231203,
+      "pid": 2602,
+      "doc": "100eb239-578b-4114-ac37-f18842c5e68b",
+      "full": 0,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{6, 89}, {1012, 645}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": {
+            "x": 0,
+            "y": 0,
+            "hit": false
+          },
+          "focused": "IFRAME",
+          "error": "",
+          "width": 1012,
+          "exit": {
+            "x": 83.8125,
+            "y": 25,
+            "hit": true
+          },
+          "dialog": true,
+          "card": {
+            "x": 847.828125,
+            "y": 399.40625,
+            "hit": false
+          },
+          "height": 617,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": false
+          },
+          "tauriFocused": true,
+          "status": "Wi-Fi controllers connected \u00b7 1 \u00b7 P1 WK-AUDIO-CI \u00b7 192.168.64.8:63485",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 0,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938196304
+      },
+      "samples": 7,
+      "focus": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "paused": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "camera": [
+        "chase",
+        "chase",
+        "chase",
+        "chase",
+        "chase",
+        "chase",
+        "chase"
+      ],
+      "engine": [
+        0,
+        0.08618,
+        0.23529,
+        0.23874,
+        0.23785,
+        0.25887,
+        0.06506
+      ],
+      "throttle": [
+        0.2515690523218127,
+        0.22827383631938136,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "songAdvanced": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "nonfinite": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "2-cockpit",
+      "start": 1795938236674,
+      "end": 1795938246158,
+      "pid": 2602,
+      "doc": "100eb239-578b-4114-ac37-f18842c5e68b",
+      "full": 0,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{6, 89}, {1012, 645}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": {
+            "x": 0,
+            "y": 0,
+            "hit": false
+          },
+          "focused": "IFRAME",
+          "error": "",
+          "width": 1012,
+          "exit": {
+            "x": 83.8125,
+            "y": 25,
+            "hit": true
+          },
+          "dialog": true,
+          "card": {
+            "x": 847.828125,
+            "y": 399.40625,
+            "hit": false
+          },
+          "height": 617,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": false
+          },
+          "tauriFocused": true,
+          "status": "Wi-Fi controllers connected \u00b7 1 \u00b7 P1 WK-AUDIO-CI \u00b7 192.168.64.8:63485",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 0,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938196304
+      },
+      "samples": 7,
+      "focus": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "paused": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "camera": [
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit"
+      ],
+      "engine": [
+        0.04033,
+        0.23989,
+        0.25154,
+        0.26389,
+        0.26109,
+        0.2645,
+        0.27608
+      ],
+      "throttle": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "songAdvanced": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonfinite": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "2-toggled",
+      "start": 1795938250371,
+      "end": 1795938258540,
+      "pid": 2602,
+      "doc": "100eb239-578b-4114-ac37-f18842c5e68b",
+      "full": 1,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{0, 0}, {1024, 768}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": {
+            "x": 512,
+            "y": 6,
+            "hit": true
+          },
+          "focused": "IFRAME",
+          "error": "",
+          "width": 1024,
+          "exit": {
+            "x": 83.8125,
+            "y": -26,
+            "hit": false
+          },
+          "dialog": true,
+          "card": {
+            "x": 857.828125,
+            "y": 415.53125,
+            "hit": false
+          },
+          "height": 768,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": false
+          },
+          "tauriFocused": true,
+          "status": "Wi-Fi controllers connected \u00b7 1 \u00b7 P1 WK-AUDIO-CI \u00b7 192.168.64.8:63485",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 1,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938252659
+      },
+      "samples": 5,
+      "focus": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "paused": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "camera": [
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit"
+      ],
+      "engine": [
+        0.0351,
+        0.23746,
+        0.23142,
+        0.22926,
+        0.22658
+      ],
+      "throttle": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "songAdvanced": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonfinite": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "2-closed",
+      "start": 1795938260839,
+      "end": 1795938264008,
+      "pid": 2602,
+      "doc": "100eb239-578b-4114-ac37-f18842c5e68b",
+      "full": 1,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{0, 0}, {1024, 768}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": null,
+          "focused": "BUTTON",
+          "error": "",
+          "width": 1024,
+          "exit": null,
+          "dialog": false,
+          "card": {
+            "x": 857.828125,
+            "y": 415.53125,
+            "hit": true
+          },
+          "height": 768,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": true
+          },
+          "tauriFocused": true,
+          "status": "",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 1,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938252659
+      },
+      "samples": 1,
+      "focus": [
+        false
+      ],
+      "paused": [
+        false
+      ],
+      "camera": [
+        "cockpit"
+      ],
+      "engine": [
+        0.1577
+      ],
+      "throttle": [
+        0
+      ],
+      "songAdvanced": [
+        true
+      ],
+      "nonfinite": [
+        0
+      ]
+    },
+    {
+      "label": "3-motor",
+      "start": 1795938295666,
+      "end": 1795938303685,
+      "pid": 2602,
+      "doc": "d1b9479d-22e0-4121-8ce3-788e56c4d1b9",
+      "full": 1,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{0, 0}, {1024, 768}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": {
+            "x": 512,
+            "y": 6,
+            "hit": true
+          },
+          "focused": "IFRAME",
+          "error": "",
+          "width": 1024,
+          "exit": {
+            "x": 83.8125,
+            "y": -26,
+            "hit": false
+          },
+          "dialog": true,
+          "card": {
+            "x": 857.828125,
+            "y": 478.53125,
+            "hit": false
+          },
+          "height": 768,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": false
+          },
+          "tauriFocused": true,
+          "status": "Wi-Fi controllers connected \u00b7 1 \u00b7 P1 WK-AUDIO-CI \u00b7 192.168.64.8:63485",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 1,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938264672
+      },
+      "samples": 6,
+      "focus": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "paused": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "camera": [
+        "chase",
+        "chase",
+        "chase",
+        "chase",
+        "chase",
+        "chase"
+      ],
+      "engine": [
+        0,
+        0,
+        0,
+        0.15967,
+        0.2287,
+        0.26535
+      ],
+      "throttle": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "songAdvanced": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "nonfinite": [
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "3-cockpit",
+      "start": 1795938310449,
+      "end": 1795938319520,
+      "pid": 2602,
+      "doc": "d1b9479d-22e0-4121-8ce3-788e56c4d1b9",
+      "full": 1,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{0, 0}, {1024, 768}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": {
+            "x": 512,
+            "y": 6,
+            "hit": true
+          },
+          "focused": "IFRAME",
+          "error": "",
+          "width": 1024,
+          "exit": {
+            "x": 83.8125,
+            "y": -26,
+            "hit": false
+          },
+          "dialog": true,
+          "card": {
+            "x": 857.828125,
+            "y": 478.53125,
+            "hit": false
+          },
+          "height": 768,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": false
+          },
+          "tauriFocused": true,
+          "status": "Wi-Fi controllers connected \u00b7 1 \u00b7 P1 WK-AUDIO-CI \u00b7 192.168.64.8:63485",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 1,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938264672
+      },
+      "samples": 8,
+      "focus": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "paused": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "camera": [
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit",
+        "cockpit"
+      ],
+      "engine": [
+        0.06966,
+        0.03475,
+        0.24163,
+        0.24502,
+        0.24585,
+        0.25796,
+        0.25708,
+        0.26052
+      ],
+      "throttle": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "songAdvanced": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonfinite": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "3-closed",
+      "start": 1795938324964,
+      "end": 1795938328304,
+      "pid": 2602,
+      "doc": "d1b9479d-22e0-4121-8ce3-788e56c4d1b9",
+      "full": 1,
+      "native": {
+        "window": 25,
+        "frontPid": 2602,
+        "screen": "{{0, 0}, {1024, 768}}",
+        "windowFrame": "{{0, 0}, {1024, 768}}",
+        "appActive": true,
+        "key": true,
+        "page": {
+          "edge": null,
+          "focused": "BUTTON",
+          "error": "",
+          "width": 1024,
+          "exit": null,
+          "dialog": false,
+          "card": {
+            "x": 857.828125,
+            "y": 478.53125,
+            "hit": true
+          },
+          "height": 768,
+          "hidden": false,
+          "nav": {
+            "x": 88.5,
+            "y": 175,
+            "hit": true
+          },
+          "tauriFocused": true,
+          "status": "",
+          "shellFocus": true
+        },
+        "nativeFullscreen": 1,
+        "pid": 2602
+      },
+      "active": true,
+      "activity": {
+        "parent": true,
+        "active": true,
+        "origin": "tauri://localhost",
+        "time": 1795938264672
+      },
+      "samples": 1,
+      "focus": [
+        true
+      ],
+      "paused": [
+        false
+      ],
+      "camera": [
+        "orbit"
+      ],
+      "engine": [
+        0.04071
+      ],
+      "throttle": [
+        0
+      ],
+      "songAdvanced": [
+        false
+      ],
+      "nonfinite": [
+        0
+      ]
+    }
+  ]
+}
