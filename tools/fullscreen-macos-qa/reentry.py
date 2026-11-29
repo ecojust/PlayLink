@@ -64,6 +64,21 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             img=Image.open(seq/f['file']);x=(i%6)*192;y=(i//6)*148;board.paste(img,(x,y))
             pen.text((x+4,y+129),f"{f['t']:.2f}s  {f['windowPixels']}  F{f['gameFrame']}",fill='white')
         board.save(seq/(name+'-contact.jpg'),quality=86)
+        milestones=[('Library',frames[0])]
+        checks=[('First dark view',lambda f: max(f['mean'])<23 and max(f['std'])<15),
+                ('Rendering status',lambda f:'渲染' in (f.get('hostStatus') or '')),
+                ('First visible game',lambda f:(f.get('gameFrame') or 0)>0 and not f.get('hostCover') and max(f['std'])>25),
+                ('Settled road',lambda f:(f.get('gameFrame') or 0)>8 and max(f['std'])>25)]
+        for label,predicate in checks:
+            match=next((f for f in frames if predicate(f)),None)
+            if match:milestones.append((label,match))
+        milestones.append(('Final sample',frames[-1]))
+        stripe=Image.new('RGB',(3*256,math.ceil(len(milestones)/3)*201),'#25272a')
+        pen=ImageDraw.Draw(stripe)
+        for i,(label,f) in enumerate(milestones):
+            img=Image.open(seq/f['file']).resize((256,170));x=i%3*256;y=i//3*201;stripe.paste(img,(x,y))
+            pen.text((x+5,y+175),f"{label}   {f['t']:.2f}s",fill='white')
+        stripe.save(seq/(name+'-milestones.jpg'),quality=90)
     source_file=next(a for a in game['files'] if a['path'].endswith('/horizon-drive.js'))
     for name, prior, change in [('windowed-first', False, False),('windowed-reentry-toggle',False,True),
                                  ('already-fullscreen',True,False),('windowed-return',False,False)]:
