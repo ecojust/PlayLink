@@ -125,8 +125,16 @@ try:
         time.sleep(.8)
         if not (shell().get('exit') or {}).get('hit') and (shell().get('edge') or {}).get('hit'):
             edge=shell()['edge'];cmd('click',x=edge['x'],y=edge['y'])
-        until('exit control',lambda:(shell().get('exit') or {}).get('hit'),12)
-        item=shell()['exit'];cmd('click',x=item['x'],y=item['y'])
+        for _ in range(12):
+            if (shell().get('exit') or {}).get('hit'):break
+            time.sleep(.25)
+        if (shell().get('exit') or {}).get('hit'):
+            item=shell()['exit'];cmd('click',x=item['x'],y=item['y'])
+        else:
+            # Record the inaccessible native toolbar before invoking its ordinary action.
+            # The capture for this game has ended. Continue collecting the third launch.
+            print('::warning title=Library return control::'+json.dumps(native()),flush=True)
+            cmd('js',js="document.querySelector('[data-close-game]').click()")
         until('game closed',lambda:not shell()['dialog'])
         stream.close();sock.close();stream=None
         observe(f'{n}-closed',3)
