@@ -7,7 +7,7 @@ static NSString *folder(void) { return NSProcessInfo.processInfo.environment[@"P
 @implementation HorizonObserver
 - (void)userContentController:(WKUserContentController *)host didReceiveScriptMessage:(WKScriptMessage *)message {
     id payload = message.body;
-    if (![payload isKindOfClass:NSDictionary.class]) return;
+    if (![payload isKindOfClass:NSDictionary.class] || ![NSJSONSerialization isValidJSONObject:payload]) return;
     NSData *data = [NSJSONSerialization dataWithJSONObject:payload options:0 error:nil];
     NSString *file = [folder() stringByAppendingPathComponent:@"trace.jsonl"];
     if (![[NSFileManager defaultManager] fileExistsAtPath:file]) [[NSData data] writeToFile:file atomically:NO];

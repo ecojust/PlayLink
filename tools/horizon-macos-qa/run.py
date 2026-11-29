@@ -88,7 +88,7 @@ try:
         time.sleep(1)
         if sock and tick%3==0: msg('ping')
         snap=states().get('horizon',{})
-        if (snap.get('enginePeak') or 0)>0 and snap.get('songAdvanced') and (snap.get('songTime') or 0)>10: break
+        if isinstance(snap.get('enginePeak'),(float,int)) and snap['enginePeak']>0 and snap.get('songAdvanced') and (snap.get('songTime') or 0)>10: break
     print('Observed',states(),flush=True)
     (wd/'result.json').write_text(json.dumps(states(),indent=2))
 finally:

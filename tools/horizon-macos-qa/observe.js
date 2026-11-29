@@ -10,6 +10,13 @@
       assetHashes[file] = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2,'0')).join('');
     }).catch(e => recordError('Hash check: '+e));
   }
+  let controls = null;
+  window.addEventListener('message', e => {
+    if (e.data?.type === 'puretv:controller-state') {
+      controls = {origin:e.origin, parent:e.source === window.parent, revision:e.data.state?.revision,
+        Y:e.data.state?.players?.[0]?.buttonCounters?.Y, pressed:e.data.state?.players?.[0]?.buttons?.Y};
+    }
+  });
   const errors = [];
   function recordError(reason) {
     const message = String(reason?.message || reason);
@@ -83,7 +90,7 @@
     const advanced = songPlaying && naturalStart !== null &&
       performance.now() - naturalStart.time >= 1000 &&
       song.currentTime - naturalStart.position >= 1;
-    handler.postMessage({
+    const snapshot = {
       type: 'horizon', unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
       focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
       paused: state?.paused ?? null, audioReady: audio?.ready ?? false,
@@ -95,8 +102,11 @@
       musicPeak: musicMeter?.() ?? null, songPlaying, songAdvanced: advanced,
       songTime: song?.currentTime ?? null, songVolume: song?.volume ?? null,
       songMuted: song?.muted ?? null, songError: lastPlayError,
-      errors: errors.slice()
-    });
+      controls, errors: errors.slice()
+    };
+    // A WKScriptMessage can carry non-finite numbers; JSON evidence must preserve them by name.
+    handler.postMessage(JSON.parse(JSON.stringify(snapshot, (_key,value) =>
+      typeof value === 'number' && !Number.isFinite(value) ? String(value) : value)));
 
     // This optional second phase changes the media route *after* the natural
     // playback evidence above. Its musicPeak measures decoded song samples in
