@@ -2,6 +2,10 @@
 
 这套手柄使用可换位的 M12 自复位按钮和硅胶堵头，内部容纳 ESP32 DevKitC。用户通过换位按钮、堵头和接线调整布局。当前交付为可继续编辑的 Blender 机械样机。
 
+## 紧凑握持方案对照
+
+[查看各款的实测尺寸、握持取舍、详细图纸和 Blender 模型](compact-grips/README.md)
+
 ## M12-R12 肩键侧直接穿线
 
 [下载 R12 Blender 模型](M12-R12.blend) · [查看穿线孔与板端接线图](images/M12-R12-design.png) · [生成脚本](build_m12_r12.py)
