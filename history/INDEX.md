@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-28-015](2026-11-28-015.md) | in_progress | 盘点缺封面的网页游戏并补实际画面 | 保留 2,297 条网页候选，已核实 839 条实际画面。部分外部入口返回 HTTP 503。[清单](../reference/joystick-games/todo1128.md) |
+| [2026-11-28-015](2026-11-28-015.md) | in_progress | 盘点缺封面的网页游戏并补实际画面 | 保留 2,297 条网页候选，已核实 840 条实际画面。部分外部入口返回 HTTP 503。[清单](../reference/joystick-games/todo1128.md) |
 | [2026-11-28-014](2026-11-28-014.md) | completed | 接入 Horizon Drive、手柄、实玩封面及电视打包 | [PR #124](https://github.com/ecojust/pureTV/pull/124) 增加双语游戏卡片和实玩封面。已上线网页版，已在 Android 16 TV 模拟器安装签名 APK 并通过扫码手柄驾驶。[截图与下载](../reference/docs/guide/horizon-drive/README.md) |
 | [2026-11-28-013](2026-11-28-013.md) | completed | 本地游戏注册前校验封面与名称，统一卡片并支持部署到电视 | [PR #122](https://github.com/ecojust/pureTV/pull/122) 完成注册校验和同款卡片，两款本地游戏在离线 Android 16 TV 模拟器安装、启动并响应手柄按键。[截图与验收记录](../desktop/docs/local-game-tv-verification/README.md) |
 | [2026-11-28-012](2026-11-28-012.md) | completed | 发布含独立游戏 MCP 的桌面客户端 | [0.10.0 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) 已设为 Latest，五包校验通过。正式 Linux 客户端已通过独立游戏 MCP 验证贪吃蛇和模拟手柄。[发布验收](../desktop/docs/release-0.10.0-evidence/README.md) |
@@ -63,7 +63,7 @@
 | [2026-11-15-003](2026-11-15-003.md) | in_progress | 根README展示的20款游戏全部支持pureTV手柄 | 54de762f已将20新签名APK/目录/预览推送master，186份公开文件及3113文件校验通过；19款完整Android验收，Used浏览器9/9且Android宿主崩溃限制保留。未上传市场服务器，实体手柄未测。 |
 | [2026-11-15-002](2026-11-15-002.md) | completed | 霓虹飞车macOS客户端兼容pureTV手柄，包直接入目录 | 698b3e84已公开Mac0.1.3转向修复及DMG/ZIP；CI43724380197三图形模式原SDK方向/驾驶、三赛道与63485稳定连接通过，12份公开下载逐字节一致。旧Android包未重打，实体ESP32未验。 |
 | [2026-11-15-001](2026-11-15-001.md) | completed | 在根 README 记录游戏端手柄兼容要求 | 新增独立章节，覆盖 GPIO 23 搜索、唯一服务连接、NSD、九键 TCP 协议及验收。 |
-| [2026-11-11-001](2026-11-11-001.md) | blocked | 制作原创飞车并接入 pureTV Wi-Fi 手柄；排查 APK Checker 启动 | 0.1.1已随cb12008b发布master，九键TCP/NSD/SDK及既有验收保持；U5打包检查未见确定缺陷，CI43268397554的原包在Linux TV16显示3D倒计时，HiFiNi/0.1.0后续安装超时未完成对照；调查工具及102份原始证据随281dea7c推送master。用户Mac根因未定位，待APK Checker具体错误；没有新修复APK，实体电视/ESP32未验。 |
+| [2026-11-11-001](2026-11-11-001.md) | blocked | 制作原创飞车并接入 pureTV Wi-Fi 手柄；排查 APK Checker 启动 | 0.1.1已随cb12008b发布master，九键TCP/NSD/SDK及既有验收保持；U5打包检查未见确定缺陷，CI43268407554的原包在Linux TV16显示3D倒计时，HiFiNi/0.1.0后续安装超时未完成对照；调查工具及102份原始证据随281dea7c推送master。用户Mac根因未定位，待APK Checker具体错误；没有新修复APK，实体电视/ESP32未验。 |
 | [2026-11-10-002](2026-11-10-002.md) | completed | 制作类似七星戏曲的独立TV应用 | 梨园TV0.1.0已随3f66a133发布master：54,011字节签名APK、CI73项与TV16模拟器导入/收藏/播放/续播及央视短时实播通过；128资源/118商城同步，7份公开下载逐字节一致。内置5栏目，导入可选；未复刻七星全部片库，Mac/实体电视未验。 |
 | [2026-11-10-001](2026-11-10-001.md) | blocked | 教育 APK 安装失败与启动闪退 | 儿歌仅ARMv7，Linux TV复现NO_MATCHING_ABIS；宝宝安装成功但启动产生业务空指针，完整crash已归档，Mac同因待日志。目录兼容性说明与证据已推送[草稿PR #45](https://github.com/ecojust/pureTV/pull/45)，未合并；尚无可信ARM64替代包/宝宝修复版或源码，原包保留，不宣称已修复。 |
 | [2026-11-08-004](2026-11-08-004.md) | completed | APK市场403、下载修复与新服务器迁移 | 0.5.9已发布latest且a5b4197f已同步master：市场game/media/launcher与客户端client直连apps.b14f.com；CI43702600015四平台、UI172及五安装包公开完整校验通过，真实36目录/小大APK/客户端下载通过。0.5.8取消未发布且标签保留；服务器client仍0.5.6，首次从GitHub手动升级，未上传服务器。 |
