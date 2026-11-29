@@ -122,6 +122,15 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
                 actual=hashlib.sha256(resp.read()).hexdigest()
             pocket['servedGameSHA']=actual
             assert actual==source_file['sha256'],(actual,source_file)
+            loaded_hashes={}
+            for filename in child.get('resources',[]):
+                asset=next(a for a in game['files'] if a['path'].endswith('/'+filename))
+                with urllib.request.urlopen(urllib.parse.urljoin(child['url'],filename),timeout=15) as resp:
+                    digest=hashlib.sha256(resp.read()).hexdigest()
+                assert digest==asset['sha256'],(filename,digest,asset)
+                loaded_hashes[filename]=digest
+            pocket['servedModuleSHA256']=loaded_hashes
+            if active['page'].get('toggle'):assert 'manager-bridge.js' in loaded_hashes,loaded_hashes
             pocket['playingFullscreen']=active['nativeFullscreen']
             if active['page'].get('toggle'):
                 assert active['nativeFullscreen']==prior,(name,prior,active['nativeFullscreen'])

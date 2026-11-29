@@ -17,6 +17,7 @@
     setInterval(()=>{
       const state=observe(), app=window.__app;
       parent.postMessage({fullscreenQaChild:true,url:location.href,epoch,state,timeline,
+        resources:performance.getEntriesByType('resource').filter(r=>/\/(manager-bridge|horizon-drive|tv-controls)\.js(?:[?#]|$)/.test(r.name)).map(r=>new URL(r.name).pathname.split('/').pop()),
         frame:app?.frame?.count, ready:!!app || (document.readyState==='complete' && !!document.querySelector('#battlefield'))},'*');
     },180);
     return;
