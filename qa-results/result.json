@@ -1,0 +1,750 @@
+{
+  "appVersion": "0.10.4",
+  "expectation": "autohide",
+  "states": {
+    "online-library": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": null,
+        "exitHit": false,
+        "active": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "BODY"
+        },
+        "frame": null,
+        "url": "",
+        "middleTop": {
+          "id": "",
+          "label": null,
+          "cls": "list-page",
+          "tag": "MAIN"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "sidebar",
+          "tag": "ASIDE"
+        },
+        "nativeClass": false,
+        "exit": null,
+        "reveal": [],
+        "activeSource": "online",
+        "cards": 51,
+        "dialog": false,
+        "local": false,
+        "readyClass": false,
+        "loadedCovers": 6,
+        "viewport": [
+          1012,
+          617
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "page-header",
+          "tag": "HEADER"
+        },
+        "online": true,
+        "child": null
+      },
+      "key": true,
+      "windowFrame": "{{6, 89}, {1012, 645}}",
+      "window": 24,
+      "nativeFullscreen": 0
+    },
+    "online-idle": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": {
+          "visibility": "visible",
+          "x": 0,
+          "y": -51,
+          "h": 51,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 0
+        },
+        "exitHit": false,
+        "active": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "frame": {
+          "visibility": "visible",
+          "x": 0,
+          "y": 0,
+          "h": 768,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 768
+        },
+        "url": "http://127.0.0.1:48731/games/52b9dd2b94acb73e8b09074654e670c5/horizon-drive/tv.html?lang=zh",
+        "middleTop": {
+          "id": "",
+          "label": "显示游戏工具栏",
+          "cls": "game-player-handle",
+          "tag": "BUTTON"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "nativeClass": true,
+        "exit": {
+          "visibility": "visible",
+          "x": 12,
+          "y": -45,
+          "h": 38,
+          "pointer": "auto",
+          "w": 128.84375,
+          "opacity": "1",
+          "b": -7
+        },
+        "reveal": [
+          {
+            "aria": null,
+            "html": "<button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 12,
+              "y": -45,
+              "h": 38,
+              "pointer": "auto",
+              "w": 128.84375,
+              "opacity": "1",
+              "b": -7
+            },
+            "text": "← 返回游戏列表"
+          },
+          {
+            "aria": "显示游戏工具栏",
+            "html": "<button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 478,
+              "y": 0,
+              "h": 12,
+              "pointer": "auto",
+              "w": 68,
+              "opacity": "1",
+              "b": 12
+            },
+            "text": ""
+          }
+        ],
+        "activeSource": "online",
+        "cards": 51,
+        "dialog": true,
+        "local": false,
+        "readyClass": true,
+        "loadedCovers": 9,
+        "viewport": [
+          1024,
+          768
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "online": true,
+        "child": {
+          "url": "http://127.0.0.1:48731/games/52b9dd2b94acb73e8b09074654e670c5/horizon-drive/tv.html?lang=zh",
+          "fullscreenQaChild": true,
+          "ready": true
+        }
+      },
+      "key": true,
+      "windowFrame": "{{0, 0}, {1024, 768}}",
+      "window": 24,
+      "nativeFullscreen": 1
+    },
+    "online-revealed": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": {
+          "visibility": "visible",
+          "x": 0,
+          "y": 0,
+          "h": 51,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 51
+        },
+        "exitHit": true,
+        "active": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "frame": {
+          "visibility": "visible",
+          "x": 0,
+          "y": 0,
+          "h": 768,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 768
+        },
+        "url": "http://127.0.0.1:48731/games/52b9dd2b94acb73e8b09074654e670c5/horizon-drive/tv.html?lang=zh",
+        "middleTop": {
+          "id": "",
+          "label": null,
+          "cls": "game-player-toolbar",
+          "tag": "DIV"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "BUTTON"
+        },
+        "nativeClass": true,
+        "exit": {
+          "visibility": "visible",
+          "x": 12,
+          "y": 6,
+          "h": 38,
+          "pointer": "auto",
+          "w": 128.84375,
+          "opacity": "1",
+          "b": 44
+        },
+        "reveal": [
+          {
+            "aria": null,
+            "html": "<button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 12,
+              "y": 6,
+              "h": 38,
+              "pointer": "auto",
+              "w": 128.84375,
+              "opacity": "1",
+              "b": 44
+            },
+            "text": "← 返回游戏列表"
+          },
+          {
+            "aria": "显示游戏工具栏",
+            "html": "<button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 478,
+              "y": 51,
+              "h": 12,
+              "pointer": "auto",
+              "w": 68,
+              "opacity": "1",
+              "b": 63
+            },
+            "text": ""
+          }
+        ],
+        "activeSource": "online",
+        "cards": 51,
+        "dialog": true,
+        "local": false,
+        "readyClass": true,
+        "loadedCovers": 9,
+        "viewport": [
+          1024,
+          768
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "game-player-toolbar",
+          "tag": "DIV"
+        },
+        "online": true,
+        "child": {
+          "url": "http://127.0.0.1:48731/games/52b9dd2b94acb73e8b09074654e670c5/horizon-drive/tv.html?lang=zh",
+          "fullscreenQaChild": true,
+          "ready": true
+        }
+      },
+      "key": true,
+      "windowFrame": "{{0, 0}, {1024, 768}}",
+      "window": 24,
+      "nativeFullscreen": 1
+    },
+    "online-returned": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": null,
+        "exitHit": false,
+        "active": {
+          "id": "",
+          "label": "地平线驾驶",
+          "cls": "web-game-cover",
+          "tag": "BUTTON"
+        },
+        "frame": null,
+        "url": "",
+        "middleTop": {
+          "id": "",
+          "label": null,
+          "cls": "list-page",
+          "tag": "MAIN"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "sidebar",
+          "tag": "ASIDE"
+        },
+        "nativeClass": false,
+        "exit": null,
+        "reveal": [],
+        "activeSource": "online",
+        "cards": 51,
+        "dialog": false,
+        "local": false,
+        "readyClass": false,
+        "loadedCovers": 9,
+        "viewport": [
+          1012,
+          617
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "page-header",
+          "tag": "HEADER"
+        },
+        "online": true,
+        "child": null
+      },
+      "key": true,
+      "windowFrame": "{{6, 89}, {1012, 645}}",
+      "window": 24,
+      "nativeFullscreen": 0
+    },
+    "local-library": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": null,
+        "exitHit": false,
+        "active": {
+          "id": "game-source-local",
+          "label": null,
+          "cls": "primary",
+          "tag": "BUTTON"
+        },
+        "frame": null,
+        "url": "",
+        "middleTop": {
+          "id": "",
+          "label": null,
+          "cls": "list-page",
+          "tag": "MAIN"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "sidebar",
+          "tag": "ASIDE"
+        },
+        "nativeClass": false,
+        "exit": null,
+        "reveal": [],
+        "activeSource": "local",
+        "cards": 0,
+        "dialog": false,
+        "local": true,
+        "readyClass": false,
+        "loadedCovers": 0,
+        "viewport": [
+          1024,
+          768
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "page-header",
+          "tag": "HEADER"
+        },
+        "online": false,
+        "child": null
+      },
+      "key": true,
+      "windowFrame": "{{0, 0}, {1024, 768}}",
+      "window": 24,
+      "nativeFullscreen": 1
+    },
+    "local-idle": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": {
+          "visibility": "visible",
+          "x": 0,
+          "y": -51,
+          "h": 51,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 0
+        },
+        "exitHit": false,
+        "active": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "frame": {
+          "visibility": "visible",
+          "x": 0,
+          "y": 0,
+          "h": 768,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 768
+        },
+        "url": "http://127.0.0.1:48735/games/6b370650c7f2d6bd1816aaef7ec22717/index.html?puretvSocket=ws%3A%2F%2F127.0.0.1%3A49184%2Fcontroller%2F96c69720e677e9eb47ffdc12d7fa28a2",
+        "middleTop": {
+          "id": "",
+          "label": "显示游戏工具栏",
+          "cls": "game-player-handle",
+          "tag": "BUTTON"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "nativeClass": true,
+        "exit": {
+          "visibility": "visible",
+          "x": 12,
+          "y": -45,
+          "h": 38,
+          "pointer": "auto",
+          "w": 128.84375,
+          "opacity": "1",
+          "b": -7
+        },
+        "reveal": [
+          {
+            "aria": null,
+            "html": "<button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 12,
+              "y": -45,
+              "h": 38,
+              "pointer": "auto",
+              "w": 128.84375,
+              "opacity": "1",
+              "b": -7
+            },
+            "text": "← 返回游戏列表"
+          },
+          {
+            "aria": "显示游戏工具栏",
+            "html": "<button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 478,
+              "y": 0,
+              "h": 12,
+              "pointer": "auto",
+              "w": 68,
+              "opacity": "1",
+              "b": 12
+            },
+            "text": ""
+          }
+        ],
+        "activeSource": "local",
+        "cards": 0,
+        "dialog": true,
+        "local": true,
+        "readyClass": true,
+        "loadedCovers": 0,
+        "viewport": [
+          1024,
+          768
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "online": false,
+        "child": {
+          "url": "http://127.0.0.1:48735/games/6b370650c7f2d6bd1816aaef7ec22717/index.html?puretvSocket=ws%3A%2F%2F127.0.0.1%3A49184%2Fcontroller%2F96c69720e677e9eb47ffdc12d7fa28a2",
+          "fullscreenQaChild": true,
+          "ready": true
+        }
+      },
+      "key": true,
+      "windowFrame": "{{0, 0}, {1024, 768}}",
+      "window": 24,
+      "nativeFullscreen": 1
+    },
+    "local-revealed": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": {
+          "visibility": "visible",
+          "x": 0,
+          "y": 0,
+          "h": 51,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 51
+        },
+        "exitHit": true,
+        "active": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "IFRAME"
+        },
+        "frame": {
+          "visibility": "visible",
+          "x": 0,
+          "y": 0,
+          "h": 768,
+          "pointer": "auto",
+          "w": 1024,
+          "opacity": "1",
+          "b": 768
+        },
+        "url": "http://127.0.0.1:48735/games/6b370650c7f2d6bd1816aaef7ec22717/index.html?puretvSocket=ws%3A%2F%2F127.0.0.1%3A49184%2Fcontroller%2F96c69720e677e9eb47ffdc12d7fa28a2",
+        "middleTop": {
+          "id": "",
+          "label": null,
+          "cls": "game-player-toolbar",
+          "tag": "DIV"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "",
+          "tag": "BUTTON"
+        },
+        "nativeClass": true,
+        "exit": {
+          "visibility": "visible",
+          "x": 12,
+          "y": 6,
+          "h": 38,
+          "pointer": "auto",
+          "w": 128.84375,
+          "opacity": "1",
+          "b": 44
+        },
+        "reveal": [
+          {
+            "aria": null,
+            "html": "<button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 12,
+              "y": 6,
+              "h": 38,
+              "pointer": "auto",
+              "w": 128.84375,
+              "opacity": "1",
+              "b": 44
+            },
+            "text": "← 返回游戏列表"
+          },
+          {
+            "aria": "显示游戏工具栏",
+            "html": "<button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button>",
+            "rect": {
+              "visibility": "visible",
+              "x": 478,
+              "y": 51,
+              "h": 12,
+              "pointer": "auto",
+              "w": 68,
+              "opacity": "1",
+              "b": 63
+            },
+            "text": ""
+          }
+        ],
+        "activeSource": "local",
+        "cards": 0,
+        "dialog": true,
+        "local": true,
+        "readyClass": true,
+        "loadedCovers": 0,
+        "viewport": [
+          1024,
+          768
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "game-player-toolbar",
+          "tag": "DIV"
+        },
+        "online": false,
+        "child": {
+          "url": "http://127.0.0.1:48735/games/6b370650c7f2d6bd1816aaef7ec22717/index.html?puretvSocket=ws%3A%2F%2F127.0.0.1%3A49184%2Fcontroller%2F96c69720e677e9eb47ffdc12d7fa28a2",
+          "fullscreenQaChild": true,
+          "ready": true
+        }
+      },
+      "key": true,
+      "windowFrame": "{{0, 0}, {1024, 768}}",
+      "window": 24,
+      "nativeFullscreen": 1
+    },
+    "local-returned": {
+      "screen": "{{0, 0}, {1024, 768}}",
+      "page": {
+        "toolbar": null,
+        "exitHit": false,
+        "active": {
+          "id": "",
+          "label": "钻石方块",
+          "cls": "web-game-cover",
+          "tag": "BUTTON"
+        },
+        "frame": null,
+        "url": "",
+        "middleTop": {
+          "id": "",
+          "label": null,
+          "cls": "list-page",
+          "tag": "MAIN"
+        },
+        "lang": "zh-CN",
+        "gamesNav": true,
+        "status": "",
+        "leftTop": {
+          "id": "",
+          "label": null,
+          "cls": "sidebar",
+          "tag": "ASIDE"
+        },
+        "nativeClass": false,
+        "exit": null,
+        "reveal": [],
+        "activeSource": "local",
+        "cards": 0,
+        "dialog": false,
+        "local": true,
+        "readyClass": false,
+        "loadedCovers": 0,
+        "viewport": [
+          1024,
+          768
+        ],
+        "innerTop": {
+          "id": "",
+          "label": null,
+          "cls": "page-header",
+          "tag": "HEADER"
+        },
+        "online": false,
+        "child": null
+      },
+      "key": true,
+      "windowFrame": "{{0, 0}, {1024, 768}}",
+      "window": 24,
+      "nativeFullscreen": 1
+    }
+  },
+  "passed": true,
+  "final": {
+    "screen": "{{0, 0}, {1024, 768}}",
+    "page": {
+      "toolbar": null,
+      "exitHit": false,
+      "active": {
+        "id": "",
+        "label": "钻石方块",
+        "cls": "web-game-cover",
+        "tag": "BUTTON"
+      },
+      "frame": null,
+      "url": "",
+      "middleTop": {
+        "id": "",
+        "label": null,
+        "cls": "list-page",
+        "tag": "MAIN"
+      },
+      "lang": "zh-CN",
+      "gamesNav": true,
+      "status": "",
+      "leftTop": {
+        "id": "",
+        "label": null,
+        "cls": "sidebar",
+        "tag": "ASIDE"
+      },
+      "nativeClass": false,
+      "exit": null,
+      "reveal": [],
+      "activeSource": "local",
+      "cards": 0,
+      "dialog": false,
+      "local": true,
+      "readyClass": false,
+      "loadedCovers": 0,
+      "viewport": [
+        1024,
+        768
+      ],
+      "innerTop": {
+        "id": "",
+        "label": null,
+        "cls": "page-header",
+        "tag": "HEADER"
+      },
+      "online": false,
+      "child": null
+    },
+    "key": true,
+    "windowFrame": "{{0, 0}, {1024, 768}}",
+    "window": 24,
+    "nativeFullscreen": 1
+  }
+}
