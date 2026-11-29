@@ -1,0 +1,67 @@
+[
+  {
+    "title": "",
+    "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+    "annotation_level": "warning"
+  },
+  {
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "annotation_level": "failure"
+  },
+  {
+    "title": "Failed audio intervals",
+    "message": "[\"2-motor\", \"2-cockpit\", \"2-toggled\"]",
+    "annotation_level": "failure"
+  },
+  {
+    "title": "Mac system 3-cockpit",
+    "message": "{\"full\": 1, \"pid\": 1972, \"doc\": \"de6ffb0f-92e3-478e-afa5-c2ed2d3f45be\", \"rms\": 0.15544, \"focus\": 7, \"samples\": 7, \"drive\": 6, \"finiteEngine\": 7, \"cockpit\": 7, \"songAdvanced\": 7, \"matches\": [[0.905, 1.38], [0.838, 2.38], [0.74, 3.38], [0.804, 4.38], [0.798, 5.38], [0.823, 6.38], [0.811, 7.38], [0.744, 8.38]], \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 3-motor",
+    "message": "{\"full\": 1, \"pid\": 1972, \"doc\": \"de6ffb0f-92e3-478e-afa5-c2ed2d3f45be\", \"rms\": 0.08596, \"focus\": 5, \"samples\": 5, \"drive\": 4, \"finiteEngine\": 4, \"cockpit\": 0, \"songAdvanced\": 0, \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 2-closed",
+    "message": "{\"full\": 0, \"pid\": 1972, \"doc\": \"0fd749b6-c91b-4e47-9a64-d9fe8c714c9e\", \"rms\": 0.0, \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 2-toggled",
+    "message": "{\"full\": 0, \"pid\": 1972, \"doc\": \"0fd749b6-c91b-4e47-9a64-d9fe8c714c9e\", \"rms\": 0.00326, \"focus\": 0, \"samples\": 7, \"drive\": 0, \"finiteEngine\": 7, \"cockpit\": 0, \"songAdvanced\": 0, \"matches\": [[0.079, 186.17], [0.084, 148.06], [0.074, 71.96], [0.077, 44.26], [0.083, 13.39], [0.09, 128.58], [0.09, 69.52], [0.092, 129.22]], \"passed\": false}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 2-cockpit",
+    "message": "{\"full\": 1, \"pid\": 1972, \"doc\": \"0fd749b6-c91b-4e47-9a64-d9fe8c714c9e\", \"rms\": 0.0623, \"focus\": 6, \"samples\": 6, \"drive\": 0, \"finiteEngine\": 6, \"cockpit\": 0, \"songAdvanced\": 0, \"matches\": [[0.099, 130.01], [0.091, 77.18], [0.084, 37.29], [0.094, 150.75], [0.084, 11.69], [0.085, 171.9], [0.082, 79.19], [0.081, 69.58], [0.093, 155.47]], \"passed\": false}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 2-motor",
+    "message": "{\"full\": 1, \"pid\": 1972, \"doc\": \"0fd749b6-c91b-4e47-9a64-d9fe8c714c9e\", \"rms\": 0.00272, \"focus\": 4, \"samples\": 4, \"drive\": 0, \"finiteEngine\": 2, \"cockpit\": 0, \"songAdvanced\": 0, \"passed\": false}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 1-closed",
+    "message": "{\"full\": 0, \"pid\": 1972, \"doc\": \"0f070490-5f4a-486d-a543-7393fa78c00c\", \"rms\": 0.0, \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 1-cockpit",
+    "message": "{\"full\": 1, \"pid\": 1972, \"doc\": \"0f070490-5f4a-486d-a543-7393fa78c00c\", \"rms\": 0.15424, \"focus\": 7, \"samples\": 7, \"drive\": 6, \"finiteEngine\": 7, \"cockpit\": 7, \"songAdvanced\": 6, \"matches\": [[0.915, 0.12], [0.882, 1.12], [0.774, 2.12], [0.833, 3.12], [0.829, 4.12], [0.806, 5.12], [0.895, 6.12], [0.839, 7.12]], \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "Mac system 1-motor",
+    "message": "{\"full\": 1, \"pid\": 1972, \"doc\": \"0f070490-5f4a-486d-a543-7393fa78c00c\", \"rms\": 0.08883, \"focus\": 5, \"samples\": 5, \"drive\": 4, \"finiteEngine\": 3, \"cockpit\": 0, \"songAdvanced\": 0, \"passed\": true}",
+    "annotation_level": "notice"
+  },
+  {
+    "title": "CoreAudio capture",
+    "message": "{\"calibration\": true, \"seconds\": 308.4551666666667, \"intervals\": 10}",
+    "annotation_level": "notice"
+  }
+]
