@@ -1,0 +1,68 @@
+.game-player-content { position: relative; }
+
+/* The game frame keeps the full playfield when the controls are revealed. */
+.game-player[data-game-ready][data-native-fullscreen] .game-player-content,
+.game-player[data-game-ready][data-browser-fullscreen] .game-player-content {
+  --controls-position: absolute;
+  --controls-offset: -100%;
+  --handle-display: grid;
+}
+@media (display-mode: fullscreen) {
+  .game-player[data-game-ready] .game-player-content {
+    --controls-position: absolute;
+    --controls-offset: -100%;
+    --handle-display: grid;
+  }
+}
+
+.game-player-controls {
+  flex: none;
+  position: var(--controls-position, relative);
+  z-index: 1;
+  inset: 0 0 auto;
+  transform: translateY(var(--controls-offset, 0%));
+  background: var(--surface);
+}
+.game-player .game-player-handle {
+  display: var(--handle-display, none);
+  position: absolute;
+  inset: 100% auto auto 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  min-height: 0;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  justify-items: center;
+  align-items: start;
+}
+.game-player-handle::after {
+  content: '';
+  width: 30px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--muted);
+}
+.game-player-controls:focus-within { transform: none; }
+@media (hover: hover) {
+  /* Keep the edge reachable even when the pointer starts inside a cross-origin game. */
+  .game-player-controls::after {
+    content: '';
+    display: var(--handle-display, none);
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 4px;
+    pointer-events: auto;
+    z-index: -1;
+  }
+  .game-player-controls:hover { transform: none; }
+}
+@media (pointer: coarse) {
+  .game-player .game-player-handle { height: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-player-controls { transition: transform 140ms ease-out; }
+}

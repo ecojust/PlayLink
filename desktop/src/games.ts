@@ -1,3 +1,4 @@
+import './game-player.css';
 import {Channel, invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
@@ -75,6 +76,8 @@ function gameName(game:Game) { return gameLanguage() === 'en' ? game.en : game.z
 function gameUrl(base:string, id:string) { return base + encodeURIComponent(id) + '/tv.html?lang=' + gameLanguage(); }
 const escape = (value:string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
 
+type GameLibraryView = {tools:string; content:string};
+
 export class Games {
   private group = '';
   source:GameSource = 'online';
@@ -88,6 +91,7 @@ export class Games {
   private player = document.createElement('dialog');
   private active?:ActiveGame;
   private readyTimeout?:number;
+  private resizeTimeout?:number;
   private catalog?:Catalog;
   private loading = false;
   private catalogError = '';
@@ -99,14 +103,36 @@ export class Games {
 
   private readonly packaging:WebGamePackaging;
 
-  constructor(deployment:GameDeployment, private readonly changed:() => void) {
+  constructor(deployment:GameDeployment, private readonly changed:() => void,
+    private readonly icon:(name:string) => string) {
     this.packaging = new WebGamePackaging(deployment);
+    // Artwork can be offline while the verified game is still playable.
+    document.addEventListener('error', event => {
+      const image = event.target;
+      if (image instanceof HTMLImageElement && image.matches('.web-game-image img')) image.hidden = true;
+    }, true);
     this.player.className = 'game-player';
     this.player.setAttribute('aria-labelledby', 'game-player-title');
     document.body.append(this.player);
     this.player.addEventListener('cancel', e => { e.preventDefault(); this.close(); });
     this.player.addEventListener('click', event => {
-      if ((event.target as HTMLElement).closest('[data-close-game]')) this.close();
+      const target = event.target as HTMLElement;
+      if (target.closest('[data-close-game]')) this.close();
+      else if (target.closest('[data-reveal-game-controls]')) {
+        this.player.querySelector<HTMLButtonElement>('[data-close-game]')?.focus({preventScroll:true});
+      }
+    });
+    document.addEventListener('fullscreenchange', () => this.syncBrowserFullscreen());
+    document.addEventListener('webkitfullscreenchange', () => this.syncBrowserFullscreen());
+    // Tauri window fullscreen is independent of the DOM Fullscreen API.
+    if (desktop) window.addEventListener('resize', () => {
+      window.clearTimeout(this.resizeTimeout);
+      const active = this.active;
+      if (active) this.resizeTimeout = window.setTimeout(() => {
+        void getCurrentWindow().isFullscreen().then(full => {
+          if (this.active === active) this.player.toggleAttribute('data-native-fullscreen', full);
+        }).catch(() => {});
+      }, 150);
     });
     window.addEventListener('pagehide', () => this.close());
     window.addEventListener('message', event => {
@@ -115,6 +141,7 @@ export class Games {
       if (event.data?.type === 'puretv:game-exit') this.close();
       if (event.data?.type === 'puretv:game-ready') {
         active.ready = true;
+        this.player.setAttribute('data-game-ready', '');
         window.clearTimeout(this.readyTimeout);
         this.status('[data-frame-status]', '');
         this.forward(active);
@@ -174,11 +201,11 @@ export class Games {
     document.querySelector<HTMLElement>('[data-game-config]')?.focus({preventScroll:true});
   }
 
-  private renderLocal(mcpConfig:string):string {
-    if (!desktop) return `<p>${t('请在桌面客户端中添加和游玩本地游戏。')}</p>`;
-    return `<div class="web-game-tools"><button type="button" class="primary" data-choose-local${this.choosing ? ' disabled' : ''}>${t('添加游戏文件夹')}</button>
-      <button type="button" data-game-config aria-expanded="${this.configOpen}" aria-controls="game-mcp-config">${t('游戏 MCP')}</button></div>
-      <div class="local-games-scroll" data-scroll="local-games">
+  private renderLocal(mcpConfig:string):GameLibraryView {
+    if (!desktop) return {tools:'', content:`<p>${t('请在桌面客户端中添加和游玩本地游戏。')}</p>`};
+    const tools = `<button type="button" data-game-config aria-expanded="${this.configOpen}" aria-controls="game-mcp-config">${t('游戏 MCP')}</button>
+      <button type="button" class="primary" data-choose-local${this.choosing ? ' disabled' : ''}>${t('添加游戏文件夹')}</button>`;
+    const content = `<div class="local-games-scroll" data-scroll="local-games">
       <section class="panel" id="game-mcp-config" ${this.configOpen ? '' : 'hidden'}>
         <p>${t('用 Agent 注册并打开本地网页游戏，读取手柄协议、查看状态和测试按键。')}</p>
         ${mcpConfig}
@@ -193,6 +220,7 @@ export class Games {
       }).join('')}</div>` :
         `<p class="hint">${this.localLoading ? t('正在读取游戏列表…') : t('选择包含 index.html、game.json 和封面图片的文件夹。')}</p>`}
       </div>`;
+    return {tools, content};
   }
 
   async refresh():Promise<void> {
@@ -238,8 +266,12 @@ export class Games {
       const selected = this.source === source;
       return `<button type="button" id="game-source-${source}" role="tab" data-game-source="${source}" aria-controls="game-source-panel" aria-selected="${selected}" tabindex="${selected ? 0 : -1}" class="${selected ? 'primary' : ''}">${source === 'online' ? t('线上游戏') : t('本地游戏')}</button>`;
     }).join('');
-    return `<div class="application-tabs" role="tablist" aria-label="${t('游戏来源')}">${tabs}</div>
-      <section class="game-source-panel" id="game-source-panel" role="tabpanel" aria-labelledby="game-source-${this.source}">${this.source === 'local' ? this.renderLocal(mcpConfig) : this.renderOnline()}</section>`;
+    const view = this.source === 'local' ? this.renderLocal(mcpConfig) : this.renderOnline();
+    return `<div class="game-library-bar">
+        <div class="application-tabs" role="tablist" aria-label="${t('游戏来源')}">${tabs}</div>
+        ${view.tools ? `<div class="web-game-tools">${view.tools}</div>` : ''}
+      </div>
+      <section class="game-source-panel" id="game-source-panel" role="tabpanel" aria-labelledby="game-source-${this.source}">${view.content}</section>`;
   }
 
   private gameCard(game:GameCard):string {
@@ -249,20 +281,24 @@ export class Games {
     const detailsId = `unavailable-${suffix}-${id}`;
     const description = game.details ? detailsId : game.downloaded ? 'downloaded-' + id : '';
     const badge = game.downloaded ? this.downloadedBadge(game.id) : '';
-    const image = game.cover ? `<img loading="lazy" src="${escape(game.cover)}" alt="">` :
-      `<span class="web-game-missing-cover">${t('缺少封面')}</span>`;
-    return `<article class="web-game-card"><button type="button" class="web-game-cover" data-play-${suffix}="${id}" aria-label="${title}"${game.playable ? '' : ' disabled'}${description ? ` aria-describedby="${description}"` : ''}>
-      <span class="web-game-image">${image}${badge}</span><strong>${title}</strong></button>
+    const image = game.cover ? `<img loading="lazy" src="${escape(game.cover)}" alt="">` : '';
+    const deployLabel = t('部署到电视');
+    return `<article class="web-game-card${desktop ? ' with-deploy' : ''}">
+      <button type="button" class="web-game-cover" data-play-${suffix}="${id}" aria-label="${title}"${game.playable ? '' : ' disabled'}${description ? ` aria-describedby="${description}"` : ''}>
+        <span class="web-game-image"><span class="web-game-placeholder" aria-hidden="true">${this.icon('gamepad')}${image ? '' : t('缺少封面')}</span>${image}${badge}</span>
+        <strong>${title}</strong></button>
       ${game.details ? `<small class="web-game-unavailable" id="${detailsId}">${escape(game.details)}</small>` : ''}
-      ${desktop ? `<div class="web-game-actions"><button type="button" class="primary" data-deploy-${suffix}="${id}"
-        aria-label="${title} · ${t('部署到电视')}"${game.deployable ? '' : ` disabled aria-describedby="${detailsId}"`}>${t('部署到电视')}</button></div>` : ''}</article>`;
+      ${desktop ? `<button type="button" class="web-game-deploy" data-deploy-${suffix}="${id}"
+        aria-label="${title} · ${deployLabel}"${game.deployable ? '' : ` disabled aria-describedby="${detailsId}"`}>
+        ${this.icon('monitor')}<span>${deployLabel}</span></button>` : ''}
+      </article>`;
   }
 
-  private renderOnline():string {
+  private renderOnline():GameLibraryView {
     if (!this.catalog && !this.loading && !this.catalogError) void this.refresh();
-    const reload = `<button type="button" data-refresh-games${this.loading ? ' disabled' : ''}>${this.loading ? t('正在读取游戏列表…') : this.catalogError ? t('重试') : t('刷新列表')}</button>`;
+    const reload = `<button type="button" data-refresh-games${this.loading ? ' disabled' : ''}>${this.icon('refresh')}${this.loading ? t('正在读取游戏列表…') : this.catalogError ? t('重试') : t('刷新列表')}</button>`;
     const error = this.catalogError ? `<p role="alert">${escape(message(this.catalogError))}</p>` : '';
-    if (!this.catalog) return `<div class="web-game-tools">${reload}</div>${error}`;
+    if (!this.catalog) return {tools:reload, content:error};
     const {games, groups} = this.catalog;
     const options = groups.map(group => `<option value="${escape(group.id)}"${group.id === this.group ? ' selected' : ''}>${escape(locale() === 'en' ? group.en : t(group.zh))}</option>`).join('');
     const listed = games.filter(game => !this.group || game.category === this.group);
@@ -274,7 +310,10 @@ export class Games {
         playable, deployable:true, downloaded:desktop && playable && game.downloaded,
         details:playable ? '' : t('暂无可下载的游戏包')});
     };
-    return `<div class="web-game-tools"><label>${t('游戏分类')} <select name="gameGroup"><option value="">${t('全部游戏')}</option>${options}</select></label><span>${t('游戏数量')} · ${listed.length}</span>${reload}</div>${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(card).join('')}</div>`;
+    const tools = `<label>${t('游戏分类')} <select name="gameGroup"><option value="">${t('全部游戏')}</option>${options}</select></label>
+      <span class="game-library-count">${t('游戏数量')} · ${listed.length}</span>${reload}`;
+    const content = `${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(card).join('')}</div>`;
+    return {tools, content};
   }
 
   setGroup(group:string):void { this.group = group; }
@@ -293,16 +332,22 @@ export class Games {
     this.packaging.open(id, gameName(game), game.kind, opener, () => this.markDownloaded(game, revision));
   }
 
+  private syncBrowserFullscreen():void {
+    const doc = document as Document & {webkitFullscreenElement?:Element};
+    this.player.toggleAttribute('data-browser-fullscreen', !!(doc.fullscreenElement || doc.webkitFullscreenElement));
+  }
+
   private createPlayer(id:string, title:string, loading:string, hint:string):ActiveGame {
     const content = document.createElement('div');
     content.className = 'game-player-content';
-    content.innerHTML = `<div class="game-player-toolbar">
+    content.innerHTML = `<div class="game-player-controls"><div class="game-player-toolbar">
       <button type="button" data-close-game>← ${t('返回游戏列表')}</button>
       <h2 id="game-player-title">${escape(title)}</h2>
       <div class="game-status" role="status" aria-label="${t('游戏状态')}" tabindex="0">
         <p><span data-frame-status></span> <span data-socket-status></span></p>
       </div>
     </div>
+    <button type="button" class="game-player-handle" data-reveal-game-controls aria-label="${t('显示游戏工具栏')}"></button></div>
     <div class="game-download-progress" data-game-download-progress hidden>${gameDownloadMeter()}</div>`;
     const frame = document.createElement('iframe');
     frame.title = title;
@@ -315,15 +360,20 @@ export class Games {
     this.status('[data-frame-status]', loading);
     this.status('[data-socket-status]', hint);
     this.player.showModal();
+    frame.focus({preventScroll:true});
+    this.syncBrowserFullscreen();
     if (desktop) {
       this.windowWork = this.windowWork.then(async () => {
         const appWindow = getCurrentWindow();
-        if (!await appWindow.isFullscreen() && this.active === active) {
+        const alreadyFullscreen = await appWindow.isFullscreen();
+        if (this.active !== active) return;
+        if (!alreadyFullscreen) {
           await appWindow.setFullscreen(true);
           active.enteredFullscreen = true;
         }
+        if (this.active === active) this.player.setAttribute('data-native-fullscreen', '');
       }).catch(() => {}); // The player still fills the window if fullscreen is unavailable.
-    } else {
+    } else if (!this.player.hasAttribute('data-browser-fullscreen')) {
       void content.requestFullscreen?.().catch(() => {});
     }
     return active;
@@ -355,6 +405,7 @@ export class Games {
       active.frame.addEventListener('load', () => {
         if (this.active !== active) return;
         active.ready = true;
+        this.player.setAttribute('data-game-ready', '');
         this.status('[data-frame-status]', '');
         this.forward(active);
         active.frame.focus();
@@ -476,6 +527,9 @@ export class Games {
         if (active.enteredFullscreen) await getCurrentWindow().setFullscreen(false);
       }).catch(() => {});
     }
+    window.clearTimeout(this.resizeTimeout);
+    this.player.removeAttribute('data-native-fullscreen');
+    this.player.removeAttribute('data-game-ready');
     this.player.close();
     this.player.replaceChildren();
     document.querySelector<HTMLElement>(`[data-play-${active.source === 'local' ? 'local' : 'game'}="${CSS.escape(active.id)}"]`)?.focus({preventScroll:true});

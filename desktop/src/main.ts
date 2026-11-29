@@ -172,7 +172,7 @@ const games = new Games({
     if (busy) throw new Error(t('已有操作正在执行，请等待完成或取消'));
     void run({action:'install', paths:[path]}, t('正在安装到电视…'), t('部署到电视'), {gameId,kind,name,target});
   }
-}, () => { if (page === 'games') render(); });
+}, () => { if (page === 'games') render(); }, icon);
 const forum = new Forum(() => { if (page === 'forum') render(); });
 const clientUpdater = new ClientUpdater({
   busy: () => busy,
