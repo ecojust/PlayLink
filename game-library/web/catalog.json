@@ -5493,6 +5493,7 @@
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/pureTV/games/horizon-drive/tv.html",
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {

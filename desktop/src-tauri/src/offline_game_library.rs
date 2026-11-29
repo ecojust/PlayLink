@@ -57,6 +57,8 @@ pub(crate) struct Game {
     pub kind: String,
     #[serde(rename = "playUrl", skip_serializing)]
     play_url: Option<String>,
+    #[serde(rename = "versionCode", skip_serializing_if = "Option::is_none")]
+    version_code: Option<u32>,
     #[serde(
         rename = "releaseBase",
         skip_deserializing,
@@ -86,6 +88,28 @@ pub(crate) struct Asset {
 }
 
 impl Game {
+    fn official_web_project(&self) -> bool {
+        let page = format!("https://ecojust.github.io/pureTV/games/{}/tv.html", self.id);
+        self.kind == "project" && self.play_url.as_deref() == Some(page.as_str())
+    }
+
+    fn covers_release(&self, release: &Self) -> bool {
+        let Some(minimum) = release.version_code else {
+            return true;
+        };
+        if let Some(version) = self.version_code {
+            return version >= minimum;
+        }
+        // Older mirrors publish the config receipt without a separate version code.
+        let path = format!("web/{}/game-config.json", self.id);
+        let config = release.files.iter().find(|file| file.path == path);
+        config.is_some_and(|config| {
+            self.files
+                .iter()
+                .any(|file| file.path == path && file.sha256 == config.sha256)
+        })
+    }
+
     fn has_web_entry(&self) -> bool {
         let entry = format!("web/{}/tv.html", self.id);
         self.files
@@ -133,15 +157,12 @@ impl Catalog {
 
     fn with_release_projects(mut self) -> Result<Self, String> {
         let release = Self::parse(ORIGINAL_INDEX)?;
-        for mut game in release.games {
-            let official_page =
-                format!("https://ecojust.github.io/pureTV/games/{}/tv.html", game.id);
-            if game.kind == "project"
-                && game.play_url.as_deref() == Some(official_page.as_str())
-                && !self.games.iter().any(|entry| entry.id == game.id)
-            {
-                game.release_base = Some(RELEASE_SOURCE);
-                self.games.push(game);
+        for mut game in release.games.into_iter().filter(Game::official_web_project) {
+            game.release_base = Some(RELEASE_SOURCE);
+            match self.games.iter_mut().find(|entry| entry.id == game.id) {
+                Some(entry) if !entry.covers_release(&game) => *entry = game,
+                None => self.games.push(game),
+                _ => {}
             }
         }
         for group in release.groups {
@@ -274,7 +295,11 @@ fn from_listing(bytes: &[u8]) -> Result<Catalog, String> {
         return Err("游戏服务器未返回可识别的游戏列表".into());
     }
     let mut catalog = Catalog::parse(ORIGINAL_INDEX)?;
-    catalog.games.retain(|game| ids.contains(game.id.as_str()));
+    // A directory name alone gives no version receipt for a release-backed project.
+    // with_release_projects will supply its verified release files.
+    catalog
+        .games
+        .retain(|game| ids.contains(game.id.as_str()) && !game.official_web_project());
     Ok(catalog)
 }
 
@@ -603,18 +628,28 @@ mod tests {
         let old = from_listing(br#"<a href="tetris/">Tetris</a>"#).unwrap();
         let directory = tempfile::tempdir().unwrap();
         let index = refresh(directory.path(), Ok(old)).unwrap();
-        assert_eq!(index.game("horizon-drive").unwrap().release_base, Some(RELEASE_SOURCE));
+        assert_eq!(
+            index.game("horizon-drive").unwrap().release_base,
+            Some(RELEASE_SOURCE)
+        );
         assert!(index.game("tetris").unwrap().release_base.is_none());
         assert!(index.game("neon-rush").is_err());
 
         // The saved data has the old server format and must work after upgrading offline.
         let cached = catalog(directory.path()).unwrap();
-        assert_eq!(cached.game("horizon-drive").unwrap().release_base, Some(RELEASE_SOURCE));
+        assert_eq!(
+            cached.game("horizon-drive").unwrap().release_base,
+            Some(RELEASE_SOURCE)
+        );
 
         // A mirror may publish its own receipt, but cannot supply a new download host.
         let mut remote: serde_json::Value = serde_json::from_slice(ORIGINAL_INDEX).unwrap();
-        let game = remote["games"].as_array_mut().unwrap().iter_mut()
-            .find(|game| game["id"] == "horizon-drive").unwrap();
+        let game = remote["games"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|game| game["id"] == "horizon-drive")
+            .unwrap();
         game["en"] = "Updated on mirror".into();
         game["releaseBase"] = "https://example.org/".into();
         game["playUrl"] = "https://example.org/play".into();
@@ -622,7 +657,57 @@ mod tests {
         let index = refresh(directory.path(), Ok(index)).unwrap();
         assert_eq!(index.game("horizon-drive").unwrap().en, "Updated on mirror");
         assert!(index.game("horizon-drive").unwrap().release_base.is_none());
-        assert_eq!(index.games.iter().filter(|game| game.id == "horizon-drive").count(), 1);
+        assert_eq!(
+            index
+                .games
+                .iter()
+                .filter(|game| game.id == "horizon-drive")
+                .count(),
+            1
+        );
+    }
+
+    #[test]
+    fn project_revision_works_with_old_mirrors_and_cached_manifests() {
+        let directory = tempfile::tempdir().unwrap();
+        let release = Catalog::parse(ORIGINAL_INDEX).unwrap();
+        let minimum = release.game("horizon-drive").unwrap().version_code.unwrap();
+        for (version, same_config, use_release) in [
+            (None, false, true),
+            (None, true, false),
+            (Some(minimum - 1), true, true),
+            (Some(minimum), true, false),
+            (Some(minimum + 1), false, false),
+        ] {
+            let mut mirror = Catalog::parse(ORIGINAL_INDEX).unwrap();
+            let game = mirror
+                .games
+                .iter_mut()
+                .find(|game| game.id == "horizon-drive")
+                .unwrap();
+            game.version_code = version;
+            if !same_config {
+                game.files
+                    .iter_mut()
+                    .find(|asset| asset.path.ends_with("/game-config.json"))
+                    .unwrap()
+                    .sha256 = "c".repeat(64);
+            }
+            let fresh = refresh(directory.path(), Ok(mirror)).unwrap();
+            let offline = refresh(directory.path(), Err("offline".into())).unwrap();
+            for index in [fresh, offline] {
+                let game = index.game("horizon-drive").unwrap();
+                assert_eq!(
+                    game.release_base.is_some(),
+                    use_release,
+                    "{version:?} {same_config}"
+                );
+                assert_eq!(
+                    game.version_code,
+                    if use_release { Some(minimum) } else { version }
+                );
+            }
+        }
     }
 
     #[test]

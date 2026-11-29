@@ -15,7 +15,7 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>pureTV Manager</a><br>Manage TV apps and launchers from a computer<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.1">Download 0.10.1</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>pureTV Manager</a><br>Manage TV apps and launchers from a computer<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.2">Download 0.10.2</a></td>
     <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="reference/docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>putrtv Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
@@ -80,7 +80,7 @@
 
 ## Game catalog
 
-Open **Games → Online games** in pureTV Manager and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. In 0.10.1, **Local games** lets you register a title and cover for your web game, test controller input with `puretv-games`, and install the game on a TV from its card. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
+Open **Games → Online games** in pureTV Manager and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. In 0.10.2, **Local games** lets you register a title and cover for your web game, test controller input with `puretv-games`, and install the game on a TV from its card. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
 
 Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi controllers. The TV version starts at low graphics quality. [Controls and TV verification (Chinese)](reference/docs/guide/horizon-drive/README.md)
 
