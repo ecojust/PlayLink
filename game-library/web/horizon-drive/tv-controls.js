@@ -1,5 +1,6 @@
 // The same nine actions arrive from the Manager, Android remote, phone room and Wi-Fi pad.
 import { BUTTONS, createController, createInputReducer } from './input.js';
+import { BufferedCockpitRadio, macManagerAudio } from './manager-audio.js';
 
 const neutralDrive = () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false, active: false });
 let drive = neutralDrive();
@@ -115,18 +116,22 @@ window.addEventListener('blur', () => { focused = false; claimed.clear(); });
 window.addEventListener('focus', () => { focused = true; });
 
 // Use the resolved camera mode so keyboard, settings, touch and controller switches agree.
-const radio = new Audio();
-radio.preload = 'none';
-radio.loop = true;
-radio.src = new URL('./traveling-light.mp3', import.meta.url).href;
+const songUrl = new URL('./traveling-light.mp3', import.meta.url).href;
+const radio = macManagerAudio ? new BufferedCockpitRadio(songUrl, () => app.audio) : new Audio();
+if (!macManagerAudio) {
+  radio.preload = 'none';
+  radio.loop = true;
+  radio.src = songUrl;
+}
 let radioActive = false;
 let radioRequest = 0;
 let radioError = '';
 
 function syncRadio(retry = false) {
   const active = !!app && app.ctx.state.cameraMode === 'cockpit' && !app.ctx.state.paused
-    && !app.hud.photo.open && focused && !document.hidden && !app.audio.muted;
-  if (active && radio.volume !== app.audio.volume) radio.volume = app.audio.volume;
+    && !app.hud.photo.open && focused && !document.hidden && !app.audio.muted
+    && (!macManagerAudio || app.audio.started);
+  if (active && !macManagerAudio && radio.volume !== app.audio.volume) radio.volume = app.audio.volume;
   if (active === radioActive && !(active && retry && radio.paused)) return;
   radioActive = active;
   const request = ++radioRequest;
@@ -135,7 +140,7 @@ function syncRadio(retry = false) {
     radio.pause();
     return;
   }
-  if (radio.error) radio.load();
+  if (!macManagerAudio && radio.error) radio.load();
   radio.play().catch(error => {
     if (request !== radioRequest) return; // A later camera or pause event superseded this play.
     radioError = error.name === 'NotAllowedError' ? 'blocked' : 'failed';
@@ -198,6 +203,7 @@ function readPad(pad, inMenu) {
 
 function install(engine) {
   app = engine;
+  app.cockpitRadio = radio;
   app.hud.soundHint.addEventListener('click', enableSound);
   // Camera controls update the resolved camera synchronously in these handlers.
   // Play inside the original keyboard/click event when it grants media activation.

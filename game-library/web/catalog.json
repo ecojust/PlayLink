@@ -5543,13 +5543,18 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1498855,
-          "sha256": "00079e778b3536dd7bc859ffefd7f07da12991f7ecd7ed5879b25eb230adc244"
+          "bytes": 1498928,
+          "sha256": "419aef66dc52a60dceb460173d69b4f3d78e3a0c21eaafbb5611f93d9d3c2eca"
         },
         {
           "path": "web/horizon-drive/input.js",
           "bytes": 13578,
           "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+        },
+        {
+          "path": "web/horizon-drive/manager-audio.js",
+          "bytes": 2097,
+          "sha256": "eea1617d4eeb1e7ef389330172ead31f6733e6bfedc20f809171cf196260e213"
         },
         {
           "path": "web/horizon-drive/thumb.png",
@@ -5563,8 +5568,8 @@
         },
         {
           "path": "web/horizon-drive/tv-controls.js",
-          "bytes": 11508,
-          "sha256": "bb2fcffccd610a5656811821e0d437970447deb53f5b82d4e0bc8d1ee14d81ee"
+          "bytes": 11827,
+          "sha256": "ae3aede5bedc6f68f405790342c9852209e238f50a3f4b1b93d17a13148b63c8"
         },
         {
           "path": "web/horizon-drive/tv.html",
