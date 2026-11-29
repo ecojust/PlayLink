@@ -35,6 +35,12 @@
 
 ## 验证记录
 
+### macOS 手柄、声音与开场画面 · Manager 0.10.5
+
+在 Apple Silicon Mac 的同一 Manager 0.10.5 进程中，连续三局通过实际 TCP 服务重连同一个模拟 pureTV Wi-Fi 手柄。每局都能用油门驾驶，按 Y 切换到车内后，CoreAudio 系统录音与随包的《Traveling Light》匹配。第二局进入全屏后继续播放，连续快速按两次 Y 会切换两个镜头。每次返回游戏库，系统录音均恢复静音。该轮使用协议模拟手柄，未连接实体手机或手柄。[0.10.4 同一流程的故障记录](https://github.com/ecojust/pureTV/tree/50f148e3d91c3609543cebda0b0b3d4bb3c71178/qa-results) · [0.10.5 正式安装包的录音与输入记录](https://github.com/ecojust/pureTV/tree/d781f2e216197605d4770c3bd8730cc62faf5aea/qa-results)
+
+另用同一正式安装包和 macOS 原生鼠标连续进入并返回四次，覆盖已有全屏、游戏内主动全屏和系统全屏操作。465 张窗口采样中，每次都从深色加载画面切换到赛道。手动进入和退出全屏后，子页面恢复可见并继续出帧。Mac 测试机的无截图录音轮次从点击到赛道首帧约为 24 至 43 秒。候选版另有一轮高频截图测试在第三次进入时加载超时，未确定原因；正式 DMG 的上述两组均完成。[四次进入的窗口与帧记录](https://github.com/ecojust/pureTV/blob/5361774cfa9b8d5b4d015c893a72a1bf86c7ae8d/qa-results/result.json) · [第四次启动的画面序列](https://github.com/ecojust/pureTV/blob/5361774cfa9b8d5b4d015c893a72a1bf86c7ae8d/qa-results/windowed-return-milestones.jpg) · [候选压力测试记录](https://github.com/ecojust/pureTV/blob/e03fcff42cc2273874576549c0ff1cd21144007e/qa-results/result.json)
+
 ### macOS 驾驶音效和车内配乐 · Manager 0.10.3
 
 在 macOS 15（Apple Silicon）上分别用键盘和 Wi-Fi 手柄协议操作 Manager。键盘按 4、手柄按 Y 进入车内后加速。两条路径的 CoreAudio 系统输出录音各有七个连续的一秒片段与原曲匹配，同时测到独立的引擎输出。手柄场景全程没有点击游戏或按键盘。两次独立运行均通过，并核对了游戏窗口实际加载的引擎脚本和曲目哈希。测试使用虚拟音频输出设备。[系统录音和比对结果](https://github.com/ecojust/pureTV/actions/runs/46231661029/job/141249158017) · [重复测试](https://github.com/ecojust/pureTV/actions/runs/46231640586/job/141249099363)
