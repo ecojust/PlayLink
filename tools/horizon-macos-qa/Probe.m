@@ -34,11 +34,15 @@ static NSString *folder(void) { return NSProcessInfo.processInfo.environment[@"P
     [NSTimer scheduledTimerWithTimeInterval:0.2 repeats:YES block:^(NSTimer *timer){
         NSString *cmd = [folder() stringByAppendingPathComponent:@"key"];
         if (![[NSFileManager defaultManager] fileExistsAtPath:cmd]) return;
+        NSString *command = [NSString stringWithContentsOfFile:cmd encoding:NSUTF8StringEncoding error:nil];
+        NSString *character = [command hasPrefix:@"W"] ? @"w" : @"4";
+        NSArray *events = [command isEqual:@"Wdown"] ? @[@(NSEventTypeKeyDown)] :
+                          [command isEqual:@"Wup"] ? @[@(NSEventTypeKeyUp)] : @[@(NSEventTypeKeyDown),@(NSEventTypeKeyUp)];
         [[NSFileManager defaultManager] removeItemAtPath:cmd error:nil];
         NSWindow *w = view.window;
         [NSApp activateIgnoringOtherApps:YES]; [w makeKeyAndOrderFront:nil];
-        for (NSNumber *type in @[@(NSEventTypeKeyDown),@(NSEventTypeKeyUp)]) {
-            NSEvent *e=[NSEvent keyEventWithType:type.unsignedIntegerValue location:NSZeroPoint modifierFlags:0 timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:w.windowNumber context:nil characters:@"4" charactersIgnoringModifiers:@"4" isARepeat:NO keyCode:21];
+        for (NSNumber *type in events) {
+            NSEvent *e=[NSEvent keyEventWithType:type.unsignedIntegerValue location:NSZeroPoint modifierFlags:0 timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:w.windowNumber context:nil characters:character charactersIgnoringModifiers:character isARepeat:NO keyCode:[character isEqual:@"w"]?13:21];
             [NSApp sendEvent:e];
         }
     }];

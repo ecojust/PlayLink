@@ -72,6 +72,10 @@ try:
         time.sleep(1)
         if states().get('horizon',{}).get('camera')=='cockpit':break
     assert states()['horizon']['camera']=='cockpit',states()
+    if mode=='keyboard':
+        (wd/'key').write_text('Wdown')
+    else:
+        msg('button',key='UP',pressed=True,action='down',duration_ms=0)
     for _ in range(35):
         time.sleep(1)
         snap=states().get('horizon',{})
