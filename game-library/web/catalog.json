@@ -5579,6 +5579,1690 @@
       ]
     },
     {
+      "id": "maad-maxxing",
+      "zh": "荒漠狂飙",
+      "en": "MAAD MAXXING",
+      "category": "racing",
+      "upstream": "https://maad-maxxing.vercel.app/",
+      "playUrl": "https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/maad-maxxing/NOTICE.md",
+          "bytes": 2802,
+          "sha256": "db3c49a474d3cfaa0f7b75eb58e1739675912afcc09cd0328df316ef363d06dc"
+        },
+        {
+          "path": "web/maad-maxxing/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/maad-maxxing/android-entry.html",
+          "bytes": 3336,
+          "sha256": "e3ae20becf4aab4fb8ff384aecda6d23562f284f0925998d0debb812d184e1a4"
+        },
+        {
+          "path": "web/maad-maxxing/apple-touch-icon.png",
+          "bytes": 41397,
+          "sha256": "62b1cce47efa21cee7b51a29e3157b717b57a62f4488ed03bbecfa3d824d9a8a"
+        },
+        {
+          "path": "web/maad-maxxing/assets/CSMShadowNode-B0clKUmU.js",
+          "bytes": 6914,
+          "sha256": "13d6cf6e25984e74831491474ed12c6efddc96faf487b7790a45aa30bd0ea949"
+        },
+        {
+          "path": "web/maad-maxxing/assets/OrbitControls-xjfztFQR.js",
+          "bytes": 20084,
+          "sha256": "5d61837de7cddfe7ad9ac787ad17d6478fd7e6da6dd9cb882f0bb3a98472d3f7"
+        },
+        {
+          "path": "web/maad-maxxing/assets/audio-DdDqjQKy.js",
+          "bytes": 53037,
+          "sha256": "229a86b5f91c394708195ce0849125a9e2980e1d494b621c6397298583466683"
+        },
+        {
+          "path": "web/maad-maxxing/assets/bake.worker-D7pZFoB1.js",
+          "bytes": 4308,
+          "sha256": "811f41df47554cca7515505bd25c8bdebc85089009e9d9c374ccb78eaf46fb72"
+        },
+        {
+          "path": "web/maad-maxxing/assets/camera-COXT-kVA.js",
+          "bytes": 105403,
+          "sha256": "dd2de9c23c28e9b96b4d6a3733eca96f3e2adbe66ee3e1135dbcc5b4544ff373"
+        },
+        {
+          "path": "web/maad-maxxing/assets/chase-DK_pnU3v.js",
+          "bytes": 13685,
+          "sha256": "d07dbd6bff199a7ea62ae9f97211169160ae6fc773f696cd20a416a5b611deb2"
+        },
+        {
+          "path": "web/maad-maxxing/assets/fx-DXKixpx0.js",
+          "bytes": 152729,
+          "sha256": "95240afd7714c123b3728a8914e1e1e591ca81221a6f6e3743f1feefa85e7c6e"
+        },
+        {
+          "path": "web/maad-maxxing/assets/game-B3OLvnbT.js",
+          "bytes": 25851,
+          "sha256": "0aef81fe746ae7e8c3daf0b78002082e1ca11aa0da535976b42c2c68146fc2ec"
+        },
+        {
+          "path": "web/maad-maxxing/assets/harness-DltyTZm2.js",
+          "bytes": 13746,
+          "sha256": "6eedb18c5ce38d4baab4f723cbf107b9a6b92b57c5f6b95a48eb5b6851ea1f8e"
+        },
+        {
+          "path": "web/maad-maxxing/assets/index-BxE7969Q.js",
+          "bytes": 876366,
+          "sha256": "048ed22621b2e5df6ea144f139948ad9ae846cdb5f059f37d7dbb4b245971c99"
+        },
+        {
+          "path": "web/maad-maxxing/assets/post-CSLc1EEr.js",
+          "bytes": 56753,
+          "sha256": "eda188273a7a12af6919a4b3975d0a0cfeeb58f333f4d4e8f980585fec976e8a"
+        },
+        {
+          "path": "web/maad-maxxing/assets/sim-UCYwtnKP.js",
+          "bytes": 114724,
+          "sha256": "a02e1ff0bbf866aaaf1b735e7335ad2dc28eefa1f7bcdd3c9317d9331eb3da48"
+        },
+        {
+          "path": "web/maad-maxxing/assets/sky-DLlOnU1K.js",
+          "bytes": 62865,
+          "sha256": "6233b75b54c3b3a858ccb61cbcd31f065c327123e278a7ab5600106163616202"
+        },
+        {
+          "path": "web/maad-maxxing/assets/terrain-CqSBqI2e.js",
+          "bytes": 145325,
+          "sha256": "dd9fae2e8129ec07b4c49c399aaaed9586c12d204b91bb690ae8604b6608f38f"
+        },
+        {
+          "path": "web/maad-maxxing/assets/three.core-BpIcZScr.js",
+          "bytes": 383081,
+          "sha256": "26d04ebfe0e3bfdb17c7f575512ea61dc72cbb1f99f7f48157e4ee038730f2f4"
+        },
+        {
+          "path": "web/maad-maxxing/assets/ui-D941p2do.js",
+          "bytes": 51909,
+          "sha256": "8d11f84adbbcc3483fdbdf7b01722d5a9fc0a55d7f0e2b516b6df82b72be5353"
+        },
+        {
+          "path": "web/maad-maxxing/assets/vehicles-CCMpVIum.js",
+          "bytes": 284984,
+          "sha256": "3e41614810fb23feba9fd8e8e34ec0a53177e4b4ab11a19b40226c8cce3b8848"
+        },
+        {
+          "path": "web/maad-maxxing/audio/air_suck.mp3",
+          "bytes": 12843,
+          "sha256": "8f4a3b0e4bdb5adb18d714778ed2145daea06e36c6d7e339c1e7461a2cc8b4a1"
+        },
+        {
+          "path": "web/maad-maxxing/audio/blade_steel.mp3",
+          "bytes": 45757,
+          "sha256": "fceb8a15e2cd2c9cecfcc98f139a4929ee257fdd11b5dbaafad66eef9231dd6a"
+        },
+        {
+          "path": "web/maad-maxxing/audio/boost.mp3",
+          "bytes": 39174,
+          "sha256": "4da7e56b99b6d18f21a1acb3026d03b09e609cadac770ddfea3e272f3e869662"
+        },
+        {
+          "path": "web/maad-maxxing/audio/boulder_crack.mp3",
+          "bytes": 38443,
+          "sha256": "647a012b2d03211a3a74433d363a304a9e309cf47485ada75feb1486c03a76f9"
+        },
+        {
+          "path": "web/maad-maxxing/audio/boulder_fall.mp3",
+          "bytes": 33323,
+          "sha256": "56e9b490d7b9d6923e544029a33a418add1e7012c520ce157d88025e93fe8236"
+        },
+        {
+          "path": "web/maad-maxxing/audio/cable_sing.mp3",
+          "bytes": 45757,
+          "sha256": "c1326c8cc1116516d8713da8a0b9e317834fb3787d428ec4480663534d6dabc9"
+        },
+        {
+          "path": "web/maad-maxxing/audio/cable_snap.mp3",
+          "bytes": 21620,
+          "sha256": "09a87ea3cbb5aad669dd77bd90bdaa95ffd22e10f639f3b105e660df46152c44"
+        },
+        {
+          "path": "web/maad-maxxing/audio/chain_drag.mp3",
+          "bytes": 45757,
+          "sha256": "5e8486f7442b5b63527ab3d2925b7498fb42a2864a7f1857d632a43d3a58c72b"
+        },
+        {
+          "path": "web/maad-maxxing/audio/chain_haul.mp3",
+          "bytes": 20157,
+          "sha256": "590dea539d0e6aa5181069c68565e4f37d7e1e1f4e9e83d2ecf58fbf51cb18f7"
+        },
+        {
+          "path": "web/maad-maxxing/audio/chain_idle.mp3",
+          "bytes": 31860,
+          "sha256": "1d6a9b0138d34f212326b4456d1e949a91834f63fb8aa29f22ab1893c9d61207"
+        },
+        {
+          "path": "web/maad-maxxing/audio/chain_lash.mp3",
+          "bytes": 11380,
+          "sha256": "2e00a04b2bfbabb24a69e27f9b436b1482a6614daf615046309bcbed682c5ca9"
+        },
+        {
+          "path": "web/maad-maxxing/audio/chain_sweep.mp3",
+          "bytes": 21620,
+          "sha256": "54a4d5edeab9150364e029779108ac5bfac181f1dd9acb8f1bad1dd65258f58f"
+        },
+        {
+          "path": "web/maad-maxxing/audio/chain_swing.mp3",
+          "bytes": 19792,
+          "sha256": "ad081d56cc1fb2e8c3a4fbdff0fe88eaa5fb24556acb556ad92e4d54cf8bf6ca"
+        },
+        {
+          "path": "web/maad-maxxing/audio/chain_whirr.mp3",
+          "bytes": 31860,
+          "sha256": "17d9c3c5a1c43964e4fabbfefe2b344df84c504445c0685651f0d0643c64ff71"
+        },
+        {
+          "path": "web/maad-maxxing/audio/clang_plate.mp3",
+          "bytes": 49780,
+          "sha256": "bac4da9917668aa7a82d8768cd9124a3555daa77ee1b9716438d2d1074754d10"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crack.mp3",
+          "bytes": 21620,
+          "sha256": "a31313cc1199bedc469776e5cb9a3c5af3107561a8c6880ddc161af6f5f677dd"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crawler_horn.mp3",
+          "bytes": 42832,
+          "sha256": "c245339c82a9a661c8124ccceacf8bf1cf1eaac9e7132d0b658fc86abca47802"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crew_cry_1.mp3",
+          "bytes": 21620,
+          "sha256": "dcbf7394f1765bb61224e2c30898e04f64d5664aaa84fb619da851f42d9e981c"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crew_cry_2.mp3",
+          "bytes": 35517,
+          "sha256": "b997fc3b29b9f980764c3bc37dacee9d55f5a20cf184cf9b152aca65e4aeee16"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crew_cry_3.mp3",
+          "bytes": 15769,
+          "sha256": "18931af363733a4f1b614e752ba3494b658cde66aee8abb03985b04f8af3b95a"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crew_cry_4.mp3",
+          "bytes": 21254,
+          "sha256": "e5d0395ec2a9130b1dfe546107546b7c2ac5d829ba0744e7d124a7543017c12e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crunch.mp3",
+          "bytes": 17232,
+          "sha256": "1bca303dc2919dc50ef86047b42a9cb4476fc6f51d8b94852617f53353a3b870"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crust_boom.mp3",
+          "bytes": 49780,
+          "sha256": "d8e63de09a84107404fa7aad5c77a17919436ab99f8718c84adffc5eafcd941c"
+        },
+        {
+          "path": "web/maad-maxxing/audio/crust_crack.mp3",
+          "bytes": 25643,
+          "sha256": "025c8b35364b2f82def2d7c71e125f94b18f58435a0714d6e7f478385ec080bc"
+        },
+        {
+          "path": "web/maad-maxxing/audio/debris.mp3",
+          "bytes": 35152,
+          "sha256": "97074f094c485bcd939c3cfec026ea19779d8a0a6df6c4e49a0a8fc6d440f4dc"
+        },
+        {
+          "path": "web/maad-maxxing/audio/duel_ram.mp3",
+          "bytes": 14306,
+          "sha256": "0ed1150596105be52180df21b40fe9c9dfcf8dac5c94cda5589ad395dd2285f0"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_duellist.mp3",
+          "bytes": 45757,
+          "sha256": "2a2a6f240a58ccb0ef7889924f3c78a9829502aeb5a6f96bf0b1eade0c580576"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_harpoon.mp3",
+          "bytes": 45757,
+          "sha256": "8ac1a2e49a6457ab31c5514a76e648a30e9d977452e6e0893fcd43fd77636b02"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_hero_high.mp3",
+          "bytes": 45757,
+          "sha256": "e4ae3ad2fecfcd1492b4df1daa1c25e8e67764c737dfd9396a4ace266b5faf39"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_hero_low.mp3",
+          "bytes": 45757,
+          "sha256": "a5bb41f0981fc5e1878d730f090d35c165aab6e111ffe22129620b5103101de4"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_hero_mid.mp3",
+          "bytes": 45757,
+          "sha256": "4c56aed3f3253d634a0ad12c053fdb48999d60b5a4eeb201123edab115b897fb"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_plough.mp3",
+          "bytes": 45757,
+          "sha256": "d97e8ef069d03ba7ab152fca7a99985c7012ad186d71ab9f2d3627503b6c0401"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_raider_buggy.mp3",
+          "bytes": 45757,
+          "sha256": "5ea60c52f662de90ec3899c1a87efdc7d4b3fe0a1be239d3387f6a7189e30496"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_raider_hauler.mp3",
+          "bytes": 45757,
+          "sha256": "3691c86094ea84d9612730b60d568484b711cc7405db30743eda1068209895b2"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_raider_spiker.mp3",
+          "bytes": 45757,
+          "sha256": "72c85815394aa23d54364fb79bcc53a01762437a7961acbc44232d0e8a65a968"
+        },
+        {
+          "path": "web/maad-maxxing/audio/eng_raider_trike.mp3",
+          "bytes": 45757,
+          "sha256": "61909f69ac3b52ba57301071e6f68bd28781159a07f4c0c0b506ec7b5974ad08"
+        },
+        {
+          "path": "web/maad-maxxing/audio/explosion.mp3",
+          "bytes": 57094,
+          "sha256": "20eca9f0de61b1d0098dcbf7fd91a2507432ffaa0cf904f6280e2e09aa22a622"
+        },
+        {
+          "path": "web/maad-maxxing/audio/fire_roar.mp3",
+          "bytes": 45757,
+          "sha256": "3d652aa6b8583a44e04e66bd500e0d0bb3d73eb3e6140d9c5797c720e2193d96"
+        },
+        {
+          "path": "web/maad-maxxing/audio/fire_rush.mp3",
+          "bytes": 41369,
+          "sha256": "a04ed6d72fe43c662483d6238ecb44887b8cfc1b532b0eeb296cbec29ae14d8e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/flare_hiss.mp3",
+          "bytes": 45757,
+          "sha256": "d1c8e5d0cb50f2ba1de33d017f5c2d1d176fdc14b0227423f5d60716157524c8"
+        },
+        {
+          "path": "web/maad-maxxing/audio/flare_volley.mp3",
+          "bytes": 37712,
+          "sha256": "eb67384ac974e1e35f11637227c1e81419397646792b4587d06b0c24b2a2d13f"
+        },
+        {
+          "path": "web/maad-maxxing/audio/fodder_die.mp3",
+          "bytes": 19792,
+          "sha256": "d1852280a904b90ae2861148f0411252a0ba73bdad85dc26cf2c0348d9d43431"
+        },
+        {
+          "path": "web/maad-maxxing/audio/fodder_tell.mp3",
+          "bytes": 11014,
+          "sha256": "96698e6aa85a9940034ada1c4b40803ff75f7fbbbdd5f5bb72a175c6688e0c5f"
+        },
+        {
+          "path": "web/maad-maxxing/audio/great_roar.mp3",
+          "bytes": 73917,
+          "sha256": "7cf2ec5a0851126b6d9288ee9a9314b8f21af20d4597875d88fc5f280ec247c6"
+        },
+        {
+          "path": "web/maad-maxxing/audio/grind.mp3",
+          "bytes": 45757,
+          "sha256": "8e3885d588c20a6569d27c05085c7c2bc60e11739270fe1a97cabd24fbbc54f8"
+        },
+        {
+          "path": "web/maad-maxxing/audio/gun_turn.mp3",
+          "bytes": 17597,
+          "sha256": "03806f953bc64fdc9fb6b3365fec741f0c9f00749c368af30e27a85007617686"
+        },
+        {
+          "path": "web/maad-maxxing/audio/hammering.mp3",
+          "bytes": 40637,
+          "sha256": "697425023033d8bd4d03fa3802d92b5079f6f2234b7bd530a32d26693080b4bd"
+        },
+        {
+          "path": "web/maad-maxxing/audio/harpoon_shot.mp3",
+          "bytes": 23449,
+          "sha256": "905e95143d7742b60e2345b3a25104243add02c1601e2f254d3c0286e7ec775e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/harpoon_strike.mp3",
+          "bytes": 17597,
+          "sha256": "fef8ece68560ce52f53de893c5d4bc68eec812a5266b4f8df5567ef1159df327"
+        },
+        {
+          "path": "web/maad-maxxing/audio/hauler_slam.mp3",
+          "bytes": 28203,
+          "sha256": "c6a13c08068cda9d515d4f7b1dc4214f3a5580c447dac60cfa366db191fe09aa"
+        },
+        {
+          "path": "web/maad-maxxing/audio/hit_big.mp3",
+          "bytes": 50877,
+          "sha256": "13c276012a228e056034bdb9ac38cd898d48256f7dd8efe666d942a5e1398a51"
+        },
+        {
+          "path": "web/maad-maxxing/audio/hit_stamp.mp3",
+          "bytes": 22352,
+          "sha256": "c401a66de1d1e570d59f6279919305aeebf46063e98f2a6fc0073cf36202241c"
+        },
+        {
+          "path": "web/maad-maxxing/audio/horde_bed.mp3",
+          "bytes": 73917,
+          "sha256": "3090708e0f00039cffb5e3515e6a2db7ee0e465cd3c76cc09f37d5b3bf56efbd"
+        },
+        {
+          "path": "web/maad-maxxing/audio/horn_call.mp3",
+          "bytes": 49780,
+          "sha256": "a8bdc274530d344d398d3767f284a6c78049dd5308d31afe4e054cca6d4b0478"
+        },
+        {
+          "path": "web/maad-maxxing/audio/horn_far.mp3",
+          "bytes": 38077,
+          "sha256": "e4caffe40493798af837ce5ff474cf4c015c608d242944e2dcb50450bdfd8540"
+        },
+        {
+          "path": "web/maad-maxxing/audio/horn_stab.mp3",
+          "bytes": 24912,
+          "sha256": "70278454258a6f6d631d1ff1464d676acb3ab9128a5fa329d256e4e09d89427b"
+        },
+        {
+          "path": "web/maad-maxxing/audio/hull_groan.mp3",
+          "bytes": 73917,
+          "sha256": "c8709112e178704678ced3bb5c77df05349218b5b7ce94a1e2652cd2f0b0aba4"
+        },
+        {
+          "path": "web/maad-maxxing/audio/lamp_arc.mp3",
+          "bytes": 31860,
+          "sha256": "b40aa19ef2e17d11450fb1b6741a26523b983a8c99ab3691e332e569d94d8f93"
+        },
+        {
+          "path": "web/maad-maxxing/audio/lamp_swing.mp3",
+          "bytes": 21620,
+          "sha256": "ff007b2be51e27277a229bfa49bae2b4fc927adcef50d1f1c2669d02ffbb6f6f"
+        },
+        {
+          "path": "web/maad-maxxing/audio/lance_strike.mp3",
+          "bytes": 21620,
+          "sha256": "6c51c156d73b25103d5ca1f43571fbe13350745316558e5abe34e36d14a7a2e6"
+        },
+        {
+          "path": "web/maad-maxxing/audio/lance_swing.mp3",
+          "bytes": 9552,
+          "sha256": "d83dda8ffbf2addeee7c644c41526cf6f50fbe1e5c2d456dd8e142c06be06c37"
+        },
+        {
+          "path": "web/maad-maxxing/audio/landing.mp3",
+          "bytes": 35517,
+          "sha256": "b5a59f4cc20c29ef36992bdf4df67505ae7a357ba4f625934b5279dbc4a6010d"
+        },
+        {
+          "path": "web/maad-maxxing/audio/manifest.json",
+          "bytes": 25878,
+          "sha256": "8baccb8a8c2f50093bba2e5a6457b91f8946e016c5f2ead97c5f7dc4d7e764e0"
+        },
+        {
+          "path": "web/maad-maxxing/audio/metal_hit_1.mp3",
+          "bytes": 12112,
+          "sha256": "66b284386894ae0c43375fdb661b85b4a1d48e46f531010e7cec38ebef141fe3"
+        },
+        {
+          "path": "web/maad-maxxing/audio/metal_hit_2.mp3",
+          "bytes": 16866,
+          "sha256": "8b20ca7fa656fa58a6f4e69d95e79a2b5b3b76d8b48f179b5bd439ae8567d1f2"
+        },
+        {
+          "path": "web/maad-maxxing/audio/metal_hit_3.mp3",
+          "bytes": 14306,
+          "sha256": "626917711c2dd5144ac4643819ab54773371e0afa2ef25b7ddaed21f6402223a"
+        },
+        {
+          "path": "web/maad-maxxing/audio/metal_tick.mp3",
+          "bytes": 59654,
+          "sha256": "8351950d00f2cdc8dda2beadb1c703ebf39d63b59a723d249aaa00af3299ff47"
+        },
+        {
+          "path": "web/maad-maxxing/audio/pale_drum.mp3",
+          "bytes": 20523,
+          "sha256": "7750874a12bb42cb959f04320b62145a6905ad0f0247cdd85216982ad03ea078"
+        },
+        {
+          "path": "web/maad-maxxing/audio/pale_horn.mp3",
+          "bytes": 37346,
+          "sha256": "8ddf28fe0e482feca0aa7466de1c2b3e53012ce0c90119554190c86a33d671d3"
+        },
+        {
+          "path": "web/maad-maxxing/audio/passby.mp3",
+          "bytes": 29300,
+          "sha256": "05b57a5850269c096710ea4bfadca8602c97a7ca89ddf2117e3a0148c7b51cd6"
+        },
+        {
+          "path": "web/maad-maxxing/audio/passby_truck.mp3",
+          "bytes": 24912,
+          "sha256": "b87a0dfee9610107c40bac657be495fd8a157b542850239ca0301f6049db216e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/passby_v8.mp3",
+          "bytes": 34054,
+          "sha256": "ea7efceefd7f7fe4baf9683a0083e43ee2315e833020f89850b6b61d21556dfa"
+        },
+        {
+          "path": "web/maad-maxxing/audio/plate_burst.mp3",
+          "bytes": 48683,
+          "sha256": "989d7ee46150e2ce3ebaf27a3a7b39d70b449a27171927a45b0f76db8c609f60"
+        },
+        {
+          "path": "web/maad-maxxing/audio/plate_fall.mp3",
+          "bytes": 24546,
+          "sha256": "86bf837ba08ee36da30ba4d7f8e7f5d80196b49a9b1037b3472a19d5a377fea9"
+        },
+        {
+          "path": "web/maad-maxxing/audio/plate_tear.mp3",
+          "bytes": 42100,
+          "sha256": "d42cea83e969b3d213edeba472967d6f8102389b63676e533ec3136a2eb16ced"
+        },
+        {
+          "path": "web/maad-maxxing/audio/plough_blade.mp3",
+          "bytes": 45757,
+          "sha256": "8eb7d0924b3950eae64f6ff84e788f29bbe85ab7beda2581e64f37fae658d0ba"
+        },
+        {
+          "path": "web/maad-maxxing/audio/pot_burst.mp3",
+          "bytes": 35517,
+          "sha256": "28d0209d4f40075efedcea29e5740b0f81f3a09b73ed8c463b545aaa85b36b82"
+        },
+        {
+          "path": "web/maad-maxxing/audio/pot_whoosh.mp3",
+          "bytes": 20523,
+          "sha256": "8c537d6fe9db9449cde0f086f5c95ca777759875bc389ca277bdb08b50d67c41"
+        },
+        {
+          "path": "web/maad-maxxing/audio/prop_ring.mp3",
+          "bytes": 42832,
+          "sha256": "5fa3ef7b70624e499ec34c4726294570ffe600c78d4fccc1a4d403cc5170c2cd"
+        },
+        {
+          "path": "web/maad-maxxing/audio/ram_1.mp3",
+          "bytes": 16866,
+          "sha256": "a51c58785ff62e31d44f1b5eb301bace69e53d93b6f6be22d2d6ed1d726f0085"
+        },
+        {
+          "path": "web/maad-maxxing/audio/ram_2.mp3",
+          "bytes": 28934,
+          "sha256": "5b573901c2ca4ce96ba597c3d25987e5f0f8c607ef3bdff367683a5207f8014c"
+        },
+        {
+          "path": "web/maad-maxxing/audio/ramp_swell.mp3",
+          "bytes": 13574,
+          "sha256": "b8bf5a910b41e214279da0f90d61b5e99c7af6f52ae85cf0335bcb9b2716e468"
+        },
+        {
+          "path": "web/maad-maxxing/audio/ramp_whoosh.mp3",
+          "bytes": 15769,
+          "sha256": "7c00a93f5df3861d4b62d75a012275e0dfaf0ce9792f2bad05622adb1e1479b4"
+        },
+        {
+          "path": "web/maad-maxxing/audio/rib_flick.mp3",
+          "bytes": 5163,
+          "sha256": "77b97696f72b0900dda18ea5a10be01a4effde039de847aec4e4ece6ff928147"
+        },
+        {
+          "path": "web/maad-maxxing/audio/rib_twang.mp3",
+          "bytes": 21620,
+          "sha256": "c81b0256687dc1f203f694e392d8437e90c3c1982f549eb2d5543b9a5c43bada"
+        },
+        {
+          "path": "web/maad-maxxing/audio/rider_whoop.mp3",
+          "bytes": 28934,
+          "sha256": "708314d5747ab4bcda3026c4ebbc783b6b6086096a319868946ba133ea071b6f"
+        },
+        {
+          "path": "web/maad-maxxing/audio/row_pass.mp3",
+          "bytes": 23449,
+          "sha256": "a00f3b201267735b88fc050165f850d372585e23239c56656514665ac269b536"
+        },
+        {
+          "path": "web/maad-maxxing/audio/salt_roar.mp3",
+          "bytes": 59654,
+          "sha256": "d43da356ad8016fe681d2045b0143bc77ae0b888d292be5f52432d38c4ba0183"
+        },
+        {
+          "path": "web/maad-maxxing/audio/sand_hiss.mp3",
+          "bytes": 59654,
+          "sha256": "9607efa150a98f85fe995886f2b84b15bedbc290d9b92d8fb46a3eb0f5252c5e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-122.beats.json",
+          "bytes": 7647,
+          "sha256": "3edda349f980f588d1c3df5983df72efa29af80fa2c28d01b0a1ec00e68089aa"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-122.mp3",
+          "bytes": 2929728,
+          "sha256": "c97bf2dfc2b3ff763c10d33956aeba2a34f571d44db215f5f59ccda980a637b4"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-152.beats.json",
+          "bytes": 9734,
+          "sha256": "88e9ccbd381b1356d4807807e426e8861f12db2e8740f8b74cdf3d60aaedbd53"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-152.mp3",
+          "bytes": 3649453,
+          "sha256": "8bd018b698533b4b4650328d2288c7832373551e7624b71f8a2bc4e8d00252b2"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-62.beats.json",
+          "bytes": 3872,
+          "sha256": "a02193ae109c9c7f564430cca72fe188a0c251367648faaa841a36e64fc8ad02"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-62.mp3",
+          "bytes": 1489649,
+          "sha256": "556898780f1b4dfdf57f6b0e24ae4a8551f8803783b3fdac489dac5c05a36086"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-92.beats.json",
+          "bytes": 5552,
+          "sha256": "e88fe6ac62b99d2e88c5388589dc25a37d54f318dba6cf296753c0a2a4950a44"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score-92.mp3",
+          "bytes": 2209375,
+          "sha256": "31769f809fd21ec7b15a081dfdf3ce79226d4d8eb0b19904f29a16c930d9297d"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score.beats.json",
+          "bytes": 2221,
+          "sha256": "954bf4f81bfb432be61d5616a89699d8c5d3543f5bc61c22999e117a38b712cb"
+        },
+        {
+          "path": "web/maad-maxxing/audio/score.mp3",
+          "bytes": 769296,
+          "sha256": "31331ca5d3b25c13f794c8ee6e7ee8c06880ea1f57fe7773ded389d17f84f067"
+        },
+        {
+          "path": "web/maad-maxxing/audio/scrape_1.mp3",
+          "bytes": 16500,
+          "sha256": "d467cbaab15f2b31365e57cda41a9b522c7b1f34ec91b629c5beca3e3ea6bb24"
+        },
+        {
+          "path": "web/maad-maxxing/audio/shove_thump.mp3",
+          "bytes": 11380,
+          "sha256": "94d1174e810cbb10ff55e7f74a0704184ab6c82d6fe6278a146f996908af8a5a"
+        },
+        {
+          "path": "web/maad-maxxing/audio/shriek.mp3",
+          "bytes": 21620,
+          "sha256": "44d73a6c8a2a9623c228ddd2290f682be660c9e01746a5b9ab4e941367a88932"
+        },
+        {
+          "path": "web/maad-maxxing/audio/slam.mp3",
+          "bytes": 12843,
+          "sha256": "8afd438c166458b9cd210cc0029ccf144d619ebd541f1f9fbe31b0af3eb6c727"
+        },
+        {
+          "path": "web/maad-maxxing/audio/stern_fall.mp3",
+          "bytes": 70626,
+          "sha256": "a4d147eb1ca58f1075bc2311be3cded98b656029d1a2b763a104168aae3a33ed"
+        },
+        {
+          "path": "web/maad-maxxing/audio/sub_boom.mp3",
+          "bytes": 70992,
+          "sha256": "73106f6e5c3ed27a6d0b6198b16b6725f9c9e6b17fc9e1e3820001ca6ce86af4"
+        },
+        {
+          "path": "web/maad-maxxing/audio/sub_drop.mp3",
+          "bytes": 21620,
+          "sha256": "9c2ca579a7526b93a169eb9c99a049de0c06035941be2b8dca68a4853f0271b2"
+        },
+        {
+          "path": "web/maad-maxxing/audio/thunder_crack.mp3",
+          "bytes": 47586,
+          "sha256": "4da4fd6aa74e59b592a3799575e8106c90a4fceda3249fdd836500bd85129de6"
+        },
+        {
+          "path": "web/maad-maxxing/audio/thunder_crack_2.mp3",
+          "bytes": 31129,
+          "sha256": "dcb4f562d880cae9e09951e998b29345eb8de7e79740a6f918e0dcb4a664b87b"
+        },
+        {
+          "path": "web/maad-maxxing/audio/thunder_far.mp3",
+          "bytes": 65506,
+          "sha256": "3ed1b1c5d2764a713af2eef8748de36cd607ea067d1b81f75619b1c79884a9fd"
+        },
+        {
+          "path": "web/maad-maxxing/audio/thunder_roll.mp3",
+          "bytes": 66603,
+          "sha256": "81f2d4d2c9e4948dfe24396c9ea0bb99d11f946c04c319339c9a551826936925"
+        },
+        {
+          "path": "web/maad-maxxing/audio/thunder_tear.mp3",
+          "bytes": 51609,
+          "sha256": "61bdaa53d5a05c061b65a4dbee946c79056d9321fddf13c3517c90d8ac50379e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/title_tear.mp3",
+          "bytes": 25643,
+          "sha256": "583a9d26bc74c4a11e8796754da188416c84027690e3d9c4e4390e10f335c90a"
+        },
+        {
+          "path": "web/maad-maxxing/audio/tyre_sand.mp3",
+          "bytes": 59654,
+          "sha256": "0a6be61e8d9f124048c225bb7caa6168caf509e520bc906891955d604d0dcf04"
+        },
+        {
+          "path": "web/maad-maxxing/audio/unwreck.mp3",
+          "bytes": 19792,
+          "sha256": "c45c4e9ed68f80baf946fd6342148fe2d437b6ac980a2151af0208ef2df41cbb"
+        },
+        {
+          "path": "web/maad-maxxing/audio/vo_1.mp3",
+          "bytes": 20523,
+          "sha256": "0381762f07624c9885abc7bcb0e986e4ed50d447f02d53b2058cdc032f95549d"
+        },
+        {
+          "path": "web/maad-maxxing/audio/vo_2.mp3",
+          "bytes": 20523,
+          "sha256": "ae8101993fc5998fec27645b78222eec5bbd7404648474ecd0ed0ef4dfbd481e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/vo_3.mp3",
+          "bytes": 31860,
+          "sha256": "61e8066ffd9430747f2e6b7de6467ba8bb69334e71db1296d7fca3b488dc1ff4"
+        },
+        {
+          "path": "web/maad-maxxing/audio/walker_roar.mp3",
+          "bytes": 73917,
+          "sha256": "d38425cb22c31a0d0ae15e0f55120ff7cbcebee72af71fa7b94281a7bb49439b"
+        },
+        {
+          "path": "web/maad-maxxing/audio/walker_take.mp3",
+          "bytes": 32226,
+          "sha256": "aa014d5369d17317f5e984fc04af183ae63497e877033d3aa3a28cfbe9852c21"
+        },
+        {
+          "path": "web/maad-maxxing/audio/wall_burst.mp3",
+          "bytes": 42832,
+          "sha256": "3fcc54f4b4e5c2c633c8dd232bef28ca063707bb1f34035c5d94a2aaf0db5a72"
+        },
+        {
+          "path": "web/maad-maxxing/audio/warcry_1.mp3",
+          "bytes": 20523,
+          "sha256": "b794b5b0e60cde7288087a435e72536712d666e43614cede5154331f474ae99e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/warcry_2.mp3",
+          "bytes": 28569,
+          "sha256": "ff099d45398f8bb317269c87306ebbdc534a107e622643e9a807618bf2631b4e"
+        },
+        {
+          "path": "web/maad-maxxing/audio/warcry_3.mp3",
+          "bytes": 17232,
+          "sha256": "f39fd5386bbf04ce080be3f3562b4e89d9f98076651568e394c04b46ec7eb42a"
+        },
+        {
+          "path": "web/maad-maxxing/audio/wheel_fire.mp3",
+          "bytes": 27837,
+          "sha256": "31d01341a7a0e53e4f124714ea8d6e9c5d21b129eb2cce50b3ea8d88819e88d7"
+        },
+        {
+          "path": "web/maad-maxxing/audio/whoosh_1.mp3",
+          "bytes": 11746,
+          "sha256": "9f28e5eab8293c15a305dc4cd9c7eb280d37fa08856b9b8804fc6a5c3fe009bf"
+        },
+        {
+          "path": "web/maad-maxxing/audio/whoosh_2.mp3",
+          "bytes": 16134,
+          "sha256": "d426cd9711a16a73d60606999bb4a0c63de98a0ce9d9970f12536194a37e36a6"
+        },
+        {
+          "path": "web/maad-maxxing/audio/winch_whine.mp3",
+          "bytes": 31860,
+          "sha256": "0d36224a8a959253e91d31ca98121d34e14f7ac4c6cc6af8ba15c6b47d0596b8"
+        },
+        {
+          "path": "web/maad-maxxing/audio/wind_desert.mp3",
+          "bytes": 73917,
+          "sha256": "4616e5d9f3802f4ea177aa2728494cf9563a3626e0df9eaf5214b97941c8a682"
+        },
+        {
+          "path": "web/maad-maxxing/audio/wind_salt.mp3",
+          "bytes": 59654,
+          "sha256": "62467561553657034030360a315100c1506cdaac1571f6c16c9c9b14cccb5ad3"
+        },
+        {
+          "path": "web/maad-maxxing/audio/wind_storm.mp3",
+          "bytes": 73917,
+          "sha256": "a462770a36336184cdf4571521fe52a890c79b9c1105ccc24b78a656bb9fe2bb"
+        },
+        {
+          "path": "web/maad-maxxing/audio/wreck_fall.mp3",
+          "bytes": 31494,
+          "sha256": "d81f83586601b098e1dccec67ef6ffbb16385de13dcfc428fdecb97ece45390e"
+        },
+        {
+          "path": "web/maad-maxxing/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/maad-maxxing/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/maad-maxxing/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/maad-maxxing/favicon-32.png",
+          "bytes": 1656,
+          "sha256": "2198723e11d0d597658d13e156a82b635c78e27a0e9ea05f4e5ff96b94506533"
+        },
+        {
+          "path": "web/maad-maxxing/favicon.svg",
+          "bytes": 1738,
+          "sha256": "5eb1fca2c2ade2956f97c9f661d2a0e23c977c790a7c2ec97e247cdc4c89223d"
+        },
+        {
+          "path": "web/maad-maxxing/game-config.json",
+          "bytes": 472,
+          "sha256": "cd780d1fbc688c37bfe6d5a8d96de2e66d113cb86065baa577f3df82286331e7"
+        },
+        {
+          "path": "web/maad-maxxing/puretv-input.js",
+          "bytes": 25079,
+          "sha256": "d0eb5de8921687275457af0f40a7a1f84b33fbb3e8f6360e2ad11e23d6a10526"
+        },
+        {
+          "path": "web/maad-maxxing/share.jpg",
+          "bytes": 115687,
+          "sha256": "63fde2486ad41f23d84bb04ba0e3cf15dcbd55d4c44119a0c3e8c89e2aee2649"
+        },
+        {
+          "path": "web/maad-maxxing/thumb.png",
+          "bytes": 47310,
+          "sha256": "9a19f43efef72885b1a4d52e610f6753ec4f412369e6af44ad4229023b2acc5a"
+        },
+        {
+          "path": "web/maad-maxxing/tv.html",
+          "bytes": 3478,
+          "sha256": "37e3af63735219a3b633577892ae369b794d3ad165cf5125af71dd00a7f88a30"
+        }
+      ]
+    },
+    {
+      "id": "starry-nightrider",
+      "zh": "星空夜骑",
+      "en": "Starry Nightrider",
+      "category": "racing",
+      "upstream": "https://starrynightrider.com/",
+      "playUrl": "https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/starry-nightrider/NOTICE.txt",
+          "bytes": 1173,
+          "sha256": "3373c896e536038a589af8f329d9070ceb407d66bcd8483d473e7e1295e8bff4"
+        },
+        {
+          "path": "web/starry-nightrider/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/starry-nightrider/android-entry.html",
+          "bytes": 8503,
+          "sha256": "f3899f2bb27426a77748693ccdf42f8778f08e90fd286f64bc835d092248b160"
+        },
+        {
+          "path": "web/starry-nightrider/assets/cafe-D3RBdeD2.js",
+          "bytes": 36345,
+          "sha256": "077425a3bd5697771daee9f9cc6137ed7264539d6dbfdc090ba6302d6c440180"
+        },
+        {
+          "path": "web/starry-nightrider/assets/cypress-DGzi-Ym0.js",
+          "bytes": 26552,
+          "sha256": "12c72e34f3e0e891930866070ac6cff370eda44f8ad017c9b950560df2cd8bda"
+        },
+        {
+          "path": "web/starry-nightrider/assets/hails-DeolUH4Z.js",
+          "bytes": 7323,
+          "sha256": "fa0573aaf441d3ae8f9844c10429175a67f81af27067325eec4129aaeef34e2e"
+        },
+        {
+          "path": "web/starry-nightrider/assets/index-CQrjeIkV.js",
+          "bytes": 617505,
+          "sha256": "19ee98505c3ad9ea3e77042fe607fa9af6db529db1862540e65135f755eb90f0"
+        },
+        {
+          "path": "web/starry-nightrider/assets/index-DRUnmMVr.css",
+          "bytes": 35325,
+          "sha256": "a7a2ca65173b6575955e5be888fa77451c7d2f93697e6a249ca0cc62035d4c81"
+        },
+        {
+          "path": "web/starry-nightrider/assets/kit-Cxemqfuf.js",
+          "bytes": 168500,
+          "sha256": "bc576d811e39d43a826115fa6edf40fbd90c9d314e0d3d85afa8549561a52933"
+        },
+        {
+          "path": "web/starry-nightrider/assets/rhone-DTHJGiQE.js",
+          "bytes": 32326,
+          "sha256": "8792a5920df8f726cea22cfe06742cc35dd2172781a850fdffbd4a0d20a4811e"
+        },
+        {
+          "path": "web/starry-nightrider/assets/three.core-DAbgpcjl.js",
+          "bytes": 203456,
+          "sha256": "ed9571f432acecdeb2578207c916b09647d609f6f45569be41f9e829dd039872"
+        },
+        {
+          "path": "web/starry-nightrider/assets/wheat-DL0atyN8.js",
+          "bytes": 14368,
+          "sha256": "83fac6d0dbf9038ad2bd62d87b834f8983abe184283260accb9e004963692918"
+        },
+        {
+          "path": "web/starry-nightrider/assets/xr-zUFpdOti.js",
+          "bytes": 27601,
+          "sha256": "6f7850d93e96fda0e67a66c7901258992296404cc30a557d71b9b3ad1cd60e86"
+        },
+        {
+          "path": "web/starry-nightrider/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/starry-nightrider/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/starry-nightrider/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/starry-nightrider/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/starry-nightrider/controls.css",
+          "bytes": 594,
+          "sha256": "037e86678c507a872fa88518df62e34c7b64469f80693060d3348c59067aaab4"
+        },
+        {
+          "path": "web/starry-nightrider/controls.js",
+          "bytes": 4104,
+          "sha256": "09ab6a626bdfcfca2f7b1acea087556f35efb9160e6a017249bea7c7ab64b2a1"
+        },
+        {
+          "path": "web/starry-nightrider/cypress.png",
+          "bytes": 98601,
+          "sha256": "e1263df868b0a8cfbd452fde63039438c1c255e1b4137c113a83eda0314ebc3a"
+        },
+        {
+          "path": "web/starry-nightrider/fill.png",
+          "bytes": 96093,
+          "sha256": "dd60a54639f0df72ef5063563cbe2e31a17bd24ee7e8dd6cce88fbfc969b5089"
+        },
+        {
+          "path": "web/starry-nightrider/flow.png",
+          "bytes": 300814,
+          "sha256": "0587d078755cf380aa6074776ca7f13b105fa1f76090528baae9c44f17e09d9f"
+        },
+        {
+          "path": "web/starry-nightrider/game-config.json",
+          "bytes": 676,
+          "sha256": "d052a90dd600ede5192cc9fb4be1e0e43389c501ab7219983e4f4196cd63e621"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.0.mp3",
+          "bytes": 22403,
+          "sha256": "eeedbcf9ca8c564a01bef87be78b3122d44ab37fd45c37fa5c6a6cf3c615c3fb"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.1.mp3",
+          "bytes": 30554,
+          "sha256": "9a2efca498111c0db837f73dbf9b29ad2d0421d183dbb0c9c6c24ab553daf2f2"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.10.mp3",
+          "bytes": 35151,
+          "sha256": "f2c3da802a4021830d0b77efc37f1c173668bced150be66d1aa9c04199db7783"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.11.mp3",
+          "bytes": 22403,
+          "sha256": "d015f675a16de26002f240cfbf4c92f5edd4122733d086bbc6b00aef8837bfb4"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.2.mp3",
+          "bytes": 27419,
+          "sha256": "b678cef337b450a086e8364ee0943e95bca0a80551d721336d683d067ede7af1"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.3.mp3",
+          "bytes": 29300,
+          "sha256": "9d255d8b73624dd7234311eddbec13f01c25d0de06645282b5b5aa6e51544000"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.4.mp3",
+          "bytes": 19060,
+          "sha256": "ef39b3e5944d1db79742a59b04f02bc23991753ec1724c8161dcdd4b2cc927c0"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.5.mp3",
+          "bytes": 29300,
+          "sha256": "d99d2ae68254d7fffb2bd4d6d2ec1782c3768af02934af11d904ed5871e68e59"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.6.mp3",
+          "bytes": 30554,
+          "sha256": "5394e61c98fd028527e4876d3fe45a2c6a805183a22da044014d58e0f68a071b"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.7.mp3",
+          "bytes": 33270,
+          "sha256": "b6d758ebdd32921365010d010bfdc8c5fc6cfada3fc2290eee3f492c58d15004"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.8.mp3",
+          "bytes": 33897,
+          "sha256": "cc4f3b8f43cc9fa99681109c30cf72c2076c9d16c9eb789e250acb8f31d625cf"
+        },
+        {
+          "path": "web/starry-nightrider/hails/bill.9.mp3",
+          "bytes": 28673,
+          "sha256": "f4d093e4db1c5c9942e1ebcf4b23c29c0430bd89405128ae7d75d2b3e73d1566"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.0.mp3",
+          "bytes": 33897,
+          "sha256": "ab4822e64af7a248fc5cc9d3da242224e06efac46aea2b20ae4cb0ff49af1477"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.1.mp3",
+          "bytes": 22403,
+          "sha256": "e27dd0d77917271bb9d8ff96ba4198dacf2a2fa6beecdc7035dd920e41e6f5a8"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.10.mp3",
+          "bytes": 32016,
+          "sha256": "4be86a14ed15ee498acf7ae044b283d781b905471e24ba41679c2399322ae638"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.11.mp3",
+          "bytes": 31180,
+          "sha256": "ae74f3325804d3297fb036fe761551ad363c81e6b54aab965921b8f82c92ecdf"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.2.mp3",
+          "bytes": 27419,
+          "sha256": "9830eefc0a3684719514e51bc95dfec729247b3b434ce6c5e6516ada76be3c3f"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.3.mp3",
+          "bytes": 31180,
+          "sha256": "4a53f1ea91d7ffbcf2b51bab0a1a09fa959803bf04d825749512b782c270d6fd"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.4.mp3",
+          "bytes": 26165,
+          "sha256": "c151fbba1944d1c9cf4ead1b8edc42dc60621d2ad765228665da446dab9b47db"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.5.mp3",
+          "bytes": 24284,
+          "sha256": "57b64cd519e5635ac072128d8b9723a7942f1c0a98a84a8d528528f229a9b2aa"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.6.mp3",
+          "bytes": 35778,
+          "sha256": "cde984bdd5a03ed7c99dc390d72512fdc04c3df5a47b5fe0ff29a7d005274dd0"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.7.mp3",
+          "bytes": 24284,
+          "sha256": "1fd33a1a8a13e9a3ff2f9117c6d6726cceb950e584760f9225763801cca59aaf"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.8.mp3",
+          "bytes": 27419,
+          "sha256": "9cb78fec9b22d798a9a0952e96f20983ba90b98773e2af53ba84036b9442133d"
+        },
+        {
+          "path": "web/starry-nightrider/hails/brian.9.mp3",
+          "bytes": 25538,
+          "sha256": "22f4a3aa9d418b9bc6f8437ad2fc8f61e4224da60a6974e06a4b4ec80a97760c"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.0.mp3",
+          "bytes": 36405,
+          "sha256": "082c868ef17d2aae164f5d4110310c1b504cbedbd32fea9efc34494e0459db5f"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.1.mp3",
+          "bytes": 44764,
+          "sha256": "8dbd6fb9d1e49dc1af42a1727da0141edbe1f3790924549e781e3293ec9c070b"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.10.mp3",
+          "bytes": 40794,
+          "sha256": "c3c4031f72496b27512e3f86bfb9b8383f8528d14a4c29e04f2e7041993b56b5"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.11.mp3",
+          "bytes": 46018,
+          "sha256": "fc03aa1ccafe32899a7409d221f317d6dddbce6a787151921106d587255892ee"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.2.mp3",
+          "bytes": 36405,
+          "sha256": "32602fa5ce97f0e4a7c6310ceaac09c0c70d1130d90d139b4e83019af8f52426"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.3.mp3",
+          "bytes": 45391,
+          "sha256": "3c278bb7d3a460240dbe197e2f2c254d2068a0b4d18735ef095fc6e47d54d9fd"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.4.mp3",
+          "bytes": 40167,
+          "sha256": "3a67b9010b5719ddd754e7948ba0fd8d400930c0052a3329f3c826c95b15277f"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.5.mp3",
+          "bytes": 56258,
+          "sha256": "6acf410da0cceb9d2ca8c06878eed55777c5b780f52f5ab2eae97de89a9071ed"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.6.mp3",
+          "bytes": 40794,
+          "sha256": "3fc07be6a9a7a6ecde4bbd5ea53612b4777c698d038a2c654febaf53adb76fca"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.7.mp3",
+          "bytes": 40794,
+          "sha256": "b830277b0adc904794a5edaeb7fe958adc1e636e72923b5e4a4b0fa604a53a76"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.8.mp3",
+          "bytes": 44764,
+          "sha256": "fab38753205386c2c67928565bf48436230ca71162e2fe8bbd462b521977e08a"
+        },
+        {
+          "path": "web/starry-nightrider/hails/callum.9.mp3",
+          "bytes": 37659,
+          "sha256": "54805c7553fc22f4e0b1156459ca492daab1010b080de2df29aec53c6b4bb5f9"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.0.mp3",
+          "bytes": 21776,
+          "sha256": "6964208c543fcb07763a5eaa01800fe66142e542303e091b66f8ab981967e53f"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.1.mp3",
+          "bytes": 31180,
+          "sha256": "4ef495c9ae0cc91be25831f6a32ea7509594dc34386c904a9da0eee0f10028ba"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.10.mp3",
+          "bytes": 29927,
+          "sha256": "2f81206ebedaca1790dddde89566c41954bfd8bf9818ab67c47a99be5db4091e"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.11.mp3",
+          "bytes": 22403,
+          "sha256": "1c810d64071915ccd5dc62a90d66ef601290e5dc319a2fd1683f493426e0ed04"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.2.mp3",
+          "bytes": 20940,
+          "sha256": "3a7ff4ce395b0c08309fa2ff5381c5b543099870737c7c7150ca85be88f64184"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.3.mp3",
+          "bytes": 34524,
+          "sha256": "e58e34e7e6b12278dad6ceaf47a731073b2d3d423ee90eccfce3c16d084c5730"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.4.mp3",
+          "bytes": 23030,
+          "sha256": "71e52abd75b19ce82e3740fb811a9b19f626d770c3701ea1abc59bc28337184a"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.5.mp3",
+          "bytes": 29300,
+          "sha256": "4e27170b5d08b2bbb3f3760c6f02e815f754af6581c5558bd5f54ad35d129aa5"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.6.mp3",
+          "bytes": 24284,
+          "sha256": "f669f49a8bb4b907558599d455e7960a19f423e383c98b39ac21385d202b5792"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.7.mp3",
+          "bytes": 28673,
+          "sha256": "78a24e717eb2debbb9f5f44ddde1584aa54757c809c2f76d3c3376b0cc652b12"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.8.mp3",
+          "bytes": 22403,
+          "sha256": "16485cb1cdb15b30bbd8e10ae6ebbb5a050d14a0efc5855861617ec9500791ea"
+        },
+        {
+          "path": "web/starry-nightrider/hails/chris.9.mp3",
+          "bytes": 23657,
+          "sha256": "eff221bcb4831eb68d259127346a7504658dd64d53cc1feaf8e803a17d2bd455"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.0.mp3",
+          "bytes": 27419,
+          "sha256": "55d7157adee53481da7f244ea574101c441a787a3c84976f893050beca45a7bd"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.1.mp3",
+          "bytes": 28046,
+          "sha256": "9117fa0dd12da8aae784820890a92538ef25b0b13b35086da446f96079f528e3"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.10.mp3",
+          "bytes": 28046,
+          "sha256": "ddb97fdfb291015428280c7ff3ac2f48b67f39b3a47271ee51dbed2c49b2ce0d"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.11.mp3",
+          "bytes": 31180,
+          "sha256": "5a0df67862f62210c9dc2c5b6bacb12be5698238cdd12d9fdc9c01c04cce645d"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.2.mp3",
+          "bytes": 27419,
+          "sha256": "21a04db749ce01fce02f34251b8ed99fff77aff536e020c43f107c370e2cc61f"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.3.mp3",
+          "bytes": 25538,
+          "sha256": "e4e59b48c2f1d4f2d6415c77c82173bf0d508186e88f3dcc81b5d7d30c12f493"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.4.mp3",
+          "bytes": 32643,
+          "sha256": "1499eb0ff4c7ad368f4f8bc9ffa10f6aec5f6f9cb6891fd59becd4e517f94fdf"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.5.mp3",
+          "bytes": 25538,
+          "sha256": "4ebe0365085785eb43d7607f4f401eb03516f766488bf2e8acb4af1d2e2be801"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.6.mp3",
+          "bytes": 16552,
+          "sha256": "280ee68d4748eea55835ff66bec8effef6d54f29e1d1141e5dba0e8464470097"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.7.mp3",
+          "bytes": 27419,
+          "sha256": "e8926933beaa8ccf799696eeccff3355fcc62682ff35f6e29a7363809f3d61b8"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.8.mp3",
+          "bytes": 30554,
+          "sha256": "8bf88cab7e307904601d348db42529e0e9b52dccee5673c4af71566c2af1f24c"
+        },
+        {
+          "path": "web/starry-nightrider/hails/george.9.mp3",
+          "bytes": 31180,
+          "sha256": "756e812667bf56d22b4748143e43e047ee964ec33c6046cb2a57215bf8e58067"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.0.mp3",
+          "bytes": 25538,
+          "sha256": "897ec9cdf3271f802cbf8a241f184cc7756dd1a4d920f6536605335799d8ba3f"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.1.mp3",
+          "bytes": 35778,
+          "sha256": "5f674eb571ec2a2f5008cb07d67a17fac752f17c6eb434029d987625faca1b05"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.10.mp3",
+          "bytes": 28673,
+          "sha256": "31837bd9752df4d75749e1b8f663d58fbb4004d94164a72738ba6aba9324057c"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.11.mp3",
+          "bytes": 24911,
+          "sha256": "6921f72c6b8270441d42a5ea7e029c317f314705cef345d1d2edd9e0ba4f3691"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.2.mp3",
+          "bytes": 29300,
+          "sha256": "a11c51ab1a7a3c050fdec7479521ece1cc0b9dac9c63ccc99a9a7aa23077f3b3"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.3.mp3",
+          "bytes": 24284,
+          "sha256": "f48012ce29647ec5f40a17a13a7e985f5d1f3d2fcf0acdf6ff03fb711eede050"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.4.mp3",
+          "bytes": 37032,
+          "sha256": "11ad5b3952a4a2a4009856f2cdf2e32d8fbc897ff2547324e85a374d5356c76f"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.5.mp3",
+          "bytes": 20940,
+          "sha256": "8d6f7a72048f8a7f988a7adb83afe83a50cab703c70752c18e333e06efacfe40"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.6.mp3",
+          "bytes": 28673,
+          "sha256": "a036ac015fe1925cbfd53d3c50fd918edabb7013edb1e70a42ac377c6247946d"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.7.mp3",
+          "bytes": 24284,
+          "sha256": "4bc761c5cf5e0e5d79fe5cb9f7fb588fe9cc7d37edda8b587973cd47438ccac2"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.8.mp3",
+          "bytes": 28046,
+          "sha256": "ce44d20f52f3fa1b78cd960acb605393ed4e6afb26e810b4cbec1bcaba8879ea"
+        },
+        {
+          "path": "web/starry-nightrider/hails/jessica.9.mp3",
+          "bytes": 25538,
+          "sha256": "02e3a7fa3f3ae20ad878fc01cfcaba485ee8f24dc1998be4fa6caf747f1d1f8a"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.0.mp3",
+          "bytes": 32016,
+          "sha256": "3363b8c4434cf2e4aa4467713286609c7c97f217daceaecedff9ed2921f8b1a2"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.1.mp3",
+          "bytes": 26792,
+          "sha256": "83d171bd73e78a4de1a91ad2ad1a5d8a583186d7f97ee7b46eacfe993a14ae30"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.10.mp3",
+          "bytes": 30554,
+          "sha256": "f2cc9b9d55b51c811e495168625cd73b8e3f98eebeee76ebcb061d2517d408d0"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.11.mp3",
+          "bytes": 24911,
+          "sha256": "f08cf5510ce2f7378a8546b9c81e837260976d13f60f6d9183825dd8a4d17538"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.2.mp3",
+          "bytes": 24911,
+          "sha256": "77146aab289b7c326e92220e6aba089657fca5d2bd38fd52287dd520cfb4867b"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.3.mp3",
+          "bytes": 30554,
+          "sha256": "c86815591eff7b72a8559dfa3bab9ff047c940d7e5ffc7288f18d71afb4c8c12"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.4.mp3",
+          "bytes": 30554,
+          "sha256": "9ea4afeb3eb5c4e6a506a4e462c3f7992a909bbfe51b3c1e3b41bf0e1e62eca8"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.5.mp3",
+          "bytes": 24911,
+          "sha256": "e45e6717cc63d710e0aa79f5acd1556729bd11e04afd1dfb9acc8aa208d01178"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.6.mp3",
+          "bytes": 28673,
+          "sha256": "eba8023f5ad6759b94ffc1eb98d7d84c862a88be29760bd653fcb6b433b2aa54"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.7.mp3",
+          "bytes": 33270,
+          "sha256": "136aed48e2cbc855842d73e22e9e8afa8bd3eeba84b8b7400049df587076d6ba"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.8.mp3",
+          "bytes": 28046,
+          "sha256": "a69b30a3c1333a6dde859c4e19c9abfe1c30cb4ecd87c77c84374e9321fac2e2"
+        },
+        {
+          "path": "web/starry-nightrider/hails/laura.9.mp3",
+          "bytes": 33897,
+          "sha256": "3d10bb59f844669f2f7b109948c1920975dfd5afa16dc46a3f8cac296943e3c6"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.0.mp3",
+          "bytes": 28046,
+          "sha256": "f7f10d3670af38d70c12537bd165a13e4a85384a12b12eed8c7f710a688a3094"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.1.mp3",
+          "bytes": 28046,
+          "sha256": "2698b93d83abec663e48b300f5644c3b5f6c695c426c763c5643d8abd0450616"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.10.mp3",
+          "bytes": 22403,
+          "sha256": "8cfdf367c6f405d20f923ea61d598092c71ab456c22922357103aa5fe21cedee"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.11.mp3",
+          "bytes": 22403,
+          "sha256": "649dd0ef03bb2fb5032680f62c4db0845e202c2f2d8362fce4766506330e9cec"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.2.mp3",
+          "bytes": 29927,
+          "sha256": "c13e71c7ec19ef4e19e81ef515eaf30072154414603a9b3abf0b0c05da26dc20"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.3.mp3",
+          "bytes": 27419,
+          "sha256": "5f05447eb1098016ad5122e88bb9fac777324b5925d70eb44e9386faa972c333"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.4.mp3",
+          "bytes": 26165,
+          "sha256": "03eb28ac953d3682bc48b3b7839a4e4d5abd04623734f1814821809a2b459cd1"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.5.mp3",
+          "bytes": 28673,
+          "sha256": "0d96cfd5f49e9df52790e596f3f3d39de5d56182485d01499a543e5b3f87e2ad"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.6.mp3",
+          "bytes": 19060,
+          "sha256": "cb923a4a5a758844686f7f596b5fd9d97b9ab8bba5852365bb61dfc65c407b91"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.7.mp3",
+          "bytes": 31180,
+          "sha256": "9621c9705d118f2505f27ce2439747c2353cfdbfa507363aaf5bbf784a18efab"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.8.mp3",
+          "bytes": 27419,
+          "sha256": "96b05110e6bb252a20fcfe640cc40190b655ac3bf14868bd144ebbe36bf8a87d"
+        },
+        {
+          "path": "web/starry-nightrider/hails/lily.9.mp3",
+          "bytes": 29300,
+          "sha256": "15fc88e6c4700a540fc1dcec387a8a940d5eea327132352b995819b13c5d4a99"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.0.mp3",
+          "bytes": 18433,
+          "sha256": "0bb82a7026c0a84aa026d59f8c6f514629888ce7af690edc7942e3a9c3c7526c"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.1.mp3",
+          "bytes": 37659,
+          "sha256": "523b8d00ab0fb8aed2772e953435338b8ebac81c21f6e4dafd5622acafb808af"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.10.mp3",
+          "bytes": 33270,
+          "sha256": "ebc212a77d29b187fb61573f1fb6cd8afbb3c5f02e2d835bca89bfdd13c167fb"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.11.mp3",
+          "bytes": 32016,
+          "sha256": "6d4610d21960e45a7a60ca0cc956e2be16558f8c50dd72beed5d0b7ef8d054c9"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.2.mp3",
+          "bytes": 32016,
+          "sha256": "fd58fe897865a7eec144a83c8326e2e6c529a532923ba3f37108f4243870aba2"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.3.mp3",
+          "bytes": 23657,
+          "sha256": "98d4dd01e5b059a1a9129c9b5e9a216f9c7f0b04f3dd01ebf49b24e3fad88d7d"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.4.mp3",
+          "bytes": 23657,
+          "sha256": "9faf6cb9ab7cf8a7d55509907196b360fc96d5f1850fe9da5b86ebdf5d45cfa6"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.5.mp3",
+          "bytes": 20940,
+          "sha256": "3127210e01c2581be73dba8d610e0874d8578ef0561a032d9511c6c9347a9602"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.6.mp3",
+          "bytes": 25538,
+          "sha256": "894279f0d0cb74bf963d14bb0f450b0a4d96dc278c66553baa338710e99d0a01"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.7.mp3",
+          "bytes": 28673,
+          "sha256": "a0ed8b97dd63a54a00a60b210b215dd7a2457308cb6e2bcc4299e8203f695722"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.8.mp3",
+          "bytes": 20940,
+          "sha256": "9aa883e4e77f9fce07289d8c8bca52c4b3fab8c309a25672c7ff407c72212e94"
+        },
+        {
+          "path": "web/starry-nightrider/hails/matilda.9.mp3",
+          "bytes": 26792,
+          "sha256": "4616c102d7b7eaac13d49596ecf4b3f7194ae2ece0cc19b29f3580ff0913fd52"
+        },
+        {
+          "path": "web/starry-nightrider/input.js",
+          "bytes": 13578,
+          "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+        },
+        {
+          "path": "web/starry-nightrider/painting-s.webp",
+          "bytes": 683952,
+          "sha256": "fe8b49caa3de3636458d5a1bd64ef4e7c8c590b79eccf764fcc483e1fe737275"
+        },
+        {
+          "path": "web/starry-nightrider/painting.webp",
+          "bytes": 1353426,
+          "sha256": "136ecea55578e046613134ad11ab55446495c2a578da08db281e209838720669"
+        },
+        {
+          "path": "web/starry-nightrider/scoreboard.js",
+          "bytes": 1341,
+          "sha256": "fca210a940291fe00223f5aba74623f425f2fb9b9710b38a8800d38afe87b677"
+        },
+        {
+          "path": "web/starry-nightrider/sky-s.webp",
+          "bytes": 651644,
+          "sha256": "2d38e3695609a1be96f76be81f270da4e116653f895350bd1110b64127f600eb"
+        },
+        {
+          "path": "web/starry-nightrider/sky.webp",
+          "bytes": 1215302,
+          "sha256": "6c2bdae167cce22be916c5bf43e3823467077fde5f8997f56c89321eb089d121"
+        },
+        {
+          "path": "web/starry-nightrider/standard-gamepad.js",
+          "bytes": 3461,
+          "sha256": "5c6e9b7a2f5801e85adc77dde3b55741e466ab738d4ee353e97c3a90dfe6901d"
+        },
+        {
+          "path": "web/starry-nightrider/thumb.png",
+          "bytes": 250588,
+          "sha256": "df35f0b55d96236852856f9bf43fba1e595da986f56eeccce808913d75cd8643"
+        },
+        {
+          "path": "web/starry-nightrider/tv.html",
+          "bytes": 8641,
+          "sha256": "e075e0c162a2b082a58d6db3678d508f26b18791397875c72133f78275ee8fb1"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cafe-f.png",
+          "bytes": 216783,
+          "sha256": "9bf61b3fbc3940c7bc5390ca7257c2ec461d62d4d0074e52046306b31230ad35"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cafe-s.webp",
+          "bytes": 322394,
+          "sha256": "c943d12fa9a75f310a2161d91496c930889228bad9a47845e4498766d6297c5a"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cafe-t.webp",
+          "bytes": 79184,
+          "sha256": "de3ad05d7e2646a238d65b2d573001ca27b78c28aba33d840bd6b776f47a8ec4"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cafe.webp",
+          "bytes": 918848,
+          "sha256": "8244e4cafcc78e4b047d41588061a5d2ace5e8876dce2732bec27fa7e297777c"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cypress-f.png",
+          "bytes": 298597,
+          "sha256": "e9e93d1bc70cbf1eedd92383d56f01779bf46f42ac66cc13ef832eb48b2c73bc"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cypress-s.webp",
+          "bytes": 515728,
+          "sha256": "075cda6ecaf00f6f54d0019fe7e70e232518be4cf208840ef2d5b9969fab2829"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cypress-t.webp",
+          "bytes": 120354,
+          "sha256": "17c6180f84256db1ee5f7121969686327554d04404ba1c229955793ae12c9ad4"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/cypress.webp",
+          "bytes": 1530978,
+          "sha256": "a066e678fcf318a6acef032c7b64accb8c1d4a8c34e595912320733e1e0955a5"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cafe-plate-s.webp",
+          "bytes": 517772,
+          "sha256": "af427d91d4131e20b825f9df3a0744f1bea10476d0f01f98dd36ca5567e495eb"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cafe-plate.webp",
+          "bytes": 1488214,
+          "sha256": "458d82e8c3d4e0857d952201d9c79a385ea94c1bb124d79770065a65ccd9e566"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cypress-ground-s.webp",
+          "bytes": 582988,
+          "sha256": "feecaa499b6a1f4332f41fbe1fb1b078b74a783ef662509112b7faf04ab35e66"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cypress-ground.webp",
+          "bytes": 2798848,
+          "sha256": "8233f248ff05e4ae2c643be2f7b53435e74c6fb4664ee01fb799981fd829e3c0"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cypress-sky-s.webp",
+          "bytes": 558528,
+          "sha256": "bbb408f15cdbe25adc954891d4078ae3f15353affdb49a09419526100dd54c04"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cypress-sky.webp",
+          "bytes": 1668222,
+          "sha256": "8cab84427df0879c4201fc9b326f6015f32910582b131d091ecae086ce1620df"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cypress-tree-s.webp",
+          "bytes": 304088,
+          "sha256": "b177dd29e94c756f5c98666853cfa59abd557e6f7c88edc63fefbd3ec3d49d36"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-cypress-tree.webp",
+          "bytes": 1091954,
+          "sha256": "df58727db924809f930786f43a1e6a9715e41a642a880a352fdefa48722f789a"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-rhone-dark.webp",
+          "bytes": 359170,
+          "sha256": "f56cb3a7ffe9690b135207bdeea12976e3e8b8b1bffd3e10e12c596925fd6465"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-rhone-ground-s.webp",
+          "bytes": 369114,
+          "sha256": "8544de0d517b5879c9072ad84a0de38f1381c02d181a5cbd012144a74169b8ac"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-rhone-ground.webp",
+          "bytes": 1827540,
+          "sha256": "ddc8a4fd8cb9ecfe36bfe35f732c36b16bf8340d58b5c8a6e609acca45b88cf1"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-wheat-crows.webp",
+          "bytes": 159206,
+          "sha256": "058ee92fc9ba2a85a3a42555dd687d540d4747a552bb2e38079a14264000f50b"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-wheat-plate-s.webp",
+          "bytes": 178032,
+          "sha256": "92fa55448ab7ae0a02ef7ac36caeb915d5304593c14d22e9fd86210e4d20e178"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/p-wheat-plate.webp",
+          "bytes": 803066,
+          "sha256": "e8414a9c0a9cd552880daa0d4e30935577d96bf8d0e731bbade7f49899d82b42"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/rhone-f.png",
+          "bytes": 308422,
+          "sha256": "f5a136953b59e5b999135c1dcba036ae31fc910324a47f695273e0c8eb0a5435"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/rhone-s.webp",
+          "bytes": 514046,
+          "sha256": "cbc12636a8fd23ecc3043d40160e842f8275a264ae3161a1bb3e97185cd51615"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/rhone-t.webp",
+          "bytes": 100000,
+          "sha256": "2eaedb8e83bc40f8bc6af35ef2215154aa92a05f0d184f4506f9f88e96854772"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/rhone.webp",
+          "bytes": 1570904,
+          "sha256": "373cda43425fabbf43f28c64f1e464e9827263e56bd8f5824fca0c1b7a84e64d"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/wheat-f.png",
+          "bytes": 179759,
+          "sha256": "33f72431c99d6b7763099672618cd1e254adc483a3d2e5c1ad9fead72d2e18e4"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/wheat-s.webp",
+          "bytes": 181294,
+          "sha256": "b3005e06a8db8921137e1edfec28cd9e38330a089b62ae1f384e71684bcb7ba2"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/wheat-t.webp",
+          "bytes": 48372,
+          "sha256": "5cd736aff1eee4be4800529ba9a495d8c0fddede2c7237a72fbd1655eb9a005c"
+        },
+        {
+          "path": "web/starry-nightrider/worlds/wheat.webp",
+          "bytes": 819078,
+          "sha256": "a1b8f43cee96a118f1aafea625c56f2329285980888d5b4018355c3c67034181"
+        }
+      ]
+    },
+    {
       "id": "alien-shooter",
       "zh": "孤胆枪手",
       "en": "Alien Shooter",
@@ -9211,6 +10895,1475 @@
           "path": "web/claude-of-tanks/zh.js",
           "bytes": 11200,
           "sha256": "a7b9ab9232cae42ab40cd332f4771af8306f462db600bf73921d7585dfc3825f"
+        }
+      ]
+    },
+    {
+      "id": "saltline",
+      "zh": "盐线",
+      "en": "Saltline",
+      "category": "action",
+      "upstream": "https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA",
+      "playUrl": "https://ecojust.github.io/pureTV/games/saltline/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/saltline/NOTICE.md",
+          "bytes": 1883,
+          "sha256": "6cb8dbe09acd431841cb22a69bcc26c4c747019db51158bc0a8bc024b160d33b"
+        },
+        {
+          "path": "web/saltline/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+        },
+        {
+          "path": "web/saltline/android-entry.html",
+          "bytes": 692,
+          "sha256": "65829495c645f1db4314715b0b60c4e66efdcc89d273c25076dc3172a8bd8daa"
+        },
+        {
+          "path": "web/saltline/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/saltline/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/saltline/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/saltline/controls.js",
+          "bytes": 22107,
+          "sha256": "dfae59b817ccd40e26076c748e95ecc786e2b729c55ac9765cab2da05402be65"
+        },
+        {
+          "path": "web/saltline/fonts/barlow-condensed-400.woff2",
+          "bytes": 21164,
+          "sha256": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4"
+        },
+        {
+          "path": "web/saltline/fonts/barlow-condensed-500.woff2",
+          "bytes": 21424,
+          "sha256": "460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c"
+        },
+        {
+          "path": "web/saltline/fonts/barlow-condensed-600.woff2",
+          "bytes": 22308,
+          "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+        },
+        {
+          "path": "web/saltline/fonts/barlow-condensed-OFL.txt",
+          "bytes": 4377,
+          "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+        },
+        {
+          "path": "web/saltline/fonts/big-shoulders-display-500.woff2",
+          "bytes": 35436,
+          "sha256": "698f9960927e7b5a0c38e5bf388cd0a6e42d855062fe70366cf5057664e39401"
+        },
+        {
+          "path": "web/saltline/fonts/big-shoulders-display-OFL.txt",
+          "bytes": 4396,
+          "sha256": "338f9c050f19daeda1d597243faf79f3a3d437c338af58cb7047617d0ce08771"
+        },
+        {
+          "path": "web/saltline/fonts/ibm-plex-mono-400.woff2",
+          "bytes": 14648,
+          "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+        },
+        {
+          "path": "web/saltline/fonts/ibm-plex-mono-500.woff2",
+          "bytes": 14904,
+          "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea"
+        },
+        {
+          "path": "web/saltline/fonts/ibm-plex-mono-OFL.txt",
+          "bytes": 4456,
+          "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+        },
+        {
+          "path": "web/saltline/game-config.json",
+          "bytes": 467,
+          "sha256": "7c7fe7fd6eccb5e9f5b0f876fc29cc7483fd367057e84ef0a73fd6398ce4620c"
+        },
+        {
+          "path": "web/saltline/saltline-controls.js",
+          "bytes": 4808,
+          "sha256": "0214482c1fa16043525763c7143b0834975512b381d2250e9b7d45881aede860"
+        },
+        {
+          "path": "web/saltline/saltline.css",
+          "bytes": 32203,
+          "sha256": "e725d3bd5a1aed7b376b9d1a21f3d0163543529ff7ae6e6122f36ff9826c214a"
+        },
+        {
+          "path": "web/saltline/saltline.js",
+          "bytes": 1392076,
+          "sha256": "6e04b221099941787d8f32f3f32453f5ac0219ae833b6d220e15f6f966d66e96"
+        },
+        {
+          "path": "web/saltline/thumb.png",
+          "bytes": 339294,
+          "sha256": "dde89108644be4f3a57c9d62c745867f1b773fec7161bf74ab86c87b8fc1b0ca"
+        },
+        {
+          "path": "web/saltline/tv.html",
+          "bytes": 850,
+          "sha256": "76bfcfbcfc28d0bd5b8334f2eb8f4198e398e5255f18486cd6dc82ff5c2e3f84"
+        }
+      ]
+    },
+    {
+      "id": "valle-morta",
+      "zh": "死亡山谷",
+      "en": "Valle Morta",
+      "category": "action",
+      "upstream": "https://github.com/Leonxlnx/valle-morta",
+      "playUrl": "https://ecojust.github.io/pureTV/games/valle-morta/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/valle-morta/INTER-LICENSE.txt",
+          "bytes": 4477,
+          "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+        },
+        {
+          "path": "web/valle-morta/LICENSE.txt",
+          "bytes": 1230,
+          "sha256": "cd031dec92c61196256a95c3a3e710844685fdefbe35933af9737938b999381a"
+        },
+        {
+          "path": "web/valle-morta/README.md",
+          "bytes": 2158,
+          "sha256": "9965e454fe7f27a2fcc491f9482caab0291543354e0f0a4cdd1137e19d15bdbd"
+        },
+        {
+          "path": "web/valle-morta/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/valle-morta/THREE-MESH-BVH-LICENSE.txt",
+          "bytes": 1072,
+          "sha256": "b106ef6198a9862ed2b5b873e944ecf3583c631a84a7462d400ecc1910ce7fee"
+        },
+        {
+          "path": "web/valle-morta/android-entry.html",
+          "bytes": 1582,
+          "sha256": "6bf5bbcd2d58c9da963bfd4ea95901920853a7d612c44b3b4fb8206186109ddf"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/CREDITS.md",
+          "bytes": 39363,
+          "sha256": "e9a1591648ce40724409cf129b4b51c56473469edcaf649606294bd5d37f84e1"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/ability_ready.mp3",
+          "bytes": 21776,
+          "sha256": "c48a6637e29afeef47847a845c16364f4897f2451596206952524fac89e8dac5"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/amb_crows.mp3",
+          "bytes": 188125,
+          "sha256": "a3546df5e42a61abe8a3774a46b468aec5f6b7bcb4e5030d3a9fcdf561e7a0e9"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/amb_river.mp3",
+          "bytes": 721601,
+          "sha256": "a878a627b432eafcc2edf480914c9e7463bf84fd25e912d922523e1b13c8bbb5"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/amb_wind.mp3",
+          "bytes": 721546,
+          "sha256": "cffb01c9ee0cfb80a15a6dba193c8897bd38806f5f761854dbc5fef1ada12cef"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/bandage.mp3",
+          "bytes": 28464,
+          "sha256": "b0bcce9b0fa9609a1cdf0434baaa617fd9888fdcbf71cbe591e72de2ad57f25a"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/bell_toll.mp3",
+          "bytes": 193140,
+          "sha256": "54681ec3eff66e079331d7f2fd40c7f845e5fc40d7c269c0d943e052ebfbf0ac"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/blood_splat_1.mp3",
+          "bytes": 13417,
+          "sha256": "b386a90a9ba6e7b0b92813824248e1cdbb377c724ad6038218ac0eaf3fcd1d7b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/blood_splat_2.mp3",
+          "bytes": 10492,
+          "sha256": "e4cc5c713d25e20abf43679a090464ad14c1d648b4b8c1bf14799623cf624e27"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/blood_splat_3.mp3",
+          "bytes": 10492,
+          "sha256": "9a7463065471d8cf1dfe5f5ba64bec12d5203d3feef9b544bf5688610af77f3b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/bolt_back.mp3",
+          "bytes": 14671,
+          "sha256": "30291806aeabfc562928317306bddf34443f6281e13fb69a0e4406e171f3c0cd"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/bolt_forward.mp3",
+          "bytes": 18015,
+          "sha256": "255def6087884e42dd3290b0506d8321e2ac82b44c71af8387abd94b88338e5b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/bolt_rack.mp3",
+          "bytes": 8402,
+          "sha256": "7c69bfcd6f42ce7ae7d04b7c2672b3ab4b2a1db858030897f854eab775ec628f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/boss_roar_1.mp3",
+          "bytes": 82798,
+          "sha256": "e12cd94321be4b53139dc7fc4dc3ad27cfea01a08d4e11d26b64aaddad659d35"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/boss_roar_2.mp3",
+          "bytes": 97009,
+          "sha256": "5206142cf96954a3eac0d9169a728b3401fdbd36a48ac23f56074592bcb2661e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/boss_slam_1.mp3",
+          "bytes": 21776,
+          "sha256": "25bc194c2aec5c59fe138901800e306be3c06e81969bf11d3de055808be3ec7f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/boss_slam_2.mp3",
+          "bytes": 25120,
+          "sha256": "4c2acae410f8a9bd8203fcd1e9de61d4f839d27bb1473ba546c5d9bb2e683556"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/breath_heavy.mp3",
+          "bytes": 112370,
+          "sha256": "6fdac8f8e68c85505fc9bfaf036b0004278e91c0f9d05a538c1526c6f1e12a89"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/brute_growl_1.mp3",
+          "bytes": 21776,
+          "sha256": "195de049134ba489e0889644e69838f5eee5c4b87719f7f6a2fd83b5b3f24fd2"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/brute_growl_2.mp3",
+          "bytes": 21776,
+          "sha256": "2a91dbf99e2816851093f24e06d025048f7b343cf55c480735b8ac105626c618"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/brute_growl_3.mp3",
+          "bytes": 25120,
+          "sha256": "3419afbe63c23e8112aed785ce8f84f02dfe1ae1a7025e5574eeceb0e7df1857"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/crate_open.mp3",
+          "bytes": 28464,
+          "sha256": "b5da20ce24f5925cad0c9f9627a789ce3b0fcfe53621c6761e611dac34740bec"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/dry_fire.mp3",
+          "bytes": 3386,
+          "sha256": "b0b72c76bd47a1ce59bbc191afb8ed10828359c35813e4882a90c8d2e993b5e2"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/explosion_1.mp3",
+          "bytes": 61901,
+          "sha256": "293bbca7cc37bf803d9b38bf437c65285b0fa392a37720212a623350c24af569"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/explosion_2.mp3",
+          "bytes": 73185,
+          "sha256": "1c4b8f638f2cc1641da43a82948165457e765388d16d250b3aabd263c26ce708"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/explosion_3.mp3",
+          "bytes": 48944,
+          "sha256": "a4cb58222d76df5fea3ec58c30dfea02c9e1cfef754fc33b71c96cc4612c499d"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/heartbeat.mp3",
+          "bytes": 36615,
+          "sha256": "8e4e80a60caab26375d1e9077086ff062683af22ea6f5e7d60b462b27c5b9014"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/heli_distant.mp3",
+          "bytes": 63260,
+          "sha256": "91f4b22d8c12932cf4223490e3b74cce6f2068949c4c38be6b7f1b63c5a5fe8d"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/heli_loop.mp3",
+          "bytes": 361578,
+          "sha256": "bb6eca12c88ac178e3c54e59944d5c83f6f42d9c251e671fd1d32cde7688ab0b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_dirt_1.mp3",
+          "bytes": 15507,
+          "sha256": "21eb5b494ee5df4af50041cc95e02cd425bc3ad6f3961cc996759ad6e95d812b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_dirt_2.mp3",
+          "bytes": 15507,
+          "sha256": "ef54351cbbf9a05541174a5a837c2acffe6629b5b18cf6aa23b9a4d7015ffb45"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_dirt_3.mp3",
+          "bytes": 14253,
+          "sha256": "709c346360070521b426eedcca2f79bc3a2d3508d64c30e7e702b51753214124"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_flesh_1.mp3",
+          "bytes": 9238,
+          "sha256": "ceba17dfa269004fc7c8e521dad0fbf3154cf12c6f464c5627aa169ee3507c51"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_flesh_2.mp3",
+          "bytes": 13835,
+          "sha256": "94729abfb7421937f84288a95a579293cff0b4cd4c87182a96d990ac48f58472"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_flesh_3.mp3",
+          "bytes": 9238,
+          "sha256": "52aba39f797f49eb300bed95a50480d3b2aad67ba026c5a4d69e5da12bfff520"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_metal_1.mp3",
+          "bytes": 5058,
+          "sha256": "1ff928126794e03de1881d9318df4d701c195b3c6e2960da0ee36584f22232ad"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_metal_2.mp3",
+          "bytes": 10074,
+          "sha256": "2dbbb9bd8ce66a7572b6119388b727b695de9073d7acc5a9eb124e8d5bfa4020"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_metal_3.mp3",
+          "bytes": 12581,
+          "sha256": "ed2a5d402a48ff8cc94355df4727c72f4a338b5e8bd95954bdcd0b632c14d54b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_stone_1.mp3",
+          "bytes": 2968,
+          "sha256": "22cb47729bcf5a6520c9e3b338aa5b7fb4b394f8800ba62e5840407a8c88ae38"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_stone_2.mp3",
+          "bytes": 15507,
+          "sha256": "c5a822090c375dd4190b2ef250181049005fd3439e20e5e63b4102115cde01b1"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_stone_3.mp3",
+          "bytes": 9238,
+          "sha256": "4e764ba9a9639ff62d4c1fd34eb46e26bc79609c93e32409f11d9f3f58df6c6f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_water_1.mp3",
+          "bytes": 16343,
+          "sha256": "cc673f332a1d283ab6c5ff8a2b629ac9b457c20139f5fef0ce3983ae268f1df8"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_water_2.mp3",
+          "bytes": 14253,
+          "sha256": "ccca34c864dbd11570a7b88f2048b78758a9d502ff633f1a1e5a5a577e13e69a"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_wood_1.mp3",
+          "bytes": 15089,
+          "sha256": "fe35277f2971aa29b494e330b99b50c0a7d00072659bcae2ce01c58c2aac66ca"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_wood_2.mp3",
+          "bytes": 13417,
+          "sha256": "68cfef3dfaefe4f31365f1359de1dea03c245e39361fc68f9a871260ea589060"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/impact_wood_3.mp3",
+          "bytes": 13835,
+          "sha256": "036a47237c06eaf363ca29bcbe6b77d78329ac72956738b1f3914763982a34b9"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/land_hard_1.mp3",
+          "bytes": 17227,
+          "sha256": "3a0826a3c57f5203c1bb75e6da7f120454bde90ca9f6108813f711a9664e3b02"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/land_hard_2.mp3",
+          "bytes": 10122,
+          "sha256": "65c3ea188af29ace76f2bf6c327e3fb2df44bb13a8db61fc009f9d9525a4f669"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/land_hard_3.mp3",
+          "bytes": 13884,
+          "sha256": "50f2f8899839d2c89db28aeea11858be73a80d76d1b6e0949781d87a9ba16cb9"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/mag_in.mp3",
+          "bytes": 10492,
+          "sha256": "f07887a12bbaabf9ed6c633bbcd97905a7c425bc929fac5004c8687c688308ee"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/mag_out.mp3",
+          "bytes": 9238,
+          "sha256": "cab5769ff15b3731a5b26cd5add964b8346fced4825abf602e776f0913ceb5a5"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/manifest.json",
+          "bytes": 10376,
+          "sha256": "b7ade2b13e283e48505a87be1c550729fea953db992d1b0d2e09c3478db5cd5c"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/mortar_whistle_1.mp3",
+          "bytes": 46018,
+          "sha256": "b5df8ce5a8389c9e0613d91a913d6be00d217d9afabdaef326721d47120ecca0"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/mortar_whistle_2.mp3",
+          "bytes": 56885,
+          "sha256": "162719935b1fd69c7360d50d290efd93b221c169d86564c29a78abd071921245"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/music_base.mp3",
+          "bytes": 3521812,
+          "sha256": "5903c59f6f640a4cb53fe502ba76894f25f6cb01816be8934efe43f35217f611"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/music_combat.mp3",
+          "bytes": 2241440,
+          "sha256": "4cffc7b59a9efaa1de284c982f5029ea55dea60ded72b1a57c844770006aa0c2"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/music_film.mp3",
+          "bytes": 6235982,
+          "sha256": "f56746c90756db04675a80ebd29e22253177a6fcc16f56602da62af9eae8d733"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/music_menu.mp3",
+          "bytes": 4202099,
+          "sha256": "1511b91df7a1ba0e7bf6db91b1b0927f3f6fbb0fa3743046a66d8ad338646718"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/music_over.mp3",
+          "bytes": 362100,
+          "sha256": "240434c87fb6a63e1482134c48c6d6e43aba145cf09204aeb38c225eee3de460"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/pickup.mp3",
+          "bytes": 9238,
+          "sha256": "0c698d7b2c68f96970804cda7fd4d63f114b955b4265c06a7a061ee0b2624e51"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/pistol_mag_in.mp3",
+          "bytes": 8402,
+          "sha256": "d51cc8d9ac479d137e305db53ad3b3f034ff8330112081212daec6c6c717ec16"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/pistol_mag_out.mp3",
+          "bytes": 8402,
+          "sha256": "ad292b0bdd1398bd173755891b999f71f5fd4972baa03a3eb13f76ba8012d1be"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/pistol_shot_1.mp3",
+          "bytes": 29914,
+          "sha256": "78cb73239987fd9de27abcd680255e9f9b27b33084f341c7957ed97a1a7fa447"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/pistol_shot_2.mp3",
+          "bytes": 29914,
+          "sha256": "a37b20aad404f302b8058197dce8563d68ae2dd7270d0de4d916cdd30385938b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/pistol_shot_3.mp3",
+          "bytes": 29914,
+          "sha256": "0fb016ad213d907d66c59b73ac87945c145ed9cfec644f71322761479c2ac6df"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/player_death.mp3",
+          "bytes": 42674,
+          "sha256": "1642728ac4f74040638021edaa36bb64aa10ee6d74942568b102db7b6dda2c35"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/player_hurt_1.mp3",
+          "bytes": 21776,
+          "sha256": "243ec47286725f9c740117916529e986c72c404dbbf0f99097ee601dbf977e87"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/player_hurt_2.mp3",
+          "bytes": 21776,
+          "sha256": "eee83791a7325b47356c744e834eac5248344615c6bdcccb436c12ba748dfd31"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/player_hurt_3.mp3",
+          "bytes": 21776,
+          "sha256": "7e2efdec8b2cf767098d4ebc317431052e66cffc42b20ccfcf9a431b47939f0b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/rifle_shot_1.mp3",
+          "bytes": 42839,
+          "sha256": "1113c4a480eed451af48dc7440ba48c23caeb4aa5d3ee3bd5e40f5f989fdb26f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/rifle_shot_2.mp3",
+          "bytes": 49136,
+          "sha256": "3951a1a76a56711d38fc5c8a9c2265f252ef058fc4ddd9739707391ce30e7012"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/rifle_shot_3.mp3",
+          "bytes": 49136,
+          "sha256": "887853dfaa92db12ee7dc89dc5327ad155d3641923c2b210a7fd01a08fbb286e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/rifle_shot_4.mp3",
+          "bytes": 49123,
+          "sha256": "1bbd04b5beda17b12cc8975d926ada424677dac2b6b2b1f835f8974ee621bb13"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/roll_1.mp3",
+          "bytes": 15555,
+          "sha256": "748596da59736c0364d236729e2efdffe4775a2c8cab9ad074ab82e187d422aa"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/roll_2.mp3",
+          "bytes": 15555,
+          "sha256": "d6ce41b931b149b7f9319737dc57d04d8f8c1bdc344736939ea73287b8860dad"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/roll_3.mp3",
+          "bytes": 15555,
+          "sha256": "d48a625015cfff9ecfde6e647de523afa4f7580a22b34d7ca0ea184f2bb5b19f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/sentry_fire_1.mp3",
+          "bytes": 23030,
+          "sha256": "9747ac0be42900cb62fd6566da87a446f2104192524206b904de246a60a0459e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/sentry_fire_2.mp3",
+          "bytes": 38077,
+          "sha256": "b500e9f33b3a32c0390aff36c96b071ea1e4234903c8ef7a19cf55241d3bfbd5"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/shell_drop_1.mp3",
+          "bytes": 13835,
+          "sha256": "02e6cf83d83ce4bcf57530c4a06eda074c9098214eb6e7b320f32490a6671e42"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/shell_drop_2.mp3",
+          "bytes": 13835,
+          "sha256": "8f892e174f49b4ae2f2b958f2370b47546eeabf4ecd57894a918ecb191067580"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/shell_drop_3.mp3",
+          "bytes": 13835,
+          "sha256": "19bf8bd7713759999e532424817edf21c84fae862b9b85387d510d935562b5ee"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/shell_drop_4.mp3",
+          "bytes": 13835,
+          "sha256": "c30c77ac480c17641aa1adcbc8e12ba12fa51bd268874395c89aedff78363fa8"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/shell_drop_5.mp3",
+          "bytes": 13835,
+          "sha256": "4864b7b778ee42d57950e168b9d10850fbd618c3a6e130bab71d99e3b665ce1c"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/slide_release.mp3",
+          "bytes": 5894,
+          "sha256": "56911b082a21e901735765ab97d6c879a2d31de88833061e0b0ad8c804a7a74d"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/sniper_shot_1.mp3",
+          "bytes": 70022,
+          "sha256": "9642ea12ee22ed60da57e32e3e51468fb54887df039e16135c286165d1be3ab1"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/sniper_shot_2.mp3",
+          "bytes": 65424,
+          "sha256": "a2802df7ebc488800cbe437fc09685878ef59963b67f734205bb4c642b97ddb8"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/sniper_shot_3.mp3",
+          "bytes": 70023,
+          "sha256": "d0b6b667c4fb1590d3b0b25b83bcc663d637318eb71be7a6d0583ddb260f830e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_grass_1.mp3",
+          "bytes": 9238,
+          "sha256": "e493051282434d1be7916473ed65a9c6893cbea13c01da2117879e36b6ee41fd"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_grass_2.mp3",
+          "bytes": 9238,
+          "sha256": "df39f3537cc21c2366d1463b8866d0cc1d85264dc4c36ceee93b46ebe0b34e71"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_grass_3.mp3",
+          "bytes": 9238,
+          "sha256": "5324ad5bfaaab93a704bb99a707d6fb184dd56b7e526b805fc1ef1722278e47c"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_grass_4.mp3",
+          "bytes": 9238,
+          "sha256": "c8ccfd98dd59ad1585d12393966f2feb2a32334cac171b65af01cf7f05ff80ad"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_gravel_1.mp3",
+          "bytes": 8511,
+          "sha256": "46bad5ffde87c8411084b4e1bb287ecc8972f75411ef869a4fe10851393787c7"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_gravel_2.mp3",
+          "bytes": 9347,
+          "sha256": "2e9c6bab68f93a9311042db3684ec963b98eade89bcd0b85c651b0c8384c9059"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_gravel_3.mp3",
+          "bytes": 8929,
+          "sha256": "d9fb45158daf0b85671fef8adaa828b0cd892a1628f8922c6a9bf6525091867e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_gravel_4.mp3",
+          "bytes": 9347,
+          "sha256": "9f39af087f08b08c02bc83e241177e928c821b2b3a7860654493282b8720ef35"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_stone_1.mp3",
+          "bytes": 7148,
+          "sha256": "ad6881e82fb24e45390dadfd896cb738e44f0bebaecfbe696197010ba73bda80"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_stone_2.mp3",
+          "bytes": 6312,
+          "sha256": "04c6f5f0400d8e701ad5bb30bbef034eb809cacc80eb8753bc762d909b8c260b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_stone_3.mp3",
+          "bytes": 6730,
+          "sha256": "32458e0747e33deb8feb399f945502ccd8a1c86ee9f66ba7e7e80fae73970c93"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_stone_4.mp3",
+          "bytes": 6312,
+          "sha256": "3786507a5738e71b95c3bb0447fee2e447ae0769f58b49b6396a863ec0b89a15"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_water_1.mp3",
+          "bytes": 19687,
+          "sha256": "e6083efdf419096c77b203bf79e2dc83e0c319cc21615846fabc6f6f1de91028"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_water_2.mp3",
+          "bytes": 12581,
+          "sha256": "94215bf0e310a2895b4820da4c77089922c8805ec1fd191efea0e078b65fdc7b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_wood_1.mp3",
+          "bytes": 9238,
+          "sha256": "ab9b6ede0ca5b1a7dfc7c538b02536dac2da50b3133d6c3faa3304e9e7af5b2f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_wood_2.mp3",
+          "bytes": 9238,
+          "sha256": "907d1759f09f2d48f0959e0eae7acea353d87595dee036b5e4ed9f96254c6d5c"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_wood_3.mp3",
+          "bytes": 9238,
+          "sha256": "7558a27d97b80aaebb5bb50eedfcaf93a0e00e0776b7d60484f3a07338a410a9"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/step_wood_4.mp3",
+          "bytes": 9238,
+          "sha256": "ba9d0126ae6a81654596b83a12dded96ab8098dee3a42c176dc88e2e8a672ce1"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/tank_engine.mp3",
+          "bytes": 541301,
+          "sha256": "4767269f25eb37b1f5bf2c204bf866c4490411d2cf6552f71ba6871a28567e2e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/tank_tracks.mp3",
+          "bytes": 165137,
+          "sha256": "8c88b34313fd594b1eebccf12f999c66b28b1b281d535650e3656ca6a3feb759"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/ui_buy.mp3",
+          "bytes": 5058,
+          "sha256": "5efc1b3362b3ba2afa3c5b826ecb4f6e27c7130ba705d96d9e8a99b3cdfd7c4d"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/ui_click.mp3",
+          "bytes": 2968,
+          "sha256": "9aa7a2480222766c71dd7cf68502bdaee8604844bc98a06ac5def77b591ac333"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/ui_error.mp3",
+          "bytes": 7566,
+          "sha256": "e2b8da7fcda9d16742d01582f1cfbcaa6bb63e539b5aeaad5bf882d838066f7e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/ui_hover.mp3",
+          "bytes": 4222,
+          "sha256": "c2a21cdaaa0e39f6946b46b2c223585123b514ceb2fd1498c0c7b7be9b6883fe"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/ui_upgrade.mp3",
+          "bytes": 10492,
+          "sha256": "83fcb3ffdefa0f6a2a315cbc31814677be0fb969576c96d6ce5073cbbc69685f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/weapon_switch_1.mp3",
+          "bytes": 17179,
+          "sha256": "7a555c87ca75c936f6310abff2a2ccae2644130a478c671721fd093cedc5f765"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/weapon_switch_2.mp3",
+          "bytes": 13835,
+          "sha256": "1bfad72f43336407ce988bb4b77a58d26c7861e1776b49d967b4f014a506c749"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/weapon_switch_3.mp3",
+          "bytes": 15507,
+          "sha256": "8d7404400c437a6daa06a3b20d370e4169260ab8f7a25db02c7c5126627c0439"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_alert_1.mp3",
+          "bytes": 28046,
+          "sha256": "775b23176cd227f595ace50ee0e9d3effbe47715c1c0bc0730c985117364dfbb"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_alert_2.mp3",
+          "bytes": 27628,
+          "sha256": "e75c53e81ee3ef97b8f786a1ded8bba9bf69b99803077bb7dd99466d2cc6d741"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_alert_3.mp3",
+          "bytes": 23866,
+          "sha256": "2c7c9c74137335af9721c1ef2578a87d06ac1b384cd3877d336e3c89c6348a85"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_attack_1.mp3",
+          "bytes": 21358,
+          "sha256": "a3bb92cc8397bd1b2f7640cb8c14b1bb1892bfdf7cba542b95ba93a7cfdec914"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_attack_2.mp3",
+          "bytes": 20941,
+          "sha256": "7dade022aa41e8c3807dbcc6f0247aec3f9a19f015fa25508d97871115dfdf0e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_attack_3.mp3",
+          "bytes": 14253,
+          "sha256": "3ae7a41b8201d30e1de8a6a02eda2308664cb3bcefff4c0749619bfe02192f2e"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_death_1.mp3",
+          "bytes": 19687,
+          "sha256": "fe906ec18a7e0d2f896abf58d0b2f9f3db7cd8b2ba015bcf2250b50cd1e596c8"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_death_2.mp3",
+          "bytes": 18015,
+          "sha256": "4014a1e3bfb04fa3b8ed6541db96b1b818daabd542d9a3aa46e14151a9cac3ba"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_death_3.mp3",
+          "bytes": 10910,
+          "sha256": "71e72b6e93b6583cd3468415a845ea4f201cf8c01ff9dad392d72c3b529beab3"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_hurt_1.mp3",
+          "bytes": 12999,
+          "sha256": "0939973992bdd5c51dbaee8913b0db38def20c1b3883dfee1192d9e08235a647"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_hurt_2.mp3",
+          "bytes": 12999,
+          "sha256": "47799f9f361d86bf6372746b621ed61dfa0de20cda8aa67a29cf07b7d0cd4e5f"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_hurt_3.mp3",
+          "bytes": 13835,
+          "sha256": "abb996265572563b16c9264cb328e8ab837fef5a813b6153450902ad50dcf805"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_idle_1.mp3",
+          "bytes": 55213,
+          "sha256": "6bf8cf8e5ee499a695a34cc6aeeeac920ea306ddefc714f9884c9a446352e6c9"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_idle_2.mp3",
+          "bytes": 56885,
+          "sha256": "3251d8482194b2a22d9fe35cadfe624aef24826137de8c25aa25702a0524ab93"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_idle_3.mp3",
+          "bytes": 35151,
+          "sha256": "668e8576b343acd9c08c9557d67bf98d073354806572694a48fae0af6f8d009d"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_idle_4.mp3",
+          "bytes": 26374,
+          "sha256": "b35b73b222cb3d742bdc6f6422058e8ffd2a16ac610958efda878842b94d74ca"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_run_1.mp3",
+          "bytes": 15507,
+          "sha256": "99c12b57d3cd9e671092b60b52b331960cf4fd76f9cd70ef58fdd2c8cd239c4b"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_run_2.mp3",
+          "bytes": 29718,
+          "sha256": "13ebb6ecc600f9350112ccc522935d7dd21ba0908586bd2806ae5a7cb3125bc6"
+        },
+        {
+          "path": "web/valle-morta/assets/audio/zombie_run_3.mp3",
+          "bytes": 20105,
+          "sha256": "89c653ab74b4367b8fc8d6c544c76911720aea4c9acdccf20f6da375e4d0143c"
+        },
+        {
+          "path": "web/valle-morta/assets/buildings-HQKsTe9z.js",
+          "bytes": 93459,
+          "sha256": "444c0f9dfb7bb09dd32d9ccbe605b4eb4478599a9fcd3159705e4f52db070e53"
+        },
+        {
+          "path": "web/valle-morta/assets/index-BiRJ23l4.js",
+          "bytes": 530758,
+          "sha256": "6f18003b63c7219fa403657da6d38b7a531e8f5b68d10dc4c639e2116993a842"
+        },
+        {
+          "path": "web/valle-morta/assets/index-DvFC06Uc.css",
+          "bytes": 41517,
+          "sha256": "d5f1217d2497b25626a24ef6fa47a6fbeb851b06d41d03415f5021dc6d5e7cf5"
+        },
+        {
+          "path": "web/valle-morta/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+          "bytes": 25960,
+          "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+        },
+        {
+          "path": "web/valle-morta/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+          "bytes": 18748,
+          "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+        },
+        {
+          "path": "web/valle-morta/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+          "bytes": 11232,
+          "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+        },
+        {
+          "path": "web/valle-morta/assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+          "bytes": 18996,
+          "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+        },
+        {
+          "path": "web/valle-morta/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+          "bytes": 85068,
+          "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+        },
+        {
+          "path": "web/valle-morta/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "bytes": 48256,
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+        },
+        {
+          "path": "web/valle-morta/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+          "bytes": 10252,
+          "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+        },
+        {
+          "path": "web/valle-morta/assets/m/manifest.json",
+          "bytes": 4929,
+          "sha256": "368aeb9cd3ccaeaf00ed908f0c603e79f728f49f1a3782ccb97b10251f0c6fba"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/boss.glb",
+          "bytes": 3579064,
+          "sha256": "cd3c16c974d35b32d1a3749e2c9d4b64b2315dd03d55e8ca908654004d7604a2"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/boss_col_b.jpg",
+          "bytes": 57082,
+          "sha256": "c05a8f71442e8cc15fd8fb8b9ccb735b1797625c0149442da0672cf1039177cd"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/brute.glb",
+          "bytes": 2834208,
+          "sha256": "27a07dc3b85ca73c18f5f17c27a984d497ec3d76a23ccd168c725a0b654805d4"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/brute_col_b.jpg",
+          "bytes": 54331,
+          "sha256": "50e4b0c26e1de866cc06fbc87dc84de4b99b5be308783db7e9da0f6d16c8d6ab"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/heli.glb",
+          "bytes": 3960616,
+          "sha256": "c9dc376a2151b55751be2c5703a51891dddb812a0e64d8321ab50a761b402571"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/pistol.glb",
+          "bytes": 2011792,
+          "sha256": "30aeb570cccc63f62a9b5ae5f11eb8011d3bc70f24c4f2b55f4fb84a4f140aab"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/rifle.glb",
+          "bytes": 3372168,
+          "sha256": "fc8be937e7f05a230ab550f03bef177d3491248a0283a8ed25a62aafd674c1ea"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/runner.glb",
+          "bytes": 2252364,
+          "sha256": "a360953d39a4b2e83d59f75f6f3ab167455621a4fb3c8afc3e73551e402e242a"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/runner_col_b.jpg",
+          "bytes": 58304,
+          "sha256": "ab425ad14df889a46268faf95f5565993dd9b8df918b9ab3c1911c6e10124830"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/sniper.glb",
+          "bytes": 3423164,
+          "sha256": "291b4fb71a99a38032a0f1156e2a9be0eb1423c66c41527950596fcbdfa1b2e8"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/tank.glb",
+          "bytes": 3470980,
+          "sha256": "6d8485a962f123a1ea6400b4c77eab71cf0c9a55fc5f46c067f3629c4373ff27"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/tank_wreck.glb",
+          "bytes": 3164812,
+          "sha256": "fbe16bea447ec691c0aa351ff69181bdb87c19613b0caa7c76e63856fe36b659"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/zombie.glb",
+          "bytes": 2276252,
+          "sha256": "af615ca823d5a2f495b085f4d9be3caddcd2a43fc93525a49559dd6f33f033bb"
+        },
+        {
+          "path": "web/valle-morta/assets/m/models/zombie_col_b.jpg",
+          "bytes": 63552,
+          "sha256": "a34d825137f2fae8b57797b5538bc490f19bd3bf3dde749df14e24d338d013d1"
+        },
+        {
+          "path": "web/valle-morta/assets/m/terrain/far_h.png",
+          "bytes": 1710816,
+          "sha256": "5178f41aadc32092705fa77c05e78d956573d73d21875da23bbfd30b11bd7e08"
+        },
+        {
+          "path": "web/valle-morta/assets/m/terrain/far_mesh.bin",
+          "bytes": 7768256,
+          "sha256": "b78aed96c9d8906ab76c8a270f090becfd9b4d8921dddaa6806080b71f271a5a"
+        },
+        {
+          "path": "web/valle-morta/assets/m/terrain/far_n.jpg",
+          "bytes": 1041745,
+          "sha256": "9897602df75d6b8e4a082c3ff9c74153550397afd02adc373690b32820cab79d"
+        },
+        {
+          "path": "web/valle-morta/assets/m/terrain/local_n.jpg",
+          "bytes": 316268,
+          "sha256": "d2c74b29eaef6ad83dc950b9fddce77196688e96b14a594426ae8724077b1cfc"
+        },
+        {
+          "path": "web/valle-morta/assets/m/terrain/terrain.json",
+          "bytes": 224,
+          "sha256": "28fb5c2538ad56dd4e7ad80cebaff4c12f05dab0ed37e9c4e6876a1a51cb9aa3"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/bark_conifer_arh.jpg",
+          "bytes": 178625,
+          "sha256": "976a45c1719d483692e04757316681be51bf233d0fb6c1f54da791d7359be754"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/bark_conifer_col.jpg",
+          "bytes": 69470,
+          "sha256": "e00c6ce3f3b910c60e6fa6ea613e4e1b7d24261b7426de9383d57b5405568a0e"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/bark_conifer_nrm.jpg",
+          "bytes": 302682,
+          "sha256": "1c4ad4815a7d810c5e49eb3b8d2eeba202805bc7cbf82944af961a8957cd8f57"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/bark_deciduous_arh.jpg",
+          "bytes": 117794,
+          "sha256": "1a6c31e65ad134e8b085ab446bf72df44caaac0db7a0811fff02d15c7d51b66c"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/bark_deciduous_col.jpg",
+          "bytes": 77768,
+          "sha256": "ffebac6254c842556d0ec14af73e18656f3dc2076414288f11d9e3b2dbb33f7e"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/bark_deciduous_nrm.jpg",
+          "bytes": 217266,
+          "sha256": "6456c9401a0af6a566688faf6d6745cc56cc14d8669d6034ece7d62352bddc22"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/cobblestone_arh.jpg",
+          "bytes": 204417,
+          "sha256": "d17e94bad51c88a9bde37104373d1e7c9a649ae303ecdbb03bdffc7535e567fd"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/cobblestone_col.jpg",
+          "bytes": 91610,
+          "sha256": "133e80b426145f65ed5ba83af847bc6f83692828b45b99445470173eaf1bd4a6"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/cobblestone_nrm.jpg",
+          "bytes": 289920,
+          "sha256": "61b6f2e7221a52404b01002eb4aca246c183461f084169f6ef049e040cb3fd3b"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/concrete_old_arh.jpg",
+          "bytes": 57612,
+          "sha256": "95b701b1de740892201b9eb0f4db3e5096eb49da6e38ee877e7670a876f57d27"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/concrete_old_col.jpg",
+          "bytes": 38202,
+          "sha256": "80e78644527453c62bb8f7a54d0f5a4ca1be25eccaeacf902c6f49a961cb9636"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/concrete_old_nrm.jpg",
+          "bytes": 171477,
+          "sha256": "257dec4a0c20f6edf910fa5a8052d9d840d8b9231c6b417fd93a11c6f25a4333"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/dirt_mud_arh.jpg",
+          "bytes": 152922,
+          "sha256": "508eddcbdaa2e48be21ac743641d8b030e3f42415f1f1872a0a01dba72e16a9d"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/dirt_mud_col.jpg",
+          "bytes": 46984,
+          "sha256": "e526223e29d948943889b170b7f52c22029583406a4bcbf30ebfcf9578f17b82"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/dirt_mud_nrm.jpg",
+          "bytes": 217351,
+          "sha256": "59aba18f9b4fbdc2de77e208bcf1ea03d1632f6d48020bfe5cc293c8d7c005e9"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/forest_floor_arh.jpg",
+          "bytes": 115585,
+          "sha256": "66d5aa7efbbaf0ac7f10b5262819c7f56a40881d58eafd24736749e92480e9c9"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/forest_floor_col.jpg",
+          "bytes": 68175,
+          "sha256": "319248f6f473f610719a60a4138c2b67a7156ee5ec45f1305304d1be331d4472"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/forest_floor_nrm.jpg",
+          "bytes": 281667,
+          "sha256": "0b168f47cdca989a8feb17c8a2ecb660c5fc2edfe5a3cbb63a827f0786d8e5a4"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/grass_ground_arh.jpg",
+          "bytes": 164910,
+          "sha256": "8e3b98ceca63c50b2ce6029cf7271f23e421e74924db0abb42428ff1a34f994d"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/grass_ground_col.jpg",
+          "bytes": 74170,
+          "sha256": "75b47f637278fe816994b9caccb8447193491f0fcaebca48cdaa9974609c86fa"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/grass_ground_nrm.jpg",
+          "bytes": 284268,
+          "sha256": "52fb7e633277b298c696c356644b316dc7e485206233a8ffb37d201abca6b8cb"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/gravel_road_arh.jpg",
+          "bytes": 163474,
+          "sha256": "84b0508c6ea950564a4871ee3ad0a0fd373923ab63070c83b20595b3ed841275"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/gravel_road_col.jpg",
+          "bytes": 77697,
+          "sha256": "bc40faee84bcc19013bda0949e97d2faa110f891970a8cac9fa6914be18fc1f7"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/gravel_road_nrm.jpg",
+          "bytes": 259740,
+          "sha256": "2f1239bcfeaa28176c692a00e835aaa3121e213aebd93a689e93d90c58db27ef"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/moss_arh.jpg",
+          "bytes": 121179,
+          "sha256": "4983ac7b1f7717be2c7e5835299c7ed2d1153641494fff005e1a4fc75ad9eae9"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/moss_col.jpg",
+          "bytes": 58373,
+          "sha256": "8888b3f758e1e9c0194e477945b515b86bf3c07e87ae0a77859ffeb732067a3c"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/moss_nrm.jpg",
+          "bytes": 311948,
+          "sha256": "04fdf64c336ec14052da38aeeb17c2582341243ef6285991fa4bd61c6ca6d81f"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/plaster_damaged_arh.jpg",
+          "bytes": 93213,
+          "sha256": "94937323b80ddf9ac5ba6783f3be94290d495edaab87b122e209ec7b53b61918"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/plaster_damaged_col.jpg",
+          "bytes": 60367,
+          "sha256": "76796fdd9ecd3e6c337b3300cdb8c16f73b473dc2fc50fd4fc014fe7f70ae8be"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/plaster_damaged_nrm.jpg",
+          "bytes": 184779,
+          "sha256": "d88ef02021be3fb5363ef0368c7d0952d06fbb98b5adc6ea47966be7a045555a"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/plaster_old_arh.jpg",
+          "bytes": 33961,
+          "sha256": "995ec485cb3613b26c81578c9ab5dd0e2c713e26c23cf277c7225c51c1f079c6"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/plaster_old_col.jpg",
+          "bytes": 40462,
+          "sha256": "7ab0aecb44a19728c0ceb220b37709e66480ea8cbf585803c0045cc8cbcf93c0"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/plaster_old_nrm.jpg",
+          "bytes": 116591,
+          "sha256": "23c17b062c46bda55bda7a6589fbbed6e70237393daadae8259a3d1d3e8f1fba"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/riverbed_pebbles_arh.jpg",
+          "bytes": 177626,
+          "sha256": "210e65ad49711d1b6403033a4f20c68b607b846397b9960e695c81f1e3acd6e3"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/riverbed_pebbles_col.jpg",
+          "bytes": 82844,
+          "sha256": "3b85cd32c1ef06d436aaf0bd318691e76b949dfac64ed9547f663a2cb42424b7"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/riverbed_pebbles_nrm.jpg",
+          "bytes": 252374,
+          "sha256": "0650b2c48c3221a4e84307f3d7c89ba80d5c26c8c1bb2a657d8232bebadecdf1"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rock_limestone_arh.jpg",
+          "bytes": 155227,
+          "sha256": "bc92caf9b20861048c8c105c7943a7c79a63774720d6a602fc667c9234620002"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rock_limestone_col.jpg",
+          "bytes": 76071,
+          "sha256": "43460b6d198bb90f1c89bf5e8874d8fe9ec84f9632946d4ca7d8106e064e6785"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rock_limestone_nrm.jpg",
+          "bytes": 280218,
+          "sha256": "6a6506402533cd07dc1e620f855b63b45d8c6f3273ddfeed22d04f806d3ca83d"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/roof_tiles_arh.jpg",
+          "bytes": 99832,
+          "sha256": "1c6d9aa794d173c61f7fde698d342870094d675f2b011993dac928af92cb9ca2"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/roof_tiles_col.jpg",
+          "bytes": 65727,
+          "sha256": "beb9a2161d6a0f8e49d9968475b037222c24a974d2650f914f82bc74b50913a3"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/roof_tiles_nrm.jpg",
+          "bytes": 170065,
+          "sha256": "c324f9326294d656869eec80442d1f1d25351a00a774b44c4b3db9034c807f2c"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rubble_arh.jpg",
+          "bytes": 141717,
+          "sha256": "386bbed33bf31d10d54f3c17005551a8e3c24991a1d41b12999d39172fabea06"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rubble_col.jpg",
+          "bytes": 85329,
+          "sha256": "515eebb8fe23a6046846a40bcf9d0ee7a1002a44cf960d653f616f03f641784d"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rubble_nrm.jpg",
+          "bytes": 296956,
+          "sha256": "b335bbd92c0ba3e7db098c7cc67f1633847214d8e230e7f89b1decc89084a9d0"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rust_metal_arh.jpg",
+          "bytes": 102833,
+          "sha256": "63d5167184e2ed9abf73fb823096f57ecab38eed35e7407538030151af6f2f46"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rust_metal_col.jpg",
+          "bytes": 65918,
+          "sha256": "f9b08eace7b7083ece4e510ab4fdc8bcf3e443ee6bac32ee77e6a021b56b6418"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rust_metal_mask.jpg",
+          "bytes": 77370,
+          "sha256": "44c34696fb52884990943be267075c7a1e4122f5a634b1a4b628e3041fd4c330"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/rust_metal_nrm.jpg",
+          "bytes": 201388,
+          "sha256": "340f1eee5a7cd8b30033978db2c06ae594c3a42a7c580473898d374940f8a960"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/slate_dark_arh.jpg",
+          "bytes": 89747,
+          "sha256": "0764177e2d5bef439f0dd4c30f1e1e5497426c7931987f117a3ee29bff552c2c"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/slate_dark_col.jpg",
+          "bytes": 42919,
+          "sha256": "117ab458e3da90ca6e6abed1ef964c159b6070e354d537c83075a82bd2343f64"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/slate_dark_nrm.jpg",
+          "bytes": 116414,
+          "sha256": "0468d8d2dc1b15bb1e1b72a4803d02116a620094f172895703753bc2fd8d43a4"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/stone_blocks_arh.jpg",
+          "bytes": 83473,
+          "sha256": "bdb0d5601f027de3116b28706f5adca3bbab30a7a072ec08dd1f36a0220cc95b"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/stone_blocks_col.jpg",
+          "bytes": 53996,
+          "sha256": "436e6397e1a1cafaa7e09db29b5e04485947b490655432ede2155ccf40a1f59d"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/stone_blocks_nrm.jpg",
+          "bytes": 187812,
+          "sha256": "b851012a9cc767e66b5aff36b6b2cf53f39e64b6c0c2b8f8640c5d5048b7c237"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/stone_masonry_arh.jpg",
+          "bytes": 134715,
+          "sha256": "ef4b91e53379d8acbe4a869692f744dd97f0321279abd72f222c32dbda36680a"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/stone_masonry_col.jpg",
+          "bytes": 75511,
+          "sha256": "6a8b2502a48c35366af70b263dd286d8e4d0d567f04b0a1c360f5d8ce03afc9a"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/stone_masonry_nrm.jpg",
+          "bytes": 262157,
+          "sha256": "11631f0743fb9a50aef3a0db6a089d0ee6a83ea38bbbe77d3bbdf64cc8e0a83e"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_beam_arh.jpg",
+          "bytes": 65445,
+          "sha256": "d367d9786d6db29c96cf67cb85199940a2901145e274f6b3ac9aff314fda90e4"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_beam_col.jpg",
+          "bytes": 44718,
+          "sha256": "ca0998bd3c5a9a86be5c063883b50b329ac01503b43fe654e62c0048c4fe3e73"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_beam_nrm.jpg",
+          "bytes": 127255,
+          "sha256": "3b2154281fc96b5ecbcea889af7539f8f6d48bb66323783e59523df28111f2a2"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_charred_arh.jpg",
+          "bytes": 201085,
+          "sha256": "0565da0482e96beec99a252ad1e453c7e3ac2774e1e8b1b6bb376870482e03a3"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_charred_col.jpg",
+          "bytes": 50214,
+          "sha256": "bda3256ce3b5dff64498dd3c6966bce2f04a8c6597270cae2c1b00b1f6505430"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_charred_nrm.jpg",
+          "bytes": 266877,
+          "sha256": "87664b18d7f729c6d71447f01bf31ac281f07bfb1f6a9a2018d1d45dac2f5d8e"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_planks_arh.jpg",
+          "bytes": 73393,
+          "sha256": "8cf82bddb7171e2637a1f65eee2dce7848ad8e23133dd1888a7213c50e9bdd77"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_planks_col.jpg",
+          "bytes": 49282,
+          "sha256": "f1269fadab016cc1308ddf5c464f2f53ff867fcc1ab422e5dda056af2b40073f"
+        },
+        {
+          "path": "web/valle-morta/assets/m/tex/wood_planks_nrm.jpg",
+          "bytes": 110649,
+          "sha256": "3a5a1580ff8944787127f658940fd43772bc5750991f4227c877bfede05fce51"
+        },
+        {
+          "path": "web/valle-morta/assets/materials-DWzFYslB.js",
+          "bytes": 370068,
+          "sha256": "957cd095997bf6bf99d01443bddecfdb4614b932995e7006fcf4d2c38f192b25"
+        },
+        {
+          "path": "web/valle-morta/assets/models/pistol.anim.json",
+          "bytes": 1701,
+          "sha256": "12d699cff08581e74ff7451dc7217b8566bb9e0f6faabd1c0aaf083b6895310c"
+        },
+        {
+          "path": "web/valle-morta/assets/models/rifle.anim.json",
+          "bytes": 1364,
+          "sha256": "5f69cd0cfcbc5afd51a9b8a17f956b386e3613efdc89629dddeb6c679a914774"
+        },
+        {
+          "path": "web/valle-morta/assets/models/sniper.anim.json",
+          "bytes": 2353,
+          "sha256": "847e9fd6fa1201095cb7037bc19c206e634c59b0a2c6370ea0083b3445977df8"
+        },
+        {
+          "path": "web/valle-morta/assets/props-CUs248E9.js",
+          "bytes": 29727,
+          "sha256": "b32d09662d908fbe49fb35825bacd2dec116741fb2f9704051024616b23c4f3d"
+        },
+        {
+          "path": "web/valle-morta/assets/shared-Dvr2FXsw.js",
+          "bytes": 3553,
+          "sha256": "faac8600e2632ed636fe881f21ee39ca4cd2fa909a4ec7404c66ead3eae85183"
+        },
+        {
+          "path": "web/valle-morta/assets/terrain/local_h.png",
+          "bytes": 8209489,
+          "sha256": "1c8cad256a17a0170a250294b531b06e8d55428b27461f8af9612aa86c45cd44"
+        },
+        {
+          "path": "web/valle-morta/assets/terrain/mask_a.png",
+          "bytes": 2581902,
+          "sha256": "57ec19830b1a20315075e2159c7ef9f5f606b1734e2d7e7aa2cb004f60ba30cd"
+        },
+        {
+          "path": "web/valle-morta/assets/terrain/mask_b.png",
+          "bytes": 102029,
+          "sha256": "6a6132975fb40146ae0393462a8a452330f06ebd1d400c8bc7f0d5970684cfc6"
+        },
+        {
+          "path": "web/valle-morta/assets/terrain/mask_c.png",
+          "bytes": 455529,
+          "sha256": "ca947f3b819b2b72d907fac0f125e0d7a8f71990f55c307fe89306d636c77763"
+        },
+        {
+          "path": "web/valle-morta/assets/tex/materials.json",
+          "bytes": 2161,
+          "sha256": "3d6ee66ed51e89dcd2d4d94c38c2b9058e155b218844d78a8bd1ce55996c3410"
+        },
+        {
+          "path": "web/valle-morta/assets/three.core-BF58tRDi.js",
+          "bytes": 383441,
+          "sha256": "2a7443fb04c485eac7af9e2ffab7f114570c29dbb45921d8af899c7ceece1c34"
+        },
+        {
+          "path": "web/valle-morta/assets/vegetation-CM82EyYh.js",
+          "bytes": 57081,
+          "sha256": "2f8dafeeefe7ba20c012c726e33e9b8dca128fab58dd69dd64858eb62a0e2a04"
+        },
+        {
+          "path": "web/valle-morta/assets/water-ywNFRIXT.js",
+          "bytes": 11433,
+          "sha256": "1c362407f317b335102b727d778f88ad34049d0f9af00495c448561841147bbb"
+        },
+        {
+          "path": "web/valle-morta/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/valle-morta/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/valle-morta/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/valle-morta/game-config.json",
+          "bytes": 608,
+          "sha256": "af688d2ccc319fc79d9fb516a74ca29bd4832020ffb442da75851d1e36efa2c9"
+        },
+        {
+          "path": "web/valle-morta/gamepad.css",
+          "bytes": 365,
+          "sha256": "5f7a00363d9f392d063f2fb1fc444e87bc024a1e9b6b80d1556494cda92b5838"
+        },
+        {
+          "path": "web/valle-morta/gamepad.js",
+          "bytes": 6389,
+          "sha256": "fc8fcc82c4ea18cbd18fb32cf0da41c0a71d7c142488c519b8c1ba2de44111ee"
+        },
+        {
+          "path": "web/valle-morta/host/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/valle-morta/host/input.js",
+          "bytes": 13578,
+          "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+        },
+        {
+          "path": "web/valle-morta/host/standard-gamepad.js",
+          "bytes": 3571,
+          "sha256": "30775bbf4be4322d6549d0bdb7253e64207fe19a4a0a6555d6a1c5c8742fac00"
+        },
+        {
+          "path": "web/valle-morta/icons/apple-touch-icon.png",
+          "bytes": 1600,
+          "sha256": "424630ba8c1d9ac15e0d8e8684ba1217d6d8dba39daa79493f97e917f3329104"
+        },
+        {
+          "path": "web/valle-morta/icons/icon-192.png",
+          "bytes": 2225,
+          "sha256": "706e9b1f6ff8bdbaf6de66e01648ab4d83ee2a0a5475b2cdc12d19c251faf729"
+        },
+        {
+          "path": "web/valle-morta/icons/icon-512.png",
+          "bytes": 5993,
+          "sha256": "283b036e9fc08186df8feaf4d7498336fdc9c88ecd0e6837d62e9ad7b7a5e18d"
+        },
+        {
+          "path": "web/valle-morta/icons/icon-maskable-512.png",
+          "bytes": 4242,
+          "sha256": "1ebb84438a193ea993d52ea5e4ef3e44b92ce4a7f13858047c3f97008f7f0825"
+        },
+        {
+          "path": "web/valle-morta/thumb.png",
+          "bytes": 538986,
+          "sha256": "748ebc15a8e03775f9288dfbe9feca5b84683183761768bf92890a5674b06fe2"
+        },
+        {
+          "path": "web/valle-morta/tv.html",
+          "bytes": 1746,
+          "sha256": "4adcc598c009b7885746ba5e532702985aeeba6a302a2c55950abbcc90023e1a"
+        },
+        {
+          "path": "web/valle-morta/upstream-changes.txt",
+          "bytes": 5974,
+          "sha256": "34aee1ae69166615b4abd0e2ba2b7cbeddbda36c4bf78013467b3d92f22ca4be"
         }
       ]
     },

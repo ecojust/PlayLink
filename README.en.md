@@ -86,13 +86,13 @@ Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi con
 
 <!-- game-index:start -->
 
-**51 games**
+**55 games**
 
-[Racing and sports (15)](#controller-racing) · [Action, RPGs and exploration (9)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (17)](#controller-racing) · [Action, RPGs and exploration (11)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### Racing and sports (15)
+### Racing and sports (17)
 
 <table>
   <tr>
@@ -117,13 +117,19 @@ Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi con
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html?lang=en"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html?lang=en"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>Dolmuş</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html?lang=en"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (9)
+### Action, RPGs and exploration (11)
 
 <table>
   <tr>
@@ -140,8 +146,8 @@ Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi con
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
@@ -230,13 +236,15 @@ Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi con
 
 <!-- game-index:end -->
 
+MAAD MAXXING requires a GPU and browser with WebGPU support. On Android TV, the system WebView must also support WebGPU. Starry Nightrider runs offline in single-player mode and stores your personal best on the device.
+
 KINDLE requires WebGL 2. Its macOS 0.1.0 package passed native Apple Silicon and Rosetta testing. The game did not finish initializing on the Intel Mac test runner. The signed Android TV 0.1.1 build has only partial emulator verification.
 
-### Game repositories, authors and licenses
+### Game sources, authors and licenses
 
 Licenses apply to the source revision used by pureTV. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
 
-| Game | Original repository | Author | Game code license |
+| Game | Original repository or release page | Author | Game code license |
 | --- | --- | --- | --- |
 | Neon Rush | [ecojust/pureTV / neon-rush](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/neon-rush) | ecojust / 桔子桑 | [MIT](game-library/web/neon-rush/puretv-licenses/game-LICENSE) |
 | Used Car Racing | [ecojust/pureTV / used-car-racing](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/used-car-racing) | ecojust / 桔子桑 | [MIT](game-library/web/used-car-racing/puretv-licenses/game-LICENSE) |
@@ -253,6 +261,8 @@ Licenses apply to the source revision used by pureTV. Each game’s bundled noti
 | Turbo Kart Rally | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/puretv-licenses/game-LICENSE) |
 | Dolmuş | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/puretv-licenses/game-LICENSE) |
 | Horizon Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [Undeclared](reference/docs/guide/horizon-drive/README.md) |
+| MAAD MAXXING | [Original release](https://maad-maxxing.vercel.app/) | Andrew Blumson | [Undeclared](game-library/web/maad-maxxing/NOTICE.md) |
+| Starry Nightrider | [Original release](https://starrynightrider.com/) | @ebbyamir | [Undeclared](game-library/web/starry-nightrider/NOTICE.txt) |
 | Alien Shooter | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | CF Transport Ship | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
 | Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder and the Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
@@ -262,6 +272,8 @@ Licenses apply to the source revision used by pureTV. Each game’s bundled noti
 | Nerd of Duty | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | sytaylor / mshumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
 | Gogh Strike | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter and the Gogh Strike contributors | [MIT](game-library/web/gogh-strike/puretv-licenses/game-LICENSE) |
 | Claude of Tanks | [Kevin-Liu-01/Claude-of-Tanks](https://github.com/Kevin-Liu-01/Claude-of-Tanks) | Kevin B. Liu | [MIT](game-library/web/claude-of-tanks/puretv-licenses/game-LICENSE) |
+| Saltline | [Claude Artifact](https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA) | Felix Rieseberg / Claude Fable 5.2 | [Undeclared](game-library/web/saltline/NOTICE.md) |
+| Valle Morta | [Leonxlnx/valle-morta](https://github.com/Leonxlnx/valle-morta) | Leonxlnx and the Valle Morta contributors | [MIT](game-library/web/valle-morta/LICENSE.txt) · [Audio credits (CC0, CC BY 3.0 or 4.0)](game-library/web/valle-morta/assets/audio/CREDITS.md) |
 | OpenAero DFW | [mutaaf/openaero-dfw](https://github.com/mutaaf/openaero-dfw) | Mutaaf Aziz | [MIT](game-library/web/openaero-dfw/puretv-licenses/game-LICENSE) |
 | Nova Lancer | [tanuu5/nova-lancer](https://github.com/tanuu5/nova-lancer) | たぬ (tanuu5) | [MIT](game-library/web/nova-lancer/puretv-licenses/game-LICENSE) |
 | Super Mario | [ecojust/pureTV / super-mario](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/super-mario) | ecojust / 桔子桑 | [MIT](game-library/web/super-mario/puretv-licenses/game-LICENSE) |

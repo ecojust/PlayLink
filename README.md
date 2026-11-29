@@ -86,13 +86,13 @@
 
 <!-- game-index:start -->
 
-**51 款游戏**
+**55 款游戏**
 
-[竞速与体育（15）](#controller-racing) · [动作、角色扮演与探索（9）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
+[竞速与体育（17）](#controller-racing) · [动作、角色扮演与探索（11）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### 竞速与体育（15）
+### 竞速与体育（17）
 
 <table>
   <tr>
@@ -117,13 +117,19 @@
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>涡轮卡丁拉力赛</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>多尔穆什 · 伊斯坦布尔小巴</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>地平线驾驶</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>荒漠狂飙</a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>星空夜骑</a></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
 <a id="controller-action"></a>
 
-### 动作、角色扮演与探索（9）
+### 动作、角色扮演与探索（11）
 
 <table>
   <tr>
@@ -140,8 +146,8 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>克劳德坦克</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>盐线</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>死亡山谷</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
@@ -230,13 +236,15 @@
 
 <!-- game-index:end -->
 
+《荒漠狂飙》需要支持 WebGPU 的显卡和浏览器，电视还需支持 WebGPU 的 Android System WebView。《星空夜骑》为离线单人版，最高分保存在当前设备。
+
 KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式下通过验证，Intel Mac 测试机未能完成初始化。Android TV 0.1.1 已签名，模拟器仅完成部分原生手柄验证。
 
-### 游戏原仓库、作者与许可证
+### 游戏来源、作者与许可证
 
 许可证按 pureTV 收录的源码版本列出。游戏所用音乐、美术、字体和第三方库的授权见各游戏随附声明。
 
-| 游戏 | 原仓库 | 作者 | 游戏代码许可证 |
+| 游戏 | 原仓库或发布页 | 作者 | 游戏代码许可证 |
 | --- | --- | --- | --- |
 | 霓虹飞车 | [ecojust/pureTV / neon-rush](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/neon-rush) | ecojust / 桔子桑 | [MIT](game-library/web/neon-rush/puretv-licenses/game-LICENSE) |
 | 极品二手车 | [ecojust/pureTV / used-car-racing](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/used-car-racing) | ecojust / 桔子桑 | [MIT](game-library/web/used-car-racing/puretv-licenses/game-LICENSE) |
@@ -253,6 +261,8 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 涡轮卡丁拉力赛 | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/puretv-licenses/game-LICENSE) |
 | 多尔穆什 · 伊斯坦布尔小巴 | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/puretv-licenses/game-LICENSE) |
 | 地平线驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [未声明](reference/docs/guide/horizon-drive/README.md) |
+| 荒漠狂飙 | [原作发布页](https://maad-maxxing.vercel.app/) | Andrew Blumson | [未声明](game-library/web/maad-maxxing/NOTICE.md) |
+| 星空夜骑 | [原作发布页](https://starrynightrider.com/) | @ebbyamir | [未声明](game-library/web/starry-nightrider/NOTICE.txt) |
 | 孤胆枪手 | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | 运输船 CF | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [未声明](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
 | 爆裂实验室 | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder 及 Clawd Pop 3D 贡献者 | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
@@ -262,6 +272,8 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 账本保卫战 | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | sytaylor / mshumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
 | 梵高突击 | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter 及 Gogh Strike 贡献者 | [MIT](game-library/web/gogh-strike/puretv-licenses/game-LICENSE) |
 | 克劳德坦克 | [Kevin-Liu-01/Claude-of-Tanks](https://github.com/Kevin-Liu-01/Claude-of-Tanks) | Kevin B. Liu | [MIT](game-library/web/claude-of-tanks/puretv-licenses/game-LICENSE) |
+| 盐线 | [Claude Artifact](https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA) | Felix Rieseberg / Claude Fable 5.2 | [未声明](game-library/web/saltline/NOTICE.md) |
+| 死亡山谷 | [Leonxlnx/valle-morta](https://github.com/Leonxlnx/valle-morta) | Leonxlnx 及 Valle Morta 贡献者 | [MIT](game-library/web/valle-morta/LICENSE.txt) · [音频逐项授权（CC0、CC BY 3.0 或 4.0）](game-library/web/valle-morta/assets/audio/CREDITS.md) |
 | 达拉斯飞行模拟 | [mutaaf/openaero-dfw](https://github.com/mutaaf/openaero-dfw) | Mutaaf Aziz | [MIT](game-library/web/openaero-dfw/puretv-licenses/game-LICENSE) |
 | 新星枪骑兵 | [tanuu5/nova-lancer](https://github.com/tanuu5/nova-lancer) | たぬ (tanuu5) | [MIT](game-library/web/nova-lancer/puretv-licenses/game-LICENSE) |
 | Super Mario | [ecojust/pureTV / super-mario](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/super-mario) | ecojust / 桔子桑 | [MIT](game-library/web/super-mario/puretv-licenses/game-LICENSE) |
