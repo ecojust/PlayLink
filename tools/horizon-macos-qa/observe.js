@@ -79,7 +79,7 @@
       performance.now() - naturalStart.time >= 1000 &&
       song.currentTime - naturalStart.position >= 1;
     handler.postMessage({
-      type: 'horizon', assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
+      type: 'horizon', unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
       focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
       paused: state?.paused ?? null, audioReady: audio?.ready ?? false,
       contextState: audio?.ac?.state ?? null, gameMuted: audio?.muted ?? null,

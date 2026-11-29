@@ -71,6 +71,7 @@ try:
     print('Observed',states(),flush=True)
     (wd/'result.json').write_text(json.dumps(states(),indent=2))
 finally:
+    print('::notice::'+json.dumps(states(),ensure_ascii=False),flush=True)
     if sock:sock.close()
     p.terminate()
     try:p.wait(8)
