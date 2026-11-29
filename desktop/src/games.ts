@@ -10,11 +10,12 @@ import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-p
 
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
 const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
+const horizon = 'horizon-drive';
 const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; downloaded?:boolean; releaseBase?:string; controls?:{zh:string; en:string}};
+type Game = Group & {category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; releaseBase?:string; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
 function hasWebPackage(game:Game):boolean {
@@ -65,6 +66,8 @@ type ActiveGame = {
   frame:HTMLIFrameElement;
   origin:string;
   ready:boolean;
+  hostSplash:boolean;
+  wasFullscreen?:boolean;
   enteredFullscreen?:boolean;
   localMount?:string;
   controller?:ControllerSession;
@@ -100,6 +103,7 @@ export class Games {
   private socketWork = Promise.resolve();
 
   private windowWork = Promise.resolve();
+  private focusRevision = 0;
 
   private readonly packaging:WebGamePackaging;
 
@@ -118,22 +122,30 @@ export class Games {
     this.player.addEventListener('click', event => {
       const target = event.target as HTMLElement;
       if (target.closest('[data-close-game]')) this.close();
+      else if (target.closest('[data-toggle-game-fullscreen]')) this.toggleFullscreen();
       else if (target.closest('[data-reveal-game-controls]')) {
         this.player.querySelector<HTMLButtonElement>('[data-close-game]')?.focus({preventScroll:true});
       }
     });
     document.addEventListener('fullscreenchange', () => this.syncBrowserFullscreen());
     document.addEventListener('webkitfullscreenchange', () => this.syncBrowserFullscreen());
-    // Tauri window fullscreen is independent of the DOM Fullscreen API.
-    if (desktop) window.addEventListener('resize', () => {
-      window.clearTimeout(this.resizeTimeout);
-      const active = this.active;
-      if (active) this.resizeTimeout = window.setTimeout(() => {
-        void getCurrentWindow().isFullscreen().then(full => {
-          if (this.active === active) this.player.toggleAttribute('data-native-fullscreen', full);
-        }).catch(() => {});
-      }, 150);
-    });
+    const syncActivity = () => this.syncActivity();
+    document.addEventListener('visibilitychange', syncActivity);
+    if (desktop) {
+      const win = getCurrentWindow();
+      const resyncWindow = () => this.scheduleWindowSync();
+      void win.onFocusChanged(({payload}) => {
+        ++this.focusRevision;
+        this.sendActivity(payload);
+        resyncWindow();
+      }).catch(() => {});
+      void win.onResized(resyncWindow).catch(() => {});
+      window.addEventListener('resize', resyncWindow);
+      document.addEventListener('visibilitychange', resyncWindow);
+    } else {
+      window.addEventListener('focus', syncActivity);
+      window.addEventListener('blur', () => queueMicrotask(syncActivity));
+    }
     window.addEventListener('pagehide', () => this.close());
     window.addEventListener('message', event => {
       const active = this.active;
@@ -141,11 +153,14 @@ export class Games {
       if (event.data?.type === 'puretv:game-exit') this.close();
       if (event.data?.type === 'puretv:game-ready') {
         active.ready = true;
-        this.player.setAttribute('data-game-ready', '');
-        window.clearTimeout(this.readyTimeout);
-        this.status('[data-frame-status]', '');
+        if (!active.hostSplash) this.revealGame();
         this.forward(active);
-        if (event.data.keepFocus !== true) active.frame.focus();
+        if (event.data.keepFocus !== true) active.frame.focus({preventScroll:true});
+        this.syncActivity();
+      }
+      if (active.hostSplash && event.data?.gameId === active.id &&
+          (event.data.type === 'puretv:game-first-frame' || event.data.type === 'puretv:game-start-error')) {
+        this.revealGame(event.data.type === 'puretv:game-first-frame');
       }
     });
   }
@@ -332,17 +347,96 @@ export class Games {
     this.packaging.open(id, gameName(game), game.kind, opener, () => this.markDownloaded(game, revision));
   }
 
-  private syncBrowserFullscreen():void {
-    const doc = document as Document & {webkitFullscreenElement?:Element};
-    this.player.toggleAttribute('data-browser-fullscreen', !!(doc.fullscreenElement || doc.webkitFullscreenElement));
+  private sendActivity(focused:boolean):void {
+    const active = this.active;
+    if (active?.hostSplash && active.ready) active.frame.contentWindow?.postMessage(
+      {type:'puretv:game-activity', active:focused && !document.hidden}, active.origin);
   }
 
-  private createPlayer(id:string, title:string, loading:string, hint:string):ActiveGame {
+  private syncActivity():void {
+    if (!this.active?.hostSplash || !this.active.ready) return;
+    const revision = ++this.focusRevision;
+    if (desktop && !document.hidden) {
+      // The native window can stay active even when WebKit blurs the iframe during a Space transition.
+      void getCurrentWindow().isFocused().catch(() => document.hasFocus()).then(focused => {
+        if (revision === this.focusRevision) this.sendActivity(focused);
+      });
+    } else this.sendActivity(document.hasFocus());
+  }
+
+  private revealGame(ready = true):void {
+    this.player.removeAttribute('data-awaiting-game-frame');
+    this.player.toggleAttribute('data-game-ready', ready);
+    window.clearTimeout(this.readyTimeout);
+    this.status('[data-frame-status]', '');
+  }
+
+  private scheduleWindowSync():void {
+    window.clearTimeout(this.resizeTimeout);
+    const active = this.active;
+    if (!active) return;
+    const readWindow = () => {
+      void getCurrentWindow().isFullscreen().then(full => {
+        if (this.active === active) {
+          this.setFullscreenState('native', full);
+          this.syncActivity();
+        }
+      }).catch(() => {});
+    };
+    this.resizeTimeout = window.setTimeout(() => {
+      readWindow();
+      // AppKit can deliver its final resize before the Space transition commits.
+      this.resizeTimeout = window.setTimeout(readWindow, 900);
+    }, 150);
+  }
+
+  private setFullscreenState(kind:'native' | 'browser', full:boolean):void {
+    this.player.toggleAttribute('data-' + kind + '-fullscreen', full);
+    const button = this.player.querySelector<HTMLButtonElement>('[data-toggle-game-fullscreen]');
+    if (button) button.textContent = this.player.matches('[data-native-fullscreen],[data-browser-fullscreen]')
+      ? t('退出全屏') : t('进入全屏');
+  }
+
+  private syncBrowserFullscreen():void {
+    const doc = document as Document & {webkitFullscreenElement?:Element};
+    this.setFullscreenState('browser', !!(doc.fullscreenElement || doc.webkitFullscreenElement));
+    this.syncActivity();
+  }
+
+  private toggleFullscreen():void {
+    const active = this.active;
+    if (!active) return;
+    active.frame.focus({preventScroll:true});
+    if (desktop) {
+      this.windowWork = this.windowWork.then(async () => {
+        if (this.active !== active) return;
+        const win = getCurrentWindow();
+        const full = !(await win.isFullscreen());
+        if (this.active !== active) return;
+        await win.setFullscreen(full);
+        active.enteredFullscreen = full && !active.wasFullscreen;
+        if (this.active === active) {
+          this.setFullscreenState('native', full);
+          this.syncActivity();
+          this.scheduleWindowSync();
+        }
+      }).catch(() => {});
+    } else if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+    } else {
+      void this.player.querySelector('.game-player-content')?.requestFullscreen?.().catch(() => {});
+    }
+  }
+
+  private createPlayer(id:string, title:string, loading:string, hint:string, versionCode = 0):ActiveGame {
+    const keepWindow = this.source === 'online' && id === horizon;
+    const hostSplash = keepWindow && versionCode >= 4;
     const content = document.createElement('div');
     content.className = 'game-player-content';
     content.innerHTML = `<div class="game-player-controls"><div class="game-player-toolbar">
       <button type="button" data-close-game>← ${t('返回游戏列表')}</button>
       <h2 id="game-player-title">${escape(title)}</h2>
+      ${keepWindow ? `<button type="button" data-toggle-game-fullscreen>${t('进入全屏')}</button>` : ''}
       <div class="game-status" role="status" aria-label="${t('游戏状态')}" tabindex="0">
         <p><span data-frame-status></span> <span data-socket-status></span></p>
       </div>
@@ -353,9 +447,15 @@ export class Games {
     frame.title = title;
     frame.allow = 'gamepad; fullscreen; autoplay';
     frame.sandbox.add('allow-scripts', 'allow-same-origin', 'allow-pointer-lock');
-    const active:ActiveGame = {id, source:this.source, frame, ready:false, origin:''};
+    const active:ActiveGame = {id, source:this.source, frame, ready:false, origin:'', hostSplash};
     this.active = active;
-    content.append(frame);
+    this.player.toggleAttribute('data-awaiting-game-frame', hostSplash);
+    if (hostSplash) {
+      const stage = document.createElement('div');
+      stage.className = 'game-player-stage';
+      stage.append(frame);
+      content.append(stage);
+    } else content.append(frame);
     this.player.append(content);
     this.status('[data-frame-status]', loading);
     this.status('[data-socket-status]', hint);
@@ -367,13 +467,14 @@ export class Games {
         const appWindow = getCurrentWindow();
         const alreadyFullscreen = await appWindow.isFullscreen();
         if (this.active !== active) return;
-        if (!alreadyFullscreen) {
+        active.wasFullscreen = alreadyFullscreen;
+        if (!keepWindow && !alreadyFullscreen) {
           await appWindow.setFullscreen(true);
           active.enteredFullscreen = true;
         }
-        if (this.active === active) this.player.setAttribute('data-native-fullscreen', '');
+        if (this.active === active) this.setFullscreenState('native', alreadyFullscreen || !keepWindow);
       }).catch(() => {}); // The player still fills the window if fullscreen is unavailable.
-    } else if (!this.player.hasAttribute('data-browser-fullscreen')) {
+    } else if (!keepWindow && !this.player.hasAttribute('data-browser-fullscreen')) {
       void content.requestFullscreen?.().catch(() => {});
     }
     return active;
@@ -425,8 +526,17 @@ export class Games {
     if (!game || this.active || !hasWebPackage(game)) return;
     const loading = desktop && !game.downloaded ? t('正在准备本地游戏，首次使用需要下载…') : t('正在加载游戏…');
     const hint = game.controls ? game.controls[gameLanguage()] : desktop ? t('正在启动无线手柄服务…') : t('可使用键盘游玩。');
-    const active = this.createPlayer(id, gameName(game), loading, hint);
-    const frame = active.frame;
+    const active = this.createPlayer(id, gameName(game), loading, hint, game.versionCode);
+    const navigate = (base:string) => {
+      const url = new URL(gameUrl(base, id));
+      if (active.hostSplash) url.searchParams.set('hostSplash', '1');
+      if (!desktop || active.hostSplash) this.readyTimeout = window.setTimeout(() => {
+        if (this.active !== active) return;
+        if (!active.ready) this.player.removeAttribute('data-awaiting-game-frame');
+        this.status('[data-frame-status]', t('游戏加载较慢，请检查网络。'));
+      }, 25000);
+      active.frame.src = url.href;
+    };
     if (desktop) {
       const revision = packageRevision(this.catalog!, game);
       const transfer = this.player.querySelector<HTMLElement>('[data-game-download-progress]')!;
@@ -444,7 +554,7 @@ export class Games {
         if (this.active === active) {
           active.origin = url.origin;
           this.status('[data-frame-status]', t('正在加载游戏…'));
-          frame.src = gameUrl(base, id);
+          navigate(base);
         }
       }).catch(error => {
         if (this.active === active) {
@@ -456,10 +566,7 @@ export class Games {
       });
     } else {
       active.origin = new URL(libraryWeb).origin;
-      frame.src = gameUrl(libraryWeb, id);
-      this.readyTimeout = window.setTimeout(() => {
-        this.status('[data-frame-status]', t('游戏加载较慢，请检查网络。'));
-      }, 25000);
+      navigate(libraryWeb);
     }
     if (desktop && game.kind !== 'hosted') {
       this.socketWork = this.socketWork.then(() => this.startControllers(active)).catch(() => {
@@ -517,6 +624,7 @@ export class Games {
     const active = this.active;
     if (!active) return;
     this.active = undefined;
+    ++this.focusRevision;
     window.clearTimeout(this.readyTimeout);
     active.unlisten?.();
     if (active.localMount) void invoke('release_local_game', {url:active.localMount}).catch(() => {});
@@ -528,6 +636,7 @@ export class Games {
       }).catch(() => {});
     }
     window.clearTimeout(this.resizeTimeout);
+    this.player.removeAttribute('data-awaiting-game-frame');
     this.player.removeAttribute('data-native-fullscreen');
     this.player.removeAttribute('data-game-ready');
     this.player.close();

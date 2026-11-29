@@ -11,7 +11,7 @@ const keyboard = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRig
   KeyP: 'START', KeyZ: 'A', KeyX: 'B', KeyC: 'X', KeyV: 'Y' };
 
 function controllerPlayer(player) {
-  if (player.transport === 'wifi') return player;
+  if (player.transport === 'wifi' || (player.transport === 'phone' && typeof player.buttons?.START === 'boolean')) return player;
   // Game Kit's phone room predates the transport field. Its x/y axes are
   // distinct from the two face buttons, including when several are held.
   if (player.transport !== 'phone' && (player.transport || typeof player.x !== 'number' || typeof player.y !== 'number')) return player;
@@ -36,6 +36,7 @@ export function createInputReducer() {
         : JSON.stringify([player.id, player.controllerId, player.session]);
       const nextEpoch = player?.cancelSeq ?? null;
       const changed = source !== nextSource || (!!source && epoch !== nextEpoch);
+      const sourceChanged = !!source && nextSource !== source;
       const cancelled = resetPending || (changed && !!source);
       const quarantine = cancelled || (changed && hasSeenController && !!nextSource);
       const raw = empty();
@@ -52,7 +53,7 @@ export function createInputReducer() {
       }
       previous = buttons; source = nextSource; epoch = nextEpoch; resetPending = false;
       if (player) hasSeenController = true;
-      return { buttons, pressed, released, connected: !!player, transport: player?.transport || null, cancelled, players: copy(players), source };
+      return { buttons, pressed, released, connected: !!player, transport: player?.transport || null, cancelled, sourceChanged, players: copy(players), source };
     }
   };
 }
@@ -110,9 +111,9 @@ export function createController(options = {}) {
   function acceptInfo(value) {
     if (value && typeof value === 'object') info = copy(value);
   }
-  function suspend() {
+  function suspend(reason) {
     heldKeys.clear(); localPulse = empty(); reducer.cancel();
-    options.onSuspend?.();
+    options.onSuspend?.(reason);
   }
   function setKey(code, action, down) {
     if (!down) { heldKeys.delete(code); return; }
@@ -135,17 +136,18 @@ export function createController(options = {}) {
       const action = nativeKeys[key]; if (!action) return;
       setKey('native:' + key, action, down);
     },
-    focus(focused) { if (!focused) suspend(); },
-    suspend(paused) { if (paused) suspend(); },
-    resume() {},
+    focus(focused) { if (!focused) suspend('focus'); else options.onResume?.(); },
+    suspend(paused) { if (paused) suspend('suspend'); },
+    resume() { options.onResume?.(); },
     roomInfo: acceptInfo,
-    networkChanged(value) { acceptInfo(value); suspend(); }
+    networkChanged(value) { acceptInfo(value); suspend('network'); }
   };
   root.PureGame = hooks;
-  const onVisibility = () => { if (document.hidden) suspend(); };
+  const onBlur = () => suspend('blur');
+  const onVisibility = () => { if (document.hidden) suspend('hidden'); };
   root.addEventListener('keydown', onKey, true);
   root.addEventListener('keyup', onKey, true);
-  root.addEventListener('blur', suspend);
+  root.addEventListener('blur', onBlur);
   document.addEventListener('visibilitychange', onVisibility);
   function render() {
     root.PureTVControllerAdapter.renderClients(view.clients, frame.players, { language: 'zh' });
@@ -200,7 +202,7 @@ export function createController(options = {}) {
       localPulse = empty();
       frame = { ...reducer.read(sample, local), info: copy(info), pollCount: frame.pollCount + 1, native: !!root.PureGameHost, inputAvailable: !!root.PureGameHost };
       render();
-      if (frame.cancelled) options.onCancel?.();
+      if (frame.cancelled) options.onCancel?.(frame);
       return copy(frame);
     },
     peek() { return copy(frame); },
@@ -208,7 +210,7 @@ export function createController(options = {}) {
     cancel: suspend,
     destroy() {
       root.removeEventListener('keydown', onKey, true); root.removeEventListener('keyup', onKey, true);
-      root.removeEventListener('blur', suspend); document.removeEventListener('visibilitychange', onVisibility);
+      root.removeEventListener('blur', onBlur); document.removeEventListener('visibilitychange', onVisibility);
       if (root.PureGame === hooks) {
         root.PureGame = previousHost;
         delete document.body.dataset.puretvPlaying;
