@@ -28,6 +28,11 @@ for folder in raws:
     intervals=json.loads((folder/'intervals.json').read_text())
     actual=decode(folder/'coreaudio.wav')
     calibration=report['calibrationDetected']
+    run_result=folder/'result.json'
+    rapid=json.loads(run_result.read_bytes()).get('rapidTcpCamera') if run_result.is_file() else None
+    if rapid:
+        print('::notice title=Consecutive TCP taps::'+json.dumps(rapid))
+        if not rapid['passed']: failures.append('double TCP camera tap')
     print('::notice title=CoreAudio capture::'+json.dumps({'calibration':calibration,'seconds':len(actual)/rate,'intervals':len(intervals)}))
     if not calibration or len(intervals)!=10:failures.append('incomplete capture or missing calibration')
     for sample in intervals:
@@ -60,7 +65,7 @@ for folder in raws:
         measurements.append({'label':label,**result})
         print('::notice title=Mac system '+label+'::'+json.dumps(result))
         if not passed:failures.append(label)
-    (folder/'system-metrics.json').write_text(json.dumps({'calibration':calibration,'measurements':measurements},indent=2))
+    (folder/'system-metrics.json').write_text(json.dumps({'calibration':calibration,'rapidTcpCamera':rapid,'measurements':measurements},indent=2))
 if failures:
     print('::error title=Failed audio intervals::'+json.dumps(failures))
     sys.exit(1)
