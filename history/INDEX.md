@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-29-007](2026-11-29-007.md) | completed | 发布 M12-R2 手柄设计 | 模型与设计图通过文件核对。[PR #138](https://github.com/ecojust/pureTV/pull/138) |
+| [2026-11-29-007](2026-11-29-007.md) | completed | M12 手柄与 PS2 布局双摇杆 | R3 共用子板和 44.5 mm 轴距已通过模型检查。[R3 模型](../reference/joystick-design/M12-R3.blend) · [PR #138](https://github.com/ecojust/pureTV/pull/138) |
 | [2026-11-29-006](2026-11-29-006.md) | completed | 归档模块化手柄机械设计 | reference/joystick-design 已包含 Blender 模型、生成脚本、预览、尺寸及装配验证边界。 |
 | [2026-11-29-005](2026-11-29-005.md) | completed | 保留 Web 游戏原版操作与界面 | 移除地平线驾驶额外按钮，两款射击游戏通过键鼠、模拟手柄和混合输入回归。[PR #136](https://github.com/ecojust/pureTV/pull/136) |
 | [2026-11-29-004](2026-11-29-004.md) | completed | 收录四款手柄网页游戏 | 55 款目录及双语卡片已更新，四款新增游戏通过浏览器手柄验证。[PR #135](https://github.com/ecojust/pureTV/pull/135) · [游戏入口](https://ecojust.github.io/pureTV/) |

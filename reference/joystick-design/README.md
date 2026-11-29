@@ -2,6 +2,29 @@
 
 这套设计用 M12 自复位按钮、硅胶堵头和可拆面板组成可重排的手柄，内部容纳 ESP32 DevKitC。用户通过换位按钮、堵头和接线调整布局。当前交付为可继续编辑的 Blender 机械样机。
 
+## M12-R3 共板双摇杆
+
+[下载 R3 Blender 模型](M12-R3.blend) · [查看整机和子板设计图](images/M12-R3-design.png) · [Blender 生成脚本](build_m12_r3.py)
+
+R3 把两个摇杆由 R2 的 134 mm 中心距收至 **44.5 mm**。两根轴对称安装在同一块可拆子板上，四颗 M2 螺钉从板底锁入上壳。前壳和底壳的中桥同步加深，以容纳子板。模型有五个场景，第五个场景可单独查看机芯、板形、连接器和固定件。
+
+![M12-R3 整机与双摇杆 PCB](images/M12-R3-design.png)
+
+| 装配基准 | R3 模型尺寸（mm） |
+| --- | --- |
+| 左右轴心（X, Y） | (−22.25, −40.0) 和 (+22.25, −40.0) |
+| 共用子板最大长 × 宽 × 厚 | 82 × 48 × 1.6；X 从 −41 到 +41，Y 从 −54 到 −6 |
+| 四个 M2 安装孔中心（X, Y） | (±38.15, −45.8) 和 (±12.85, −25.4)，通孔 Ø2.3 |
+| 面板开孔 | 每根轴 Ø24；上方保留原有 25 个 M12 按钮位 |
+
+**轴距依据。** 从 DualShock 2 拆机照片标出两组摇杆的安装脚，在同一 PCB 平面做透视校正。以 SparkFun 同型摇杆封装的 13.335 × 15.24 mm 安装脚矩形为标尺，仅用 8 个安装脚拟合得 44.46 mm；加入电位器的 2.54 mm 脚距后得 44.43 mm。模型取名义值 44.5 mm。这是用同型封装定标的照片估算，约有 1 mm 的读图与型号不确定性。[iFixit 拆机](https://www.ifixit.com/Teardown/DualShock+2+Teardown+How+It+Works/107082) · [原板照片](https://guide-images.cdn.ifixit.com/igi/gXUtDa6ZuS2fEh5M.full) · [SparkFun JOYSTICK 封装坐标](https://github.com/sparkfun/SparkFun-Eagle-Libraries/blob/2354daeed58cd6bcfcb97f2669765dce8ef2aaf0/SparkFun-Switches.lbr#L6165-L6207)
+
+**板形依据。** 另以 KSA1Q35A 原板照片复核，若按三脚电位器最外两脚跨距 5.0 mm 定标，该板外廓约 79 × 47 mm。R3 取 82 × 48 mm，为本机固定柱留边，并在靠按钮一侧增加四处避让。孔位、连接器和 1.6 mm 板厚均为本机设计值。机芯外廓参考 ALPS RKJXV 系列，原装索尼 PCB 的互换性、焊盘和引脚定义需另行确认。[KSA1Q35A 拆机图](https://www.ifixit.com/Guide/DualShock+2+D-Pad+Replacement/155821#s325401) · [ALPS 外形及安装尺寸图](https://tech.alpsalpine.com/e/products/detail/RKJXV1224005/)
+
+**验证范围。** 已在 Blender 里检查上下壳、可拆面板与摇杆子板的网格闭合性，核对轴距、装板通孔、下排按钮避让，以及子板组件与底壳、ESP32 的静态干涉。按模型支点对刚性摇杆帽在 0–23° 的倾角区间取样，两帽相向拨动时保留约 10.7 mm 间隙。实际行程、橡胶套变形、插拔接线空间及双拇指握持感仍需打样。子板为机械占位模型，制作电路板还需完成原理图、布线和采购件封装核对。
+
+用 Blender 4.3.2 执行 `blender -b --python-exit-code 1 -P build_m12_r3.py` 可从空场景重建同目录的 `M12-R3.blend`。运行前请另存手工修改的版本。
+
 ## M12-R2 改进版
 
 [下载可编辑的 M12-R2 Blender 模型](M12-R2.blend)。模型包含整机、装配分解、肩键与 USB、面板背面四个场景。握把延长约 13 mm，25 孔阵列居中，面板背面增加两条加强筋。两侧摇杆使用独立可拆托架，ESP32 向 USB 开口移动 7.25 mm。托架按 28 × 25 × 1.6 mm 参考板建模，实际板型、摇杆行程和握感仍需打样校核。
