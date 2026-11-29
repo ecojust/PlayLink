@@ -79,6 +79,11 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             img=Image.open(seq/f['file']).resize((256,170));x=i%3*256;y=i//3*201;stripe.paste(img,(x,y))
             pen.text((x+5,y+175),f"{label}   {f['t']:.2f}s",fill='white')
         stripe.save(seq/(name+'-milestones.jpg'),quality=90)
+    def foreground(label):
+        if states().get('key') and states().get('appActive'):return
+        cmd('front')
+        until(label+' foreground window',lambda s,p:s['key'] and s['appActive'],12)
+        time.sleep(.3)
     source_file=next(a for a in game['files'] if a['path'].endswith('/horizon-drive.js'))
     for name, prior, change in [('windowed-first', False, False),('windowed-reentry-toggle',False,True),
                                  ('already-fullscreen',True,False),('windowed-return',False,False)]:
@@ -97,9 +102,10 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
         pocket={'name':name,'before':before['windowFrame'],'initialFullscreen':prior,'frames':frames}
         result['reentry'].append(pocket)
         try:
-            b=before['page']['card'];cmd('click',x=b['x']+min(b['w']*.3,90),y=b['y']+min(b['h']*.3,70))
+            foreground(name+' library')
+            b=before['page']['card'];cmd('systemClick',x=b['x']+min(b['w']*.3,90),y=b['y']+min(b['h']*.3,70))
             active=until(name+' fresh road',lambda s,p:p['dialog'] and p.get('child') and
-                  p['child'].get('frame',0)>8 and p['child']['epoch'] not in epochs,100)
+                  p['child'].get('frame',0)>8 and p['child']['epoch'] not in epochs,165)
             child=active['page']['child'];epochs.add(child['epoch'])
             with urllib.request.urlopen(urllib.parse.urljoin(child['url'],'horizon-drive.js'),timeout=15) as resp:
                 actual=hashlib.sha256(resp.read()).hexdigest()
@@ -114,11 +120,12 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             time.sleep(.9)
             if change:
                 native=states()['nativeFullscreen']
+                foreground(name+' manual mode switch')
                 toggle=states()['page'].get('toggle')
                 if toggle:
                     cmd('move',x=w/2,y=2)
                     toggle=until(name+' manual fullscreen button',lambda s,p:p['toggle']['b']>10)['page']['toggle']
-                    cmd('click',x=toggle['x']+toggle['w']/2,y=toggle['y']+toggle['h']/2)
+                    cmd('systemClick',x=toggle['x']+toggle['w']/2,y=toggle['y']+toggle['h']/2)
                 else: cmd('fullscreen')
                 post=until(name+' user changed fullscreen',lambda s,p:s['nativeFullscreen']!=native)
                 time.sleep(1.4)
@@ -157,6 +164,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
             stop.set();t.join(timeout=8)
             sheet(name,frames)
             write()
+        foreground(name+' controls')
         w,h=states()['page']['viewport']
         cmd('move',x=w/2,y=2)
         try:
@@ -178,7 +186,7 @@ def run_reentry(cmd, until, states, shot, wd, revision, result, game):
         e=exit_state['page']['exit']
         cmd('move',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
         time.sleep(.25)
-        cmd('click',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
+        cmd('systemClick',x=e['x']+e['w']/2,y=e['y']+e['h']/2)
         try:
             returned=until(name+' returned to library',lambda s,p:not p['dialog'] and p['online'],6)
             pocket['returnMethod']='native pointer'

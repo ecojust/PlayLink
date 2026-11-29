@@ -34,6 +34,7 @@ static void movePointer(WKWebView *view, double x, double y) {
         injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO]];
     WKWebView *view = [self qa_initWithFrame:frame configuration:configuration];
     NSMutableArray *nativeEvents=[NSMutableArray array];
+    NSMutableArray *clicks=[NSMutableArray array];
     __block BOOL observing=NO;
     [NSTimer scheduledTimerWithTimeInterval:.2 repeats:YES block:^(NSTimer *timer){
         NSWindow *w = view.window;
@@ -58,11 +59,23 @@ static void movePointer(WKWebView *view, double x, double y) {
             if ([op isEqual:@"front"]) { [NSApp activateIgnoringOtherApps:YES]; [w makeKeyAndOrderFront:nil]; }
             if ([op isEqual:@"fullscreen"]) [w toggleFullScreen:nil];
             if ([op isEqual:@"move"]) movePointer(view,[c[@"x"] doubleValue],[c[@"y"] doubleValue]);
-            if ([op isEqual:@"click"]) {
+            if ([op isEqual:@"click"] || [op isEqual:@"systemClick"]) {
                 double x=[c[@"x"] doubleValue], y=[c[@"y"] doubleValue];
                 movePointer(view,x,y);
                 NSPoint local=pointForPage(view,x,y);
                 NSPoint loc=[view convertPoint:local toView:nil];
+                NSPoint screen=[w convertPointToScreen:loc];
+                CGPoint global=CGPointMake(screen.x,NSMaxY([NSScreen screens].firstObject.frame)-screen.y);
+                [clicks addObject:@{@"op":op,@"x":@(x),@"y":@(y),@"key":@(w.isKeyWindow),@"app":@(NSApp.isActive),
+                    @"nativeLocal":NSStringFromPoint(local),@"win":NSStringFromPoint(loc),@"screen":NSStringFromPoint(screen),
+                    @"windowAtPoint":@([NSWindow windowNumberAtPoint:screen belowWindowWithWindowNumber:0]),
+                    @"hit":NSStringFromClass([[view hitTest:local] class])?:@"none",@"wall":@(NSDate.date.timeIntervalSince1970*1000)}];
+                if ([op isEqual:@"systemClick"] && CGPreflightPostEventAccess()) {
+                    for(NSNumber *kind in @[@(kCGEventLeftMouseDown),@(kCGEventLeftMouseUp)]){
+                        CGEventRef event=CGEventCreateMouseEvent(NULL,kind.integerValue,global,kCGMouseButtonLeft);
+                        CGEventPost(kCGHIDEventTap,event); CFRelease(event);
+                    }
+                } else
                 for (NSNumber *type in @[@(NSEventTypeLeftMouseDown),@(NSEventTypeLeftMouseUp)]) {
                     NSEvent *click=[NSEvent mouseEventWithType:type.integerValue location:loc modifierFlags:0
                         timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:w.windowNumber
@@ -91,7 +104,7 @@ static void movePointer(WKWebView *view, double x, double y) {
         [view evaluateJavaScript:@"window.puretvFullscreenQA?.state()" completionHandler:^(id page,NSError *err){
             if ([page isKindOfClass:NSDictionary.class]) {
                 save(@"state.json",@{@"nativeFullscreen":@((w.styleMask&NSWindowStyleMaskFullScreen)!=0),
-                    @"webviewBounds":NSStringFromRect(view.bounds),@"contentLayout":NSStringFromRect(w.contentLayoutRect),@"flipped":@(view.isFlipped),@"nativeEvents":nativeEvents,@"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
+                    @"webviewBounds":NSStringFromRect(view.bounds),@"contentLayout":NSStringFromRect(w.contentLayoutRect),@"flipped":@(view.isFlipped),@"appActive":@(NSApp.isActive),@"canSystemClick":@(CGPreflightPostEventAccess()),@"clicks":clicks,@"nativeEvents":nativeEvents,@"window":@(w.windowNumber),@"key":@(w.isKeyWindow),@"screen":NSStringFromRect(w.screen.frame),
                     @"windowFrame":NSStringFromRect(w.frame),@"page":page});
             }
         }];
