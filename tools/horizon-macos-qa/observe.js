@@ -62,15 +62,25 @@
     node.connect(analyser);
     const samples = new Float32Array(analyser.fftSize);
     return () => {
-      if (node.context.state !== 'running') return 0;
+      if (node.context.state !== 'running') return {peak:0, nonfinite:0, samples:0};
       analyser.getFloatTimeDomainData(samples);
-      let peak = 0;
-      for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
-      return peak;
+      let peak = 0, nonfinite = 0;
+      for (const sample of samples) {
+        if (Number.isFinite(sample)) peak = Math.max(peak,Math.abs(sample));
+        else nonfinite++;
+      }
+      return {peak, nonfinite, samples:samples.length};
     };
   }
 
-  let engineMeter, mixMeter, musicMeter;
+  let engineMeter, workletMeter, mixMeter, musicMeter, songBufferMeter;
+  const startBuffer = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function(...args) {
+    if (Math.abs((this.buffer?.duration || 0)-208.64)<1) {
+      songBufferMeter = meter(this);
+    }
+    return startBuffer.apply(this,args);
+  };
   let tapAttempted = false;
   let phase = 'natural';
   function observe() {
@@ -80,6 +90,7 @@
     try {
       engineMeter ??= meter(audio?.engine?.output);
       mixMeter ??= meter(audio?.mixer?.fade);
+      workletMeter ??= meter(audio?.engine?.node);
     } catch (error) {
       recordError(error);
     }
@@ -90,6 +101,8 @@
     const advanced = songPlaying && naturalStart !== null &&
       performance.now() - naturalStart.time >= 1000 &&
       song.currentTime - naturalStart.position >= 1;
+    const meters={engine:engineMeter?.(),rawWorklet:workletMeter?.(),mix:mixMeter?.(),music:musicMeter?.(),decodedSong:songBufferMeter?.()};
+    const params=Object.fromEntries([...(audio?.engine?.node?.parameters || [])].map(([name,param])=>[name,param.value]));
     const snapshot = {
       type: 'horizon', unixMs: Date.now(), assetHashes, phase, ready: !!state, camera: state?.cameraMode ?? null,
       focused: document.hasFocus(), activated: navigator.userActivation?.hasBeenActive ?? null,
@@ -98,8 +111,8 @@
         worklet: !!audio?.engine?.node, fallback: !!audio?.engine?.simple, tyres: !!audio?.tyres,
         indicator: !!audio?.indicator}, hint: app?.hud?.soundHint?.classList?.contains('is-visible') ?? false,
       gain: audio?.engine?.output?.gain?.value ?? null, rpm: audio?.world?.state?.rpm ?? null, throttle: audio?.world?.throttle ?? null, hidden: document.hidden, contextState: audio?.ac?.state ?? null, gameMuted: audio?.muted ?? null,
-      enginePeak: engineMeter?.() ?? null, mixPeak: mixMeter?.() ?? null,
-      musicPeak: musicMeter?.() ?? null, songPlaying, songAdvanced: advanced,
+      meters, params, enginePeak: meters.engine?.peak ?? null, mixPeak: meters.mix?.peak ?? null,
+      musicPeak: meters.decodedSong?.peak ?? meters.music?.peak ?? null, songPlaying, songAdvanced: advanced,
       songTime: song?.currentTime ?? null, songVolume: song?.volume ?? null,
       songMuted: song?.muted ?? null, songError: lastPlayError,
       controls, errors: errors.slice()

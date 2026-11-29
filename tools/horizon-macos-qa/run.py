@@ -20,7 +20,9 @@ for f in files[0]+files[1]:
     dst.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy(src,dst)
 print('Testing',info['CFBundleShortVersionString'],mode,revision,flush=True)
-env=dict(os.environ,PURETV_AUDIO_QA=str(wd),DYLD_INSERT_LIBRARIES=str(wd/'observer.dylib'))
+# Use the verified preloaded revision. The public mirror may still point at an older game.
+env=dict(os.environ,PURETV_AUDIO_QA=str(wd),DYLD_INSERT_LIBRARIES=str(wd/'observer.dylib'),
+         HTTPS_PROXY='http://127.0.0.1:1',https_proxy='http://127.0.0.1:1',NO_PROXY='localhost,127.0.0.1')
 p=subprocess.Popen([app/'Contents/MacOS'/info['CFBundleExecutable']],env=env)
 trace=wd/'trace.jsonl'
 def states():
