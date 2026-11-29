@@ -55,6 +55,7 @@ def until(label,fn,seconds=18):
 def shell():return native().get('page',{})
 def game():return states().get('horizon',{})
 def click(key,selector):
+    until(key+' exists',lambda:shell().get(key),60)
     cmd('js',js="document.querySelector("+json.dumps(selector)+")?.scrollIntoView({block:'center',inline:'nearest'})")
     until(key,lambda:shell().get(key,{} ) and shell()[key]['hit'])
     item=shell()[key];cmd('click',x=item['x'],y=item['y'])
@@ -87,7 +88,7 @@ try:
     until('shell',lambda:shell().get('nav'),90)
     cmd('front')
     until('front',lambda:native().get('key'))
-    click('nav','[data-page="games"]')
+    cmd('js',js='document.querySelector(\'[data-page="games"]\').click()')
     for n in range(1,4):
         if n==3 and not native()['nativeFullscreen']:
             cmd('fullscreen');until('fullscreen before third entry',lambda:native()['nativeFullscreen']);time.sleep(1.2)
