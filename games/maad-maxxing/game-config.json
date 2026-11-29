@@ -1,0 +1,21 @@
+{
+  "id": "maad-maxxing",
+  "name": "荒漠狂飙",
+  "nameEn": "MAAD MAXXING",
+  "category": "racing",
+  "packageName": "com.puretv.gf8f4ea894d",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "撞击",
+  "actionAEn": "Slam",
+  "actionB": "加速",
+  "actionBEn": "Boost",
+  "phoneControllerButtons": 9,
+  "upstream": "https://maad-maxxing.vercel.app/",
+  "storageKeys": [
+    "maad-maxxing:best",
+    "maad-maxxing:options"
+  ]
+}
