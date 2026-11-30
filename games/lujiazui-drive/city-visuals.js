@@ -1,5 +1,6 @@
 import {Surfaces, oval, frame, ring, join, cap, prism, tube} from './city-mesh.js';
 import {buildDistrict, polygon, roof} from './city-streets.js';
+import {buildSkywalk, skywalkFootprints} from './city-skywalk.js';
 
 // Static surfaces share buffers. Window UVs count real bays and storeys so the
 // three supertall towers retain the same architectural scale at street level.
@@ -45,9 +46,18 @@ function glassMaterial(THREE, darkness) {
           glass *= 1.-.32*detail*reveal;
           diffuseColor.rgb = mix(plaster,glass,glazing);
         } else {
-          diffuseColor.rgb *= mix(1.24, .66+.39*shade, glazing);
-          diffuseColor.rgb *= .91+.09*sin(panel.y*.16);
+          // Adjacent panes share the floor behind them. Filter individual
+          // rooms out at a distance so the skyline does not shimmer.
+          float blinds = cityHash(vec2(floor(cell.x/4.),cell.y));
+          float roomTint = mix(.88, .77 + .16*blinds + .06*shade, detail);
+          diffuseColor.rgb *= mix(1.08,roomTint,glazing);
         }`)
+      // Use the driving engine's time- and weather-dependent environment map.
+      // Polished panes reflect its sky while stone and mullions stay diffuse.
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = mix(.72, .17+.05*shade*detail, glazing);`)
+      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+        metalnessFactor = mix(masonry || ribbon ? .035 : .28, .22, glazing);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         float room = smoothstep(.59,.65,shade+.14*cityHash(floor(cell*vec2(.18,.55))));
         vec3 lamp = mix(vec3(.40,.57,.69), vec3(.95,.66,.30), cityHash(cell+19.4));
@@ -380,8 +390,8 @@ export function createCityVisuals(THREE,ctx,map) {
     glass:glassMaterial(THREE,night),
     solid:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:.08})
   };
-  const buildingFootprints=landmarkFootprints(map);
-  let district;
+  const buildingFootprints=[...landmarkFootprints(map), ...skywalkFootprints(THREE,map)];
+  let district, skywalk;
   function init() {
     ctx.scene.add(root);
     for(const site of map.landmarks) {
@@ -391,7 +401,9 @@ export function createCityVisuals(THREE,ctx,map) {
       build(batch,landmarkFrame(site),site);
       batch.finish(site.name||site.id,{shadows:true});
     }
-    district=buildDistrict(THREE,root,map,materials);
+    skywalk=buildSkywalk(THREE,root,map,materials);
+    skywalk.setQuality(ctx.config);
+    district=buildDistrict(THREE,root,map,materials,buildingFootprints);
     district.setQuality(ctx.config);
     if(ctx.origin) root.position.set(-ctx.origin.x,0,-ctx.origin.z);
   }
@@ -399,8 +411,12 @@ export function createCityVisuals(THREE,ctx,map) {
     update(frame){
       night.value=ctx.state.night||0;
       district?.update(frame,night.value);
+      skywalk?.update(frame);
     },
     onRebase(delta){root.position.x-=delta.x;root.position.z-=delta.z;},
-    setQuality(config){district?.setQuality(config);}
+    setQuality(config){
+      district?.setQuality(config);
+      skywalk?.setQuality(config);
+    }
   };
 }

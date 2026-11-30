@@ -30,3 +30,9 @@ buildingPartRows 保存浦东 21 组楼宇的 34 个上部体块，来自上述 
 中银大厦塔身 https://www.openstreetmap.org/way/164957792
 交银金融大厦高塔 https://www.openstreetmap.org/way/447130387
 上海证券交易所连桥 https://www.openstreetmap.org/way/153273252
+
+明珠环与连接通廊
+city-skywalk-data.js 含 OpenStreetMap 贡献者测绘的桥面内外边界及引桥、楼梯、扶梯路径，遵循 ODbL 1.0。桥面采用 relation/7531745，道路交叉处保留桥下通行空间。项目以工程报道的中心线直径 117.5 米、桥宽 9.7 米、桥下净高至少 5.7 米校核模型。桥面标高、栏杆、墩位以及各引桥的宽度和坡度按游戏尺度近似。
+https://www.openstreetmap.org/relation/7531745
+https://www.openstreetmap.org/way/48876367
+https://www.chinanews.com.cn/df/2013/01-14/4485607.shtml

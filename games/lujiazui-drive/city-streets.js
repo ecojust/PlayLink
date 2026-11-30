@@ -1,3 +1,5 @@
+import {roundaboutGarden} from './city-skywalk-data.js';
+import {auroraId, auroraMaterial, buildAurora} from './city-aurora.js';
 import {Surfaces, bevelRect, frame, join, cap, prism, tube} from './city-mesh.js';
 
 const TAU=Math.PI*2;
@@ -99,17 +101,16 @@ function building(batch, detail, raw, onRoad) {
   const base = Math.max(0, raw.baseHeight || 0), top = raw.height || 16;
   if (top <= base) return;
   const height = top - base, tall = top > 44;
-  const aurora = site === 164970992; // gold curtain wall on the riverfront
   const hotel = site === 281580982 || site === 281583582; // Shangri-La wings
   const retail = raw.kind === 'retail' || site === 40779113 || site === 526005642;
   const masonry = hotel || masonryUses.has(raw.kind) ||
     (!tall && !retail && raw.kind !== 'commercial' && raw.kind !== 'office');
-  const stone = hotel ? 0xc9bdab : aurora ? 0xc49b58 : tint(stoneColors, 1);
-  const glazing = aurora ? 0xcfb53b : tint(glassColors, 2);
+  const stone = hotel ? 0xc9bdab : tint(stoneColors, 1);
+  const glazing = tint(glassColors, 2);
   const style = hash(site, 7);
   // Keep mapped assemblies at their surveyed heights. A small mechanical
   // penthouse fits inside the height of a simple, freestanding office block.
-  const penthouse = tall && !masonry && !retail && !aurora && !raw.hasParts &&
+  const penthouse = tall && !masonry && !retail && !raw.hasParts &&
     !raw.parentId && !raw.name && style > .6 && poly.length === 4 && inside(...center, poly);
   const eave = penthouse ? top - Math.min(4.2, height * .05) : top;
 
@@ -118,7 +119,7 @@ function building(batch, detail, raw, onRoad) {
   let sill = base;
   if (base === 0) {
     const lobby = Math.min(height * .28, tall ? 8 : 4.6);
-    rise(batch, poly, .01, lobby, 'glass', aurora ? glazing : 0x72888e, 2.0, lobby);
+    rise(batch, poly, .01, lobby, 'glass', 0x72888e, 2.0, lobby);
     sill = lobby + Math.min(.55, height * .05);
     rise(batch, poly, lobby, sill, 'solid', stone);
     if (!raw.parentId && lobby >= 3 && (retail || tall || raw.kind === 'office' || raw.kind === 'commercial')) {
@@ -140,7 +141,7 @@ function building(batch, detail, raw, onRoad) {
     rise(batch, housing, eave, top, 'solid', 0x93a1a3);
     roof(batch, housing, top, 0xb5b8b4);
   }
-  if (height > 20 && (retail || (!masonry && !aurora && style < .34))) {
+  if (height > 20 && (retail || (!masonry && style < .34))) {
     const rim = scaled(poly, center, 1.008);
     for (let y = sill + (retail ? 4.8 : 12); y < roofY - 1; y += retail ? 4.8 : 16) {
       rise(detail, rim, y, y + .45, 'solid', stone);
@@ -375,6 +376,40 @@ function avenue(road,get,onRoad,blocked) {
     total+=len;
   }
 }
+function plantRoundabout(batchFor) {
+  const border = polygon(roundaboutGarden), center = centroid(border);
+  const batch = batchFor(...center,'park');
+  const at = (x,y,z) => [center[0]+x,y,center[1]+z];
+  const outer = border.map(([x,z]) => [x-center[0],z-center[1]]);
+  prism(batch,at,outer,0,.22,0xbdb9a7);
+  const turf = outer.map(([x,z]) => [x*.975,z*.975]);
+  prism(batch,at,turf,.22,.27,0x60743b);
+
+  // The island is replanted seasonally. Low clipped hedges and curving
+  // beds follow the scale of the planting seen from the elevated deck.
+  for (let petal=0; petal<8; petal++) {
+    const bearing = petal*TAU/8;
+    const left = [], right = [];
+    for (let step=0; step<=12; step++) {
+      const t=step/12, radius=8.6+13*t;
+      const mid=bearing+.42*Math.sin(t*Math.PI*.9);
+      const spread=.17*Math.sin(t*Math.PI)+.015;
+      left.push([radius*Math.cos(mid-spread),radius*Math.sin(mid-spread)]);
+      right.push([radius*Math.cos(mid+spread),radius*Math.sin(mid+spread)]);
+    }
+    const bed = [...left,...right.reverse()];
+    const plan = polygon(bed);
+    const world = plan.map(([x,z])=>[x+center[0],z+center[1]]);
+    rise(batch,world,.27,.55,'solid',0x485931);
+    roof(batch,world,.55,petal%2 ? 0x849743 : 0x914f45);
+  }
+  const mound = (scale,y) => outer.map(([x,z])=>at(x*scale,y,z*scale));
+  const base=mound(.37,.27), rim=mound(.31,.74), crown=mound(.17,1.08);
+  join(batch,base,rim,'solid',0x48633a);
+  join(batch,rim,crown,'solid',0x597742);
+  cap(batch,crown,'solid',0x698448);
+}
+
 function promenade(map,get) {
   const shore=map.shoreline.map(XZ);
   for(let i=1;i<shore.length;i++) {
@@ -419,11 +454,11 @@ function park(batchFor,item,id,onRoad,blocked) {
   }
 }
 
-export function buildDistrict(THREE,root,map,baseMaterials) {
+export function buildDistrict(THREE,root,map,baseMaterials,structures=map.landmarks) {
   const water=waterMaterial(THREE);
   const lampMaterial=new THREE.MeshStandardMaterial({vertexColors:true,color:0xffe2b5,emissive:0xffcc8b,emissiveIntensity:.1});
   const leaves=new THREE.MeshLambertMaterial({map:treeMap(THREE),vertexColors:true,alphaTest:.41,side:THREE.DoubleSide});
-  const materials={...baseMaterials,water:water.material,lamp:lampMaterial,leaves};
+  const materials={...baseMaterials,water:water.material,lamp:lampMaterial,leaves,aurora:auroraMaterial(THREE)};
   landAndRiver(THREE,root,map,materials);
   const cells=new Map();
   const paving={...materials,solid:pavingMaterial(THREE)};
@@ -437,13 +472,23 @@ export function buildDistrict(THREE,root,map,baseMaterials) {
     return cells.get(key).batch;
   };
   const onRoad=roadGrid(map.roads);
+  const auroraShaft = map.buildings.find(b => b.id === auroraId);
+  const auroraCrown = map.buildings.find(b => b.id === 520990200 && b.parentId === auroraId);
+  if (auroraShaft && auroraCrown) {
+    const batch = batchFor(...XZ(auroraShaft.points[0]), 'blocks');
+    buildAurora(batch, polygon(auroraShaft.points), polygon(auroraCrown.points),
+      auroraCrown.baseHeight, auroraCrown.height, roof);
+  }
   map.buildings.forEach(raw=>{
+    if (auroraShaft && auroraCrown && (raw === auroraShaft || raw === auroraCrown)) return;
     const p=XZ(raw.points[0]);
     building(batchFor(...p,'blocks'),batchFor(...p,'cornices'),raw,onRoad);
   });
-  const blocked=containsBuilding(map.buildings,map.landmarks);
+  // Keep street trees and full-height lamps clear of the elevated walkways.
+  const blocked=containsBuilding(map.buildings,structures);
   map.roads.forEach(road=>avenue(road,batchFor,onRoad,blocked));
   map.parks.forEach((p,i)=>park(batchFor,p,i,onRoad,blocked));
+  plantRoundabout(batchFor);
   promenade(map,batchFor);
   // At a low chase camera, distant 8 cm rail posts and individual crowns
   // cost more than the skyline. Cull their tiles by distance to their true
@@ -473,6 +518,7 @@ export function buildDistrict(THREE,root,map,baseMaterials) {
     update(frame,night){
       water.phase.value=((frame?.time||0)%900);
       lampMaterial.emissiveIntensity=.08+night*1.6;
+      materials.aurora.emissiveIntensity=.015 + night*.19;
       const eye=frame?.cameraAbs;
       if(!eye||(Math.abs(eye.x-lastX)<12&&Math.abs(eye.z-lastZ)<12))return;
       lastX=eye.x;lastZ=eye.z;
