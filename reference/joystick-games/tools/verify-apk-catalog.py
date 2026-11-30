@@ -85,14 +85,17 @@ def verify_apk_catalog():
     desktop = [(game['id'], check_android(game['id'], game))
                for game in read_json('tools/pc-games/catalog.json')]
 
+    archived_packages = set()
     for path in GAMES.glob('*/packages.json'):
         android = read_json(path).get('android')
         if android and ('file' in android or 'url' in android):
             check_android(path.parent.name, android)
+            archived_packages.add(path.parent.name)
     for path in GAMES.glob('*/android-release.json'):
         release = read_json(path)
         package = {**release, **release.get('package', {}), **release.get('apk', {})}
         check_android(path.parent.name, package)
+        archived_packages.add(path.parent.name)
 
     # These manifests describe the native packages, independently of the web library.
     packages = []
@@ -109,8 +112,9 @@ def verify_apk_catalog():
     slugs = {slug for slug, _ in packages}
     if len(slugs) != len(packages) or desktop != packages:
         raise ValueError('Native package catalog differs from the desktop APK catalog')
-    if not {game['id'] for game in clients} <= slugs:
-        raise ValueError('Client release contains a game outside the native package catalog')
+    # A frozen release can include games since removed from the active catalog.
+    if not {game['id'] for game in clients} <= slugs | archived_packages:
+        raise ValueError('Client release game is missing from both the catalog and the archived packages')
     if not {Path(resource).name for resource in resources} <= slugs:
         raise ValueError('Resource game is missing from the native package catalog')
 

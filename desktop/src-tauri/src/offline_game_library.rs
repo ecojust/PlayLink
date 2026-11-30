@@ -176,7 +176,7 @@ impl Catalog {
     }
 
     fn parse(bytes: &[u8]) -> Result<Self, String> {
-        let catalog: Self = serde_json::from_slice(bytes).map_err(|_| INVALID)?;
+        let mut catalog: Self = serde_json::from_slice(bytes).map_err(|_| INVALID)?;
         let mut groups = HashSet::new();
         let mut ids = HashSet::new();
         let mut paths = HashSet::new();
@@ -243,6 +243,12 @@ impl Catalog {
                 return Err(INVALID.into());
             }
         }
+        // Both old mirrors and saved catalogs can still advertise withdrawn games.
+        let retired: Vec<&str> = serde_json::from_str(include_str!("../../src/retired-web-games.json"))
+            .map_err(|_| INVALID)?;
+        catalog
+            .games
+            .retain(|game| !retired.contains(&game.id.as_str()));
         Ok(catalog)
     }
 }
@@ -621,6 +627,32 @@ mod tests {
         assert_eq!(index.games.len(), 1);
         assert_eq!(index.games[0].id, "new-game");
         responder.join().unwrap();
+    }
+
+    #[test]
+    fn stale_mirror_and_saved_catalog_hide_withdrawn_games() {
+        let directory = tempfile::tempdir().unwrap();
+        let old = from_listing(br#"<a href='tetris/'>T</a>"#).unwrap();
+        let mut stale = serde_json::to_value(old).unwrap();
+        let games = stale["games"].as_array_mut().unwrap();
+        let category = games[0]["category"].clone();
+        for id in ["silent-meridian", "zof-duty", "new-game"] {
+            games.push(serde_json::json!({
+                "id": id, "zh": id, "en": id, "category": category,
+                "kind": "hosted", "files": []
+            }));
+        }
+        let raw = serde_json::to_vec(&stale).unwrap();
+        let fresh = refresh(directory.path(), Ok(Catalog::parse(&raw).unwrap())).unwrap();
+        // Simulate upgrading with a catalog saved before the games were removed.
+        fs::write(directory.path().join("game-library/catalog.json"), raw).unwrap();
+        let offline = saved(directory.path()).unwrap();
+        for index in [fresh, offline] {
+            assert!(index.game("silent-meridian").is_err());
+            assert!(index.game("zof-duty").is_err());
+            assert!(index.game("tetris").is_ok());
+            assert!(index.game("new-game").is_ok());
+        }
     }
 
     #[test]

@@ -94,6 +94,14 @@ try {
     assert.equal(await act(p,'download-adb').isDisabled(), true);
     await nav(p,'apps'); assert.equal(await p.locator('input[data-select-package]').count(),0);
   }, null);
+  await check('browser preview filters withdrawn games from an older mirror', async p => {
+    await nav(p, 'games');
+    await p.locator('[data-play-game="tetris"]').waitFor();
+    assert.equal(await p.locator('[data-play-game="saber-magic-tower"], [data-deploy-game="saber-magic-tower"]').count(), 0);
+  }, null, {gameCatalog:{...gameLibrary, games:[
+    gameLibrary.games.find(game => game.id === 'tetris'),
+    {...gameLibrary.games.find(game => game.id === 'tetris'), id:'saber-magic-tower'}
+  ]}});
   await check('browser opens the TV apps repository from the install page', async p => {
     await p.evaluate(() => {
       window.open = url => { window.openedCatalog = url; return null; };
