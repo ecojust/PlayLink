@@ -18844,8 +18844,8 @@
       "files": [
         {
           "path": "web/emberwake/adapter.user.js",
-          "bytes": 10827,
-          "sha256": "9765c535c4d9d9a463f911c4003d9973f21a8adb755e0a40655a7834c76b5d73"
+          "bytes": 11849,
+          "sha256": "0b5dcde3749ca24765c47bb4031d131e419fab7add88828b6bb6b909b1b04125"
         },
         {
           "path": "web/emberwake/android-entry.html",
@@ -20654,8 +20654,8 @@
         },
         {
           "path": "web/emberwake/tv.html",
-          "bytes": 1323,
-          "sha256": "60f6711926aa93d0fb5261172b96d30dfcfc7faa75b5462ff1e075b7ecfce293"
+          "bytes": 1348,
+          "sha256": "869ebeaabde9ee98e49df4539b8ed745f10546605550dd727014c9412bbce0f1"
         }
       ]
     },

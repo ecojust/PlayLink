@@ -21,6 +21,7 @@
   let x = innerWidth / 2, y = innerHeight / 2, yPressedAt = null, repeatAt = 0, lastTime = 0;
   let requireNeutral = false, blurred = false;
   const held = new Set();
+  const physicalKeys = new Set();
 
   function sample() {
     const room = window.PureTVGameRoom?.poll();
@@ -47,6 +48,7 @@
   // Only synthesize input for changes owned by this adapter. Real keyboard,
   // mouse, and chat events continue through the original game's listeners.
   function key(code, pressed) {
+    if (physicalKeys.has(code)) return;
     const key = code === 'Space' ? ' ' : code.startsWith('Key') ? code.slice(3).toLowerCase() : code;
     document.body.dispatchEvent(new KeyboardEvent(pressed ? 'keydown' : 'keyup',
       { key, code, bubbles: true, cancelable: true }));
@@ -121,7 +123,8 @@
   }
 
   function menu(scope, down, pressed, now) {
-    if (!down.size) return;
+    const dir = Object.keys(directions).find(name => down.has(name));
+    if (![...down].some(pressed) && !(dir && now >= repeatAt)) return;
     const buttons = menuButtons(scope);
     const title = scope.matches('.ew-screen--title');
     const heroes = scope.querySelector('.ew-title__heroes:not([hidden])');
@@ -129,7 +132,6 @@
     if (!buttons.includes(selection)) {
       select(buttons.includes(primary) ? primary : buttons.find(el => el.matches('.ew-row')) || buttons[0]);
     }
-    const dir = Object.keys(directions).find(name => down.has(name));
     if (dir && (pressed(dir) || now >= repeatAt)) {
       const step = dir === 'LEFT' || dir === 'UP' ? -1 : 1;
       if (selection?.type === 'range' && (dir === 'LEFT' || dir === 'RIGHT')) {
@@ -148,7 +150,14 @@
       selection.dispatchEvent(new MouseEvent('contextmenu', { button: 2, bubbles: true, cancelable: true }));
     } else if (pressed('A') || pressed('START')) {
       const target = pressed('START') && primary ? primary : selection;
+      const choseBuilding = target?.matches('.ew-panel--build .ew-row');
       target?.click();
+      if (choseBuilding) {
+        // The original only shows its build strip once the pointer reaches the
+        // ground. A mouse last used over the HUD would otherwise hide it.
+        showCursor(innerWidth / 2, innerHeight / 2);
+        pointer('pointermove', document.querySelector('#game canvas'), -1, 0);
+      }
       if (title && !heroes) {
         const start = scope.querySelector('.ew-title__heroes:not([hidden]) .ew-btn--primary');
         if (start) select(start);
@@ -259,10 +268,22 @@
     for (const [name, code] of Object.entries(shortcuts)) if (pressed(name)) tap(code);
   }
 
-  for (const type of ['keydown', 'pointerdown', 'pointermove']) {
+  addEventListener('keydown', e => {
+    if (!e.isTrusted) return;
+    physicalKeys.add(e.code);
+    if (mode !== null) cancel();
+  }, true);
+  addEventListener('keyup', e => {
+    if (!e.isTrusted) return;
+    physicalKeys.delete(e.code);
+    // Upstream stores one held flag per key. When a physical key is let go
+    // first, restore the controller's hold after upstream handles the keyup.
+    if (held.has(e.code)) setTimeout(() => { if (held.has(e.code)) key(e.code, true); }, 0);
+  }, true);
+  for (const type of ['pointerdown', 'pointermove']) {
     addEventListener(type, e => { if (e.isTrusted && mode !== null) cancel(); }, true);
   }
-  addEventListener('blur', () => { blurred = true; cancel(); });
+  addEventListener('blur', () => { blurred = true; physicalKeys.clear(); cancel(); });
   addEventListener('focus', () => { blurred = false; });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
   addEventListener('pagehide', cancel);
