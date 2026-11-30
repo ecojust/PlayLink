@@ -1,22 +1,16 @@
-# pureTV Manager 0.10.5
+# pureTV Manager 0.10.6
 
 ## 简体中文
 
-- 《地平线驾驶》启动时沿用当前窗口状态。想全屏游玩，可在游戏工具栏选择「进入全屏」。
-- 修复在 Mac 上退出后再次进入游戏时，pureTV Wi-Fi 手柄或手机手柄可能无法操控车辆、引擎声或车内配乐《Traveling Light》可能消失的问题。
-- 修复《地平线驾驶》开场画面反复闪烁的问题。
-- 升级管理器后，首次打开《地平线驾驶》时请保持联网。管理器会下载并校验游戏 0.1.3，之后可离线游玩。
+- 在「游戏」页点击右上角的手柄图标，即可测试 USB、蓝牙或 pureTV Wi-Fi 手柄。按住按键时，对应按键会高亮，松开后复位。支持模拟输入的 USB 或蓝牙手柄还可查看扳机和摇杆读数。
+- 线上游戏卡片使用原作名称，并在标题下显示原作者。本地游戏可在 `game.json` 的 `author` 字段填写原作者，缺少署名时卡片会显示「未知作者」。
 
 ## 繁體中文
 
-- 《地平線駕駛》啟動時會沿用目前的視窗狀態。想全螢幕遊玩，可在遊戲工具列選擇「進入全螢幕」。
-- 修正在 Mac 上離開後再次進入遊戲時，pureTV Wi-Fi 手把或手機手把可能無法操控車輛、引擎聲或車內配樂〈Traveling Light〉可能消失的問題。
-- 修正《地平線駕駛》開場畫面反覆閃爍的問題。
-- 升級管理器後，首次開啟《地平線駕駛》時請保持連線。管理器會下載並驗證遊戲 0.1.3，之後即可離線遊玩。
+- 在「遊戲」頁點選右上角的手把圖示，即可測試 USB、藍牙或 pureTV Wi-Fi 手把。按住按鍵時，對應按鍵會亮起，放開後恢復。支援類比輸入的 USB 或藍牙手把也可查看扳機鍵與搖桿讀數。
+- 線上遊戲卡片使用原作名稱，並在標題下顯示原作者。本機遊戲可在 `game.json` 的 `author` 欄位填寫原作者，缺少署名時卡片會顯示「未知作者」。
 
 ## English
 
-- Horizon Drive opens in the current window mode. Choose **Enter fullscreen** on the game toolbar to play in fullscreen.
-- Fixed an issue on Mac where reopening the game could interrupt input from a pureTV Wi-Fi or phone controller, or silence the engine and cockpit music (“Traveling Light”).
-- Fixed repeated flashes while Horizon Drive starts.
-- After upgrading Manager, open Horizon Drive once while online to download and verify game version 0.1.3. You can then play it offline.
+- Select the gamepad icon in the upper-right corner of **Games** to test a USB, Bluetooth or pureTV Wi-Fi controller. Buttons light up while held and clear on release. USB and Bluetooth controllers with analog inputs also show trigger pressure and stick positions.
+- Online game cards show each original title with its author underneath. For a local game, set the optional `author` field in `game.json` to credit its creator. Cards without a credit show **Unknown author**.
