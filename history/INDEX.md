@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-30-009](2026-11-30-009.md) | in_progress | 游戏栏目手柄测试 | 实现游戏主页的测试入口与实时按键反馈。 |
+| [2026-11-30-009](2026-11-30-009.md) | completed | 游戏栏目手柄测试 | 游戏页右上角可查看 USB／蓝牙与 pureTV Wi-Fi 手柄输入；弹窗回归与 TCP 协议验证通过。[PR #165](https://github.com/ecojust/pureTV/pull/165) |
 | [2026-11-30-008](2026-11-30-008.md) | completed | 长夜薪火荒野角色与手柄适配 | [网页版](https://ecojust.github.io/pureTV/games/emberwake/tv.html) · [PR #162](https://github.com/ecojust/pureTV/pull/162)，规则、五种输入路径与管理器验包通过。 |
 | [2026-11-30-007](2026-11-30-007.md) | completed | 移除七款游戏，前三款可恢复原作 | [PR #161](https://github.com/ecojust/pureTV/pull/161) 已合并。[游戏主页](https://ecojust.github.io/pureTV/)已发布 55 款本地游戏及三个原站入口，七个旧地址均已下线。 |
 | [2026-11-30-006](2026-11-30-006.md) | in-progress | 新增五款手柄网页游戏 | 原四款交付记录见 006。长夜薪火后续改用原创荒野角色，见 [008](2026-11-30-008.md)。 |
