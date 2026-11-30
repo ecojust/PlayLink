@@ -1,0 +1,1 @@
+import{n as e,t}from"./props-carve-B1KtJi3-.js";export{t as REGIONS,e as buildCarveAtlas};

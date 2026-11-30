@@ -1,0 +1,23 @@
+{
+  "id": "long-wind",
+  "name": "长风",
+  "nameEn": "Long Wind",
+  "category": "action",
+  "packageName": "com.puretv.gac2181e8f1",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "斩 / 确认",
+  "actionAEn": "Attack / Confirm",
+  "actionB": "闪避",
+  "actionBEn": "Dodge",
+  "phoneControllerButtons": 9,
+  "upstream": "https://github.com/jbang2004/long-wind",
+  "upstreamCommit": "2f0755c275ecfc43472fdcab95c6f30922493926",
+  "storageKeys": [
+    "wx.volume",
+    "wx.quality",
+    "wx.levels"
+  ]
+}

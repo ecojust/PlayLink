@@ -88,9 +88,9 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 
 <!-- game-index:start -->
 
-**56 games**
+**57 games**
 
-[Racing and sports (18)](#controller-racing) · [Action, RPGs and exploration (11)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (18)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -131,7 +131,7 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (11)
+### Action, RPGs and exploration (12)
 
 <table>
   <tr>
@@ -148,9 +148,9 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -240,6 +240,8 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 
 MAAD MAXXING requires a GPU and browser with WebGPU support. On Android TV, the system WebView must also support WebGPU. Starry Nightrider runs offline in single-player mode and stores your personal best on the device.
 
+Long Wind requires WebGL 2. The GitHub Pages version loads character models and motion capture from the author’s site. The Manager download and TV package use built-in procedural characters and support offline play.
+
 KINDLE requires WebGL 2. Its macOS 0.1.0 package passed native Apple Silicon and Rosetta testing. The game did not finish initializing on the Intel Mac test runner. The signed Android TV 0.1.1 build has only partial emulator verification.
 
 ### Game sources, authors and licenses
@@ -275,6 +277,7 @@ Licenses apply to the source revision used by pureTV. Each game’s bundled noti
 | Nerd of Duty | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | sytaylor / mshumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
 | Gogh Strike | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter and the Gogh Strike contributors | [MIT](game-library/web/gogh-strike/puretv-licenses/game-LICENSE) |
 | Claude of Tanks | [Kevin-Liu-01/Claude-of-Tanks](https://github.com/Kevin-Liu-01/Claude-of-Tanks) | Kevin B. Liu | [MIT](game-library/web/claude-of-tanks/puretv-licenses/game-LICENSE) |
+| Long Wind | [jbang2004/long-wind](https://github.com/jbang2004/long-wind) | jbang2004 | [Code (MIT)](game-library/web/long-wind/LICENSE) · [Poly Haven assets (CC0), fonts (OFL), and terms for online character models and motion capture](game-library/web/long-wind/CREDITS.md) |
 | Saltline | [Claude Artifact](https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA) | Felix Rieseberg / Claude Fable 5.2 | [Undeclared](game-library/web/saltline/NOTICE.md) |
 | Valle Morta | [Leonxlnx/valle-morta](https://github.com/Leonxlnx/valle-morta) | Leonxlnx and the Valle Morta contributors | [MIT](game-library/web/valle-morta/LICENSE.txt) · [Audio credits (CC0, CC BY 3.0 or 4.0)](game-library/web/valle-morta/assets/audio/CREDITS.md) |
 | OpenAero DFW | [mutaaf/openaero-dfw](https://github.com/mutaaf/openaero-dfw) | Mutaaf Aziz | [MIT](game-library/web/openaero-dfw/puretv-licenses/game-LICENSE) |
