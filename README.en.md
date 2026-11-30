@@ -86,7 +86,7 @@ Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi con
 
 Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 3.63 km circuit from Century Avenue past the Oriental Pearl Tower and back along the Huangpu River. [Play in English](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en) · [Route and controls (Chinese)](reference/docs/guide/lujiazui-drive/README.md)
 
-The Emberwake card opens the original game on its creator’s site. To play there with a standard gamepad, install the adapter through a userscript manager, then open the game. [Install the controller script](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js) · [Controls (Chinese)](reference/docs/guide/emberwake/README.md)
+The Emberwake card opens the original game on its creator’s site. To play there with a standard gamepad, install the adapter through a userscript manager, then open the game. Press S to confirm a checkpoint and resume from it after death. [Install the controller script](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js) · [Controls (Chinese)](reference/docs/guide/emberwake/README.md)
 
 Play the originals on their creators’ sites. [Original Claude artifact (sign-in required)](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar (car soccer)](https://soccar-one.vercel.app/)
 
