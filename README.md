@@ -89,9 +89,9 @@
 《全场争锋》是 pureTV 参考 Opus 2K 独立开发的中文 5 对 5 全场篮球游戏。可单人对战电脑，也可两名玩家在同一设备上对阵。
 
 <!-- game-index:start -->
-**61 款游戏**
+**62 款游戏**
 
-[竞速与体育（21）](#controller-racing) · [动作、角色扮演与探索（13）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
+[竞速与体育（21）](#controller-racing) · [动作、角色扮演与探索（14）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -138,7 +138,7 @@
 
 <a id="controller-action"></a>
 
-### 动作、角色扮演与探索（13）
+### 动作、角色扮演与探索（14）
 
 <table>
   <tr>
@@ -161,7 +161,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>死亡山谷</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>荒野之笔</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>

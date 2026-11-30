@@ -1,0 +1,26 @@
+{
+  "id": "wildbrush",
+  "name": "荒野之笔",
+  "nameEn": "Wildbrush",
+  "category": "action",
+  "packageName": "com.puretv.wildbrush",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "跳跃 / 确认",
+  "actionAEn": "Jump / Confirm",
+  "actionB": "疾跑",
+  "actionBEn": "Sprint",
+  "phoneControllerButtons": 9,
+  "upstream": "https://github.com/orbworlds/wildbrush",
+  "upstreamCommit": "37b03811bedab2b34a2925120d4d863a3444fc3b",
+  "storageKeys": [
+    "wildbrush.settings.v1",
+    "wildbrush.wardrobe.v2",
+    "wildbrush.wardrobe.v1",
+    "wb-combat-tips-v1",
+    "wb-flight-tips-v1",
+    "wb-art-tips-v1"
+  ]
+}

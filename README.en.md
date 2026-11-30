@@ -89,9 +89,9 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed independently by pureTV and inspired by Opus 2K. Play a full-court match against the computer or a second player on the same device.
 
 <!-- game-index:start -->
-**61 games**
+**62 games**
 
-[Racing and sports (21)](#controller-racing) · [Action, RPGs and exploration (13)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (21)](#controller-racing) · [Action, RPGs and exploration (14)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -138,7 +138,7 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (13)
+### Action, RPGs and exploration (14)
 
 <table>
   <tr>
@@ -161,7 +161,7 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>

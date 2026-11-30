@@ -14843,6 +14843,343 @@
       ]
     },
     {
+      "id": "wildbrush",
+      "zh": "荒野之笔",
+      "en": "Wildbrush",
+      "category": "action",
+      "upstream": "https://github.com/orbworlds/wildbrush",
+      "playUrl": "https://ecojust.github.io/pureTV/games/wildbrush/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/wildbrush/LICENSE.txt",
+          "bytes": 1060,
+          "sha256": "71e99c76660450cb2f88a15e33eaf7d35c00320e78eec2e31d623ac61ebc6d64"
+        },
+        {
+          "path": "web/wildbrush/android-entry.html",
+          "bytes": 3986,
+          "sha256": "2ab518d6dcadd2a41b74443f4eab78239680c88426bd4363869df5302f7a11da"
+        },
+        {
+          "path": "web/wildbrush/assets/BufferGeometryUtils-D7QOFipL.js",
+          "bytes": 5260,
+          "sha256": "4cafa36b4d0580116a8e475b5538444c05f3c84aa953fd5f044ac8f005cca326"
+        },
+        {
+          "path": "web/wildbrush/assets/audio-DJk_fO9F.js",
+          "bytes": 209399,
+          "sha256": "a5a36822b6f875a72942402a97347a5104e4a963d6c52e334d5f1bac61a0fe15"
+        },
+        {
+          "path": "web/wildbrush/assets/boss-CoOiZ-we.js",
+          "bytes": 192376,
+          "sha256": "7f7662455014debc971345b11dc2ef2aeb257b1e168b88e2828067a7d805a53f"
+        },
+        {
+          "path": "web/wildbrush/assets/caverns-DmpnhiFN.js",
+          "bytes": 95315,
+          "sha256": "0e0c728bdbfc67bed01df3f0d411b43313d3422f13a4cafc84cc9ad755320125"
+        },
+        {
+          "path": "web/wildbrush/assets/character-CQiOpbRg.js",
+          "bytes": 123046,
+          "sha256": "6588d96b16835bf985413d84e310691a695d9ad2bb3051ab3ddbc8f55d91f665"
+        },
+        {
+          "path": "web/wildbrush/assets/chests-BaKSPM-o.js",
+          "bytes": 22671,
+          "sha256": "ea8bd2ab2bacca5604e8c45243dda8c5fa660d92f79f5cc1b0e8a62c18cc578f"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-400-normal-C8jUSQqm.woff",
+          "bytes": 16616,
+          "sha256": "99c6477f06f0c717d31f2bb41013582c347be65366179d5726d107ad908ff3b0"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-400-normal-DnUIPmzd.woff2",
+          "bytes": 14128,
+          "sha256": "b873cdd90d6bd9ca4793c805b4175abfae00b3611ee8afccf63067133dcf1217"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-600-normal-CH_LB4su.woff",
+          "bytes": 17504,
+          "sha256": "7cffb40d1c02861fd0f2fedf9446f36b9d38ce312c723927667ebcffc8690894"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2",
+          "bytes": 15204,
+          "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-700-normal-C-gK7hA8.woff",
+          "bytes": 17524,
+          "sha256": "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
+          "bytes": 15184,
+          "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-ext-400-normal-DJ0Lq8y-.woff",
+          "bytes": 9292,
+          "sha256": "92a7ae1bae4213eff4bd574b5d0161b11fa226b70d299716b1870fdd076ba027"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-ext-400-normal-XQK_CSAr.woff2",
+          "bytes": 7856,
+          "sha256": "4fc5b16d66f7ec618140abe75294dfb615c34ab2d824bd8a67691af58ddf6640"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-ext-600-normal-BEFdM_VE.woff2",
+          "bytes": 8352,
+          "sha256": "a5779eb98b5046090f99169b529743e356b452909295ad7db4cb70011e0425e0"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-ext-600-normal-BY9Mq9iK.woff",
+          "bytes": 9780,
+          "sha256": "a63b4e0285c06622db095f5847f25b4577ef2f9c1b3d6efbd9a71dbb0d80fd6e"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-ext-700-normal-C24KFjuG.woff2",
+          "bytes": 8256,
+          "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+        },
+        {
+          "path": "web/wildbrush/assets/cinzel-latin-ext-700-normal-CORa-yIv.woff",
+          "bytes": 9812,
+          "sha256": "dd34984698f3fa925365b89530fdfdfe9fa70ee2f681b233f267491145c8ecbd"
+        },
+        {
+          "path": "web/wildbrush/assets/content-Bz5FGI9s.js",
+          "bytes": 155256,
+          "sha256": "5fdf8279017110721a55864e6765b3b244aecece24743053ebf4659b49247920"
+        },
+        {
+          "path": "web/wildbrush/assets/debug-CUTyt_TS.js",
+          "bytes": 14056,
+          "sha256": "d050aa767a69d10d0be07c2584b689d963ebff9203d570084a1bca483c1820bd"
+        },
+        {
+          "path": "web/wildbrush/assets/elements-CtrhzY2F.js",
+          "bytes": 81781,
+          "sha256": "6a4b656e69a62f8a455d6f5f3c65e259417246eba0d9e7c9f78409d276549fcc"
+        },
+        {
+          "path": "web/wildbrush/assets/enemies-C6Kw6icW.js",
+          "bytes": 277816,
+          "sha256": "75516a01df601917e398e0f560279d5386492a8f46cb163e836233a7deb3e375"
+        },
+        {
+          "path": "web/wildbrush/assets/hints-1ynHvyZu.js",
+          "bytes": 669,
+          "sha256": "83553582367341db29a2fde3544128749e43cf5c33520993ed3f6b9fc10c7dc4"
+        },
+        {
+          "path": "web/wildbrush/assets/index-C-zXCmzN.js",
+          "bytes": 5345770,
+          "sha256": "ed60382d6897218ba5b46fb8b47893d5351af07fc1312c7c6b7f851868dda15d"
+        },
+        {
+          "path": "web/wildbrush/assets/index-DZqaxtqt.css",
+          "bytes": 75673,
+          "sha256": "1b2d17b541ef68ae8fdd9d61859ffc5cbc9cbe12ef0c721d1353c4b438be2d88"
+        },
+        {
+          "path": "web/wildbrush/assets/ink-CokpGT9r.js",
+          "bytes": 13285,
+          "sha256": "1bbbf69842c680f1889eb47e86cb879df180fe2fd7464ab8376cb2a4de3d9349"
+        },
+        {
+          "path": "web/wildbrush/assets/motes-CF_kupTN.js",
+          "bytes": 13431,
+          "sha256": "6826fbf7ae8bbeb0ea6b6051f65b167b21e980ab0cc532c42739ffdb53e19ed2"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-cyrillic-ext-wght-italic-C7FdRbwB.woff2",
+          "bytes": 31512,
+          "sha256": "7bb33d04b499eb6d160193f0f0785efe87242622dea82da94ecb22884fc86a74"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-cyrillic-ext-wght-normal-D4X5GqEv.woff2",
+          "bytes": 28928,
+          "sha256": "88985ca614d50fbe06bf527b0d67703d01cab729d744e41c1b5b6bf67c3a08e5"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-cyrillic-wght-italic-AGUkry7S.woff2",
+          "bytes": 22896,
+          "sha256": "2c394b5d3bc6aa00dd6917458909e85191dcd675026459fdddde520bf5ee3bf7"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-cyrillic-wght-normal-CY6AOgYE.woff2",
+          "bytes": 20776,
+          "sha256": "63b14e3ef0966785438b8947380dfbcad178cbd3c6a5ed2172672ca0d8b839ac"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-latin-ext-wght-italic-CmZo11nB.woff2",
+          "bytes": 39072,
+          "sha256": "1bb48a49c837d76a727223515b78eb2a14eaab783563be84b0718f338c56c846"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-latin-ext-wght-normal-CXYtwYOx.woff2",
+          "bytes": 35588,
+          "sha256": "2c8d792869818ecb253a46bc3c63c7013df7aac2f69291c3c85e5cdc94160960"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-latin-wght-italic-ZB3Aladm.woff2",
+          "bytes": 41760,
+          "sha256": "6cfcc3786d5ba3b5c3a41797f95272e57f4290ccbd283a4bfd0033a3d857e64c"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-latin-wght-normal-BzFMHfZw.woff2",
+          "bytes": 39128,
+          "sha256": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-vietnamese-wght-italic-5K55R7rt.woff2",
+          "bytes": 14768,
+          "sha256": "fb4c0da3e125b17df2084372aada7b53b56d86116e0080183688261c7fb4ea5b"
+        },
+        {
+          "path": "web/wildbrush/assets/nunito-vietnamese-wght-normal-U01xdrZh.woff2",
+          "bytes": 13096,
+          "sha256": "61e5958cf3c731423456b31739aa454317ea3bdcb205dd87090e94f632c3642b"
+        },
+        {
+          "path": "web/wildbrush/assets/paint-C-bNirEI.js",
+          "bytes": 75899,
+          "sha256": "00f189b7a820ab67ffbde10e94182f7966b989125999ca5973b3ff1db6d24fd2"
+        },
+        {
+          "path": "web/wildbrush/assets/player-CkkaLP26.js",
+          "bytes": 191346,
+          "sha256": "541b6cf3ac2169ed2bfb3e5bc657ff21f81fe287a74211b977f39b75959f2489"
+        },
+        {
+          "path": "web/wildbrush/assets/render-Bh9BC-SK.js",
+          "bytes": 351616,
+          "sha256": "fe72f9403e6149b1093c0203c1b746742ac1da2536ade5cbdd3d3585bd67d0c7"
+        },
+        {
+          "path": "web/wildbrush/assets/signals-BjmdkLCW.js",
+          "bytes": 741,
+          "sha256": "558d428bd332a64e6df04e6ddd4db6794aaf4f763bb590d1da46225ee99599ee"
+        },
+        {
+          "path": "web/wildbrush/assets/sky-DzWpSdUi.js",
+          "bytes": 208920,
+          "sha256": "f6b7ae93061741ef5e8c25ef0cbe37dc0a76eeb9b63345484fe1dec0158f1b0b"
+        },
+        {
+          "path": "web/wildbrush/assets/synth.worker-xh_x8Qrs.js",
+          "bytes": 108050,
+          "sha256": "5df02b085cb1f5d8df64e25cb34aa72b944fd61e76034f6647f0a989e16b7bc9"
+        },
+        {
+          "path": "web/wildbrush/assets/temples-DxtpdPb5.js",
+          "bytes": 146787,
+          "sha256": "bb54c84cefa48dfe8a4634902a4422dce1ec6b1dbb5cd6f713ad6ae1ee889e64"
+        },
+        {
+          "path": "web/wildbrush/assets/terrain-DNKmrP6h.js",
+          "bytes": 30186,
+          "sha256": "bae401a599bbdc7a78ba7e3133520c9a2f39cfdd4f17a6a3167ad8e65f566fc1"
+        },
+        {
+          "path": "web/wildbrush/assets/tree-species-DFNMor5y.js",
+          "bytes": 24717,
+          "sha256": "d472f6e122f08ea333e71afd2a4d0225c8c3c4c9aa1bc54f1d399b9ee1f0a003"
+        },
+        {
+          "path": "web/wildbrush/assets/ui-Bw2183QT.js",
+          "bytes": 152721,
+          "sha256": "7607e0ed83897ee93ed2c6fccbab415b7d4a26fc526581a54c10a49713ddc6fd"
+        },
+        {
+          "path": "web/wildbrush/assets/vegetation-CyP0ZDv7.js",
+          "bytes": 46558,
+          "sha256": "064aabb0e692e74f4effe15b217113d2f5a8037bdbd7361c8d0ed77691409f22"
+        },
+        {
+          "path": "web/wildbrush/assets/water-Dh_wzJV2.js",
+          "bytes": 9542,
+          "sha256": "1c3d76472638a445dc1d3c480721a35c9faeb8fba5abd0783f3583dfb7a39c7c"
+        },
+        {
+          "path": "web/wildbrush/game-config.json",
+          "bytes": 660,
+          "sha256": "1d8e7e15bda206c8f1981b834755717b1ec08676bdef92ab27e4daab2dc971d6"
+        },
+        {
+          "path": "web/wildbrush/host/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/wildbrush/host/input.js",
+          "bytes": 12348,
+          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
+        },
+        {
+          "path": "web/wildbrush/host/room.js",
+          "bytes": 676,
+          "sha256": "e9dff179fd6ebf8f17b1313460f450c68993705282557b91eba2ccbecd100f52"
+        },
+        {
+          "path": "web/wildbrush/licenses/cinzel.txt",
+          "bytes": 4382,
+          "sha256": "f5a242cf68ad6ebd0603b3359a74c593ca080318a681035be5296ba2c6b04ae6"
+        },
+        {
+          "path": "web/wildbrush/licenses/lil-gui.txt",
+          "bytes": 1077,
+          "sha256": "8cf4a9691239b14c715613ed8e41580d18ee433c862e263058393b35be6c8e53"
+        },
+        {
+          "path": "web/wildbrush/licenses/n8ao.txt",
+          "bytes": 7047,
+          "sha256": "6d489af6292662d9e36d34ce49423784984a5f6e41d7b58f49b01264df59fa03"
+        },
+        {
+          "path": "web/wildbrush/licenses/nunito.txt",
+          "bytes": 4491,
+          "sha256": "40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015"
+        },
+        {
+          "path": "web/wildbrush/licenses/postprocessing.txt",
+          "bytes": 858,
+          "sha256": "b7650918449bd5fb011ce30ce0e5bcda27aa9639db1fb3aef8c67c32945237f2"
+        },
+        {
+          "path": "web/wildbrush/licenses/rapier3d-compat.txt",
+          "bytes": 11343,
+          "sha256": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519"
+        },
+        {
+          "path": "web/wildbrush/licenses/simplex-noise.txt",
+          "bytes": 1069,
+          "sha256": "01951c4f7d8e7ce92540c4f575a2aec39738b39d25a06a96059d82ed83fb594e"
+        },
+        {
+          "path": "web/wildbrush/licenses/three.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/wildbrush/thumb.png",
+          "bytes": 518495,
+          "sha256": "a9b8d81d6a17f8425af786788f8f491d4cb476ea22c0242551b6809bc899b66f"
+        },
+        {
+          "path": "web/wildbrush/tv.html",
+          "bytes": 4085,
+          "sha256": "206bfd9ffc3805dea41211686636385d09fea134bf60537f4bf45fd890b34bf3"
+        }
+      ]
+    },
+    {
       "id": "openaero-dfw",
       "zh": "达拉斯飞行模拟",
       "en": "OpenAero DFW",
