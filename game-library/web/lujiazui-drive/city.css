@@ -1,0 +1,9 @@
+.hd-pause__panel .city-map-credit {
+  display: inline-block;
+  margin-top: 12px;
+  color: #b4c5cc;
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
