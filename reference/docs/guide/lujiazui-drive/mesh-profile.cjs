@@ -5,7 +5,9 @@ const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { performance } = require('node:perf_hooks');
 
-const directory = resolve(process.argv[2] || resolve(__dirname, '../../../../game-library/web/lujiazui-drive'));
+const visibilityOnly = process.argv.includes('--visibility');
+const packageArg = process.argv.slice(2).find(arg => arg !== '--visibility');
+const directory = resolve(packageArg || resolve(__dirname, '../../../../game-library/web/lujiazui-drive'));
 const mib = bytes => +(bytes / 1048576).toFixed(1);
 
 function loadThree() {
@@ -50,13 +52,67 @@ function geometrySummary(scene) {
   return { meshes, triangles, geometryBytes, geometrySha256: hash.digest('hex') };
 }
 
+// Count submitted city meshes after distance and bounding-sphere frustum culling.
+// A level camera makes the same route sample comparable across engine versions.
+function routeVisibility(scene, map, visuals) {
+  const eyeHeight = 2.4, step = 75;
+  const vertical = Math.PI / 6;
+  const horizontal = Math.atan(Math.tan(vertical) * 16 / 9);
+  const spheres = new WeakMap();
+  scene.updateMatrixWorld(true);
+  scene.traverse(object => {
+    if (!object.geometry) return;
+    const g = object.geometry;
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    spheres.set(object, g.boundingSphere.clone().applyMatrix4(object.matrixWorld));
+  });
+  const profiles = {};
+  for (const name of ['low', 'medium', 'high', 'ultra']) {
+    visuals.setQuality({ name });
+    const triangleCounts = [];
+    let totalDraws = 0;
+    for (let d = 0; d < map.routeLength; d += step) {
+      const p = map.sampleRoute(d);
+      visuals.update({ time: d / 20, cameraAbs: { x: p.x, y: eyeHeight, z: p.z } });
+      let triangles = 0;
+      scene.traverseVisible(object => {
+        const sphere = spheres.get(object);
+        if (!sphere) return;
+        const x = sphere.center.x - p.x, z = sphere.center.z - p.z;
+        const y = sphere.center.y - eyeHeight, r = sphere.radius;
+        const ahead = x * p.dx + z * p.dz, across = z * p.dx - x * p.dz;
+        if (ahead + r < .1 || ahead - r > 40000) return;
+        if (Math.abs(across) * Math.cos(horizontal) - ahead * Math.sin(horizontal) > r) return;
+        if (Math.abs(y) * Math.cos(vertical) - ahead * Math.sin(vertical) > r) return;
+        totalDraws++;
+        const g = object.geometry;
+        triangles += (g.index?.count ?? g.attributes.position.count) / 3;
+      });
+      triangleCounts.push(triangles);
+    }
+    const samples = triangleCounts.length;
+    const sorted = triangleCounts.sort((a, b) => a - b);
+    profiles[name] = {
+      samples, meanDraws: Math.round(totalDraws / samples),
+      meanTriangles: Math.round(sorted.reduce((sum, value) => sum + value, 0) / samples),
+      p95Triangles: sorted[Math.ceil(samples * .95) - 1]
+    };
+  }
+  return { stepMetres: step, cameraHeightMetres: eyeHeight, verticalFovDegrees: 60, profiles };
+}
+
 async function run() {
-  if (!global.gc) throw new Error('Run Node with --expose-gc');
+  if (!visibilityOnly && !global.gc) throw new Error('Run Node with --expose-gc');
   const three = loadThree();
   const map = await import(pathToFileURL(resolve(directory, 'city-map.js')));
   const { createCityVisuals } = await import(pathToFileURL(resolve(directory, 'city-visuals.js')));
   const scene = new three.Group();
   const visuals = createCityVisuals(three, { scene, origin: { x: 0, z: 0 }, state: { night: 0 } }, map);
+  if (visibilityOnly) {
+    visuals.init();
+    console.log(JSON.stringify(routeVisibility(scene, map, visuals)));
+    return;
+  }
   global.gc();
   const before = process.memoryUsage();
   const cpu = process.cpuUsage();
