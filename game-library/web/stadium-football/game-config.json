@@ -1,0 +1,16 @@
+{
+  "id": "stadium-football",
+  "name": "球场对决",
+  "nameEn": "Stadium Football",
+  "category": "racing",
+  "packageName": "com.puretv.stadiumfootball",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "射门 / 确认",
+  "actionAEn": "Shoot / Confirm",
+  "actionB": "冲刺",
+  "actionBEn": "Sprint",
+  "phoneControllerButtons": 9
+}

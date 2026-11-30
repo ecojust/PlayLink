@@ -7687,6 +7687,47 @@
       ]
     },
     {
+      "id": "stadium-football",
+      "zh": "球场对决",
+      "en": "Stadium Football",
+      "category": "racing",
+      "playUrl": "https://ecojust.github.io/pureTV/games/stadium-football/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/stadium-football/android-entry.html",
+          "bytes": 913,
+          "sha256": "b0313cf35a704f9dada3a2aec21820585194778f1d429b91fa305196f21aa264"
+        },
+        {
+          "path": "web/stadium-football/game-config.json",
+          "bytes": 379,
+          "sha256": "a41dcaaad915dcde106fd5a770f5159fbfb9d1a5e4e5d28dfa422779ade10989"
+        },
+        {
+          "path": "web/stadium-football/game.css",
+          "bytes": 1466,
+          "sha256": "27a5f68e405ed7f0412387477348984e4c1913397fb8019cd4bd5864184c4a12"
+        },
+        {
+          "path": "web/stadium-football/game.js",
+          "bytes": 10827,
+          "sha256": "3f7c5d4b49c0e7256d317fc935a073493d96f1098b08472e16c1d4a8ce518716"
+        },
+        {
+          "path": "web/stadium-football/thumb.png",
+          "bytes": 40462,
+          "sha256": "4bd43d88cd2f797b99fc267f099b80deea0363f2cb7fb01f20de99caafba12c8"
+        },
+        {
+          "path": "web/stadium-football/tv.html",
+          "bytes": 1077,
+          "sha256": "bbce69d44d81d195ebd17070c0faba1297364cde533661c2051c02df26a1996f"
+        }
+      ]
+    },
+    {
       "id": "alien-shooter",
       "zh": "孤胆枪手",
       "en": "Alien Shooter",
