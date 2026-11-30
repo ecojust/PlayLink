@@ -1,4 +1,12 @@
 {
+  "手柄测试": "Gamepad test",
+  "手柄": "Gamepad",
+  "按键": "Buttons",
+  "轴": "Axis",
+  "摇杆轴": "Axes",
+  "当前环境无法读取 USB 或蓝牙手柄。": "USB and Bluetooth gamepad input is unavailable here.",
+  "连接 USB 或蓝牙手柄，再按任意键开始测试。": "Connect a USB or Bluetooth gamepad and press any button to start testing.",
+  "无线手柄服务不可用。": "The Wi-Fi controller service is unavailable.",
   "原作网站": "Original game websites",
   "原版 Claude 作品（需登录）": "Original Claude Artifact (sign-in required)",
   "正在渲染赛道…": "Rendering the track…",
