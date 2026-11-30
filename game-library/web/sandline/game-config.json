@@ -1,0 +1,18 @@
+{
+  "id": "sandline",
+  "name": "沙线行动",
+  "nameEn": "Sandline",
+  "category": "action",
+  "packageName": "com.puretv.sandline",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "开火 / 确认",
+  "actionAEn": "Fire / Confirm",
+  "actionB": "跳跃",
+  "actionBEn": "Jump",
+  "phoneControllerButtons": 9,
+  "upstream": "https://github.com/xilinnihao-afk/sandline-threejs-fps",
+  "upstreamCommit": "cab1248956b0b8557f62b1f770ffffa7b0098e01"
+}

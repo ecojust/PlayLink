@@ -1,0 +1,314 @@
+diff --git a/index.html b/index.html
+index 6cf6c64..ca5ac9c 100644
+--- a/index.html
++++ b/index.html
+@@ -19,2 +19,2 @@
+-</script><link rel="stylesheet" href="/src/ui/welcome.css"/><script defer src="./visit-metrics.js" data-site="sandline"></script>
+-<script defer src="./feedback-entry.js" data-site="sandline"></script>
++</script><link rel="stylesheet" href="/src/ui/welcome.css"/>
++
+@@ -24 +24 @@
+- <img id="loading-art" class="loading-art" src="./assets/ui/desert-preview.jpg" alt="沙线行动战场" fetchpriority="high"><div class="loading-shade"></div>
++ <img id="loading-art" class="loading-art" src="./thumb.png" alt="沙线行动战场" fetchpriority="high"><div class="loading-shade"></div>
+@@ -41 +41 @@
+-<script src="./site-config.js"></script>
++
+diff --git a/src/game/map.ts b/src/game/map.ts
+index cc1fd81..5e57f41 100644
+--- a/src/game/map.ts
++++ b/src/game/map.ts
+@@ -38 +38 @@ export const MAPS:Record<MapId,MapDefinition>={
+- desert:{id:'desert',name:'沙漠旧城',subtitle:'DUST QUARTER',description:'旧城巷战 · 双侧绕行 · 持续对战',preview:'assets/ui/desert-preview.jpg',mode:'demolition',size:DESERT_SIZE,boxes:DESERT_BOXES,blueSpawns:DESERT_BLUE,redSpawns:DESERT_RED},
++ desert:{id:'desert',name:'沙漠旧城',subtitle:'DUST QUARTER',description:'旧城巷战 · 双侧绕行 · 持续对战',preview:'thumb.png',mode:'demolition',size:DESERT_SIZE,boxes:DESERT_BOXES,blueSpawns:DESERT_BLUE,redSpawns:DESERT_RED},
+diff --git a/src/main.ts b/src/main.ts
+index f4529f6..578bf4e 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -9 +8,0 @@ import {mobileSettings} from './game/mobileSettings';
+-import {loadKnifeAsset} from './render/knifeModel';
+@@ -12,0 +12,2 @@ import {startup} from './ui/startup';
++import {createSoldier,updateSoldier} from './render/models';
++import {PureTVPad} from './ui/puretvPad';
+@@ -17 +18 @@ import {WEAPON_VIEW_OFFSETS} from './render/weaponFraming';
+-import {loadClassicAkAssets,CLASSIC_AK_OFFSET,CLASSIC_AK_HORIZONTAL_FOV} from './render/classicAk';
++import {CLASSIC_AK_OFFSET,CLASSIC_AK_HORIZONTAL_FOV} from './render/classicAk';
+@@ -33 +34 @@ import {characterHitDirection} from './render/characterDeath';
+-import {loadCharacterAssets,createCharacter,updateCharacter,characterDiagnostics,registerCharacterHit,solveCharacterFootIK} from './render/characters';
++import {updateCharacter,characterDiagnostics,registerCharacterHit} from './render/characters';
+@@ -38 +38,0 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+-import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+@@ -54 +54 @@ const hitPreview=debug&&params.get('preview')==='hit';let hitPreviewStill=false;
+-const settings={...DEFAULT_SETTINGS};
++const settings={...DEFAULT_SETTINGS,quality:'low'} as Settings;
+@@ -80,14 +80 @@ let weaponEnvironment=environment;
+-// These independent downloads used to form a serial startup waterfall.
+-await Promise.all([
+- loadClassicAkAssets(renderer.capabilities.getMaxAnisotropy()),
+- loadCharacterAssets(),
+- loadKnifeAsset(renderer.capabilities.getMaxAnisotropy()),
+- loadImportedWeaponAssets(renderer.capabilities.getMaxAnisotropy()),
+- world.userData.assetsReady,
+- getActiveMap().id==='assault'?hostages.prepare():Promise.resolve(),
+- (async()=>{try{
+-  const lightProbe=await new RGBELoader().loadAsync(`${import.meta.env.BASE_URL}assets/environment/lighting/studio-small-09-1k.hdr`);
+-  await waitForLandscape();
+-  weaponEnvironment=pmrem.fromEquirectangular(lightProbe).texture;lightProbe.dispose();
+- }catch(error){console.warn('Weapon reflection probe unavailable; using the room environment',error);}})(),
+-]);
++await world.userData.assetsReady;
+@@ -105 +92 @@ function syncCharacterRoster(){
+- for(const actor of simulation.state.actors){const pool=characterPool[actor.team],slot=slots[actor.team]++,variant=slot+rosterOffset,index=Math.floor(slot/SOLDIER_TEAM_ROSTER[actor.team].length)*SOLDIER_TEAM_ROSTER[actor.team].length+variant%SOLDIER_TEAM_ROSTER[actor.team].length;if(!pool[index]){pool[index]=createCharacter(actor.team,variant);scene.add(pool[index]);}const group=pool[index];group.visible=true;group.userData.rig.lastTime=Infinity;actors.push(group);}
++ for(const actor of simulation.state.actors){const pool=characterPool[actor.team],slot=slots[actor.team]++,variant=slot+rosterOffset,index=Math.floor(slot/SOLDIER_TEAM_ROSTER[actor.team].length)*SOLDIER_TEAM_ROSTER[actor.team].length+variant%SOLDIER_TEAM_ROSTER[actor.team].length;if(!pool[index]){pool[index]=createSoldier(actor.team);scene.add(pool[index]);}const group=pool[index];group.visible=true;group.userData.rig.lastTime=Infinity;actors.push(group);}
+@@ -144,3 +131 @@ startup.stage('正在加载第一人称手臂…');
+-if(params.get('arms')!=='off'){
+- armsRig=armsIK=new ClassicViewArms(weaponCamera,weaponScene);
+-}
++
+@@ -156,0 +142,7 @@ let pendingInput:PlayerInput={...EMPTY_INPUT};
++const controller=new PureTVPad();
++let controllerDriving=false;
++addEventListener('pointerdown',()=>{controllerDriving=false;});
++addEventListener('keydown',event=>{
++ if(event.code==='Enter'&&event.target===document.body&&simulation.state.phase==='menu'){event.preventDefault();start();}
++});
++
+@@ -158 +150 @@ function releasePointer(){if(document.pointerLockElement)document.exitPointerLoc
+-function lockPointer(){if(!matchMedia('(pointer: coarse)').matches&&!params.has('touch')){canvas.requestPointerLock()?.catch(()=>{});}}
++function lockPointer(){if(!controllerDriving&&!matchMedia('(pointer: coarse)').matches&&!params.has('touch')){canvas.requestPointerLock()?.catch(()=>{});}}
+@@ -239 +231 @@ addEventListener('blur',pauseForFocusLoss);
+-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&started&&!params.has('touch')&&!ui.isShopOpen)pauseForFocusLoss();});
++document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!controllerDriving&&started&&!params.has('touch')&&!ui.isShopOpen)pauseForFocusLoss();});
+@@ -447,0 +440,10 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
++ const pad=controller.read();
++ if(pad.disconnected&&started)pauseForFocusLoss();
++ if(pad.active)controllerDriving=true;
++ if(pad.confirm||pad.pause){
++  const phase=simulation.state.phase;
++  if(phase==='menu')start();
++  else if(phase==='matchEnd')start();
++  else if(simulation.state.paused)resume();
++  else if(pad.pause){simulation.setPaused(true);releasePointer();audio.stop();input.clear();ui.update(simulation.state);}
++ }
+@@ -448,0 +451 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
++ controller.setPlaying(started && !simulation.state.paused && simulation.state.phase !== 'menu' && simulation.state.phase !== 'matchEnd');
+@@ -450 +453,13 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
+- const intent=input.consume(delta);const gyroDelta=gyro?.consume(input.precisionActive)??{x:0,y:0};intent.gyroDX=gyroDelta.x;intent.gyroDY=gyroDelta.y;
++ const intent=input.consume(delta);
++ if(controlsActive){
++  intent.moveX=pad.moveX||intent.moveX;
++  intent.moveZ=pad.moveZ||intent.moveZ;
++  intent.lookDX-=pad.lookX*delta*2.4;
++  intent.lookDY-=pad.lookY*delta*1.8;
++  intent.fire||=pad.fire;
++  intent.fireHeld||=pad.fire;
++  intent.reload||=pad.reload;
++  intent.jump||=pad.jump;
++  intent.interact||=pad.interact;
++ }
++ const gyroDelta=gyro?.consume(input.precisionActive)??{x:0,y:0};intent.gyroDX=gyroDelta.x;intent.gyroDY=gyroDelta.y;
+@@ -476 +491 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
+-    registerCharacterHit(actors[e.targetId],hit.side,!!e.headshot,hit.front,e.weapon==='sniper'?1.4:1);
++
+@@ -492 +507 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
+- for(let i=0;i<actors.length;i++){updateCharacter(actors[i],s.actors[i],s.time,visualDelta);if(!menu)solveCharacterFootIK(actors[i],firstPerson,visualDelta);actors[i].visible=s.actors[i].active!==false&&(menu||s.actors[i]!==view);}
++ for(let i=0;i<actors.length;i++){updateSoldier(actors[i],s.actors[i],s.time);actors[i].visible=s.actors[i].active!==false&&(menu||s.actors[i]!==view);}
+@@ -599,2 +614 @@ requestAnimationFrame(animate);
+-async function offline(){if(!import.meta.env.PROD||debug){ui.setOffline('开发验证 · 离线缓存使用正式入口');return;}if(!('serviceWorker' in navigator)||!isSecureContext){ui.setOffline('局域网试玩 · 离线安装需 HTTPS');return;}
+- try{ui.setOffline('正在缓存离线资源…');const reg=await navigator.serviceWorker.register(new URL('./sw.js',location.href),{updateViaCache:'none'});void reg.update().catch(()=>{});await navigator.serviceWorker.ready;const check=()=>{const worker=navigator.serviceWorker.controller||reg.active;if(!worker)return;const channel=new MessageChannel();channel.port1.onmessage=e=>{if(e.data.ready)ui.setOffline('核心资源离线就绪 · 可添加到主屏幕');};worker.postMessage('CACHE_STATUS',[channel.port2]);};check();navigator.serviceWorker.addEventListener('controllerchange',check);reg.addEventListener('updatefound',()=>{const installing=reg.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&reg.active)ui.setOffline('新版本已缓存 · 重新打开游戏即可更新');});});}catch{ui.setOffline('缓存未完成 · 当前仍可在线试玩');}}
++async function offline(){ui.setOffline('本地战场 · 可离线游玩');}
+diff --git a/src/render/audio.ts b/src/render/audio.ts
+index 5fa597b..a4147a6 100644
+--- a/src/render/audio.ts
++++ b/src/render/audio.ts
+@@ -1 +0,0 @@
+-import {VOICE_ASSET_DIRECTORY} from './voiceAssetVersion';
+@@ -201,17 +200,19 @@ export class GameAudio {
+-    this.loading = Promise.all(ASSETS.filter(id => !this.buffers.has(id)).map(async id => {
+-      let stage:ErrorStage = 'fetch';
+-      const controller = new AbortController();
+-      const timeout = setTimeout(() => controller.abort(), 14000);
+-      try {
+-        const file=id.startsWith('voice/')?`${VOICE_ASSET_DIRECTORY}/${id.slice(6)}`:id;
+-        const response = await fetch(`${import.meta.env.BASE_URL}assets/audio/${file}.wav`, {signal:controller.signal});
+-        if (!response.ok) throw new Error(`HTTP ${response.status}: ${id}.wav`);
+-        const bytes = await response.arrayBuffer();
+-        clearTimeout(timeout); stage = 'decode';
+-        // Callback form also works on older WebKit. Fetch and decode failures
+-        // are identified separately instead of being reported as muted audio.
+-        const buffer = await new Promise<AudioBuffer>((resolve, reject) => ctx.decodeAudioData(bytes, resolve, reject));
+-        this.buffers.set(id, buffer); this.errors.delete(id);
+-      } catch (error) { this.issue(id, stage, error); }
+-      finally { clearTimeout(timeout); }
+-    })).then(() => {
++    this.loading = Promise.resolve().then(() => {
++      for (const id of ASSETS) {
++        if (this.buffers.has(id)) continue;
++        const quiet = id.startsWith('voice/') || /music|ambience|ambient/.test(id);
++        const shot = /shot|rifle|pistol|explosion/.test(id);
++        const duration = quiet ? .05 : shot ? .24 : .11;
++        const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
++        const samples = buffer.getChannelData(0);
++        let seed = Array.from(id).reduce((sum, char) => Math.imul(sum, 31) + char.charCodeAt(0), 1);
++        if (!quiet) for (let index = 0; index < samples.length; index++) {
++          seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
++          const t = index / ctx.sampleRate;
++          const fade = Math.min(1, t * 2000) * Math.exp(-t / (duration * .16));
++          const tone = Math.sin(t * 2 * Math.PI * (shot ? 79 : 480));
++          samples[index] = fade * (seed / 2147483648 * .28 + tone * .22);
++        }
++        this.buffers.set(id, buffer);
++      }
++    }).then(() => {
+diff --git a/src/render/materials.ts b/src/render/materials.ts
+index c1b6b98..1cc2a48 100644
+--- a/src/render/materials.ts
++++ b/src/render/materials.ts
+@@ -9,11 +8,0 @@ export function createEnvironmentMaterials() {
+-  const loader = new THREE.TextureLoader();
+-  const base = new URL('assets/environment/', new URL(import.meta.env?.BASE_URL ?? './', document.baseURI));
+-  const load = (file: string, color = false) => {
+-    status.requested++;
+-    let done!: () => void;
+-    pending.push(new Promise<void>(resolve => { done = resolve; }));
+-    const map = loader.load(new URL(file, base).href, () => { status.loaded++; done(); }, undefined, () => { status.failed.push(file); done(); });
+-    map.name = `environment/${file}`; map.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+-    map.wrapS = map.wrapT = THREE.RepeatWrapping; map.anisotropy = 4;
+-    return map;
+-  };
+@@ -28,2 +17 @@ export function createEnvironmentMaterials() {
+-      color, map: load(`${name}-diff.jpg`, true), normalMap: load(`${name}-nor_gl.jpg`),
+-      roughnessMap: load(`${name}-rough.jpg`), roughness: 1, metalness: 0,
++      color, roughness: 1, metalness: 0,
+@@ -148 +136 @@ export function createEnvironmentMaterials() {
+-  const wood = new THREE.MeshStandardMaterial({ map: load('wood-diff.jpg', true), color: '#dcc69e', roughness: .94, vertexColors: true }); wood.name = 'CC0 weathered freight timber';
++  const wood = new THREE.MeshStandardMaterial({ color: '#dcc69e', roughness: .94, vertexColors: true }); wood.name = 'CC0 weathered freight timber';
+diff --git a/src/ui/puretvPad.ts b/src/ui/puretvPad.ts
+new file mode 100644
+index 0000000..aea63dc
+--- /dev/null
++++ b/src/ui/puretvPad.ts
+@@ -0,0 +1,65 @@
++type Digital = Record<string, boolean | undefined>;
++type Seat = {id: number; connected: boolean; inputActive?: boolean; cancelSeq?: number | string; buttons: Digital};
++type HostWindow = Window & {
++  PureGameHost?: {snapshot(): string};
++  PureTVGameRoom?: {read(): Seat | null; setPlaying(playing: boolean): void};
++};
++
++export class PureTVPad {
++  private identity = '';
++  private previous = new Set<string>();
++  private blocked = new Set<string>();
++
++  constructor() {
++    window.addEventListener('blur', () => { this.identity = ''; });
++  }
++
++  setPlaying(playing: boolean) {
++    (window as HostWindow).PureTVGameRoom?.setPlaying(playing);
++  }
++
++  read() {
++    let seat: Seat | undefined;
++    try {
++      const host = window as HostWindow;
++      const room = host.PureTVGameRoom;
++      if (room) seat = room.read() ?? undefined;
++      else {
++        const snapshot = JSON.parse(host.PureGameHost?.snapshot() ?? '{}');
++        seat = snapshot.players?.find((player: Seat) => player.connected && player.inputActive !== false);
++      }
++    } catch {
++      // Ordinary web input remains available while the native host starts.
++    }
++    const pad = Array.from(navigator.getGamepads?.() ?? []).find(gamepad => gamepad?.connected);
++    const identity = seat ? `remote:${seat.id}:${seat.cancelSeq}` : pad ? `standard:${pad.index}` : '';
++    const bindings = {A: 0, B: 1, X: 2, Y: 3, START: 9, FIRE: 7, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15};
++    const names = Object.keys(bindings) as (keyof typeof bindings)[];
++    const held = (key: keyof typeof bindings) => Boolean(seat?.buttons[key] || pad?.buttons[bindings[key]]?.pressed);
++    const disconnected = Boolean(this.identity && this.identity !== identity);
++    if (this.identity !== identity) this.blocked = new Set(names.filter(held));
++    this.identity = identity;
++    for (const key of names) if (!held(key)) this.blocked.delete(key);
++    const down = (key: keyof typeof bindings) => held(key) && !this.blocked.has(key);
++    const edge = (key: keyof typeof bindings) => down(key) && !this.previous.has(key);
++    const axis = (index: number) => {
++      const value = pad?.axes[index] ?? 0;
++      return Math.abs(value) > .18 ? value : 0;
++    };
++    const horizontal = Number(down('RIGHT')) - Number(down('LEFT'));
++    const vertical = Number(down('DOWN')) - Number(down('UP'));
++    const remoteAim = Boolean(seat && down('Y'));
++    const moveX = remoteAim ? 0 : horizontal || axis(0);
++    const moveZ = remoteAim ? 0 : -vertical || -axis(1);
++    const lookX = remoteAim ? horizontal : axis(2);
++    const lookY = remoteAim ? vertical : axis(3);
++    const result = {
++      disconnected, moveX, moveZ, lookX, lookY,
++      active: Boolean(moveX || moveZ || lookX || lookY || names.some(down)),
++      confirm: edge('A'), pause: edge('START'), fire: down('FIRE') || down('A'),
++      reload: edge('X'), jump: edge('B'), interact: Boolean(!seat && down('Y')),
++    };
++    this.previous = new Set(names.filter(held));
++    return result;
++  }
++}
+diff --git a/src/ui/startup.ts b/src/ui/startup.ts
+index fcae1c2..e65377e 100644
+--- a/src/ui/startup.ts
++++ b/src/ui/startup.ts
+@@ -28 +27,0 @@ export class StartupStatus {
+-  if(image&&this.count===3)image.src=new URL('assets/ui/snow-preview.jpg',document.baseURI).href;
+diff --git a/src/ui/styles.css b/src/ui/styles.css
+index 7890c90..cff88f4 100644
+--- a/src/ui/styles.css
++++ b/src/ui/styles.css
+@@ -388,0 +389,23 @@ body.map-art #game-ui,body.map-art #qa-panel{display:none!important}
++
++/* pureTV deployment screen */
++.main-menu {
++  background: linear-gradient(90deg, #171a16f5 0%, #1f221bc9 40%, #27251e24 100%) !important;
++  --accent: #e4c68d;
++}
++.main-menu .menu-content { max-width: 36rem; }
++.main-menu .map-selection,
++.main-menu .community-links,
++.main-menu .scene-caption,
++.main-menu .edition,
++.main-menu .map-choice,
++.main-menu .eyebrow-line,
++.main-menu #menu-map-counter,
++.main-menu .build-label,
++.main-menu [data-action="handbook"],
++.main-menu [data-action="audio-enable"] { display: none; }
++.main-menu .menu-description { color: #e4d5b7; }
++.main-menu .deployment-options { display: block; max-width: 18rem; }
++.main-menu .start-button { border-radius: 2px; color: #201c14; background: #e4c68d; }
++.main-menu .start-button:focus-visible { outline: 3px solid #fff3d0; outline-offset: 4px; }
++.main-menu .map-choice { display: none; }
++.main-menu .puretv-pad-hint { color: #ecd4a6; }
+diff --git a/src/ui/ui.ts b/src/ui/ui.ts
+index 635a9df..ee16a00 100644
+--- a/src/ui/ui.ts
++++ b/src/ui/ui.ts
+@@ -107 +107 @@ export class GameUI {
+-          <p class="menu-description">穿越沙尘，守住阵线。<br>与你的小队，完成下一次突入。</p>
++          <p class="menu-description">沙漠旧城 · 小队对抗</p>
+@@ -109 +109 @@ export class GameUI {
+-          <div class="deployment-options"><div class="map-choice"><div class="map-choice-label"><label for="map-select">作战地图</label><small id="map-choice-count"></small></div><div class="map-select-wrap"><select id="map-select" aria-describedby="map-description map-load-error">${Object.values(MAPS).map(map => `<option value="${escapeText(map.id)}"${map.id === getActiveMap().id ? ' selected' : ''}>${escapeText(map.name)}</option>`).join('')}</select><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7 5 5 5-5" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
++          <div class="deployment-options"><div class="map-choice"><div class="map-choice-label"><label for="map-select">作战地图</label><small id="map-choice-count"></small></div><div class="map-select-wrap"><select id="map-select" aria-describedby="map-description map-load-error">${Object.values(MAPS).filter(map=>map.id==='desert').map(map => `<option value="${escapeText(map.id)}"${map.id === getActiveMap().id ? ' selected' : ''}>${escapeText(map.name)}</option>`).join('')}</select><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7 5 5 5-5" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+@@ -111 +111 @@ export class GameUI {
+-          <button class="primary-button start-button" data-action="start"><span>突入战场<small>DEPLOY SQUAD</small></span>${icon('arrow')}</button>
++          <button class="primary-button start-button" data-action="start"><span>立即出击<small>ENTER / START</small></span>${icon('arrow')}</button>
+@@ -123 +123 @@ export class GameUI {
+-        <footer class="menu-footer"><span class="offline-status" id="offline-status">正在准备本地资源</span><span class="menu-desktop-hint">WASD 移动 <i>·</i> Shift 跑步 <i>·</i> 空格跳跃 <i>·</i> 鼠标瞄准 <span class="unrestricted-control"><i>·</i> G 手雷</span></span><span class="menu-touch-hint">左侧移动 <i>·</i> 空白处瞄准 <i>·</i> 按住开火</span><span class="build-label">HERO PASS / 01</span></footer>
++        <footer class="menu-footer"><span class="offline-status" id="offline-status">正在准备本地资源</span><span class="menu-desktop-hint">WASD 移动 <i>·</i> Shift 跑步 <i>·</i> 空格跳跃 <i>·</i> 鼠标瞄准 <span class="unrestricted-control"><i>·</i> G 手雷</span></span><span class="menu-touch-hint">左侧移动 <i>·</i> 空白处瞄准 <i>·</i> 按住开火</span><span class="puretv-pad-hint">手柄 START 开局 · 左摇杆移动 · 右摇杆瞄准 · A 开火</span><span class="build-label">HERO PASS / 01</span></footer>
+@@ -212 +212 @@ export class GameUI {
+-              return `<button class="shop-product" data-action="buy" data-item="${item}" id="shop-buy-${item}"><span class="shop-product-art"><kbd>${index+1}</kbd>${gun?`<img src="${import.meta.env.BASE_URL}assets/ui/shop/${gun}.png" alt="${LOADOUTS[gun].name}" width="512" height="220" draggable="false">`:icon(item==='he'?'grenade':'reload')}</span><strong>${name}<b>$${itemPrice(item)}</b></strong><span class="shop-product-detail">${gun?gunStats(gun):item==='ammo'?'补满所有枪械备用弹药':'最多携带 2 枚'}</span><small id="shop-status-${item}"></small></button>`;
++              return `<button class="shop-product" data-action="buy" data-item="${item}" id="shop-buy-${item}"><span class="shop-product-art"><kbd>${index+1}</kbd>${icon(gun ? 'fire' : item==='he' ? 'grenade' : 'reload')}</span><strong>${name}<b>$${itemPrice(item)}</b></strong><span class="shop-product-detail">${gun?gunStats(gun):item==='ammo'?'补满所有枪械备用弹药':'最多携带 2 枚'}</span><small id="shop-status-${item}"></small></button>`;
+@@ -386 +386 @@ export class GameUI {
+-    const maps = Object.values(MAPS);
++    const maps = [MAPS.desert];
+@@ -412 +412 @@ export class GameUI {
+-    const maps = Object.values(MAPS);
++    const maps = [MAPS.desert];
