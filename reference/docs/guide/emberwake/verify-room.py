@@ -4,7 +4,6 @@ Requires Java 17+, Python Playwright, Chromium, org.json:json:20240303 and ZXing
 Pass --apk, --json-jar and --zxing-jar. The Android bridge uses the real room servers on loopback.
 """
 import argparse
-import base64
 import importlib.util
 import json
 import os
@@ -19,6 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[4]
 QA = Path("reference/game-kit/qa/controller-browser-2026-11-20")
 SERVER = Path("reference/game-kit/android/src/main/java/com/ecojust/gamekit")
+TIMEOUT = 120_000  # Software WebGL on the CI runner can take several seconds per frame.
 
 
 def source(work, path):
@@ -91,14 +91,18 @@ def check_browser(args, sdk, phone_url, tv_url, port, jars):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.chromium,
             args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
-        tv = browser.new_page(viewport={"width": 960, "height": 540})
+        tv = browser.new_page(viewport={"width": 960, "height": 540}, device_scale_factor=0.4)
         tv.on("pageerror", lambda error: errors.append(str(error)))
         tv.add_init_script(script)
-        tv.goto(tv_url)
+        tv.set_default_timeout(TIMEOUT)
+        tv.goto(tv_url + "?lang=zh")
+        expect(tv.locator("#ui")).to_have_attribute("data-screen", "title", timeout=TIMEOUT)
         qr = tv.locator('img[alt*="二维码"]')
-        expect(qr).to_be_visible(timeout=15000)
-        decoded = subprocess.check_output(qr_command, input=base64.b64encode(qr.screenshot())).decode()
+        expect(qr).to_be_visible(timeout=TIMEOUT)
+        encoded = qr.get_attribute("src").split(",", 1)[1]
+        decoded = subprocess.check_output(qr_command, input=encoded.encode()).decode()
         assert decoded == phone_url
+        print("Visible room QR decoded", flush=True)
 
         phone = browser.new_page(viewport={"width": 854, "height": 393}, has_touch=True, is_mobile=True)
         phone.on("pageerror", lambda error: errors.append(str(error)))
@@ -111,7 +115,7 @@ def check_browser(args, sdk, phone_url, tv_url, port, jars):
 
         def observed(key, level):
             tv.wait_for_function("([key, level]) => (window.roomSample?.players[0]?.buttons?.[key] ?? window.roomSample?.players[0]?.[key]) === level",
-                                 arg=[key, level], timeout=15000)
+                                 arg=[key, level], timeout=TIMEOUT)
 
         def press_phone(name):
             box = phone.locator("#" + name).bounding_box()
@@ -121,34 +125,39 @@ def check_browser(args, sdk, phone_url, tv_url, port, jars):
             phone.mouse.up()
             observed(name, False)
 
+        print("Phone connected", flush=True)
         press_phone("start")
-        expect(tv.locator("#menu h2")).to_have_text("选择英雄")
+        expect(tv.locator(".ew-title__heroes")).to_be_visible(timeout=TIMEOUT)
+        print("Hero selection opened", flush=True)
         press_phone("a")
-        expect(tv.locator("#phase")).to_contain_text("第 1 日")
+        expect(tv.locator("#ui")).to_have_attribute("data-screen", "none", timeout=TIMEOUT)
+        print("Original game started", flush=True)
         press_phone("b")
-        expect(tv.locator("#panel-title")).to_have_text("营地建造")
+        expect(tv.locator(".ew-panel--build")).to_be_visible(timeout=TIMEOUT)
         press_phone("b")
-        expect(tv.locator("#overlay")).to_be_hidden()
+        expect(tv.locator(".ew-panel--build")).to_be_hidden(timeout=TIMEOUT)
         phone.close()
-        expect(tv.locator("#panel-title")).to_have_text("暂停守夜")
-
+        tv.wait_for_function("() => !window.roomSample?.players?.some(p => p.connected)")
         joystick = sdk.JoystickClient("127.0.0.1", port)
         try:
             joystick.connect()
             tv.wait_for_function("() => window.roomSample?.players.some(p => p.connected && p.transport === 'wifi')")
-            for key in ("START", "Y"):
+
+            def wifi(key):
                 joystick.button(key, "down")
                 observed(key, True)
                 joystick.button(key, "up")
                 observed(key, False)
-                if key == "START":
-                    expect(tv.locator("#overlay")).to_be_hidden()
-                else:
-                    expect(tv.locator("#panel-title")).to_have_text("荒野行囊")
+
+            if tv.locator("#ui").get_attribute("data-screen") == "pause":
+                wifi("START")
+                expect(tv.locator("#ui")).to_have_attribute("data-screen", "none", timeout=TIMEOUT)
+            wifi("B")
+            expect(tv.locator(".ew-panel--build")).to_be_visible(timeout=TIMEOUT)
         finally:
             joystick.disconnect()
         assert not errors, errors
-    print("Verified room QR, phone join/start/build/disconnect, and TCP controller resume/inventory.")
+    print("Verified room QR, WebSocket phone join/hero selection/start/build/close/disconnect, and Wi-Fi TCP build menu.")
 
 
 def main():

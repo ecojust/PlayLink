@@ -61,6 +61,18 @@ class WebProjectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'category'):
             catalog.build(self.library)
 
+    def test_emberwake_indexes_versioned_originals_without_vendoring_the_game(self):
+        folder = self.web / 'emberwake'
+        self.manifest.parent.rename(folder)
+        self.write_json(folder / 'game-config.json', {**self.config, 'id': 'emberwake'})
+        script = {'path': '4243102677/src/main.js', 'bytes': 7, 'sha256': 'f' * 64}
+        self.write_json(catalog.TOOLS / 'emberwake-original.json', [
+            {**script, 'path': 'index.html'}, script])
+        _, game = catalog.build(self.library)['games']
+        originals = [item for item in game['files'] if '/original/' in item['path']]
+        self.assertEqual(originals, [{**script, 'path': 'web/emberwake/original/' + script['path']}])
+        self.assertFalse((folder / 'original').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

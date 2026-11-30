@@ -18839,13 +18839,18 @@
       "category": "strategy",
       "upstream": "https://dylanslife.com/games/emberwake/",
       "playUrl": "https://ecojust.github.io/pureTV/games/emberwake/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
+          "path": "web/emberwake/adapter.user.js",
+          "bytes": 11849,
+          "sha256": "0b5dcde3749ca24765c47bb4031d131e419fab7add88828b6bb6b909b1b04125"
+        },
+        {
           "path": "web/emberwake/android-entry.html",
-          "bytes": 2061,
-          "sha256": "29c9a4af3b16415cd75d635be2d2a4954ed674d69f9f7e3b9da491a84a163e29"
+          "bytes": 985,
+          "sha256": "bd0e14083c9c7475f72310f9a61c9315ecee2b01e599eab06d9a644bf5ebf0c9"
         },
         {
           "path": "web/emberwake/controller.css",
@@ -18863,89 +18868,1794 @@
           "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
         },
         {
-          "path": "web/emberwake/controls.js",
-          "bytes": 5384,
-          "sha256": "d2138033dd18eda93499104057a517e58afe845a769eb686f38dd2f602d297d1"
-        },
-        {
           "path": "web/emberwake/game-config.json",
           "bytes": 454,
-          "sha256": "bd85d3093830c4d20c8248e01d6325e49207734e055f6ad63990e37f8a8fa365"
-        },
-        {
-          "path": "web/emberwake/game.css",
-          "bytes": 5368,
-          "sha256": "2bcd10ffcd973e7f0333b1a4679afc08fd9bcf3a63bc222f4dd19f443a678297"
-        },
-        {
-          "path": "web/emberwake/host/controller-clients.js",
-          "bytes": 7746,
-          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+          "sha256": "a1add9ff0cf8efeb1a14d6c59287308b04c97ff7a07797cca75031587b5970d2"
         },
         {
           "path": "web/emberwake/host/input.js",
-          "bytes": 12348,
-          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
+          "bytes": 6302,
+          "sha256": "b200594b9ab84517e4a905a2739b1af0494c64747ee1b27ec3e180376ba13fb4"
         },
         {
           "path": "web/emberwake/host/room.js",
-          "bytes": 664,
-          "sha256": "43bdff98926808c5225e9e660a3d5eae017a599c7ca440ef2a90ad4afb92fbbd"
+          "bytes": 117,
+          "sha256": "08f6a6fe774be908dae2209abceac32eaeba6094027f21cc8cb28f82fe593d77"
         },
         {
-          "path": "web/emberwake/main.js",
-          "bytes": 13112,
-          "sha256": "9c463a5301da71de6b5304979df29111b8a5dd280076098a124e648291797f34"
+          "path": "web/emberwake/original/4243102677/assets/icons/amulet.webp",
+          "bytes": 5252,
+          "sha256": "5fe48c1b04e748c146c2546cad61a3cc469714ef74be83eebf303a0810e6dc01"
         },
         {
-          "path": "web/emberwake/models.js",
-          "bytes": 16306,
-          "sha256": "184ec29c86e8c1bb8bf4dfa6c470692e0a0b8432f7f90fb5e9f5380362714278"
+          "path": "web/emberwake/original/4243102677/assets/icons/axe.webp",
+          "bytes": 3056,
+          "sha256": "e86bf50c915f512e9c7678a2d9bfc0582ca94d717fc60996f6667c5af9df8303"
         },
         {
-          "path": "web/emberwake/simulation.js",
-          "bytes": 16001,
-          "sha256": "992698c195aefced727468f7b8705ff616f5e92f8c3b5ddd3f14ae9f35e65a99"
+          "path": "web/emberwake/original/4243102677/assets/icons/battleaxe.webp",
+          "bytes": 3652,
+          "sha256": "87254d6af19040360e7ca201d8301cb8d9f71d8020d1e10656cd089051022848"
         },
         {
-          "path": "web/emberwake/sound.js",
-          "bytes": 4669,
-          "sha256": "2f15fcdc10f11d27161e447508ff5bfba0de0846f76c8ddcd2e6266302b76d7c"
+          "path": "web/emberwake/original/4243102677/assets/icons/berry.webp",
+          "bytes": 5680,
+          "sha256": "77eac0ea78c2d2b2716ae7a6b4e4e7d0fef929a6fb41b7cef8fbdd2d5d3acd42"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/birch_staff.webp",
+          "bytes": 3780,
+          "sha256": "6e8f45570f6db1cdb588b0931c523b107d1e80ed42a63d477e6148b568a7ef0f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/bone.webp",
+          "bytes": 5400,
+          "sha256": "002f40e5c91405c65a9878b0445d61e3fa2a5136a34d08d979750fcdeca7d962"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/bone_armor.webp",
+          "bytes": 4586,
+          "sha256": "f03726f2beca2670f9005ef361677ce1f0eadba9e884cfdbcbc3df7940ec13c7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/boots.webp",
+          "bytes": 4388,
+          "sha256": "5ffc859e2a65e88932dd2ab667d949740f64db369a699aa76f871de9ad060b6a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/bow.webp",
+          "bytes": 5162,
+          "sha256": "476445cd970d3d150a617cd330b7e15c44ad3ecebdb40e6db2a25d8e0c8fc35c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/brazier.webp",
+          "bytes": 4504,
+          "sha256": "36b4ef901d810d0b935deb0e07855ea168bea878ec02200c3d69cc0ddfdafcf6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/charm.webp",
+          "bytes": 3366,
+          "sha256": "46fa5ba3470fdeb9a3a01f37c7be95982cd53af4432171bb00bad8eec232c61a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/club.webp",
+          "bytes": 3088,
+          "sha256": "b2c1314e8230a8eac3f44a1bd69f264c6e520af454647d07492ac22ba1c8aaab"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/daggers.webp",
+          "bytes": 7538,
+          "sha256": "0c8bd53717b723574cf535348435fdf6f8709e222228a4f1cd2c5bc120da4cf0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/dusk_fangs.webp",
+          "bytes": 7288,
+          "sha256": "cc2a8055c30bc5616992a70b8cc2e10a0a0ee71dcf90e0f7a898251dc89c10cd"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/ember_blade.webp",
+          "bytes": 6608,
+          "sha256": "225b4372db9f697567b29f1e49217b2a49c83a134146a8dd68c5f71bb2608141"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/ember_cuirass.webp",
+          "bytes": 8744,
+          "sha256": "414393e89b0874b5d33df0d933a6a9ecda0404b9d84753d53fdf89119317d8f3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/ember_staff.webp",
+          "bytes": 3908,
+          "sha256": "b856291b6841f2c4f8a8655988c9c33ddf94489c6db4d0d90d65e8d83d5368ea"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/fiber.webp",
+          "bytes": 6168,
+          "sha256": "7c8a19ed5372efd09ddda7f34d213d59536618b801b39197d4f29d195bc0666f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/fire_marrow.webp",
+          "bytes": 7698,
+          "sha256": "bf0f6366acb132d17dfafefe8beb383df35bfc05d9e998680065aa9117ed9792"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/flint.webp",
+          "bytes": 4312,
+          "sha256": "ab85b58359c2fb2d7ac0db60288d7d5688cb61cc04a00ecf31f273a32f0f5872"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/frost_blade.webp",
+          "bytes": 4916,
+          "sha256": "fe4499cd597b673a34d1ba586534b10e0b2c5e87351a8cd5b26e224608f62595"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/frost_bow.webp",
+          "bytes": 5510,
+          "sha256": "3eeb78ef1902e81311e44fc91b16b19610a5cc673445724a7c86eff8d8d11dd5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/frost_crystal.webp",
+          "bytes": 7842,
+          "sha256": "f35896532001aa5516370b4935153e47cfcbd8564c4944dc0457c0fb94da54ec"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/frost_daggers.webp",
+          "bytes": 8196,
+          "sha256": "cdd959533191c18ff6125b98e3eac382d3f770a419ec8bec8a1db9c7ea9a9821"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/frost_hammer.webp",
+          "bytes": 4878,
+          "sha256": "e4ab7adad667855620283380ca334fcd130e76a5178fa20fe6bb1edf44e8c5e7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/frost_mail.webp",
+          "bytes": 5870,
+          "sha256": "4b67e31cdedc7691af9c95bf15de35b5a83efddd38c3b288362ad8cd1ed899f2"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/frost_staff.webp",
+          "bytes": 4122,
+          "sha256": "72e47f0b9a73a293205340673f795f3f3d0ec5f941ab5b387eb348af779c858a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/glow_pendant.webp",
+          "bytes": 5148,
+          "sha256": "89752c98fbb7e26e93f5693d2ce23cf8368a4e958bc3e2aebab117c138826239"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/glowstone.webp",
+          "bytes": 8010,
+          "sha256": "4d3e067937b4951365077b28da81ae17f3373e06abf50b173b39f374cb547e61"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/gold.webp",
+          "bytes": 5806,
+          "sha256": "fc29203a3e7b47ee10e7eca8f105989bb6bd698047729fd545d5231b0059cf0c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/gold_axe.webp",
+          "bytes": 3132,
+          "sha256": "c889fdee6fd5ca57f195d7dd923582d541ed9cb6faa2990d9fbdd5000113d485"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/gold_pickaxe.webp",
+          "bytes": 3998,
+          "sha256": "bb7f33b5369133b7d2c4cc76e65fbbb70eadf63ceeda9d6ad48fe90c0eea4620"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/grass_armor.webp",
+          "bytes": 3738,
+          "sha256": "cf7dafbbb48badefd4230eaff8a35df0df1eae543b96c502f4d13c4f0fd2d266"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/hammer.webp",
+          "bytes": 3596,
+          "sha256": "63e1c71c6653f278d116847fa445c799fc91d48e0530114a799fcf8ea674d907"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/hearthfire_talisman.webp",
+          "bytes": 7690,
+          "sha256": "9b021a4b4fe4bcfe7799d0e75f8797c6ca421c968ab197ca94302ee18ab4fc18"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/iron_blade.webp",
+          "bytes": 4086,
+          "sha256": "c9ba461266a8c893a8fd4df680954f4e53875332656e34fbaa6985c6d91fbcd7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/iron_bow.webp",
+          "bytes": 4968,
+          "sha256": "a9b7d476f6c3ea7dfda4c75b6090243e92fbde127f4733050e727e61326a8db6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/iron_daggers.webp",
+          "bytes": 7228,
+          "sha256": "321910baa41f30241216446b7a61579ac7601911b1c5ab0a5133e499317e2fc9"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/iron_hammer.webp",
+          "bytes": 4018,
+          "sha256": "bc1c57dcd2af0cc2413354248b516b2dee7d58f20ad9e94284caee192d59cb3b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/iron_mail.webp",
+          "bytes": 5228,
+          "sha256": "a354f489dac9e73bd0089ba170b87b8904adc46e7fdea6cbe42765fd714cf09c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/iron_ore.webp",
+          "bytes": 4502,
+          "sha256": "33c5efbf5f70e2b06d029e23a085f8fff6a46bd64a5c89396ef84e48ddbd63b3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/iron_staff.webp",
+          "bytes": 3740,
+          "sha256": "b977a520d07201c15d304bae9f4f9a5de4a48705c331dba3b2bc6b59ea5bee21"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/life_seed.webp",
+          "bytes": 6384,
+          "sha256": "3fcef948e4ad79a603ca25cf7ce8b1f4c5b869f7a9f8e3bcb6ca85360b62d82a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/log_armor.webp",
+          "bytes": 4394,
+          "sha256": "c8e2261e363db36042c89c7c9f750e6a4811ba13d1db7f6a10eb679ff459ab4e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/meat.webp",
+          "bytes": 4626,
+          "sha256": "b8778afdbe867f494b7147e795bce1113b0a58f22e87e60a39b07b42d1d7fb24"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/nightforged_maul.webp",
+          "bytes": 6252,
+          "sha256": "6dd56008103be443a71e1b56ee89d1861ef915486ca8b18d1ed3eb85e681eb1e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian.webp",
+          "bytes": 3602,
+          "sha256": "0682d65ad1ce5015876319242564b4a91415fd9efb04da6e5238285e79134ea3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_blade.webp",
+          "bytes": 3698,
+          "sha256": "a3c9ae760bb7edfdae74d295351796e8fe0e41dafc4d47691e9d3ed6d88b5bd2"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_bow.webp",
+          "bytes": 4792,
+          "sha256": "21c5a43cbe15710cbcd65b0c9b0257e7ed5cf9bcf5f86fe988cf507eb94c832b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_daggers.webp",
+          "bytes": 6184,
+          "sha256": "0de124e37e4a3e45bf7ff02b2c4a67d5bb37821423e8545381300b7568d29331"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_hammer.webp",
+          "bytes": 3560,
+          "sha256": "99c1774123f6e9efdbb8802a9622afbeb57130933c53ac99148978fc28782ca7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_mail.webp",
+          "bytes": 2648,
+          "sha256": "0e31afb54134ef2663e44f6c8f520d4ead0d969d3908a1a77416c05664073c9d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_ring.webp",
+          "bytes": 3622,
+          "sha256": "f944a89c4cd84a66edf999e413595e02f1a2a78197a28d15803f7b7d3588c8a4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_scale.webp",
+          "bytes": 8454,
+          "sha256": "6b3b0cfc95aa308fea052f66c6a6fa82066f1f408030c8cf61b3be9dce4e35d1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/obsidian_staff.webp",
+          "bytes": 3500,
+          "sha256": "5f7f7a3661e262a055560e2c4a7c631ee5c4e2154e0e07ab4cc1f56ffe04ce6d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/pickaxe.webp",
+          "bytes": 3772,
+          "sha256": "020060db5efaa507246b32f08193bc3d69030527f3e1f315b2191b471d066358"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/ring.webp",
+          "bytes": 3466,
+          "sha256": "586ad51863691773069d2288789fd0c3ac6195ae69b546b040b704d85a5d6d8f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/salve.webp",
+          "bytes": 3822,
+          "sha256": "a47a062c0bd3093b537b95de795e92d13b1fe926359ca1a747a46ca0f46aba67"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/shadow_armor.webp",
+          "bytes": 3180,
+          "sha256": "170ccb8113f28c2bd1b461a42e4ace2bd85ca2d2ca052d9db992abe4c82c8bcd"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/shard.webp",
+          "bytes": 7224,
+          "sha256": "e9f3af428dd841bb4defa0f055ef4bf94cc6188e0a09fae71809add44f082afb"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/shard_ring.webp",
+          "bytes": 8374,
+          "sha256": "6b96dc4cf98a1de8a9e0c7cec8a4104899d33456f5d4ddbd27d082a55df83d45"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/skill_tome.webp",
+          "bytes": 7672,
+          "sha256": "65692b769419f4bb7347e5b19e661e80f87d3b47ceae2a9ce1e905fa8aa95321"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/smithy.webp",
+          "bytes": 4932,
+          "sha256": "f3f625d72e128aa87859285ed13a48591dec8cc1c3ddd7afb9a6b84c9a9e7bb9"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/spear.webp",
+          "bytes": 2912,
+          "sha256": "76ad63936a6fc6f19f777fcd3284deeb86b2f2fca15a1f1003348d7d2ca0f8bd"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/spikes.webp",
+          "bytes": 5612,
+          "sha256": "670983fa7e9cf4441abb508df9af32c4bfce6c9e80b8201d15e78f710734a87e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/star_blade.webp",
+          "bytes": 4790,
+          "sha256": "f95b75e04812f887c6e6bd7e65317ec9242a5fd75fbcf728380805d57d85467c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/star_bow.webp",
+          "bytes": 5386,
+          "sha256": "a8f2063e2909142d7a5f4e8a93a446ffa9ac25b4f5750c39ec482d1a89259ada"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/star_daggers.webp",
+          "bytes": 8116,
+          "sha256": "6b9b544fc6228f061e8032dfca5941633204b9d349cd8be50df5728c259001cf"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/star_hammer.webp",
+          "bytes": 4738,
+          "sha256": "7766ef8e08ef69a47aa41e3c2f06a60d8051b885620980e9ef2cdbdaa339f209"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/star_mail.webp",
+          "bytes": 3998,
+          "sha256": "4836d446fb503734b444d9ac17f1cbbd9bf3852cd13b31873105630f4530e87e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/star_pendant.webp",
+          "bytes": 5318,
+          "sha256": "2a9087c06e5f6c8f7933cc3b717bb194f557cf550fd4d16d9a5278410bfa70c1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/star_staff.webp",
+          "bytes": 4068,
+          "sha256": "a31e07dfea60bfdae041d71845bd3bebcfb6b6ef7382016a032f00e64b6f648b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/starfall_bow.webp",
+          "bytes": 5096,
+          "sha256": "bfea423bbc9f371f5d5b305f381252f833dbb59e2948c70da31e1a39f960a762"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/starlit_pendant.webp",
+          "bytes": 5598,
+          "sha256": "c9ed31612c6815ae27af7f16502a3d1165edbda76ae58b11f2fa0ff8e8f61935"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/starmetal.webp",
+          "bytes": 5944,
+          "sha256": "60feae1da07eda2acd8ed0653cdc80c5cb97c5e4bfc4ac8bdabed0f1a0da1ba0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/starweave_mail.webp",
+          "bytes": 9022,
+          "sha256": "52f9f919730f88d1654ea7fbfb9994b3e4477ed7ba446a2b1c190748bee95020"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/stone.webp",
+          "bytes": 4590,
+          "sha256": "af6387d784f3544c4d18660e1d3330540f5156c6aa4b5accf51f80d5e446249b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/temple.webp",
+          "bytes": 7022,
+          "sha256": "098296978c261a9a7999d18cce6531869463499de8e3997ef432af7d47f57eb8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/torch.webp",
+          "bytes": 4760,
+          "sha256": "5a801c9e331fcd05b1b9eec95d085b1cac5aa00681db2bfc80eb52c43b4523b7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/tower_arrow.webp",
+          "bytes": 4942,
+          "sha256": "ca4b8e3cbbff635ea0924e493bd9526a782b4bf1a3f7f7a70d0b9f108df6c41d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/tower_catapult.webp",
+          "bytes": 7018,
+          "sha256": "c1ff0f48299aeae1408888a26fc5f5a92d5b8866ea35d3bfd4fae4ddcd75d42a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/wall_stone.webp",
+          "bytes": 6134,
+          "sha256": "93a17177e979644797372bf8a0b68d66a046b37fc428d67a24f43016fa0a4ac8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/wall_wood.webp",
+          "bytes": 5736,
+          "sha256": "9ed6b19bcd2282175e1a219245a05eaa90376c4d67bc8cf100461100a5f77149"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/icons/wood.webp",
+          "bytes": 4666,
+          "sha256": "24a985b22b5b1bc8f897c2bca988459b84a742703f24fbab1d98bc95735bf9d5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/keyart.webp",
+          "bytes": 381410,
+          "sha256": "6375eaee7595eb36d9287698529c4fdb8653e8e9abcba28cb4b469596653f56d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/archer.webp",
+          "bytes": 14352,
+          "sha256": "85b7a57b9d875bcd495565157b850c7646db843f1d523cc1adf81b36bdd922a8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/bat.webp",
+          "bytes": 9674,
+          "sha256": "4b467be4acabf5cb4b58fe8716539020a4e4ecf0a8345fa6c8fff4632ee0278b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/behemoth.webp",
+          "bytes": 13726,
+          "sha256": "f3bb6be51f343f9325483a5c72dd76fa49beabc93bf8dab77d454f93800a10b4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/brute.webp",
+          "bytes": 16480,
+          "sha256": "43bcdeeaeac95bfe04cc7d32626ca8695865886b121b54d0c9512ba827e8cbf0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/crawler.webp",
+          "bytes": 11478,
+          "sha256": "082f5df30aac32acb7c9031e4a60181f544c9a680ff62afb89c5dacf7566137c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/crawler_mini.webp",
+          "bytes": 11262,
+          "sha256": "6ba819aace6f1bbfc54fdad86ded16d92bd49041ebc7e2d2720dd0e90faa4f1d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/emberguard.webp",
+          "bytes": 14434,
+          "sha256": "899812b9a4f8734a53b59f9fe51d844484d45d934f4bd49b9361fe9140a86f05"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/flamecaller.webp",
+          "bytes": 13120,
+          "sha256": "4c532186836018c6280a08e64a6acadbe7dbfcd3a759cd9d6f0e9f81a12ca1ff"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/nightstalker.webp",
+          "bytes": 9942,
+          "sha256": "4e901301a0aa43ed414e2e1d32a4b38da02f397c3113ad156a53fd2e753528d9"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/paladin.webp",
+          "bytes": 23926,
+          "sha256": "f8b7648343ca28ec7686244f95d49efe008e9f1e7ce422fe378f41491c8039e3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/pyromancer.webp",
+          "bytes": 22716,
+          "sha256": "a92466487485f89f84ac7f4e1f780095609763b14ffd677dabad16d819e780bd"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/ranger.webp",
+          "bytes": 19354,
+          "sha256": "2302e4fba85eb76fe2de427e26bd8899bde57e31eb8548574fd358d41532b2d4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/shaman.webp",
+          "bytes": 11444,
+          "sha256": "c6d14894a8bd7f7f83b486386b1e392b88e11d60cca99a8f46423de6055abf0b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/sovereign.webp",
+          "bytes": 16786,
+          "sha256": "b314c0af91bb1128c3524b93221f91d35b31c3e2528ae9ab55cce4b2f8a9aaa7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/spider.webp",
+          "bytes": 12030,
+          "sha256": "a3fcb56fff37b44ca4b0b3da9cdea3c4d8070b993c70a22b4d99a8543596a40d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/assets/portraits/warden.webp",
+          "bytes": 23586,
+          "sha256": "acb762a215091fe93d3d52cb2aae1e9238f8b8c931b8fbdbb0ac89f85e6aeae1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/postprocessing/EffectComposer.js",
+          "bytes": 8501,
+          "sha256": "4e079a5886152d7e529a59aef644e968ab4d32c6a33ce016b36bf29b2eac26f7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/postprocessing/FXAAPass.js",
+          "bytes": 738,
+          "sha256": "aa4e87a28f57e5508405730ee6bc09775b33acd3e87b3b24ef0d722b71e9d33a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/postprocessing/MaskPass.js",
+          "bytes": 4694,
+          "sha256": "7cd08eee9d5d6f5578beaddbdcbe9c384f6873810af27f22ab7db3ceeb127aa3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/postprocessing/OutputPass.js",
+          "bytes": 4184,
+          "sha256": "02e4a261af34de71338185e9e87f0cbe5cba9115608d984363e1269dec1d2272"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/postprocessing/Pass.js",
+          "bytes": 4218,
+          "sha256": "444b409c235ead986893c472e720da1b779a56985c7d10b279c7944b52bd61c5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/postprocessing/ShaderPass.js",
+          "bytes": 3228,
+          "sha256": "e2500a5913b26bbf5148ceaae644c6edcff06a18b01494ee37bf856353d2ab9d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/postprocessing/UnrealBloomPass.js",
+          "bytes": 15397,
+          "sha256": "ba8f2fcadfa6588384c9473498f974d81d120f02f0e63a0e59c265202a006b5a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/shaders/CopyShader.js",
+          "bytes": 729,
+          "sha256": "a33057d5ac91c43304c186ac0e8816e62bb2ed471d3a00ff3018dfd5c0389718"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/shaders/FXAAShader.js",
+          "bytes": 6815,
+          "sha256": "b8303d179f9d5d40a052483e8cfb49c29afb6e60396080e472a6950b51700dac"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/shaders/LuminosityHighPassShader.js",
+          "bytes": 1291,
+          "sha256": "5044f780b6e6cf863947f64c36fe1587132f7fbe395ada863cd1e5f0388dcf1e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/shaders/OutputShader.js",
+          "bytes": 1876,
+          "sha256": "353479f77a8d7e2629d49ccac9fc2f5dbfdda5442e0adf867b00377a2fcb0cb2"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/addons/utils/BufferGeometryUtils.js",
+          "bytes": 37712,
+          "sha256": "9fb63427ce6641fa14fd0baff9cc4d1b5f9c3d85fd084bf2e90e803c44ec1797"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/lib/three.module.min.js",
+          "bytes": 742188,
+          "sha256": "fba62dfd6f0cdf58c9647d9cfe6e83cec5cf98eb24a7677ad116f4c0fca33902"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/ambience/beds.js",
+          "bytes": 3885,
+          "sha256": "8cf01d2303a65f3805720ae3ff5efb47433886ffb6c10bee1939e03127c8e021"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/ambience/calls.js",
+          "bytes": 1754,
+          "sha256": "ca55bb76f412097d65f847485a3b9590ac08e24bc1972038e35af40b80e6e139"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/ambience/campfire.js",
+          "bytes": 3344,
+          "sha256": "7522539ec6c599cd14c984d2c32a3769ee8af1b58b9b31aa9b552f4c944cb745"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/ambience/index.js",
+          "bytes": 862,
+          "sha256": "cdf969467e4f3d4b3facefedb239c1673bfa8c57e18d085099c0797357199b6c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/buffers.js",
+          "bytes": 5754,
+          "sha256": "f32d9811a2b83f72b1233b8d52b95b075b2f03296adefa665c1136e30e72f865"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/core.js",
+          "bytes": 1769,
+          "sha256": "163969f398b3f54b200bcab5f45555882b3c8810266be4fd2eb70478542fcfd4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/engine.js",
+          "bytes": 2736,
+          "sha256": "22bb80e332dfbda97bf03f4d6247545a3197c634afe85d728a1e1c4b36c7c248"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/graph.js",
+          "bytes": 2368,
+          "sha256": "4d1376c5eae616bdf88873e5ddd23d338e961f59cbbad2e76c435827797a0dae"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/instruments.js",
+          "bytes": 6103,
+          "sha256": "16be2139d7cd4b73a68d692c1e7d29430f20456b3c50efbcee1cc660a657f378"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/loop.js",
+          "bytes": 421,
+          "sha256": "14b6a76327ea1c0d853f588e66b47584ff1fe5b3f1c871694b78531f3cb5c4e7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/music/conductor.js",
+          "bytes": 3904,
+          "sha256": "a4e7e38b2989814c0919acbe4d8d091415cd7baebcf186e0c59f0568f482d633"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/music/dawn.js",
+          "bytes": 867,
+          "sha256": "649abf02205c9cf56aea966a813a592c5581d5200676792ef84494c1800b3d11"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/music/day.js",
+          "bytes": 4556,
+          "sha256": "7cd5c0f554a96c32a12e72994ae4678e74e1654f3a915fcc0a1de42c9cc0acaf"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/music/layer.js",
+          "bytes": 1247,
+          "sha256": "6f705c93caa3cbd8bd2e5ccf550c17197e575a7993addb5115d5da1aedcc36bf"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/music/melody.js",
+          "bytes": 6160,
+          "sha256": "3012201a787530e0c76786b2b780f433aca41f7aafdead16d1abceca3524ff3a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/music/night.js",
+          "bytes": 5843,
+          "sha256": "b558c9f9f4b1d9cb6ac98518b3eb4d907ae1f318ce7ec835da3e7fa5f0ee406b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/pluck.js",
+          "bytes": 3098,
+          "sha256": "581e3b7fc20ed21aa917fc25ab9e506bcc7e59852155323e54e020e6027865aa"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/rand.js",
+          "bytes": 368,
+          "sha256": "20fe731b202c85239b63123c3b3ee5af930fa629d2e7949dfd80b6c3afe9497a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/sfx/combat.js",
+          "bytes": 7361,
+          "sha256": "0730eb4094f9732e59a123232f61766401d494ced51f3ee0a24ed4e3ed7d137c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/sfx/gather.js",
+          "bytes": 5419,
+          "sha256": "5ebbfa407603282005ae79ce482516f9df9ca445cd0d76b036b03c1a291f1a31"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/sfx/heroes.js",
+          "bytes": 5452,
+          "sha256": "93af7e3febad9522ab01e3a36e2d7fc133cd50e45634b894d553c62ea61ec5a3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/sfx/index.js",
+          "bytes": 1049,
+          "sha256": "16b3b0bf66b25c5735ebb5f990b6dd9323b76022ab605620bcf1942fbcce2db6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/sfx/layers.js",
+          "bytes": 3452,
+          "sha256": "211803decd9a67185e1ac5d5d99b77f109ae449eb369f9f3d875e8da6779f2bf"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/sfx/monsters.js",
+          "bytes": 8446,
+          "sha256": "62c5d3a6b51b3cd053d3df568b7e946d0606bd3de1934c9ccb415a6f55139a6b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/sfx/ui.js",
+          "bytes": 5063,
+          "sha256": "f4fa7c58acbf9c2d358fbbc4986e7e658cf71566f1a8737a23f45862e024ae50"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/space.js",
+          "bytes": 976,
+          "sha256": "3f35b50b6d73f1427fdb8a488cf8c20e32ed68ac5c1605d600f6abec9fbb3717"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/theory.js",
+          "bytes": 608,
+          "sha256": "f273a8534b9d6e12ffa7f3513c89e9b3708c7f687ac5cac4fc00fb03de0ecf02"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/voice.js",
+          "bytes": 10155,
+          "sha256": "d3816bf0def17547edaf55e7445d9fb3de7026f0595620e5a7030cf2967c351c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/audio/voices.js",
+          "bytes": 3592,
+          "sha256": "efe7b1883cd3ec565d9b1d58d15c136751b4788734abbbc079bb2b8a9390e244"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/chat/controller.js",
+          "bytes": 4873,
+          "sha256": "ab06cdfe57d93c33f71c823183f5b1d5e77c12e7e37a4f5afedf30f18291d1c0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/chat/deepseek.js",
+          "bytes": 3372,
+          "sha256": "29fe41c91604a8cc65d9510d08a64d5bd9ab9de5c46e3be568f307675e42c129"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/chat/key-store.js",
+          "bytes": 2357,
+          "sha256": "51a6cc32c64609ae522ce84b347ced9d085dc08ad46c5bd9cacb8274d01e9bbb"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/chat/orders.js",
+          "bytes": 4404,
+          "sha256": "e26b95d4870dd5cd92d475bdde895ad8c9cefcdc7471e7e759de55f343f091b9"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/chat/places.js",
+          "bytes": 3145,
+          "sha256": "2dc0554281fc55d120bd3372c4517ff29c57f417d066ee16ac02c52a9733fece"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/chat/prompt.js",
+          "bytes": 11507,
+          "sha256": "a87b180e82733923399423691b8649cceddf8a2cf088c2f69106101c9ea5c65e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/config/balance.js",
+          "bytes": 19510,
+          "sha256": "21e03e9313abd87103b08d7a9e23cf56653d59f6a8ce2b2735bac9202063241f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/config/content.js",
+          "bytes": 61263,
+          "sha256": "15381e0c1cad785cb81f411ad7453bad603e7f14e9f61ec87c3b17611da878fa"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/core/math.js",
+          "bytes": 1099,
+          "sha256": "9f047d81d3ae471188199070e6b4dd02d749f6473321443ef8ae0658e00eefcd"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/core/rng.js",
+          "bytes": 985,
+          "sha256": "fbe20402c6d079f1b975d8c45b2a8f08dc1ee56cdfe88b7b396314cdc61c40e9"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/build-mode.js",
+          "bytes": 4047,
+          "sha256": "8ca026bda559cfbe813619c82b186572e52042cd72a28283785db39f5332ceb1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/event-router.js",
+          "bytes": 14460,
+          "sha256": "6a18f321a42bb6eeed0d80b799271bf0f824a53db0233defc56111bbfcf99b25"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/game.js",
+          "bytes": 22841,
+          "sha256": "3d7983c159773d56e378bf1ef728337670e1bbd0b0c094548f4dde2d14b2bb18"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/hover.js",
+          "bytes": 4668,
+          "sha256": "744501f887bd7442b1037a310241ed0631f6643725afee14cfce88967859d713"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/input.js",
+          "bytes": 2720,
+          "sha256": "f7cedd9235188d1a6870ec0dba6f3dda420dc540134cae92ce612613d88d4ce1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/keys.js",
+          "bytes": 1599,
+          "sha256": "9c375f9276c59a8cb7d2e4beef825fd602f5295868b7b21bd8793e8a85c946be"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/labels.js",
+          "bytes": 4140,
+          "sha256": "42f51b2b67cf08d8ae82069fbfec3e7c8ec327f6cb394d44f306b91c2f3d26eb"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/view-math.js",
+          "bytes": 2795,
+          "sha256": "41a3bdc65f3c91cf52ffafc52b4ffac1b7bf17dfc712f5c1a76a2fb0bfd05dfe"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/game/world-view.js",
+          "bytes": 17623,
+          "sha256": "fbcfd71539ae7d28ce15d8d7598ff511c0e9dd7ff00781a2a1a1c92d416d0826"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/i18n/en.js",
+          "bytes": 60556,
+          "sha256": "4ed88c53cf3d1c0721e8b3daa4afa1ba8cee4fb0d6d8457d3577bffc005f73e4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/i18n/index.js",
+          "bytes": 1732,
+          "sha256": "0d952e278a22a148bbd56116e491cd669acea15140fd05ca7d4a21d9da3cff7e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/buildings.js",
+          "bytes": 10717,
+          "sha256": "53d47d4db90581458969e395dda16122c09aff0bc16517675e67547f132def08"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/clock.js",
+          "bytes": 3874,
+          "sha256": "04cbfbee6f9bd263b1b8608b240e32a899a071ecc82cb132b66287a31c31e1b7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/combat.js",
+          "bytes": 12619,
+          "sha256": "79c505a387f127dc5bdcd0f420459c4494b45eacbff12a144959e4c965cdf7cc"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/crafting.js",
+          "bytes": 1392,
+          "sha256": "43ea9d1486457168ca1b1ee44e4d2d73c0ec832f0a3214a4f9d0217a5c9743f6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/fire.js",
+          "bytes": 2821,
+          "sha256": "2572ded9eb768b46a696d9ebff7d7d2509e5044919eb01c3dba542c50d466d96"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/flowfield.js",
+          "bytes": 4647,
+          "sha256": "09f209c319f3798eeac19447ce0dba5f5df4653d6e0c8fdcc298a8fa9db1d982"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/forge.js",
+          "bytes": 2016,
+          "sha256": "ebc11698a5a6136abbf34ea9b653efc91daf6fa99dc67d8838fb1639a6daf4af"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/gathering.js",
+          "bytes": 4519,
+          "sha256": "0bc6f8c41d29b1e0c795c6a18ce89e0ba6096422ca70bc425e369ac93311d801"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/grid.js",
+          "bytes": 13081,
+          "sha256": "5b3324e01fe65473375c9909025e9f5ca38f75be7f5241340992f9e58741fa3b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/hero-path.js",
+          "bytes": 11035,
+          "sha256": "2d7ec27e19ca221e45474119f41ce8904db7e51a7c31a4a2c39ee0b6d4973264"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/hero-stats.js",
+          "bytes": 1527,
+          "sha256": "14899626ecb08c100ca87a76bfd14199989f7c837a374f2a4ed0bc7b883815ff"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/heroes.js",
+          "bytes": 27124,
+          "sha256": "6bf20a058604ac2d13dfa74e077c0e40f96f9fe5fc3a99ad3621bfebda91e591"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/hits.js",
+          "bytes": 1088,
+          "sha256": "dd3fded9af88a8de0929ac4135a257381222be8737b910b7d04a9f8aba33316b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/inventory.js",
+          "bytes": 2889,
+          "sha256": "277539449efe21ba57445c0c8c9c724cc97be75e7a9c8453323494c247b91a31"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/items.js",
+          "bytes": 7267,
+          "sha256": "46981a1314e1714fcd30b8f68885509447ef665165bfcf71830360426c60d8d5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/lights.js",
+          "bytes": 1865,
+          "sha256": "498c0d58c0bb15ac4f8c39002096f71d6db84a2d95aaf59bafd0c8d6af353dee"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/loot.js",
+          "bytes": 8945,
+          "sha256": "5195454b1bf1c92b25183c956fc84831a1a7759f4ed6ad55513da5beadeec38d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/merchant.js",
+          "bytes": 10003,
+          "sha256": "de0987be1969f70058055ae744d4bd0f63bb01cbe03a5f18d0010be06f9ccd53"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/monster-abilities.js",
+          "bytes": 15992,
+          "sha256": "ebc414be2e820dbe8f3467ba4f9fd0bbd3d5e7cf6ab0729f22f74c889b0caed7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/monsters.js",
+          "bytes": 20940,
+          "sha256": "c385be7b8b1dbb5abccd7442402f939282f3ffbe5034e3ebd3c03f28f0be1824"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/player.js",
+          "bytes": 21218,
+          "sha256": "24400d88048071debbaa5f4f8161ca28e37fafc5fa1ff0d885b6020ceaa922cc"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/progression.js",
+          "bytes": 8936,
+          "sha256": "60b73951acdc24c02bed6576f3089d0f07b9dfeb3b34626f2743807831dc2e9a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/projectiles.js",
+          "bytes": 7447,
+          "sha256": "b4ac7ac2547d9c0fd7d42aad6ee1555fa7d68a7bf24e740fc36a0ec0491c7558"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/run.js",
+          "bytes": 799,
+          "sha256": "8041a5768817ba1430fee13dbb0d258242602f2f71796f238af1fc793eaf21c1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/scaling.js",
+          "bytes": 2010,
+          "sha256": "5a5415b2f219837476f1b48ee30ba640c4c8864eb3e7a8ba6d8b6eca347dce3f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/sets.js",
+          "bytes": 3059,
+          "sha256": "9119b7e1793406aa89d1fa7e4f736b042624f711921fe9fdace44595ad3cb476"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/sim.js",
+          "bytes": 28340,
+          "sha256": "6684a8c76dd12942950d60df81a6fb84e7e2abbb7362c674a67007be0ef89adf"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/skills-player.js",
+          "bytes": 16796,
+          "sha256": "13fb0a908faf1c2afbfe52d31badd857487062cbc2c373cf02aaf22f91dd2cf2"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/smithy.js",
+          "bytes": 4471,
+          "sha256": "e66fba1b9d68a957ea5fb0b4344de71a9dd615bc36d08443852867ad2fbf740a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/spatial.js",
+          "bytes": 1752,
+          "sha256": "eb1009fcced026bfe158045282fd5c3b085cc3b0ff2cd8bf1e9195416f77e952"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/spawn.js",
+          "bytes": 7026,
+          "sha256": "4e0c2baa61ade3a5314b35fee928251b0eeff4bfc65aa31a7982bc4db6b5f664"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/stats.js",
+          "bytes": 5187,
+          "sha256": "7f386f47024df65cd25071d74fd03f1605f60c54651080d2c3ce009e1c320bb7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/terrain.js",
+          "bytes": 13832,
+          "sha256": "feda5542341428bce6a97c655219557491d76e751439d7ea99b2348d135c3bee"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/towers.js",
+          "bytes": 6065,
+          "sha256": "d27112ac3269cba290116d55830e3b9e50b2ed755e97a4bbc48434a88ad0da97"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/trial.js",
+          "bytes": 19547,
+          "sha256": "58eee8d2ad0326238b2bc7b33d9846f075d5b2c50b13a5caa015732e41a0ec98"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/tutorial.js",
+          "bytes": 933,
+          "sha256": "b041df2ce4be1237edbb0794ac8cacff13d7701533cf52a92029956d2598331d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/ui-state.js",
+          "bytes": 3590,
+          "sha256": "44c49cc113e45b616726edb48973c781b0aa1256120d86e6eb4f303a8d6b0fa0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/units.js",
+          "bytes": 3328,
+          "sha256": "13d1b95bcd50728307d1de5035bd2a989b9b7a91ea6d9c50e56796b603d78d20"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/waves.js",
+          "bytes": 9798,
+          "sha256": "ed38e4da6fcd4ff46fd3352aa1e5336af33e4d743fd40174ada6e568d8a3bd05"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/logic/world-gen.js",
+          "bytes": 7164,
+          "sha256": "23173bba816633644998d1b0a30cd81c14af0169ba9403cf6c5d97f4b09a8999"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/main.js",
+          "bytes": 4628,
+          "sha256": "35f97c43bd310bed994095b3a2e49987ceecbce9c9e9bd762144f9fb8c4460e8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/anim.js",
+          "bytes": 1149,
+          "sha256": "71f3f57857798116ffc12b8388043648cb644e885be35311fbbc3132ee76c2f3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/atlas.js",
+          "bytes": 3913,
+          "sha256": "978f36e220aa29d159aa62042d37a1978a03ba18180eff7a26c747c4343600b0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/bow.js",
+          "bytes": 3982,
+          "sha256": "2dadcf6d0d57796a4fbf01fb4a62152fead5f8dc3e36ce638e8301936238757b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/character.js",
+          "bytes": 11738,
+          "sha256": "e1603ef6542de4a8fafbbba34cd0891cd32969b9c5614b87dc8af2a5cf379dc6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/crowd.js",
+          "bytes": 10136,
+          "sha256": "fc6a316dadcc6abae325530a7fb58c08c9cc91d9dbc0b152392bf3b5534a9167"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/gear.js",
+          "bytes": 16216,
+          "sha256": "698af06d743cde16b61c7e3af7268a80d444c393774dc3dd60de2429ec3a7763"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/heroes/hero.js",
+          "bytes": 6446,
+          "sha256": "a604c9aebe2f4bd09f4f7f90ffbdd57e622aa4d955586c387794834f5b0e40d9"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/heroes/paladin.js",
+          "bytes": 12396,
+          "sha256": "8da9f09317d998c303e562ce83bab30c61dec15e8171136ea9bb4537d5fb4429"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/heroes/pyromancer.js",
+          "bytes": 12813,
+          "sha256": "90969c1441d6db0a3279afdf96374c9224526d13a09a9dbc113c9abc250fbab3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/heroes/ranger.js",
+          "bytes": 15078,
+          "sha256": "2b5279b468f84c69eeaa4a0d29f6e2b8748314384c061deee140409f840d0680"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/heroes/robe.js",
+          "bytes": 1872,
+          "sha256": "a5a40e05614c4a52bee7a99c8eb918fe8eaff4fa551a69398e9a1821f84b5ee7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/heroes/warden.js",
+          "bytes": 12712,
+          "sha256": "714e4cbd812f35f0bc98f71e63b4ea053717610762212dca7885db381cabba8a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/humanoid.js",
+          "bytes": 9032,
+          "sha256": "03639891741620a0a127d16190cd698a94175f60bcce2941a728b88460f68844"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/index.js",
+          "bytes": 2172,
+          "sha256": "70b9a7c998bcbe9a3911b7876a16bcfb09cc54c3aa4f62e231778bb26bf25d9f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/looks.js",
+          "bytes": 789,
+          "sha256": "de3408b51431916bfff02f7493ffdeff1d13552dca30dff75196ac95cf865332"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/material.js",
+          "bytes": 7897,
+          "sha256": "6589e839a5e94ec8b8c94602e0ff32201335dc68ae9bee4bd24b4e17002c0af3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/merchant.js",
+          "bytes": 13117,
+          "sha256": "dac159ca2791e702958244ad7043ebd0bce523a630caa04c3f76dc7874655932"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/archer.js",
+          "bytes": 24109,
+          "sha256": "6e8531e0d7daf3f267be0f015a2b9c5756512fbf2b2a31314fcc7686fb4b7318"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/bat.js",
+          "bytes": 20758,
+          "sha256": "eb6ab0daac6397e51c2d5769f08d158f9d82bd2ff4fad9ca457d74cf73e052e8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/behemoth.js",
+          "bytes": 22102,
+          "sha256": "8526f7d9ab6bbfcb9d3c0b9f4963d36e0ce8d8a26286fb7dc211c00dfe398104"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/brute.js",
+          "bytes": 22410,
+          "sha256": "47d94d9867bd10a69e915aacb15ff234a4603316beb06ec2b6c22b19f8b0ada1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/crawler.js",
+          "bytes": 10032,
+          "sha256": "18ee4f83b5f9a41bcc4afd8b392f54d30d0d828bfe30bbfa6ad5356b0ad95e30"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/shaman.js",
+          "bytes": 14568,
+          "sha256": "ef8fd8d40d1cb0a10c445511ae685a0ed996a9ab9223f5324ae80b225ddbedb5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/sovereign.js",
+          "bytes": 30878,
+          "sha256": "7e5070cbc15faad1026d32124c2a8f3a9e076d18e6337c8fff3ff8e4ed894cb3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/spider.js",
+          "bytes": 20081,
+          "sha256": "f00c38759a85e86dbf9d4e5b0c69ea3e0309850b361b1ca872fa01038f15f1ef"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/monsters/surface.js",
+          "bytes": 915,
+          "sha256": "6ce6b50cfd31469a976e15b086799aafdbdd82a920b7dddf72bcae9bd7fba1cc"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/parts.js",
+          "bytes": 10566,
+          "sha256": "9992b5142bd61a3cb96fdedb2950dae1ff9a24fe678d7ac73a96d1dace080911"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/player-outfits.js",
+          "bytes": 15051,
+          "sha256": "637a8355310abc322e5542a51d8fd1e93a3ad01824420541bd5267a947d9cff7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/player.js",
+          "bytes": 18237,
+          "sha256": "da7e780626026fd4c7f02d6dfd105d83247398b9da63d67aae51f08aa524ccd7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/characters/rig.js",
+          "bytes": 2880,
+          "sha256": "c035621e2fb5ed4e41088623de230311432d607a3b8ad75c344feec625526b91"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/flame.js",
+          "bytes": 6832,
+          "sha256": "3a9586f00fc6020dbdc7d3e2aba85d574f2876949363196d83b22ae0ada94f38"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/index.js",
+          "bytes": 1440,
+          "sha256": "b07530db5750031896076d0581be54e365aa8df1383dcaead13a41340f2d86f1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/kit.js",
+          "bytes": 6141,
+          "sha256": "4d137d26c897bd33d437f9193d2da55206ceeeec4d68d7ecf1ca08a388a2bc0b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/builders.js",
+          "bytes": 10619,
+          "sha256": "3d4d92436f2957227ec1161636755ec8a806b27a1841d9d6a5496de02cb41266"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/curves.js",
+          "bytes": 1411,
+          "sha256": "c9a6361f94889ba35fbece636c1f14c46b2a539c34f821bd39aa616b5405fd8e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/hash.js",
+          "bytes": 1282,
+          "sha256": "0cf756e304f74f8d43f778c38dddc7248ffa52a3bb05f4f18b77b9ccdb4863e6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/index.js",
+          "bytes": 12357,
+          "sha256": "66209f61c54e28751e87fb9d217cc8d51d3ac757583159c2cba73830cea69445"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/kinds.js",
+          "bytes": 7757,
+          "sha256": "ca9250fc0c751158949b03678f0b1696dee778f096ada24df068387aa25c7da4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/materials.js",
+          "bytes": 2259,
+          "sha256": "9a148137e47485ac479d218fc0ec03198cfd38c0dec50d2e0f5763b081b8c0f8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/plants.js",
+          "bytes": 11265,
+          "sha256": "dbb86d5bebdc487fe4e64088c776bacf19f47d37149aba6cd93783e5fafca6ea"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/rocks.js",
+          "bytes": 10649,
+          "sha256": "5ded8d98243dba581b24cdfe19d37ed165ff28a90e870ee53c64164959e82c6a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/textures.js",
+          "bytes": 10889,
+          "sha256": "a887e3ebe3d79b7f9de5a1fbd31596f0e0d72e2fb5c671a7c2719c737144ee75"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/trees.js",
+          "bytes": 15276,
+          "sha256": "d808ba52684c85d66651a1732b805f8d7ec53a484cd231030a9088639ebf12b3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/nature/wind.js",
+          "bytes": 2379,
+          "sha256": "8e58fd287e37a27818048170c83ae5b0c4835aa7a91c4954e1fba407a2cdcd09"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/altar.js",
+          "bytes": 6871,
+          "sha256": "e3917cccc012b6fdfff62b43378d4cd35b74a58cd5f113aa36c3120d70b8aeb5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/curves.js",
+          "bytes": 2997,
+          "sha256": "0a532bebdbc2e6bfe6e64d74882f76e2c6994319b5188454b3cab1be54383f08"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/equipment.js",
+          "bytes": 9592,
+          "sha256": "efae0656fb2cdd21063fe35d5904a1b1d2e21c68540e04f794cff4144655d062"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/fx.js",
+          "bytes": 10727,
+          "sha256": "f59a44f540de05cdbc68fb920b9e23f317d68a319e9b7dfa8ca6acbe9224052f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/glow.js",
+          "bytes": 1699,
+          "sha256": "7cdbe572d4b4a089eb0bc1ecad6f8982a8f8f981edf1b92572f273226e8ee465"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/index.js",
+          "bytes": 991,
+          "sha256": "d3cfcbf2472ef72f0fdf8e4d77b4401dcf0d76cc4221b0be169379f250256941"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/pickup.js",
+          "bytes": 1283,
+          "sha256": "6c3b15a6f44ac2971e4ca72b314816adebc5773a6c1f05951d6dc70c89a7fbd5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/pickups.js",
+          "bytes": 18117,
+          "sha256": "8f7920534023ab380055466cfe702cad1fbc57ee9fa797e47d91deca68aa943a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/portal.js",
+          "bytes": 3562,
+          "sha256": "a61dd4ac5acd281cfab87f0920c212af02355b067da834fa7f1a1a0e80efa525"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/projectile.js",
+          "bytes": 1962,
+          "sha256": "fd0ea9f72a9b686216e85b1b5078d91ad3cefdfa07e09f246092c2d603de763c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/projectiles.js",
+          "bytes": 15370,
+          "sha256": "bfe9929378b8f598c51c889e299c3edc46bf5a9da35db452b16f11f80d596f5a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/rift.js",
+          "bytes": 11195,
+          "sha256": "1720705780b08e9e8a0a450647831365dcee895b4cb55c71ce2b71bc083aba93"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/shapes.js",
+          "bytes": 5186,
+          "sha256": "305142a4e03b22b88b4ca77ab6de4608217df31c778d1f1df5f1720406094d9b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/styles.js",
+          "bytes": 1493,
+          "sha256": "d8285a87cf568f35a87763864228b73f7640d236f227bac5229f7d56d4ce8211"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/props/trail.js",
+          "bytes": 4816,
+          "sha256": "bc1fda47320351fa0fc07a7b0f59309f85b8b0d1af56f1c6b4153c75b2851420"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/arcane.js",
+          "bytes": 10691,
+          "sha256": "1afbcb236021d3b98ea81bbe9410c9e6b5d82f0d107d061df959d3a2f6c11a4b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/brazier.js",
+          "bytes": 11109,
+          "sha256": "e366202c774bac7ea91865890d9bbc090797e1895965f0bc1dc4b168c5f29b2a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/builder.js",
+          "bytes": 13318,
+          "sha256": "cd5fe956c84b5422d2c0ba794d0f91eaef64ecd9cf33baa4b1dd6b966c1509b7"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/building.js",
+          "bytes": 8577,
+          "sha256": "5e291aa57ad9f7a0bf9479ba9e8381ef21a27f0c7b08984631c41946fb05d17e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/candles.js",
+          "bytes": 1223,
+          "sha256": "49f2d793a4597f31d70e1af45b08b7f0c2114b167f2bedde8c5f0a17956217e4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/chest.js",
+          "bytes": 18117,
+          "sha256": "82105daea5a412335b1bfaf43d975aebc1fe9ee30145cbf70e023133a4a8220f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/embers.js",
+          "bytes": 4059,
+          "sha256": "7ec71264d438802f138232981eed25ae61e56b2b88213d1df5c520188dfc4343"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/fittings.js",
+          "bytes": 4534,
+          "sha256": "e2784c8ca366a4885b56b730165b63fdc6de86bd71a2d837700b429b05ed753c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/gothic.js",
+          "bytes": 6517,
+          "sha256": "d26d1089f530f194cef97c2ac638271270e4fdb2cf4c7a5eabd8a7cb9b4eb7ca"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/heartfire.js",
+          "bytes": 9302,
+          "sha256": "7c2f9020e5363d126e2f8bf2e47e97eaa246bc51f677f6c4b37b33f883b15842"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/index.js",
+          "bytes": 919,
+          "sha256": "63b28e8e0ff50763457b9b58fefb0eafe58b064a5bb85b7af331cebfe278fc3f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/materials.js",
+          "bytes": 9371,
+          "sha256": "ad16c76b904d6919e5a74554f108417ace32109e342f7ee7694b81bfc23c238c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/smithy.js",
+          "bytes": 8505,
+          "sha256": "4ef2d88bf38522bd02f2140360bbe99f011e91b81b2605e6e49c1723e9964f82"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/spikes.js",
+          "bytes": 5853,
+          "sha256": "892a276919bc16eb494df61705bc13ccbd6f35eaa6b9bf0556fcdb1d27894107"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/stonework.js",
+          "bytes": 2912,
+          "sha256": "6980c37d0a5658f2a989f540634ba4fd1a79c9a46ccbf3cc89bc0afd6ddb00b4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/surface.js",
+          "bytes": 9426,
+          "sha256": "d1bd7536de67d3c911be4cfd359df2823c280e392641e8cebc9153664d0e8dea"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/temple-masonry.js",
+          "bytes": 22191,
+          "sha256": "d1f364d4238e9e9de2eb0861e45400dedd29d4709dc86b53c44f2cc0992288df"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/temple.js",
+          "bytes": 3428,
+          "sha256": "d1b9e07168e479e0387b92ea1e47f52a15a33c10183dfda2c49539451e90d2b0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/tower-arrow.js",
+          "bytes": 22869,
+          "sha256": "d7dc9517d849917c058633cbb1ed5b6c627ce562bcb69626aeeaf16755d8e3f8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/tower-catapult.js",
+          "bytes": 20311,
+          "sha256": "044ff6ac8d0c0507a2c72fb4b67ea39f9f57aa382ac61b66ac54fac0a716cc7c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/models/structures/walls.js",
+          "bytes": 11227,
+          "sha256": "4fff38f6a822102cb5b2bf62363b1a39d75cd1b9624beee44ab1f244b0876268"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/beams.js",
+          "bytes": 4547,
+          "sha256": "f1aa231aee0729b83db00d2e49c2a498ef3cebc16ffc5c584eda01a524645fe8"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/camera.js",
+          "bytes": 4162,
+          "sha256": "02aff11ef9561016601a1ca5ab9d2344d4fb7ad51b9b8d5f941d39a333572cf3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/effect-layer.js",
+          "bytes": 2295,
+          "sha256": "e170164aa9a8041cbf9d18cb525a980983d28e2b8348caaaa9bd52d9a80eb880"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/engine.js",
+          "bytes": 8784,
+          "sha256": "80af3d01bf03f5dd0a2db8dd0749e48c77c0141a0ac918c28baaf32c2f6cd9ad"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/fx-presets.js",
+          "bytes": 14434,
+          "sha256": "bc62330cf456bb237330c12603475c5a78a20fd68a105951295a74d9a7140e14"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/fx.js",
+          "bytes": 11536,
+          "sha256": "b0005f371b5826523f810d4bd171d0df92bf43edacd16eba82e01498ed44fdea"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/ground-marks.js",
+          "bytes": 6593,
+          "sha256": "e93e22ff2192f8b7bd58ec5ed13ddfbafb3106419fd42a8717aa55fc77ebeb56"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/instance-ring.js",
+          "bytes": 1576,
+          "sha256": "df47771038ea972a0576a964b3e0b578f92a35bca52eb3a7075298f06f72cff1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/land.js",
+          "bytes": 6249,
+          "sha256": "0a5743b355bd7a37deaea04839e6ed77076f325151c5055c8db70b60720039ff"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/lava.js",
+          "bytes": 6392,
+          "sha256": "6257873c26afd1ec565949e81d3a16c962a593e9b7e61b7e3408ceb87ea557cb"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/lighting.js",
+          "bytes": 12017,
+          "sha256": "1b5f274f56d818835d0daf444a6db2fc7a606a02a0a52266385a618221d4e91e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/motes.js",
+          "bytes": 4680,
+          "sha256": "95b41fc2e6b050aa143f001a978f82a7f856a1e4c1ed5524844d301fb49abf82"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/overlays.js",
+          "bytes": 18355,
+          "sha256": "f7c8c278bc01e5fcbb02dd27620f1e670ba5227e207d4477d5cf6c2ebbe445f4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/packed-mesh.js",
+          "bytes": 2308,
+          "sha256": "c35c42fb3640e7665282afd38fedb96058ccd5611a8d7d3d56156a9b5eec7953"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/particles.js",
+          "bytes": 7578,
+          "sha256": "907f406bd66a2ad41f7fad7389af46a3c734dbe1eebaa25862b2d492450abe96"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/post.js",
+          "bytes": 3830,
+          "sha256": "4223ac47690163f44760e2721d121e7445fb2445a5839c245cee936af96f9322"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/quality.js",
+          "bytes": 1083,
+          "sha256": "f3cc62b9ef132341553b4bf7916c21d9f02f273dd855523fccf4ae6e5ee43d1b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/scatter.js",
+          "bytes": 19060,
+          "sha256": "63f2579566ddff31851cd33c4a673084feb793df3e6033513829ef604595dfe3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/shaders/composite.js",
+          "bytes": 4330,
+          "sha256": "a9706e3c4ff6a04aa4a8e1da919fce23e5cf38146635f963d2eeacd0db39662c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/shaders/finish.js",
+          "bytes": 3621,
+          "sha256": "b275723352914185898bae66fd0ca54dfe8fbaf53add4d8b99c9ba0366c2b614"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/shaders/lightfield.js",
+          "bytes": 2943,
+          "sha256": "1032ea7acfc20c2834f64207483ca5e2f3b8c891b930382e210004061b1e54b5"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/shaders/see-through.js",
+          "bytes": 3659,
+          "sha256": "a8084fc1d763fd2a197a367ece7ffae16ebd42ac643d539bc4f40d553e73ae3a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/shockwaves.js",
+          "bytes": 4910,
+          "sha256": "544cbd237499a1aca7e2833f23fa659075f74b528b8802e61fc89211397e4e54"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/sky.js",
+          "bytes": 8469,
+          "sha256": "3fb29ecfa9037bc798a1fd74f992c4b77e029e1c66107c797ac3790c192ef4c0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/terrain.js",
+          "bytes": 17083,
+          "sha256": "04013c6d915a72fcb1725829fb4cc5faa925da20a6b82e90cf92cdb705bb0a2f"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/view-reach.js",
+          "bytes": 2091,
+          "sha256": "3b77d5275d8462d3c9eb273a6b4165cc7496150d17644fa81e23625f06e46172"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/render/water.js",
+          "bytes": 5628,
+          "sha256": "69cd6d76aedf69f4a39a5ef63a6251ab84d8763ef704bf81d8273f2c66a6cbeb"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/art.js",
+          "bytes": 832,
+          "sha256": "22b1c3d8f7d1366e9d853bb5f6cb1565e34b332e5cc240f0b6df8c52e3d62445"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/card.js",
+          "bytes": 1871,
+          "sha256": "bfb34e7f845cd5876b45a767e01343301c120ed3bf18c461647c07ec3e538dba"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/cost.js",
+          "bytes": 1377,
+          "sha256": "30bbee2eef8e4738c6ff4153e34e2634927e6845d071a78005bb3eb45a03b32b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/dom.js",
+          "bytes": 1798,
+          "sha256": "ceb69a5e35db87df53821e2824efb8cd2751a3b5f30816699bcdc0eafee0b3c2"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/filters.js",
+          "bytes": 1531,
+          "sha256": "356e19787a260084fc5d392a55f37dec5c276589a79bf525a4191962aa4d1148"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/format.js",
+          "bytes": 16278,
+          "sha256": "d53835aa27a76f984389d3cda0fdc14e46edcf52c8046e078c57aef916254509"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/glyphs.js",
+          "bytes": 7463,
+          "sha256": "f5b3b9edf78813db2feb9b50049f7ef32f3a99a20d9cb46450cafd4836d1caa0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/banner.js",
+          "bytes": 2139,
+          "sha256": "858df39939accb27a37f52ac8cb8d71cd08ece7f472fce5b602792642e303bc0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/clock.js",
+          "bytes": 3707,
+          "sha256": "cd30cb86f78b5b946b1d023c04db7bd745f1700e18b0b5c505feb5c3ec225992"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/hint.js",
+          "bytes": 3027,
+          "sha256": "c83cf36a3d981b3ee29d41542212c268d82bbc8dab2f8cee3b04ca8494abf8c2"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/minimap.js",
+          "bytes": 11352,
+          "sha256": "6e9f5733974250a2c612931cb13562862d517a2c690dd013c4634727b5424f22"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/objectives.js",
+          "bytes": 1630,
+          "sha256": "b030725e86d2a6a1a2c6a9af196a347d3850b6729bc869774964154171cb5fbb"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/overlays.js",
+          "bytes": 2347,
+          "sha256": "1f3b4f712a1fc4459f3804f3d7a5fac89b037535e44218a7b3a9c65ba504ec31"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/progress.js",
+          "bytes": 1539,
+          "sha256": "202bb692d68e44fe34cb6c5241ff84e3100ea4b6a140802a75af281d9ac10e4c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/quickbar.js",
+          "bytes": 3865,
+          "sha256": "9f2358412c6672ef5fde2bb1e6bee8d91f858f57c3ec91f7eb2de721475ba6e6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/resources.js",
+          "bytes": 1517,
+          "sha256": "bc68ff87c3db5617c1bb9e5cb6302e858f4f264680a7ad9da970cd8a61ba728a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/skillbar.js",
+          "bytes": 3015,
+          "sha256": "3394f1602ed31734558a4f2e06aaba784ff1f164afd0ed0d45d16c652ff441a0"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/stats.js",
+          "bytes": 2845,
+          "sha256": "f3f1b42a1db75ca178c93f56462ec0ee87446ffa6bbd020b80fa84a92f53f98b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/toasts.js",
+          "bytes": 2677,
+          "sha256": "4a34e45ad5b5488550e14549c32e04940ff21e315aeed6a2ad29c42df48cf3a6"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/trial.js",
+          "bytes": 2413,
+          "sha256": "00f44163ae32e10d269a92bc986623b04adcd758f742ef08820dd2bec9e358be"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/hud/wave.js",
+          "bytes": 3827,
+          "sha256": "739a87de2906dec6b8495343316fc9d8aabad60bb3dfc8e7497f4288c3d04af4"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/index.js",
+          "bytes": 8722,
+          "sha256": "55170355ca127e84f210e0585abca72ffe652e38f487d03e2154297c56bde39a"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/item.js",
+          "bytes": 2813,
+          "sha256": "ab6968559f17e11c66b211339a762da9594f0f62ac3dcfb541344f51f727b7b3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/bag.js",
+          "bytes": 5250,
+          "sha256": "19738d23ed4261a4f092322dc02d9dd0156912fb3d57b3f6569b728b0764eca1"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/building.js",
+          "bytes": 3399,
+          "sha256": "03fd462732372502f6dc2eabfa10697a472c9952625f1294d8c39d6bf66e7c0d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/chat.js",
+          "bytes": 9343,
+          "sha256": "23f65ddb83b0d2466a06f4ff061cb55b8196f3c3156499f732d4fab4b5746122"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/cultivate.js",
+          "bytes": 8146,
+          "sha256": "d788be922f787ef514599372126662b121dcebfdc17cb399672ddfe2b713b52d"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/frame.js",
+          "bytes": 1789,
+          "sha256": "1c4a501aaaabf3f63e1d1c13e9b4f0f269b2bef8cf70ecaffbd44d1fcbc799ec"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/merchant.js",
+          "bytes": 8218,
+          "sha256": "dcd203006c89dabd1741821c4bf130afa9a2e0b39922418706dfd25d2d492503"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/sidebar.js",
+          "bytes": 6220,
+          "sha256": "2ea2108d007252080ef73106d6334b27d734ab1e1325cd09aedc2df40e035c81"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/smithy.js",
+          "bytes": 5233,
+          "sha256": "6ba69a18bfd1e015820f400ec3f05f48713bf25db26b9d49e8f31aca2c3190f3"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/temple.js",
+          "bytes": 5156,
+          "sha256": "d17d11ded0d8b53de5bb1706c40b21e347659e5954a11565574602dd395d4c33"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/panels/trial.js",
+          "bytes": 3966,
+          "sha256": "4c1a612ad83483863d8dba5dc5ab1b4f31a193eaee96e9f1c9437618bd3c023c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/parts.js",
+          "bytes": 6009,
+          "sha256": "5123d4fbc3284290ebdcbd0554ff68bf234510b018f6b524d1bdff5ed9cd05cd"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/picker.js",
+          "bytes": 2245,
+          "sha256": "34ea6abb3a127e0b3c95e23c162e6254c467632aa7ad4a7bf84c301b541a9587"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/screens/controls.js",
+          "bytes": 2475,
+          "sha256": "f8a77fd4809400935b516a762cef88d128ea7da7e7829b357234cf8bf29795fe"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/screens/end.js",
+          "bytes": 3602,
+          "sha256": "f56392a46df4881f97b7e1e0fb80ce18ff5c881ee03d58bee61178092709943b"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/screens/pause.js",
+          "bytes": 3230,
+          "sha256": "c7cfde4db83349b4ff8a9ea919cd87e3a77cdddcc39922c4ec3b6ec4f67bc47e"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/screens/title.js",
+          "bytes": 5573,
+          "sha256": "3968d7abbb0a3269232d128bf44b19122f74da3add9b78faef888b8627da1f03"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/src/ui/tooltip.js",
+          "bytes": 1851,
+          "sha256": "63f803d658fe71d83ae4ddab8125cf71161f620d3397e364cc19774d64c06a4c"
+        },
+        {
+          "path": "web/emberwake/original/4243102677/style.css",
+          "bytes": 93865,
+          "sha256": "d22338050cbd76d2ea24e28fd9fa9d58c5f576087bcae8fd70476c2edefdfb5e"
         },
         {
           "path": "web/emberwake/thumb.png",
-          "bytes": 659797,
-          "sha256": "44995a8c45232ae1cb258140ad8eb0ba73510f09298e1a168919715151c45914"
-        },
-        {
-          "path": "web/emberwake/title.webp",
-          "bytes": 158044,
-          "sha256": "b9286ff0517c8ef2b53083228cfa02fb58564f05bbc1e0bea26c02cc27bbcb1b"
+          "bytes": 789415,
+          "sha256": "44bbb462f9a9a07f048644323f0e50c9cdb1ddb4011da79d6e2910e145fbcab9"
         },
         {
           "path": "web/emberwake/tv.html",
-          "bytes": 2174,
-          "sha256": "aa0436f59fbd70be10b2e38c9ddf9942d8eede8ff1940f2f33baa7ac4c27a103"
-        },
-        {
-          "path": "web/emberwake/vendor/THREE_LICENSE",
-          "bytes": 1081,
-          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
-        },
-        {
-          "path": "web/emberwake/vendor/three.core.min.js",
-          "bytes": 385386,
-          "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
-        },
-        {
-          "path": "web/emberwake/vendor/three.module.min.js",
-          "bytes": 365552,
-          "sha256": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6"
-        },
-        {
-          "path": "web/emberwake/world.js",
-          "bytes": 15942,
-          "sha256": "389eb3933aa7f4ca7235a82a926645e34d00e013aaf96a705a26da3164a566aa"
+          "bytes": 1348,
+          "sha256": "869ebeaabde9ee98e49df4539b8ed745f10546605550dd727014c9412bbce0f1"
         }
       ]
     },
