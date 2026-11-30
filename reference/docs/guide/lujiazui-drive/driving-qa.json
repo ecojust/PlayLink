@@ -1,0 +1,117 @@
+{
+  "command": "node tools/pc-games/qa/lujiazui-circuit.mjs",
+  "environment": "Shipped vehicle, tyres, suspension, autopilot and traffic stepped without rendering.",
+  "seed": 14,
+  "timestepSeconds": "1/30",
+  "routeLengthMetres": 3628.391,
+  "laps": [
+    {
+      "weather": "clear",
+      "wetness": 0,
+      "peakActiveTraffic": 6,
+      "progressMetres": 3678.456,
+      "seconds": 394,
+      "frames": 11820,
+      "oneWayVehicleFrames": 32542,
+      "oncomingVehicleFrames": 4506,
+      "movingOncomingVehicleFramesWithin35m": 419,
+      "wrongWayVehicleFrames": 0,
+      "trafficAppearanceChangesWithin75m": 0,
+      "surfaces": {
+        "asphalt": 11820
+      },
+      "streets": [
+        "世纪大道",
+        "陆家嘴环岛",
+        "丰和路",
+        "滨江大道",
+        "陆家嘴西路",
+        "富城路",
+        "花园石桥路",
+        "东泰路",
+        "陆家嘴环路",
+        "陆家嘴东路"
+      ],
+      "peakLateralMetres": 2.897,
+      "peakYawDegreesPerSecond": 46.429,
+      "peakSpeedKph": 53.727,
+      "longestStationarySeconds": 3.8,
+      "maxDisplacementPerStepMetres": 0.497,
+      "resets": 0,
+      "collisions": {}
+    },
+    {
+      "weather": "storm",
+      "wetness": 1,
+      "peakActiveTraffic": 10,
+      "progressMetres": 3678.561,
+      "seconds": 416.133,
+      "frames": 12484,
+      "oneWayVehicleFrames": 60232,
+      "oncomingVehicleFrames": 6515,
+      "movingOncomingVehicleFramesWithin35m": 718,
+      "wrongWayVehicleFrames": 0,
+      "trafficAppearanceChangesWithin75m": 0,
+      "surfaces": {
+        "asphalt": 12484
+      },
+      "streets": [
+        "世纪大道",
+        "陆家嘴环岛",
+        "丰和路",
+        "滨江大道",
+        "陆家嘴西路",
+        "富城路",
+        "花园石桥路",
+        "东泰路",
+        "陆家嘴环路",
+        "陆家嘴东路"
+      ],
+      "peakLateralMetres": 2.922,
+      "peakYawDegreesPerSecond": 46.498,
+      "peakSpeedKph": 42.984,
+      "longestStationarySeconds": 0.267,
+      "maxDisplacementPerStepMetres": 0.398,
+      "resets": 0,
+      "collisions": {}
+    }
+  ],
+  "water": {
+    "start": {
+      "x": -850,
+      "z": -900
+    },
+    "maximumWheelWaterDepthMetres": 1.7,
+    "recoverySeconds": 3.5,
+    "displacementMetres": 192.606,
+    "destination": {
+      "x": -887.466,
+      "z": -711.073,
+      "surface": "asphalt",
+      "road": "滨江大道"
+    }
+  },
+  "building": {
+    "landmark": "东方明珠电视塔",
+    "startSpeedKph": 21.6,
+    "durationSeconds": 3,
+    "start": {
+      "x": -571.995,
+      "z": -641.393
+    },
+    "travelledTowardWallMetres": 7.792,
+    "closestCentreToWallMetres": 2.208,
+    "resets": 0,
+    "collisions": {
+      "terrain": 2
+    }
+  },
+  "cinematic": {
+    "road": "富城路",
+    "stationMetres": 3550,
+    "building": "花旗集团大厦",
+    "obstructedShotRejected": true,
+    "elevatedSightlineMetres": 161.2,
+    "elevatedShotVisible": true
+  }
+}

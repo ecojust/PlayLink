@@ -84,15 +84,17 @@
 
 《地平线驾驶》支持键盘、标准手柄和 pureTV 手机 / Wi-Fi 手柄。电视默认使用低画质。0.10.3 修复了 macOS 管理器中《地平线驾驶》的驾驶音效和车内配乐无声的问题。[操作与电视验证](reference/docs/guide/horizon-drive/README.md)
 
+《陆家嘴驾驶》沿用《地平线驾驶》的车辆和操控。沿 3.63 公里的上海陆家嘴环线，从世纪大道驶过东方明珠，再沿黄浦江岸返回。[开始驾驶](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html) · [路线与操作](reference/docs/guide/lujiazui-drive/README.md)
+
 <!-- game-index:start -->
 
-**55 款游戏**
+**56 款游戏**
 
-[竞速与体育（17）](#controller-racing) · [动作、角色扮演与探索（11）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
+[竞速与体育（18）](#controller-racing) · [动作、角色扮演与探索（11）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### 竞速与体育（17）
+### 竞速与体育（18）
 
 <table>
   <tr>
@@ -117,11 +119,11 @@
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>涡轮卡丁拉力赛</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>多尔穆什 · 伊斯坦布尔小巴</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>地平线驾驶</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>荒漠狂飙</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>陆家嘴驾驶</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>荒漠狂飙</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>星空夜骑</a></td>
-    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -261,6 +263,7 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 涡轮卡丁拉力赛 | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/puretv-licenses/game-LICENSE) |
 | 多尔穆什 · 伊斯坦布尔小巴 | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/puretv-licenses/game-LICENSE) |
 | 地平线驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [未声明](reference/docs/guide/horizon-drive/README.md) |
+| 陆家嘴驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [陆家嘴地图与场景](game-library/web/lujiazui-drive/) | vuyp（引擎）、pureTV（场景）、OpenStreetMap 贡献者（地图） | [地图数据 ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [原游戏未声明](reference/docs/guide/horizon-drive/README.md) |
 | 荒漠狂飙 | [原作发布页](https://maad-maxxing.vercel.app/) | Andrew Blumson | [未声明](game-library/web/maad-maxxing/NOTICE.md) |
 | 星空夜骑 | [原作发布页](https://starrynightrider.com/) | @ebbyamir | [未声明](game-library/web/starry-nightrider/NOTICE.txt) |
 | 孤胆枪手 | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |

@@ -1,0 +1,22 @@
+上海陆家嘴地理数据与游戏近似
+
+地图数据 © OpenStreetMap 贡献者。city-map-data.js 中的道路、轮廓、绿地、地标坐标和基于道路的线路数据以 Open Database License 1.0 提供。
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+区域摘录于 2026-11-30 通过 OpenStreetMap API 0.6 获取。以下链接会随社区编辑更新。本作随附的数字坐标为本次使用的离线快照。
+浦东金融区 https://api.openstreetmap.org/api/0.6/map?bbox=121.490,31.224,121.516,31.249
+外滩背景 https://api.openstreetmap.org/api/0.6/map?bbox=121.482,31.226,121.491,31.249
+区域地图 https://www.openstreetmap.org/#map=16/31.2390/121.4970
+
+坐标以 WGS84 的 121.5020°E、31.2360°N 为局部原点，东为 +X、南为 +Z。小区域等距圆柱近似采用每度纬度 111195 米、经度乘以原点纬度余弦。数据表保留 OSM way ID，可在 https://www.openstreetmap.org/way/ 后附表内编号核对。黄浦江轮廓来自 way/71118583，陆家嘴中心绿地来自 way/40779542。
+
+选取地图范围内有名称的公共地面道路。主要道路骨架、滨江岸线、街区轮廓来自实地地图。道路中心线按约 0.55 米、建筑与绿地轮廓按约 1.5 米误差简化，再取到 0.1 米。车道数优先使用 OSM lanes，缺项时按道路等级补足。游戏路面宽度按车道数估算并设上下限，建筑高度在缺少 height 时以楼层或示意楼体估算。坡度、局部车道及路口导向线为驾驶体验作近似处理。
+
+约 3.65 公里的环线沿合法向的连通道路选线，使用有序的 way ID 与首末顶点索引记录在 routeSections。采样在实际路口内以短曲线连接，支持跨圈的连续里程。沿途经过花园石桥路、东泰路、世纪大道、陆家嘴环路、陆家嘴东路、陆家嘴环岛、丰和路、滨江大道、陆家嘴西路及富城路。未纳入实时管制、交通灯配时、地下隧道或导航限制；游戏道路用于模拟驾驶。
+
+地标轮廓示例
+东方明珠 https://www.openstreetmap.org/way/40778038
+上海中心 https://www.openstreetmap.org/way/165792123
+金茂大厦 https://www.openstreetmap.org/way/376075961
+上海环球金融中心 https://www.openstreetmap.org/way/10691100

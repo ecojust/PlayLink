@@ -10,7 +10,7 @@ import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-p
 
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
 const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
-const horizon = 'horizon-drive';
+const firstFrameVersions = new Map([['horizon-drive', 4], ['lujiazui-drive', 1]]);
 const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
@@ -402,8 +402,9 @@ export class Games {
   }
 
   private createPlayer(id:string, title:string, loading:string, hint:string, versionCode = 0):ActiveGame {
-    const keepWindow = this.source === 'online' && id === horizon;
-    const hostSplash = keepWindow && versionCode >= 4;
+    const firstFrameVersion = this.source === 'online' ? firstFrameVersions.get(id) : undefined;
+    const keepWindow = firstFrameVersion !== undefined;
+    const hostSplash = keepWindow && versionCode >= firstFrameVersion;
     const content = document.createElement('div');
     content.className = 'game-player-content';
     content.innerHTML = `<div class="game-player-controls"><div class="game-player-toolbar">

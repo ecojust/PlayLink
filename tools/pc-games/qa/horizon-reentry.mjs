@@ -6,7 +6,10 @@ import { chromium } from '../../../desktop/node_modules/playwright/index.mjs';
 
 const parentOrigin = 'http://127.0.0.1:1429';
 const gameOrigin = 'http://127.0.0.1:48731';
-const gameUrl = gameOrigin + '/horizon-drive/tv.html';
+const gameId = process.argv[2] || 'horizon-drive';
+assert.ok(['horizon-drive', 'lujiazui-drive'].includes(gameId), 'Expected a supported driving game ID');
+const gameUrl = `${gameOrigin}/${gameId}/tv.html`;
+const assetPath = new RegExp(`^(?:${gameId}/)?[\\w.-]+$`);
 const root = new URL('../../../game-library/web/', import.meta.url);
 const scene = `
   const events = new EventTarget(), state = {paused:false, cameraMode:'cockpit'};
@@ -42,9 +45,9 @@ try {
     body:'<button id="toolbar">Toolbar</button><script>window.ready=0;window.departures=[];window.addEventListener("message", e => {if(e.data.type === "puretv:game-ready") window.ready++;if(e.data.type === "left") departures.push(e.data);});</script>'}));
   await page.route(gameOrigin + '/**', async route => {
     const path = new URL(route.request().url()).pathname.slice(1);
-    if (!/^(horizon-drive\/)?[\w.-]+$/.test(path)) return route.abort();
+    if (!assetPath.test(path)) return route.abort();
     const type = {html:'text/html', js:'text/javascript', css:'text/css', mp3:'audio/mpeg'}[path.split('.').pop()];
-    const body = path === 'horizon-drive/horizon-drive.js' ? scene : await readFile(new URL(path, root));
+    const body = path === `${gameId}/horizon-drive.js` ? scene : await readFile(new URL(path, root));
     await route.fulfill({contentType:type, body});
   });
   await page.goto(parentOrigin);
@@ -68,12 +71,13 @@ try {
     }, gameUrl);
     await page.waitForFunction(round => window.ready === round, round);
     const frame = page.frames().find(frame => frame.url() === gameUrl);
+    await state();
+    await activity(true);
+    await frame.waitForFunction(() => !!window.__app?.controls._readGamepad);
     // The iframe remains DOM-blurred for the rest of the run, like the native fullscreen transition.
     await page.locator('iframe').focus();
     await page.locator('#toolbar').focus();
-    await frame.waitForFunction(() => !document.hasFocus() && window.__app?.controls._readGamepad);
-    await state();
-    await activity(true);
+    await frame.waitForFunction(() => !document.hasFocus());
     const wait = predicate => frame.waitForFunction(predicate, undefined, {timeout:5000});
     const received = () => frame.waitForFunction(number => window.lastRevision === number, revision - 1, {polling:10});
     // Native full-screen transitions can deliver several host events without an intervening paint.
@@ -150,7 +154,7 @@ try {
     });
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: three cross-origin Horizon sessions recover wireless input, cockpit radio and Web Audio while the toolbar holds focus.');
+  console.log(`PASS: three cross-origin ${gameId} sessions recover wireless input, cockpit radio and Web Audio while the toolbar holds focus.`);
 } finally {
   await browser.close();
 }
