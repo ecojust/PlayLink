@@ -1,0 +1,329 @@
+{
+  "sources": {
+    "court.js": "381a2069e7453c1382cb403ce5f735b9722c8c1204749c3074d1a7573796417f",
+    "court-art.js": "a9d15d99cdf9ffdbe43ddc1e03e2633536af1534a8e0039d1b9eb6a3bc2f81ff",
+    "star-body.js": "a596c5127c3bb11074b2722fe30ae374a675e24964214a3866bc56124682f2b0",
+    "star-head.js": "9e2ced1a20e5633ae8cb8265c7f6f1f151597a28523c0dbe4719bb6f16eeb8be",
+    "roster.js": "c2e63f618799de95822fbe73b3e747d2f98e9a1033d4f871aa4a00de9c878fb1",
+    "arena.js": "378b6fd0c2754ce98aff78849f2e71289f4c53e679d9ffe925f26d73280d0bb9",
+    "arena.css": "3e26fbba0dc5ab61065338962b72c3a2856be87593b2df22ec1085d31621393e"
+  },
+  "layouts": [
+    {
+      "screen": "home",
+      "viewport": [
+        960,
+        540
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "label": "开始比赛",
+          "fullyInside": true
+        },
+        {
+          "label": "比赛设置",
+          "fullyInside": true
+        },
+        {
+          "label": "操作指南",
+          "fullyInside": true
+        },
+        {
+          "label": "球员阵容",
+          "fullyInside": true
+        }
+      ]
+    },
+    {
+      "screen": "settings",
+      "viewport": [
+        960,
+        540
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "label": "对阵模式\n单人对阵电脑",
+          "fullyInside": true
+        },
+        {
+          "label": "每节时长\n2 分钟",
+          "fullyInside": true
+        },
+        {
+          "label": "球馆音效\n开启",
+          "fullyInside": true
+        },
+        {
+          "label": "返回主菜单",
+          "fullyInside": true
+        }
+      ]
+    },
+    {
+      "screen": "roster",
+      "viewport": [
+        960,
+        540
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "label": "上一位",
+          "fullyInside": true
+        },
+        {
+          "label": "下一位",
+          "fullyInside": true
+        },
+        {
+          "label": "视角 · 半身",
+          "fullyInside": true
+        },
+        {
+          "label": "返回",
+          "fullyInside": true
+        }
+      ]
+    },
+    {
+      "screen": "home",
+      "viewport": [
+        1280,
+        720
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "label": "开始比赛",
+          "fullyInside": true
+        },
+        {
+          "label": "比赛设置",
+          "fullyInside": true
+        },
+        {
+          "label": "操作指南",
+          "fullyInside": true
+        },
+        {
+          "label": "球员阵容",
+          "fullyInside": true
+        }
+      ]
+    },
+    {
+      "screen": "settings",
+      "viewport": [
+        1280,
+        720
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "label": "对阵模式\n单人对阵电脑",
+          "fullyInside": true
+        },
+        {
+          "label": "每节时长\n2 分钟",
+          "fullyInside": true
+        },
+        {
+          "label": "球馆音效\n开启",
+          "fullyInside": true
+        },
+        {
+          "label": "返回主菜单",
+          "fullyInside": true
+        }
+      ]
+    },
+    {
+      "screen": "roster",
+      "viewport": [
+        1280,
+        720
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "label": "上一位",
+          "fullyInside": true
+        },
+        {
+          "label": "下一位",
+          "fullyInside": true
+        },
+        {
+          "label": "视角 · 半身",
+          "fullyInside": true
+        },
+        {
+          "label": "返回",
+          "fullyInside": true
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "key": "curry",
+      "fullName": "斯蒂芬·库里",
+      "number": 30,
+      "position": "控球后卫",
+      "height": 1.88,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 1.896,
+        "width": 0.625,
+        "depth": 0.419
+      }
+    },
+    {
+      "key": "bryant",
+      "fullName": "科比·布莱恩特",
+      "number": 24,
+      "position": "得分后卫",
+      "height": 1.98,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 1.993,
+        "width": 0.694,
+        "depth": 0.441
+      }
+    },
+    {
+      "key": "james",
+      "fullName": "勒布朗·詹姆斯",
+      "number": 23,
+      "position": "小前锋",
+      "height": 2.06,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 2.073,
+        "width": 0.801,
+        "depth": 0.484
+      }
+    },
+    {
+      "key": "nowitzki",
+      "fullName": "德克·诺维茨基",
+      "number": 41,
+      "position": "大前锋",
+      "height": 2.13,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 2.161,
+        "width": 0.708,
+        "depth": 0.466
+      }
+    },
+    {
+      "key": "oneal",
+      "fullName": "沙奎尔·奥尼尔",
+      "number": 34,
+      "position": "中锋",
+      "height": 2.16,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 2.183,
+        "width": 0.924,
+        "depth": 0.542
+      }
+    },
+    {
+      "key": "iverson",
+      "fullName": "阿伦·艾弗森",
+      "number": 3,
+      "position": "控球后卫",
+      "height": 1.83,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 1.83,
+        "width": 0.602,
+        "depth": 0.411
+      }
+    },
+    {
+      "key": "harden",
+      "fullName": "詹姆斯·哈登",
+      "number": 13,
+      "position": "得分后卫",
+      "height": 1.93,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 1.963,
+        "width": 0.732,
+        "depth": 0.463
+      }
+    },
+    {
+      "key": "durant",
+      "fullName": "凯文·杜兰特",
+      "number": 35,
+      "position": "小前锋",
+      "height": 2.11,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 2.146,
+        "width": 0.671,
+        "depth": 0.445
+      }
+    },
+    {
+      "key": "antetokounmpo",
+      "fullName": "扬尼斯·阿德托昆博",
+      "number": 34,
+      "position": "大前锋",
+      "height": 2.11,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 2.172,
+        "width": 0.78,
+        "depth": 0.475
+      }
+    },
+    {
+      "key": "jokic",
+      "fullName": "尼古拉·约基奇",
+      "number": 15,
+      "position": "中锋",
+      "height": 2.11,
+      "modelMetresIncludingHairAndShoes": {
+        "height": 2.113,
+        "width": 0.814,
+        "depth": 0.514
+      }
+    }
+  ],
+  "focusAfterExit": "roster",
+  "pausedGallery": {
+    "returnedTo": "paused",
+    "clockPreserved": true,
+    "resumeAdvancedClock": true
+  },
+  "directLinks": {
+    "tv.html?player=harden": {
+      "backTo": "home",
+      "meanPixelDifference": 0.0
+    },
+    "android-entry.html?player=curry": {
+      "backTo": "home",
+      "meanPixelDifference": 0.0
+    }
+  },
+  "browser": "156.0.8078.79",
+  "requests": 23,
+  "externalRequests": [],
+  "errors": []
+}
