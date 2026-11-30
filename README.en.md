@@ -89,9 +89,9 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed independently by pureTV and inspired by Opus 2K. Play a full-court match against the computer or a second player on the same device.
 
 <!-- game-index:start -->
-**62 games**
+**63 games**
 
-[Racing and sports (21)](#controller-racing) · [Action, RPGs and exploration (14)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (21)](#controller-racing) · [Action, RPGs and exploration (14)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -207,14 +207,14 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
 
 <a id="controller-strategy"></a>
 
-### Strategy, tower defense and card games (3)
+### Strategy, tower defense and card games (4)
 
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/emberbrood/tv.html?lang=en"><img src="game-library/web/emberbrood/thumb.png" width="180" alt=""><br>Emberbrood</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/lumenrift/tv.html?lang=en"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>Lumenrift</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starfall/tv.html?lang=en"><img src="game-library/web/starfall/thumb.png" width="180" alt=""><br>Starfall</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/emberwake/tv.html?lang=en"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>Emberwake</a></td>
   </tr>
 </table>
 

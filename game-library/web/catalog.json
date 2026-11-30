@@ -19562,6 +19562,123 @@
       ]
     },
     {
+      "id": "emberwake",
+      "zh": "长夜薪火",
+      "en": "Emberwake",
+      "category": "strategy",
+      "upstream": "https://dylanslife.com/games/emberwake/",
+      "playUrl": "https://ecojust.github.io/pureTV/games/emberwake/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/emberwake/android-entry.html",
+          "bytes": 2061,
+          "sha256": "29c9a4af3b16415cd75d635be2d2a4954ed674d69f9f7e3b9da491a84a163e29"
+        },
+        {
+          "path": "web/emberwake/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/emberwake/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/emberwake/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/emberwake/controls.js",
+          "bytes": 5384,
+          "sha256": "d2138033dd18eda93499104057a517e58afe845a769eb686f38dd2f602d297d1"
+        },
+        {
+          "path": "web/emberwake/game-config.json",
+          "bytes": 454,
+          "sha256": "bd85d3093830c4d20c8248e01d6325e49207734e055f6ad63990e37f8a8fa365"
+        },
+        {
+          "path": "web/emberwake/game.css",
+          "bytes": 5368,
+          "sha256": "2bcd10ffcd973e7f0333b1a4679afc08fd9bcf3a63bc222f4dd19f443a678297"
+        },
+        {
+          "path": "web/emberwake/host/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/emberwake/host/input.js",
+          "bytes": 12348,
+          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
+        },
+        {
+          "path": "web/emberwake/host/room.js",
+          "bytes": 664,
+          "sha256": "43bdff98926808c5225e9e660a3d5eae017a599c7ca440ef2a90ad4afb92fbbd"
+        },
+        {
+          "path": "web/emberwake/main.js",
+          "bytes": 13112,
+          "sha256": "9c463a5301da71de6b5304979df29111b8a5dd280076098a124e648291797f34"
+        },
+        {
+          "path": "web/emberwake/models.js",
+          "bytes": 16306,
+          "sha256": "184ec29c86e8c1bb8bf4dfa6c470692e0a0b8432f7f90fb5e9f5380362714278"
+        },
+        {
+          "path": "web/emberwake/simulation.js",
+          "bytes": 16001,
+          "sha256": "992698c195aefced727468f7b8705ff616f5e92f8c3b5ddd3f14ae9f35e65a99"
+        },
+        {
+          "path": "web/emberwake/sound.js",
+          "bytes": 4669,
+          "sha256": "2f15fcdc10f11d27161e447508ff5bfba0de0846f76c8ddcd2e6266302b76d7c"
+        },
+        {
+          "path": "web/emberwake/thumb.png",
+          "bytes": 659797,
+          "sha256": "44995a8c45232ae1cb258140ad8eb0ba73510f09298e1a168919715151c45914"
+        },
+        {
+          "path": "web/emberwake/title.webp",
+          "bytes": 158044,
+          "sha256": "b9286ff0517c8ef2b53083228cfa02fb58564f05bbc1e0bea26c02cc27bbcb1b"
+        },
+        {
+          "path": "web/emberwake/tv.html",
+          "bytes": 2174,
+          "sha256": "aa0436f59fbd70be10b2e38c9ddf9942d8eede8ff1940f2f33baa7ac4c27a103"
+        },
+        {
+          "path": "web/emberwake/vendor/THREE_LICENSE",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/emberwake/vendor/three.core.min.js",
+          "bytes": 385386,
+          "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
+        },
+        {
+          "path": "web/emberwake/vendor/three.module.min.js",
+          "bytes": 365552,
+          "sha256": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6"
+        },
+        {
+          "path": "web/emberwake/world.js",
+          "bytes": 15942,
+          "sha256": "389eb3933aa7f4ca7235a82a926645e34d00e013aaf96a705a26da3164a566aa"
+        }
+      ]
+    },
+    {
       "id": "tetris",
       "zh": "Tetris",
       "en": "Tetris",
