@@ -9,16 +9,16 @@
       "weather": "clear",
       "wetness": 0,
       "peakActiveTraffic": 6,
-      "progressMetres": 3678.589,
-      "seconds": 392.833,
-      "frames": 11785,
-      "oneWayVehicleFrames": 32693,
-      "oncomingVehicleFrames": 4370,
-      "movingOncomingVehicleFramesWithin35m": 451,
+      "progressMetres": 3678.456,
+      "seconds": 394,
+      "frames": 11820,
+      "oneWayVehicleFrames": 32542,
+      "oncomingVehicleFrames": 4506,
+      "movingOncomingVehicleFramesWithin35m": 419,
       "wrongWayVehicleFrames": 0,
       "trafficAppearanceChangesWithin75m": 0,
       "surfaces": {
-        "asphalt": 11785
+        "asphalt": 11820
       },
       "streets": [
         "世纪大道",
@@ -33,10 +33,10 @@
         "陆家嘴东路"
       ],
       "peakLateralMetres": 2.897,
-      "peakYawDegreesPerSecond": 46.574,
-      "peakSpeedKph": 53.962,
-      "longestStationarySeconds": 4.033,
-      "maxDisplacementPerStepMetres": 0.5,
+      "peakYawDegreesPerSecond": 46.429,
+      "peakSpeedKph": 53.727,
+      "longestStationarySeconds": 3.8,
+      "maxDisplacementPerStepMetres": 0.497,
       "resets": 0,
       "collisions": {}
     },
@@ -44,16 +44,16 @@
       "weather": "storm",
       "wetness": 1,
       "peakActiveTraffic": 10,
-      "progressMetres": 3678.562,
-      "seconds": 416.2,
-      "frames": 12486,
-      "oneWayVehicleFrames": 60390,
-      "oncomingVehicleFrames": 6407,
-      "movingOncomingVehicleFramesWithin35m": 667,
+      "progressMetres": 3678.561,
+      "seconds": 416.133,
+      "frames": 12484,
+      "oneWayVehicleFrames": 60232,
+      "oncomingVehicleFrames": 6515,
+      "movingOncomingVehicleFramesWithin35m": 718,
       "wrongWayVehicleFrames": 0,
       "trafficAppearanceChangesWithin75m": 0,
       "surfaces": {
-        "asphalt": 12486
+        "asphalt": 12484
       },
       "streets": [
         "世纪大道",
@@ -67,9 +67,9 @@
         "陆家嘴环路",
         "陆家嘴东路"
       ],
-      "peakLateralMetres": 2.923,
-      "peakYawDegreesPerSecond": 46.505,
-      "peakSpeedKph": 43.034,
+      "peakLateralMetres": 2.922,
+      "peakYawDegreesPerSecond": 46.498,
+      "peakSpeedKph": 42.984,
       "longestStationarySeconds": 0.267,
       "maxDisplacementPerStepMetres": 0.398,
       "resets": 0,
