@@ -274,7 +274,7 @@ def disconnected_and_play(samples):
     # Capture only its actual visible pixels, with the pointer kept off the board.
     click(button("Tetris"))
     canvas = wait("Tetris game canvas", lambda: next((n for r, name, _, n in entries()
-                  if r == "canvas" and name == "TETRIS TV"), None), 75)
+                  if r == "canvas" and name in ("Tetris", "TETRIS TV")), None), 75)
     box = canvas.queryComponent().getExtents(at.DESKTOP_COORDS)
     assert box.width > 128 and box.height > 120 and box.x >= 0 and box.y >= 0, tuple(box)
     command("xdotool", "mousemove", str(box.x + box.width // 2), str(box.y + box.height // 2), "click", "1")
