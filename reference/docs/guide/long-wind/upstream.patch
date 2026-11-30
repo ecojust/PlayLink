@@ -1,0 +1,75 @@
+diff --git a/index.html b/index.html
+index 571d426..9442642 100644
+--- a/index.html
++++ b/index.html
+@@ -9,3 +8,0 @@
+-<link rel="preconnect" href="https://fonts.googleapis.com">
+-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+diff --git a/src/character/character.js b/src/character/character.js
+index abae2ff..8218402 100644
+--- a/src/character/character.js
++++ b/src/character/character.js
+@@ -0,0 +1 @@
++import { publishedAssets } from './publishedAssets.js';
+@@ -473,2 +474,2 @@ export async function createCharacter({ kind = 'hero', seed = 1 } = {}) {
+-  if (skinUrl && !skinOff) {
+-    const base = import.meta.env?.BASE_URL ?? '/';
++  if (publishedAssets && skinUrl && !skinOff) {
++    const base = publishedAssets;
+diff --git a/src/character/crowdMocap.js b/src/character/crowdMocap.js
+index 550c320..5d555ba 100644
+--- a/src/character/crowdMocap.js
++++ b/src/character/crowdMocap.js
+@@ -0,0 +1 @@
++import { publishedAssets } from './publishedAssets.js';
+@@ -46 +47 @@ function clipsFor(scale) {
+-    const base = import.meta.env?.BASE_URL ?? '/';
++    const base = publishedAssets;
+diff --git a/src/character/publishedAssets.js b/src/character/publishedAssets.js
+new file mode 100644
+index 0000000..3594a49
+--- /dev/null
++++ b/src/character/publishedAssets.js
+@@ -0,0 +1,4 @@
++// Only the public web edition loads the separately licensed models from the author's site.
++// Library downloads and TV packages use Long Wind's built-in procedural rigs and animation.
++export const publishedAssets = globalThis.location?.origin === 'https://ecojust.github.io'
++  ? 'https://jbang2004.github.io/long-wind/' : null;
+diff --git a/src/game/game.js b/src/game/game.js
+index cbc2a40..c9ba195 100644
+--- a/src/game/game.js
++++ b/src/game/game.js
+@@ -338 +338 @@ export class Game {
+-    if (this.state === 'playing' && b.light.pressed && !input.locked && !input.touch.enabled && !this.autopilot && !this.params.has('harness')) {
++    if (this.state === 'playing' && b.light.pressed && !globalThis.longWindControls?.attacking && !input.locked && !input.touch.enabled && !this.autopilot && !this.params.has('harness')) {
+diff --git a/src/game/input.js b/src/game/input.js
+index d2eb1a5..f5a6721 100644
+--- a/src/game/input.js
++++ b/src/game/input.js
+@@ -172 +172 @@ export class Input {
+-    const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
++    const pads = globalThis.longWindControls?.pads() ?? globalThis.navigator?.getGamepads?.();
+diff --git a/src/main.js b/src/main.js
+index aacbdfa..3c13df9 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -1,2 +0,0 @@
+-// Entry: ?scene=<name> loads src/scenes/<name>.js (default: full game). Each scene module default-exports
+-// `async function (app)` that builds its content, registers systems with app.add(), then calls app.ready().
+@@ -6,3 +3,0 @@ import { setRendererForAssets } from './core/assets.js';
+-const params = new URLSearchParams(location.search);
+-const sceneName = (params.get('scene') || 'full').replace(/[^a-z0-9_-]/gi, '');
+-
+@@ -14 +9 @@ async function boot() {
+-  const mod = await import(`./scenes/${sceneName}.js`);
++  const mod = await import('./scenes/full.js');
+diff --git a/src/world/citizens.js b/src/world/citizens.js
+index cf03510..bb20955 100644
+--- a/src/world/citizens.js
++++ b/src/world/citizens.js
+@@ -0,0 +1 @@
++import { publishedAssets } from '../character/publishedAssets.js';
+@@ -62 +63 @@ const CLOTH_ALL = typeof location !== 'undefined' && new URLSearchParams(locatio
+-const NO_MOCAP = typeof location !== 'undefined' && new URLSearchParams(location.search).get('crowdmocap') === '0';   // debug: procedural gait
++const NO_MOCAP = !publishedAssets || typeof location !== 'undefined' && new URLSearchParams(location.search).get('crowdmocap') === '0';   // debug: procedural gait

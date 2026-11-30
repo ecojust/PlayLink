@@ -11061,6 +11061,1383 @@
       ]
     },
     {
+      "id": "long-wind",
+      "zh": "长风",
+      "en": "Long Wind",
+      "category": "action",
+      "upstream": "https://github.com/jbang2004/long-wind",
+      "playUrl": "https://ecojust.github.io/pureTV/games/long-wind/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/long-wind/CREDITS.md",
+          "bytes": 2738,
+          "sha256": "5452cbde8be4a39d357b4663b6aa49f5f93ca657059f8a97866994db3368b6e0"
+        },
+        {
+          "path": "web/long-wind/LICENSE",
+          "bytes": 1347,
+          "sha256": "6c5bed998c0cb6a935570f16a44d9dedd6014d8dfd025cd924bdf96472920ca1"
+        },
+        {
+          "path": "web/long-wind/PURETV-LICENSE.txt",
+          "bytes": 1121,
+          "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+        },
+        {
+          "path": "web/long-wind/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/long-wind/android-entry.html",
+          "bytes": 4346,
+          "sha256": "9be703c42137e6664bb22e2b0e69ff78c34fa71460034bd9c3f664ac9f00ab30"
+        },
+        {
+          "path": "web/long-wind/assets/BufferGeometryUtils-BNbhwsen.js",
+          "bytes": 4752,
+          "sha256": "ecf052520b2d47f9a2e3a421593547f8cf30e18c1c33c648529632b9d36e5e64"
+        },
+        {
+          "path": "web/long-wind/assets/actor-CBR0ka4_.js",
+          "bytes": 98,
+          "sha256": "f02c37795843c7d431586b102db683999d9be0d71703f3ee92cc949d14fade00"
+        },
+        {
+          "path": "web/long-wind/assets/actor-D2Zj3TPj.js",
+          "bytes": 8308,
+          "sha256": "63413c290f2161368348457aae0963373865477eaeefda29cafb51c23a3d2dd7"
+        },
+        {
+          "path": "web/long-wind/assets/ai-CRlp0nS_.js",
+          "bytes": 221,
+          "sha256": "9201f33edcd13383f3b48d93c37d01f4264fffe68e8e376c768fd1eb2f894804"
+        },
+        {
+          "path": "web/long-wind/assets/ai-DyXa2F9n.js",
+          "bytes": 5684,
+          "sha256": "b95f924028b66eed0a86fe887f28fec7de2680f3b3eda8691cd78faf7abf9c0b"
+        },
+        {
+          "path": "web/long-wind/assets/ambience-Be_VOzF0.js",
+          "bytes": 71,
+          "sha256": "b4391b5ff54f81cda5f7f715ef4f82df28941caa30da69ae2a4b1adf380f8df4"
+        },
+        {
+          "path": "web/long-wind/assets/ambience-CcVHNDeZ.js",
+          "bytes": 5137,
+          "sha256": "d8a9fdc635beb67de64a1bca74c40d143e14f00e6b5a741609b7ba7cc4cad6cd"
+        },
+        {
+          "path": "web/long-wind/assets/ambient-B5Xzqwmz.js",
+          "bytes": 6071,
+          "sha256": "a8cfb16544f42f80cec5c7c1eda8e3e344f1d69bbd38926018f1ba1ac4550d1e"
+        },
+        {
+          "path": "web/long-wind/assets/animator-BwdLp6Wo.js",
+          "bytes": 216896,
+          "sha256": "a527208d37f00e8122fc6076eafe5c4e48a0d1c8882b5b847f0e085a06663b97"
+        },
+        {
+          "path": "web/long-wind/assets/assets-CZ9GQFTY.js",
+          "bytes": 45400,
+          "sha256": "ba00e30addb6a2c5d6267d786b28be3e76a02773f25a96e8fa695e221dbdd091"
+        },
+        {
+          "path": "web/long-wind/assets/assets-DXXxBLRL.js",
+          "bytes": 62,
+          "sha256": "0f4ef4395f9d00001cf144ad2983be2f9ab0753112e7dee3abab25b8382d0528"
+        },
+        {
+          "path": "web/long-wind/assets/atmosphere-BdIlc91_.js",
+          "bytes": 8623,
+          "sha256": "8edc8c638666626e602ff0a418da4e5c1bba4cb03a82e0b4705c08a50d5ccae2"
+        },
+        {
+          "path": "web/long-wind/assets/audio-CHokuP0n.js",
+          "bytes": 86,
+          "sha256": "1e9c50b43d22b006745c48024903c5ec55ebd666e07e8f2c2bb30c280557c1e2"
+        },
+        {
+          "path": "web/long-wind/assets/audio-CiObIGxu.js",
+          "bytes": 10975,
+          "sha256": "6069899d7185ec1764a49cbafaa35f4384fdf663f06e8eb9c33d3e497593067c"
+        },
+        {
+          "path": "web/long-wind/assets/autopilot-DcoimgRA.js",
+          "bytes": 67,
+          "sha256": "af5a95c812cc724a85c329b4c95c08715f40d2dcd455a2a63944766bafa0b6b0"
+        },
+        {
+          "path": "web/long-wind/assets/autopilot-DiMAf3Zf.js",
+          "bytes": 3162,
+          "sha256": "9b033f62ca439a0843930e26586d9df63c5819bc20dc8e938d7c48eb4b3b8ffe"
+        },
+        {
+          "path": "web/long-wind/assets/bamboo-Bubgm8DZ.js",
+          "bytes": 29313,
+          "sha256": "0da521024e832da9d35751b12cc9a7bb597ac8ebdffb1fb5c6115c971c181192"
+        },
+        {
+          "path": "web/long-wind/assets/bamboo-D4bMiQa3.js",
+          "bytes": 2132,
+          "sha256": "db6b16a0e06884afdb82a0a6715a59b328a98d5e48d606ca3501e2edeeb91ec0"
+        },
+        {
+          "path": "web/long-wind/assets/bamboo-j66MbOY8.js",
+          "bytes": 62,
+          "sha256": "2d20691ced3f5d87fff6f94d5d2607848c4b442d910af45d6a52e49eb8463844"
+        },
+        {
+          "path": "web/long-wind/assets/brush-CPxKnWqV.js",
+          "bytes": 6698,
+          "sha256": "5452acbbb0f78fe90f3f5d6f7773f9b26800e2ddbc28181d41b156d566a01c93"
+        },
+        {
+          "path": "web/long-wind/assets/brush-JdrG6aag.js",
+          "bytes": 157,
+          "sha256": "7260d79115567908bbbc4d25e263845e110a78b67672ba545313eccb81157033"
+        },
+        {
+          "path": "web/long-wind/assets/bus-B6XsRwpa.js",
+          "bytes": 340,
+          "sha256": "ee1a3046899e927fac3fea8922704090151b3d23c140e89f58f30af11666a87d"
+        },
+        {
+          "path": "web/long-wind/assets/bus-CxiSJwRC.js",
+          "bytes": 55,
+          "sha256": "8696568eb2b175a0c37159206c41c2e8981d35e84595f712da393ecab176446f"
+        },
+        {
+          "path": "web/long-wind/assets/camera-D4e3IsY-.js",
+          "bytes": 78,
+          "sha256": "c4097fef63d8d416b96e16c8810676121f0a87c97a864ad953da051e36805a35"
+        },
+        {
+          "path": "web/long-wind/assets/camera-DbUf-MyQ.js",
+          "bytes": 11113,
+          "sha256": "e8e3b9040d67bd35fc95cdb5ba5c765def244d12119eda1000e4e9543b812838"
+        },
+        {
+          "path": "web/long-wind/assets/character-BKROnCNO.js",
+          "bytes": 56431,
+          "sha256": "09aef6ddcf4cfc50e77fc1f0938eae7562b34b5c484403fb0c958a8af96d3376"
+        },
+        {
+          "path": "web/long-wind/assets/chunks-CaIffUt3.js",
+          "bytes": 5742,
+          "sha256": "fbae1b5053894a141c3dd6a0edcddab2ac41f5d8d817c477055c95ff5857b1b8"
+        },
+        {
+          "path": "web/long-wind/assets/citizens-DZMLhHoX.js",
+          "bytes": 19116,
+          "sha256": "4203cdf318186c450de2c85731251aa4a7971363de259f6d51eb55e69b29abcd"
+        },
+        {
+          "path": "web/long-wind/assets/cloth-DVF4eK5J.js",
+          "bytes": 10795,
+          "sha256": "d360c268c47119f60a0e0d7e38f974ec0e7894c82890490f1eb78fbd01f2e0c5"
+        },
+        {
+          "path": "web/long-wind/assets/combat-D5YBLlix.js",
+          "bytes": 73,
+          "sha256": "544e2023b34554c600a7e373d32c5de1f53154a755d3d9f7e879bf3132067851"
+        },
+        {
+          "path": "web/long-wind/assets/combat-DTeRUyFn.js",
+          "bytes": 18846,
+          "sha256": "f8bc2d3b217c575ba546d1e80d7eebc5e50866dddfde52f9ebc30294e46a667c"
+        },
+        {
+          "path": "web/long-wind/assets/common-C0PsaFPX.js",
+          "bytes": 252,
+          "sha256": "55543dbc88113f517910b46540f110239993c4304478a976057105a21880efa7"
+        },
+        {
+          "path": "web/long-wind/assets/common-DvV3AYDA.js",
+          "bytes": 3864,
+          "sha256": "3338e1228bf4de74b201573f8d1ef386091ed682176f40a3747f4b53433236d1"
+        },
+        {
+          "path": "web/long-wind/assets/crowd-BXxX72W4.js",
+          "bytes": 6618,
+          "sha256": "e4834fd5768ad5d988359f845f2012167d67953220b733b77d3da4523d1c8360"
+        },
+        {
+          "path": "web/long-wind/assets/crowd-BvNP3hPY.js",
+          "bytes": 65,
+          "sha256": "50cfff0e4a82c94af907e91f2eb2bbb12f390d0f13dd420447e1e30e9ec1d759"
+        },
+        {
+          "path": "web/long-wind/assets/director-D6HBZObr.js",
+          "bytes": 6614,
+          "sha256": "5755cd49c278d6cc8780f4173336d34e7242773d397ab3147b355b2adaec6bb1"
+        },
+        {
+          "path": "web/long-wind/assets/director-DS9BmhTF.js",
+          "bytes": 78,
+          "sha256": "da7c498da89eddeda7791a1ffd662a2db69d3600090dc4a84a89905067c854c0"
+        },
+        {
+          "path": "web/long-wind/assets/enemy-mlo_4pbP.js",
+          "bytes": 12349,
+          "sha256": "9bc2be02ab1040f842908f4c1a3ad8a91ff4f52ac4e8f28cf6115d65652c6b12"
+        },
+        {
+          "path": "web/long-wind/assets/enemy-nhAWx87_.js",
+          "bytes": 127,
+          "sha256": "c6b083660e194c4e1812362868cda8101989140c81138e32a62399f6eda4def0"
+        },
+        {
+          "path": "web/long-wind/assets/engine-BvOcqOcJ.js",
+          "bytes": 67,
+          "sha256": "82ea46537bb6248d305d8f332e4b18fa9246f504d5aa535055e8302f2518c202"
+        },
+        {
+          "path": "web/long-wind/assets/engine-cO7KJYPY.js",
+          "bytes": 4944,
+          "sha256": "b8cb2c52b8eb28faebd69eb2826f43d741dd281fda0e54b618c94342e70275a7"
+        },
+        {
+          "path": "web/long-wind/assets/environment-CYQDH-2m.js",
+          "bytes": 8927,
+          "sha256": "29ea7eff2d4a9ea8f943902255d9c59c7da7af705009249be786faceb532e541"
+        },
+        {
+          "path": "web/long-wind/assets/flora-C4mE0qsX.js",
+          "bytes": 940,
+          "sha256": "d2550763130dc6a76f1e1e0c46fc51dde3927eb384ed40af527405ccd84f65ce"
+        },
+        {
+          "path": "web/long-wind/assets/flowers-ChkGO6aF.js",
+          "bytes": 11993,
+          "sha256": "e57371b242c1cfe5a10f4f0f6ecca3fa20de0fe56887724091de71624a17246f"
+        },
+        {
+          "path": "web/long-wind/assets/flowers-DYIO96_T.js",
+          "bytes": 88,
+          "sha256": "75a60d66c2c7c7f9ec4ca6a6d5d3d03793722896e26a2ec889456f76b33402c9"
+        },
+        {
+          "path": "web/long-wind/assets/foliage-BTHv9jOt.js",
+          "bytes": 12779,
+          "sha256": "e34766d46c35b387a84c881954e873c216a54de7b23de6f78723189ae6f842d7"
+        },
+        {
+          "path": "web/long-wind/assets/foliage-Cix3rG3P.js",
+          "bytes": 553,
+          "sha256": "585526b07c851b7f40744e5655abcfc23d5ca25d02cc79ef32fc20f0c2fe6237"
+        },
+        {
+          "path": "web/long-wind/assets/full-C7zDI-jk.js",
+          "bytes": 18403,
+          "sha256": "98697dcd2950d92806faadb67b6607c1ec63c4dd2ed5e8dbaf4f5dc539f00bb9"
+        },
+        {
+          "path": "web/long-wind/assets/game-CpYwsUNZ.js",
+          "bytes": 14360,
+          "sha256": "173fbebf25580d1d92396d7a7d9bc1c28c8acf1de89211fd3050714f76d88f30"
+        },
+        {
+          "path": "web/long-wind/assets/globals-DiIvKmWr.js",
+          "bytes": 57,
+          "sha256": "95459706b306c4ad4f2936fab690081a0a76ae8225c8f565c6e3793ea144ce5b"
+        },
+        {
+          "path": "web/long-wind/assets/globals-z4CLEczR.js",
+          "bytes": 1690,
+          "sha256": "c4fe8980a5f8f6976fb89ddc7915e461a2f0d09f2165d6c9a97484e29fa85c93"
+        },
+        {
+          "path": "web/long-wind/assets/glsl-BgzraZja.js",
+          "bytes": 113,
+          "sha256": "9a12a6eb8cd5bb0871a2ee470ab67091ab9f3ba99b6b15eb6dafbeec6c4227b3"
+        },
+        {
+          "path": "web/long-wind/assets/grass-DOuEeF1z.js",
+          "bytes": 4262,
+          "sha256": "6bfcbf5fa2f194377cf2d080c27d9f82632e5541cc950f34b9c3364aae5a1155"
+        },
+        {
+          "path": "web/long-wind/assets/grass-glsl-BpWH-a1Y.js",
+          "bytes": 14469,
+          "sha256": "a275f105d45140a728ac9f3693569b3c3eee0bfa453ec5c969eba72359ddcfbd"
+        },
+        {
+          "path": "web/long-wind/assets/grass-glsl-Dsa4KmWJ.js",
+          "bytes": 242,
+          "sha256": "0673bd1d27b8c6de875fc799882119f4f4d2a381bebbd2a9e922c344e6706836"
+        },
+        {
+          "path": "web/long-wind/assets/ground-glsl-DBhEc1uG.js",
+          "bytes": 2382,
+          "sha256": "ea385530fcea964fca6e7ff3cb17f664351901b068c7e9147d14fd22f7ead2cf"
+        },
+        {
+          "path": "web/long-wind/assets/ground-glsl-DOzUJSH9.js",
+          "bytes": 93,
+          "sha256": "f1c9b00bf2433afa31af6b7aa38464c1f15500ffb0e495d3dd3c4077bdc5c6b8"
+        },
+        {
+          "path": "web/long-wind/assets/hud-DioxLCyf.js",
+          "bytes": 17533,
+          "sha256": "4f377c59c0f6ec625efe87cadcfaa66c16840a2ac9b7bd294dd830c5eedd50f5"
+        },
+        {
+          "path": "web/long-wind/assets/humanoidBuild-DGsShZ1w.js",
+          "bytes": 44885,
+          "sha256": "0b92416fc7e00ec36b311a7272f943649e4ba872fec3b61fce2e8eb8812ec75d"
+        },
+        {
+          "path": "web/long-wind/assets/humanoidSdf-Dv04eNFB.js",
+          "bytes": 18378,
+          "sha256": "213ec1421804841ce20cf4ab63144151607b6e278eb75ab8bde1b60144ae9ed0"
+        },
+        {
+          "path": "web/long-wind/assets/humanoidWorker-B7bdzP3P.js",
+          "bytes": 201635,
+          "sha256": "000395891fc1ee6168b76ca52742ef10fd8daf721b5fe8a1c1ec931b9413a19c"
+        },
+        {
+          "path": "web/long-wind/assets/index-CQVOmeNj.js",
+          "bytes": 79562,
+          "sha256": "101c83f991bf6e873d53a1a34ff1b65f0e0d48c71d1489212e6914757b5c858d"
+        },
+        {
+          "path": "web/long-wind/assets/input-Ca3U4Mq_.js",
+          "bytes": 6296,
+          "sha256": "9cf7f441c49c850c608874867202b22fb2546f1d78763e5a4793b67eb487e731"
+        },
+        {
+          "path": "web/long-wind/assets/input-CquXAm6d.js",
+          "bytes": 74,
+          "sha256": "a011996bac2e5344020483e3a6e9c04ac34b5fe9df3592dfd30ee41fb4c3a05c"
+        },
+        {
+          "path": "web/long-wind/assets/instruments-Bq97DEGG.js",
+          "bytes": 6932,
+          "sha256": "299728a9416c85c78735552250935e15402da9561381cfcfafa9e79e115cd410"
+        },
+        {
+          "path": "web/long-wind/assets/instruments-CEFxAF-P.js",
+          "bytes": 196,
+          "sha256": "80c9c778b619de957b2b3ce62dac12474439aa250a5fdbab8ef426be8d5f912d"
+        },
+        {
+          "path": "web/long-wind/assets/interaction-C3yEc6ih.js",
+          "bytes": 5872,
+          "sha256": "83b854442388d7364ac48600f1ffcb6c19d4515903389ecf1b6b6163b21849e5"
+        },
+        {
+          "path": "web/long-wind/assets/ir-BoLzOS-K.js",
+          "bytes": 57,
+          "sha256": "1dc5226eadfb7ed8686491de29c42e73c0dc90c8c8ac862feacfe1d8082c7f0e"
+        },
+        {
+          "path": "web/long-wind/assets/ir-r4DdRDf1.js",
+          "bytes": 718,
+          "sha256": "549be0d2d5cb6eb50c358ae12ca16bf63acf87651453e7194a1082613a4dff0e"
+        },
+        {
+          "path": "web/long-wind/assets/lamps-CXd5IWfg.js",
+          "bytes": 1025,
+          "sha256": "5e1daef1c4b118cd8557d8d486faa036d2b324dbcf14783cff3f87baeac4f954"
+        },
+        {
+          "path": "web/long-wind/assets/layout-9WBKMUr8.js",
+          "bytes": 141,
+          "sha256": "7be2ed261c978ffe271496c787a494679213685173e7cd36fb24aa4357909a68"
+        },
+        {
+          "path": "web/long-wind/assets/layout-Dwvbg8vm.js",
+          "bytes": 2374,
+          "sha256": "f7df2916f9a937263431602d4378b793250cad9101321a71f57324ea6dbef8dc"
+        },
+        {
+          "path": "web/long-wind/assets/levels-CVRJG1Og.js",
+          "bytes": 793,
+          "sha256": "1b3ec609b0af822d486d0a1aea5e9032066b19d370876198ca4bc33291874799"
+        },
+        {
+          "path": "web/long-wind/assets/levels-M6gOBaAd.js",
+          "bytes": 222,
+          "sha256": "64a08ee46edbbf2c9d18f8423b1e872af66df82a5f7bfc193048a11d667e5204"
+        },
+        {
+          "path": "web/long-wind/assets/mountains-BMpPTIvY.js",
+          "bytes": 6394,
+          "sha256": "931d644c76fb6383c6eaa807e11e70733796a211f504de35a37af9d30f044e36"
+        },
+        {
+          "path": "web/long-wind/assets/moves-BXnHq0yV.js",
+          "bytes": 3425,
+          "sha256": "171c762da23c226fffaacb9552b11e50906f2afb6ee14e6dc975e01fad5e6075"
+        },
+        {
+          "path": "web/long-wind/assets/moves-dZu-E3OV.js",
+          "bytes": 135,
+          "sha256": "57ae4bc7b4c4890dfc0578fc7b96cf766e950e1a98fec4720c483ed1b25f24d2"
+        },
+        {
+          "path": "web/long-wind/assets/music-DC2RUwn7.js",
+          "bytes": 9102,
+          "sha256": "103169e04a1120a29f2dcae2bbf68d7a9015eca7881f8104aab7a992a78f0560"
+        },
+        {
+          "path": "web/long-wind/assets/music-_KACG2b1.js",
+          "bytes": 65,
+          "sha256": "227cfd5b239b655969f5dea1e691666bd1c4e4f99f413c1437cde241d337b608"
+        },
+        {
+          "path": "web/long-wind/assets/noise-D9IUCAHK.js",
+          "bytes": 5350,
+          "sha256": "a6574548385c46fefe8335d10305d187558c31a45afe4c411636bec71515f8f1"
+        },
+        {
+          "path": "web/long-wind/assets/particles-BaQAR6rY.js",
+          "bytes": 73,
+          "sha256": "99bafe2e27290ce8f63a6896fd193293e7086be49050ba7bede88a97113ad3f2"
+        },
+        {
+          "path": "web/long-wind/assets/particles-q5y5AQW7.js",
+          "bytes": 10048,
+          "sha256": "145883b4d7ec998061e7dd25d7020bd226fa97070d09204d7c2ae0ac781817c8"
+        },
+        {
+          "path": "web/long-wind/assets/ph/manifest.json",
+          "bytes": 4572,
+          "sha256": "02331173f5ad26d946a77eb7b6306bf3d62e69bd5c2747bc6af89a92a8c8c4ed"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/boulder_01/boulder_01.bin",
+          "bytes": 2938808,
+          "sha256": "7f5b06503d62bd95bfe9c6b8a354a5cc8ff04a4d271a8cf87a3e3125db4232d7"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/boulder_01/boulder_01_1k.gltf",
+          "bytes": 2773,
+          "sha256": "51487934db898b4c24072780a451e34eca5c02e3ada24a62bbc600bbc4019e92"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/boulder_01/textures/boulder_01_arm_1k.jpg",
+          "bytes": 659386,
+          "sha256": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/boulder_01/textures/boulder_01_diff_1k.jpg",
+          "bytes": 987467,
+          "sha256": "c38f0e918f6dc16b8d386ba3cdd89805c78320c119a1ceec85856f82b09a65b8"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/boulder_01/textures/boulder_01_nor_gl_1k.jpg",
+          "bytes": 1183552,
+          "sha256": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_02/namaqualand_boulder_02.bin",
+          "bytes": 2297768,
+          "sha256": "0f6daa7ec9b1a92207c0b09b737ff1eec904aebc1c1eada778afa6e5eacd55c0"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_02/namaqualand_boulder_02_1k.gltf",
+          "bytes": 2818,
+          "sha256": "3c41b5946cd5b208673ec481a3969047665688b2fab1de99b57a7b4eedde099b"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_02/textures/namaqualand_boulder_02_arm_1k.jpg",
+          "bytes": 796910,
+          "sha256": "e67643f5de3e2bfdd07fae1137eff0b9d86745a8c60ccac7e64b62e85ae9cee0"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_02/textures/namaqualand_boulder_02_diff_1k.jpg",
+          "bytes": 1010348,
+          "sha256": "e567620fa04906e023e3d3b49860dd32db39b368d72ecfc10ad005945fd4034d"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_02/textures/namaqualand_boulder_02_nor_gl_1k.jpg",
+          "bytes": 1031460,
+          "sha256": "2407a9915ea0cf42b164d42f548618145da892b948327fff67bef6123790a5d7"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_05/namaqualand_boulder_05.bin",
+          "bytes": 2015628,
+          "sha256": "a60ade71de8612c873f9112159ed5d93dcba58979007a0915bc10d551a9ed03c"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_05/namaqualand_boulder_05_1k.gltf",
+          "bytes": 2872,
+          "sha256": "f8e5fd8fd981e889d621ba4e53170a52c47cd3053b8748ee7025ed1083f36a5f"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_05/textures/namaqualand_boulder_05_arm_1k.jpg",
+          "bytes": 713844,
+          "sha256": "1466c8467188f54c2fb655b05f9e1d0a9a93a366f3cd45878bcf6905487c5f3e"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_05/textures/namaqualand_boulder_05_diff_1k.jpg",
+          "bytes": 867775,
+          "sha256": "58d1fba55e16a56fe2d6e016ac75bcddfbc3bb2273ca8c9127f1de497c54db2a"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/namaqualand_boulder_05/textures/namaqualand_boulder_05_nor_gl_1k.jpg",
+          "bytes": 1099873,
+          "sha256": "027359a8a79febee925cc29af3106cc12bdeed5bc91cb26f1d88f589c77f448d"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_07/rock_07.bin",
+          "bytes": 468936,
+          "sha256": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_07/rock_07_1k.gltf",
+          "bytes": 2979,
+          "sha256": "efcc2dcaa133ff8ad5c865dc2135772e8f5dbc83fa38db2ee2cf25382436b6e6"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_07/textures/rock_07_arm_1k.jpg",
+          "bytes": 309735,
+          "sha256": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_07/textures/rock_07_diff_1k.jpg",
+          "bytes": 635452,
+          "sha256": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_07/textures/rock_07_nor_gl_1k.jpg",
+          "bytes": 766986,
+          "sha256": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_09/rock_09.bin",
+          "bytes": 286592,
+          "sha256": "780c37d6fc11ca3a01c3763535ef883908b6007271a46bd446d2289ded820751"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_09/rock_09_1k.gltf",
+          "bytes": 2745,
+          "sha256": "636e57eb0090889627da18edaec202ff9f65f83101b94f91b7da4d21dc080ab9"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_09/textures/rock_09_arm_1k.jpg",
+          "bytes": 322950,
+          "sha256": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_09/textures/rock_09_diff_1k.jpg",
+          "bytes": 595103,
+          "sha256": "afb7ae5ae82238d304aba589391ac6bc87f7cf1dbfe50980c21f762cfdd87efd"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_09/textures/rock_09_nor_gl_1k.jpg",
+          "bytes": 757031,
+          "sha256": "2195b5c7da3a23af2a5f93dbb20f38bc069028509b106397bc8d2aee0bc55729"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_face_01/rock_face_01.bin",
+          "bytes": 476436,
+          "sha256": "873eac0319333e92bc96ddeedf8ebf69dc3c68ff1dfe32d8c14ddc165cdb20ac"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_face_01/rock_face_01_1k.gltf",
+          "bytes": 2793,
+          "sha256": "96c332c01d173a2431115f3bac29be101fba341e5500e2a08e384f4edd17299e"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_face_01/textures/rock_face_01_arm_1k.jpg",
+          "bytes": 693610,
+          "sha256": "59128c79d207a50a69a38002986135ade3b19642d26158cec141eca41578c9ca"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_face_01/textures/rock_face_01_diff_1k.jpg",
+          "bytes": 853749,
+          "sha256": "41bd26ed2db1332b1ebb4b1326fd8af4d21f0f0eb57b8ea385033115c722cfdb"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_face_01/textures/rock_face_01_nor_gl_1k.jpg",
+          "bytes": 1023400,
+          "sha256": "9a9d85b9a01f4e24fc9ceec8baf96c019f552bca69591ff544c7a725e28b1d97"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_01/rock_moss_set_01.bin",
+          "bytes": 1466380,
+          "sha256": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+          "bytes": 9987,
+          "sha256": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_01/textures/rock_moss_set_01_diff_1k.jpg",
+          "bytes": 168099,
+          "sha256": "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_01/textures/rock_moss_set_01_nor_gl_1k.jpg",
+          "bytes": 209975,
+          "sha256": "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_01/textures/rock_moss_set_01_rough_1k.jpg",
+          "bytes": 82624,
+          "sha256": "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_02/rock_moss_set_02.bin",
+          "bytes": 1316572,
+          "sha256": "2df9d8eaaca4207529b0f613d4886d3962d0b9ffc0cdfd2bc4bf35dbcd391cb5"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_02/rock_moss_set_02_1k.gltf",
+          "bytes": 11608,
+          "sha256": "c3b992a7622e94f7d8da97a47277a2a5177a513af0312a127ec908d4056c97db"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_02/textures/rock_moss_set_02_diff_1k.jpg",
+          "bytes": 194307,
+          "sha256": "91dd2cc77d5198b067d77e5bdb3fa8ee7b8950aeff5aec2c1ccaddb76dcca481"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_02/textures/rock_moss_set_02_nor_gl_1k.jpg",
+          "bytes": 273527,
+          "sha256": "dd2503789089fb72ef469efd14364d393e769c0de8781a251475cac7e0b6f51d"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/rock_moss_set_02/textures/rock_moss_set_02_rough_1k.jpg",
+          "bytes": 146226,
+          "sha256": "12252219a98a560940359973e83af831abdcfab0ead3f0a2a7b135a0143105f1"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/stone_01/stone_01.bin",
+          "bytes": 1213536,
+          "sha256": "ad037d15be3619be6aa3ddb144d450aea43b5efb66b670ba756272bf839418e3"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/stone_01/stone_01_1k.gltf",
+          "bytes": 2750,
+          "sha256": "e06d59972ef910acde1cc64f9450ddb9c12dcd052031bc9982a7c46e108f6111"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/stone_01/textures/stone_01_arm_1k.jpg",
+          "bytes": 846334,
+          "sha256": "1cb342823b2883e9885bf7bfe0ed12cd897d2f99a49d3c25b5e2c8f30f38263e"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/stone_01/textures/stone_01_diff_1k.jpg",
+          "bytes": 649135,
+          "sha256": "c3171a6108bf1b3656b4a3576b329065d7acf6e337506a9e1a15511300c8fc88"
+        },
+        {
+          "path": "web/long-wind/assets/ph/models/stone_01/textures/stone_01_nor_gl_1k.jpg",
+          "bytes": 1012665,
+          "sha256": "4d08a934f846913e96152260c824f7d5e642350ede76569ce82d6dc50c45f535"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/brown_leather/arm_1k.jpg",
+          "bytes": 436931,
+          "sha256": "8f40d242830b2c1310470abfaf2df15f52658d01c21d97dd96f0679589677de1"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/brown_leather/diffuse_1k.jpg",
+          "bytes": 503348,
+          "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/brown_leather/nor_gl_1k.jpg",
+          "bytes": 863280,
+          "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/ceramic_roof_01/arm_1k.jpg",
+          "bytes": 170410,
+          "sha256": "76a9fecf7e4f80799b1c6d3d2d4809598364263cd766523c8135658353783120"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/ceramic_roof_01/diffuse_1k.jpg",
+          "bytes": 547031,
+          "sha256": "d16264943b3a052a6b91f4ad7c9c1f37c09f2a9e9c503bdb3477f4705c03ff8c"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/ceramic_roof_01/nor_gl_1k.jpg",
+          "bytes": 675803,
+          "sha256": "e845af7ee8587e1452e5c2ed2780d9aaf827e21a88a59d074db66bf270ef58dd"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/chinese_cedar_bark/arm_1k.jpg",
+          "bytes": 677917,
+          "sha256": "8289a40736cba2a7010ebdc0b2eb86d8f9ca38a01c1d2c9f496616da6feebe13"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/chinese_cedar_bark/diffuse_1k.jpg",
+          "bytes": 735610,
+          "sha256": "53e388eda1394bcb322d5c36f4fceeee23fd6888245a59bbd229d0319f4646cd"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/chinese_cedar_bark/nor_gl_1k.jpg",
+          "bytes": 994079,
+          "sha256": "38cac49c9d03b6eed86464a02ae36e0d42f526b8ff585814de0251a298d27d7b"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/dry_ground_rocks/arm_1k.jpg",
+          "bytes": 268118,
+          "sha256": "84f9311dad3a6d0778c738298121c049be7e62e3ec7f15aa14c8cad7ff56e3f3"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/dry_ground_rocks/diffuse_1k.jpg",
+          "bytes": 826834,
+          "sha256": "491ac5be54859171730c620ad768a615f600b81ce00d83bbeab8a7aed7b199d8"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/dry_ground_rocks/nor_gl_1k.jpg",
+          "bytes": 1263934,
+          "sha256": "0bba49a710d0d1f7497ac7c72db2f0ed622ed07397539ce2d5ba756bf5fb3051"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/forest_leaves_02/arm_1k.jpg",
+          "bytes": 313980,
+          "sha256": "af70dcaa5f6c8770504132b5a3c25e9b9b5b431148c8796226492c8fff2bd6eb"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/forest_leaves_02/diffuse_1k.jpg",
+          "bytes": 437891,
+          "sha256": "2bac85cdc76927fa7dc311037bbbc4dfa2633ea56eb0a24c9cabe163a68c9aa5"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/forest_leaves_02/nor_gl_1k.jpg",
+          "bytes": 577163,
+          "sha256": "cf6a40ab24f44d3e891a92a1c252416ed1192af54ac92a5704bdfbda0805e290"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/grass_path_3/arm_2k.jpg",
+          "bytes": 1359918,
+          "sha256": "86d31ffd120556ecbff0977b1935dbf83ff2d8c78a1bee2b620522c7dc9bc3f5"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/grass_path_3/diffuse_2k.jpg",
+          "bytes": 2567895,
+          "sha256": "5b2cdd95e744e90981c9a2d0e172d72495aeb9a00bfe0cfcfdd53c244c487b26"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/grass_path_3/nor_gl_2k.jpg",
+          "bytes": 2328291,
+          "sha256": "c44519f000e9ad573520c393cffd7965bcd907228c42e2813514444222446a06"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/japanese_stone_wall/arm_1k.jpg",
+          "bytes": 744925,
+          "sha256": "f1a93c85b6eca254c36ff784b96cb9375455cbf45661186c2985a40e364d4fba"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/japanese_stone_wall/diffuse_1k.jpg",
+          "bytes": 1028056,
+          "sha256": "34d8a9ebf646a2f868cecc085b9aa2e1efb697038542455f0ed8a90fe70f78a9"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/japanese_stone_wall/nor_gl_1k.jpg",
+          "bytes": 1098900,
+          "sha256": "585d5078fc40c0d128e23c875bd0d6510e9b91d2a7e163060b4f3c26adb139d5"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/leafy_grass/arm_1k.jpg",
+          "bytes": 1010081,
+          "sha256": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/leafy_grass/diffuse_1k.jpg",
+          "bytes": 1195394,
+          "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/leafy_grass/nor_gl_1k.jpg",
+          "bytes": 1466049,
+          "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/pine_bark/arm_1k.jpg",
+          "bytes": 810100,
+          "sha256": "1ba20ec25c9f43327d6aa0ea809917854cff553ad7f21fb548e853a5b5ec701a"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/pine_bark/diffuse_1k.jpg",
+          "bytes": 837641,
+          "sha256": "89ddfbff0388d30caff902ba600cdf75eb1e651ca71ece6594b5a9b27abb47ab"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/pine_bark/nor_gl_1k.jpg",
+          "bytes": 1178440,
+          "sha256": "666e5f175a010f12577687dd8029125bff99110e6a97958afb295b34266437db"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rock_boulder_dry/arm_1k.jpg",
+          "bytes": 784728,
+          "sha256": "350d01c63afc01cd9bcb9bc47afdd24292198ff1c5fcef1c49281c1b85dc2872"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rock_boulder_dry/diffuse_1k.jpg",
+          "bytes": 859211,
+          "sha256": "20f653a42fb24f42aa40641663070d578678da49af18cc1049dbdd4ed8679f3c"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rock_boulder_dry/nor_gl_1k.jpg",
+          "bytes": 802497,
+          "sha256": "5915fea28a97357c78a04fb31c2516f1f7ed1b3a9cef4ae25aa93e4655e6c595"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rocky_terrain_02/arm_2k.jpg",
+          "bytes": 1960945,
+          "sha256": "8d658c2836ca4b8e436b29cc4b909ac273289f689cd064c459d7e9ae0d554789"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rocky_terrain_02/diffuse_2k.jpg",
+          "bytes": 3232826,
+          "sha256": "9b042fe0618ffbc3650592456d7d8d265ba9a1cb5ce802f5f1d86b7ee79508a1"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rocky_terrain_02/nor_gl_2k.jpg",
+          "bytes": 4149208,
+          "sha256": "556ed903180a9431b253fc1c334c769dc4615c5c0f4ef1cedf20533ae8409ce8"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rough_linen/arm_1k.jpg",
+          "bytes": 1191393,
+          "sha256": "e1ca6b51ed62834063253e08f8f2e23836aa00d72675b960ddd8e608d9f0c7e6"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rough_linen/diffuse_1k.jpg",
+          "bytes": 835801,
+          "sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/rough_linen/nor_gl_1k.jpg",
+          "bytes": 916843,
+          "sha256": "e2402166d1a489f7414814e69e1836ab672aa24e30bec2d41fea356f81687e53"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/sparse_grass/arm_2k.jpg",
+          "bytes": 3835537,
+          "sha256": "f498dcdbfd1c29b6c36232fc56e69d467be7d6d1d180d2a294138d9c725d6b66"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/sparse_grass/diffuse_2k.jpg",
+          "bytes": 3733797,
+          "sha256": "3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/sparse_grass/nor_gl_2k.jpg",
+          "bytes": 5892473,
+          "sha256": "5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/weathered_planks/arm_1k.jpg",
+          "bytes": 528272,
+          "sha256": "f0d81d945dbb267ed8b411af4db55141ae52b87313403667dd06aead9532fbef"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/weathered_planks/diffuse_1k.jpg",
+          "bytes": 599581,
+          "sha256": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349"
+        },
+        {
+          "path": "web/long-wind/assets/ph/textures/weathered_planks/nor_gl_1k.jpg",
+          "bytes": 681552,
+          "sha256": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25"
+        },
+        {
+          "path": "web/long-wind/assets/player-DYqMNtuk.js",
+          "bytes": 17776,
+          "sha256": "1ea9e09902295f1677667bb1e5f9b790a61a32354c0c1daf42c243178717d686"
+        },
+        {
+          "path": "web/long-wind/assets/player-ggBOKVy9.js",
+          "bytes": 135,
+          "sha256": "9f4b5fed471de3edeb36f246fcd1e1d17bc2613de8876d4e280b47eb168c2960"
+        },
+        {
+          "path": "web/long-wind/assets/plumes-B_qeAKAA.js",
+          "bytes": 14800,
+          "sha256": "4ad468b4a59b0a25736281773e8e8548fa99777694cd971e18d88f2e7cc9de9d"
+        },
+        {
+          "path": "web/long-wind/assets/preload-helper-uBIymjUX.js",
+          "bytes": 1233,
+          "sha256": "e1a22f3f73566f21ff932e058d32243e4a118f3491b91e96893aa5ab7eb49a00"
+        },
+        {
+          "path": "web/long-wind/assets/props-DFA77TCo.js",
+          "bytes": 6699,
+          "sha256": "9413b7cf3927cf993248fa8d3c85e61cc0ce4370b28d1c79826931cafe63b402"
+        },
+        {
+          "path": "web/long-wind/assets/props-carve-B1KtJi3-.js",
+          "bytes": 6196,
+          "sha256": "ace886cf784f50016182ed2bfd549ad252340e118ac38fe0ef7a0a06e0a31d36"
+        },
+        {
+          "path": "web/long-wind/assets/props-carve-DqrEJl7T.js",
+          "bytes": 90,
+          "sha256": "c8344aaf0f11a44f2dffe51ef99f222d6ed458e8ee754834a586c675f4eb48e1"
+        },
+        {
+          "path": "web/long-wind/assets/props-geo-Jp-_v1mU.js",
+          "bytes": 192,
+          "sha256": "7e161d080e59ef64cf51af50cf2a5373576e516fd3e154016503e90e452e5928"
+        },
+        {
+          "path": "web/long-wind/assets/props-geo-QHHlm8ZL.js",
+          "bytes": 2040,
+          "sha256": "4acf0b0ea2185b639e2a163e7f5d131d10d6db0759aa586dff0910121eaf4a7d"
+        },
+        {
+          "path": "web/long-wind/assets/props-pavilion-B6DJ-s1q.js",
+          "bytes": 133,
+          "sha256": "34e2cdfb240226378ec3e59546c52ffc6c9dc751da2546ef2fe273d15923f99e"
+        },
+        {
+          "path": "web/long-wind/assets/props-pavilion-CkMIxxlv.js",
+          "bytes": 9685,
+          "sha256": "d61287b5321e0896872e36cbf43def8c883a3beae4a11d0b8a544b1446bfddf0"
+        },
+        {
+          "path": "web/long-wind/assets/props-stone-B751DMMw.js",
+          "bytes": 251,
+          "sha256": "6b866d5c342d09c4e8ed13814853fd7a25e5d867578e2fbd110144e451c8e13c"
+        },
+        {
+          "path": "web/long-wind/assets/props-stone-DlfYqfhA.js",
+          "bytes": 5795,
+          "sha256": "12f757b6554ff7a8d05e30d43ccfbc2b79acdd5e9c50058353a5e8803669632c"
+        },
+        {
+          "path": "web/long-wind/assets/quality-Bg6-nhsU.js",
+          "bytes": 68,
+          "sha256": "9bf9860fb133deb26bbc37c73182c66245f143f7f1fb69f6fb0112f159b82cdf"
+        },
+        {
+          "path": "web/long-wind/assets/quality-CtuRFTEn.js",
+          "bytes": 924,
+          "sha256": "e98cc75dda1fabdf6cefd3cc683ce930c5338761d9d4f033e74d98288db63e4d"
+        },
+        {
+          "path": "web/long-wind/assets/rain-Hkp6loS8.js",
+          "bytes": 9760,
+          "sha256": "ca3a426c6d2fe40a2bf24805d43b3ed9b6b1a78bc2fe563d39bfb7c26daf2f62"
+        },
+        {
+          "path": "web/long-wind/assets/rocks-lod-0xRwksoJ.js",
+          "bytes": 2865,
+          "sha256": "10627d24f9e4874ee9d390fe39f7bfa2661f5ec78dc52b5f4a6932097ea44d4a"
+        },
+        {
+          "path": "web/long-wind/assets/rocks-lod-7sojN1c3.js",
+          "bytes": 86,
+          "sha256": "34e446c04b733d8c7e92239ae1eb6c38eb23a07b387fb442c2660a486c3d4248"
+        },
+        {
+          "path": "web/long-wind/assets/rocks-plan-BYtz8ulJ.js",
+          "bytes": 117,
+          "sha256": "037dc614bbcf9c32ec3411be68f3466e0841247ce5507991e82b69756eb713a4"
+        },
+        {
+          "path": "web/long-wind/assets/rocks-plan-MIF7kk5K.js",
+          "bytes": 3065,
+          "sha256": "87451884a90214ec6ad98567fe414300ec5dd93437ef52d7a47751012618cd6b"
+        },
+        {
+          "path": "web/long-wind/assets/rocks-siRW_Iet.js",
+          "bytes": 7304,
+          "sha256": "3adc0f9cf2c30e6da0d98198ba51366a8a985bd34ff3890b1fdb847ed3291563"
+        },
+        {
+          "path": "web/long-wind/assets/runtime-CHBQBaX3.js",
+          "bytes": 2652,
+          "sha256": "9b3165eaf4e9ee72d9c073a4382025d25054bc8d88e1079b3cbcb1f5bd437e2b"
+        },
+        {
+          "path": "web/long-wind/assets/screens-BYohGvoG.js",
+          "bytes": 319,
+          "sha256": "53692aebbe71f587651d8810e5d00874d9f7aad0ac0d01c0ae8a761e03f30529"
+        },
+        {
+          "path": "web/long-wind/assets/screens-CK7ADvq5.js",
+          "bytes": 5629,
+          "sha256": "7db4e167f3c4774dcf9ce274b631e7200bcce55022191cae4d21c4ea3d71cfb4"
+        },
+        {
+          "path": "web/long-wind/assets/sfx-CL7acFgX.js",
+          "bytes": 477,
+          "sha256": "5861e4abfd3c6e5f3a0e3ba54acacd2df86540f3d9ef1d74a34c5646234fada2"
+        },
+        {
+          "path": "web/long-wind/assets/sfx-Cua5ZjpX.js",
+          "bytes": 13016,
+          "sha256": "aeb7e2ea46136aad5262990e8c26218c57cb5bb0975b8f0be7edb8ca63e3cb15"
+        },
+        {
+          "path": "web/long-wind/assets/sfx2-1oBeXLyf.js",
+          "bytes": 174,
+          "sha256": "cd2f74f42b2cabb4acf346c6e523b7d3fc50430e4dc3c3e3854939aa0eac8e66"
+        },
+        {
+          "path": "web/long-wind/assets/sfx2-B-9P0G3U.js",
+          "bytes": 8273,
+          "sha256": "8f4577a77705fcb2d2f75d0e014d434232d36b21497b195f6da23c3d8bde6ddc"
+        },
+        {
+          "path": "web/long-wind/assets/shadows-6AT3Za8l.js",
+          "bytes": 69,
+          "sha256": "dcab46d15ba04b8d8d3af447b69357fdc0b752e349435876fe8ecdb260252f65"
+        },
+        {
+          "path": "web/long-wind/assets/shadows-Bt_--AlQ.js",
+          "bytes": 2901,
+          "sha256": "679d8087633ef6f74bb1f00441c7dc5f730e74aac2091e64a751e07527c9f404"
+        },
+        {
+          "path": "web/long-wind/assets/sky-1QzjWDBu.js",
+          "bytes": 13816,
+          "sha256": "fa955574a5dda68e8136fca057dbe0fbc347e77489dc183d45d4a105e00979c6"
+        },
+        {
+          "path": "web/long-wind/assets/sky-CKEDQkgL.js",
+          "bytes": 77,
+          "sha256": "b557f4e9a1a894fc2d7b959e48c8efd88673ecfbf96f573190571738f156531c"
+        },
+        {
+          "path": "web/long-wind/assets/soft-CM7KbITT.js",
+          "bytes": 63,
+          "sha256": "067d2ef1fc8ef43ee67ae13d813711f5f397c13e7c00b428330b6658f052ec9b"
+        },
+        {
+          "path": "web/long-wind/assets/soft-XYc89c82.js",
+          "bytes": 6617,
+          "sha256": "4a24ded0bc6a063ee53f83c7c3d486971233e8e5624d150137d36cf915d549d0"
+        },
+        {
+          "path": "web/long-wind/assets/steppe-C4GAywmo.js",
+          "bytes": 62,
+          "sha256": "cea3072cad8dc1d92ae2d96a35c66c97cf4d3a99d9760ce07fc673ae796b30f2"
+        },
+        {
+          "path": "web/long-wind/assets/steppe-D8ygY-uB.js",
+          "bytes": 656,
+          "sha256": "fc89912ad0d824102042e8f5999b2b6011ea03f94cbca6b8e1edba3d13b9cb77"
+        },
+        {
+          "path": "web/long-wind/assets/storm-1OPtoyZI.js",
+          "bytes": 69,
+          "sha256": "563ae068c0338211826d3d9def3a527900420481df7ca8e53ba9cf120fe1b059"
+        },
+        {
+          "path": "web/long-wind/assets/storm-D1jLaE1c.js",
+          "bytes": 890,
+          "sha256": "a4d51f383c9b1b54dbfb142de9c4872b56c51f22ee7f985a499fc4fa4ef821ab"
+        },
+        {
+          "path": "web/long-wind/assets/style-DOFPLf1u.js",
+          "bytes": 34858,
+          "sha256": "4ceeb23140b621cbf1bc52f8c958de6fa7c8f6814dcff9312fc7dc9bf8c955ea"
+        },
+        {
+          "path": "web/long-wind/assets/style-_b52uVS8.js",
+          "bytes": 61,
+          "sha256": "84c54b302986edb2af351d6bfa4da2f9927a0e81042f554e11864c864a4fe019"
+        },
+        {
+          "path": "web/long-wind/assets/sword-Da-H13TY.js",
+          "bytes": 39107,
+          "sha256": "3324ee107eda1c879dd6f28d629a59bec09789492a0104b92b1d2e8b02c11cf9"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-Dbb3l7Kt.js",
+          "bytes": 4565,
+          "sha256": "b2e1271ea9c96ec5a02d5d3cef4c306281eba942ddc16773613883f7b7712417"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-bake-B6EugB7W.js",
+          "bytes": 145,
+          "sha256": "4efd84ee5f66f5ce289a7ae3d6fd52ccdfec0ed1a44e01f12cbe416423f80913"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-bake-BCjgmAvc.js",
+          "bytes": 6695,
+          "sha256": "eb83445536e77d0e89e7ec85d10f5eb37fae2e0af0e6b77557ee900dfe0ba305"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-field-BoBdMPgY.js",
+          "bytes": 8167,
+          "sha256": "6b19ba6e79c2537ae7acbee7caf42510328761e647a4438b53f7fe91e859d38f"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-field-DcVw61HB.js",
+          "bytes": 416,
+          "sha256": "872cff8562f737bdfc8651651ac2f4cd4e09fd23c7bb510a6afefd82fae8223c"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-material-BugObF_e.js",
+          "bytes": 86,
+          "sha256": "a60be28cbf86bbd0630fd82f80cf354aae1839d8816de8430f90731f21dec459"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-material-CtugPXhc.js",
+          "bytes": 25867,
+          "sha256": "21380bd3e69429e1c2115adb9ae011e41616979ce63d0d089901f152f14b42a7"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-pool-D2TupAyI.js",
+          "bytes": 71,
+          "sha256": "04a04a5bfe861bacbea8aec08e6a7c1bb51da3e63fcdf30405ac23dd232fe2f3"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-pool-Dooyo1Yx.js",
+          "bytes": 932,
+          "sha256": "6e97200024b9e811d573cfaa5fc68858e307c836cb7e274090e777d1e013eb8a"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-shadow-BkXDgz6L.js",
+          "bytes": 82,
+          "sha256": "8fe18d62843cb80fe383a2f9e448ef24976bdfddfc7e96c9040a6f930494dcdb"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-shadow-DcX6nH1f.js",
+          "bytes": 3072,
+          "sha256": "0bbdf38c52fc85731bdec155b1b063e3ca3605a1c80cf60409cd5dac54af2e2d"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-worker-86yfR0Il.js",
+          "bytes": 21439,
+          "sha256": "92a6292611be4303a81680af53f1505af28436c67b9c90f7750e43eae8637148"
+        },
+        {
+          "path": "web/long-wind/assets/terrain-worker-n73pJ9De.js",
+          "bytes": 507,
+          "sha256": "ef338415864c33a8e1f360c2c48ba3f51ce593e4cadc53dc97d88e92086bd1f1"
+        },
+        {
+          "path": "web/long-wind/assets/test-CgTxvUn9.js",
+          "bytes": 11992,
+          "sha256": "5101d39eeb16388c2d5096f927dc87d44ad8a5be385521f4d557cc8621915c4e"
+        },
+        {
+          "path": "web/long-wind/assets/texbake-BmwY9js1.js",
+          "bytes": 5135,
+          "sha256": "672d5635063f77addef45cfa0e3da0b485d5d5ee769858087d0c8798d0c615d6"
+        },
+        {
+          "path": "web/long-wind/assets/texbake-BweDbHZD.js",
+          "bytes": 91,
+          "sha256": "8c701dff2c4925defe4bc424db49e93f1742cb987100eacb8eb1bfb81218e006"
+        },
+        {
+          "path": "web/long-wind/assets/textures-DNLG2dLD.js",
+          "bytes": 2169,
+          "sha256": "9cbef33e4c93f0c28e0ae70d812769600d58dc2f85f1202e0104d05346345845"
+        },
+        {
+          "path": "web/long-wind/assets/textures-L07o0QX9.js",
+          "bytes": 70,
+          "sha256": "b7d7935df3fe000a80ce1c20c78dd1f58bd91ab47d7c9fb0fa95f1de1227eaa5"
+        },
+        {
+          "path": "web/long-wind/assets/three.core-D4rnXGJI.js",
+          "bytes": 274058,
+          "sha256": "ed019b6cab703a90786a394cc29c3cdfa871218ef6d14c23eb094529e8b1746a"
+        },
+        {
+          "path": "web/long-wind/assets/three.module-CQUAn20n.js",
+          "bytes": 352354,
+          "sha256": "abe5dfd8afaea07f7dd5e93d6587e553e23fda71f0d36d6e57a77ff04e74a342"
+        },
+        {
+          "path": "web/long-wind/assets/touch-DM4QRWBU.js",
+          "bytes": 21622,
+          "sha256": "68194433ae9b072ffb742813dbd404e2a03161c730b71d6fd42099fe06c5ee16"
+        },
+        {
+          "path": "web/long-wind/assets/town-CBrSRp1t.js",
+          "bytes": 14510,
+          "sha256": "aa5899c71f1f5625b26171092812d9a3a7c4272f538d9d81655047989dd6624f"
+        },
+        {
+          "path": "web/long-wind/assets/town-DbPZJVkl.js",
+          "bytes": 1967,
+          "sha256": "0ebf71c9d05dddb38eb7cd655c2abcf1750614062c865b87fdc83b632b88aba2"
+        },
+        {
+          "path": "web/long-wind/assets/town-Dehy_7Yn.js",
+          "bytes": 60,
+          "sha256": "3d22a471117cae8ee6d978e5ec031ef55c5e2112d7a0ff5ddaa2b59215150acb"
+        },
+        {
+          "path": "web/long-wind/assets/town-arch-38zM4TrB.js",
+          "bytes": 20203,
+          "sha256": "a3990a6a6682fda4909483c3818626a77b6f79be2e087dd0962cc604138a82b4"
+        },
+        {
+          "path": "web/long-wind/assets/town-arch-DcuSCCIs.js",
+          "bytes": 306,
+          "sha256": "f2016da4610d46e12ab463776a3508e2209fe9c02ce5556a3a2305421bc15741"
+        },
+        {
+          "path": "web/long-wind/assets/town-geo-B2HBJ6DE.js",
+          "bytes": 6016,
+          "sha256": "21a2885758c2c56fe1c697e88c2fd70f69004e05760ed74fd02a54c1850db563"
+        },
+        {
+          "path": "web/long-wind/assets/town-geo-jH1SgLlk.js",
+          "bytes": 76,
+          "sha256": "3045ff37aa23eacd51c4c2b59447600346e8ce8322fb3e1adaea9809f8ddbd19"
+        },
+        {
+          "path": "web/long-wind/assets/town-mat-BU4QJW8y.js",
+          "bytes": 26865,
+          "sha256": "68dc1ac3b7fd47199bb2a5272c9cb8269b59ac532660f8ec76eb43f2ff72ed71"
+        },
+        {
+          "path": "web/long-wind/assets/town-mat-D6s1mP29.js",
+          "bytes": 538,
+          "sha256": "7a73859f1ccf403b61229b2def0c625a960232761179ec0336f4e07bc5b27db3"
+        },
+        {
+          "path": "web/long-wind/assets/trail-CJvAxVHS.js",
+          "bytes": 5848,
+          "sha256": "9c935bdd04f763ff70bb6e408a2beda448da848b575251250cfd8782cc56a638"
+        },
+        {
+          "path": "web/long-wind/assets/trail-VsGBhBI7.js",
+          "bytes": 79,
+          "sha256": "e23980abe1debeb4b04aaa8bc3d2a8795df0f5c995ae12b4d74867c6740d8684"
+        },
+        {
+          "path": "web/long-wind/assets/trees-CRjwaJj9.js",
+          "bytes": 22824,
+          "sha256": "9baf9669f2514b81a5b544a47413f807472df6804f8338b87d742aff655f6eab"
+        },
+        {
+          "path": "web/long-wind/assets/util-C4cbRIVk.js",
+          "bytes": 521,
+          "sha256": "793f0a5511814ab3736b0bc20cc14536fadd95ab23f0cdbd93a4e1cf131bfcc2"
+        },
+        {
+          "path": "web/long-wind/assets/util-D8oO-Cxw.js",
+          "bytes": 2972,
+          "sha256": "6c2bdbef45de5d933560496f7d8c8241b5984f8184cd1c169a9082256ea19221"
+        },
+        {
+          "path": "web/long-wind/assets/vfx-C4YNaECy.js",
+          "bytes": 8396,
+          "sha256": "89badd8fc1766292fe1778a1a9cb0cea24832989a3890f93bdb0311cc9d9659e"
+        },
+        {
+          "path": "web/long-wind/assets/weather-DA2sC1hk.js",
+          "bytes": 69,
+          "sha256": "25d8a3bfa6cca58b9fc1db47ff056c48b3bb146e875fe644b6d9969ef7edcd27"
+        },
+        {
+          "path": "web/long-wind/assets/weather-DtRpSxkZ.js",
+          "bytes": 4599,
+          "sha256": "d8c1c55ab92667b542f6bf9a38af8e68048af26cf9a2e7cd6786865149e79b1e"
+        },
+        {
+          "path": "web/long-wind/assets/wind-C8JE3lbh.js",
+          "bytes": 3313,
+          "sha256": "65b0087661026b9f9721a2dd93e8729e108efab11e066ecc9834e68bb8dea559"
+        },
+        {
+          "path": "web/long-wind/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/long-wind/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/long-wind/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/long-wind/fonts/cormorant-garamond-OFL.txt",
+          "bytes": 4387,
+          "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+        },
+        {
+          "path": "web/long-wind/fonts/cormorant-garamond-italic.woff2",
+          "bytes": 45036,
+          "sha256": "1fa24c3644d8314b2756bccf70291ba83a86a034c69b222c446d1f8b568bb62d"
+        },
+        {
+          "path": "web/long-wind/fonts/cormorant-garamond.woff2",
+          "bytes": 59772,
+          "sha256": "bd7dbd869e2d0e0c3a95f80d10f99e314722db514380e341f80c004bc98a7169"
+        },
+        {
+          "path": "web/long-wind/fonts/fonts.css",
+          "bytes": 859,
+          "sha256": "faf9d4970dc09783536ec90c7b9f6ee2c1b6e78470c4f515b43e79e74331f03c"
+        },
+        {
+          "path": "web/long-wind/fonts/ma-shan-zheng-OFL.txt",
+          "bytes": 4397,
+          "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08"
+        },
+        {
+          "path": "web/long-wind/fonts/ma-shan-zheng.woff2",
+          "bytes": 169456,
+          "sha256": "a626269a3aed3ecec30bc9d0d1b3032a342e6cf844d2c787f57782a8c73f6494"
+        },
+        {
+          "path": "web/long-wind/fonts/noto-serif-sc-OFL.txt",
+          "bytes": 4350,
+          "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6"
+        },
+        {
+          "path": "web/long-wind/fonts/noto-serif-sc.woff2",
+          "bytes": 256524,
+          "sha256": "73d9149e93fdcda584edf537adbe76a395f3b0b6642f36d68d2c5d3d09dc9530"
+        },
+        {
+          "path": "web/long-wind/game-config.json",
+          "bytes": 547,
+          "sha256": "b4808a3ff4bc0e707986083eb3a64e06e52ac991ebc3b45fcb0ac3b8b9a03653"
+        },
+        {
+          "path": "web/long-wind/host/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/long-wind/host/input.js",
+          "bytes": 12348,
+          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
+        },
+        {
+          "path": "web/long-wind/host/standard-gamepad.js",
+          "bytes": 3571,
+          "sha256": "30775bbf4be4322d6549d0bdb7253e64207fe19a4a0a6555d6a1c5c8742fac00"
+        },
+        {
+          "path": "web/long-wind/long-wind-controls.js",
+          "bytes": 5221,
+          "sha256": "b8c2a0d698cfb16b15860ec883c494f9d30af6fd36e31c2334207c3dba9af865"
+        },
+        {
+          "path": "web/long-wind/thumb.png",
+          "bytes": 212383,
+          "sha256": "752600cfe1302830d1c987a4fba6948861571e4017b5fcb6c689c201bc2096d8"
+        },
+        {
+          "path": "web/long-wind/tv.html",
+          "bytes": 4498,
+          "sha256": "3b3f84f7e75c3f83d400bd4cde96bc03410328f209e43c2f8f9c26f0a738675b"
+        }
+      ]
+    },
+    {
       "id": "saltline",
       "zh": "盐线",
       "en": "Saltline",

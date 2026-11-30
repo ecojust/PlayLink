@@ -88,9 +88,9 @@
 
 <!-- game-index:start -->
 
-**56 款游戏**
+**57 款游戏**
 
-[竞速与体育（18）](#controller-racing) · [动作、角色扮演与探索（11）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
+[竞速与体育（18）](#controller-racing) · [动作、角色扮演与探索（12）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -131,7 +131,7 @@
 
 <a id="controller-action"></a>
 
-### 动作、角色扮演与探索（11）
+### 动作、角色扮演与探索（12）
 
 <table>
   <tr>
@@ -148,9 +148,9 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>克劳德坦克</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>盐线</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>死亡山谷</a></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -240,6 +240,8 @@
 
 《荒漠狂飙》需要支持 WebGPU 的显卡和浏览器，电视还需支持 WebGPU 的 Android System WebView。《星空夜骑》为离线单人版，最高分保存在当前设备。
 
+《长风》需要 WebGL 2。GitHub Pages 网页版从作者站点加载角色模型和动作捕捉动画。管理器下载版和电视包使用内置的程序化角色，可离线游玩。
+
 KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式下通过验证，Intel Mac 测试机未能完成初始化。Android TV 0.1.1 已签名，模拟器仅完成部分原生手柄验证。
 
 ### 游戏来源、作者与许可证
@@ -275,6 +277,7 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 账本保卫战 | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | sytaylor / mshumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
 | 梵高突击 | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter 及 Gogh Strike 贡献者 | [MIT](game-library/web/gogh-strike/puretv-licenses/game-LICENSE) |
 | 克劳德坦克 | [Kevin-Liu-01/Claude-of-Tanks](https://github.com/Kevin-Liu-01/Claude-of-Tanks) | Kevin B. Liu | [MIT](game-library/web/claude-of-tanks/puretv-licenses/game-LICENSE) |
+| 长风 | [jbang2004/long-wind](https://github.com/jbang2004/long-wind) | jbang2004 | [代码（MIT）](game-library/web/long-wind/LICENSE) · [Poly Haven 素材（CC0）、字体（OFL）及在线角色与动捕授权](game-library/web/long-wind/CREDITS.md) |
 | 盐线 | [Claude Artifact](https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA) | Felix Rieseberg / Claude Fable 5.2 | [未声明](game-library/web/saltline/NOTICE.md) |
 | 死亡山谷 | [Leonxlnx/valle-morta](https://github.com/Leonxlnx/valle-morta) | Leonxlnx 及 Valle Morta 贡献者 | [MIT](game-library/web/valle-morta/LICENSE.txt) · [音频逐项授权（CC0、CC BY 3.0 或 4.0）](game-library/web/valle-morta/assets/audio/CREDITS.md) |
 | 达拉斯飞行模拟 | [mutaaf/openaero-dfw](https://github.com/mutaaf/openaero-dfw) | Mutaaf Aziz | [MIT](game-library/web/openaero-dfw/puretv-licenses/game-LICENSE) |
