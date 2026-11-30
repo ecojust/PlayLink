@@ -13,6 +13,8 @@ async function openTester(page) {
 async function expectPressed(dialog, label, pressed) {
   const tile = dialog.locator(`.gamepad-button[data-pressed="${pressed}"]`);
   await tile.getByText(label, {exact:true}).waitFor();
+  const model = dialog.locator('section .gamepad-model');
+  await model.getByText(label, {exact:true}).and(model.locator(`[data-pressed="${pressed}"]`)).waitFor();
 }
 
 export async function checkGamepadTest(check, withoutAdb) {
@@ -27,6 +29,7 @@ export async function checkGamepadTest(check, withoutAdb) {
     const dialog = tester(page);
     const hint = dialog.getByText('连接 USB 或蓝牙手柄，再按任意键开始测试。');
     await hint.waitFor();
+    await dialog.locator('.gamepad-test-body > .gamepad-scene').waitFor();
     await page.evaluate(() => {
       window.pads[1] = {
         index:1, id:'USB Dual Stick', connected:true, mapping:'standard',
@@ -45,6 +48,9 @@ export async function checkGamepadTest(check, withoutAdb) {
     });
     await expectPressed(dialog, 'A', true);
     await expectPressed(dialog, 'B', true);
+    await expectPressed(dialog, 'LT', true);
+    assert.equal(await dialog.locator('section [data-control="L3"]').evaluate(el => el.style.getPropertyValue('--stick-x')), '-10%');
+    assert.equal(await dialog.locator('.gamepad-scene:visible').count(), 1);
     await dialog.locator('.gamepad-button dd').filter({hasText:/^75%$/}).waitFor();
     await dialog.locator('.gamepad-axis dd').filter({hasText:/^-0\.50$/}).waitFor();
     await page.evaluate(() => { window.pads[1].buttons[0] = {pressed:false, touched:false, value:0}; });
@@ -54,6 +60,7 @@ export async function checkGamepadTest(check, withoutAdb) {
     await dialog.getByRole('heading', {name:/USB Dual Stick/}).waitFor({state:'detached'});
     assert.equal(await dialog.locator('.gamepad-button').count(), 0);
     await hint.waitFor();
+    await dialog.locator('.gamepad-test-body > .gamepad-scene').waitFor();
 
     await page.keyboard.press('Escape');
     await dialog.waitFor({state:'hidden'});
@@ -85,12 +92,14 @@ export async function checkGamepadTest(check, withoutAdb) {
     await page.waitForFunction(() => window.__gameCommands.some(call => call.command === 'game_controller_state'));
     const emit = (session, revision, pressed) => page.evaluate(({session,revision,pressed}) => {
       window.__emitMcp('game-controller-state', {session, revision, connections:1, players:[
-        {id:1, controllerId:'living-room', connected:true, buttons:{A:pressed, B:false}},
+        {id:1, controllerId:'living-room', connected:true, buttons:{A:pressed, B:false, UP:pressed, START:pressed}},
       ]});
     }, {session,revision,pressed});
     await emit('1', 1, true);
     await dialog.getByRole('heading', {name:/living-room/}).waitFor();
     await expectPressed(dialog, 'A', true);
+    await dialog.locator('section [data-control="↑"][data-pressed="true"]').waitFor();
+    await dialog.locator('section [data-control="Start"][data-pressed="true"]').waitFor();
     await emit('1', 2, false);
     await expectPressed(dialog, 'A', false);
     await dialog.locator('[data-close-gamepad]').click();

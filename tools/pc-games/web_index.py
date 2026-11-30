@@ -30,16 +30,7 @@ a{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1
 border-radius:.6rem;overflow:hidden;background:#202e38;padding-bottom:.65rem}
 a:hover,a:focus-visible{outline:3px solid #7ddcc5}img{width:100%;aspect-ratio:16/9;object-fit:cover}
 strong,span{padding:0 .8rem}strong{margin-top:.5rem}span{color:#c3d0d5;font-size:.85rem}
-.originals{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.25rem;margin-bottom:1.25rem}
-.originals h2{font-size:1rem;margin:0}.originals a{display:inline;color:#7ddcc5;background:transparent;border:0;padding:0;text-decoration:underline}
 </style><h1>pureTV 游戏 <small lang="en">Games</small></h1>
-<nav class="originals" aria-labelledby="originals-title">
-<h2 id="originals-title">原作官网 <small lang="en">Original games</small></h2>
-<a href="https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA">Claude 原作（需登录）<small lang="en"> · Sign-in required</small></a>
-<a lang="en" href="https://opus-2k.genex.technology/">Opus 5.5 NBA 2K</a>
-<a lang="en" href="https://soccar-one.vercel.app/">Soccar</a>
-<a href="https://dylanslife.com/games/emberwake/">长夜薪火 <small lang="en">· Emberwake</small></a>
-</nav>
 <main>""" + "\n".join(links) + "</main></html>\n", encoding="utf-8")
     (output / ".nojekyll").touch()
 

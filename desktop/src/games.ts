@@ -291,9 +291,7 @@ export class Games {
     const current = catalog?.games.find(entry => entry.id === game.id);
     if (!catalog || !current || !hasWebPackage(current) || packageRevision(catalog, current) !== revision || current.downloaded) return;
     current.downloaded = true;
-    const cover = document.querySelector<HTMLButtonElement>(`[data-play-game="${CSS.escape(game.id)}"]`);
-    cover?.querySelector('.web-game-image')?.insertAdjacentHTML('beforeend', this.downloadedBadge(current.id));
-    cover?.setAttribute('aria-describedby', 'downloaded-' + game.id);
+    if (this.source === 'online') this.changed();
   }
 
   render(mcpConfig:string):string {
@@ -336,27 +334,20 @@ export class Games {
     if (!this.catalog && !this.loading && !this.catalogError) void this.refresh();
     const reload = `<button type="button" data-refresh-games${this.loading ? ' disabled' : ''}>${this.icon('refresh')}${this.loading ? t('正在读取游戏列表…') : this.catalogError ? t('重试') : t('刷新列表')}</button>`;
     const error = this.catalogError ? `<p role="alert">${escape(message(this.catalogError))}</p>` : '';
-    const originals = `<nav class="original-game-sites" aria-label="${t('原作网站')}">
-      <strong>${t('原作网站')}</strong>
-      <button type="button" class="text-button link-button" data-act="claudeArtifact">${t('原版 Claude 作品（需登录）')}</button>
-      <button type="button" class="text-button link-button" data-act="opus2k">Opus 5.5 NBA 2K</button>
-      <button type="button" class="text-button link-button" data-act="soccar">Soccar</button>
-    </nav>`;
-    if (!this.catalog) return {tools:reload, content:error + originals};
+    if (!this.catalog) return {tools:reload, content:error};
     const {games, groups} = this.catalog;
     const options = groups.map(group => `<option value="${escape(group.id)}"${group.id === this.group ? ' selected' : ''}>${escape(locale() === 'en' ? group.en : t(group.zh))}</option>`).join('');
-    const listed = games.filter(game => !this.group || game.category === this.group);
-    const card = (game:Game) => {
+    const listed = games.filter(game => !this.group || game.category === this.group).map((game):GameCard => {
       const imagePath = encodeURIComponent(game.id) + (game.kind === 'hosted' ? '/thumb.webp' : '/thumb.png');
       const playable = hasWebPackage(game);
       const coverBase = desktop && game.releaseBase ? game.releaseBase + 'web/' : libraryWeb;
-      return this.gameCard({id:game.id, title:gameName(game), author:game.author, cover:coverBase + imagePath, source:'online',
+      return {id:game.id, title:gameName(game), author:game.author, cover:coverBase + imagePath, source:'online',
         playable, deployable:true, downloaded:desktop && playable && game.downloaded,
-        details:playable ? '' : t('暂无可下载的游戏包')});
-    };
+        details:playable ? '' : t('暂无可下载的游戏包')};
+    }).sort((a, b) => Number(!!b.downloaded) - Number(!!a.downloaded));
     const tools = `<label>${t('游戏分类')} <select name="gameGroup"><option value="">${t('全部游戏')}</option>${options}</select></label>
       <span class="game-library-count">${t('游戏数量')} · ${listed.length}</span>${reload}`;
-    const content = `${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(card).join('')}</div>${originals}`;
+    const content = `${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(game => this.gameCard(game)).join('')}</div>`;
     return {tools, content};
   }
 

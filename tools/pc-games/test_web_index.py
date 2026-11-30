@@ -1,6 +1,7 @@
 """Check the game titles and links published on GitHub Pages."""
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -24,11 +25,9 @@ class WebIndexTests(unittest.TestCase):
 
         self.assertEqual(html.count("Solder &amp; Rain"), 1)
         self.assertIn('<strong>竞速</strong><span lang="en">Race</span>', html)
-        self.assertIn('href="games/rain/tv.html"', html)
-        self.assertIn('href="games/emberwake/tv.html"', html)
-        self.assertIn('href="https://dylanslife.com/games/emberwake/"', html)
-        self.assertNotIn('adapter.user.js', html)
-        self.assertIn('href="https://soccar-one.vercel.app/"', html)
+        self.assertEqual(re.findall(r'href="([^"]+)"', html), [
+            f'games/{game["id"]}/tv.html' for game in games
+        ])
 
 
 if __name__ == "__main__":

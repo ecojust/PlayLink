@@ -88,8 +88,6 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 
 Open Emberwake in the game library and choose **Esc → Save** to save your progress. After death, play resumes from your checkpoint. [Play in English](https://ecojust.github.io/pureTV/games/emberwake/tv.html?lang=en) · [Controls (Chinese)](reference/docs/guide/emberwake/README.md)
 
-Play the originals on their creators’ sites. [Original Claude artifact (sign-in required)](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar (car soccer)](https://soccar-one.vercel.app/)
-
 <!-- game-index:start -->
 **56 games**
 
