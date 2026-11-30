@@ -8,7 +8,7 @@
       name="description"
       content="Mechapede. A mechanical arcade survival game, built for your trackpad."
     />
-    <title>Mechapede — Mechanical Arcade</title>
+    <title>Mechapede</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preload" as="image" href="machine-interior.png" />
     <link rel="stylesheet" href="./style.css" />
@@ -24,7 +24,10 @@
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -64,6 +67,9 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -157,11 +163,11 @@ globalThis.PureTVChinese.install({
     "Keep the machine from breaking you.": "别让机器把你碾碎。",
     "MAINTENANCE GANTRY": "检修龙门架",
     "MECHA": "机甲",
-    "MECHAPEDE": "机甲蜈蚣",
+    "MECHAPEDE": "MECHAPEDE",
     "MOUNTED GEAR": "固定齿轮",
-    "Mechapede game. Move pointer or use arrow keys. Hold Space to fire. Enter to start. P to pause.": "机甲蜈蚣。移动指针或按方向键移动，按住空格射击，回车开始，P 暂停。",
-    "Mechapede home": "机甲蜈蚣首页",
-    "Mechapede — Mechanical Arcade": "机甲蜈蚣 · 机械街机",
+    "Mechapede game. Move pointer or use arrow keys. Hold Space to fire. Enter to start. P to pause.": "MECHAPEDE。移动指针或按方向键移动，按住空格射击，回车开始，P 暂停。",
+    "Mechapede home": "MECHAPEDE首页",
+    "Mechapede — Mechanical Arcade": "MECHAPEDE · 机械街机",
     "Move": "移动",
     "Mute sound": "静音",
     "Mute sound (M)": "静音（M）",

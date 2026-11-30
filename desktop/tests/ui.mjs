@@ -103,6 +103,14 @@ try {
     gameLibrary.games.find(game => game.id === 'tetris'),
     {...gameLibrary.games.find(game => game.id === 'tetris'), id:'saber-magic-tower'}
   ]}});
+  const originalRally = gameLibrary.games.find(game => game.id === 'backroad-rally');
+  await check('browser restores original game titles and credits from a stale mirror', async p => {
+    await nav(p, 'games');
+    const cover = p.locator('[data-play-game="backroad-rally"]');
+    await cover.waitFor();
+    assert.equal(await cover.getAttribute('aria-label'), originalRally.zh);
+    assert.equal(await p.locator('.web-game-author').innerText(), '原作者 · ' + originalRally.author);
+  }, null, {gameCatalog:{...gameLibrary, games:[{...originalRally, zh:'Stale title', author:undefined}]}});
   await check('browser opens the TV apps repository from the install page', async p => {
     await p.evaluate(() => {
       window.open = url => { window.openedCatalog = url; return null; };
@@ -226,7 +234,7 @@ try {
     }, withoutAdb(), {holdMcpInfo:failed, failMcpInfo:failed});
   }
   const snakeFolder = new URL('../docs/examples/snake/', import.meta.url);
-  const localSnake = {id:'tetris', directory:'/games/Snake', ...JSON.parse(await readFile(new URL('game.json', snakeFolder), 'utf8')),
+  const localSnake = {id:'tetris', author:'A & B <Studio>', directory:'/games/Snake', ...JSON.parse(await readFile(new URL('game.json', snakeFolder), 'utf8')),
     coverUrl:'data:image/png;base64,' + (await readFile(new URL('cover.png', snakeFolder))).toString('base64'), metadataError:null};
   async function localGamesTab(p) {
     await nav(p, 'games');
@@ -246,6 +254,7 @@ try {
     await image.evaluate(el => el.decode());
     assert.equal(await image.getAttribute('src'), localSnake.coverUrl);
     assert.equal(await p.locator('.web-game-card .web-game-cover strong').innerText(), localSnake.title);
+    assert.equal(await p.locator('.web-game-author').innerText(), '原作者 · ' + localSnake.author);
     assert.equal(await p.locator('[data-deploy-local="tetris"]').isEnabled(), true);
     await p.getByRole('tab', {name:'线上游戏'}).click();
     await p.locator('[data-deploy-game="tetris"]').waitFor();
@@ -258,8 +267,9 @@ try {
     assert.equal(await card.locator('[data-deploy-local]').isDisabled(), true);
     assert.equal(await card.locator('.web-game-image img').count(), 0);
     assert.match(await card.locator('.web-game-unavailable').innerText(), /重新添加此文件夹/);
+    assert.equal(await card.locator('.web-game-author').innerText(), '未知作者');
     assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
-  }, snapshot(), {localGames:[{...localSnake, cover:null, coverUrl:null, metadataError:'请补充 game.json 和封面，然后重新添加此文件夹。'}]});
+  }, snapshot(), {localGames:[{...localSnake, author:null, cover:null, coverUrl:null, metadataError:'请补充 game.json 和封面，然后重新添加此文件夹。'}]});
   await check('local game deployment asks for an authorized TV before packaging', async p => {
     await localGamesTab(p);
     await p.locator('[data-deploy-local]').click();
@@ -2208,10 +2218,11 @@ try {
     const cards = await p.locator('.web-game-card').evaluateAll(elements => elements.map(card => ({
       play:card.querySelector('[data-play-game]')?.dataset.playGame,
       deploy:card.querySelector('[data-deploy-game]')?.dataset.deployGame,
+      author:card.querySelector('.web-game-author')?.textContent,
       label:card.querySelector('[data-deploy-game]')?.textContent.trim(),
       controls:card.querySelectorAll('a, button, [tabindex="0"]').length
     })));
-    assert.deepEqual(cards, gameLibrary.games.map(({id}) => ({play:id, deploy:id, label:'部署到电视', controls:2})));
+    assert.deepEqual(cards, gameLibrary.games.map(({id,author}) => ({play:id, deploy:id, author:author ? '原作者 · ' + author : '未知作者', label:'部署到电视', controls:2})));
     const first = p.locator('.web-game-card').first();
     await first.locator('img[hidden]').waitFor({state:'attached'}); // The fixture returns no artwork.
     const artwork = await first.locator('.web-game-image').boundingBox();

@@ -250,10 +250,10 @@
     title(game) {
       const frame = game.frame || 0;
       this.panel(19, 27, 218, 76, "#be9756");
-      this.text(this.chinese ? "钻石" : "MAGIC", 129, 38, "#4c2d65", 3, "center");
-      this.text(this.chinese ? "钻石" : "MAGIC", 127, 36, "#f1d684", 3, "center");
-      this.text(this.chinese ? "方块" : "JEWELRY", 129, 68, "#3d2e63", 3, "center");
-      this.text(this.chinese ? "方块" : "JEWELRY", 127, 66, "#ddd8ff", 3, "center");
+      this.text("MAGIC", 129, 38, "#4c2d65", 3, "center");
+      this.text("MAGIC", 127, 36, "#f1d684", 3, "center");
+      this.text("JEWELRY", 129, 68, "#3d2e63", 3, "center");
+      this.text("JEWELRY", 127, 66, "#ddd8ff", 3, "center");
       for (let i = 0; i < 7; i++) this.gem(i + 1, 35 + i * 27, 111 + ((Math.floor(frame / 24) + i) % 2), 20, false);
       this.text((game.selectedPlayers === 2 ? "  " : "> ") + (this.chinese ? "单人游戏" : "1 PLAYER"), 128, 150, game.selectedPlayers === 2 ? "#929bb5" : "#fff1bf", 1, "center");
       this.text((game.selectedPlayers === 2 ? "> " : "  ") + (this.chinese ? "双人游戏" : "2 PLAYERS"), 128, 166, game.selectedPlayers === 2 ? "#fff1bf" : "#929bb5", 1, "center");

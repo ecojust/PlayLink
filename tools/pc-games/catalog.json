@@ -2,7 +2,7 @@
   {
     "id": "neon-rush",
     "zh": "霓虹飞车",
-    "en": "Neon Rush",
+    "en": "Neon Rush TV",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/neon-rush/neon-rush-0.1.6.apk",
     "bytes": 566855,
     "sha256": "3a4cb0b6ca74147a1014a0b7080e1320ce368d1f911661aec8aa80f425b0ff19"
@@ -10,31 +10,31 @@
   {
     "id": "used-car-racing",
     "zh": "极品二手车",
-    "en": "Used Car Racing",
+    "en": "Used Car Racing TV",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/used-car-racing/used-car-racing-0.1.9.apk",
     "bytes": 1875433,
     "sha256": "b3d324cce734c3e17430b53c7899fcbc54bcedcb6c633da5417e8711a8189ba2"
   },
   {
     "id": "backroad-rally",
-    "zh": "Backroad Rally",
-    "en": "Backroad Rally",
+    "zh": "backroad rally",
+    "en": "backroad rally",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/backroad-rally/backroad-rally-0.1.9.apk",
     "bytes": 105176121,
     "sha256": "bf7f9dfeef3c8b2629d9a75e34d4be1d15938fa9c58d713e141e42ae01a91aff"
   },
   {
     "id": "ponpoko-kart",
-    "zh": "Ponpoko Kart",
-    "en": "Ponpoko Kart",
+    "zh": "ぽんぽこカート",
+    "en": "ぽんぽこカート",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/ponpoko-kart/ponpoko-kart-0.1.8.apk",
     "bytes": 8947323,
     "sha256": "d5d30d6701bd33bd0f3d685161492d3101b8f2be90b40d43117c148ac8ac965d"
   },
   {
     "id": "night-racer",
-    "zh": "Night Racer",
-    "en": "Night Racer",
+    "zh": "夜行赛车 Night Racer",
+    "en": "夜行赛车 Night Racer",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/night-racer/night-racer-0.1.3.apk",
     "bytes": 22588166,
     "sha256": "680317e1876618e12160f2eea7c90d96072e36d6fa6b1652af11ef1e1ebf17d3"
@@ -90,14 +90,14 @@
   {
     "id": "qq-speed",
     "zh": "QQ 飞车",
-    "en": "QQ Speed",
+    "en": "QQ 飞车",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/qq-speed/qq-speed-0.1.3.apk",
     "bytes": 631881,
     "sha256": "a7a7b2aa8449c69e91a78fb6f2d9f8e9bb77510d9ccbb1b7f52d9840b514da1c"
   },
   {
     "id": "turbo-kart-rally",
-    "zh": "涡轮卡丁拉力赛",
+    "zh": "Turbo Kart Rally",
     "en": "Turbo Kart Rally",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/turbo-kart-rally/turbo-kart-rally-0.1.3.apk",
     "bytes": 713922,
@@ -105,7 +105,7 @@
   },
   {
     "id": "dolmus",
-    "zh": "多尔穆什 · 伊斯坦布尔小巴",
+    "zh": "Dolmuş",
     "en": "Dolmuş",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/dolmus/dolmus-0.1.1.apk",
     "bytes": 1396483,
@@ -113,23 +113,23 @@
   },
   {
     "id": "alien-shooter",
-    "zh": "孤胆枪手",
-    "en": "Alien Shooter",
+    "zh": "孤胆枪手 TV",
+    "en": "Alien Shooter TV",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/alien-shooter/alien-shooter-0.1.7.apk",
     "bytes": 1874091,
     "sha256": "48c40117289e96035d07b894fcc0404b4e54df1eb3630ff67c6ece828e073e58"
   },
   {
     "id": "cf-transport-ship",
-    "zh": "运输船 CF",
-    "en": "CF Transport Ship",
+    "zh": "运输船 · 穿越火线 3D",
+    "en": "运输船 · 穿越火线 3D",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk",
     "bytes": 668745,
     "sha256": "4ba2be529c899b6aed4e1303ce7d1fd48007c48075db540b8de5d09986ce7b65"
   },
   {
     "id": "clawd-pop",
-    "zh": "爆裂实验室",
+    "zh": "Clawd Pop 3D",
     "en": "Clawd Pop 3D",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/clawd-pop/clawd-pop-0.1.3.apk",
     "bytes": 1176772,
@@ -137,7 +137,7 @@
   },
   {
     "id": "operation-ironhold",
-    "zh": "铁垒行动",
+    "zh": "Operation Ironhold",
     "en": "Operation Ironhold",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/operation-ironhold/operation-ironhold-0.1.3.apk",
     "bytes": 664778,
@@ -145,7 +145,7 @@
   },
   {
     "id": "kindle",
-    "zh": "星球点灯人",
+    "zh": "KINDLE",
     "en": "KINDLE",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/kindle/kindle-0.1.2.apk",
     "bytes": 500924,
@@ -153,15 +153,15 @@
   },
   {
     "id": "nerd-of-duty",
-    "zh": "账本保卫战",
-    "en": "Nerd of Duty",
+    "zh": "NERD OF DUTY",
+    "en": "NERD OF DUTY",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/nerd-of-duty/nerd-of-duty-0.1.1.apk",
     "bytes": 959629,
     "sha256": "8b5b536207896ebf9ff479234cd62c023cd2287b55eb151a0dd429ad2f354567"
   },
   {
     "id": "gogh-strike",
-    "zh": "梵高突击",
+    "zh": "Gogh Strike",
     "en": "Gogh Strike",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/gogh-strike/gogh-strike-0.1.1.apk",
     "bytes": 8439359,
@@ -169,7 +169,7 @@
   },
   {
     "id": "claude-of-tanks",
-    "zh": "克劳德坦克",
+    "zh": "Claude of Tanks",
     "en": "Claude of Tanks",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/claude-of-tanks/claude-of-tanks-0.1.0.apk",
     "bytes": 54253191,
@@ -177,7 +177,7 @@
   },
   {
     "id": "openaero-dfw",
-    "zh": "达拉斯飞行模拟",
+    "zh": "OpenAero DFW",
     "en": "OpenAero DFW",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/openaero-dfw/openaero-dfw-0.1.0.apk",
     "bytes": 3745275,
@@ -185,16 +185,16 @@
   },
   {
     "id": "nova-lancer",
-    "zh": "新星枪骑兵",
-    "en": "Nova Lancer",
+    "zh": "NOVA LANCER",
+    "en": "NOVA LANCER",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/nova-lancer/nova-lancer-0.1.2.apk",
     "bytes": 722060,
     "sha256": "cac532e4810fab77181b5b657d2c312b29cac840bd6780bfb0f10ea249e4acea"
   },
   {
     "id": "super-mario",
-    "zh": "Super Mario",
-    "en": "Super Mario",
+    "zh": "Super Mario Bros.",
+    "en": "Super Mario Bros.",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/super-mario/super-mario-0.5.9.apk",
     "bytes": 153023,
     "sha256": "75db2dbaf4a9ea4a2f8e80967371f6f87b49389d44fdc043f05040430d5b6b35"
@@ -209,23 +209,23 @@
   },
   {
     "id": "tank",
-    "zh": "Tank",
-    "en": "Tank",
+    "zh": "Battle City",
+    "en": "Battle City",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/tank/tank-0.5.8.apk",
     "bytes": 350580,
     "sha256": "54f38e95fc0c626fd0ede4d73feb7a2291d4e4ca4ef656701f1d5fd507e1350f"
   },
   {
     "id": "glup",
-    "zh": "GLUP · 沼泽猫鱼",
-    "en": "GLUP",
+    "zh": "GLUP — Nila y el pez gato",
+    "en": "GLUP — Nila y el pez gato",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/glup/glup-0.1.3.apk",
     "bytes": 836681,
     "sha256": "835efc6a78e8f61cef8c8b01133813cd5ae663b7478c9f61a96f41635109b79b"
   },
   {
     "id": "kaboom-arena",
-    "zh": "爆破竞技场",
+    "zh": "Kaboom Arena",
     "en": "Kaboom Arena",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/kaboom-arena/kaboom-arena-0.1.1.apk",
     "bytes": 886982,
@@ -233,7 +233,7 @@
   },
   {
     "id": "mechapede",
-    "zh": "机甲蜈蚣",
+    "zh": "Mechapede",
     "en": "Mechapede",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/mechapede/mechapede-0.1.1.apk",
     "bytes": 2770257,
@@ -241,7 +241,7 @@
   },
   {
     "id": "marti",
-    "zh": "马尔蒂 · 博斯普鲁斯海鸥",
+    "zh": "Martı · Seagull Run",
     "en": "Martı · Seagull Run",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/marti/marti-0.1.1.apk",
     "bytes": 1538763,
@@ -249,7 +249,7 @@
   },
   {
     "id": "emberbrood",
-    "zh": "Emberbrood · 余烬龙裔",
+    "zh": "Emberbrood",
     "en": "Emberbrood",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/emberbrood/emberbrood-0.1.4.apk",
     "bytes": 459849,
@@ -257,15 +257,15 @@
   },
   {
     "id": "lumenrift",
-    "zh": "光隙守望",
-    "en": "Lumenrift",
+    "zh": "LUMENRIFT",
+    "en": "LUMENRIFT",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/lumenrift/lumenrift-0.1.3.apk",
     "bytes": 779455,
     "sha256": "8683e27bf7f6f48a0596eca8b31f6047ee6273ad642f3e634aacd7688620bb4e"
   },
   {
     "id": "starfall",
-    "zh": "星落舰队",
+    "zh": "Starfall",
     "en": "Starfall",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/starfall/starfall-0.1.0.apk",
     "bytes": 13153803,
@@ -289,7 +289,7 @@
   },
   {
     "id": "alchemists-lattice",
-    "zh": "炼金方阵",
+    "zh": "Alchemist's Lattice",
     "en": "Alchemist's Lattice",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/alchemists-lattice/alchemists-lattice-0.1.4.apk",
     "bytes": 2413641,
@@ -297,7 +297,7 @@
   },
   {
     "id": "story-thief",
-    "zh": "灰斗篷山的故事大盗",
+    "zh": "The Story Thief of Greymantle",
     "en": "The Story Thief of Greymantle",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/story-thief/story-thief-0.1.4.apk",
     "bytes": 545865,
@@ -305,7 +305,7 @@
   },
   {
     "id": "bumble-basket",
-    "zh": "蜜蜂果篮",
+    "zh": "Bumble Basket",
     "en": "Bumble Basket",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/bumble-basket/bumble-basket-0.1.5.apk",
     "bytes": 611401,
@@ -313,7 +313,7 @@
   },
   {
     "id": "starsling",
-    "zh": "星际弹弓",
+    "zh": "STARSLING",
     "en": "STARSLING",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/starsling/starsling-0.1.4.apk",
     "bytes": 509001,
@@ -321,7 +321,7 @@
   },
   {
     "id": "solder-and-rain",
-    "zh": "雨夜维修铺",
+    "zh": "Solder & Rain",
     "en": "Solder & Rain",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/solder-and-rain/solder-and-rain-0.1.3.apk",
     "bytes": 676937,
@@ -329,7 +329,7 @@
   },
   {
     "id": "oathstones",
-    "zh": "誓约宝石",
+    "zh": "Oathstones",
     "en": "Oathstones",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/oathstones/oathstones-0.1.3.apk",
     "bytes": 599113,
@@ -337,7 +337,7 @@
   },
   {
     "id": "neon-arcana",
-    "zh": "霓虹秘仪",
+    "zh": "NEON ARCANA",
     "en": "NEON ARCANA",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/neon-arcana/neon-arcana-0.1.4.apk",
     "bytes": 656457,
@@ -345,7 +345,7 @@
   },
   {
     "id": "atlas-of-ink",
-    "zh": "墨绘地图集",
+    "zh": "Atlas of Ink",
     "en": "Atlas of Ink",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/atlas-of-ink/atlas-of-ink-0.1.4.apk",
     "bytes": 676937,
@@ -353,7 +353,7 @@
   },
   {
     "id": "starbase-spooky",
-    "zh": "幽灵空间站",
+    "zh": "Starbase Spooky",
     "en": "Starbase Spooky",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/starbase-spooky/starbase-spooky-0.1.5.apk",
     "bytes": 11394809,
@@ -369,7 +369,7 @@
   },
   {
     "id": "bloom-hop",
-    "zh": "莲池跃蛙",
+    "zh": "Bloom Hop",
     "en": "Bloom Hop",
     "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/bloom-hop/bloom-hop-0.1.1.apk",
     "bytes": 7658486,

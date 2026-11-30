@@ -46,6 +46,7 @@ def emberwake_originals():
 
 def build(root):
     catalog = {game['id']: game for game in read_json(TOOLS / 'catalog.json')}
+    credits = read_json(TOOLS / 'game-credits.json')
     # These games use their original signed APK for TV deployment.
     prebuilt_apks = set(read_json(TOOLS / 'online-only.json'))
     projects = web_projects(root / 'web')
@@ -65,8 +66,12 @@ def build(root):
         entries.extend(project for project in projects if project['category'] == category)
         for game in entries:
             ident = game['id']
-            entry = {key: game[key] for key in ('id', 'zh', 'en')}
-            entry['category'] = category
+            credit = credits.get(ident)
+            if not credit or not all(isinstance(credit.get(key), str) and credit[key].strip()
+                                     for key in ('title', 'author', 'source')):
+                raise ValueError(f'Missing original game title, author or source: {ident}')
+            entry = {'id': ident, 'zh': credit['title'], 'en': credit.get('titleEn', credit['title']),
+                     'author': credit['author'], 'category': category}
             for key in ('upstream', 'playUrl', 'versionCode'):
                 if key in game:
                     entry[key] = game[key]

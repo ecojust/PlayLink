@@ -1,6 +1,6 @@
 /* Native room integration and local high score for the independent puzzle game. */
 startTvGame({
-  chineseTitle: "俄罗斯方块 TV", title: "TETRIS TV", bridge: "TetrisHost", api: "TetrisTV",
+  chineseTitle: "Tetris", title: "Tetris", bridge: "TetrisHost", api: "TetrisTV",
   actions: {a: ["顺时针旋转", "ROTATE CW"], b: ["逆时针旋转", "ROTATE CCW"]},
   createGame: () => {
     let highScore = 0;

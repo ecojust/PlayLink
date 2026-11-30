@@ -2042,10 +2042,11 @@ select { box-sizing:border-box; height:38px; min-height:38px; line-height:normal
 .web-game-image img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
 .web-game-image img[hidden] { display:none; }
 .web-game-cover strong {
-  display:flex; flex:1; align-items:center; min-height:54px; padding:9px 13px; overflow-wrap:anywhere;
+  display:flex; flex:1; align-items:center; min-height:32px; padding:9px 13px 1px; overflow-wrap:anywhere;
   color:var(--text-strong); font-family:var(--font-display,inherit); font-size:16px; font-weight:650; line-height:1.3;
 }
-.web-game-card.with-deploy strong, .web-game-card.with-deploy .web-game-unavailable { padding-inline-end:53px; }
+.web-game-author { padding:0 13px 8px; overflow-wrap:anywhere; color:var(--muted); font-size:12px; line-height:1.45; }
+.web-game-card.with-deploy strong, .web-game-card.with-deploy .web-game-author, .web-game-card.with-deploy .web-game-unavailable { padding-inline-end:53px; }
 .web-game-downloaded {
   position:absolute; inset-inline-end:8px; bottom:8px; padding:3px 7px; border-radius:5px;
   background:#172128ed; color:white; font-size:11px; font-weight:600; line-height:1.4; pointer-events:none;
@@ -2071,7 +2072,7 @@ button.web-game-deploy:disabled { background:transparent; color:var(--disabled-t
 }
 @media (hover:none), (pointer:coarse) {
   .web-game-card.with-deploy strong { min-height:40px; padding:9px 13px 2px; }
-  .web-game-card.with-deploy .web-game-unavailable { padding-inline-end:13px; }
+  .web-game-card.with-deploy .web-game-author, .web-game-card.with-deploy .web-game-unavailable { padding-inline-end:13px; }
   button.web-game-deploy {
     position:relative; inset:auto; align-self:flex-start; width:auto; margin:0 5px 3px; padding:0 8px; gap:6px;
   }
