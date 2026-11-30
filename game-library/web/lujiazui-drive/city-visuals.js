@@ -8,7 +8,10 @@ const mix = (a, b, t) => a + (b - a) * t;
 
 function glassMaterial(THREE, darkness) {
   const material = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .37, metalness: .22});
-  material.onBeforeCompile = shader => {
+  // The driving engine installs the atmospheric lookup on every standard material.
+  const applyAtmosphere = material.onBeforeCompile.bind(material);
+  material.onBeforeCompile = (shader, renderer) => {
+    applyAtmosphere(shader, renderer);
     shader.uniforms.cityNight = darkness;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec2 cityPanel;')
@@ -171,7 +174,7 @@ export function landmarkFootprints(map) {
   return map.landmarks.flatMap(site=>{
     const data=landmarkBuilders[site.id];if(!data)return [];
     const [,rx,rz,tilt]=data,at=frame(site.x,site.z,tilt);
-    return [{points:bevelRect(rx,rz,Math.min(rx,rz)*.24).map(([x,z])=>{
+    return [{id:site.id,height:site.height,points:bevelRect(rx,rz,Math.min(rx,rz)*.24).map(([x,z])=>{
       const [wx,,wz]=at(x,0,z);return{x:wx,z:wz};
     })}];
   });

@@ -100,27 +100,44 @@ function treeMap(THREE) {
     let seed=541+tree*7919;
     const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
     g.save();g.beginPath();g.rect(tile,0,256,256);g.clip();g.translate(tile,0);
-    const branches=[];
-    function branch(x,y,length,angle,depth) {
-      const nx=x+Math.cos(angle)*length,ny=y+Math.sin(angle)*length;
-      g.strokeStyle=depth>2?'#676351':'#4c5d46';g.lineWidth=depth*.8;g.lineCap='round';
-      g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();
-      if(depth>0) {
-        branch(nx,ny,length*(.63+rand()*.11),angle-.34-rand()*.36,depth-1);
-        branch(nx,ny,length*(.66+rand()*.12),angle+.27+rand()*.42,depth-1);
-      } else branches.push([nx,ny]);
+    const width=[88,72,95,78][tree], height=[55,69,49,62][tree];
+    const cx=128+(rand()-.5)*7, cy=86+(rand()-.5)*7;
+    const clumps=[];
+    // Outer branch tips grow into an ellipse. All foliage stays inside its
+    // atlas tile, including the broadest variety when viewed against the sky.
+    for(let i=0;i<11;i++) {
+      const angle=(i+rand()*.48)*TAU/11;
+      clumps.push([cx+width*Math.cos(angle)*.78,cy+height*Math.sin(angle)*.80,20+rand()*7]);
     }
-    branch(128,249,69,-Math.PI/2,5);
-    branch(128,215,65,-2.24,4);branch(128,215,68,-.94,4);
-    branches.sort((a,b)=>b[1]-a[1]);
-    branches.forEach(([x,y])=>{
-      for(let i=0;i<55;i++) {
-        const a=rand()*TAU,r=rand()**.52*15,dx=Math.cos(a)*r,dy=Math.sin(a)*r;
-        const light=.27+rand()*.32+(1-dy/18)*.12;
-        g.fillStyle='rgb('+[43+light*64,67+light*72,42+light*45].map(Math.round).join(',')+')';
-        g.beginPath();g.ellipse(x+dx,y+dy,2.8+rand()*6.8,2.0+rand()*4.7,a,0,TAU);g.fill();
+    for(let i=0;i<10;i++) {
+      const angle=i*2.4, radius=Math.sqrt(i/10);
+      clumps.push([cx+width*Math.cos(angle)*radius*.57,cy+height*Math.sin(angle)*radius*.61,18+rand()*8]);
+    }
+    const line=(x,y,endX,endY,weight)=>{
+      g.lineWidth=weight;g.beginPath();g.moveTo(x,y);g.lineTo(endX,endY);g.stroke();
+    };
+    g.strokeStyle='#786f5b';g.lineCap='round';
+    line(128,249,cx,160,7);
+    for(const [x,y,r] of clumps) {
+      const elbowX=cx+(x-cx)*.38, elbowY=145+(y-cy)*.22+rand()*10;
+      line(cx,164+rand()*21,elbowX,elbowY,2.5+rand()*1.8);
+      line(elbowX,elbowY,x,y,1.8);
+      line(elbowX,elbowY,x+r*.37,y+r*.36,1.2);
+    }
+    // Paint the rear of the crown first. Small overlapping leaf clusters give
+    // foreground trees a mottled canopy while distant mip levels stay stable.
+    clumps.sort((a,b)=>b[1]-a[1]);
+    for(const [x,y,r] of clumps) {
+      const sunlight=.22+(1-(y-cy+height)/(2*height))*.24+rand()*.15;
+      for(let i=0;i<117;i++) {
+        const a=rand()*TAU, length=Math.sqrt(rand())*r;
+        const dx=Math.cos(a)*length,dy=Math.sin(a)*length*.88;
+        const light=Math.max(.08,sunlight+(rand()-.5)*.39-(dx+dy)*.004);
+        const green=[35+light*83,56+light*89,36+light*57].map(Math.round);
+        g.fillStyle='rgb('+green.join(',')+')';
+        g.beginPath();g.ellipse(x+dx,y+dy,2.3+rand()*3.5,1.6+rand()*3.1,a,0,TAU);g.fill();
       }
-    });
+    }
     g.restore();
   }
   const tex=new THREE.CanvasTexture(atlas);tex.colorSpace=THREE.SRGBColorSpace;
@@ -172,7 +189,10 @@ function roadGrid(roads) {
 function waterMaterial(THREE) {
   const phase={value:0};
   const material=new THREE.MeshStandardMaterial({color:0x437985,roughness:.25,metalness:.38});
-  material.onBeforeCompile=shader=>{
+  // The driving engine installs the atmospheric lookup on every standard material.
+  const applyAtmosphere = material.onBeforeCompile.bind(material);
+  material.onBeforeCompile = (shader, renderer) => {
+    applyAtmosphere(shader, renderer);
     shader.uniforms.riverTime=phase;
     shader.vertexShader=shader.vertexShader
       .replace('#include <common>','#include <common>\nvarying vec2 riverXZ;')
