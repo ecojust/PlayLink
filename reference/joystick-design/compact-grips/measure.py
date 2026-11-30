@@ -18,6 +18,10 @@ dest=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else path.with_n
 dest.parent.mkdir(parents=True,exist_ok=True)
 scene=next(s for s in bpy.data.scenes if s.name.startswith('01'))
 bpy.context.window.scene=scene
+# The file may open on the exploded scene. Refresh original and evaluated
+# world transforms for all parts when switching to the assembled scene.
+for obj in scene.objects:
+    obj.update_tag(refresh={'OBJECT'})
 bpy.context.view_layer.update()
 dg=bpy.context.evaluated_depsgraph_get()
 def group(prefix):
@@ -360,7 +364,9 @@ def cable_outlet():
 run('USB_split_outlet',cable_outlet)
 
 def topology():
-    for o in (top,base,*pads):
+    grips = [o for o in scene.objects if o.name.startswith('Detachable palm grip ')]
+    parts = (top, base, *pads, *grips)
+    for o in parts:
         check=bmesh.new()
         check.from_mesh(o.data)
         assert all(e.is_manifold for e in check.edges),(o.name,'nonmanifold')
@@ -428,7 +434,7 @@ def topology():
 
     assert all(not world_tree(p).overlap(lower) for p in pads)
     assert not world_tree(pads[0]).overlap(world_tree(pads[1]))
-    return {'watertight_single_solids':4,'self_intersections':0,'shell_crossings':0}
+    return {'watertight_single_solids':len(parts),'self_intersections':0,'shell_crossings':0}
 
 run('shell_and_palm_topology',topology)
 def seam():

@@ -5,7 +5,6 @@ import runpy
 import sys
 from tempfile import TemporaryDirectory
 
-import bmesh
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
@@ -29,8 +28,8 @@ base, top = qa['base'], qa['top']
 tree, points, triangles = qa['world_tree'], qa['point_array'], qa['triangles']
 z_at, bounds = qa['z_at'], qa['bounds']
 group = qa['group']
-feet = [qa['scene'].objects['Detachable grip foot ' + side] for side in 'LR']
-table = min(bounds(base)[0][2], *(bounds(f)[0][2] for f in feet))
+grips = [qa['scene'].objects['Detachable palm grip ' + side] for side in 'LR']
+table = min(bounds(base)[0][2], *(bounds(g)[0][2] for g in grips))
 tol = .015
 
 
@@ -92,11 +91,11 @@ def contact_patch(obj):
 
 
 def supports():
-    objects = [base, *feet]
+    objects = [base, *grips]
     patches = [contact_patch(obj) for obj in objects]
     (xmin, ymin), (xmax, ymax) = patches[0]['bounds_xy_mm']
     assert -40 < xmin < xmax < 40 and 24 < ymin < ymax < 53, patches[0]
-    for foot, patch in zip(feet, patches[1:]):
+    for grip, patch in zip(grips, patches[1:]):
         low, high = np.asarray(patch['bounds_xy_mm'])
         center, radius = (low + high)/2, (high - low)/2
         heights = []
@@ -104,10 +103,11 @@ def supports():
             for v in np.linspace(-.98, .98, 25):
                 if u*u + v*v <= .98**2:
                     x, y = center + radius * [u, v]
-                    face = qa['positive_hit'](foot, (x, y, table + .03), (0, 0, 1), 25)
-                    assert face is not None, (foot.name, 'missing sole', x, y)
+                    face = qa['positive_hit'](grip, (x, y, table + .03), (0, 0, 1), 25)
+                    if face is None or z_at(grip, x, y, True) > table + tol:
+                        continue
                     heights.append(face.z - table)
-        assert min(heights) > 1., (foot.name, 'sole thickness', min(heights))
+        assert len(heights) > 60 and min(heights) > 1., (grip.name, 'sole thickness', heights)
         patch['minimum_sampled_sole_thickness_mm'] = min(heights)
         patch['sole_samples'] = len(heights)
     centers = np.array([p['area_centroid_xy_mm'] for p in patches])
@@ -124,9 +124,12 @@ def supports():
     clearance = bounds(lowest)[0][2] - table
     assert clearance > .25, (lowest.name, clearance)
     case = [o for o in group('07 ').objects if o.name.startswith('Case fixing ')]
-    assert len(case) == 4 and all(abs(o.get('Nominal underhead length (mm)', 0) - 16.) < .01 for o in case)
+    assert len(case) == 4
+    case_lengths = [o['Nominal underhead length (mm)'] for o in case]
+    for bolt, length in zip(case, case_lengths):
+        assert length == (12. if bounds(bolt)[1][1] < 0 else 16.), (bolt.name, length)
     head_clearance = min(bounds(o)[0][2] - table for o in case)
-    return {'case_screw_head_clearance_mm': head_clearance, 'table_z_mm': table, 'contacts': patches, 'origin_triangle_weights': bary.tolist(),
+    return {'case_screw_underhead_lengths_mm': case_lengths, 'case_screw_head_clearance_mm': head_clearance, 'table_z_mm': table, 'contacts': patches, 'origin_triangle_weights': bary.tolist(),
             'lowest_other_part': lowest.name, 'lowest_other_part_clearance_mm': clearance}
 
 
@@ -313,78 +316,204 @@ def solder_joints():
             'direct_solder_joints': junctions}
 
 
-def feet_fit():
-    hardware = [o for prefix in ('07 ', '04b', '06 ', '08 ', '09 ')
-                for o in group(prefix).objects if o not in (base, *feet) and o.type in ('MESH', 'CURVE')]
-    studs = []
-    for side, foot in zip((-1, 1), feet):
-        bm = bmesh.new()
-        bm.from_mesh(foot.data)
-        assert all(e.is_manifold for e in bm.edges), (foot.name, 'open or non-manifold edge')
-        assert bm.calc_volume(signed=True) > 0, (foot.name, 'inverted')
-        pending = [next(iter(bm.verts))]
-        visited = set(pending)
-        while pending:
-            for edge in pending.pop().link_edges:
-                for v in edge.verts:
-                    if v not in visited:
-                        pending.append(v)
-                        visited.add(v)
-        assert len(visited) == len(bm.verts), (foot.name, 'disconnected part')
-        bm.free()
-        assert not tree(foot).overlap(tree(base)), (foot.name, 'shell crossing')
-        for x_abs, y in ((65.5, -45.5), (73., -50.5)):
+def lower_shell_print_face():
+    shell = base
+    rx = float(shell['Print rotation X (deg)'])
+    assert abs(rx - np.degrees(np.arctan(.1))) < .05
+    # World to bed after rotating the lower housing about its X axis.
+    angle = np.radians(rx)
+    vertical = np.array([0., np.sin(angle), np.cos(angle)])
+    p = points(shell)
+    facets = p[triangles(shell)]
+    dz = facets @ vertical - (p @ vertical).min()
+    area_vec = np.cross(facets[:, 1]-facets[:, 0], facets[:, 2]-facets[:, 0])/2
+    area = np.linalg.norm(area_vec, axis=1)
+    projected = -(area_vec @ vertical)
+    down = projected > 1e-8
+    plane = down & (dz.max(axis=1) < tol)
+    land = facets[plane].reshape(-1, 3)
+    assert len(land), 'no printable plane'
+    # 45 degrees from vertical: exclude the build plate itself. This is
+    # down-facing projected area, not a claim about the slicer's support use.
+    steep = down & ~plane & (projected > area*np.cos(np.pi/4))
+    on_bed = projected[plane].sum()
+    # Prior master 6406925, same triangle projections in the original
+    # horizontal orientation. Bounds and areas exclude the loose grips.
+    previous = 375.6133
+    assert on_bed > 4*previous, ('insufficient increase in planar print face', on_bed)
+    exact = down & (dz.max(axis=1) < .0001)
+    exact_area = projected[exact].sum()
+    overhang_area = projected[steep].sum()
+    assert exact_area > 4*350.8165, ('insufficient coplanar print face', exact_area)
+    assert overhang_area < 16913.2579, ('downfacing projected area', overhang_area)
+    true_normal = -area_vec[exact].sum(axis=0)
+    true_normal /= np.linalg.norm(true_normal)
+    measured = np.degrees(np.arctan2(true_normal[1], true_normal[2]))
+    assert abs(rx-measured) < .08
+    ribbon = next(o for o in group('04b').objects if 'gray ribbon' in o.name)
+    assert not tree(base).overlap(tree(ribbon)), 'lower housing intersects PS2 ribbon'
+    ribbon_gap = min(tree(base).find_nearest(v)[3] for v in points(ribbon))
+    assert ribbon_gap > .15, ('ribbon clearance above new floor', ribbon_gap)
+    return {'sampled_PS2_ribbon_clearance_mm': ribbon_gap, 'coplanar_tolerance_mm': .0001,
+            'coplanar_area_mm2': exact_area, 'prior_S11_coplanar_area_mm2': 350.8165,
+            'on_bed_tolerance_mm': tol, 'on_bed_projected_area_mm2': on_bed, 'prior_S11_on_bed_mm2': previous,
+            'measured_print_face_tilt_deg': measured,
+            'on_bed_bounds_xy_mm': [land[:, :2].min(axis=0).tolist(), land[:, :2].max(axis=0).tolist()],
+            'nonbed_downfacing_beyond_45deg_projected_mm2': overhang_area,
+            'prior_S11_nonbed_downfacing_beyond_45deg_projected_mm2': 16913.2579,
+            'rotation_x_deg': rx}
+
+
+def clear_vertical_path(grip, compressed, obstacles, travel):
+    # During pure -Z translation the moving edges trace vertical quads.
+    # Intersect these sheets against each stationary surface. A stationary
+    # vertex swept through a moving face interior is the remaining contact
+    # case; ray-cast its inverse (+Z) trajectory against the moving mesh.
+    low = compressed - [0., 0., travel]
+    combined = np.vstack((compressed, low))
+    count = len(compressed)
+    edges = np.array([e.vertices[:] for e in grip.data.edges])
+    edges = edges[np.linalg.norm(compressed[edges[:, 1], :2] - compressed[edges[:, 0], :2], axis=1) > 1e-7]
+    quads = np.column_stack((edges[:, 0], edges[:, 1], edges[:, 1] + count, edges[:, 0] + count))
+    sheets = BVHTree.FromPolygons(combined.tolist(), quads.tolist())
+    moving = BVHTree.FromPolygons(compressed.tolist(), triangles(grip).tolist(), all_triangles=True)
+    a, b = low.min(axis=0), compressed.max(axis=0)
+    relevant = 0
+    for other in obstacles:
+        lo, hi = bounds(other)
+        if (hi < a).any() or (lo > b).any():
+            continue
+        relevant += 1
+        assert not tree(other).overlap(moving), (grip.name, 'compressed joint in seated pose', other.name)
+        assert not tree(other).overlap(sheets), (grip.name, 'blocked vertical path', other.name)
+        obstacle_points = points(other)
+        nearby = obstacle_points[np.all((obstacle_points >= a) & (obstacle_points <= b), axis=1)]
+        for start in nearby:
+            assert moving.ray_cast(start, (0., 0., 1.), travel)[0] is None, (grip.name, 'swept vertex', other.name, start)
+    return relevant
+
+
+def grip_slots():
+    physical = {o for c in qa['scene'].collection.children if not c.name.startswith('Studio')
+                for o in c.objects if o.type in ('MESH', 'CURVE', 'FONT')}
+    slots = ((66., -45.), (73., -50.5))
+    rows = []
+    for side, grip in zip((-1, 1), grips):
+        others = physical.difference([grip])
+        for other in others:
+            assert not tree(grip).overlap(tree(other)), (grip.name, 'installed interference', other.name)
+        p = points(grip)
+        size = np.ptp(p, axis=0)
+        # Master at 6406925: 22.80 x 18.20 mm footprint, left and right.
+        assert size[0] > 22.8*1.2 and size[1] > 18.2*1.5, (grip.name, 'grip envelope', size)
+        assert p[:, 1].min() < bounds(base)[0][1] - 8., (grip.name, 'inadequate palm extension')
+        compressed = p.copy()
+        # A rigid pull keeps both lips open. The intersection must be at the
+        # actual catch above mid-wall, independently for each slot.
+        ids = triangles(grip)
+        rigid_pull = BVHTree.FromPolygons((p - [0., 0., .95]).tolist(), ids.tolist(), all_triangles=True)
+        caught = [i for i, _ in rigid_pull.overlap(tree(base))]
+        joints = []
+        for station, (x_abs, y) in zip(('Front', 'Rear'), slots):
             x = side * x_abs
-            # Sample through the wall and through the neck at mid-wall.
-            z = (z_at(base, x + 3., y, True) + z_at(base, x + 3., y)) / 2
-            bore_radius, neck_radius, seat_gaps, wall = [], [], [], []
-            for direction in (-1, 1):
-                bore = qa['positive_hit'](base, (x, y, z), (direction, 0, 0), 3.0)
-                neck = qa['positive_hit'](foot, (x + 3 * direction, y, z), (-direction, 0, 0), 3.0)
-                assert bore is not None and neck is not None, (foot.name, x, y, 'missing joint')
-                bore_radius.append(abs(bore.x - x))
-                neck_radius.append(abs(neck.x - x))
-                collar_x = x + 2.9 * direction
-                exterior = z_at(base, collar_x, y, True)
-                wall.append(z_at(base, collar_x, y) - exterior)
-                collar = qa['positive_hit'](foot, (collar_x, y, exterior + .02), (0, 0, -1), .3)
-                assert collar is not None, (foot.name, 'unseated collar', collar_x, y)
-                seat_gaps.append(exterior - collar.z)
-            radial_fit = np.array(bore_radius) - np.array(neck_radius)
-            verts = points(foot)
-            head = verts[(np.hypot(verts[:, 0] - x, verts[:, 1] - y) < 3.) & (verts[:, 2] > z)]
-            overhang = np.ptp(head[:, 0]) / 2 - max(bore_radius)
-            assert np.min(radial_fit) > .12 and overhang > .2, (foot.name, radial_fit, overhang)
-            assert min(wall) > 1.8, (foot.name, 'thin socket wall', wall)
-            studs.append({'xy_mm': [x, y], 'bore_diameter_mm': sum(bore_radius),
-                          'neck_diameter_mm': sum(neck_radius), 'radial_retention_mm': overhang,
-                          'collar_seating_gaps_mm': seat_gaps, 'adjacent_wall_axial_thickness_mm': wall})
-        for part in hardware:
-            assert not tree(foot).overlap(tree(part)), (foot.name, 'interferes with ', part.name)
-    assert not tree(feet[0]).overlap(tree(feet[1]))
-    # Verify the case-screw recesses remain approachable with both feet fitted.
-    for bolt in [o for o in hardware if o.name.startswith('Case fixing ')]:
-        lo, hi = bounds(bolt)
-        x, y = ((lo + hi) / 2)[:2]
+            # Gauge both slot axes in the middle of the shell wall. The
+            # central slit is between the two front/back tongue leaves.
+            edge_y = y + 2.4
+            outer = z_at(base, x, edge_y, True)
+            inner = z_at(base, x, edge_y)
+            assert qa['positive_hit'](base, (x, y, table-2), (0, 0, 1), 30) is None, ('blind slot', x, y)
+            axes = []
+            for dx, dy in ((1., 0.), (0., 1.)):
+                throat = []
+                for sign in (-1, 1):
+                    # The wall is sloped. The two ends of a slot need not
+                    # intersect one horizontal plane. Gauge each half of
+                    # the open channel along its complete vertical stroke.
+                    distances = []
+                    for level in np.arange(table-1, 3.1, .15):
+                        hit = qa['positive_hit'](base, (x, y, level), (sign*dx, sign*dy, 0.), 7)
+                        if hit is not None:
+                            distances.append(abs((hit.x-x)*dx + (hit.y-y)*dy))
+                    assert distances, (grip.name, 'missing slot wall', x, y, dx, dy)
+                    throat.append(min(distances))
+                axes.append(sum(throat))
+            width, depth = axes
+            assert width > 1.65*depth and 3 < depth < 5., (grip.name, 'slot axes', axes)
+            leaves, roots = [], []
+            for suffix in (' -Y', ' +Y'):
+                group_id = grip.vertex_groups[station+' tongue'+suffix].index
+                leaves.append(np.array([v.index for v in grip.data.vertices
+                                        if any(g.group == group_id and g.weight > .99 for g in v.groups)]))
+                roots.extend(v.index for v in grip.data.vertices
+                             if any(g.group == group_id and g.weight < .01 for g in v.groups))
+            head = np.zeros(len(p), dtype=bool)
+            head[np.concatenate(leaves)] = True
+            head_width, head_depth = np.ptp(p[head, :2], axis=0)
+            neck_depth = np.ptp(p[roots, 1])
+            overhang = (head_depth-depth)/2
+            assert .1 < width-head_width < 1.3 and .16 < depth-neck_depth < 1.3
+            assert .15 < overhang < .9, (x, y, 'retaining lip', overhang)
+            # Compress both lips toward the central slit. Leave the palm,
+            # tongue root and mounting shoulder at their unloaded positions.
+            deflection = overhang + .09
+            for leaf, sign in zip(leaves, (-1, 1)):
+                compressed[leaf, 1] -= sign*deflection
+            head_gap = compressed[leaves[1], 1].min() - compressed[leaves[0], 1].max()
+            assert head_gap > .03, (grip.name, 'spring leaves touch when compressed', x, y, head_gap)
+            # Without deflection both opposed lips catch on the shell.
+            for leaf in leaves:
+                lip = np.zeros(len(p), dtype=bool)
+                lip[leaf] = True
+                assert any(lip[ids[i]].all() for i in caught), (x, y, 'tongue lip does not lock')
+            joints.append({'xy_mm': [x, y], 'slot_length_width_mm': axes, 'tongue_length_mm': head_width,
+                           'neck_width_mm': neck_depth, 'unloaded_head_width_mm': head_depth,
+                           'retention_per_side_mm': overhang, 'test_deflection_per_side_mm': deflection,
+                           'remaining_compressed_slit_mm': head_gap,
+                           'wall_thickness_adjacent_to_slot_mm': inner-outer})
+        assert joints[0]['tongue_length_mm'] > joints[1]['slot_length_width_mm'][0] + .3, 'reversed key fits'
+        travel = float(np.ceil(compressed[:, 2].max()-table+2.))
+        nearby = clear_vertical_path(grip, compressed, others, travel)
+        # In each direction measure the first stop with both tongues relaxed.
+        def stopped(z_shift):
+            shifted = BVHTree.FromPolygons((p + [0., 0., z_shift]).tolist(), ids.tolist(), all_triangles=True)
+            return bool(shifted.overlap(tree(base)))
+
+        stops = []
+        for direction, upper_limit in [(-1., .95), (1., .75)]:
+            free, blocked = 0., upper_limit
+            assert stopped(direction*blocked), (grip.name, 'missing seating or latch stop', direction)
+            for _ in range(7):
+                shift = (free + blocked)/2
+                if stopped(direction*shift):
+                    blocked = shift
+                else:
+                    free = shift
+            stops.append(blocked)
+        rows.append({'part': grip.name, 'envelope_xyz_mm': size.tolist(),
+                     'width_length_gain_mm': (size[:2] - [22.8, 18.2]).tolist(), 'rear_y_mm': p[:, 1].min(),
+                     'continuous_vertical_travel_mm': travel, 'swept_obstacles_in_bounds': nearby,
+                     'rigid_down_to_latch_mm': stops[0], 'rigid_up_to_seat_mm': stops[1], 'joints': joints})
+    # Case screws remain serviceable with both accessories fully installed.
+    for bolt in [o for o in group('07 ').objects if o.name.startswith('Case fixing ')]:
+        x, y, _ = (bounds(bolt)[0]+bounds(bolt)[1])/2
         for radius in (0., 1.25, 2.65):
-            for angle in np.arange(16) * np.pi / 8:
-                start = (x + radius * np.cos(angle), y + radius * np.sin(angle), table - 8)
-                for foot in feet:
-                    assert not qa['positive_hit'](foot, start, (0, 0, 1), 14), (foot.name, bolt.name)
-    return {'closed_single_piece_feet': [f.name for f in feet],
-            'hardware_objects_tested_per_foot': len(hardware), 'snap_studs': studs}
+            for angle in np.arange(16)*np.pi/8:
+                start = (x + radius*np.cos(angle), y + radius*np.sin(angle), table - 8.)
+                for grip in grips:
+                    assert not qa['positive_hit'](grip, start, (0, 0, 1), 20), (grip.name, bolt.name)
+    return {'prior_grip_width_length_mm': [22.8, 18.2], 'grips': rows}
 
 
 for name, check in [('ESP32_to_center_section', underside_profile), ('support_patches', supports),
                     ('board_seating_and_removal', esp32_and_harness), ('native_USB_withdrawal_and_bend', usb_release),
                     ('direct_solder_connections', solder_joints),
-                    ('foot_fit', feet_fit)]:
+                    ('lower_shell_print_face', lower_shell_print_face), ('bottom_grip_slots_and_travel', grip_slots)]:
     qa['run'](name, check)
 
 # The original normal-chord routine samples straight through the rim of an
-# open stud hole as well as through solid shell. Label that number explicitly.
+# open grip slot as well as through solid shell. Label that number explicitly.
 report['qa']['checks']['grip_wall_samples']['details']['lower']['sampling_note'] = (
-    'Includes chords exiting at the stud-bore rims. See foot_fit for axial wall thickness next to each bore.'
+    'Includes chords exiting at the grip slots. See bottom_grip_slots_and_travel for adjacent axial thickness.'
 )
 failed = [name for name, check in qa['checks'].items() if check['status'] != 'pass']
 report['qa']['status'] = 'fail' if failed else 'pass'
