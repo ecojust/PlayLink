@@ -1,5 +1,53 @@
 const TAU = Math.PI * 2;
 
+// Accumulate a tile in the same component format Three uploads to the GPU.
+function grow(array, capacity) {
+  const next = new array.constructor(capacity);
+  next.set(array);
+  return next;
+}
+
+class MeshData {
+  constructor() {
+    this.vertices = 0;
+    this.elements = 0;
+    this.position = new Float32Array(64 * 3);
+    this.normal = new Float32Array(64 * 3);
+    this.color = new Float32Array(64 * 3);
+    this.uv = new Float32Array(64 * 2);
+    this.index = new Uint32Array(96);
+  }
+
+  reserve(faceSize) {
+    const vertices = this.vertices + faceSize;
+    if (vertices * 3 > this.position.length) {
+      const capacity = Math.max(vertices, this.position.length / 3 * 2);
+      this.position = grow(this.position, capacity * 3);
+      this.normal = grow(this.normal, capacity * 3);
+      this.color = grow(this.color, capacity * 3);
+      this.uv = grow(this.uv, capacity * 2);
+    }
+    const elements = this.elements + (faceSize - 2) * 3;
+    if (elements > this.index.length) {
+      this.index = grow(this.index, Math.max(elements, this.index.length * 2));
+    }
+  }
+
+  geometry(THREE) {
+    const geometry = new THREE.BufferGeometry();
+    for (const [name, size] of [['position', 3], ['normal', 3], ['color', 3], ['uv', 2]]) {
+      const data = this[name].slice(0, this.vertices * size);
+      geometry.setAttribute(name, new THREE.BufferAttribute(data, size));
+    }
+    const elements = this.index.subarray(0, this.elements);
+    // Three reserves index 65535 for primitive restart.
+    const index = this.vertices <= 65535 ? new Uint16Array(elements) : elements.slice();
+    geometry.setIndex(new THREE.BufferAttribute(index, 1));
+    geometry.computeBoundingSphere();
+    return geometry;
+  }
+}
+
 export class Surfaces {
   constructor(THREE, parent, materials) {
     this.THREE = THREE;
@@ -8,36 +56,43 @@ export class Surfaces {
     this.buffers = new Map();
     this.colors = new Map();
   }
-  buffer(kind) {
-    if (!this.buffers.has(kind)) this.buffers.set(kind, {p: [], n: [], color: [], uv: [], index: []});
-    return this.buffers.get(kind);
-  }
+
   face(kind, positions, tint, coords) {
-    const b = this.buffer(kind), [a,c,d] = positions;
-    const u = [c[0]-a[0], c[1]-a[1], c[2]-a[2]], v = [d[0]-a[0], d[1]-a[1], d[2]-a[2]];
-    const nx = u[1]*v[2]-u[2]*v[1], ny = u[2]*v[0]-u[0]*v[2], nz = u[0]*v[1]-u[1]*v[0];
-    const length = Math.hypot(nx,ny,nz);
+    if (!this.buffers.has(kind)) this.buffers.set(kind, new MeshData());
+    const [a, b, c] = positions;
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const length = Math.hypot(nx, ny, nz);
     if (length < 1e-7) return;
     if (!this.colors.has(tint)) this.colors.set(tint, new this.THREE.Color(tint));
-    const color = this.colors.get(tint), start = b.p.length/3;
-    positions.forEach((point,i) => {
-      b.p.push(...point); b.n.push(nx/length,ny/length,nz/length);
-      b.color.push(color.r,color.g,color.b);
-      b.uv.push(...(coords ? coords[i] : [0,0]));
-    });
-    for (let i=1; i<positions.length-1; i++) b.index.push(start,start+i,start+i+1);
+    const mesh = this.buffers.get(kind), color = this.colors.get(tint);
+    mesh.reserve(positions.length);
+    const x = nx / length, y = ny / length, z = nz / length;
+    const start = mesh.vertices;
+    for (let i = 0; i < positions.length; i++) {
+      const vertex = mesh.vertices++, offset = vertex * 3;
+      mesh.position.set(positions[i], offset);
+      mesh.normal[offset] = x;
+      mesh.normal[offset + 1] = y;
+      mesh.normal[offset + 2] = z;
+      mesh.color[offset] = color.r;
+      mesh.color[offset + 1] = color.g;
+      mesh.color[offset + 2] = color.b;
+      if (coords) mesh.uv.set(coords[i], vertex * 2);
+    }
+    for (let i = 1; i < positions.length - 1; i++) {
+      mesh.index[mesh.elements++] = start;
+      mesh.index[mesh.elements++] = start + i;
+      mesh.index[mesh.elements++] = start + i + 1;
+    }
   }
+
   finish(name, options = {}) {
     const objects = [];
-    for (const [kind,b] of this.buffers) {
-      if (!b.index.length) continue;
-      const geometry = new this.THREE.BufferGeometry();
-      for (const [attr, values, size] of [['position',b.p,3],['normal',b.n,3],['color',b.color,3],['uv',b.uv,2]]) {
-        geometry.setAttribute(attr, new this.THREE.Float32BufferAttribute(values,size));
-      }
-      geometry.setIndex(b.index);
-      geometry.computeBoundingSphere();
-      const mesh = new this.THREE.Mesh(geometry, this.materials[kind]);
+    for (const [kind, data] of this.buffers) {
+      if (!data.elements) continue;
+      const mesh = new this.THREE.Mesh(data.geometry(this.THREE), this.materials[kind]);
       mesh.name = name+' / '+kind;
       mesh.receiveShadow = !!options.shadows;
       mesh.castShadow = !!options.shadows;
