@@ -1,0 +1,23 @@
+{
+  "id": "lujiazui-drive",
+  "name": "陆家嘴驾驶",
+  "nameEn": "Lujiazui Drive",
+  "category": "racing",
+  "packageName": "com.puretv.g480eb6f8ab",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "手刹 / 确认",
+  "actionAEn": "Handbrake / confirm",
+  "actionB": "复位 / 返回",
+  "actionBEn": "Reset / back",
+  "phoneControllerButtons": 9,
+  "upstream": "https://github.com/vuyp/horizon-drive",
+  "upstreamCommit": "e5268c2f6b5ba4d916cccf08026a398b77bc1c85",
+  "upstreamPath": "index.html",
+  "storageKeys": [
+    "lujiazui-drive.audio",
+    "lujiazui-drive.ui"
+  ]
+}
