@@ -20,6 +20,7 @@ export function installPauseMap(panel, map, english) {
   const minX = Math.min(...xs), maxX = Math.max(...xs);
   const minZ = Math.min(...zs), maxZ = Math.max(...zs);
 
+  let waitingForCar = false;
   function draw() {
     if (pause.getAttribute('aria-hidden') !== 'false' || !canvas.clientWidth) return;
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -29,9 +30,17 @@ export function installPauseMap(panel, map, english) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.scale(dpr, dpr);
-    const scale = Math.min((width - 30) / (maxX - minX), (height - 26) / (maxZ - minZ));
-    const x = east => width / 2 + (east - (minX + maxX) / 2) * scale;
-    const y = south => height / 2 + (south - (minZ + maxZ) / 2) * scale;
+    const car = window.__app?.physics.body;
+    if (!car && !waitingForCar) {
+      waitingForCar = true;
+      requestAnimationFrame(() => { waitingForCar = false; draw(); });
+    }
+    // Keep a free-roaming driver on the map, even several blocks off route.
+    const west = Math.min(minX, car?.x ?? minX), east = Math.max(maxX, car?.x ?? maxX);
+    const north = Math.min(minZ, car?.z ?? minZ), south = Math.max(maxZ, car?.z ?? maxZ);
+    const scale = Math.min((width - 30) / (east - west), (height - 26) / (south - north));
+    const x = worldX => width / 2 + (worldX - (west + east) / 2) * scale;
+    const y = worldZ => height / 2 + (worldZ - (north + south) / 2) * scale;
     function trace(points, closed = false) {
       ctx.beginPath();
       points.forEach((p, i) => i ? ctx.lineTo(x(p.x), y(p.z)) : ctx.moveTo(x(p.x), y(p.z)));
@@ -59,7 +68,6 @@ export function installPauseMap(panel, map, english) {
       ctx.fillStyle = '#a3cdd0';
       ctx.fill();
     }
-    const car = window.__app?.physics.body;
     if (car) {
       ctx.save();
       ctx.translate(x(car.x), y(car.z));
@@ -79,7 +87,12 @@ export function installPauseMap(panel, map, english) {
     }
     const nearest = car && map.nearestRoute(car.x, car.z);
     const km = (map.routeLength / 1000).toFixed(2);
-    detail.textContent = [nearest?.roadName, km + ' km'].filter(Boolean).join(' · ');
+    let locationLabel = nearest?.roadName;
+    if (nearest && nearest.separation > 22) {
+      const metres = Math.round(nearest.separation);
+      locationLabel = english ? metres + ' m to circuit' : '距环线 ' + metres + ' m';
+    }
+    detail.textContent = [locationLabel, km + ' km'].filter(Boolean).join(' · ');
   }
   new MutationObserver(draw).observe(pause, { attributes: true, attributeFilter: ['aria-hidden'] });
   new ResizeObserver(draw).observe(canvas);
