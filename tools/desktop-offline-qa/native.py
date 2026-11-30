@@ -294,18 +294,24 @@ def disconnected_and_play(samples):
         gray = ImageChops.difference(before, after).convert("L")
         return sum(gray.histogram()[20:]) / (gray.width * gray.height)
 
+    def press_start_until(before, filename, threshold, transition):
+        # A short key pulse can fall entirely between two software-rendered frames.
+        def observed():
+            after = board(filename)
+            changed = changed_fraction(before, after)
+            return (after, changed) if changed > threshold else None
+
+        command("xdotool", "keydown", "--clearmodifiers", "p")
+        try:
+            return wait(transition, observed, 10)
+        finally:
+            command("xdotool", "keyup", "p")
+
     menu = board("game-title")
-    key("p")
-    time.sleep(1)
-    playing = board("game-playing")
-    changed = changed_fraction(menu, playing)
-    assert changed > 0.08, f"START did not replace the title with a board ({changed:.1%})"
+    playing, changed = press_start_until(menu, "game-playing", 0.08, "START to replace the title with a board")
     key("Right")
-    key("p")
-    time.sleep(0.5)
-    paused = board("game-paused")
-    changed_again = changed_fraction(playing, paused)
-    assert changed_again > 0.025, f"Pause overlay did not appear ({changed_again:.1%})"
+    time.sleep(0.25)
+    _, changed_again = press_start_until(playing, "game-paused", 0.025, "the pause overlay to appear")
     record("offlineDesktop", {"game": "Tetris", "input": ["START", "Right", "Pause"],
                               "menuToBoardChangedFraction": round(changed, 4),
                               "boardToPauseChangedFraction": round(changed_again, 4)})
