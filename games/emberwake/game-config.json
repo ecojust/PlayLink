@@ -1,0 +1,17 @@
+{
+  "id": "emberwake",
+  "name": "长夜薪火",
+  "nameEn": "Emberwake",
+  "category": "strategy",
+  "packageName": "com.puretv.gcdd0e214c0",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "采集 / 攻击 / 确认",
+  "actionAEn": "Gather / Attack / Confirm",
+  "actionB": "建造 / 返回",
+  "actionBEn": "Build / Back",
+  "phoneControllerButtons": 9,
+  "upstream": "https://dylanslife.com/games/emberwake/"
+}
