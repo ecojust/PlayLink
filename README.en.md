@@ -89,14 +89,13 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed independently by pureTV and inspired by Opus 2K. Play a full-court match against the computer or a second player on the same device.
 
 <!-- game-index:start -->
+**61 games**
 
-**58 games**
-
-[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (21)](#controller-racing) · [Action, RPGs and exploration (13)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### Racing and sports (19)
+### Racing and sports (21)
 
 <table>
   <tr>
@@ -120,20 +119,26 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html?lang=en"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html?lang=en"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>Dolmuş</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/desert-bike-rally/tv.html?lang=en"><img src="game-library/web/desert-bike-rally/thumb.png" width="180" alt=""><br>Desert Bike Rally</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html?lang=en"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>Lujiazui Drive</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>Lujiazui Drive</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/opus-2k/tv.html?lang=en"><img src="game-library/web/opus-2k/thumb.png" width="180" alt=""><br>Full Court Rivals</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/stadium-football/tv.html?lang=en"><img src="game-library/web/stadium-football/thumb.png" width="180" alt=""><br>Stadium Football</a></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (12)
+### Action, RPGs and exploration (13)
 
 <table>
   <tr>
@@ -152,7 +157,13 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/sandline/tv.html?lang=en"><img src="game-library/web/sandline/thumb.png" width="180" alt=""><br>Sandline</a></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -237,7 +248,6 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
-
 <!-- game-index:end -->
 
 MAAD MAXXING requires a GPU and browser with WebGPU support. On Android TV, the system WebView must also support WebGPU. Starry Nightrider runs offline in single-player mode and stores your personal best on the device.
