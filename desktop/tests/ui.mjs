@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { checkGameDeployment } from './game-deployment.mjs';
 import { verifyGameApkCancellation } from './game-apk-cancel.mjs';
+import { checkGamepadTest } from './gamepad-test.mjs';
 import { checkHorizonPlayer } from './horizon-player.mjs';
 import { mockBridge, snapshot, gameLibrary, marketCatalog, packageInsight, clientUpdate, forumPage, forumDetail, forumReplies } from './fixtures.mjs';
 
@@ -610,6 +611,7 @@ try {
     assert.deepEqual((await requests(p)).filter(r => r.action === 'install').map(r => r.paths), [['/cache/games/tetris-0.1.0.apk']]);
   }, snapshot(), {gameApkError:'下载失败'});
   await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation, snapshot(), {gameCatalog:legacyCatalog});
+  await checkGamepadTest(check, withoutAdb);
   await checkGameDeployment(check, snapshot, withoutAdb);
   await checkHorizonPlayer(check, withoutAdb);
   await check('games open fullscreen in the same browser tab and exit from the game', async p => {
