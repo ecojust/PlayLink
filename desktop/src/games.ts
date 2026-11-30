@@ -5,6 +5,7 @@ import {getCurrentWindow} from '@tauri-apps/api/window';
 import {desktop} from './bridge';
 import {locale, message, t} from './i18n';
 import type {MarketProgress} from './types';
+import type {TestedGamepad} from './gamepad-test';
 import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-packaging';
 import retiredWebGames from './retired-web-games.json';
@@ -59,9 +60,14 @@ type GameCard = {
 };
 type GameSource = 'online' | 'local';
 type ControllerSession = {webSocketUrl?:string; session:string; port:number; addresses:string[]; discovery:boolean};
-type ControllerPlayer = {id:number; connected:boolean; controllerId:string};
+type ControllerPlayer = {id:number; connected:boolean; controllerId:string; buttons:Record<string, boolean>};
 type ControllerState = {session:string; revision:number; connections:number; players:ControllerPlayer[]};
-type ActiveGame = {
+type ControllerConnection = {
+  controller?:ControllerSession;
+  snapshot?:ControllerState;
+  unlisten?:UnlistenFn;
+};
+type ActiveGame = ControllerConnection & {
   id:string;
   source:GameSource;
   frame:HTMLIFrameElement;
@@ -70,9 +76,6 @@ type ActiveGame = {
   hostSplash:boolean;
   enteredFullscreen?:boolean;
   localMount?:string;
-  controller?:ControllerSession;
-  snapshot?:ControllerState;
-  unlisten?:UnlistenFn;
 };
 function gameLanguage() { return locale() === 'en' ? 'en' : 'zh'; }
 function gameName(game:Game) { return gameLanguage() === 'en' ? game.en : game.zh; }
@@ -556,37 +559,76 @@ export class Games {
     }
   }
 
-  private async startControllers(active:ActiveGame, gameOrigin?:string):Promise<void> {
-    if (this.active !== active) return;
-    const unlisten = await listen<ControllerState>('game-controller-state', ({payload}) => this.update(active, payload));
-    if (this.active !== active) { unlisten(); return; }
-    active.unlisten = unlisten;
-    const controller = await invoke<ControllerSession>('start_game_controllers', gameOrigin ? {players:2, gameOrigin, localGameId:active.id} : {players:twoPlayerGames.has(active.id) ? 2 : 1});
-    if (this.active !== active) { await invoke('stop_game_controllers', {session:controller.session}); return; }
-    active.controller = controller;
-    this.showControllerStatus(active);
-    this.update(active, await invoke<ControllerState>('game_controller_state', {session:controller.session}));
+  startTestControllers(onState:(pads:TestedGamepad[]) => void, onStatus:(text:string) => void):() => void {
+    if (!desktop || this.active) return () => {};
+    const connection:ControllerConnection = {};
+    let open = true;
+    onStatus(t('正在启动无线手柄服务…'));
+    this.socketWork = this.socketWork.then(() => this.connectControllers(
+      connection, {players:2}, () => open, () => {
+        onStatus(this.controllerStatus(connection));
+        const players = connection.snapshot?.players ?? [];
+        onState(players.filter(player => player.connected).map(player => ({
+          key:`wifi-${player.id}`, name:`Wi-Fi · P${player.id} · ${player.controllerId}`,
+          buttons:Object.entries(player.buttons).map(([label, pressed]) => ({label, pressed, value:Number(pressed)})),
+          axes:[]
+        })));
+      }
+    )).catch(() => {
+      if (open) onStatus(t('无线手柄服务不可用。'));
+    });
+    return () => {
+      open = false;
+      this.stopControllers(connection);
+    };
   }
 
-  private update(active:ActiveGame, snapshot:ControllerState):void {
-    if (this.active !== active || !active.controller || active.controller.session !== snapshot.session ||
-        (active.snapshot && active.snapshot.revision >= snapshot.revision)) return;
-    active.snapshot = snapshot;
-    this.forward(active);
-    this.showControllerStatus(active);
+  private startControllers(active:ActiveGame, gameOrigin?:string):Promise<void> {
+    const options = gameOrigin ? {players:2, gameOrigin, localGameId:active.id} : {players:twoPlayerGames.has(active.id) ? 2 : 1};
+    return this.connectControllers(active, options, () => this.active === active, () => {
+      this.forward(active);
+      this.status('[data-socket-status]', this.controllerStatus(active));
+    });
   }
 
-  private showControllerStatus(active:ActiveGame):void {
-    const info = active.controller!;
+  private async connectControllers(connection:ControllerConnection, options:{players:number; gameOrigin?:string; localGameId?:string},
+    isCurrent:() => boolean, changed:() => void):Promise<void> {
+    if (!isCurrent()) return;
+    const update = (snapshot:ControllerState) => {
+      if (!isCurrent() || !connection.controller || connection.controller.session !== snapshot.session ||
+          (connection.snapshot && connection.snapshot.revision >= snapshot.revision)) return;
+      connection.snapshot = snapshot;
+      changed();
+    };
+    const unlisten = await listen<ControllerState>('game-controller-state', ({payload}) => update(payload));
+    if (!isCurrent()) { unlisten(); return; }
+    connection.unlisten = unlisten;
+    const controller = await invoke<ControllerSession>('start_game_controllers', options);
+    if (!isCurrent()) { await invoke('stop_game_controllers', {session:controller.session}); return; }
+    connection.controller = controller;
+    changed();
+    update(await invoke<ControllerState>('game_controller_state', {session:controller.session}));
+  }
+
+  private stopControllers(connection:ControllerConnection):void {
+    connection.unlisten?.();
+    connection.unlisten = undefined;
+    const session = connection.controller?.session;
+    connection.controller = undefined;
+    if (session) this.socketWork = this.socketWork.then(() => invoke<void>('stop_game_controllers', {session})).catch(() => {});
+  }
+
+  private controllerStatus(connection:ControllerConnection):string {
+    const info = connection.controller!;
     const endpoints = info.addresses.map(address => address + ':' + info.port).join(' · ');
-    const snapshot = active.snapshot;
+    const snapshot = connection.snapshot;
     let hint = info.discovery ? t('请在同一局域网内按手柄搜索键连接。') : t('手柄自动发现不可用，请按地址连接。');
     if (snapshot?.connections) {
       const seats = snapshot.players.filter(player => player.connected)
         .map(player => [`P${player.id}`, player.controllerId].filter(Boolean).join(' '));
       hint = [t('已连接无线手柄'), snapshot.connections, ...seats].join(' · ');
     }
-    this.status('[data-socket-status]', `${hint} · ${endpoints || `TCP ${info.port}`}`);
+    return `${hint} · ${endpoints || `TCP ${info.port}`}`;
   }
 
   private forward(active:ActiveGame):void {
@@ -607,10 +649,8 @@ export class Games {
     this.active = undefined;
     ++this.focusRevision;
     window.clearTimeout(this.readyTimeout);
-    active.unlisten?.();
+    this.stopControllers(active);
     if (active.localMount) void invoke('release_local_game', {url:active.localMount}).catch(() => {});
-    const session = active.controller?.session;
-    if (session) this.socketWork = this.socketWork.then(() => invoke<void>('stop_game_controllers', {session})).catch(() => {});
     if (desktop) {
       this.windowWork = this.windowWork.then(async () => {
         if (active.enteredFullscreen) await getCurrentWindow().setFullscreen(false);
