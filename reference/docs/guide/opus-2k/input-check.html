@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Full Court Rivals controller checks</title>
+  </head>
+  <body>
+    <pre id="results">Running controller checks…</pre>
+    <script>
+      window.addEventListener('error', (event) => {
+        document.getElementById('results').textContent = 'Failed: ' + event.message;
+      });
+    </script>
+    <script type="module">
+      import { createInputs } from '../../../../game-library/web/opus-2k/inputs.js';
+      let pads = [],
+        wifi = [],
+        frames = 0;
+      Object.defineProperty(navigator, 'getGamepads', { value: () => pads });
+      window.PureGameHost = {
+        snapshot: () => {
+          frames++;
+          return JSON.stringify({ players: wifi });
+        },
+        getInfo: () => '{}',
+      };
+      const controls = createInputs();
+      const logs = [];
+      const check = (name, ok) => {
+        if (!ok) throw Error(name);
+        logs.push(name);
+      };
+      const poll = (playing = true, twoPlayer = false) => controls.poll({ twoPlayer, playing });
+      const key = (code, down) =>
+        window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code }));
+      const makePad = (index) => ({
+        index,
+        id: 'TEST',
+        connected: true,
+        mapping: 'standard',
+        axes: [0, 0, 0, 0],
+        buttons: Array.from({ length: 17 }, () => ({ pressed: false })),
+      });
+      const wifiPad = (id) => ({
+        id,
+        transport: 'wifi',
+        session: 'test' + id,
+        controllerId: 'test' + id,
+        connected: true,
+        cancelSeq: 0,
+        buttons: {},
+      });
+      poll(false);
+      key('Enter', true);
+      check('menu confirm', poll(false).menu.confirm);
+      check('menu confirm once', !poll(false).menu.confirm);
+      key('Enter', false);
+      poll();
+      key('KeyD', true);
+      key('KeyS', true);
+      const diagonal = poll().players[0];
+      check(
+        'world direction and normalization',
+        diagonal.x > 0.7 && diagonal.z > 0.7 && Math.hypot(diagonal.x, diagonal.z) < 1.00001,
+      );
+      key('KeyD', false);
+      key('KeyS', false);
+      key('KeyK', true);
+      check('shoot down', poll().players[0].shootPressed);
+      check('shoot held', poll().players[0].shoot);
+      key('KeyK', false);
+      check('shoot released', poll().players[0].shootReleased);
+      check('shoot release once', !poll().players[0].shootReleased);
+      key('KeyJ', true);
+      key('KeyJ', false);
+      check('between frames pass', poll().players[0].passPressed);
+      poll();
+      key('ShiftLeft', true);
+      check('sprint', poll().players[0].sprint);
+      key('ShiftLeft', false);
+      key('KeyL', true);
+      check('crossover', poll().players[0].movePressed);
+      key('KeyL', false);
+      key('KeyU', true);
+      check('step back', poll().players[0].backPressed);
+      key('KeyU', false);
+      key('Escape', true);
+      check('keyboard pause', poll().menu.start);
+      key('Escape', false);
+      poll(false);
+      pads = [makePad(0)];
+      check('keyboard and one pad ready', poll(false).canTwoPlayer);
+      poll(false, true);
+      poll(true, true);
+      pads[0].axes[0] = 0.58;
+      key('KeyA', true);
+      const dual = poll(true, true);
+      check(
+        'keyboard home and analog away',
+        dual.players[0].x === -1 && dual.players[1].x > 0.45 && dual.players[1].x < 0.6,
+      );
+      key('KeyA', false);
+      pads[0].axes[0] = 0;
+      pads.push(makePad(1));
+      poll(true, true);
+      pads[1].buttons[1].pressed = true;
+      pads[0].buttons[2].pressed = true;
+      const dual2 = poll(true, true);
+      check('second controller joins home', dual2.players[0].movePressed && dual2.players[1].shootPressed);
+      pads.pop();
+      let loss = poll(true, true);
+      check('disconnect pause, no release', loss.lost && !loss.players[1].shootReleased);
+      poll(false, true);
+      pads[0].buttons[2].pressed = false;
+      poll(false, true);
+      pads[0].buttons[9].pressed = true;
+      check('remaining controller menu start', poll(false, true).menu.start);
+      pads = [];
+      wifi = [wifiPad(1), wifiPad(2)];
+      poll(false);
+      poll(false, true);
+      poll(true, true);
+      wifi[0].buttons.RIGHT = true;
+      wifi[1].buttons.UP = true;
+      const wifiGame = poll(true, true);
+      check(
+        'two pureTV pads independent',
+        wifiGame.players[0].x === 1 &&
+          wifiGame.players[0].z === 0 &&
+          wifiGame.players[1].z === -1 &&
+          wifiGame.players[1].x === 0,
+      );
+      wifi[0].buttons.Y = true;
+      poll(true, true);
+      wifi[0].buttons.Y = false;
+      check('tap Y step back', poll(true, true).players[0].backPressed);
+      poll(true, true);
+      wifi[0].buttons.Y = true;
+      poll(true, true);
+      await new Promise((r) => setTimeout(r, 240));
+      check('hold Y sprint', poll(true, true).players[0].sprint);
+      wifi[0].buttons.Y = false;
+      check('sprint release has no step back', !poll(true, true).players[0].backPressed);
+      wifi[0].buttons.X = true;
+      check('host shoot down', poll(true, true).players[0].shootPressed);
+      wifi[0].cancelSeq++;
+      let cancelled = poll(true, true);
+      check('cancel without shot', cancelled.lost && !cancelled.players[0].shootReleased);
+      poll(false, true);
+      poll(true, true);
+      check('require release after rejoin', !poll(true, true).players[0].shoot);
+      wifi[0].buttons.X = false;
+      poll(true, true);
+      wifi[0].buttons.X = true;
+      check('shoot rearmed', poll(true, true).players[0].shootPressed);
+      window.dispatchEvent(new Event('blur'));
+      check('blur clears input', poll(true, true).lost);
+      window.dispatchEvent(new Event('focus'));
+      poll(false, true);
+      const prior = frames;
+      poll();
+      check('single snapshot per input frame', frames === prior + 1);
+      wifi = [];
+      pads = [makePad(0)];
+      const pre = () => controls.poll({ twoPlayer: true, playing: false, inMatch: false });
+      check('single pad labeled away in lobby', pre().seatLabels.join(' / ') === '键盘 / 手柄 1');
+      pads.push(makePad(1));
+      check('before tip-off pads sorted by seat', pre().seatLabels.join(' / ') === '键盘＋手柄 1 / 手柄 2');
+      controls.poll({ twoPlayer: true, playing: true, inMatch: true });
+      pads.pop();
+      const awayLost = controls.poll({ twoPlayer: true, playing: true, inMatch: true });
+      check(
+        'away loss disables resume',
+        awayLost.lost && !awayLost.canTwoPlayer && awayLost.seatLabels[1] === '等待手柄',
+      );
+      const paused = () => controls.poll({ twoPlayer: true, playing: false, inMatch: true });
+      check(
+        'home stays home during pause',
+        paused().seatLabels[0] === '键盘＋手柄 1' && !paused().canTwoPlayer,
+      );
+      pads.push(makePad(1));
+      check('away reconnect enables resume', paused().canTwoPlayer && paused().seatLabels[1] === '手柄 2');
+      pads.shift();
+      check(
+        'home keyboard can continue when home pad leaves',
+        paused().canTwoPlayer && paused().seatLabels.join(' / ') === '键盘 / 手柄 2',
+      );
+      document.getElementById('results').textContent = logs.length + ' checks passed\n' + logs.join('\n');
+    </script>
+  </body>
+</html>

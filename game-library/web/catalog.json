@@ -6563,6 +6563,148 @@
       ]
     },
     {
+      "id": "opus-2k",
+      "zh": "全场争锋",
+      "en": "Full Court Rivals",
+      "category": "racing",
+      "upstream": "https://genex.games/opus-2k",
+      "playUrl": "https://ecojust.github.io/pureTV/games/opus-2k/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/opus-2k/LICENSE.txt",
+          "bytes": 1121,
+          "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+        },
+        {
+          "path": "web/opus-2k/android-entry.html",
+          "bytes": 619,
+          "sha256": "deefe16f234ce25bbbf8c8cee8f6bc7dc1eb6277a8dfe8aca48ac369ca060bbe"
+        },
+        {
+          "path": "web/opus-2k/arena.css",
+          "bytes": 8833,
+          "sha256": "b9f7b86f816dc33053eec7ffdc1839cd75a575a4f6c6314cdea006303a42f37a"
+        },
+        {
+          "path": "web/opus-2k/arena.js",
+          "bytes": 16550,
+          "sha256": "a79ccc105e4dafe6c550f5133f40e5b4a8394a017fad2172c703ddf65d0c5d50"
+        },
+        {
+          "path": "web/opus-2k/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/opus-2k/controller.html",
+          "bytes": 1370,
+          "sha256": "cdf011592d1c70462b2ffa71a0968b14d9f85ecff607e0f1f2330db2998b5d56"
+        },
+        {
+          "path": "web/opus-2k/controller.js",
+          "bytes": 9828,
+          "sha256": "8ad548dc6a5d1478b4f090b6b9b642a9e12ce31bc5a2ae36899088a334d35e1e"
+        },
+        {
+          "path": "web/opus-2k/court-art.js",
+          "bytes": 8474,
+          "sha256": "129d333a20e38bbf28e721b1587e25ef1dfcc10a82c8a0a6af2c4e43fb38d5fd"
+        },
+        {
+          "path": "web/opus-2k/court.js",
+          "bytes": 18633,
+          "sha256": "c8cda33bf8b53d3690e6717c8b0d85b087fb71e21beea23a3430a62ab57fd4eb"
+        },
+        {
+          "path": "web/opus-2k/fonts/barlow-condensed-bold.woff2",
+          "bytes": 22760,
+          "sha256": "cf65e41b6ec0c5866a60a0d87f0d9aaedadaff0b1d663ea4076652ecf32f3d1b"
+        },
+        {
+          "path": "web/opus-2k/fonts/barlow-condensed-extrabold.woff2",
+          "bytes": 22756,
+          "sha256": "180ef88031e6f2693e95f9b4b23af108d68d2259307c5671749d670d1cffb159"
+        },
+        {
+          "path": "web/opus-2k/fonts/barlowcondensed-OFL.txt",
+          "bytes": 4377,
+          "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+        },
+        {
+          "path": "web/opus-2k/fonts/fonts.css",
+          "bytes": 651,
+          "sha256": "5794aba24cbd046ca409702484e84c8cd0cfff28f7aad1fbb1c8c7ebd833ca0d"
+        },
+        {
+          "path": "web/opus-2k/fonts/noto-sans-sc.woff2",
+          "bytes": 140856,
+          "sha256": "b0227d4282b4a24152664479b40aa51eebbb245eabb7313745240ea3c2ad5c02"
+        },
+        {
+          "path": "web/opus-2k/fonts/notosanssc-OFL.txt",
+          "bytes": 4388,
+          "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+        },
+        {
+          "path": "web/opus-2k/game-config.json",
+          "bytes": 482,
+          "sha256": "5832aa7cb2626fd75d8b15251d01fba64d669daaeaa56ffa67a3d09499d20359"
+        },
+        {
+          "path": "web/opus-2k/inputs.js",
+          "bytes": 10819,
+          "sha256": "4175047cf03571c503ed287cf80507bcb86a8c1a71fd973f4d950d8f92362b85"
+        },
+        {
+          "path": "web/opus-2k/match.js",
+          "bytes": 24554,
+          "sha256": "f44c4fa2aebe5ef47993d218ef3009a6148a5e95f75aa0ff7ae45a662fabe82e"
+        },
+        {
+          "path": "web/opus-2k/room.css",
+          "bytes": 641,
+          "sha256": "51a9eaf3b35ed6b092bc4dedd8f09987579631502443147eab88e1ecf4ac0cdb"
+        },
+        {
+          "path": "web/opus-2k/room.js",
+          "bytes": 1924,
+          "sha256": "c21622b29f79aefbdbe644694a77f9597a72fbfdbb85c5306cdcc0616e423bd4"
+        },
+        {
+          "path": "web/opus-2k/sound.js",
+          "bytes": 4438,
+          "sha256": "5a76f2fe670de7a2673e3c5e30bc6d561d6d9b6283308c248f52d10449a0d21d"
+        },
+        {
+          "path": "web/opus-2k/thumb.png",
+          "bytes": 181353,
+          "sha256": "fef08568a9dabc05c3d6cf5c50032e150e7976aead85c1887cd4ad77677f12fc"
+        },
+        {
+          "path": "web/opus-2k/tv.html",
+          "bytes": 774,
+          "sha256": "da5f5e090166109b2df8fd3bd80252669eba0ed3133f54942b8bd8eb8ad7e6c0"
+        },
+        {
+          "path": "web/opus-2k/vendor/THREE_LICENSE",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/opus-2k/vendor/three.core.min.js",
+          "bytes": 385386,
+          "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
+        },
+        {
+          "path": "web/opus-2k/vendor/three.module.min.js",
+          "bytes": 365552,
+          "sha256": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6"
+        }
+      ]
+    },
+    {
       "id": "starry-nightrider",
       "zh": "星空夜骑",
       "en": "Starry Nightrider",
