@@ -30,3 +30,22 @@ python3 reference/docs/guide/emberwake/verify-browser.py \
 ```
 
 脚本用原作自带的 `?debug` 只读观察坐标，所有输入经过游戏菜单、键盘、鼠标或适配层。另可选择 `--kind pad`、`--kind phone` 或 `--kind wifi`，独立复验浏览器标准手柄接口和 Android 宿主快照。
+
+## 手动存档
+
+在普通 `tv.html` 入口用 S 打开「是否存档」，分别以 Esc、鼠标「否」取消及回车确认。首回合取消后仍走原作的倒地、重生和薪火熄灭结算流程。次回合离开出生点存档，再移动并消耗火把。取消覆盖前后的 IndexedDB 记录摘要相同。角色饿死、薪火熄灭和刷新后点击「继续存档」三次都恢复到同一记录的位置、生命、背包火把、角色、地图节点和死亡计数。恢复后可继续移动。
+
+为可重复地触发死亡，测试把饥饿伤害倒计时或营火余量设置在原作死亡判定前一刻。确认存档和恢复进度均走普通页面和真实键鼠事件。验证环境为 Linux Chromium 156，未接入实体设备。[浏览器回归脚本](verify-save.py)
+
+```sh
+EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
+python3 reference/docs/guide/emberwake/verify-save.py http://127.0.0.1:8662/web/emberwake/tv.html
+```
+
+两个不同种子的首夜战斗分别在六个敌人在场时存档。每份存档重复恢复两次，继续运行四秒后的模拟状态与从未中断的对照组相同，包括随机数进度和实体间引用。[状态回归脚本](verify-checkpoint.mjs)
+
+```sh
+node reference/docs/guide/emberwake/verify-checkpoint.mjs /path/to/emberwake/original
+```
+
+管理器生成的本地测试 APK 共 4,951,162 字节，已校验 v2 签名、包内存档脚本及其余 361 项索引资产。353 个原版运行文件的校验值保持一致。

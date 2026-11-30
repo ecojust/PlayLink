@@ -18839,13 +18839,13 @@
       "category": "strategy",
       "upstream": "https://dylanslife.com/games/emberwake/",
       "playUrl": "https://ecojust.github.io/pureTV/games/emberwake/tv.html",
-      "versionCode": 2,
+      "versionCode": 3,
       "kind": "project",
       "files": [
         {
           "path": "web/emberwake/adapter.user.js",
-          "bytes": 11849,
-          "sha256": "0b5dcde3749ca24765c47bb4031d131e419fab7add88828b6bb6b909b1b04125"
+          "bytes": 27419,
+          "sha256": "aab1349cc53740e5aa7f95178bdecfd2f056a474855730934740018af6b33937"
         },
         {
           "path": "web/emberwake/android-entry.html",
@@ -18870,7 +18870,7 @@
         {
           "path": "web/emberwake/game-config.json",
           "bytes": 454,
-          "sha256": "a1add9ff0cf8efeb1a14d6c59287308b04c97ff7a07797cca75031587b5970d2"
+          "sha256": "e4f20d581d989298eb4bbcdab428ba3efd05da3ceae3675bf405e71c6c1968e0"
         },
         {
           "path": "web/emberwake/host/input.js",

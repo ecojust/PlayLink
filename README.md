@@ -86,7 +86,7 @@
 
 《陆家嘴驾驶》沿用《地平线驾驶》的车辆和操控。沿 3.63 公里的上海陆家嘴环线，从世纪大道驶过东方明珠，再沿黄浦江岸返回。[开始驾驶](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html) · [路线与操作](reference/docs/guide/lujiazui-drive/README.md)
 
-《长夜薪火》的试玩入口打开作者原版。使用浏览器手柄时，先通过用户脚本管理器安装适配脚本，再进入游戏。[安装手柄脚本](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js) · [按键说明](reference/docs/guide/emberwake/README.md)
+《长夜薪火》的试玩入口打开作者原版。使用浏览器手柄时，先通过用户脚本管理器安装适配脚本，再进入游戏。脚本也支持按 S 确认存档，角色死亡后从存档继续。[安装手柄脚本](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js) · [按键说明](reference/docs/guide/emberwake/README.md)
 
 以下三款作品可在作者网站打开。[原版 Claude 作品（需登录）](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar（汽车足球）](https://soccar-one.vercel.app/)
 
