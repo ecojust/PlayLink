@@ -113,3 +113,40 @@ body[data-screen="help"] #menu, body[data-screen="final"] #menu { background:lin
 }
 
 body[data-duel="true"] #opus-room[data-playing="true"] { bottom:clamp(67px,14vh,108px); }
+
+body[data-screen="roster"] #menu {
+  background: linear-gradient(0deg,#08131deb,transparent 11%), linear-gradient(90deg,#08131dc4,transparent 52%);
+}
+.roster-card { --team:var(--blue); max-width: 440px; }
+.roster-card.away { --team:var(--orange); }
+.roster-team { font-weight:700; letter-spacing:.12em; font-size:clamp(14px,1.55vw,22px); }
+.roster-team .swatch { background:var(--team); }
+.roster-number {
+  font:800 clamp(66px,min(12vw,17vh),160px)/.92 var(--digits);
+  color:var(--team); letter-spacing:-.055em; margin:.16em 0 .06em;
+}
+.roster-name { margin:0; font-size:clamp(30px,min(4.4vw,7vh),70px); line-height:1.25; }
+.roster-full { font-size:clamp(13px,1.45vw,21px); color:#c5d1d4; margin-top:.28em; }
+.roster-bio { display:flex; gap:2em; margin:2.2vh 0; border-block:1px solid var(--line); padding:1.15vh 0; width:fit-content; }
+.roster-bio dt { font-size:clamp(10px,1.05vw,14px); color:var(--dim); }
+.roster-bio dd { font-size:clamp(14px,1.45vw,20px); font-weight:700; }
+.roster-nav, .roster-tools { display:flex; gap:.75em; }
+.roster-nav .btn { min-width:6.4em; text-align:center; }
+.roster-tools { margin-top:1vh; }
+.roster-tools .btn { background:transparent; font-size:clamp(12px,1.12vw,16px); border-color:transparent; padding:.42em .6em; }
+.roster-tools .btn:hover { background:#ffffff12; }
+@media (max-aspect-ratio: 49/50) {
+  body[data-screen="roster"] #menu {
+    padding:12px 6vw;
+    background:linear-gradient(0deg,#09131df9 20%,#09131dc4 39%,transparent 56%);
+  }
+  body[data-screen="roster"] .menu-inner { margin:auto 0 1.5vh; width:100%; }
+  .roster-card { display:grid; grid-template-columns: auto 1fr; align-items:center; column-gap:.9em; }
+  .roster-team { grid-column:1/-1; }
+  .roster-number { grid-row:2/4; font-size:clamp(48px,10vh,75px); }
+  .roster-name { align-self:end; font-size:clamp(25px,5vh,38px); }
+  .roster-full { align-self:start; }
+  .roster-bio,.roster-nav,.roster-tools { grid-column:1/-1; }
+  .roster-bio { gap:1.4em; margin:1.1vh 0; padding:.6vh 0; }
+  .roster-bio div { display:flex; align-items:center; gap:.45em; }
+}
