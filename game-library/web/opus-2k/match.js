@@ -1,15 +1,8 @@
+import { roster } from './roster.js';
+
 // Court coordinates are metres. Team 0 wears blue, team 1 wears red.
 export const RIM_X = 12.425;
 const RIM_Y = 3.05;
-const ROLES = ['控球后卫', '得分后卫', '小前锋', '大前锋', '中锋'];
-const NAMES = [
-  ['林川', '江澈', '周航', '许峥', '沈岳'],
-  ['陆扬', '秦野', '方锐', '韩岩', '程峰']
-];
-const NUMBERS = [
-  [3, 11, 7, 21, 34],
-  [1, 8, 13, 25, 32]
-];
 const LANES = [0, -5.7, 5.7, -3.1, 2.6];
 const ARC = [5.0, 8.3, 8.3, 9.8, 11.2];
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -50,9 +43,9 @@ function makePlayer(id) {
     id,
     team,
     slot,
-    number: NUMBERS[team][slot],
-    name: NAMES[team][slot],
-    role: ROLES[slot],
+    number: roster[id].number,
+    name: roster[id].name,
+    role: roster[id].position,
     x: 0,
     z: 0,
     y: 0,

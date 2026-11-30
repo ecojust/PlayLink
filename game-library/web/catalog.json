@@ -6569,7 +6569,7 @@
       "category": "racing",
       "upstream": "https://genex.games/opus-2k",
       "playUrl": "https://ecojust.github.io/pureTV/games/opus-2k/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -6584,13 +6584,13 @@
         },
         {
           "path": "web/opus-2k/arena.css",
-          "bytes": 8833,
-          "sha256": "b9f7b86f816dc33053eec7ffdc1839cd75a575a4f6c6314cdea006303a42f37a"
+          "bytes": 10904,
+          "sha256": "3e26fbba0dc5ab61065338962b72c3a2856be87593b2df22ec1085d31621393e"
         },
         {
           "path": "web/opus-2k/arena.js",
-          "bytes": 16550,
-          "sha256": "a79ccc105e4dafe6c550f5133f40e5b4a8394a017fad2172c703ddf65d0c5d50"
+          "bytes": 19259,
+          "sha256": "734cbf07a18899b1935c22fd6ff2a5f23ef0399f8d611963cb66185e81e539e4"
         },
         {
           "path": "web/opus-2k/controller.css",
@@ -6609,13 +6609,13 @@
         },
         {
           "path": "web/opus-2k/court-art.js",
-          "bytes": 8474,
-          "sha256": "129d333a20e38bbf28e721b1587e25ef1dfcc10a82c8a0a6af2c4e43fb38d5fd"
+          "bytes": 12012,
+          "sha256": "a9d15d99cdf9ffdbe43ddc1e03e2633536af1534a8e0039d1b9eb6a3bc2f81ff"
         },
         {
           "path": "web/opus-2k/court.js",
-          "bytes": 18633,
-          "sha256": "c8cda33bf8b53d3690e6717c8b0d85b087fb71e21beea23a3430a62ab57fd4eb"
+          "bytes": 24347,
+          "sha256": "381a2069e7453c1382cb403ce5f735b9722c8c1204749c3074d1a7573796417f"
         },
         {
           "path": "web/opus-2k/fonts/barlow-condensed-bold.woff2",
@@ -6639,8 +6639,8 @@
         },
         {
           "path": "web/opus-2k/fonts/noto-sans-sc.woff2",
-          "bytes": 140856,
-          "sha256": "b0227d4282b4a24152664479b40aa51eebbb245eabb7313745240ea3c2ad5c02"
+          "bytes": 149048,
+          "sha256": "978a2ea2389791b34f60ffa900215c3832790265a7318cc9a4c548efdba8961d"
         },
         {
           "path": "web/opus-2k/fonts/notosanssc-OFL.txt",
@@ -6650,7 +6650,7 @@
         {
           "path": "web/opus-2k/game-config.json",
           "bytes": 482,
-          "sha256": "5832aa7cb2626fd75d8b15251d01fba64d669daaeaa56ffa67a3d09499d20359"
+          "sha256": "aaba76f64a85de6209c61a9b58a9c9260c1434cb36b25f4415adea912a31a187"
         },
         {
           "path": "web/opus-2k/inputs.js",
@@ -6659,8 +6659,8 @@
         },
         {
           "path": "web/opus-2k/match.js",
-          "bytes": 24554,
-          "sha256": "f44c4fa2aebe5ef47993d218ef3009a6148a5e95f75aa0ff7ae45a662fabe82e"
+          "bytes": 24323,
+          "sha256": "087a44147a183c41fcdd4c08d5e3fb3a5926e0f9c763d1f664278a5c15a04cfd"
         },
         {
           "path": "web/opus-2k/room.css",
@@ -6673,14 +6673,29 @@
           "sha256": "c21622b29f79aefbdbe644694a77f9597a72fbfdbb85c5306cdcc0616e423bd4"
         },
         {
+          "path": "web/opus-2k/roster.js",
+          "bytes": 1857,
+          "sha256": "c2e63f618799de95822fbe73b3e747d2f98e9a1033d4f871aa4a00de9c878fb1"
+        },
+        {
           "path": "web/opus-2k/sound.js",
           "bytes": 4438,
           "sha256": "5a76f2fe670de7a2673e3c5e30bc6d561d6d9b6283308c248f52d10449a0d21d"
         },
         {
+          "path": "web/opus-2k/star-body.js",
+          "bytes": 6302,
+          "sha256": "a596c5127c3bb11074b2722fe30ae374a675e24964214a3866bc56124682f2b0"
+        },
+        {
+          "path": "web/opus-2k/star-head.js",
+          "bytes": 18374,
+          "sha256": "9e2ced1a20e5633ae8cb8265c7f6f1f151597a28523c0dbe4719bb6f16eeb8be"
+        },
+        {
           "path": "web/opus-2k/thumb.png",
-          "bytes": 181353,
-          "sha256": "fef08568a9dabc05c3d6cf5c50032e150e7976aead85c1887cd4ad77677f12fc"
+          "bytes": 182223,
+          "sha256": "1b3cae4c5ecd3e2db29150c574416561cd624f92e7ba9207d7b8c493d1657754"
         },
         {
           "path": "web/opus-2k/tv.html",
