@@ -1,0 +1,714 @@
+{
+  "variant": "S11",
+  "source_sha256": "0005671a47e49257bf962783c4fb41f9f5109b88310f8c16acd9d12b5c550a32",
+  "units": "mm",
+  "qa": {
+    "status": "pass",
+    "checks": {
+      "dimensions_and_palm_contact": {
+        "status": "pass",
+        "details": {
+          "overall_excludes": "08b detachable USB cable assembly",
+          "pad_seating_samples_per_side": 18
+        }
+      },
+      "M12_bores_and_moving_keys": {
+        "status": "pass",
+        "details": {
+          "sites": 19,
+          "keys": 11,
+          "blanks": 8,
+          "row_counts": [
+            6,
+            7,
+            6
+          ],
+          "center_pitches_mm": [
+            18.5,
+            18.5,
+            18.5,
+            18.5
+          ]
+        }
+      },
+      "shell_fasteners": {
+        "status": "pass",
+        "details": [
+          {
+            "xy": [
+              -73.5,
+              30.0
+            ],
+            "underhead_length_mm": 20.0,
+            "engagement_mm": 8.5,
+            "blind_tip_clearance_mm": 2.0
+          },
+          {
+            "xy": [
+              -63.0,
+              -37.5
+            ],
+            "underhead_length_mm": 20.0,
+            "engagement_mm": 8.5,
+            "blind_tip_clearance_mm": 2.0
+          },
+          {
+            "xy": [
+              63.0,
+              -37.5
+            ],
+            "underhead_length_mm": 20.0,
+            "engagement_mm": 8.5,
+            "blind_tip_clearance_mm": 2.0
+          },
+          {
+            "xy": [
+              73.5,
+              30.0
+            ],
+            "underhead_length_mm": 20.0,
+            "engagement_mm": 8.5,
+            "blind_tip_clearance_mm": 2.0
+          }
+        ]
+      },
+      "PS2_daughterboard_fasteners": {
+        "status": "pass",
+        "details": {
+          "two_screws": [
+            {
+              "xy": [
+                5.14,
+                -38.19
+              ],
+              "carrier_bore_mm": 2.1477,
+              "tip_free_mm": 1.05
+            },
+            {
+              "xy": [
+                -5.03,
+                -38.15
+              ],
+              "carrier_bore_mm": 2.1477,
+              "tip_free_mm": 1.05
+            }
+          ],
+          "two_ear_holes_diameter_mm": [
+            1.9979,
+            1.9979
+          ]
+        }
+      },
+      "hardware_clearance_and_tool_access": {
+        "status": "pass",
+        "details": {
+          "sockets_clear": 19,
+          "tool_od_mm": 16.6,
+          "body_test_od_mm": 12.0,
+          "shoulder_seats": 2
+        }
+      },
+      "USB_split_outlet": {
+        "status": "pass",
+        "details": {
+          "through_gauge_mm": 4.1987,
+          "wire_diameter_mm": 3.0,
+          "radial_clearance_mm": 0.5994,
+          "axis_xz_mm": [
+            35.54,
+            3.125
+          ]
+        }
+      },
+      "shell_and_palm_topology": {
+        "status": "pass",
+        "details": {
+          "watertight_single_solids": 4,
+          "self_intersections": 0,
+          "shell_crossings": 0
+        }
+      },
+      "sampled_grip_lip_clearance": {
+        "status": "pass",
+        "details": {
+          "sample_count": 594,
+          "min_lateral_gap_mm": 0.2982,
+          "median_lateral_gap_mm": 0.3274,
+          "max_lateral_gap_mm": 0.3352
+        }
+      },
+      "grip_wall_samples": {
+        "status": "pass",
+        "details": {
+          "upper": {
+            "normal_chords": 12333,
+            "minimum_sampled_wall_mm": 2.0944
+          },
+          "lower": {
+            "normal_chords": 12851,
+            "minimum_sampled_wall_mm": 0.0687,
+            "sampling_note": "Includes chords exiting at the stud-bore rims. See foot_fit for axial wall thickness next to each bore."
+          }
+        }
+      },
+      "ESP32_to_center_section": {
+        "status": "pass",
+        "details": {
+          "stations": {
+            "center": {
+              "xy_mm": [
+                3.07,
+                0.0
+              ],
+              "bottom_z_mm": -13.8236,
+              "deck_z_mm": 13.0,
+              "housing_thickness_mm": 26.8237,
+              "desk_gap_mm": 6.9764
+            },
+            "ESP32": {
+              "xy_mm": [
+                3.07,
+                40.0
+              ],
+              "bottom_z_mm": -20.8,
+              "deck_z_mm": 13.0,
+              "housing_thickness_mm": 33.8,
+              "desk_gap_mm": -0.0
+            }
+          },
+          "profile_x_mm": 3.07,
+          "profile_y_z_mm": [
+            [
+              -20.0,
+              -13.8
+            ],
+            [
+              -19.0,
+              -13.8
+            ],
+            [
+              -18.0,
+              -13.8
+            ],
+            [
+              -17.0,
+              -13.8
+            ],
+            [
+              -16.0,
+              -13.8
+            ],
+            [
+              -15.0,
+              -13.8
+            ],
+            [
+              -14.0,
+              -13.8
+            ],
+            [
+              -13.0,
+              -13.8
+            ],
+            [
+              -12.0,
+              -13.8
+            ],
+            [
+              -11.0,
+              -13.8
+            ],
+            [
+              -10.0,
+              -13.8
+            ],
+            [
+              -9.0,
+              -13.8
+            ],
+            [
+              -8.0,
+              -13.8
+            ],
+            [
+              -7.0,
+              -13.8
+            ],
+            [
+              -6.0,
+              -13.8
+            ],
+            [
+              -5.0,
+              -13.8
+            ],
+            [
+              -4.0,
+              -13.8
+            ],
+            [
+              -3.0,
+              -13.8
+            ],
+            [
+              -2.0,
+              -13.8
+            ],
+            [
+              -1.0,
+              -13.8044
+            ],
+            [
+              0.0,
+              -13.8236
+            ],
+            [
+              1.0,
+              -13.8429
+            ],
+            [
+              2.0,
+              -13.948
+            ],
+            [
+              3.0,
+              -14.0848
+            ],
+            [
+              4.0,
+              -14.2451
+            ],
+            [
+              5.0,
+              -14.4837
+            ],
+            [
+              6.0,
+              -14.7224
+            ],
+            [
+              7.0,
+              -15.0098
+            ],
+            [
+              8.0,
+              -15.3151
+            ],
+            [
+              9.0,
+              -15.6276
+            ],
+            [
+              10.0,
+              -15.9644
+            ],
+            [
+              11.0,
+              -16.3011
+            ],
+            [
+              12.0,
+              -16.6351
+            ],
+            [
+              13.0,
+              -16.968
+            ],
+            [
+              14.0,
+              -17.292
+            ],
+            [
+              15.0,
+              -17.5859
+            ],
+            [
+              16.0,
+              -17.8798
+            ],
+            [
+              17.0,
+              -18.1195
+            ],
+            [
+              18.0,
+              -18.3392
+            ],
+            [
+              19.0,
+              -18.5337
+            ],
+            [
+              20.0,
+              -18.6439
+            ],
+            [
+              21.0,
+              -18.7541
+            ],
+            [
+              22.0,
+              -18.7886
+            ],
+            [
+              23.0,
+              -18.795
+            ],
+            [
+              24.0,
+              -18.8
+            ],
+            [
+              25.0,
+              -18.8
+            ],
+            [
+              26.0,
+              -18.8
+            ],
+            [
+              27.0,
+              -18.8172
+            ],
+            [
+              28.0,
+              -18.8408
+            ],
+            [
+              29.0,
+              -18.9279
+            ],
+            [
+              30.0,
+              -19.228
+            ],
+            [
+              31.0,
+              -19.528
+            ],
+            [
+              32.0,
+              -19.8779
+            ],
+            [
+              33.0,
+              -20.2462
+            ],
+            [
+              34.0,
+              -20.5547
+            ],
+            [
+              35.0,
+              -20.6628
+            ],
+            [
+              36.0,
+              -20.7708
+            ],
+            [
+              37.0,
+              -20.8
+            ],
+            [
+              38.0,
+              -20.8
+            ],
+            [
+              39.0,
+              -20.8
+            ],
+            [
+              40.0,
+              -20.8
+            ],
+            [
+              41.0,
+              -20.8
+            ]
+          ],
+          "maximum_1mm_rise_mm": 0.3683,
+          "S01_center_thickness_mm": 31.8,
+          "center_reduction_mm": 4.9763
+        }
+      },
+      "support_patches": {
+        "status": "pass",
+        "details": {
+          "table_z_mm": -20.8,
+          "contacts": [
+            {
+              "object": "Back shell | locating lip",
+              "area_mm2": 281.25,
+              "area_centroid_xy_mm": [
+                2.44,
+                40.02
+              ],
+              "bounds_xy_mm": [
+                [
+                  -16.31,
+                  36.27
+                ],
+                [
+                  21.19,
+                  43.77
+                ]
+              ]
+            },
+            {
+              "object": "Detachable grip foot L",
+              "area_mm2": 198.1414,
+              "area_centroid_xy_mm": [
+                -69.25,
+                -49.7
+              ],
+              "bounds_xy_mm": [
+                [
+                  -78.142,
+                  -56.798
+                ],
+                [
+                  -60.358,
+                  -42.602
+                ]
+              ]
+            },
+            {
+              "object": "Detachable grip foot R",
+              "area_mm2": 198.1414,
+              "area_centroid_xy_mm": [
+                69.25,
+                -49.7
+              ],
+              "bounds_xy_mm": [
+                [
+                  60.358,
+                  -56.798
+                ],
+                [
+                  78.142,
+                  -42.602
+                ]
+              ]
+            }
+          ],
+          "origin_triangle_weights": [
+            0.5539,
+            0.2328,
+            0.2133
+          ],
+          "lowest_other_part": "Case fixing 1 | M2.5 × 20",
+          "lowest_other_part_clearance_mm": 2.8
+        }
+      },
+      "board_seating_and_removal": {
+        "status": "pass",
+        "details": {
+          "board_component_count": 93,
+          "harness_count": 6,
+          "tested_board_lifts_mm": [
+            0.4,
+            1.5,
+            3.0,
+            5.0,
+            8.0,
+            12.0,
+            19.0,
+            24.0
+          ],
+          "carrier_bottom_z_mm": -16.5
+        }
+      },
+      "foot_fit": {
+        "status": "pass",
+        "details": {
+          "closed_single_piece_feet": [
+            "Detachable grip foot L",
+            "Detachable grip foot R"
+          ],
+          "hardware_objects_tested_per_foot": 185,
+          "snap_studs": [
+            {
+              "xy_mm": [
+                -65.5,
+                -45.5
+              ],
+              "bore_diameter_mm": 4.4,
+              "neck_diameter_mm": 3.8,
+              "radial_retention_mm": 0.42,
+              "collar_seating_gaps_mm": [
+                0.18,
+                0.18
+              ],
+              "adjacent_wall_axial_thickness_mm": [
+                4.8323,
+                4.6189
+              ]
+            },
+            {
+              "xy_mm": [
+                -73.0,
+                -50.5
+              ],
+              "bore_diameter_mm": 4.4,
+              "neck_diameter_mm": 3.8,
+              "radial_retention_mm": 0.42,
+              "collar_seating_gaps_mm": [
+                0.18,
+                0.18
+              ],
+              "adjacent_wall_axial_thickness_mm": [
+                3.9048,
+                4.5207
+              ]
+            },
+            {
+              "xy_mm": [
+                65.5,
+                -45.5
+              ],
+              "bore_diameter_mm": 4.4,
+              "neck_diameter_mm": 3.8,
+              "radial_retention_mm": 0.42,
+              "collar_seating_gaps_mm": [
+                0.18,
+                0.18
+              ],
+              "adjacent_wall_axial_thickness_mm": [
+                4.6055,
+                4.8256
+              ]
+            },
+            {
+              "xy_mm": [
+                73.0,
+                -50.5
+              ],
+              "bore_diameter_mm": 4.4,
+              "neck_diameter_mm": 3.8,
+              "radial_retention_mm": 0.42,
+              "collar_seating_gaps_mm": [
+                0.18,
+                0.18
+              ],
+              "adjacent_wall_axial_thickness_mm": [
+                4.5335,
+                3.9117
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "housing_mm": [
+    176.2425,
+    116.0812,
+    33.8
+  ],
+  "housing_bounds_mm": [
+    [
+      -88.1213,
+      -62.3312,
+      -20.8
+    ],
+    [
+      88.1213,
+      53.75,
+      13.0
+    ]
+  ],
+  "overall_mm": [
+    176.2425,
+    124.2051,
+    44.48
+  ],
+  "overall_bounds_mm": [
+    [
+      -88.1213,
+      -62.3312,
+      -20.8
+    ],
+    [
+      88.1213,
+      61.8739,
+      23.68
+    ]
+  ],
+  "grips": {
+    "L": {
+      "pad_y_range_mm": [
+        -55.0647,
+        -18.4734
+      ],
+      "mid": {
+        "y_mm": -36.769,
+        "center_x_mm": -68.4852,
+        "pad_width_mm": 17.2757,
+        "thickness_mm": 33.4175,
+        "bare_thickness_mm": 31.7953,
+        "pad_x_range_mm": [
+          -77.1231,
+          -59.8474
+        ],
+        "housing_section_width_mm": 162.1496,
+        "isolated_grip_width_mm": null
+      },
+      "tail": {
+        "y_mm": -47.7464,
+        "center_x_mm": -68.9607,
+        "pad_width_mm": 29.2425,
+        "thickness_mm": 29.6243,
+        "bare_thickness_mm": 28.0225,
+        "pad_x_range_mm": [
+          -83.5819,
+          -54.3394
+        ],
+        "housing_section_width_mm": 175.0591,
+        "isolated_grip_width_mm": null
+      },
+      "sampled_skin_seating_offset_mm": [
+        -0.0411,
+        0.0195
+      ],
+      "splay_deg": 2.4801
+    },
+    "R": {
+      "pad_y_range_mm": [
+        -55.0647,
+        -18.4734
+      ],
+      "mid": {
+        "y_mm": -36.769,
+        "center_x_mm": 68.4852,
+        "pad_width_mm": 17.2757,
+        "thickness_mm": 33.4202,
+        "bare_thickness_mm": 31.798,
+        "pad_x_range_mm": [
+          59.8474,
+          77.1231
+        ],
+        "housing_section_width_mm": 162.1496,
+        "isolated_grip_width_mm": null
+      },
+      "tail": {
+        "y_mm": -47.7464,
+        "center_x_mm": 68.9607,
+        "pad_width_mm": 29.2425,
+        "thickness_mm": 29.5992,
+        "bare_thickness_mm": 27.9975,
+        "pad_x_range_mm": [
+          54.3394,
+          83.5819
+        ],
+        "housing_section_width_mm": 175.0591,
+        "isolated_grip_width_mm": null
+      },
+      "sampled_skin_seating_offset_mm": [
+        -0.0427,
+        0.025
+      ],
+      "splay_deg": 2.4801
+    }
+  }
+}
