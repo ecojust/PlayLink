@@ -1,3 +1,5 @@
+import { createRoadSigns } from './city-signs.js';
+
 // Geometry and physics use the map's local metres (+X east, +Z south).
 // The stock car, AI and dashboard use longitudinal d and rightward lateral.
 const CELL = 48;
@@ -278,6 +280,7 @@ function createStreets(T, ctx, map) {
       layer('道路沥青', 0x4a4d52, asphalt, true);
       layer('车道线与人行横道', 0xe3e4da, white);
       layer('双黄线', 0xe5b24e, yellow);
+      group.add(createRoadSigns(T, map));
       ctx.scene.add(group);
     },
     update() { for (const m of materials) m.roughness = .84 - .53 * ctx.state.wetness; },
