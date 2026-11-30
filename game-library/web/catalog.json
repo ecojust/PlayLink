@@ -5585,7 +5585,7 @@
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html",
-      "versionCode": 2,
+      "versionCode": 3,
       "kind": "project",
       "files": [
         {
@@ -5597,6 +5597,11 @@
           "path": "web/lujiazui-drive/android-entry.html",
           "bytes": 697,
           "sha256": "2c60b93c6f380813812c9fabb1907b6b0442ee11a52e6c0dc62273e3d87c3f78"
+        },
+        {
+          "path": "web/lujiazui-drive/city-aurora.js",
+          "bytes": 5449,
+          "sha256": "8cb3e2f95efad0ce533abbd997cac91dc214e2fb663e480ed03de1b9fdfeb1a0"
         },
         {
           "path": "web/lujiazui-drive/city-map-data.js",
@@ -5619,14 +5624,24 @@
           "sha256": "5e9ac6ca88c617eaab601aedb255afc198f102a20da68ac6ffecf1dbf1d48464"
         },
         {
+          "path": "web/lujiazui-drive/city-skywalk-data.js",
+          "bytes": 6312,
+          "sha256": "7118589bd6ae6f004b1532742d185605f97f64fbe3a12dcbf07e06672a2af0a1"
+        },
+        {
+          "path": "web/lujiazui-drive/city-skywalk.js",
+          "bytes": 13272,
+          "sha256": "1b0208f86d968020bbc926dd45a1e1d1409ad309191dd759283a73c427b9685a"
+        },
+        {
           "path": "web/lujiazui-drive/city-streets.js",
-          "bytes": 23257,
-          "sha256": "88f801275130fb68896930dc96e4c4204124e06aa955d5225fdf3662e2fb3007"
+          "bytes": 25458,
+          "sha256": "71c8e0926710d5afefec1c7ce8cca9c78d800a0171ec4304e3f0cea299ab3d67"
         },
         {
           "path": "web/lujiazui-drive/city-visuals.js",
-          "bytes": 18204,
-          "sha256": "06bd1e986cb6b37d78234e4bbefc4f36fab27c3570b6ef871836a4e8d7cf6f0d"
+          "bytes": 19201,
+          "sha256": "4c60ae40bd5bd7072e895ea48f8469b86ac9b3793bc1af2389fddae6c45f9e47"
         },
         {
           "path": "web/lujiazui-drive/city-world.js",
@@ -5666,7 +5681,7 @@
         {
           "path": "web/lujiazui-drive/game-config.json",
           "bytes": 620,
-          "sha256": "6425597f019266a6ac0830fa60d0c974ef13193dac006d89bdb41256506648cf"
+          "sha256": "3a1db63dccee22824757f9ad75e2ec4dc2c7534f02619738a9b99214b6bc86a7"
         },
         {
           "path": "web/lujiazui-drive/horizon-drive.css",
@@ -5690,8 +5705,8 @@
         },
         {
           "path": "web/lujiazui-drive/map-attribution.txt",
-          "bytes": 3386,
-          "sha256": "c5b212a7d78def3d6b51b4b215fea16f8bb069a793e885580fc473075911ebb1"
+          "bytes": 3960,
+          "sha256": "be03e3579e311b4716e50741d2a697ec0232733301c2d0005fcc5264464a2fc3"
         },
         {
           "path": "web/lujiazui-drive/pause-map.js",
