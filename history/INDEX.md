@@ -7,7 +7,7 @@
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
 | [2026-11-30-008](2026-11-30-008.md) | completed | 长夜薪火荒野角色与手柄适配 | [网页版](https://ecojust.github.io/pureTV/games/emberwake/tv.html) · [PR #162](https://github.com/ecojust/pureTV/pull/162)，规则、五种输入路径与管理器验包通过。 |
-| [2026-11-30-007](2026-11-30-007.md) | in_progress | 移除七款游戏，前三款可恢复原作 | 已验证 55 款游戏、双语首页和三个原站入口，等待合并与 Pages 部署。 |
+| [2026-11-30-007](2026-11-30-007.md) | completed | 移除七款游戏，前三款可恢复原作 | [PR #161](https://github.com/ecojust/pureTV/pull/161) 已合并。[游戏主页](https://ecojust.github.io/pureTV/)已发布 55 款本地游戏及三个原站入口，七个旧地址均已下线。 |
 | [2026-11-30-006](2026-11-30-006.md) | in-progress | 新增五款手柄网页游戏 | 原四款交付记录见 006。长夜薪火后续改用原创荒野角色，见 [008](2026-11-30-008.md)。 |
 | [2026-11-30-005](2026-11-30-005.md) | completed | 篮球双队全场赛与球星外观 | [《全场争锋》1.2](https://ecojust.github.io/pureTV/games/opus-2k/tv.html)重做单人跟拍、十人外观和篮球动作，双人共享全场。已验证四节、加时、模拟手柄和电视验包。[实拍对照](../reference/docs/guide/opus-2k/comparison.jpg) · [PR #159](https://github.com/ecojust/pureTV/pull/159) |
 | [2026-11-30-004](2026-11-30-004.md) | completed | 新增游戏《长风》 | [网页版](https://ecojust.github.io/pureTV/games/long-wind/tv.html)已上线，桌面输入、扫码手机、Wi-Fi 手柄与电视验包通过。[PR #156](https://github.com/ecojust/pureTV/pull/156) |
