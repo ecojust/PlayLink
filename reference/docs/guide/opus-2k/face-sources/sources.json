@@ -1,0 +1,225 @@
+[
+  {
+    "key": "james",
+    "name": "LeBron James",
+    "title": "LeBron James",
+    "author": "Erik Drost",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:LeBron_James_-_51959723161_%28cropped%29.jpg",
+    "originalUrl": "https://live.staticflickr.com/65535/51959723161_06dc8ba91f_o.jpg",
+    "sha256": "b1af9b44a0bf61c40a9c5b60b141f7b5732eac91767ead8184a8f3f97d94c8f6",
+    "originalSource": [
+      "https://www.flickr.com/photos/edrost88/51959723161/"
+    ],
+    "authorLinks": [],
+    "crop": [
+      0.290698,
+      0.105499,
+      0.554506,
+      0.332728
+    ]
+  },
+  {
+    "key": "antetokounmpo",
+    "name": "Giannis Antetokounmpo",
+    "title": "Giannis Antetokounmpo (51915153421) (cropped).jpg",
+    "author": "Erik Drost",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_%2851915153421%29_%28cropped%29.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Giannis_Antetokounmpo_%2851915153421%29_%28cropped%29.jpg",
+    "sha256": "70bbfb5f2097b5082ad6990b0f581dc9a1fd2edcea328c737c649135ecc99d7e",
+    "originalSource": [
+      "https://www.flickr.com/photos/edrost88/51915153421/"
+    ],
+    "authorLinks": [],
+    "crop": [
+      0.244456,
+      0.001557,
+      0.555957,
+      0.316076
+    ]
+  },
+  {
+    "key": "iverson",
+    "name": "Allen Iverson",
+    "title": "Allen Iverson 08 B.jpg",
+    "author": "Keith Allison",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Allen_Iverson_08_B.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Allen_Iverson_08_B.jpg",
+    "sha256": "1ff7971dcff00f4d5ad62f147dacfe34ec79e3415914d52e075eab5d3451b57a",
+    "originalSource": [
+      "https://commons.wikimedia.org/wiki/File:Allen_Iverson_08.jpg",
+      "https://www.flickr.com/photos/keithallison/3097574750/in/album-72157612013217997/"
+    ],
+    "authorLinks": [
+      "https://www.flickr.com/photos/keithallison/"
+    ],
+    "crop": [
+      0.168224,
+      0,
+      0.908411,
+      0.849673
+    ]
+  },
+  {
+    "key": "jokic",
+    "name": "Nikola Jokić",
+    "title": "Nikola Jokic (51914124577).jpg",
+    "author": "Erik Drost",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Nikola_Jokic_%2851914124577%29.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Nikola_Jokic_%2851914124577%29.jpg",
+    "sha256": "d1231741f0d8775fa621ee78e2c4152dbc2eeff7ce5fe9aabc5536928267b15b",
+    "originalSource": [
+      "https://www.flickr.com/photos/edrost88/51914124577/"
+    ],
+    "authorLinks": [
+      "https://www.flickr.com/people/62091376@N03"
+    ],
+    "crop": [
+      0.203216,
+      0.007752,
+      0.625091,
+      0.397771
+    ]
+  },
+  {
+    "key": "curry",
+    "name": "Stephen Curry",
+    "title": "Steph Curry P20230117AS-1347 (cropped).jpg",
+    "author": "Adam Schultz / The White House",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-POTUS",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Steph_Curry_P20230117AS-1347_%28cropped%29.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Steph_Curry_P20230117AS-1347_%28cropped%29.jpg",
+    "sha256": "e787535fba243ef60b29d5298af09a5f5a2edbf4e9df479c0ee77798dbe680ab",
+    "originalSource": [
+      "https://www.flickr.com/photos/whitehouse/52636094948/"
+    ],
+    "authorLinks": [],
+    "crop": [
+      0.156309,
+      0,
+      0.909605,
+      0.705799
+    ]
+  },
+  {
+    "key": "bryant",
+    "name": "Kobe Bryant",
+    "title": "DSC02663",
+    "author": "Bryan Horowitz",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_in_2010-3.jpg",
+    "originalUrl": "https://live.staticflickr.com/5176/5438211800_6e6320c404_o.jpg",
+    "sha256": "fe225ae8375ec9835923f1a80d21e32b18f027918f0e1c9303751cb036ff3e34",
+    "originalSource": [
+      "https://www.flickr.com/photos/chamberoffear/5438211800/"
+    ],
+    "authorLinks": [],
+    "crop": [
+      0.088976,
+      0,
+      0.454138,
+      0.5299
+    ]
+  },
+  {
+    "key": "nowitzki",
+    "name": "Dirk Nowitzki",
+    "title": "Dirk Nowitzki 2 (cropped).jpg",
+    "author": "Keith Allison",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Dirk_Nowitzki_2_%28cropped%29.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Dirk_Nowitzki_2_%28cropped%29.jpg",
+    "sha256": "c7f18a505fe1ef70db231710a7be27adcd7637c20252c710585dadd17dc299b9",
+    "originalSource": [
+      "https://www.flickr.com/photos/27003603@N00/3126427629/"
+    ],
+    "authorLinks": [
+      "https://www.flickr.com/people/27003603@N00"
+    ],
+    "crop": [
+      0.302703,
+      0,
+      0.773745,
+      0.477045
+    ]
+  },
+  {
+    "key": "oneal",
+    "name": "Shaquille O'Neal",
+    "title": "Shaquille O'Neal Free Throw.jpg",
+    "author": "Keith Allison",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Shaquille_O%27Neal_Free_Throw.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Shaquille_O%27Neal_Free_Throw.jpg",
+    "sha256": "249930bee948e3a19085ef256db87d92ff7f7dfb9f9034bc7678018b0f8b3d13",
+    "originalSource": [
+      "https://www.flickr.com/photos/27003603@N00/3230928864/"
+    ],
+    "authorLinks": [
+      "https://www.flickr.com/people/27003603@N00"
+    ],
+    "crop": [
+      0.379491,
+      0.090024,
+      0.687813,
+      0.349148
+    ]
+  },
+  {
+    "key": "harden",
+    "name": "James Harden",
+    "title": "James Harden at NBA All-Star Weekend Center Court 2016",
+    "author": "lam_chihang",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:All-Star_Game_Weekend_James_Harden_at_NBA_All-Star_Weekend_Center_Court_2016_%2824669790309%29.jpg",
+    "originalUrl": "https://live.staticflickr.com/1515/24669790309_4a745d7fe5_o.jpg",
+    "sha256": "eaa3b3e37127d46aa956e5c671336eb512a1824fd63f1f033935a19547fbce3e",
+    "originalSource": [
+      "https://www.flickr.com/photos/lam_chihang/24669790309/"
+    ],
+    "authorLinks": [
+      "https://www.flickr.com/people/12316147@N05"
+    ],
+    "crop": [
+      0.113531,
+      0,
+      0.59375,
+      0.872633
+    ]
+  },
+  {
+    "key": "durant",
+    "name": "Kevin Durant",
+    "title": "Kevin Durant Day",
+    "author": "Maryland GovPics",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Kevin_Durant_Day_%2836573174561%29_%28cropped%29.jpg",
+    "originalUrl": "https://live.staticflickr.com/4365/36573174561_fe16460ed8_o.jpg",
+    "sha256": "70b90bede48d7874d75a185ed050302bb55ce54097f21966c4294b5d77cb0fc5",
+    "originalSource": [
+      "https://www.flickr.com/photos/mdgovpics/36573174561/"
+    ],
+    "authorLinks": [
+      "https://www.flickr.com/people/64018555@N03"
+    ],
+    "crop": [
+      0.329652,
+      0,
+      0.510327,
+      0.345905
+    ]
+  }
+]
