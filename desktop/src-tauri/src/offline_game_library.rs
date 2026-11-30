@@ -53,6 +53,8 @@ pub(crate) struct Game {
     pub id: String,
     pub(crate) zh: String,
     pub(crate) en: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    author: Option<String>,
     category: String,
     pub kind: String,
     #[serde(rename = "playUrl", skip_serializing)]
@@ -157,6 +159,16 @@ impl Catalog {
 
     fn with_release_projects(mut self) -> Result<Self, String> {
         let release = Self::parse(ORIGINAL_INDEX)?;
+        // Upgrade display metadata in old mirrors and cache files independently of asset versions.
+        for entry in &mut self.games {
+            if entry.author.as_deref().unwrap_or_default().trim().is_empty() {
+                if let Ok(original) = release.game(&entry.id) {
+                    entry.author.clone_from(&original.author);
+                    entry.zh.clone_from(&original.zh);
+                    entry.en.clone_from(&original.en);
+                }
+            }
+        }
         for mut game in release.games.into_iter().filter(Game::official_web_project) {
             game.release_base = Some(RELEASE_SOURCE);
             match self.games.iter_mut().find(|entry| entry.id == game.id) {
@@ -670,6 +682,8 @@ mod tests {
         let mut stale = serde_json::to_value(old).unwrap();
         let games = stale["games"].as_array_mut().unwrap();
         let category = games[0]["category"].clone();
+        games[0].as_object_mut().unwrap().remove("author");
+        games[0]["zh"] = "Old localized title".into();
         for id in ["silent-meridian", "zof-duty", "new-game"] {
             games.push(serde_json::json!({
                 "id": id, "zh": id, "en": id, "category": category,
@@ -681,7 +695,12 @@ mod tests {
         // Simulate upgrading with a catalog saved before the games were removed.
         fs::write(directory.path().join("game-library/catalog.json"), raw).unwrap();
         let offline = saved(directory.path()).unwrap();
+        let release = Catalog::parse(ORIGINAL_INDEX).unwrap();
+        let original = release.game("tetris").unwrap();
         for index in [fresh, offline] {
+            let upgraded = index.game("tetris").unwrap();
+            assert_eq!(upgraded.zh, original.zh);
+            assert_eq!(upgraded.author, original.author);
             assert!(index.game("silent-meridian").is_err());
             assert!(index.game("zof-duty").is_err());
             assert!(index.game("tetris").is_ok());

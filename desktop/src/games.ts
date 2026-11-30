@@ -9,6 +9,7 @@ import type {TestedGamepad} from './gamepad-test';
 import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-packaging';
 import retiredWebGames from './retired-web-games.json';
+import gameCredits from '../../tools/pc-games/game-credits.json';
 
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
 const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
@@ -17,7 +18,7 @@ const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; releaseBase?:string; controls?:{zh:string; en:string}};
+type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; releaseBase?:string; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
 function hasWebPackage(game:Game):boolean {
@@ -33,6 +34,7 @@ function validCatalog(catalog:Catalog):boolean {
     typeof entry.zh === 'string' && typeof entry.en === 'string';
   return catalog?.version === 1 && Array.isArray(catalog.groups) && catalog.groups.every(named) &&
     Array.isArray(catalog.shared) && Array.isArray(catalog.games) && catalog.games.every(game => named(game) &&
+      (game.author == null || typeof game.author === 'string') &&
       Array.isArray(game.files) && game.files.every(file => file && typeof file.path === 'string' && Number.isSafeInteger(file.bytes)) &&
       catalog.groups.some(group => group.id === game.category) &&
       ['project', 'online', 'hosted'].includes(game.kind) && (!game.controls ||
@@ -52,10 +54,10 @@ async function browserCatalog():Promise<Catalog> {
 }
 
 type LocalGame = {
-  id:string; title:string; directory:string; cover:string | null; coverUrl:string | null; metadataError:string | null;
+  id:string; title:string; author?:string; directory:string; cover:string | null; coverUrl:string | null; metadataError:string | null;
 };
 type GameCard = {
-  id:string; title:string; cover:string | null; source:GameSource; playable:boolean; deployable:boolean;
+  id:string; title:string; author?:string; cover:string | null; source:GameSource; playable:boolean; deployable:boolean;
   details?:string; downloaded?:boolean;
 };
 type GameSource = 'online' | 'local';
@@ -235,7 +237,7 @@ export class Games {
       ${this.localGames.length ? `<div class="web-game-grid">${this.localGames.map(game => {
         const error = game.metadataError || (!game.coverUrl ? t('请补充 game.json 和封面，然后重新添加此文件夹。') : '');
         const details = error ? `${message(error)} · ${game.directory}` : '';
-        return this.gameCard({id:game.id, title:game.title, source:'local', cover:game.coverUrl,
+        return this.gameCard({id:game.id, title:game.title, author:game.author, source:'local', cover:game.coverUrl,
           playable:true, deployable:!error, details});
       }).join('')}</div>` :
         `<p class="hint">${this.localLoading ? t('正在读取游戏列表…') : t('选择包含 index.html、game.json 和封面图片的文件夹。')}</p>`}
@@ -250,7 +252,19 @@ export class Games {
     try {
       const catalog = desktop ? await invoke<Catalog>('game_library_catalog') : await browserCatalog();
       if (!validCatalog(catalog)) throw new Error(t('游戏列表格式无效。'));
-      if (!desktop) catalog.games = catalog.games.filter(game => !retiredWebGames.includes(game.id));
+      if (!desktop) {
+        catalog.games = catalog.games.filter(game => !retiredWebGames.includes(game.id));
+        // Some mirrors still serve titles from before original credits were recorded.
+        const credits = new Map<string, {title:string; titleEn?:string; author:string}>(Object.entries(gameCredits));
+        for (const game of catalog.games) {
+          const credit = credits.get(game.id);
+          if (!game.author?.trim() && credit) {
+            game.zh = credit.title;
+            game.en = credit.titleEn ?? credit.title;
+            game.author = credit.author;
+          }
+        }
+      }
       // A download may finish after the native command snapshots its cache status.
       for (const game of catalog.games) {
         const completed = this.completedDuringRefresh.get(game.id);
@@ -303,11 +317,14 @@ export class Games {
     const description = game.details ? detailsId : game.downloaded ? 'downloaded-' + id : '';
     const badge = game.downloaded ? this.downloadedBadge(game.id) : '';
     const image = game.cover ? `<img loading="lazy" src="${escape(game.cover)}" alt="">` : '';
+    const author = game.author?.trim();
+    const byline = author ? `${t('原作者')} · ${escape(author)}` : t('未知作者');
     const deployLabel = t('部署到电视');
     return `<article class="web-game-card${desktop ? ' with-deploy' : ''}">
       <button type="button" class="web-game-cover" data-play-${suffix}="${id}" aria-label="${title}"${game.playable ? '' : ' disabled'}${description ? ` aria-describedby="${description}"` : ''}>
         <span class="web-game-image"><span class="web-game-placeholder" aria-hidden="true">${this.icon('gamepad')}${image ? '' : t('缺少封面')}</span>${image}${badge}</span>
         <strong>${title}</strong></button>
+      <small class="web-game-author">${byline}</small>
       ${game.details ? `<small class="web-game-unavailable" id="${detailsId}">${escape(game.details)}</small>` : ''}
       ${desktop ? `<button type="button" class="web-game-deploy" data-deploy-${suffix}="${id}"
         aria-label="${title} · ${deployLabel}"${game.deployable ? '' : ` disabled aria-describedby="${detailsId}"`}>
@@ -333,7 +350,7 @@ export class Games {
       const imagePath = encodeURIComponent(game.id) + (game.kind === 'hosted' ? '/thumb.webp' : '/thumb.png');
       const playable = hasWebPackage(game);
       const coverBase = desktop && game.releaseBase ? game.releaseBase + 'web/' : libraryWeb;
-      return this.gameCard({id:game.id, title:gameName(game), cover:coverBase + imagePath, source:'online',
+      return this.gameCard({id:game.id, title:gameName(game), author:game.author, cover:coverBase + imagePath, source:'online',
         playable, deployable:true, downloaded:desktop && playable && game.downloaded,
         details:playable ? '' : t('暂无可下载的游戏包')});
     };

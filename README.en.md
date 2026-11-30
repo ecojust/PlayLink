@@ -101,13 +101,13 @@ Play the originals on their creators’ sites. [Original Claude artifact (sign-i
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/neon-rush/tv.html?lang=en"><img src="game-library/web/neon-rush/thumb.png" width="180" alt=""><br>Neon Rush</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/used-car-racing/tv.html?lang=en"><img src="game-library/web/used-car-racing/thumb.png" width="180" alt=""><br>Used Car Racing</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/backroad-rally/tv.html?lang=en"><img src="game-library/web/backroad-rally/thumb.png" width="180" alt=""><br>Backroad Rally</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/ponpoko-kart/tv.html?lang=en"><img src="game-library/web/ponpoko-kart/thumb.png" width="180" alt=""><br>Ponpoko Kart</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/neon-rush/tv.html?lang=en"><img src="game-library/web/neon-rush/thumb.png" width="180" alt=""><br>Neon Rush TV</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/used-car-racing/tv.html?lang=en"><img src="game-library/web/used-car-racing/thumb.png" width="180" alt=""><br>Used Car Racing TV</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/backroad-rally/tv.html?lang=en"><img src="game-library/web/backroad-rally/thumb.png" width="180" alt=""><br>backroad rally</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/ponpoko-kart/tv.html?lang=en"><img src="game-library/web/ponpoko-kart/thumb.png" width="180" alt=""><br>ぽんぽこカート</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/night-racer/tv.html?lang=en"><img src="game-library/web/night-racer/thumb.png" width="180" alt=""><br>Night Racer</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/night-racer/tv.html?lang=en"><img src="game-library/web/night-racer/thumb.png" width="180" alt=""><br>夜行赛车 Night Racer</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/penguintrack/tv.html?lang=en"><img src="game-library/web/penguintrack/thumb.png" width="180" alt=""><br>Penguintrack</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/last-track/tv.html?lang=en"><img src="game-library/web/last-track/thumb.png" width="180" alt=""><br>Last Track</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dirt-crown/tv.html?lang=en"><img src="game-library/web/dirt-crown/thumb.png" width="180" alt=""><br>Dirt Crown</a></td>
@@ -116,7 +116,7 @@ Play the originals on their creators’ sites. [Original Claude artifact (sign-i
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rush/tv.html?lang=en"><img src="game-library/web/turbo-kart-rush/thumb.png" width="180" alt=""><br>Turbo Kart Rush</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kart-rush/tv.html?lang=en"><img src="game-library/web/kart-rush/thumb.png" width="180" alt=""><br>Kart Rush</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kart-royale/tv.html?lang=en"><img src="game-library/web/kart-royale/thumb.png" width="180" alt=""><br>Kart Royale</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/qq-speed/tv.html?lang=en"><img src="game-library/web/qq-speed/thumb.png" width="180" alt=""><br>QQ Speed</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/qq-speed/tv.html?lang=en"><img src="game-library/web/qq-speed/thumb.png" width="180" alt=""><br>QQ 飞车</a></td>
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html?lang=en"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
@@ -138,19 +138,19 @@ Play the originals on their creators’ sites. [Original Claude artifact (sign-i
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/alien-shooter/tv.html?lang=en"><img src="game-library/web/alien-shooter/thumb.png" width="180" alt=""><br>Alien Shooter</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/cf-transport-ship/tv.html?lang=en"><img src="game-library/web/cf-transport-ship/thumb.png" width="180" alt=""><br>CF Transport Ship</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/alien-shooter/tv.html?lang=en"><img src="game-library/web/alien-shooter/thumb.png" width="180" alt=""><br>Alien Shooter TV</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/cf-transport-ship/tv.html?lang=en"><img src="game-library/web/cf-transport-ship/thumb.png" width="180" alt=""><br>运输船 · 穿越火线 3D</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/clawd-pop/tv.html?lang=en"><img src="game-library/web/clawd-pop/thumb.png" width="180" alt=""><br>Clawd Pop 3D</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/operation-ironhold/tv.html?lang=en"><img src="game-library/web/operation-ironhold/thumb.png" width="180" alt=""><br>Operation Ironhold</a></td>
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kindle/tv.html?lang=en"><img src="game-library/web/kindle/thumb.png" width="180" alt=""><br>KINDLE</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nerd-of-duty/tv.html?lang=en"><img src="game-library/web/nerd-of-duty/thumb.png" width="180" alt=""><br>Nerd of Duty</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nerd-of-duty/tv.html?lang=en"><img src="game-library/web/nerd-of-duty/thumb.png" width="180" alt=""><br>NERD OF DUTY</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/gogh-strike/tv.html?lang=en"><img src="game-library/web/gogh-strike/thumb.png" width="180" alt=""><br>Gogh Strike</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>Long Wind</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
@@ -176,13 +176,13 @@ Play the originals on their creators’ sites. [Original Claude artifact (sign-i
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nova-lancer/tv.html?lang=en"><img src="game-library/web/nova-lancer/thumb.png" width="180" alt=""><br>Nova Lancer</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/super-mario/tv.html?lang=en"><img src="game-library/web/super-mario/thumb.png" width="180" alt=""><br>Super Mario</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nova-lancer/tv.html?lang=en"><img src="game-library/web/nova-lancer/thumb.png" width="180" alt=""><br>NOVA LANCER</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/super-mario/tv.html?lang=en"><img src="game-library/web/super-mario/thumb.png" width="180" alt=""><br>Super Mario Bros.</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/jackal/tv.html?lang=en"><img src="game-library/web/jackal/thumb.png" width="180" alt=""><br>Jackal</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/tank/tv.html?lang=en"><img src="game-library/web/tank/thumb.png" width="180" alt=""><br>Tank</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/tank/tv.html?lang=en"><img src="game-library/web/tank/thumb.png" width="180" alt=""><br>Battle City</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/glup/tv.html?lang=en"><img src="game-library/web/glup/thumb.png" width="180" alt=""><br>GLUP</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/glup/tv.html?lang=en"><img src="game-library/web/glup/thumb.png" width="180" alt=""><br>GLUP — Nila y el pez gato</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kaboom-arena/tv.html?lang=en"><img src="game-library/web/kaboom-arena/thumb.png" width="180" alt=""><br>Kaboom Arena</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/mechapede/tv.html?lang=en"><img src="game-library/web/mechapede/thumb.png" width="180" alt=""><br>Mechapede</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/marti/tv.html?lang=en"><img src="game-library/web/marti/thumb.png" width="180" alt=""><br>Martı · Seagull Run</a></td>
@@ -196,7 +196,7 @@ Play the originals on their creators’ sites. [Original Claude artifact (sign-i
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/emberbrood/tv.html?lang=en"><img src="game-library/web/emberbrood/thumb.png" width="180" alt=""><br>Emberbrood</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/lumenrift/tv.html?lang=en"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>Lumenrift</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/lumenrift/tv.html?lang=en"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>LUMENRIFT</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starfall/tv.html?lang=en"><img src="game-library/web/starfall/thumb.png" width="180" alt=""><br>Starfall</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/emberwake/tv.html?lang=en"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>Emberwake</a></td>
   </tr>
@@ -236,59 +236,61 @@ Play the originals on their creators’ sites. [Original Claude artifact (sign-i
 
 MAAD MAXXING requires a GPU and browser with WebGPU support. On Android TV, the system WebView must also support WebGPU. Starry Nightrider runs offline in single-player mode and stores your personal best on the device.
 
-Long Wind requires WebGL 2. The GitHub Pages version loads character models and motion capture from the author’s site. The Manager download and TV package use built-in procedural characters and support offline play.
+长风 · Long Wind requires WebGL 2. The GitHub Pages version loads character models and motion capture from the author’s site. The Manager download and TV package use built-in procedural characters and support offline play.
 
 KINDLE requires WebGL 2. Its macOS 0.1.0 package passed native Apple Silicon and Rosetta testing. The game did not finish initializing on the Intel Mac test runner. The signed Android TV 0.1.1 build has only partial emulator verification.
 
 ### Game sources, authors and licenses
 
-Licenses apply to the source revision used by pureTV. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
+Licenses apply to the source revision used by pureTV. The author column credits the creators of Super Mario Bros., Jackal, Battle City, Tetris and Magic Jewelry. The code licenses for these five entries cover the independent pureTV implementations by ecojust / 桔子桑. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
 
 | Game | Original repository or release page | Author | Game code license |
 | --- | --- | --- | --- |
-| Neon Rush | [ecojust/pureTV / neon-rush](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/neon-rush) | ecojust / 桔子桑 | [MIT](game-library/web/neon-rush/puretv-licenses/game-LICENSE) |
-| Used Car Racing | [ecojust/pureTV / used-car-racing](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/used-car-racing) | ecojust / 桔子桑 | [MIT](game-library/web/used-car-racing/puretv-licenses/game-LICENSE) |
-| Backroad Rally | [jason-c-dev/backroad-rally](https://github.com/jason-c-dev/backroad-rally) | jason-c-dev | [MIT](game-library/web/backroad-rally/puretv-licenses/game-LICENSE) |
-| Ponpoko Kart | [tanuu5/ponpoko-kart](https://github.com/tanuu5/ponpoko-kart) | たぬ (tanuu5) | [MIT](game-library/web/ponpoko-kart/puretv-licenses/game-LICENSE) |
-| Night Racer | [zhuqipaopao-maker/night-racer-public](https://github.com/zhuqipaopao-maker/night-racer-public) | zhuqipaopao | [MIT](game-library/web/night-racer/puretv-licenses/game-LICENSE) |
+| Neon Rush TV | [ecojust/pureTV / neon-rush](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/neon-rush) | ecojust / 桔子桑 | [MIT](game-library/web/neon-rush/puretv-licenses/game-LICENSE) |
+| Used Car Racing TV | [ecojust/pureTV / used-car-racing](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/used-car-racing) | ecojust / 桔子桑 | [MIT](game-library/web/used-car-racing/puretv-licenses/game-LICENSE) |
+| backroad rally | [jason-c-dev/backroad-rally](https://github.com/jason-c-dev/backroad-rally) | jason-c-dev | [MIT](game-library/web/backroad-rally/puretv-licenses/game-LICENSE) |
+| ぽんぽこカート | [tanuu5/ponpoko-kart](https://github.com/tanuu5/ponpoko-kart) | たぬ | [MIT](game-library/web/ponpoko-kart/puretv-licenses/game-LICENSE) |
+| 夜行赛车 Night Racer | [zhuqipaopao-maker/night-racer-public](https://github.com/zhuqipaopao-maker/night-racer-public) | zhuqipaopao | [MIT](game-library/web/night-racer/puretv-licenses/game-LICENSE) |
 | Penguintrack | [SilverNinja71/Penguin-Track](https://github.com/SilverNinja71/Penguin-Track) | SilverNinja71 / Spear-Mace PVP Contributors | [MIT](game-library/web/penguintrack/puretv-licenses/game-LICENSE) |
 | Last Track | [alexander-uspenskiy/LastTrack](https://github.com/alexander-uspenskiy/LastTrack) | Alexander Uspenskiy | [MIT](game-library/web/last-track/puretv-licenses/game-LICENSE) |
 | Dirt Crown | [triptych/web-games-andrew / game-069](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-069) | Andrew Wooldridge | [MIT](game-library/web/dirt-crown/puretv-licenses/game-LICENSE) |
 | Turbo Kart Rush | [bridge-mind/turbo-kart-rush](https://github.com/bridge-mind/turbo-kart-rush) | BridgeMind | [MIT](game-library/web/turbo-kart-rush/puretv-licenses/game-LICENSE) |
 | Kart Rush | [stevkazt/kart-rush](https://github.com/stevkazt/kart-rush) | stevkazt | [Undeclared](game-library/web/kart-rush/puretv-licenses/game-NOTICE.md) |
 | Kart Royale | [ryancampbell/kart-royale](https://github.com/ryancampbell/kart-royale) | Ryan Campbell | [MIT (LICENSE), ISC (package.json)](game-library/web/kart-royale/puretv-licenses/game-NOTICE.md) |
-| QQ Speed | [riba2534/claude-opus-5-5-demo / qq-speed](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/qq-speed) | riba2534 | [ISC (package.json)](game-library/web/qq-speed/puretv-licenses/game-NOTICE.md) |
+| QQ 飞车 | [riba2534/claude-opus-5-5-demo / qq-speed](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/qq-speed) | riba2534 | [ISC (package.json)](game-library/web/qq-speed/puretv-licenses/game-NOTICE.md) |
 | Turbo Kart Rally | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/puretv-licenses/game-LICENSE) |
 | Dolmuş | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/puretv-licenses/game-LICENSE) |
 | Horizon Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [Undeclared](reference/docs/guide/horizon-drive/README.md) |
 | Lujiazui Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [Lujiazui map and scene](game-library/web/lujiazui-drive/) | vuyp (engine), pureTV (scene), OpenStreetMap contributors (map) | [Map data ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [Original game undeclared](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [Original release](https://maad-maxxing.vercel.app/) | Andrew Blumson | [Undeclared](game-library/web/maad-maxxing/NOTICE.md) |
 | Starry Nightrider | [Original release](https://starrynightrider.com/) | @ebbyamir | [Undeclared](game-library/web/starry-nightrider/NOTICE.txt) |
-| Alien Shooter | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
-| CF Transport Ship | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
-| Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder and the Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
+| Alien Shooter TV | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
+| 运输船 · 穿越火线 3D | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
+| Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder / Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
 | Operation Ironhold | [StarKnightt/operation-ironhold](https://github.com/StarKnightt/operation-ironhold) | StarKnightt | [MIT](game-library/web/operation-ironhold/puretv-licenses/game-LICENSE) |
 | KINDLE | [TonyDowney/kindle](https://github.com/TonyDowney/kindle) | Tony Downey | [MIT](game-library/web/kindle/puretv-licenses/game-LICENSE) |
-| Nerd of Duty | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | sytaylor / mshumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
-| Gogh Strike | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter and the Gogh Strike contributors | [MIT](game-library/web/gogh-strike/puretv-licenses/game-LICENSE) |
+| NERD OF DUTY | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | Fintech NerdCon / Matt Shumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
+| Gogh Strike | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter and Gogh Strike contributors | [MIT](game-library/web/gogh-strike/puretv-licenses/game-LICENSE) |
 | Claude of Tanks | [Kevin-Liu-01/Claude-of-Tanks](https://github.com/Kevin-Liu-01/Claude-of-Tanks) | Kevin B. Liu | [MIT](game-library/web/claude-of-tanks/puretv-licenses/game-LICENSE) |
-| Long Wind | [jbang2004/long-wind](https://github.com/jbang2004/long-wind) | jbang2004 | [Code (MIT)](game-library/web/long-wind/LICENSE) · [Poly Haven assets (CC0), fonts (OFL), and terms for online character models and motion capture](game-library/web/long-wind/CREDITS.md) |
-| Saltline | [Claude Artifact](https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA) | Felix Rieseberg / Claude Fable 5.2 | [Undeclared](game-library/web/saltline/NOTICE.md) |
-| Valle Morta | [Leonxlnx/valle-morta](https://github.com/Leonxlnx/valle-morta) | Leonxlnx and the Valle Morta contributors | [MIT](game-library/web/valle-morta/LICENSE.txt) · [Audio credits (CC0, CC BY 3.0 or 4.0)](game-library/web/valle-morta/assets/audio/CREDITS.md) |
+| 长风 · Long Wind | [jbang2004/long-wind](https://github.com/jbang2004/long-wind) | jbang2004 | [Code (MIT)](game-library/web/long-wind/LICENSE) · [Poly Haven assets (CC0), fonts (OFL), and terms for online character models and motion capture](game-library/web/long-wind/CREDITS.md) |
+| Saltline | [Claude Artifact](https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA) | Claude Fable 5.2 / Felix Rieseberg | [Undeclared](game-library/web/saltline/NOTICE.md) |
+| Valle Morta | [Leonxlnx/valle-morta](https://github.com/Leonxlnx/valle-morta) | Leonxlnx / Valle Morta contributors | [MIT](game-library/web/valle-morta/LICENSE.txt) · [Audio credits (CC0, CC BY 3.0 or 4.0)](game-library/web/valle-morta/assets/audio/CREDITS.md) |
+| Wildbrush | [orbworlds/wildbrush](https://github.com/orbworlds/wildbrush) | Orb | [MIT](game-library/web/wildbrush/LICENSE.txt) |
 | OpenAero DFW | [mutaaf/openaero-dfw](https://github.com/mutaaf/openaero-dfw) | Mutaaf Aziz | [MIT](game-library/web/openaero-dfw/puretv-licenses/game-LICENSE) |
-| Nova Lancer | [tanuu5/nova-lancer](https://github.com/tanuu5/nova-lancer) | たぬ (tanuu5) | [MIT](game-library/web/nova-lancer/puretv-licenses/game-LICENSE) |
-| Super Mario | [ecojust/pureTV / super-mario](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/super-mario) | ecojust / 桔子桑 | [MIT](game-library/web/super-mario/puretv-licenses/game-LICENSE) |
-| Jackal | [ecojust/pureTV / jackal](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/jackal) | ecojust / 桔子桑 | [MIT](reference/joystick-games/jackal/README.md) (third-party assets retain their original rights) |
-| Tank | [ecojust/pureTV / tank](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/tank) | ecojust / 桔子桑 | [MIT](reference/joystick-games/tank/README.md) (third-party assets retain their original rights) |
-| GLUP | [gavilanbe/glup](https://github.com/gavilanbe/glup) | gavilanbe | [MIT](game-library/web/glup/puretv-licenses/game-LICENSE) |
-| Kaboom Arena | [janroudaut/kaboom-arena](https://github.com/janroudaut/kaboom-arena) | janroudaut | [WTFPL v2](game-library/web/kaboom-arena/puretv-licenses/game-LICENSE) |
+| NOVA LANCER | [tanuu5/nova-lancer](https://github.com/tanuu5/nova-lancer) | たぬ | [MIT](game-library/web/nova-lancer/puretv-licenses/game-LICENSE) |
+| Super Mario Bros. | [ecojust/pureTV / super-mario](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/super-mario) | Nintendo | [MIT](game-library/web/super-mario/puretv-licenses/game-LICENSE) |
+| Jackal | [ecojust/pureTV / jackal](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/jackal) | Konami | [MIT](reference/joystick-games/jackal/README.md) (third-party assets retain their original rights) |
+| Battle City | [ecojust/pureTV / tank](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/tank) | Namco | [MIT](reference/joystick-games/tank/README.md) (third-party assets retain their original rights) |
+| GLUP — Nila y el pez gato | [gavilanbe/glup](https://github.com/gavilanbe/glup) | gavilanbe | [MIT](game-library/web/glup/puretv-licenses/game-LICENSE) |
+| Kaboom Arena | [janroudaut/kaboom-arena](https://github.com/janroudaut/kaboom-arena) | Jan Roudaut | [WTFPL v2](game-library/web/kaboom-arena/puretv-licenses/game-LICENSE) |
 | Mechapede | [davbachman/Mechapede](https://github.com/davbachman/Mechapede) | David Bachman | [MIT](game-library/web/mechapede/puretv-licenses/game-LICENSE) |
 | Martı · Seagull Run | [Furkiozknn/marti](https://github.com/Furkiozknn/marti) | Furkiozknn | [MIT](game-library/web/marti/puretv-licenses/game-LICENSE) |
 | Emberbrood | [triptych/web-games-andrew / game-038](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038) | Andrew Wooldridge | [MIT](game-library/web/emberbrood/puretv-licenses/game-LICENSE) |
-| Lumenrift | [WhiteBlackGoose/Lumenrift](https://github.com/WhiteBlackGoose/Lumenrift) | WhiteBlackGoose | [CC0-1.0](game-library/web/lumenrift/puretv-licenses/game-LICENSE) |
-| Starfall | [e01-ai/starfall](https://github.com/e01-ai/starfall) | Mike Luan (e01.ai) | [MIT](game-library/web/starfall/puretv-licenses/game-LICENSE) |
-| Tetris | [ecojust/pureTV / tetris](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/tetris) | ecojust / 桔子桑 | [MIT](game-library/web/tetris/puretv-licenses/game-LICENSE) |
-| Magic Jewelry | [ecojust/pureTV / jewel](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/jewel) | ecojust / 桔子桑 | [MIT](game-library/web/jewel/puretv-licenses/game-LICENSE) |
+| LUMENRIFT | [WhiteBlackGoose/Lumenrift](https://github.com/WhiteBlackGoose/Lumenrift) | WhiteBlackGoose / Claude | [CC0-1.0](game-library/web/lumenrift/puretv-licenses/game-LICENSE) |
+| Starfall | [e01-ai/starfall](https://github.com/e01-ai/starfall) | Mike Luan | [MIT](game-library/web/starfall/puretv-licenses/game-LICENSE) |
+| Emberwake | [dylanslife.com](https://dylanslife.com/games/emberwake/) | Dylan | [No open-source license declared](https://dylanslife.com/games/emberwake/) |
+| Tetris | [ecojust/pureTV / tetris](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/tetris) | Alexey Pajitnov | [MIT](game-library/web/tetris/puretv-licenses/game-LICENSE) |
+| Magic Jewelry | [ecojust/pureTV / jewel](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/jewel) | Hwang Shinwei | [MIT](game-library/web/jewel/puretv-licenses/game-LICENSE) |
 | Alchemist's Lattice | [triptych/web-games-andrew / game-027](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-027) | Andrew Wooldridge | [MIT](game-library/web/alchemists-lattice/puretv-licenses/game-LICENSE) |
 | The Story Thief of Greymantle | [triptych/web-games-andrew / game-044](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-044) | Andrew Wooldridge | [MIT](game-library/web/story-thief/puretv-licenses/game-LICENSE) |
 | Bumble Basket | [triptych/web-games-andrew / game-058](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-058) | Andrew Wooldridge | [MIT](game-library/web/bumble-basket/puretv-licenses/game-LICENSE) |

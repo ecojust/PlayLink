@@ -22,6 +22,11 @@ class WebProjectTests(unittest.TestCase):
         tools = self.root / 'tools' / 'pc-games'
         tools.mkdir(parents=True)
         self.write_json(tools / 'online-only.json', [])
+        self.credits = {
+            'legacy': {'title': '原作', 'titleEn': 'Legacy', 'author': 'Original studio', 'source': 'https://example.org/legacy'},
+            'alpine': {'title': 'Alpine', 'author': 'Mountain Games', 'source': 'https://example.org/alpine'},
+        }
+        self.write_json(tools / 'game-credits.json', self.credits)
         self.write_json(tools / 'catalog.json', [{'id': 'legacy', 'zh': '旧作', 'en': 'Legacy'}])
         self.write_json(tools.parent / 'readme-app-games.json', [
             {'id': 'racing', 'zh': '竞速', 'en': 'Racing', 'games': [{'resource': 'legacy'}]}])
@@ -45,7 +50,9 @@ class WebProjectTests(unittest.TestCase):
         legacy, alpine = catalog.build(self.library)['games']
         self.assertEqual([legacy['id'], alpine['id']], ['legacy', 'alpine'])
         self.assertEqual(alpine['kind'], 'project')
-        self.assertEqual((alpine['zh'], alpine['en'], alpine['category']), ('山道', 'Alpine', 'racing'))
+        self.assertEqual((legacy['zh'], legacy['en'], legacy['author']), ('原作', 'Legacy', 'Original studio'))
+        self.assertEqual((alpine['zh'], alpine['en'], alpine['author']), ('Alpine', 'Alpine', 'Mountain Games'))
+        self.assertEqual(alpine['category'], 'racing')
         self.assertEqual(alpine['upstream'], self.config['upstream'])
         self.assertNotIn('apk', alpine)
         output = self.root / 'staging'
@@ -56,6 +63,11 @@ class WebProjectTests(unittest.TestCase):
         for source in self.manifest.parent.iterdir():
             self.assertEqual((output / 'alpine' / source.name).read_bytes(), source.read_bytes())
 
+    def test_every_card_requires_an_original_credit(self):
+        self.write_json(catalog.TOOLS / 'game-credits.json', {'legacy': self.credits['legacy']})
+        with self.assertRaisesRegex(ValueError, 'author or source: alpine'):
+            catalog.build(self.library)
+
     def test_project_must_belong_to_an_existing_category(self):
         self.write_json(self.manifest, {**self.config, 'category': 'missing'})
         with self.assertRaisesRegex(ValueError, 'category'):
@@ -65,6 +77,8 @@ class WebProjectTests(unittest.TestCase):
         folder = self.web / 'emberwake'
         self.manifest.parent.rename(folder)
         self.write_json(folder / 'game-config.json', {**self.config, 'id': 'emberwake'})
+        self.write_json(catalog.TOOLS / 'game-credits.json',
+                        {**self.credits, 'emberwake': self.credits['alpine']})
         script = {'path': '4243102677/src/main.js', 'bytes': 7, 'sha256': 'f' * 64}
         self.write_json(catalog.TOOLS / 'emberwake-original.json', [
             {**script, 'path': 'index.html'}, script])
