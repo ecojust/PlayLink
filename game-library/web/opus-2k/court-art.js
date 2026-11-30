@@ -128,7 +128,8 @@ export function jerseyTexture(profile, team) {
     c.textAlign='center'; c.textBaseline='middle';c.fillStyle=paper;
     c.font='900 37px "Noto Sans SC",sans-serif'; c.fillText(team?'山 城 赤 狐':'海 港 蓝 鲸',front,137,225);
     c.font='bold 28px Arial,sans-serif';
-    c.fillText(profile.surname,back,91,220);
+    // Keep long surnames between the back armholes on the curved jersey.
+    c.fillText(profile.surname,back,96,140);
     for(const [cx,cy] of [[front,211],[back,192]]) {
       // Heavy stitched numerals stay distinct on the broadcast view and in portrait closeups.
       c.font='900 124px "Barlow Condensed","Arial Narrow",sans-serif';

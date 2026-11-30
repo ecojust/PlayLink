@@ -6569,13 +6569,13 @@
       "category": "racing",
       "upstream": "https://genex.games/opus-2k",
       "playUrl": "https://ecojust.github.io/pureTV/games/opus-2k/tv.html",
-      "versionCode": 2,
+      "versionCode": 3,
       "kind": "project",
       "files": [
         {
           "path": "web/opus-2k/LICENSE.txt",
-          "bytes": 1121,
-          "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+          "bytes": 2135,
+          "sha256": "a0aaa5cf1febdb40446e730aded105a5976e95aa3d8365e10379f15ca8536116"
         },
         {
           "path": "web/opus-2k/android-entry.html",
@@ -6583,14 +6583,29 @@
           "sha256": "deefe16f234ce25bbbf8c8cee8f6bc7dc1eb6277a8dfe8aca48ac369ca060bbe"
         },
         {
+          "path": "web/opus-2k/arena-bowl.js",
+          "bytes": 8336,
+          "sha256": "2a4bdf0160d86706882e6fe5095b4bda21bb0217e68921afd286d7e7ae056f92"
+        },
+        {
           "path": "web/opus-2k/arena.css",
-          "bytes": 10904,
-          "sha256": "3e26fbba0dc5ab61065338962b72c3a2856be87593b2df22ec1085d31621393e"
+          "bytes": 11319,
+          "sha256": "b0ec6786081dbee83add840e87689aeb6a3f1dea095cb88f2e54320417461975"
         },
         {
           "path": "web/opus-2k/arena.js",
-          "bytes": 19343,
-          "sha256": "378b6fd0c2754ce98aff78849f2e71289f4c53e679d9ffe925f26d73280d0bb9"
+          "bytes": 21347,
+          "sha256": "7b82c1bba443da2d30936de5969069455f09f23f965bf344a5fa5a5d83c80563"
+        },
+        {
+          "path": "web/opus-2k/basketball-motion.js",
+          "bytes": 12729,
+          "sha256": "56212738c621d75ed223c9ee6817d2d6fc6adef6e6802357fb3f4738d142c25b"
+        },
+        {
+          "path": "web/opus-2k/basketball-skin.js",
+          "bytes": 8276,
+          "sha256": "c0ca6445b3685e926f7647148ec8c4112adfc82d0a4b601c687a10ccf1ababf8"
         },
         {
           "path": "web/opus-2k/controller.css",
@@ -6609,13 +6624,83 @@
         },
         {
           "path": "web/opus-2k/court-art.js",
-          "bytes": 12012,
-          "sha256": "a9d15d99cdf9ffdbe43ddc1e03e2633536af1534a8e0039d1b9eb6a3bc2f81ff"
+          "bytes": 9431,
+          "sha256": "9447dab5ca24838454920c2030f7a480792bf401ebe7cdc87f813b044cb3e33b"
+        },
+        {
+          "path": "web/opus-2k/court-camera.js",
+          "bytes": 3052,
+          "sha256": "39bdd726e3f3239a983475a23e8095d4fde800455f6cefee99da9cf392fcc8c8"
+        },
+        {
+          "path": "web/opus-2k/court-mocap.js",
+          "bytes": 23359,
+          "sha256": "eafe89ef1e463e46e2ff85553c1f70bd2c30e29555eb8b5399b9eea3b48128c5"
         },
         {
           "path": "web/opus-2k/court.js",
-          "bytes": 24347,
-          "sha256": "381a2069e7453c1382cb403ce5f735b9722c8c1204749c3074d1a7573796417f"
+          "bytes": 18901,
+          "sha256": "f5cce345131f00472155a98a5689258f4a3469f8a59b4b7450e66bde9f1da7aa"
+        },
+        {
+          "path": "web/opus-2k/faces/antetokounmpo.jpg",
+          "bytes": 131526,
+          "sha256": "5480721993e20b9e0c27445b7877ba22355e4d7fb23c7bb4b1cb61caa9112f81"
+        },
+        {
+          "path": "web/opus-2k/faces/bryant.jpg",
+          "bytes": 100977,
+          "sha256": "9f7917c97e720658c75813f948ea06c532b39580a8da6aa32841506f47f2f46c"
+        },
+        {
+          "path": "web/opus-2k/faces/credits.js",
+          "bytes": 5651,
+          "sha256": "43c4048f467fe77ef143edc3619ea34bdffc48666878d0385c4ca7fa11d8ae05"
+        },
+        {
+          "path": "web/opus-2k/faces/curry.jpg",
+          "bytes": 117836,
+          "sha256": "b749aa94ab75e6c348e28e898b0f62647c5c7dba2d992d6dae11533cc0d97b3b"
+        },
+        {
+          "path": "web/opus-2k/faces/depth.js",
+          "bytes": 91262,
+          "sha256": "4c6b097e72de02fe9f05a99897f222e3d0d2d303ad479e7121cc3c7e4770c608"
+        },
+        {
+          "path": "web/opus-2k/faces/durant.jpg",
+          "bytes": 99391,
+          "sha256": "cdd546281f3c38298789eaf7dfac7f289d2ae31347f3fbfe5f699b4b8429552e"
+        },
+        {
+          "path": "web/opus-2k/faces/harden.jpg",
+          "bytes": 95165,
+          "sha256": "3890f7e251c50496db2feb7f7353577c811a0792c05f5e7659b9c71f63d48d14"
+        },
+        {
+          "path": "web/opus-2k/faces/iverson.jpg",
+          "bytes": 115477,
+          "sha256": "6b5d1245962bb49eca3817dec8c7041d15bf325bd325b6453474dfe640b17761"
+        },
+        {
+          "path": "web/opus-2k/faces/james.jpg",
+          "bytes": 123763,
+          "sha256": "0e3f79b28371d57c339c25aa3ac295cd8b11efa1a02ba7a04dce85b028c0af96"
+        },
+        {
+          "path": "web/opus-2k/faces/jokic.jpg",
+          "bytes": 202602,
+          "sha256": "48d02e4027d118c1db35275f6abd6ce56b53f0a4ebcefc1aa141062ade51b85a"
+        },
+        {
+          "path": "web/opus-2k/faces/nowitzki.jpg",
+          "bytes": 137993,
+          "sha256": "83e588a79defcdd54981b3267bf778acde6ea0da7d301041cd46a412fb268566"
+        },
+        {
+          "path": "web/opus-2k/faces/oneal.jpg",
+          "bytes": 69854,
+          "sha256": "11b1b48f169b5671d4146b0b3a76be5767466c46e28d80e11ee6ac3874fb9a7f"
         },
         {
           "path": "web/opus-2k/fonts/barlow-condensed-bold.woff2",
@@ -6639,8 +6724,8 @@
         },
         {
           "path": "web/opus-2k/fonts/noto-sans-sc.woff2",
-          "bytes": 149048,
-          "sha256": "978a2ea2389791b34f60ffa900215c3832790265a7318cc9a4c548efdba8961d"
+          "bytes": 164084,
+          "sha256": "710b0fc02e450c54f8cdfc3dfb88c040254b303681476d0e32c410762c63c651"
         },
         {
           "path": "web/opus-2k/fonts/notosanssc-OFL.txt",
@@ -6650,7 +6735,7 @@
         {
           "path": "web/opus-2k/game-config.json",
           "bytes": 482,
-          "sha256": "aaba76f64a85de6209c61a9b58a9c9260c1434cb36b25f4415adea912a31a187"
+          "sha256": "12fe610cbb547ed7df01e2e374dc4a5062ff26340812976a2334bfc8969e1797"
         },
         {
           "path": "web/opus-2k/inputs.js",
@@ -6661,6 +6746,11 @@
           "path": "web/opus-2k/match.js",
           "bytes": 24323,
           "sha256": "087a44147a183c41fcdd4c08d5e3fb3a5926e0f9c763d1f664278a5c15a04cfd"
+        },
+        {
+          "path": "web/opus-2k/parquet.js",
+          "bytes": 3590,
+          "sha256": "65e8c24ed53839df3dc2938e4bde36214683394bd003661db2d05ba0bfd1b8cd"
         },
         {
           "path": "web/opus-2k/room.css",
@@ -6683,19 +6773,34 @@
           "sha256": "5a76f2fe670de7a2673e3c5e30bc6d561d6d9b6283308c248f52d10449a0d21d"
         },
         {
+          "path": "web/opus-2k/star-anatomy.js",
+          "bytes": 99399,
+          "sha256": "3217ba9b6e2b427acc627729a0b5ac42c2ade38207b18bc06d045df1db389248"
+        },
+        {
           "path": "web/opus-2k/star-body.js",
-          "bytes": 6302,
-          "sha256": "a596c5127c3bb11074b2722fe30ae374a675e24964214a3866bc56124682f2b0"
+          "bytes": 4792,
+          "sha256": "7fe59856a26301468b5344ec07353c93b8bbcae9c3ad9590ce12946459c22067"
         },
         {
           "path": "web/opus-2k/star-head.js",
-          "bytes": 18374,
-          "sha256": "9e2ced1a20e5633ae8cb8265c7f6f1f151597a28523c0dbe4719bb6f16eeb8be"
+          "bytes": 11475,
+          "sha256": "3215dd8bd4455ccf24e651670d98d7e3bcda331adfc3d04fd0a9e7f1a19bbe7f"
+        },
+        {
+          "path": "web/opus-2k/surfaces/SOURCE.txt",
+          "bytes": 300,
+          "sha256": "8aaa794d3f96423858ab88ef1fa7156c29cf503de4e72f8283c83c1bddf61985"
+        },
+        {
+          "path": "web/opus-2k/surfaces/hardwood.webp",
+          "bytes": 159712,
+          "sha256": "ad0c00f761f1d83968603e5861aee8352ea7a509e577c449b95a99f15f2419ac"
         },
         {
           "path": "web/opus-2k/thumb.png",
-          "bytes": 182557,
-          "sha256": "a74d3d2a30eedeba6bd3ef03d4a7280050aacdeb12277d1bf1d227c45a07f855"
+          "bytes": 184508,
+          "sha256": "56edc446633a401d920cd35f3f13bddaeeb1f189613562497e0bd45dfdee2b6f"
         },
         {
           "path": "web/opus-2k/tv.html",
