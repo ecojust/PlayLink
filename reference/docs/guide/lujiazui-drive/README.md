@@ -2,7 +2,7 @@
 
 [开始驾驶](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html) · [低画质](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?q=low) · [English](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en)
 
-![更新后的世纪大道，追尾镜头朝向东方明珠](driving.jpg)
+![从世纪大道驶向明珠环的游戏画面](driving.jpg)
 
 出生点位于世纪大道，车头朝向东方明珠。3.63 km 环线经过陆家嘴环岛、丰和路、滨江大道，再沿富城路回到塔群。沿途可以看到东方明珠、上海中心、金茂大厦和上海环球金融中心。暂停时的路线图以北为上，箭头标出车辆的实际位置和车头朝向。
 
@@ -23,7 +23,7 @@
 
 ![从黄浦江回望东方明珠、金茂、环球金融中心与上海中心](skyline.jpg)
 
-这张图在游戏拍照模式中从江面上方约 46 m 朝浦东拍摄。页首画面来自世纪大道出生点，车辆正在驶向东方明珠。
+这张图在游戏拍照模式中从江面上方约 46 m 朝浦东拍摄。页首画面来自世纪大道驶近明珠环时的追尾镜头。
 
 ## 地图与离线包
 
@@ -33,6 +33,14 @@
 
 中银大厦的 226 米塔身由独立轮廓从裙房上升起。上交所两翼之间的连桥下方可以看穿。另有 241 栋街区建筑按 OSM 编号匹配用途，住宅窗洞、商业窗带和办公幕墙采用不同的开窗比例。缺少资料的楼高按楼层或体量估算，立面细节由程序近似。[街区用途参考 · contione/shanghai-3d-city](https://github.com/contione/shanghai-3d-city/blob/4b7afde05da122e0400545240e2b0233cc9b6a9d/public/data/lujiazui.json)
 
+### 明珠环与震旦国际大楼
+
+从世纪大道驶入陆家嘴环岛，车辆先从明珠环东侧桥面下方通过，再从另一侧驶向丰和路。桥模型根据 OSM 的内外边界和相连的步行路径生成，保留中央开口、伸向国金中心的连廊和通往街边的楼梯、扶梯。中央绿岛沿 OSM 草地边界修建，低矮的弧形花床按现场照片近似。建成报道给出的中心线直径为 117.5 米，桥宽 9.7 米，桥下净高至少 5.7 米。模型的桥面标高取 7.8 米，引桥坡度及桥墩位置为近似。[桥体测绘](https://www.openstreetmap.org/relation/7531745) · [建成报道](https://www.chinanews.com.cn/df/2013/01-14/4485607.shtml) · [现场照片](https://www.amusingplanet.com/2012/12/circular-pedestrian-bridge-in-lujiazui.html?m=1)
+
+![明珠环桥面、中央开口和通往街边的出入口](skywalk.jpg)
+
+沿江的震旦国际大楼采用独立的弧面金色幕墙。塔冠下方的深色设备窗带横贯江侧立面，上方可见红色「震旦」题字。弧面与塔冠按两个 OSM 轮廓建模，立面纹理在游戏本地生成。[游戏近景](aurora.jpg) · [建筑照片](https://commons.wikimedia.org/wiki/File:Aurora_Plaza.jpg)
+
 网页入口为 `game-library/web/lujiazui-drive/tv.html`，电视入口为 `android-entry.html`。从仓库根目录运行 `python3 tools/pc-games/sync-lujiazui-runtime.py --check` 可核对两个游戏共用的文件。原版驾驶运行时更新后，运行同一脚本并去掉 `--check` 即可重新生成城市离线包内的对应文件。
 
 从仓库根目录运行 `node reference/docs/guide/lujiazui-drive/check-map.mjs` 可复核地图标定。按每 0.5 m 取样，包括车道中心和两侧车身，共 29,028 个位置均位于游戏路面上。
@@ -41,7 +49,7 @@
 
 用游戏自带的车辆、悬架、轮胎、交通车和自动驾驶逻辑分别跑了晴天和暴雨。晴天有 6 辆交通车，暴雨有 10 辆。两次都完整绕行一圈再行驶 50 m，全程留在沥青路面，均无碰撞或复位。另测了持续给油撞向东方明珠基座，以及落入黄浦江后自动回到滨江大道。运行 `node tools/pc-games/qa/lujiazui-circuit.mjs` 可复核。[行车记录](driving-qa.json)
 
-低画质按观看距离减少街灯、树冠、入口和屋顶构件的绘制。建筑更新后，同一组 49 个驾驶视角平均每帧提交 55,472 个静态街景三角形，上一版为 50,339 个；绘制批次从 49 降到 47。七个地标在各档画质下均显示。[分档负载、构建基准与复测命令](mesh-profile.md)
+低画质按观看距离减少桥栏细件、街灯、树冠、入口和屋顶构件的绘制。同一组 49 个驾驶视角中，0.1.2 平均每帧提交 59,832 个静态街景三角形、52 个绘制批次；0.1.1 为 55,472 个三角形、47 个批次。七个地标在各档画质下均显示。[分档负载、构建基准与复测命令](mesh-profile.md)
 
 以下是首次发布时的浏览器对照记录。在双核配额的 Linux 环境中，用 Chromium 156 和 Mesa llvmpipe 软件渲染分别打开改动前的《地平线驾驶》（`aff2c00`）和本次陆家嘴版本的网页入口。两次测量都采用低画质、晴天下午、追尾镜头、自动驾驶和 720 × 405 的实际渲染分辨率。预热 12 帧后取 35 个帧间隔。
 

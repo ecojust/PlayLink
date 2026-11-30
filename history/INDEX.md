@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-30-003](2026-11-30-003.md) | in_progress | 参考 GitHub 项目还原陆家嘴建筑 | 0.1.1 已上线。继续还原明珠环与震旦国际大楼。[建筑实拍](../reference/docs/guide/lujiazui-drive/) · [PR #154](https://github.com/ecojust/pureTV/pull/154) |
+| [2026-11-30-003](2026-11-30-003.md) | completed | 参考 GitHub 项目还原陆家嘴建筑 | 七个地标、明珠环与震旦国际大楼已建模，晴雨行车验证通过。[明珠环 PR #155](https://github.com/ecojust/pureTV/pull/155)[建筑实拍](../reference/docs/guide/lujiazui-drive/) · [PR #154](https://github.com/ecojust/pureTV/pull/154) |
 | [2026-11-30-002](2026-11-30-002.md) | completed | 陆家嘴驾驶游戏 | [网页版](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html)已上线。3.63 km 真实街道环线、7 个地标、晴雨两圈与浏览器对照通过。[验证与实拍](../reference/docs/guide/lujiazui-drive/) · [PR #153](https://github.com/ecojust/pureTV/pull/153) |
 | [2026-11-30-001](2026-11-30-001.md) | completed | ESP32 槽支撑与底部插装握把 | [S11 装配与打印文件](../reference/joystick-design/compact-grips/S11/)。左右握把各长 53 mm，可从底部双槽插装。底壳首层截面积 104.93 cm²，已完成三件切片。 |
 | [2026-11-29-007](2026-11-29-007.md) | completed | 十种紧凑握持方案 | 已完成 10/10 款独立模型和标注图。[尺寸与方案对照](../reference/joystick-design/compact-grips/) |
