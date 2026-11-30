@@ -2,7 +2,7 @@
 import * as T from './vendor/three.module.min.js';
 
 export const builds = {
-  curry:          {chest:.94,waist:.93,muscle:.89,reach:.98,leg:1.00,shorts:.255,upper:0xeff4ed,sole:0x82b7dd,ankleBrace:true},
+  curry:          {chest:.94,waist:.93,muscle:.89,reach:.98,leg:1.00,shorts:.29,upper:0xeff4ed,sole:0x82b7dd,ankleBrace:true},
   bryant:         {chest:.99,waist:.88,muscle:.96,reach:1.04,leg:1.02,shorts:.285,upper:0x382a56,sole:0xe5bb65,sleeve:1},
   james:          {chest:1.12,waist:1.01,muscle:1.15,reach:1.06,leg:.99,shorts:.29,upper:0xebdfcd,sole:0x9c292b,sleeve:-1,tights:1,high:true},
   nowitzki:       {chest:.96,waist:.96,muscle:.91,reach:1.01,leg:1.07,shorts:.3,upper:0xe3e9e8,sole:0x376481,knee:-1},
@@ -14,16 +14,18 @@ export const builds = {
   jokic:          {chest:1.11,waist:1.15,muscle:1.05,reach:1.01,leg:.99,shorts:.30,upper:0xebebeb,sole:0x485d8c,knee:-1}
 };
 
-// Elliptical sections define continuous muscle contours instead of separate joint balls.
+// Build the knitted tank from elliptical cross sections, with directional folds where the hem is tucked.
 // All profiles run from the lowest y to the highest. The optional fourth value shifts the section in z.
-function surface(rows, segments=18, sample=null) {
+function jerseySurface(rows, segments) {
   const pos=[], uv=[], ix=[];
   for(let j=0; j<rows.length; j++) {
     const [y,rx,rz,z=0]=rows[j];
     for(let i=0; i<=segments; i++) {
       const a=i*Math.PI*2/segments, u=1-i/segments;
-      const yy=sample ? sample(y,a) : y;
-      pos.push(Math.cos(a)*rx, yy, Math.sin(a)*rz+z);
+      const hem=Math.max(0,1-Math.abs(y-.11)/.20), side=Math.abs(Math.cos(a));
+      const folds=(.0042*Math.sin(9*a+12*y)+.0027*Math.cos(13*a-18*y))*hem+
+        .0027*Math.sin(5*a-19*y)*side*Math.max(0,1-Math.abs(y-.32)/.155);
+      pos.push(Math.cos(a)*(rx+folds), y, Math.sin(a)*(rz+folds)+z);
       uv.push(u,(y-rows[0][0])/(rows.at(-1)[0]-rows[0][0]));
       if(j && i<segments) {
         const k=j*(segments+1)+i;
@@ -42,9 +44,6 @@ function surface(rows, segments=18, sample=null) {
   }
   return g;
 }
-
-const upper = [[-1.10,.018,.020],[-1.068,.037,.039],[-1.02,.050,.052],[-1,.054,.054],[-.88,.060,.057,-.003],[-.70,.075,.074,.001],[-.53,.083,.084,.006],[-.37,.084,.080,.008],[-.26,.086,.081,.005],[-.12,.086,.078],[.01,.072,.071],[.09,.053,.059],[.15,.017,.022]];
-const fore = [[-1.075,.012,.014,.001],[-1.045,.027,.023,.002],[-1,.034,.028,.002],[-.91,.043,.037],[-.76,.048,.047],[-.52,.055,.062,-.004],[-.30,.066,.070,-.006],[-.13,.066,.064],[-.015,.054,.054],[.07,.043,.044]];
 
 function shoeVolume(sole) {
   const stations=[
@@ -66,7 +65,6 @@ function shoeVolume(sole) {
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
 
-const shortProfile=[[-1,.135,.143,.001],[-.95,.137,.145,.001],[-.68,.137,.143,-.003],[-.38,.131,.142,-.003],[-.10,.118,.137,-.002],[0,.113,.125]];
 // One continuous upper body carries the knit pattern and exposed skin. The UV cut of
 // the neck and arm openings follows this surface to the top of each shoulder.
 const jerseyProfile=[
@@ -77,17 +75,7 @@ const jerseyProfile=[
   [.582,.121,.095,-.006],[.606,.100,.082,-.006],[.636,.081,.074,-.006],
   [.672,.075,.069,-.006]
 ];
-const shin = [[-1,.044,.048],[-.85,.046,.052,-.001],[-.77,.050,.057,-.003],
-  [-.72,.052,.060,-.005],[-.695,.052,.061,-.006],[-.49,.062,.079,-.014],[-.31,.071,.089,-.018],
-  [-.16,.067,.087,-.012],[-.04,.063,.073,.003],[.045,.061,.068,.007],[.10,.048,.052,.009],[.14,.014,.017,.010]];
 export const shapes = {
   sphere:new T.SphereGeometry(1,14,10), tube:new T.CylinderGeometry(1,1,1,16),
-  jersey:surface(jerseyProfile,56),
-  yoke:surface([[-.126,.170,.116,-.013],[-.085,.202,.141,-.010],[.016,.212,.149],[.073,.200,.147]],24),
-  upperShoulder:surface(upper.slice(7)), upperArm:surface(upper.slice(0,8)), forearm:surface(fore.slice(4)), wristBand:surface(fore.slice(3,5)), wrist:surface(fore.slice(0,4)),
-  quad:surface([[-1.12,.013,.014,.008],[-1.09,.041,.048,.009],[-1.04,.060,.066,.008],[-1,.070,.073,.008],[-.9,.076,.087,.013],[-.72,.084,.098,.016],
-    [-.5,.097,.108,.006],[-.24,.114,.12,-.010],[-.08,.115,.120,-.012],[.07,.090,.098,-.009]]),
-  shin:surface(shin.slice(4)), sockStripe:surface(shin.slice(3,5)), sock:surface(shin.slice(0,4)),
-  shorts:surface(shortProfile.slice(1)), shortBraid:surface([[-.988,.136,.143,.001],shortProfile[1]]),
-  shortHem:surface([[-1.006,.116,.126,.001],shortProfile[0],[-.988,.136,.143,.001]]), shoe:shoeVolume(false), sole:shoeVolume(true)
+  jersey:jerseySurface(jerseyProfile,56), shoe:shoeVolume(false), sole:shoeVolume(true)
 };

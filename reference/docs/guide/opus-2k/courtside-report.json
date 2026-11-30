@@ -1,0 +1,647 @@
+{
+  "version": "1.2",
+  "browser": "156.0.8078.79",
+  "renderer": "Chromium WebGL 2, Mesa llvmpipe",
+  "physicalTvOrGamepadTested": false,
+  "upstreamReference": {
+    "url": "https://genex.games/opus-2k",
+    "footage": "Public 5-second, 30 fps clip posted by the original game owner. The complete original arena shader did not finish compiling in this software renderer."
+  },
+  "comparison": {
+    "baselineCommit": "a8d010b",
+    "gameplayCaptureCommit": "7a1dd5f",
+    "finalJerseyTextCommit": "280ebf6",
+    "setup": "Both runs use ordinary controls, the same wall-clock match seed and a 30 Hz animation clock. D moved toward the basket in 1.1. W moves toward the basket in the new follow camera. All frames were rendered.",
+    "baselineViewport": [
+      960,
+      540
+    ],
+    "viewport": [
+      1280,
+      720
+    ],
+    "dribblePlayerHeightFraction": {
+      "1.1": 0.08703703703703704,
+      "1.2": 0.2569444444444444
+    },
+    "frames": {
+      "start": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 119.783,
+        "selected": {
+          "name": "库里",
+          "action": "dribble",
+          "x": -10,
+          "y": 0,
+          "z": 0,
+          "vx": 0,
+          "vz": 0
+        },
+        "ball": {
+          "mode": "held",
+          "owner": 0,
+          "x": -9.62,
+          "y": 1.0920303574404044,
+          "z": -0.17999999999999997,
+          "rendered": [
+            -9.885,
+            0.748,
+            0.511
+          ],
+          "metresFromHolderXZ": 0.524
+        },
+        "projection": {
+          "feet": [
+            600,
+            585
+          ],
+          "headHeightReference": [
+            598,
+            383
+          ],
+          "basket": [
+            810,
+            226
+          ],
+          "heightFraction": 0.28055555555555556
+        }
+      },
+      "dribble": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 119.183,
+        "selected": {
+          "name": "库里",
+          "action": "dribble",
+          "x": -7.9734667732402205,
+          "y": 0,
+          "z": -0.6193334886209777,
+          "vx": 3.887477566071334,
+          "vz": -1.1310941912697607
+        },
+        "ball": {
+          "mode": "held",
+          "owner": 0,
+          "x": -7.658884556911766,
+          "y": 0.5893555727359817,
+          "z": -0.8983281645018579,
+          "rendered": [
+            -7.788,
+            0.594,
+            -0.193
+          ],
+          "metresFromHolderXZ": 0.465
+        },
+        "projection": {
+          "feet": [
+            601,
+            554
+          ],
+          "headHeightReference": [
+            600,
+            369
+          ],
+          "basket": [
+            819,
+            226
+          ],
+          "heightFraction": 0.2569444444444444
+        }
+      },
+      "sprint": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 118.583,
+        "selected": {
+          "name": "库里",
+          "action": "sprint",
+          "x": -4.635418045056004,
+          "y": 0,
+          "z": -1.972454388960839,
+          "vx": 6.336410184787443,
+          "vz": -1.8436316690461683
+        },
+        "ball": {
+          "mode": "held",
+          "owner": 0,
+          "x": -4.3208358287275495,
+          "y": 1.0719944378150152,
+          "z": -2.2514490648417196,
+          "rendered": [
+            -4.444,
+            0.682,
+            -1.525
+          ],
+          "metresFromHolderXZ": 0.487
+        },
+        "projection": {
+          "feet": [
+            595,
+            535
+          ],
+          "headHeightReference": [
+            593,
+            360
+          ],
+          "basket": [
+            851,
+            227
+          ],
+          "heightFraction": 0.24305555555555555
+        }
+      },
+      "frontcourt": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 116.983,
+        "selected": {
+          "name": "库里",
+          "action": "sprint",
+          "x": 5.501211529349743,
+          "y": 0,
+          "z": -4.956343100632563,
+          "vx": 6.337205166844667,
+          "vz": -1.843862975741013
+        },
+        "ball": {
+          "mode": "held",
+          "owner": 0,
+          "x": 5.815793745678198,
+          "y": 1.0401285642493086,
+          "z": -5.235337776513443,
+          "rendered": [
+            5.683,
+            0.416,
+            -4.596
+          ],
+          "metresFromHolderXZ": 0.404
+        },
+        "projection": {
+          "feet": [
+            606,
+            532
+          ],
+          "headHeightReference": [
+            605,
+            359
+          ],
+          "basket": [
+            1024,
+            234
+          ],
+          "heightFraction": 0.24027777777777778
+        }
+      },
+      "gather": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 116.517,
+        "selected": {
+          "name": "库里",
+          "action": "dribble",
+          "x": 5.957775629230783,
+          "y": 0,
+          "z": -5.089184253421423,
+          "vx": 0.015548399260999816,
+          "vz": -0.004523937126004558
+        },
+        "ball": {
+          "mode": "held",
+          "owner": 0,
+          "x": 6.099524977372547,
+          "y": 1.84,
+          "z": -5.317891757236635,
+          "rendered": [
+            6.208,
+            1.392,
+            -4.868
+          ],
+          "metresFromHolderXZ": 0.334
+        },
+        "projection": {
+          "feet": [
+            601,
+            574
+          ],
+          "headHeightReference": [
+            600,
+            379
+          ],
+          "basket": [
+            1073,
+            236
+          ],
+          "heightFraction": 0.2708333333333333
+        }
+      },
+      "release-origin": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 116.483,
+        "selected": {
+          "name": "库里",
+          "action": "shoot",
+          "x": 5.958167576862524,
+          "y": 0.054303678846168206,
+          "z": -5.089298293871049,
+          "vx": 0.010121432052271243,
+          "vz": -0.002944915515801979
+        },
+        "ball": {
+          "mode": "shot",
+          "owner": -1,
+          "x": 6.247528037681358,
+          "y": 2.431539617411017,
+          "z": -4.862907869725458,
+          "rendered": [
+            6.386,
+            2.051,
+            -4.741
+          ]
+        },
+        "projection": {
+          "feet": [
+            599,
+            571
+          ],
+          "headHeightReference": [
+            597,
+            374
+          ],
+          "basket": [
+            1074,
+            236
+          ],
+          "heightFraction": 0.27361111111111114
+        }
+      },
+      "release": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 116.35,
+        "selected": {
+          "name": "库里",
+          "action": "shoot",
+          "x": 5.95876730750596,
+          "y": 0.3389176523013189,
+          "z": -5.089472790530023,
+          "vx": 0.0018174692970061089,
+          "vz": -0.0005288079300049198
+        },
+        "ball": {
+          "mode": "shot",
+          "owner": -1,
+          "x": 7.406537671483659,
+          "y": 3.5592142752383595,
+          "z": -3.957802334941595,
+          "rendered": [
+            7.407,
+            3.559,
+            -3.958
+          ]
+        },
+        "projection": {
+          "feet": [
+            572,
+            552
+          ],
+          "headHeightReference": [
+            568,
+            345
+          ],
+          "basket": [
+            1067,
+            235
+          ],
+          "heightFraction": 0.2875
+        }
+      },
+      "follow-through": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 116.05,
+        "selected": {
+          "name": "库里",
+          "action": "shoot",
+          "x": 5.958895814032488,
+          "y": 0.30188983838133104,
+          "z": -5.089510180581343,
+          "vx": 3.8148160461061716e-05,
+          "vz": -1.1099527128265852e-05
+        },
+        "ball": {
+          "mode": "shot",
+          "owner": -1,
+          "x": 10.014309347538834,
+          "y": 4.467351956222038,
+          "z": -1.9213148816779064,
+          "rendered": [
+            10.014,
+            4.467,
+            -1.921
+          ]
+        },
+        "projection": {
+          "feet": [
+            479,
+            579
+          ],
+          "headHeightReference": [
+            469,
+            387
+          ],
+          "basket": [
+            1000,
+            238
+          ],
+          "heightFraction": 0.26666666666666666
+        }
+      },
+      "landing": {
+        "phase": "live",
+        "possession": 0,
+        "clock": 115.783,
+        "selected": {
+          "name": "库里",
+          "action": "idle",
+          "x": 5.9588984803402445,
+          "y": 0,
+          "z": -5.089510956365941,
+          "vx": 1.2300530402493883e-06,
+          "vz": -3.578942450813522e-07
+        },
+        "ball": {
+          "mode": "shot",
+          "owner": -1,
+          "x": 12.332328615143442,
+          "y": 3.3808955300760184,
+          "z": -0.11110381211017639,
+          "rendered": [
+            12.332,
+            3.381,
+            -0.111
+          ]
+        },
+        "projection": {
+          "feet": [
+            405,
+            615
+          ],
+          "headHeightReference": [
+            388,
+            454
+          ],
+          "basket": [
+            919,
+            246
+          ],
+          "heightFraction": 0.22361111111111112
+        }
+      },
+      "defense": {
+        "phase": "live",
+        "possession": 1,
+        "clock": 114.683,
+        "selected": {
+          "name": "库里",
+          "action": "guard",
+          "x": 5.958898569177347,
+          "y": 0,
+          "z": -5.089510982213838,
+          "vx": 8.655278976878271e-13,
+          "vz": -2.5183259859837475e-13
+        },
+        "ball": {
+          "mode": "held",
+          "owner": 6,
+          "x": 9.525546338657838,
+          "y": 0.505597235062419,
+          "z": -2.0740257244469458,
+          "rendered": [
+            9.725,
+            1.241,
+            -2.116
+          ],
+          "metresFromHolderXZ": 0.491
+        },
+        "projection": {
+          "feet": [
+            572,
+            493
+          ],
+          "headHeightReference": [
+            570,
+            352
+          ],
+          "basket": [
+            988,
+            553
+          ],
+          "heightFraction": 0.19583333333333333
+        }
+      }
+    },
+    "motion": {
+      "frames": 33,
+      "pixels": [
+        720,
+        405
+      ],
+      "durationMilliseconds": 3991
+    },
+    "sharedAndHalftimeCameraTests": "camera.test.mjs exercises both hoops in the default two-player view and upward movement toward the attacking hoop through halftime."
+  },
+  "lineupReport": "lineup-1.2-report.json",
+  "standardInput": {
+    "soloPassed": 1,
+    "soloFieldGoalAttempts": 1,
+    "shotCancelledOnPause": true,
+    "twoPlayer": {
+      "controlled": [
+        0,
+        5
+      ],
+      "seatLabels": "主队：键盘＋手柄 1　·　客队：手柄 2",
+      "movement": [
+        {
+          "id": 0,
+          "from": [
+            -10,
+            0
+          ],
+          "to": [
+            -9.050169148029369,
+            0.007915979999713437
+          ]
+        },
+        {
+          "id": 5,
+          "from": [
+            -5,
+            0
+          ],
+          "to": [
+            -5.949811439919457,
+            -0.009969544643475416
+          ]
+        }
+      ]
+    },
+    "errors": [],
+    "externalRequests": []
+  },
+  "fullGameClockRuns": {
+    "method": "One-minute quarters selected from the menu. The normal match simulation processed every clock step. WebGL draw calls were suppressed only for accelerated full-game runs; the image and motion captures use full rendering. Twin simulated standard controllers remained neutral through regulation, then played out overtime.",
+    "solo": {
+      "quarterStarts": [
+        {
+          "quarter": 1,
+          "score": [
+            0,
+            0
+          ],
+          "attack": [
+            1,
+            -1
+          ]
+        },
+        {
+          "quarter": 2,
+          "score": [
+            5,
+            7
+          ],
+          "attack": [
+            1,
+            -1
+          ]
+        },
+        {
+          "quarter": 3,
+          "score": [
+            5,
+            22
+          ],
+          "attack": [
+            -1,
+            1
+          ]
+        },
+        {
+          "quarter": 4,
+          "score": [
+            7,
+            36
+          ],
+          "attack": [
+            -1,
+            1
+          ]
+        }
+      ],
+      "final": {
+        "quarter": 4,
+        "score": [
+          7,
+          42
+        ],
+        "phase": "final"
+      },
+      "replay": {
+        "quarter": 1,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    "twoPlayerOvertime": {
+      "quarterStarts": [
+        {
+          "quarter": 1,
+          "score": [
+            0,
+            0
+          ],
+          "attack": [
+            1,
+            -1
+          ]
+        },
+        {
+          "quarter": 2,
+          "score": [
+            0,
+            0
+          ],
+          "attack": [
+            1,
+            -1
+          ]
+        },
+        {
+          "quarter": 3,
+          "score": [
+            0,
+            0
+          ],
+          "attack": [
+            -1,
+            1
+          ]
+        },
+        {
+          "quarter": 4,
+          "score": [
+            0,
+            0
+          ],
+          "attack": [
+            -1,
+            1
+          ]
+        },
+        {
+          "quarter": 5,
+          "score": [
+            0,
+            0
+          ],
+          "attack": [
+            -1,
+            1
+          ]
+        }
+      ],
+      "final": {
+        "quarter": 5,
+        "score": [
+          6,
+          2
+        ],
+        "phase": "final"
+      },
+      "replay": {
+        "quarter": 1,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "errors": [],
+      "externalRequests": []
+    }
+  },
+  "mediaSHA256": {
+    "gameplay.jpg": "105b7300c67b3f3baf1485e55080970dfaf6146647b0a827d256b535f3c01640",
+    "menu.jpg": "388819bff8b7e8e434ad0697bbe7f2659cb5ad6038ba4016ed11dba2669264ed",
+    "motion.webp": "2cfd450b5c5a53d2d27fbe275818632e51b2e7026fd67ad45b56a763c9fa1df4",
+    "comparison.jpg": "11004af151e9caea459afd24447abc37204962cc8d410462356440bad1d3fedb",
+    "lineup.jpg": "6927f58f2c4b46169677ddaa3ce7c0fca49aae83e61d613a394caf46a13d92a9",
+    "roster.jpg": "9cd9713a0cba2cbb4ef2c67e8351bd908ff5183c5c9878e4ca77c0954af13313",
+    "thumb.png": "56edc446633a401d920cd35f3f13bddaeeb1f189613562497e0bd45dfdee2b6f"
+  }
+}

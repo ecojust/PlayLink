@@ -1,16 +1,17 @@
 """Shared tools for the browser acceptance run. Reuse a local Chromium installation."""
 
 import argparse
-from collections import Counter
 import contextlib
 import functools
 import json
 import os
-from pathlib import Path
 import re
 import threading
+from collections import Counter
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import urlsplit
+
 from playwright.sync_api import sync_playwright
 
 
@@ -138,7 +139,9 @@ WEB = Path(__file__).resolve().parents[4] / "game-library/web"
 
 def screen(page, name):
     page.wait_for_function(
-        "name=>document.body.dataset.screen===name", arg=name, timeout=30000
+        "name=>document.body.dataset.screen===name",
+        arg=name,
+        timeout=90000 if name == "home" else 30000,
     )
 
 
@@ -313,21 +316,19 @@ def qa_visual():
     )
 
 
-def full_match():
+def full_match(two_player=False):
     checkpoint = []
     with browser_page(WEB, width=960, height=540) as (page, network):
-        screen(page, "home")
-        # Drive ordinary animation callbacks at 30 Hz. Each callback receives the
-        # same elapsed time it would see on a real 30 Hz display. The real match
-        # and input code still process every frame. Keep the visible acceptance
-        # run separate: avoid rasterizing all 7,000+ frames in software here.
+        # The solo presentation clock runs at 30 Hz, the two-controller clock at
+        # 10 Hz. The normal match loop subdivides elapsed time into 60 Hz steps.
+        # Full-render screenshots are captured separately from these clock runs.
         page.clock.install()
         page.add_init_script("""window.qaFrameQueue=new Map();let next=1;
           window.requestAnimationFrame=cb=>{const id=next++;qaFrameQueue.set(id,cb);return id};
           window.cancelAnimationFrame=id=>qaFrameQueue.delete(id);
           let now=performance.now();window.qaTime=now;
           window.qaStep=(n)=>{for(let i=0;i<n;i++){
-            const pending=Array.from(qaFrameQueue.values());qaFrameQueue.clear();now+=1000/30;window.qaTime=now;
+            const pending=Array.from(qaFrameQueue.values());qaFrameQueue.clear();now+=window.qaFrameMS || 1000/30;window.qaTime=now;
             for(const callback of pending)callback(now);
           }};
           // The normal visual test exercises the unmodified software renderer.
@@ -336,7 +337,11 @@ def full_match():
           }
         """)
         page.reload(wait_until="domcontentloaded")
-        page.wait_for_function("window.fullCourt", polling=100, timeout=60000)
+        page.wait_for_function(
+            "window.fullCourt && document.body.dataset.screen==='home'",
+            polling=100,
+            timeout=120000,
+        )
 
         def advance(n=2):
             page.evaluate("n=>qaStep(n)", n)
@@ -348,6 +353,11 @@ def full_match():
             advance()
 
         choose("settings")
+        if two_player:
+            page.evaluate(
+                "qaPads.forEach(pad=>pad.connected=true);window.qaFrameMS=100"
+            )
+            choose("mode")
         for _ in range(8):
             if (
                 "1 分钟" in page.locator('[data-action="length"]').inner_text()
@@ -359,8 +369,9 @@ def full_match():
         choose("back")
         choose("play")
         assert snap(page)["quarterSeconds"] == 60, snap(page)["quarterSeconds"]
+        assert snap(page)["twoPlayer"] is two_player
         previous = 0
-        for batch in range(180):
+        for batch in range(240):
             state = snap(page)
             if state["quarter"] != previous:
                 checkpoint.append(condensed(state))
@@ -368,10 +379,36 @@ def full_match():
                 print("period", previous, state["score"], flush=True)
             if state["phase"] == "final":
                 break
+            if two_player:
+                # Keep both controllers neutral in regulation. The real shot clock produces
+                # turnovers until the scoreless tie triggers overtime.
+                if state["quarter"] < 5 or state["phase"] != "live":
+                    advance(50)
+                    continue
+                side = state["possession"]
+                direction = state["attack"][side]
+                holder = state["ball"]["owner"]
+                if holder < 0:
+                    advance(5)
+                    continue
+                distance = 10.5 - direction * state["players"][holder]["x"]
+                page.evaluate("([id,dir])=>{qaPads[id].axes[0]=dir}", [side, direction])
+                advance(max(1, min(55, round(distance * 10 / 4.25))))
+                page.evaluate(
+                    "id=>{const p=qaPads[id];p.axes[0]=0;Object.assign(p.buttons[2],{pressed:true,value:1})}",
+                    side,
+                )
+                advance(4)
+                page.evaluate(
+                    "id=>Object.assign(qaPads[id].buttons[2],{pressed:false,value:0})",
+                    side,
+                )
+                advance(12)
+                continue
             # During human possessions: advance toward the attacking rim, then
             # shoot with the normal keyboard hold/release. AI runs the other side.
             if state["possession"] == 0 and state["phase"] == "live":
-                key = "d" if state["attack"][0] > 0 else "a"
+                key = "w"
                 page.keyboard.down(key)
                 advance(73)
                 page.keyboard.up(key)
@@ -392,6 +429,8 @@ def full_match():
             "attack"
         ] == list(reversed(checkpoint[0]["attack"])), checkpoint
         assert page.locator("body").get_attribute("data-screen") == "final"
+        if two_player:
+            assert end["quarter"] >= 5 and checkpoint[4]["score"] == [0, 0]
         result = condensed(end)
         print("finished", result, visible_text(page), flush=True)
         choose("replay")
@@ -405,7 +444,8 @@ def full_match():
             "errors": network["failures"] + network["consoleErrors"],
             "externalRequests": network["external"],
         }
-        (OUT / "clock-report.json").write_text(
+        report_name = "overtime-report.json" if two_player else "clock-report.json"
+        (OUT / report_name).write_text(
             json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         )
         assert not data["errors"] and not data["externalRequests"], data
@@ -416,7 +456,9 @@ if __name__ == "__main__":
         description="Chromium checks for full-court basketball."
     )
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mode", choices=("visual", "clock", "all"), default="all")
+    parser.add_argument(
+        "--mode", choices=("visual", "clock", "overtime", "all"), default="all"
+    )
     options = parser.parse_args()
     OUT = options.output
     OUT.mkdir(parents=True, exist_ok=True)
@@ -424,3 +466,6 @@ if __name__ == "__main__":
         qa_visual()
     if options.mode in ("clock", "all"):
         full_match()
+
+    if options.mode in ("overtime", "all"):
+        full_match(two_player=True)

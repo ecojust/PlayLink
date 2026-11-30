@@ -43,15 +43,20 @@ def read_card(page, player):
 
 def source_hashes():
     game = WEB / "opus-2k"
-    sources = [
-        "court.js",
-        "court-art.js",
-        "star-body.js",
-        "star-head.js",
-        "roster.js",
-        "arena.js",
-        "arena.css",
+    scripts = [
+        p
+        for p in game.glob("*.js")
+        if p.name not in ("controller.js", "room.js", "sound.js")
     ]
+    scripts.extend((game / "faces").glob("*.js"))
+    images = [
+        p
+        for p in game.rglob("*")
+        if p.suffix in (".webp", ".jpg", ".png") and p.name != "thumb.png"
+    ]
+    sources = sorted(
+        str(p.relative_to(game)) for p in [*scripts, *images, game / "arena.css"]
+    )
     return {name: sha256((game / name).read_bytes()).hexdigest() for name in sources}
 
 
@@ -69,7 +74,9 @@ def watch_studio_geometry(page):
             if (Math.abs(world.elements[12] - camera.position.x) > 1.1) return;
             const points = mesh.geometry.attributes.position;
             for (let i = 0; i < points.count; i++) {
-              bounds.expandByPoint(vertex.fromBufferAttribute(points, i).applyMatrix4(world));
+              if (mesh.isSkinnedMesh) mesh.getVertexPosition(i, vertex);
+              else vertex.fromBufferAttribute(points, i);
+              bounds.expandByPoint(vertex.applyMatrix4(world));
             }
           }
           scene.traverseVisible(mesh => {
@@ -86,6 +93,14 @@ def watch_studio_geometry(page):
         };
       };
     }""")
+
+
+def portrait_difference(first, second):
+    region = (705, 50, 1100, 600)
+    delta = ImageChops.difference(
+        first.convert("RGB").crop(region), second.convert("RGB").crop(region)
+    )
+    return sum(ImageStat.Stat(delta).mean) / 3
 
 
 def capture(output):
@@ -118,7 +133,9 @@ def capture(output):
         screen(page, "roster")
         frames(page, 2)
         # This is captured before connecting a mock Gamepad, with the standard page composition.
-        page.screenshot(path=output / "roster.jpg", quality=93)
+        first = page.screenshot()
+        with Image.open(BytesIO(first)) as initial:
+            initial.convert("RGB").save(output / "roster.jpg", quality=93)
         read_card(page, players[0])
         page.keyboard.press("ArrowLeft")
         frames(page, 2)
@@ -126,6 +143,13 @@ def capture(output):
         page.keyboard.press("ArrowRight")
         frames(page, 2)
         read_card(page, players[0])
+        with (
+            Image.open(BytesIO(first)) as initial,
+            Image.open(BytesIO(page.screenshot())) as cycled,
+        ):
+            error = portrait_difference(initial, cycled)
+        assert error < 2, ("Initial portrait and cycled portrait differ", error)
+        record["initialMenuPortraitMeanPixelDifference"] = round(error, 3)
         page.evaluate("qaPads[0].connected=true")
         frames(page)
         record["players"] = []
@@ -136,6 +160,17 @@ def capture(output):
                 for axis, length in page.evaluate("qaStudioBounds()").items()
             }
             assert abs(size["height"] - player["height"]) < 0.08, (player["key"], size)
+            # Each portrait links its own photographer, original and reuse terms.
+            action(page, "credits")
+            screen(page, "credits")
+            assert player["fullName"] in page.locator(".credit-notes h3").inner_text()
+            assert page.locator(".credit-by").inner_text().removeprefix("摄影").strip()
+            for link in (".credit-title", ".credit-license"):
+                assert page.locator(link).get_attribute("href").startswith("https://")
+            page.keyboard.press("Escape")
+            screen(page, "roster")
+            read_card(page, player)
+            assert page.evaluate("document.activeElement.dataset.action") == "credits"
             # Capture the court canvas as it is drawn by the playable page.
             assert "半身" in page.locator('[data-action="roster-view"]').inner_text()
             image = page.screenshot()
@@ -165,6 +200,7 @@ def capture(output):
         screen(page, "home")
         assert page.evaluate("document.activeElement.dataset.action") == "roster"
         record["focusAfterExit"] = "roster"
+        record["creditsReturnChecks"] = len(players)
         # Opening a player from a paused game must preserve the existing possession and clock.
         action(page, "play")
         screen(page, "playing")
@@ -204,16 +240,11 @@ def capture(output):
             assert qa["snap"](page) is None
             read_card(page, next(player for player in players if player["key"] == key))
             # Verify the first direct studio render against the same selected player reached through the menu.
-            portrait = (705, 50, 1100, 600)
             with (
                 Image.open(output / (key + ".png")) as from_menu,
                 Image.open(BytesIO(page.screenshot())) as direct,
             ):
-                delta = ImageChops.difference(
-                    from_menu.convert("RGB").crop(portrait),
-                    direct.convert("RGB").crop(portrait),
-                )
-                error = sum(ImageStat.Stat(delta).mean) / 3
+                error = portrait_difference(from_menu, direct)
             assert error < 2.0, (target, error)
             page.keyboard.press("Escape")
             screen(page, "home")

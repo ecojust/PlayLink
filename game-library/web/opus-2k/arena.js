@@ -3,16 +3,18 @@ import { createCourt } from './court.js';
 import { createInputs, controlsHelp } from './inputs.js';
 import { createArenaSound } from './sound.js';
 import { roster } from './roster.js';
+import { photoCredits } from './faces/credits.js';
 
 const teams = ['海港蓝鲸', '山城赤狐'];
 const durations = [60, 120, 300, 720];
 const storageKey = 'fullcourt.settings.v1';
-const settings = { twoPlayer: false, quarterSeconds: 120, muted: false };
+const settings = { twoPlayer: false, quarterSeconds: 120, muted: false, camera: 'auto' };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved) {
     settings.twoPlayer = saved.twoPlayer === true;
     settings.muted = saved.muted === true;
+    if (['auto','follow','wide'].includes(saved.camera)) settings.camera=saved.camera;
     if (durations.includes(saved.quarterSeconds)) settings.quarterSeconds = saved.quarterSeconds;
   }
 } catch { /* Storage can be unavailable in an embedded browser. */ }
@@ -50,6 +52,7 @@ const brandButton = (id, label, primary = false) => `<button type="button" class
 const option = (id, label, value) => `<button type="button" class="btn option" data-action="${id}"><span>${label}</span><strong>${value}</strong></button>`;
 const teamFixture = '<div class="fixture"><span><b class="swatch"></b>海港蓝鲸</span><i aria-hidden="true"></i><span class="away"><b class="swatch"></b>山城赤狐</span></div>';
 const modeLabel = () => settings.twoPlayer ? '本地双人对抗' : '单人对阵电脑';
+const views={auto:'自动',follow:'球员跟拍',wide:'全场转播'};
 const quarterName = n => n <= 4 ? ['第一节', '第二节', '第三节', '第四节'][n - 1] : '加时 ' + (n - 4);
 const timeLabel = value => {
   const secs = Math.max(0, Math.ceil(value - 0.000001));
@@ -94,14 +97,29 @@ function menuScreen(next, selected) {
         <h2 class="roster-name">${p.name}</h2><p class="roster-full">${p.fullName}</p>
         <dl class="roster-bio"><div><dt>位置</dt><dd>${p.position}</dd></div><div><dt>身高</dt><dd>${Math.round(p.height*100)} 厘米</dd></div></dl>
         <div class="roster-nav">${brandButton('prev-player','上一位')}${brandButton('next-player','下一位')}</div>
-        <div class="roster-tools">${brandButton('roster-view','视角 · '+rosterViews[rosterView])}${brandButton('back','返回')}</div>
+        <div class="roster-tools">${brandButton('roster-view','视角 · '+rosterViews[rosterView])}${brandButton('credits','素材署名')}${brandButton('back','返回')}</div>
       </div>`;
       footer('球员阵容　' + (rosterId + 1) + ' / ' + roster.length);
       break;
     }
+    case 'credits': {
+      const player=roster[rosterId], credit=photoCredits[player.key];
+      panel.innerHTML=`<h2>素材署名</h2><div class="credit-notes">
+        <h3></h3><p class="credit-by"></p><p><a class="credit-title" target="_blank" rel="noopener noreferrer"></a> · <a class="credit-license" target="_blank" rel="noopener noreferrer"></a></p>
+        <p class="credit-change"></p><p>人体基础网格来自 MakeHuman Community（CC0）。篮球动作来自卡内基梅隆大学动作捕捉资料库。木地板摄影纹理由 Dimitrios Savva 制作（CC0）。</p>
+        </div>${actions([brandButton('back','返回球员阵容')])}`;
+      panel.querySelector('h3').textContent=player.fullName+' · 面部参考';
+      panel.querySelector('.credit-by').textContent='摄影　'+(credit.attribution||credit.author);
+      const title=panel.querySelector('.credit-title'), license=panel.querySelector('.credit-license');
+      title.textContent=credit.title; title.href=credit.filePage;
+      license.textContent=credit.license==='Public domain'?'公有领域':credit.license; license.href=credit.licenseUrl;
+      panel.querySelector('.credit-change').textContent=credit.changes;
+      footer('球员阵容');
+      break;
+    }
     case 'settings':
       panel.innerHTML = `<span class="category">赛前准备</span><h2>比赛设置</h2><div class="settings">
-        ${option('mode','对阵模式',modeLabel())}${option('length','每节时长',settings.quarterSeconds/60+' 分钟')}${option('sound','球馆音效',settings.muted?'关闭':'开启')}</div>
+        ${option('mode','对阵模式',modeLabel())}${option('length','每节时长',settings.quarterSeconds/60+' 分钟')}${option('camera','比赛镜头',views[settings.camera])}${option('sound','球馆音效',settings.muted?'关闭':'开启')}</div>
         <p class="help-note">${settings.twoPlayer ? '两支手柄分队对阵，也可用键盘控制主队、手柄控制客队。' : '你控制海港蓝鲸，队友自动跑位，山城赤狐由电脑控制。'}</p>
         ${actions([brandButton('back','返回主菜单')])}`;
       footer('左右调整选项');
@@ -184,6 +202,7 @@ function activate(action, direction = 1) {
       rosterId = (rosterId + offset + roster.length) % roster.length;
       menuScreen('roster',action); break;
     }
+    case 'credits': menuScreen('credits'); break;
     case 'roster-view':
       rosterView = (rosterView + 1) % rosterViews.length;
       menuScreen('roster',action); break;
@@ -193,6 +212,11 @@ function activate(action, direction = 1) {
       const index = (durations.indexOf(settings.quarterSeconds) + direction + durations.length) % durations.length;
       settings.quarterSeconds = durations[index]; save(); menuScreen('settings',action); break;
     }
+    case 'camera': {
+      const order=Object.keys(views);
+      settings.camera=order[(order.indexOf(settings.camera)+direction+order.length)%order.length];
+      save(); menuScreen('settings',action); break;
+    }
     case 'sound': settings.muted = !settings.muted; sound.setMuted(settings.muted); sound.unlock(); save(); menuScreen('settings',action); break;
     case 'pause': if (screen === 'playing') menuScreen('paused'); break;
     case 'resume':
@@ -200,6 +224,7 @@ function activate(action, direction = 1) {
       menuScreen('playing'); break;
     case 'back':
       if (screen === 'help') menuScreen(backTo,'help');
+      else if (screen === 'credits') menuScreen('roster','credits');
       else if (screen === 'roster') menuScreen(backTo,'roster');
       else if (screen === 'quit') menuScreen('paused','resume');
       else if (screen === 'paused') activate('resume');
@@ -255,7 +280,7 @@ function updateHud() {
     tag.el.hidden = !p;
     if (!p) continue;
     const attacking = match.possession === i;
-    const arrow = match.attack[i] > 0 ? '→' : '←';
+    const arrow = court.attackArrow(match.attack[i]);
     setText(tag.title,(i === 0 ? '主队' : '客队')+' · '+(attacking ? '进攻 '+arrow : '防守'));
     setText(tag.name,p.number+' 号　'+p.name);
     tag.energy.style.transform = 'scaleX('+p.stamina.toFixed(2)+')';
@@ -309,24 +334,24 @@ function frame(now) {
     if (controls.lost) pauseForLoss();
     else if (controls.menu.start) activate('pause');
     else {
-      stepMatch(match,dt,controls.players);
+      stepMatch(match,dt,court.worldInput(controls.players));
       updateHud();
       if (match.phase === 'final') menuScreen('final');
     }
   } else {
     navigate(controls.menu);
-    if (!match && screen !== 'roster') {
+    if (!match && screen !== 'roster' && screen !== 'credits') {
       stepMatch(preview,dt);
       if (preview.phase === 'final') Object.assign(preview,createMatch({demo:true, seed:Date.now()}));
     }
   }
   // A paused match has no moving scene. Keep polling the controller without
   // re-drawing the same arena on every display refresh.
-  if (screen === 'roster') {
+  if (screen === 'roster' || screen === 'credits') {
     if (sceneNeedsPaint) court.renderPortrait(rosterId,rosterView);
     sceneNeedsPaint = false;
   } else if (!match || playing || screen === 'playing' || sceneNeedsPaint) {
-    court.render(match || preview,dt);
+    court.render(match || preview,dt,settings.camera);
     sceneNeedsPaint = false;
   }
   requestAnimationFrame(frame);
@@ -339,7 +364,7 @@ async function openArena() {
     document.fonts.load('900 37px "Noto Sans SC"','海港蓝鲸山城赤狐'),
     document.fonts.load('900 124px "Barlow Condensed"','0123456789')
   ]);
-  try { court=createCourt(canvas); }
+  try { court=createCourt(canvas); await court.ready; }
   catch (error) {
     console.error(error);
     panel.innerHTML='<h2>球馆未能加载</h2><p>请使用支持 WebGL 2 的浏览器，并启用硬件加速后重新打开。</p>';

@@ -269,7 +269,7 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 地平线驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [未声明](reference/docs/guide/horizon-drive/README.md) |
 | 陆家嘴驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [陆家嘴地图与场景](game-library/web/lujiazui-drive/) | vuyp（引擎）、pureTV（场景）、OpenStreetMap 贡献者（地图） | [地图数据 ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [原游戏未声明](reference/docs/guide/horizon-drive/README.md) |
 | 荒漠狂飙 | [原作发布页](https://maad-maxxing.vercel.app/) | Andrew Blumson | [未声明](game-library/web/maad-maxxing/NOTICE.md) |
-| 全场争锋 | [pureTV 源码](game-library/web/opus-2k/) · [参考作品 Opus 2K](https://genex.games/opus-2k) | pureTV 贡献者 | [MIT](game-library/web/opus-2k/LICENSE.txt) |
+| 全场争锋 | [pureTV 源码](game-library/web/opus-2k/) · [参考作品 Opus 2K](https://genex.games/opus-2k) | pureTV 贡献者 | [MIT](game-library/web/opus-2k/LICENSE.txt) · [球员照片、人体模型、动捕与球场材质来源](reference/docs/guide/opus-2k/README.md#来源) |
 | 星空夜骑 | [原作发布页](https://starrynightrider.com/) | @ebbyamir | [未声明](game-library/web/starry-nightrider/NOTICE.txt) |
 | 孤胆枪手 | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | 运输船 CF | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [未声明](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
