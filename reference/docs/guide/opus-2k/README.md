@@ -1,6 +1,8 @@
 # 全场争锋
 
-海港蓝鲸与山城赤狐进行五对五全场比赛。单人模式控制蓝鲸，传球后切换到接球队员，队友自动拉开空间、切入或补防。双人模式让两名本地玩家各执一队，其余八名球员由电脑控制。[进入比赛](https://ecojust.github.io/pureTV/games/opus-2k/tv.html)
+此页记录已下架的 pureTV 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/pureTV/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k)
+
+海港蓝鲸与山城赤狐进行五对五全场比赛。单人模式控制蓝鲸，传球后切换到接球队员，队友自动拉开空间、切入或补防。双人模式让两名本地玩家各执一队，其余八名球员由电脑控制。
 
 ![库里在左翼三分线外起跳出手](gameplay.jpg)
 
@@ -8,7 +10,7 @@
 
 ## 球员阵容
 
-在主菜单或暂停菜单打开「球员阵容」，用左右方向键或手柄十字键换人。「视角」可切换半身、全身和背面。阵容页与比赛共用球员骨架、球衣和外观。比赛中的控球提示、换防提示及得分播报也使用对应球员的中文名。[打开球员阵容](https://ecojust.github.io/pureTV/games/opus-2k/tv.html?player=curry)
+在主菜单或暂停菜单打开「球员阵容」，用左右方向键或手柄十字键换人。「视角」可切换半身、全身和背面。阵容页与比赛共用球员骨架、球衣和外观。比赛中的控球提示、换防提示及得分播报也使用对应球员的中文名。
 
 ![主队和客队的十位球员](lineup.jpg)
 
@@ -22,7 +24,7 @@
 
 球场和近景共用同一位球员的面部贴图和三维头型。1.2 从有许可的摄影作品测量眼鼻、嘴角和下颌轮廓，将面部投射到曲面上。阵容页首次打开球员时才生成近景几何。在「素材署名」里可以查看当前球员的原图、摄影者、许可和改动说明。
 
-两支球队为本作的跨时代自选阵容。身高参考 NBA 公开球员资料，球衣选用各自职业生涯的代表号码。模型分别调整肩腰比例、臂展、腿长、头脸轮廓、发型和护具。杜兰特的细长四肢、奥尼尔的宽肩和艾弗森的贴头辫与护臂，在比赛镜头和球员近景中均可见。[库里资料](https://www.nba.com/stats/player/201939/traditional) · [艾弗森资料](https://www.nba.com/stats/player/947/traditional) · [奥尼尔资料](https://www.nba.com/stats/player/406/traditional) · [游戏名单](../../../../game-library/web/opus-2k/roster.js)
+两支球队为本作的跨时代自选阵容。身高参考 NBA 公开球员资料，球衣选用各自职业生涯的代表号码。模型分别调整肩腰比例、臂展、腿长、头脸轮廓、发型和护具。杜兰特的细长四肢、奥尼尔的宽肩和艾弗森的贴头辫与护臂，在比赛镜头和球员近景中均可见。[库里资料](https://www.nba.com/stats/player/201939/traditional) · [艾弗森资料](https://www.nba.com/stats/player/947/traditional) · [奥尼尔资料](https://www.nba.com/stats/player/406/traditional) · [游戏名单](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/roster.js)
 
 ## 比赛规则
 
@@ -47,13 +49,13 @@
 | 冲刺 | Shift | 右扳机 | 按住 Y |
 | 暂停／继续 | P 或 Esc | START | 开始／暂停 |
 
-浏览器需要 WebGL 2。标准手柄连接后按一下按钮即可被浏览器识别。双人模式可使用键盘加一支手柄，或两支独立手柄。赛前和暂停菜单中会显示主客队对应的设备。电视玩家可扫描电视菜单上的二维码加入本地房间。[游戏入口与资源](../../../../game-library/web/opus-2k/)
+浏览器需要 WebGL 2。标准手柄连接后按一下按钮即可被浏览器识别。双人模式可使用键盘加一支手柄，或两支独立手柄。赛前和暂停菜单中会显示主客队对应的设备。电视玩家可扫描电视菜单上的二维码加入本地房间。
 
 ## 来源
 
-本作根据 Opus 2K 单人篮球试玩的题材，为 pureTV 独立制作。比赛规则、两队阵容、球馆布置、音效与中文界面由 pureTV 实现。场景使用本地 three.js，字体使用 Noto Sans SC 与 Barlow Condensed，各自的许可随游戏分发。[参考作品](https://genex.games/opus-2k) · [游戏代码许可](../../../../game-library/web/opus-2k/LICENSE.txt) · [three.js 许可](../../../../game-library/web/opus-2k/vendor/THREE_LICENSE)
+本作根据 Opus 2K 单人篮球试玩的题材，为 pureTV 独立制作。比赛规则、两队阵容、球馆布置、音效与中文界面由 pureTV 实现。场景使用本地 three.js，字体使用 Noto Sans SC 与 Barlow Condensed，各自的许可随游戏分发。[参考作品](https://genex.games/opus-2k) · [游戏代码许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/LICENSE.txt) · [three.js 许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/vendor/THREE_LICENSE)
 
-1.2 的十张面部参考图取自公有领域、CC BY 或 CC BY-SA 摄影作品。每位球员的曲面纹理和相应深度数据沿用来源图的许可。[逐人来源及许可](../../../../game-library/web/opus-2k/faces/credits.js) · [面部资源生成记录](face-sources/)
+1.2 的十张面部参考图取自公有领域、CC BY 或 CC BY-SA 摄影作品。每位球员的曲面纹理和相应深度数据沿用来源图的许可。[逐人来源及许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/faces/credits.js) · [面部资源生成记录](face-sources/)
 
 球员四肢和手掌采用 MakeHuman Community 的 CC0 hm08 人体，按体型比例及骨骼权重重建。运球、换手、侧步和投篮使用卡内基梅隆大学第 006 组篮球动作捕捉，BVH 转换者为 Bruce Hahne。木地板摄影材质为 Dimitrios Savva 在 Poly Haven 发布的 CC0 作品。[人体网格](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482) · [动作数据与条款](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt) · [木地板](https://polyhaven.com/a/wood_floor)
 

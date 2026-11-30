@@ -18,7 +18,6 @@
 | 230 | [克劳德坦克](claude-of-tanks/) | 从车库选择车辆和地图，和电脑队友一起进行单人对局。 |
 | 455 | [达拉斯飞行模拟](openaero-dfw/) | 在达拉斯－沃思堡地区自由飞行，或选择任务练习起飞和降落。 |
 | 542 | [星落舰队](starfall/) | 在中文太空即时战略中选择舰船，向目标位置下达指令。 |
-| 603 | [光球挑战](zof-duty/) | 在三层场地寻找 15 颗彩球，完成一轮后查看连击、准确率和评级。 |
 
 旧版作者托管游戏合集已归档。[合集与历史试玩记录](../hosted-games/)
 
@@ -50,20 +49,18 @@
 | 游戏与安装包 | 玩法 | 手柄操作 |
 | --- | --- | --- |
 | [星球点灯人 · KINDLE](kindle/) | 在有极光、海岸和山丘的小行星上寻找九座灯塔。 | 上下行走，左右转向，A 跳跃或滑翔，B 点灯，X 呼唤，Y 奔跑。 |
-| [静默子午线 · Silent Meridian](silent-meridian/) | 穿过四章七个场景，在「现在」与「回声」之间解开十三道谜题。 | 方向键切换焦点，A 操作，B 返回，X 切换时间，Y 打开日志。 |
 
-两款游戏均可使用 START 开始、暂停或继续。游戏详情页提供独立安装包、原作 MIT 许可证及逐平台验证记录。
+按 START 开始、暂停或继续。游戏详情页提供独立安装包、原作 MIT 许可证及逐平台验证记录。
 
 <a id="game-expansion"></a>
 
-## 新增与更新的六款游戏
+## 新增与更新的游戏
 
 | 游戏 | 玩法 | Android TV |
 | --- | --- | --- |
 | [Kart Royale](kart-royale/) | 在原有 Sunset Bay 之外，新增高低落差较大的 Cape Crown 和连续转弯的 Marina Esses。 | [APK 0.1.8](kart-royale/kart-royale-0.1.8.apk?raw=1) |
 | [Turbo Kart Rally](turbo-kart-rally/) | 在 Palm Cove 与七位 AI 车手竞速。 | [APK 0.1.3](turbo-kart-rally/turbo-kart-rally-0.1.3.apk?raw=1) |
 | [Clawd Pop 3D](clawd-pop/) | 在随机生成的实验室中使用黑洞炮，迎战新增怪物和 Codex 主题敌人。 | [APK 0.1.3](clawd-pop/clawd-pop-0.1.3.apk?raw=1) |
-| [光刃魔塔 · Saber Magic Tower](saber-magic-tower/) | 在 21 层立体迷宫中规划钥匙和属性，用连击、重斩和适时格挡迎战守卫。 | [APK 0.1.3](saber-magic-tower/saber-magic-tower-0.1.3.apk?raw=1) |
 | [Operation Ironhold](operation-ironhold/) | 在三分钟内清除集装箱堆场的十名对手。 | [APK 0.1.3](operation-ironhold/operation-ironhold-0.1.3.apk?raw=1) |
 | [Lumenrift · 光隙守望](lumenrift/) | 建塔、升级并守住敌人进攻的路线。 | [APK 0.1.3](lumenrift/lumenrift-0.1.3.apk?raw=1) |
 

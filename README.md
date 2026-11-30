@@ -86,16 +86,16 @@
 
 《陆家嘴驾驶》沿用《地平线驾驶》的车辆和操控。沿 3.63 公里的上海陆家嘴环线，从世纪大道驶过东方明珠，再沿黄浦江岸返回。[开始驾驶](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html) · [路线与操作](reference/docs/guide/lujiazui-drive/README.md)
 
-《全场争锋》是 pureTV 参考 Opus 2K 独立开发的中文 5 对 5 全场篮球游戏。可单人对战电脑，也可两名玩家在同一设备上对阵。
+以下三款作品可在作者网站打开。[原版 Claude 作品（需登录）](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar（汽车足球）](https://soccar-one.vercel.app/)
 
 <!-- game-index:start -->
-**63 款游戏**
+**56 款游戏**
 
-[竞速与体育（21）](#controller-racing) · [动作、角色扮演与探索（14）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（9）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（14）](#controller-puzzle)
+[竞速与体育（18）](#controller-racing) · [动作、角色扮演与探索（12）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### 竞速与体育（21）
+### 竞速与体育（18）
 
 <table>
   <tr>
@@ -119,18 +119,12 @@
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>涡轮卡丁拉力赛</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>多尔穆什 · 伊斯坦布尔小巴</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/desert-bike-rally/tv.html"><img src="game-library/web/desert-bike-rally/thumb.png" width="180" alt=""><br>公路乱斗</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>地平线驾驶</a></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>陆家嘴驾驶</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>荒漠狂飙</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/opus-2k/tv.html"><img src="game-library/web/opus-2k/thumb.png" width="180" alt=""><br>全场争锋</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/stadium-football/tv.html"><img src="game-library/web/stadium-football/thumb.png" width="180" alt=""><br>球场对决</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>荒漠狂飙</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>星空夜骑</a></td>
-    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -138,32 +132,26 @@
 
 <a id="controller-action"></a>
 
-### 动作、角色扮演与探索（14）
+### 动作、角色扮演与探索（12）
 
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/alien-shooter/tv.html"><img src="game-library/web/alien-shooter/thumb.png" width="180" alt=""><br>孤胆枪手</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/cf-transport-ship/tv.html"><img src="game-library/web/cf-transport-ship/thumb.png" width="180" alt=""><br>运输船 CF</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/clawd-pop/tv.html"><img src="game-library/web/clawd-pop/thumb.png" width="180" alt=""><br>爆裂实验室</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/saber-magic-tower/tv.html"><img src="game-library/web/saber-magic-tower/thumb.png" width="180" alt=""><br>光刃魔塔</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/operation-ironhold/tv.html"><img src="game-library/web/operation-ironhold/thumb.png" width="180" alt=""><br>铁垒行动</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/operation-ironhold/tv.html"><img src="game-library/web/operation-ironhold/thumb.png" width="180" alt=""><br>铁垒行动</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kindle/tv.html"><img src="game-library/web/kindle/thumb.png" width="180" alt=""><br>星球点灯人</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nerd-of-duty/tv.html"><img src="game-library/web/nerd-of-duty/thumb.png" width="180" alt=""><br>账本保卫战</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/gogh-strike/tv.html"><img src="game-library/web/gogh-strike/thumb.png" width="180" alt=""><br>梵高突击</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>克劳德坦克</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>克劳德坦克</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>盐线</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/sandline/tv.html"><img src="game-library/web/sandline/thumb.png" width="180" alt=""><br>沙线行动</a></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>死亡山谷</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>荒野之笔</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -182,7 +170,7 @@
 
 <a id="controller-arcade"></a>
 
-### 平台、弹幕与街机（9）
+### 平台、弹幕与街机（8）
 
 <table>
   <tr>
@@ -196,12 +184,6 @@
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kaboom-arena/tv.html"><img src="game-library/web/kaboom-arena/thumb.png" width="180" alt=""><br>爆破竞技场</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/mechapede/tv.html"><img src="game-library/web/mechapede/thumb.png" width="180" alt=""><br>机甲蜈蚣</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/marti/tv.html"><img src="game-library/web/marti/thumb.png" width="180" alt=""><br>马尔蒂 · 博斯普鲁斯海鸥</a></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/zof-duty/tv.html"><img src="game-library/web/zof-duty/thumb.png" width="180" alt=""><br>光球挑战</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -220,7 +202,7 @@
 
 <a id="controller-puzzle"></a>
 
-### 解谜与益智（14）
+### 解谜与益智（13）
 
 <table>
   <tr>
@@ -242,8 +224,8 @@
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/sugarplum-drop/tv.html"><img src="game-library/web/sugarplum-drop/thumb.png" width="180" alt=""><br>Sugarplum Drop</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/silent-meridian/tv.html"><img src="game-library/web/silent-meridian/thumb.png" width="180" alt=""><br>静默子午线</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/bloom-hop/tv.html"><img src="game-library/web/bloom-hop/thumb.png" width="180" alt=""><br>莲池跃蛙</a></td>
+    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -279,12 +261,10 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 地平线驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [未声明](reference/docs/guide/horizon-drive/README.md) |
 | 陆家嘴驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [陆家嘴地图与场景](game-library/web/lujiazui-drive/) | vuyp（引擎）、pureTV（场景）、OpenStreetMap 贡献者（地图） | [地图数据 ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [原游戏未声明](reference/docs/guide/horizon-drive/README.md) |
 | 荒漠狂飙 | [原作发布页](https://maad-maxxing.vercel.app/) | Andrew Blumson | [未声明](game-library/web/maad-maxxing/NOTICE.md) |
-| 全场争锋 | [pureTV 源码](game-library/web/opus-2k/) · [参考作品 Opus 2K](https://genex.games/opus-2k) | pureTV 贡献者 | [MIT](game-library/web/opus-2k/LICENSE.txt) · [球员照片、人体模型、动捕与球场材质来源](reference/docs/guide/opus-2k/README.md#来源) |
 | 星空夜骑 | [原作发布页](https://starrynightrider.com/) | @ebbyamir | [未声明](game-library/web/starry-nightrider/NOTICE.txt) |
 | 孤胆枪手 | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | 运输船 CF | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [未声明](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
 | 爆裂实验室 | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder 及 Clawd Pop 3D 贡献者 | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
-| 光刃魔塔 | [ecojust/pureTV / saber-magic-tower](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/saber-magic-tower) | pureTV 贡献者 | [MIT](game-library/web/saber-magic-tower/puretv-licenses/game-LICENSE) |
 | 铁垒行动 | [StarKnightt/operation-ironhold](https://github.com/StarKnightt/operation-ironhold) | StarKnightt | [MIT](game-library/web/operation-ironhold/puretv-licenses/game-LICENSE) |
 | 星球点灯人 | [TonyDowney/kindle](https://github.com/TonyDowney/kindle) | Tony Downey | [MIT](game-library/web/kindle/puretv-licenses/game-LICENSE) |
 | 账本保卫战 | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | sytaylor / mshumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
@@ -302,7 +282,6 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 爆破竞技场 | [janroudaut/kaboom-arena](https://github.com/janroudaut/kaboom-arena) | janroudaut | [WTFPL v2](game-library/web/kaboom-arena/puretv-licenses/game-LICENSE) |
 | 机甲蜈蚣 | [davbachman/Mechapede](https://github.com/davbachman/Mechapede) | David Bachman | [MIT](game-library/web/mechapede/puretv-licenses/game-LICENSE) |
 | 马尔蒂 · 博斯普鲁斯海鸥 | [Furkiozknn/marti](https://github.com/Furkiozknn/marti) | Furkiozknn | [MIT](game-library/web/marti/puretv-licenses/game-LICENSE) |
-| 光球挑战 | [mike007jd/ZofDuty](https://github.com/mike007jd/ZofDuty) | mike007jd | [MIT](game-library/web/zof-duty/puretv-licenses/game-LICENSE) |
 | Emberbrood · 余烬龙裔 | [triptych/web-games-andrew / game-038](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038) | Andrew Wooldridge | [MIT](game-library/web/emberbrood/puretv-licenses/game-LICENSE) |
 | 光隙守望 | [WhiteBlackGoose/Lumenrift](https://github.com/WhiteBlackGoose/Lumenrift) | WhiteBlackGoose | [CC0-1.0](game-library/web/lumenrift/puretv-licenses/game-LICENSE) |
 | 星落舰队 | [e01-ai/starfall](https://github.com/e01-ai/starfall) | Mike Luan (e01.ai) | [MIT](game-library/web/starfall/puretv-licenses/game-LICENSE) |
@@ -318,5 +297,4 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 墨绘地图集 | [triptych/web-games-andrew / game-123](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-123) | Andrew Wooldridge | [MIT](game-library/web/atlas-of-ink/puretv-licenses/game-LICENSE) |
 | 幽灵空间站 | [triptych/web-games-andrew / game-130](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-130) | Andrew Wooldridge | [MIT](game-library/web/starbase-spooky/puretv-licenses/game-LICENSE) |
 | Sugarplum Drop | [triptych/web-games-andrew / game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078) | Andrew Wooldridge | [MIT](game-library/web/sugarplum-drop/puretv-licenses/game-LICENSE) |
-| 静默子午线 | [stackloomdev/silent-meridian](https://github.com/stackloomdev/silent-meridian) | stackloomdev | [MIT](game-library/web/silent-meridian/puretv-licenses/game-LICENSE) |
 | 莲池跃蛙 | [zeveck/bloom-hop](https://github.com/zeveck/bloom-hop) | zeveck | [MIT](game-library/web/bloom-hop/puretv-licenses/game-LICENSE) |

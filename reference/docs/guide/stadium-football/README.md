@@ -1,5 +1,7 @@
 # 球场对决
 
+此页记录已下架的 pureTV 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/pureTV/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/stadium-football)
+
 原创三人制足球。蓝队由一位玩家控制，橙队由电脑控制。比赛计时 90 秒，射门得分后回到中圈。传球时切换到接球队员，无球时也可用同一按键切换球员。
 
 | 操作 | 键盘 | 手柄 |

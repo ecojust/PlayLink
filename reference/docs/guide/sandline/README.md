@@ -1,5 +1,7 @@
 # 沙线行动
 
+此页记录已下架的 pureTV 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/pureTV/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/sandline)
+
 pureTV 版以沙漠旧城为默认战场，入口可直接出击。大厅配色使用地图的沙色和军绿。保留自由交火、刀战、手枪战、军备竞赛及据点守卫。采用上游 MIT 源码中的程序化模型和地图，音效在本地合成。线上版的其他地图和第三方模型不随此版分发。
 
 | 操作 | 键鼠 | 标准手柄 | pureTV 九键手柄 |

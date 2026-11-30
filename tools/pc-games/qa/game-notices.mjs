@@ -16,7 +16,6 @@ const cases = [
   {slug:'alien-shooter', visible:'#start-button, .control-diagram', legacy:'#room-qr, #puretv-panel, #room-players'},
   {slug:'used-car-racing', visible:'#vehicle-cards, #start', legacy:'#controller-dock, #room .room-top'},
   {slug:'mechapede', visible:'#start-btn, #tv-help', legacy:'#puretv-controller-panel'},
-  {slug:'saber-magic-tower', visible:'#floorNo, #notice', legacy:'#puretv-controller-panel'},
 ];
 
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined,

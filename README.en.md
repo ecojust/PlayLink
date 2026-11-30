@@ -86,16 +86,16 @@ Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi con
 
 Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 3.63 km circuit from Century Avenue past the Oriental Pearl Tower and back along the Huangpu River. [Play in English](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en) · [Route and controls (Chinese)](reference/docs/guide/lujiazui-drive/README.md)
 
-Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed independently by pureTV and inspired by Opus 2K. Play a full-court match against the computer or a second player on the same device.
+Play the originals on their creators’ sites. [Original Claude artifact (sign-in required)](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar (car soccer)](https://soccar-one.vercel.app/)
 
 <!-- game-index:start -->
-**63 games**
+**56 games**
 
-[Racing and sports (21)](#controller-racing) · [Action, RPGs and exploration (14)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (18)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### Racing and sports (21)
+### Racing and sports (18)
 
 <table>
   <tr>
@@ -119,18 +119,12 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html?lang=en"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html?lang=en"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>Dolmuş</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/desert-bike-rally/tv.html?lang=en"><img src="game-library/web/desert-bike-rally/thumb.png" width="180" alt=""><br>Desert Bike Rally</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html?lang=en"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>Lujiazui Drive</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/opus-2k/tv.html?lang=en"><img src="game-library/web/opus-2k/thumb.png" width="180" alt=""><br>Full Court Rivals</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/stadium-football/tv.html?lang=en"><img src="game-library/web/stadium-football/thumb.png" width="180" alt=""><br>Stadium Football</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
-    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -138,32 +132,26 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (14)
+### Action, RPGs and exploration (12)
 
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/alien-shooter/tv.html?lang=en"><img src="game-library/web/alien-shooter/thumb.png" width="180" alt=""><br>Alien Shooter</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/cf-transport-ship/tv.html?lang=en"><img src="game-library/web/cf-transport-ship/thumb.png" width="180" alt=""><br>CF Transport Ship</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/clawd-pop/tv.html?lang=en"><img src="game-library/web/clawd-pop/thumb.png" width="180" alt=""><br>Clawd Pop 3D</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/saber-magic-tower/tv.html?lang=en"><img src="game-library/web/saber-magic-tower/thumb.png" width="180" alt=""><br>Saber Magic Tower</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/operation-ironhold/tv.html?lang=en"><img src="game-library/web/operation-ironhold/thumb.png" width="180" alt=""><br>Operation Ironhold</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/operation-ironhold/tv.html?lang=en"><img src="game-library/web/operation-ironhold/thumb.png" width="180" alt=""><br>Operation Ironhold</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kindle/tv.html?lang=en"><img src="game-library/web/kindle/thumb.png" width="180" alt=""><br>KINDLE</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nerd-of-duty/tv.html?lang=en"><img src="game-library/web/nerd-of-duty/thumb.png" width="180" alt=""><br>Nerd of Duty</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/gogh-strike/tv.html?lang=en"><img src="game-library/web/gogh-strike/thumb.png" width="180" alt=""><br>Gogh Strike</a></td>
+    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/sandline/tv.html?lang=en"><img src="game-library/web/sandline/thumb.png" width="180" alt=""><br>Sandline</a></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -182,7 +170,7 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
 
 <a id="controller-arcade"></a>
 
-### Platformers, bullet hell and arcade (9)
+### Platformers, bullet hell and arcade (8)
 
 <table>
   <tr>
@@ -196,12 +184,6 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kaboom-arena/tv.html?lang=en"><img src="game-library/web/kaboom-arena/thumb.png" width="180" alt=""><br>Kaboom Arena</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/mechapede/tv.html?lang=en"><img src="game-library/web/mechapede/thumb.png" width="180" alt=""><br>Mechapede</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/marti/tv.html?lang=en"><img src="game-library/web/marti/thumb.png" width="180" alt=""><br>Martı · Seagull Run</a></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/zof-duty/tv.html?lang=en"><img src="game-library/web/zof-duty/thumb.png" width="180" alt=""><br>ZOF//RANGE</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -220,7 +202,7 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
 
 <a id="controller-puzzle"></a>
 
-### Puzzles and brainteasers (14)
+### Puzzles and brainteasers (13)
 
 <table>
   <tr>
@@ -242,8 +224,8 @@ Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed indepe
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/sugarplum-drop/tv.html?lang=en"><img src="game-library/web/sugarplum-drop/thumb.png" width="180" alt=""><br>Sugarplum Drop</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/silent-meridian/tv.html?lang=en"><img src="game-library/web/silent-meridian/thumb.png" width="180" alt=""><br>Silent Meridian</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/bloom-hop/tv.html?lang=en"><img src="game-library/web/bloom-hop/thumb.png" width="180" alt=""><br>Bloom Hop</a></td>
+    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -279,12 +261,10 @@ Licenses apply to the source revision used by pureTV. Each game’s bundled noti
 | Horizon Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [Undeclared](reference/docs/guide/horizon-drive/README.md) |
 | Lujiazui Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [Lujiazui map and scene](game-library/web/lujiazui-drive/) | vuyp (engine), pureTV (scene), OpenStreetMap contributors (map) | [Map data ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [Original game undeclared](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [Original release](https://maad-maxxing.vercel.app/) | Andrew Blumson | [Undeclared](game-library/web/maad-maxxing/NOTICE.md) |
-| Full Court Rivals | [pureTV source](game-library/web/opus-2k/) · [Opus 2K inspiration](https://genex.games/opus-2k) | pureTV contributors | [MIT](game-library/web/opus-2k/LICENSE.txt) · [Player photo credits (CC BY 2.0, CC BY-SA 2.0 or public domain)](reference/docs/guide/opus-2k/face-sources/sources.json) |
 | Starry Nightrider | [Original release](https://starrynightrider.com/) | @ebbyamir | [Undeclared](game-library/web/starry-nightrider/NOTICE.txt) |
 | Alien Shooter | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | CF Transport Ship | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
 | Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder and the Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
-| Saber Magic Tower | [ecojust/pureTV / saber-magic-tower](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/saber-magic-tower) | pureTV contributors | [MIT](game-library/web/saber-magic-tower/puretv-licenses/game-LICENSE) |
 | Operation Ironhold | [StarKnightt/operation-ironhold](https://github.com/StarKnightt/operation-ironhold) | StarKnightt | [MIT](game-library/web/operation-ironhold/puretv-licenses/game-LICENSE) |
 | KINDLE | [TonyDowney/kindle](https://github.com/TonyDowney/kindle) | Tony Downey | [MIT](game-library/web/kindle/puretv-licenses/game-LICENSE) |
 | Nerd of Duty | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | sytaylor / mshumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
@@ -302,7 +282,6 @@ Licenses apply to the source revision used by pureTV. Each game’s bundled noti
 | Kaboom Arena | [janroudaut/kaboom-arena](https://github.com/janroudaut/kaboom-arena) | janroudaut | [WTFPL v2](game-library/web/kaboom-arena/puretv-licenses/game-LICENSE) |
 | Mechapede | [davbachman/Mechapede](https://github.com/davbachman/Mechapede) | David Bachman | [MIT](game-library/web/mechapede/puretv-licenses/game-LICENSE) |
 | Martı · Seagull Run | [Furkiozknn/marti](https://github.com/Furkiozknn/marti) | Furkiozknn | [MIT](game-library/web/marti/puretv-licenses/game-LICENSE) |
-| ZOF//RANGE | [mike007jd/ZofDuty](https://github.com/mike007jd/ZofDuty) | mike007jd | [MIT](game-library/web/zof-duty/puretv-licenses/game-LICENSE) |
 | Emberbrood | [triptych/web-games-andrew / game-038](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038) | Andrew Wooldridge | [MIT](game-library/web/emberbrood/puretv-licenses/game-LICENSE) |
 | Lumenrift | [WhiteBlackGoose/Lumenrift](https://github.com/WhiteBlackGoose/Lumenrift) | WhiteBlackGoose | [CC0-1.0](game-library/web/lumenrift/puretv-licenses/game-LICENSE) |
 | Starfall | [e01-ai/starfall](https://github.com/e01-ai/starfall) | Mike Luan (e01.ai) | [MIT](game-library/web/starfall/puretv-licenses/game-LICENSE) |
@@ -318,5 +297,4 @@ Licenses apply to the source revision used by pureTV. Each game’s bundled noti
 | Atlas of Ink | [triptych/web-games-andrew / game-123](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-123) | Andrew Wooldridge | [MIT](game-library/web/atlas-of-ink/puretv-licenses/game-LICENSE) |
 | Starbase Spooky | [triptych/web-games-andrew / game-130](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-130) | Andrew Wooldridge | [MIT](game-library/web/starbase-spooky/puretv-licenses/game-LICENSE) |
 | Sugarplum Drop | [triptych/web-games-andrew / game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078) | Andrew Wooldridge | [MIT](game-library/web/sugarplum-drop/puretv-licenses/game-LICENSE) |
-| Silent Meridian | [stackloomdev/silent-meridian](https://github.com/stackloomdev/silent-meridian) | stackloomdev | [MIT](game-library/web/silent-meridian/puretv-licenses/game-LICENSE) |
 | Bloom Hop | [zeveck/bloom-hop](https://github.com/zeveck/bloom-hop) | zeveck | [MIT](game-library/web/bloom-hop/puretv-licenses/game-LICENSE) |
