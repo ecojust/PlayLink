@@ -444,12 +444,34 @@ fn verified_copy(
     Ok(bytes == asset.bytes && format!("{:x}", sha.finalize()) == asset.sha256)
 }
 
+fn asset_url(base: &str, path: &str) -> String {
+    // The catalog pins the original game bytes. The player's first download
+    // retrieves them directly from the author, alongside the local adapter.
+    match path.strip_prefix("web/emberwake/original/") {
+        Some(name) => format!("https://dylanslife.com/games/emberwake/{name}"),
+        None => format!("{base}{path}"),
+    }
+}
+
 fn response(client: &Client, base: &str, file: &Asset) -> Result<Response, String> {
-    let response = client
-        .get(format!("{base}{}", file.path))
-        .header(reqwest::header::ACCEPT_ENCODING, "identity")
-        .send()
-        .map_err(|_| "无法连接游戏库服务器")?;
+    let get = |url: &str| {
+        client
+            .get(url)
+            .header(reqwest::header::ACCEPT_ENCODING, "identity")
+            .send()
+            .map_err(|_| "无法连接游戏库服务器")
+    };
+    let url = asset_url(base, &file.path);
+    let mut response = get(&url)?;
+    // Source builds may precede the first desktop tag containing this adapter.
+    // On a missing tag asset, the same embedded receipt verifies the repository copy.
+    if response.status() == StatusCode::NOT_FOUND
+        && url.starts_with(RELEASE_SOURCE)
+        && file.path.starts_with("web/emberwake/")
+    {
+        let repository = "https://raw.githubusercontent.com/ecojust/pureTV/master/game-library/";
+        response = get(&format!("{repository}{}", file.path))?;
+    }
     if response.status() != StatusCode::OK {
         return Err(format!(
             "游戏文件下载失败 (HTTP {})",
@@ -588,6 +610,18 @@ pub(crate) fn ensure_with_catalog(
 mod tests {
     use super::*;
     use std::io::Cursor;
+
+    #[test]
+    fn emberwake_downloads_only_its_original_files_from_the_author() {
+        let path = "web/emberwake/original/4243102677/src/main.js";
+        assert_eq!(
+            asset_url(RELEASE_SOURCE, path),
+            "https://dylanslife.com/games/emberwake/4243102677/src/main.js"
+        );
+        for path in ["web/emberwake/tv.html", "web/tetris/original/index.html"] {
+            assert_eq!(asset_url(SOURCE, path), format!("{SOURCE}{path}"));
+        }
+    }
 
     #[test]
     fn directory_fallback_only_lists_current_relative_game_links() {

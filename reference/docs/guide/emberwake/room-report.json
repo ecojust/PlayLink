@@ -1,29 +1,36 @@
 {
-  "sourceCommit": "d70fb619b1e9fc88d10ab731a490938e91988ef4",
-  "catalog": {
-    "assets": 21,
-    "bytes": 1686899,
-    "eachSizeAndSha256Matched": true,
-    "bilingualGalleryCardsPerLanguage": 63
-  },
+  "upstreamBuild": "4243102677",
+  "controllerAdapterSha256": "0b5dcde3749ca24765c47bb4031d131e419fab7add88828b6bb6b909b1b04125",
+  "androidEntrySha256": "bd0e14083c9c7475f72310f9a61c9315ecee2b01e599eab06d9a644bf5ebf0c9",
   "apk": {
     "builder": "desktop/src-tauri/src/android_game_host.rs::build",
     "package": "com.puretv.gcdd0e214c0",
-    "bytes": 2901362,
-    "sha256": "dc11e9fe28a84c823a2389b47b8b9623f66d64a08aa901b60188dfc75fddf5a5",
+    "bytes": 4946364,
+    "sha256": "b16f1a32475df8d9fb0f26cf2609e704881625786b1e2cdbc917b90f76a0feca",
     "signer": "Manager-generated local test identity",
-    "apksignerV2Verified": true,
-    "indexedAssetsComparedWithSource": 20,
+    "apksigV2Verified": true,
+    "catalogEntriesComparedWithSource": 363,
+    "indexedAssetsComparedWithSource": 362,
+    "pinnedOriginalAssetsComparedWithAuthor": 353,
     "androidEntryPackagedAsTvHtml": true,
     "bannerAndIconMatchedThumbnail": true
   },
   "room": {
     "test": "verify-room.py",
-    "tv": "960x540 Chromium with APK assets and Android snapshot/getInfo relayed on loopback",
-    "phone": "854x393 Chromium touch viewport loading the APK controller page through LanGameServer",
-    "qr": "ZXing decoded a screenshot of the displayed pairing code",
-    "phoneWebSocket": ["connected", "opened hero selection", "started day one", "opened and closed construction", "paused on disconnect"],
-    "wifiTcp": ["connected using the repository JoystickClient", "resumed with START", "opened inventory with Y"],
+    "tv": "Chromium 960x540, device scale factor 0.4; APK assets and native Java room servers on loopback",
+    "phone": "Chromium 854x393; WebSocket connection from the APK controller page",
+    "qr": "Decoded visible QR image using ZXing",
+    "phoneWebSocket": [
+      "connected",
+      "opened hero selection",
+      "started the original game",
+      "opened and closed build panel",
+      "disconnected"
+    ],
+    "wifiTcp": [
+      "connected using JoystickClient",
+      "opened the original build panel via B"
+    ],
     "pageErrors": []
   },
   "physicalTvTested": false,

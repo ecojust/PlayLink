@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from web_projects import web_projects
 
@@ -24,6 +25,25 @@ def receipt(root, path):
     return {'path': path.relative_to(root).as_posix(), 'bytes': path.stat().st_size, 'sha256': digest}
 
 
+def emberwake_originals():
+    files = []
+    seen = set()
+    for item in read_json(TOOLS / 'emberwake-original.json'):
+        name = item['path']
+        if (not all(re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]*', part) for part in name.split('/'))
+                or name.lower() in seen or item['bytes'] <= 0
+                or not re.fullmatch(r'[0-9a-f]{64}', item['sha256'])):
+            raise ValueError(f'Invalid Emberwake upstream receipt: {name}')
+        seen.add(name.lower())
+        # The author's unversioned landing page identifies the release. The local
+        # entries load that release directly, including after the landing page changes.
+        if name != 'index.html':
+            files.append({**item, 'path': f'web/emberwake/original/{name}'})
+    if 'index.html' not in seen:
+        raise ValueError('Missing Emberwake original entry')
+    return files
+
+
 def build(root):
     catalog = {game['id']: game for game in read_json(TOOLS / 'catalog.json')}
     # These games use their original signed APK for TV deployment.
@@ -32,6 +52,7 @@ def build(root):
     shared = [receipt(root, path) for path in sorted((root / 'web').iterdir()) if path.is_file() and path.name != 'catalog.json']
     groups = []
     games = []
+    upstream_paths = set()
     for section in read_json(TOOLS.parent / 'readme-app-games.json'):
         category = section['id']
         groups.append({key: section[key] for key in ('id', 'zh', 'en')})
@@ -61,11 +82,19 @@ def build(root):
             if not (root / 'web' / ident / 'thumb.png').is_file():
                 raise ValueError(f'Missing cover: {ident}')
             entry['files'] = [receipt(root, path) for path in sorted(files) if path.is_file()]
+            if ident == 'emberwake':
+                originals = emberwake_originals()
+                upstream_paths.update(item['path'] for item in originals)
+                entry['files'].extend(originals)
+                entry['files'].sort(key=lambda item: item['path'])
             games.append(entry)
     if sorted(game['id'] for game in games) != sorted(set(catalog) | {p['id'] for p in projects}):
         raise ValueError('Every game must appear in exactly one category')
     expected = {path.relative_to(root).as_posix() for path in (root / 'web').rglob('*')
                 if path.is_file() and path != root / 'web' / 'catalog.json'}
+    if upstream_paths & expected:
+        raise ValueError('Emberwake original files must be downloaded from the upstream site')
+    expected.update(upstream_paths)
     indexed = {item['path'] for item in shared}
     indexed.update(item['path'] for game in games for item in game['files'])
     if indexed != expected:
