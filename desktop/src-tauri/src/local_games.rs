@@ -31,6 +31,7 @@ pub struct LocalGame {
 pub struct GameCard {
     #[serde(flatten)]
     game: LocalGame,
+    author: Option<String>,
     cover_url: Option<String>,
 }
 
@@ -154,7 +155,15 @@ fn card(mut game: LocalGame) -> GameCard {
             None
         }
     };
-    GameCard { game, cover_url }
+    // Read the live manifest so projects registered by older versions also receive attribution.
+    let author = registered_root(&game)
+        .ok()
+        .and_then(|root| metadata::author(&root));
+    GameCard {
+        game,
+        author,
+        cover_url,
+    }
 }
 
 pub fn find(app: &tauri::AppHandle, id: &str) -> Result<LocalGame, String> {
@@ -423,6 +432,18 @@ mod tests {
         let registry = temp.path().join("local-games.json");
         write_game(&root, " Game ");
         let game = register_folder(&registry, &root, None, None).unwrap();
+        assert!(card(game.clone()).author.is_none());
+        fs::write(
+            root.join("game.json"),
+            br#"{"name":"Game","cover":"art/cover.png","author":"Original Studio"}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            card(read_registry(&registry).unwrap().remove(0))
+                .author
+                .as_deref(),
+            Some("Original Studio")
+        );
         assert_eq!(game.title, "Game");
         assert_eq!(game.cover.as_deref(), Some("art/cover.png"));
         assert!(game.metadata_error.is_none());

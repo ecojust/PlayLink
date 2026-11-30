@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-11-30-010](2026-11-30-010.md) | completed | Web 游戏原名与原作者 | 56 款 Web 游戏核对原名与署名，桌面卡片兼容旧目录。[PR #166](https://github.com/ecojust/pureTV/pull/166) |
 | [2026-11-30-009](2026-11-30-009.md) | completed | 游戏栏目手柄测试 | 游戏页右上角可查看 USB／蓝牙与 pureTV Wi-Fi 手柄输入；弹窗回归与 TCP 协议验证通过。[PR #165](https://github.com/ecojust/pureTV/pull/165) |
 | [2026-11-30-008](2026-11-30-008.md) | completed | 长夜薪火原版手柄与手动存档 | S 确认、取消覆盖、死亡恢复和刷新续玩已通过[存档验证](../reference/docs/guide/emberwake/QA.md)。 |
 | [2026-11-30-007](2026-11-30-007.md) | completed | 移除七款游戏，前三款可恢复原作 | [PR #161](https://github.com/ecojust/pureTV/pull/161) 已合并。[游戏主页](https://ecojust.github.io/pureTV/)已发布 55 款本地游戏及三个原站入口，七个旧地址均已下线。 |

@@ -16,6 +16,7 @@ from launcher import cache_directory, fetch_game
 from package import REPOSITORY_RAW
 from prepare_standalone import ROOT, tracked_file, write_notices
 from web_projects import stage_web_projects, web_projects
+from web_titles import restore_web_titles
 
 sys.path.insert(0, str(ROOT / 'tools'))
 from game_icons import save_banner
@@ -61,6 +62,7 @@ def write_player_assets(archive, game, directory, target):
     if not matches:
         raise ValueError(f'{slug} has no game page head')
     entry.write_text(html, encoding='utf-8')
+    restore_web_titles(target, game)
     write_player_cover(directory, target)
 
 

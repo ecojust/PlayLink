@@ -53,7 +53,8 @@
     {
       "id": "neon-rush",
       "zh": "霓虹飞车",
-      "en": "Neon Rush",
+      "en": "Neon Rush TV",
+      "author": "ecojust / 桔子桑",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -69,8 +70,8 @@
         },
         {
           "path": "web/neon-rush/android-entry.html",
-          "bytes": 3302,
-          "sha256": "ce8cfe44ce19515b798e68f740a99da20f1842bbe1d20f86801857d9adcde879"
+          "bytes": 3301,
+          "sha256": "d86ce994bba258fb2042d093e36f8a0dea8ed899d35f49d86ea79dba203b6f14"
         },
         {
           "path": "web/neon-rush/controller.css",
@@ -179,15 +180,16 @@
         },
         {
           "path": "web/neon-rush/tv.html",
-          "bytes": 3450,
-          "sha256": "46b24171cf325962973a08025cfbae18d940d1fb39b04bc296a7fe5c1383675c"
+          "bytes": 3449,
+          "sha256": "79c7d57184424fe0f3f7dd3c4fc8fd68079d1c4711078c516181d956a72c701a"
         }
       ]
     },
     {
       "id": "used-car-racing",
       "zh": "极品二手车",
-      "en": "Used Car Racing",
+      "en": "Used Car Racing TV",
+      "author": "ecojust / 桔子桑",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -425,8 +427,9 @@
     },
     {
       "id": "backroad-rally",
-      "zh": "Backroad Rally",
-      "en": "Backroad Rally",
+      "zh": "backroad rally",
+      "en": "backroad rally",
+      "author": "jason-c-dev",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -437,8 +440,8 @@
         },
         {
           "path": "web/backroad-rally/android-entry.html",
-          "bytes": 27118,
-          "sha256": "b7236fd4ff0b22f44d5a804b88927e159682ca4744ffa6f6849524672d30ed31"
+          "bytes": 27572,
+          "sha256": "81228b3ee5223fb3f40ff0ec1ddea279c279fef084b9bdc535634cc612642e63"
         },
         {
           "path": "web/backroad-rally/assets/audio-DUgMIb7R.js",
@@ -2112,8 +2115,8 @@
         },
         {
           "path": "web/backroad-rally/game-config.json",
-          "bytes": 18988,
-          "sha256": "0933e3c92840d92927de97bc7b045386d35fc5418a2d96b9b38fc78c0db0ebc0"
+          "bytes": 18974,
+          "sha256": "a8f3d088f5596ab85d315d6ebfaaf58c15037029968255c707739bdcd73dc36f"
         },
         {
           "path": "web/backroad-rally/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -2162,15 +2165,16 @@
         },
         {
           "path": "web/backroad-rally/tv.html",
-          "bytes": 27267,
-          "sha256": "3c649d25b9dc99a355b05ee3e554394e5e20bb58d532b976a4ea5ae87eb1f8a7"
+          "bytes": 27721,
+          "sha256": "2d67bd90ba172d9059838519c0a9a3a661cb2372d2e618ba1e638cffd2ca0f35"
         }
       ]
     },
     {
       "id": "ponpoko-kart",
-      "zh": "Ponpoko Kart",
-      "en": "Ponpoko Kart",
+      "zh": "ぽんぽこカート",
+      "en": "ぽんぽこカート",
+      "author": "たぬ",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -2181,8 +2185,8 @@
         },
         {
           "path": "web/ponpoko-kart/android-entry.html",
-          "bytes": 299,
-          "sha256": "33df0a650582dab753fc84d9b23de61b3d84d65914916a87344f3b8adff6ca05"
+          "bytes": 289,
+          "sha256": "ce843931cb506580d6180c7be0ed9a4cc6a6f340de5392fce187ea13f51d630e"
         },
         {
           "path": "web/ponpoko-kart/controller.css",
@@ -2201,8 +2205,8 @@
         },
         {
           "path": "web/ponpoko-kart/game-config.json",
-          "bytes": 412,
-          "sha256": "10b639feff1c9507f401a8d834f5da075110841e978326543912e75904abb668"
+          "bytes": 405,
+          "sha256": "e1da63317ef404ca862f169c72292db2a0ccf811d0ef92c21764b959b95fb0d1"
         },
         {
           "path": "web/ponpoko-kart/game.css",
@@ -2211,8 +2215,8 @@
         },
         {
           "path": "web/ponpoko-kart/game.js",
-          "bytes": 2230780,
-          "sha256": "daa1d2505771e550c99f06efb8df6ab61525549fa80109bb3aeeb350e17e49da"
+          "bytes": 2230753,
+          "sha256": "0a2ff83fc1554e174ca993df0708aa2d263bfcbb61606d0030dcad038cfc517a"
         },
         {
           "path": "web/ponpoko-kart/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -2296,15 +2300,16 @@
         },
         {
           "path": "web/ponpoko-kart/tv.html",
-          "bytes": 448,
-          "sha256": "84fb0ac07a74689cf33a1ee96c0b60055901995d764ddfa21de6060c54921f80"
+          "bytes": 438,
+          "sha256": "781cf5011e06cc05f5b35c3a86a7c959157d70a739bd524ac2f1c8d12ea666ea"
         }
       ]
     },
     {
       "id": "night-racer",
-      "zh": "Night Racer",
-      "en": "Night Racer",
+      "zh": "夜行赛车 Night Racer",
+      "en": "夜行赛车 Night Racer",
+      "author": "zhuqipaopao",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -2320,8 +2325,8 @@
         },
         {
           "path": "web/night-racer/android-entry.html",
-          "bytes": 1249688,
-          "sha256": "77f677d9f41631e15649cf080a36907a2f8bc2830e9f3e5e6bd20e84968675b1"
+          "bytes": 1249700,
+          "sha256": "1a1e6b58df421adbe31044c35716c6161a1c53d0b58a31c358f8bbe467b5d51e"
         },
         {
           "path": "web/night-racer/controller.css",
@@ -2360,8 +2365,8 @@
         },
         {
           "path": "web/night-racer/game-config.json",
-          "bytes": 1228,
-          "sha256": "6083e11224652010a617bbccb1168cc88e7bfd506421cbf2ac8de9595dc24b57"
+          "bytes": 1238,
+          "sha256": "c3d12571936740f1643d18bec94933fbc70a0847cbadd0821c17f336edc57d90"
         },
         {
           "path": "web/night-racer/models/canyon.glb",
@@ -2515,8 +2520,8 @@
         },
         {
           "path": "web/night-racer/tv.html",
-          "bytes": 1249837,
-          "sha256": "3c590d3071f5305adbf6123c64e85330b00ecb1011d881aac0ae233076816b36"
+          "bytes": 1249849,
+          "sha256": "d63756aa46210df449a6b7db08d66f478691403675e6cd34be3836deda58a836"
         }
       ]
     },
@@ -2524,6 +2529,7 @@
       "id": "penguintrack",
       "zh": "Penguintrack",
       "en": "Penguintrack",
+      "author": "SilverNinja71",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -2534,8 +2540,8 @@
         },
         {
           "path": "web/penguintrack/android-entry.html",
-          "bytes": 119539,
-          "sha256": "805eb3991da0ac6af3a84d3cc216dadef67b36f3011c2c054e0a04bb2a341b39"
+          "bytes": 119994,
+          "sha256": "3f5fdf354eb4c7261efe1983c2c16ec2ea58587b8e77fd6a5df930c54817a6a7"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -2604,8 +2610,8 @@
         },
         {
           "path": "web/penguintrack/game-config.json",
-          "bytes": 744,
-          "sha256": "b9012994dc60d3e5efd11385a827b44043cf4543bdd2b0ecbccc7082c877a7ca"
+          "bytes": 728,
+          "sha256": "0b0f8f3ed16a5b7f6a989388656d3772c0464d491a9572893c0c0044e8aac136"
         },
         {
           "path": "web/penguintrack/js/ai/env.js",
@@ -3294,8 +3300,8 @@
         },
         {
           "path": "web/penguintrack/tv.html",
-          "bytes": 119688,
-          "sha256": "83f8f315ff97125719f54ead962f168cc3e550e8158ef6ed1161c93b192e7d06"
+          "bytes": 120143,
+          "sha256": "fab401f02521543667298d24f85172465d5a4515211c3fd4205f27eeb5250fb8"
         },
         {
           "path": "web/penguintrack/vendor/THREE_LICENSE",
@@ -3363,6 +3369,7 @@
       "id": "last-track",
       "zh": "Last Track",
       "en": "Last Track",
+      "author": "Alexander Uspenskiy",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -3373,8 +3380,8 @@
         },
         {
           "path": "web/last-track/android-entry.html",
-          "bytes": 43414,
-          "sha256": "c916c8aa280b08ca90b79cf3f16f89f65d10730add1b183d338136ef1cee1271"
+          "bytes": 43857,
+          "sha256": "d212cd7d4b948cd927a1ad23786ea74e5fbdb6feea8c0dd6c4a2dddeca680e21"
         },
         {
           "path": "web/last-track/assets/icons/apple-touch-icon.png",
@@ -3488,8 +3495,8 @@
         },
         {
           "path": "web/last-track/game-config.json",
-          "bytes": 606,
-          "sha256": "ae29e6a7897248bdfeca8bf6c75ff84224efff25b4ea0c929e6b05a6afb960f0"
+          "bytes": 588,
+          "sha256": "d1ac39df1774030b0d3ce8bc8180e61240de62d1012abe81c1a0c25cc19caf64"
         },
         {
           "path": "web/last-track/hud.css",
@@ -4168,8 +4175,8 @@
         },
         {
           "path": "web/last-track/tv.html",
-          "bytes": 43563,
-          "sha256": "c2a5ac2d4b1673c510956aeee608436f62ec2acb03e47f7f17e879883462a77e"
+          "bytes": 44006,
+          "sha256": "938d634db7fa0c59d264da9c2e35a0bc8270f821306aa28df5aca89ff7ba241a"
         },
         {
           "path": "web/last-track/vendor/three.module.js",
@@ -4182,6 +4189,7 @@
       "id": "dirt-crown",
       "zh": "Dirt Crown",
       "en": "Dirt Crown",
+      "author": "Andrew Wooldridge",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -4197,8 +4205,8 @@
         },
         {
           "path": "web/dirt-crown/android-entry.html",
-          "bytes": 60642,
-          "sha256": "0f7a0222a29fddac38d40b500e83ea0ec07cc2a0552da88ef5223e0d5a207e1a"
+          "bytes": 61071,
+          "sha256": "1950f86aa67ef34b7b4f8278e7a2ccb3cea55e50073bde2358b97cadb17d3a2d"
         },
         {
           "path": "web/dirt-crown/asset-provenance.json",
@@ -4222,8 +4230,8 @@
         },
         {
           "path": "web/dirt-crown/game-config.json",
-          "bytes": 533,
-          "sha256": "60be9eddc21fc0a827ca7cacd198a5653c3339076fa10293ba1d0c5914b85acc"
+          "bytes": 531,
+          "sha256": "a60f4901e2716971edf8664dca59bd5d7ebede56c027dd3acab505ed5672a3fa"
         },
         {
           "path": "web/dirt-crown/icons/favicon-32.png",
@@ -4467,8 +4475,8 @@
         },
         {
           "path": "web/dirt-crown/tv.html",
-          "bytes": 60791,
-          "sha256": "2586aaa6cc36c4fcea48c8764eb10ae409e534939abe6041b669f691ce13d4ae"
+          "bytes": 61220,
+          "sha256": "0b38b0b4da5082592251b5c9b90eca10646db0e210e436a4e82f0617ed7b61e0"
         },
         {
           "path": "web/dirt-crown/vendor/fonts/081450ba228c97ae5a.ttf",
@@ -4591,6 +4599,7 @@
       "id": "turbo-kart-rush",
       "zh": "Turbo Kart Rush",
       "en": "Turbo Kart Rush",
+      "author": "BridgeMind",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -4601,8 +4610,8 @@
         },
         {
           "path": "web/turbo-kart-rush/android-entry.html",
-          "bytes": 15667,
-          "sha256": "7d4e624af27afd4a7843ff242dcd42ecf764b0a7f1195bb2e0c388fbd1b4154e"
+          "bytes": 16110,
+          "sha256": "f897445af7e148e05badf966abeb38d2656244ae091d05668c80aad868609ca0"
         },
         {
           "path": "web/turbo-kart-rush/controller.css",
@@ -4686,8 +4695,8 @@
         },
         {
           "path": "web/turbo-kart-rush/tv.html",
-          "bytes": 15816,
-          "sha256": "bd9a6db184aa59742341cad3b7db011daeda05b403fd438a3ffaea168241aef0"
+          "bytes": 16259,
+          "sha256": "f3e7d7e802e5613a216ef72fac80109840eddbe4dd4252b8a90fe203a6fa94f6"
         }
       ]
     },
@@ -4695,6 +4704,7 @@
       "id": "kart-rush",
       "zh": "Kart Rush",
       "en": "Kart Rush",
+      "author": "stevkazt",
       "category": "racing",
       "kind": "online",
       "apk": {
@@ -4715,8 +4725,8 @@
         },
         {
           "path": "web/kart-rush/android-entry.html",
-          "bytes": 31299,
-          "sha256": "244a7af53a7f3786c3668fb578f19e14170652a9390fe8de957d3e731d0d2d88"
+          "bytes": 31748,
+          "sha256": "eb321a61711be73fc97d957f372b346c8c291bf2c40dce49832eadbea32e7949"
         },
         {
           "path": "web/kart-rush/asset-provenance.json",
@@ -4745,8 +4755,8 @@
         },
         {
           "path": "web/kart-rush/game-config.json",
-          "bytes": 738,
-          "sha256": "a0642fa2c78b7b72c1ebc2f253554b8bd67881491aa8478240402a0dc8291fb4"
+          "bytes": 735,
+          "sha256": "1551bb52f66114b206251858ca55ea356facf5d942b050bac83bf9bd9c0c93f3"
         },
         {
           "path": "web/kart-rush/icons/apple-touch-icon.png",
@@ -4865,8 +4875,8 @@
         },
         {
           "path": "web/kart-rush/tv.html",
-          "bytes": 31448,
-          "sha256": "fe0f48129658811cad0930581e7730021e12101365a6f6591e6b8248041ac5f1"
+          "bytes": 31897,
+          "sha256": "3c0ac6c0791d576349e085754c7725a95e69a4ea9cd55e42be8c632fbdbe297c"
         },
         {
           "path": "web/kart-rush/tv.js",
@@ -4904,6 +4914,7 @@
       "id": "kart-royale",
       "zh": "Kart Royale",
       "en": "Kart Royale",
+      "author": "Ryan Campbell",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -4914,8 +4925,8 @@
         },
         {
           "path": "web/kart-royale/android-entry.html",
-          "bytes": 19813,
-          "sha256": "9f63a2fa90e871bd6bcbd85d66f445879043820558e1583ab77ce7ab8f17a90d"
+          "bytes": 20247,
+          "sha256": "1ea8e2729166eb8999acb1460f5fe9473415a3a0b1946fa74bc74214786a8ae2"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -4934,8 +4945,8 @@
         },
         {
           "path": "web/kart-royale/game-config.json",
-          "bytes": 514,
-          "sha256": "7591e2a96336bacd9addd462ef9659d6c725548f87602ab5d8c6e5e26957e335"
+          "bytes": 495,
+          "sha256": "65bfb218c935f7d4f749d83910c453bcac5e0f2821cdedcc5463303f31041074"
         },
         {
           "path": "web/kart-royale/kart-royale.css",
@@ -5004,15 +5015,16 @@
         },
         {
           "path": "web/kart-royale/tv.html",
-          "bytes": 19962,
-          "sha256": "f61bb123703d7d286d6ec1d50690a9db4623edac830365e1bda2f8af249ed426"
+          "bytes": 20396,
+          "sha256": "ce451bf57ebb24eddacf6ea115723fde948dfb31c5c9646cbeea4a735557c88f"
         }
       ]
     },
     {
       "id": "qq-speed",
       "zh": "QQ 飞车",
-      "en": "QQ Speed",
+      "en": "QQ 飞车",
+      "author": "riba2534",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -5023,8 +5035,8 @@
         },
         {
           "path": "web/qq-speed/android-entry.html",
-          "bytes": 739946,
-          "sha256": "d3dfb37a453f1ac52e75fb583711bcf3e5c966cae7c6b46b0063687ae2ac7f68"
+          "bytes": 739926,
+          "sha256": "ab0a7d2eace29b9c03522f71d59926947a41a64d437f0ede91141e0a66832ac5"
         },
         {
           "path": "web/qq-speed/controller.css",
@@ -5043,8 +5055,8 @@
         },
         {
           "path": "web/qq-speed/game-config.json",
-          "bytes": 308,
-          "sha256": "db9299cfc3fc2af28b4135e763b63d225b76c4d39eeed4687b0ed99f1b37963c"
+          "bytes": 309,
+          "sha256": "d61677234a611aeb9bd0065be318bd7933b3112eafdac222d278eeaea416d65f"
         },
         {
           "path": "web/qq-speed/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -5088,15 +5100,16 @@
         },
         {
           "path": "web/qq-speed/tv.html",
-          "bytes": 740095,
-          "sha256": "1c43b757194a4a75d36d030afe18420a4b31dd355779bc224c386bf13217aefb"
+          "bytes": 740075,
+          "sha256": "89794334c730ed3473054cfd08abba52c5c54dbe7d336389e61c2595b5d027e1"
         }
       ]
     },
     {
       "id": "turbo-kart-rally",
-      "zh": "涡轮卡丁拉力赛",
+      "zh": "Turbo Kart Rally",
       "en": "Turbo Kart Rally",
+      "author": "BridgeMind",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -5107,8 +5120,8 @@
         },
         {
           "path": "web/turbo-kart-rally/android-entry.html",
-          "bytes": 10377,
-          "sha256": "d9b877dbf1c3055d19e8308c61816d6b3f4aeaf8cc960cdd7f2976970624822d"
+          "bytes": 10808,
+          "sha256": "f77ce065dc6ea797e4847abd935049a3e7d2cef7e930711080da75e5a152a1c8"
         },
         {
           "path": "web/turbo-kart-rally/controller.css",
@@ -5127,8 +5140,8 @@
         },
         {
           "path": "web/turbo-kart-rally/game-config.json",
-          "bytes": 443,
-          "sha256": "ba45439691489ae99dcb22d45491a20a1775e695e1be642d5cb80a2b71ab2243"
+          "bytes": 438,
+          "sha256": "88452d148f6e0ed2e33ed5b067bc7bb3c8ebfc1c433e241061eaa20b026ef453"
         },
         {
           "path": "web/turbo-kart-rally/game.css",
@@ -5192,15 +5205,16 @@
         },
         {
           "path": "web/turbo-kart-rally/tv.html",
-          "bytes": 10526,
-          "sha256": "b1bfd58c4f2cd5ecbedfb45b244df03f16f8c5fbe69baa3ca447588a946c0401"
+          "bytes": 10957,
+          "sha256": "77362d6db852fc40008d132749bd29c22ac0a93a33e4095d189240d2471df340"
         }
       ]
     },
     {
       "id": "dolmus",
-      "zh": "多尔穆什 · 伊斯坦布尔小巴",
+      "zh": "Dolmuş",
       "en": "Dolmuş",
+      "author": "Furkiozknn",
       "category": "racing",
       "kind": "project",
       "files": [
@@ -5411,8 +5425,8 @@
         },
         {
           "path": "web/dolmus/game-config.json",
-          "bytes": 677,
-          "sha256": "8061baa384f44dc965a49a3bc1dee7aedd44952accffe4462fdc6401409cb7c1"
+          "bytes": 647,
+          "sha256": "0bf5d7a49a5a276012fd49af5e27b1a896fcaa1bf8b8e3bda14837b4119a19f6"
         },
         {
           "path": "web/dolmus/game.js",
@@ -5488,8 +5502,9 @@
     },
     {
       "id": "horizon-drive",
-      "zh": "地平线驾驶",
+      "zh": "Horizon Drive",
       "en": "Horizon Drive",
+      "author": "vuyp",
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/pureTV/games/horizon-drive/tv.html",
@@ -5533,8 +5548,8 @@
         },
         {
           "path": "web/horizon-drive/game-config.json",
-          "bytes": 616,
-          "sha256": "6719d6d60372d39d98f12aaf18f7f1b7104e811fc3f412d732fa4151a2c203ea"
+          "bytes": 614,
+          "sha256": "00e999309cf433fba6d3db56ded781334b8015314e5686cc4fb3fdda86bffd2d"
         },
         {
           "path": "web/horizon-drive/horizon-drive.css",
@@ -5582,6 +5597,7 @@
       "id": "lujiazui-drive",
       "zh": "陆家嘴驾驶",
       "en": "Lujiazui Drive",
+      "author": "vuyp / pureTV",
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html",
@@ -5742,8 +5758,9 @@
     },
     {
       "id": "maad-maxxing",
-      "zh": "荒漠狂飙",
+      "zh": "MAAD MAXXING",
       "en": "MAAD MAXXING",
+      "author": "Andrew Blumson",
       "category": "racing",
       "upstream": "https://maad-maxxing.vercel.app/",
       "playUrl": "https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html",
@@ -6538,7 +6555,7 @@
         {
           "path": "web/maad-maxxing/game-config.json",
           "bytes": 472,
-          "sha256": "cd780d1fbc688c37bfe6d5a8d96de2e66d113cb86065baa577f3df82286331e7"
+          "sha256": "fbe03bcab63a1f9850e9f39a762683080f2d9b7fc5834eebc35280310a065521"
         },
         {
           "path": "web/maad-maxxing/puretv-input.js",
@@ -6564,8 +6581,9 @@
     },
     {
       "id": "starry-nightrider",
-      "zh": "星空夜骑",
+      "zh": "Starry Nightrider",
       "en": "Starry Nightrider",
+      "author": "@ebbyamir",
       "category": "racing",
       "upstream": "https://starrynightrider.com/",
       "playUrl": "https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html",
@@ -6684,8 +6702,8 @@
         },
         {
           "path": "web/starry-nightrider/game-config.json",
-          "bytes": 676,
-          "sha256": "d052a90dd600ede5192cc9fb4be1e0e43389c501ab7219983e4f4196cd63e621"
+          "bytes": 681,
+          "sha256": "4f8ac079c97b8e3fbad4e961c118e3fe61d52b67bc74bac5487093ae5d09da64"
         },
         {
           "path": "web/starry-nightrider/hails/bill.0.mp3",
@@ -7426,8 +7444,9 @@
     },
     {
       "id": "alien-shooter",
-      "zh": "孤胆枪手",
-      "en": "Alien Shooter",
+      "zh": "孤胆枪手 TV",
+      "en": "Alien Shooter TV",
+      "author": "ecojust / 桔子桑",
       "category": "action",
       "kind": "project",
       "files": [
@@ -7585,8 +7604,9 @@
     },
     {
       "id": "cf-transport-ship",
-      "zh": "运输船 CF",
-      "en": "CF Transport Ship",
+      "zh": "运输船 · 穿越火线 3D",
+      "en": "运输船 · 穿越火线 3D",
+      "author": "riba2534",
       "category": "action",
       "kind": "online",
       "apk": {
@@ -7622,8 +7642,8 @@
         },
         {
           "path": "web/cf-transport-ship/game-config.json",
-          "bytes": 324,
-          "sha256": "f2224166dbb9c8e047ba8716f90339a762caa126765d98b604d2f1b8b0c94465"
+          "bytes": 351,
+          "sha256": "04b46e22cf4a0682f98d3e4e4730656df452de74e9a6dbe1538c176c617e6d3d"
         },
         {
           "path": "web/cf-transport-ship/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -7674,8 +7694,9 @@
     },
     {
       "id": "clawd-pop",
-      "zh": "爆裂实验室",
+      "zh": "Clawd Pop 3D",
       "en": "Clawd Pop 3D",
+      "author": "VibezZzCoder / Clawd Pop 3D contributors",
       "category": "action",
       "kind": "project",
       "files": [
@@ -7686,8 +7707,8 @@
         },
         {
           "path": "web/clawd-pop/android-entry.html",
-          "bytes": 222822,
-          "sha256": "2a91ee4b2fc1952da63eccd9258b9513bce3c8720adc4abdee606cdf70aa4fa8"
+          "bytes": 223265,
+          "sha256": "7d86590089dcb0229b152283f6bb3b7d714b02ed9ac6b798f055817ef52bb605"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -7706,8 +7727,8 @@
         },
         {
           "path": "web/clawd-pop/game-config.json",
-          "bytes": 415,
-          "sha256": "a418b8b204fb36998b51f5100ad0b3d92d487f562e0a6e4e18a02ea43849f661"
+          "bytes": 412,
+          "sha256": "17cb6257c7f4d70496eb944fd82e8d7d380be88783374cce6444eb57f60c5823"
         },
         {
           "path": "web/clawd-pop/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -7761,8 +7782,8 @@
         },
         {
           "path": "web/clawd-pop/tv.html",
-          "bytes": 222971,
-          "sha256": "53320c2f5d4f6874be033f3a9cba373010229c59d552846213825807d9483eec"
+          "bytes": 223414,
+          "sha256": "bb7ffedef1e1169309107cca58e2e2fab7868d9386e6257486aee6909f64465e"
         },
         {
           "path": "web/clawd-pop/webgl.js",
@@ -7778,8 +7799,9 @@
     },
     {
       "id": "operation-ironhold",
-      "zh": "铁垒行动",
+      "zh": "Operation Ironhold",
       "en": "Operation Ironhold",
+      "author": "StarKnightt",
       "category": "action",
       "kind": "project",
       "files": [
@@ -7790,8 +7812,8 @@
         },
         {
           "path": "web/operation-ironhold/android-entry.html",
-          "bytes": 307427,
-          "sha256": "d3daeddb7644f2b8900bd2f34fc8cbd371d0f4428e5fb8c1c20401eb8b5ae627"
+          "bytes": 307867,
+          "sha256": "45be40b5b1b82554b17418b004fb27f32c31b0db428b0a5ad4791fbd6320cf21"
         },
         {
           "path": "web/operation-ironhold/controller.css",
@@ -7810,8 +7832,8 @@
         },
         {
           "path": "web/operation-ironhold/game-config.json",
-          "bytes": 401,
-          "sha256": "42f7e5a9ad8d29518cf3fa35fff69463e089178a8cf2723ae458632b5d8a3bc5"
+          "bytes": 407,
+          "sha256": "94aa9b036c57278495922ae2791016d562aaeeb3402cdae6ff09c9d7638a7534"
         },
         {
           "path": "web/operation-ironhold/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -7870,15 +7892,16 @@
         },
         {
           "path": "web/operation-ironhold/tv.html",
-          "bytes": 307576,
-          "sha256": "3fc1c852825e0849166cb94fe6116a99b8d1f8c35c7ec0e3316b633a7e1e3bf1"
+          "bytes": 308016,
+          "sha256": "adf1d6a83cec0d5d763481ebff6e800ea20a5b0a524be20db7ee210edcdb5610"
         }
       ]
     },
     {
       "id": "kindle",
-      "zh": "星球点灯人",
+      "zh": "KINDLE",
       "en": "KINDLE",
+      "author": "Tony Downey",
       "category": "action",
       "kind": "project",
       "files": [
@@ -7894,8 +7917,8 @@
         },
         {
           "path": "web/kindle/android-entry.html",
-          "bytes": 284491,
-          "sha256": "9ad2f11d97159cfb3b3e3acab817d19f56a2c8fd80a1dccefe57c8e54b95513a"
+          "bytes": 284896,
+          "sha256": "115e0445d2050e5fd09c660ca0ba2ba94daab07daaba1144541ea8d25e05d0cc"
         },
         {
           "path": "web/kindle/controller.css",
@@ -7919,8 +7942,8 @@
         },
         {
           "path": "web/kindle/game-config.json",
-          "bytes": 337,
-          "sha256": "2a48dabd2c9274795bb0a57118caabe1a9b0cff32040fe874b8cc7661d46ef73"
+          "bytes": 328,
+          "sha256": "92200ba0d1256637626ee72bc67d8a0e3dc4f2cd05b4c42e94a3bdd36806b21f"
         },
         {
           "path": "web/kindle/puretv-licenses/apk-assets_LICENSE.txt",
@@ -7974,15 +7997,16 @@
         },
         {
           "path": "web/kindle/tv.html",
-          "bytes": 284640,
-          "sha256": "4f119f75b2103bc7e2f36b5b132a4158edb811476788d3a3a19e7dfd84c27c3f"
+          "bytes": 285045,
+          "sha256": "b5a2dfaa77bf04b39fd760e64270ed75906ac350e68dbeb1136dd3667cb19b0e"
         }
       ]
     },
     {
       "id": "nerd-of-duty",
-      "zh": "账本保卫战",
-      "en": "Nerd of Duty",
+      "zh": "NERD OF DUTY",
+      "en": "NERD OF DUTY",
+      "author": "Fintech NerdCon / Matt Shumer",
       "category": "action",
       "kind": "project",
       "files": [
@@ -7993,8 +8017,8 @@
         },
         {
           "path": "web/nerd-of-duty/android-entry.html",
-          "bytes": 22563,
-          "sha256": "f0b3f9c3f15a31dd7ee89c24461788c89132ce9a2bcdb60ff894b9c0ca0e2e3f"
+          "bytes": 22985,
+          "sha256": "19b74f7145a619cdda02151567b8856a55869cc01ac98c1b19d2b1b04d2e26cd"
         },
         {
           "path": "web/nerd-of-duty/controller.css",
@@ -8013,8 +8037,8 @@
         },
         {
           "path": "web/nerd-of-duty/game-config.json",
-          "bytes": 382,
-          "sha256": "be1e54531fe3a99e6a32d42eb764caf01b539eaadfa8e39f2c9396e91de5932a"
+          "bytes": 379,
+          "sha256": "0ec48fd6d1ab195f907d65817234945f42f1b8d62c180ee6a9d67e0f91020f8a"
         },
         {
           "path": "web/nerd-of-duty/nerd-of-duty.js",
@@ -8073,8 +8097,8 @@
         },
         {
           "path": "web/nerd-of-duty/tv.html",
-          "bytes": 22757,
-          "sha256": "e5c38ce402d06067e52d3ee80d9496a88d2ad23e5414107d10a0449ba2db891e"
+          "bytes": 23179,
+          "sha256": "a3956c54589ef1ad963067fe57b7e06c10866083911f853e3c9373267ee13346"
         },
         {
           "path": "web/nerd-of-duty/web-layout.css",
@@ -8085,8 +8109,9 @@
     },
     {
       "id": "gogh-strike",
-      "zh": "梵高突击",
+      "zh": "Gogh Strike",
       "en": "Gogh Strike",
+      "author": "Peter and Gogh Strike contributors",
       "category": "action",
       "kind": "project",
       "files": [
@@ -8097,8 +8122,8 @@
         },
         {
           "path": "web/gogh-strike/android-entry.html",
-          "bytes": 33480,
-          "sha256": "405bf47d3e7c81cf0dba2d70094c2594377b05dc1c54539a1087fc314828e9f6"
+          "bytes": 33917,
+          "sha256": "561ff80f95a4c6226ab97d10fa023cbedeb327480c2e346a31d415f1a8fb7c05"
         },
         {
           "path": "web/gogh-strike/assets/characters/cassatt-head.glb",
@@ -8357,8 +8382,8 @@
         },
         {
           "path": "web/gogh-strike/game-config.json",
-          "bytes": 490,
-          "sha256": "54dc5b7fa500cec3c4ac1f9e37e6620eddeaeff59f7e9535fd35cb7698d68b51"
+          "bytes": 489,
+          "sha256": "eede523bffc3da3a93c8d600eab98067606538f10ecd973d5aac5fd5fed80909"
         },
         {
           "path": "web/gogh-strike/game.js",
@@ -8427,15 +8452,16 @@
         },
         {
           "path": "web/gogh-strike/tv.html",
-          "bytes": 33629,
-          "sha256": "5974a5607fa0905ad3ed63ec74ac54efedfe30d87ab36c0e6b9229053742e014"
+          "bytes": 34066,
+          "sha256": "c77259f9bfd4506edda45fdbff6059258d95fa1926fbe3828e9743e5a6b53308"
         }
       ]
     },
     {
       "id": "claude-of-tanks",
-      "zh": "克劳德坦克",
+      "zh": "Claude of Tanks",
       "en": "Claude of Tanks",
+      "author": "Kevin B. Liu",
       "category": "action",
       "kind": "project",
       "files": [
@@ -8447,7 +8473,7 @@
         {
           "path": "web/claude-of-tanks/android-entry.html",
           "bytes": 1119,
-          "sha256": "f110a51ebacaeecd1255378173b2663b5c2e2dfed4cf17ce76fae3c807c9a38f"
+          "sha256": "13f08c9d553263de8dca0ba938bf5671e4ccb721ca6a85f29e70a617070b2bd6"
         },
         {
           "path": "web/claude-of-tanks/audio/sfx/era_pop.ogg",
@@ -9062,7 +9088,7 @@
         {
           "path": "web/claude-of-tanks/game-config.json",
           "bytes": 463,
-          "sha256": "7134e466b99fed19edb4f1e26cd5c5e967a18b70bb819934d67ba190cac10c74"
+          "sha256": "5da05a7104c492a7e0e94b7ee950004ce103e7ad6e8a94b8978c15c0a972ce12"
         },
         {
           "path": "web/claude-of-tanks/garage.css",
@@ -10952,24 +10978,25 @@
         {
           "path": "web/claude-of-tanks/tv.html",
           "bytes": 1305,
-          "sha256": "271ffbc0e5a80f15dc01ac86ef813228cd04b86c8eac013fbbaa31cd29f48c56"
+          "sha256": "492fac63de96d953d79a43655b4b2402b830f4ecfbdafd1a0e35fda1ca850ec4"
         },
         {
           "path": "web/claude-of-tanks/web-layout.js",
           "bytes": 3239,
-          "sha256": "23ee4a5ca30f7ecdd461c70f5bb5acbfb9cf4cae2ac82e83852ebce9362aab83"
+          "sha256": "510ebc77e8aeff59446e9e3e871ff8636a65f5551f2bc6143a4a54dc710d2ffe"
         },
         {
           "path": "web/claude-of-tanks/zh.js",
           "bytes": 11200,
-          "sha256": "a7b9ab9232cae42ab40cd332f4771af8306f462db600bf73921d7585dfc3825f"
+          "sha256": "9616df8b77939c6cf2ac4a5e2b0f5d086e8eb63cf39f5bb9380b9929227e8298"
         }
       ]
     },
     {
       "id": "long-wind",
-      "zh": "长风",
-      "en": "Long Wind",
+      "zh": "长风 · Long Wind",
+      "en": "长风 · Long Wind",
+      "author": "jbang2004",
       "category": "action",
       "upstream": "https://github.com/jbang2004/long-wind",
       "playUrl": "https://ecojust.github.io/pureTV/games/long-wind/tv.html",
@@ -12308,8 +12335,8 @@
         },
         {
           "path": "web/long-wind/game-config.json",
-          "bytes": 547,
-          "sha256": "b4808a3ff4bc0e707986083eb3a64e06e52ac991ebc3b45fcb0ac3b8b9a03653"
+          "bytes": 570,
+          "sha256": "ac06d52f945b52bac5c098c4e948b88d5728e3e723df8ddce6c33a249bff6a1d"
         },
         {
           "path": "web/long-wind/host/controller-clients.js",
@@ -12345,8 +12372,9 @@
     },
     {
       "id": "saltline",
-      "zh": "盐线",
+      "zh": "Saltline",
       "en": "Saltline",
+      "author": "Claude Fable 5.2 / Felix Rieseberg",
       "category": "action",
       "upstream": "https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA",
       "playUrl": "https://ecojust.github.io/pureTV/games/saltline/tv.html",
@@ -12435,8 +12463,8 @@
         },
         {
           "path": "web/saltline/game-config.json",
-          "bytes": 467,
-          "sha256": "0468d450c0a348a391ec906bdd6263d1acb5d5b480b63bcadcd61755dcadc5c0"
+          "bytes": 469,
+          "sha256": "df9fabed9abb402b15e419bd8ff71e8b987f0a1fa818ccca77122ada04eeb47b"
         },
         {
           "path": "web/saltline/saltline-controls.js",
@@ -12467,8 +12495,9 @@
     },
     {
       "id": "valle-morta",
-      "zh": "死亡山谷",
+      "zh": "Valle Morta",
       "en": "Valle Morta",
+      "author": "Leonxlnx / Valle Morta contributors",
       "category": "action",
       "upstream": "https://github.com/Leonxlnx/valle-morta",
       "playUrl": "https://ecojust.github.io/pureTV/games/valle-morta/tv.html",
@@ -14197,8 +14226,8 @@
         },
         {
           "path": "web/valle-morta/game-config.json",
-          "bytes": 608,
-          "sha256": "ab48ff9614ad3719df67ed0bcb2ccc6011237727cb8567f9210c79a97ef85189"
+          "bytes": 607,
+          "sha256": "542d8f22f48a7d13a9f851aef7aa75e81e3c859b866737e4d908ff46729890c4"
         },
         {
           "path": "web/valle-morta/gamepad.js",
@@ -14259,8 +14288,9 @@
     },
     {
       "id": "wildbrush",
-      "zh": "荒野之笔",
+      "zh": "Wildbrush",
       "en": "Wildbrush",
+      "author": "Orb",
       "category": "action",
       "upstream": "https://github.com/orbworlds/wildbrush",
       "playUrl": "https://ecojust.github.io/pureTV/games/wildbrush/tv.html",
@@ -14274,8 +14304,8 @@
         },
         {
           "path": "web/wildbrush/android-entry.html",
-          "bytes": 3986,
-          "sha256": "2ab518d6dcadd2a41b74443f4eab78239680c88426bd4363869df5302f7a11da"
+          "bytes": 3983,
+          "sha256": "c3914fff579be4e4bc74c5a7b959696ddf32906328bd891a080f875b9ea37d63"
         },
         {
           "path": "web/wildbrush/assets/BufferGeometryUtils-D7QOFipL.js",
@@ -14509,8 +14539,8 @@
         },
         {
           "path": "web/wildbrush/assets/ui-Bw2183QT.js",
-          "bytes": 152721,
-          "sha256": "7607e0ed83897ee93ed2c6fccbab415b7d4a26fc526581a54c10a49713ddc6fd"
+          "bytes": 152715,
+          "sha256": "131218b98d2b269cdb17f0eb2742822225d6d60ef6b9e3ad66eed362a2107543"
         },
         {
           "path": "web/wildbrush/assets/vegetation-CyP0ZDv7.js",
@@ -14524,8 +14554,8 @@
         },
         {
           "path": "web/wildbrush/game-config.json",
-          "bytes": 660,
-          "sha256": "1d8e7e15bda206c8f1981b834755717b1ec08676bdef92ab27e4daab2dc971d6"
+          "bytes": 657,
+          "sha256": "e743a38563caef0ffd9e66526202bd71403ef2c174dacbebcfbdd422dd4244c6"
         },
         {
           "path": "web/wildbrush/host/controller-clients.js",
@@ -14589,15 +14619,16 @@
         },
         {
           "path": "web/wildbrush/tv.html",
-          "bytes": 4085,
-          "sha256": "206bfd9ffc3805dea41211686636385d09fea134bf60537f4bf45fd890b34bf3"
+          "bytes": 4082,
+          "sha256": "891b87a506d56db4150a7813b029ddc1bd6f8ef2789be10f46959c83fb77e999"
         }
       ]
     },
     {
       "id": "openaero-dfw",
-      "zh": "达拉斯飞行模拟",
+      "zh": "OpenAero DFW",
       "en": "OpenAero DFW",
+      "author": "Mutaaf Aziz",
       "category": "flight",
       "kind": "project",
       "files": [
@@ -14613,8 +14644,8 @@
         },
         {
           "path": "web/openaero-dfw/android-entry.html",
-          "bytes": 48037,
-          "sha256": "f8de2253614da18e78b90ea742868c762470c73ff3c77c09314fac4616aadc0a"
+          "bytes": 47976,
+          "sha256": "9e088646392a5ea2ac08e605a005932cd2f9e51ad2c185c1fc9bc559c2ee10fc"
         },
         {
           "path": "web/openaero-dfw/assets/BufferAttribute-CM2iXJnh.js",
@@ -15043,8 +15074,8 @@
         },
         {
           "path": "web/openaero-dfw/credits.html",
-          "bytes": 5548,
-          "sha256": "341d56874935798bd17217057dc5202c94ad07f01a9aafc7553aa26e5e34b53a"
+          "bytes": 5539,
+          "sha256": "6d1b9ae0863da595120c7c20741078b351ba6de8f92acb0e45f139b5665caa41"
         },
         {
           "path": "web/openaero-dfw/draco/draco_decoder.wasm",
@@ -15058,13 +15089,13 @@
         },
         {
           "path": "web/openaero-dfw/game-config.json",
-          "bytes": 451,
-          "sha256": "1d8b8de7e99a06002bdb63d55288edba3b6691511498d867e662a41a7a773c39"
+          "bytes": 442,
+          "sha256": "0a833b122bd1a43c0bd836a168f18a84fd8a35a7d3f1fb2da66880637b91ae30"
         },
         {
           "path": "web/openaero-dfw/guide/index.html",
-          "bytes": 2568,
-          "sha256": "14aef264135c09f0ffe90487939866248c6c05b5bf909cde7b9dbb58407aefff"
+          "bytes": 2559,
+          "sha256": "24da66db9eb38e7a99c9a57dcd10af17afc51b96082af469cba3ecd4bb00aa22"
         },
         {
           "path": "web/openaero-dfw/icons/apple-touch-icon.png",
@@ -15148,8 +15179,8 @@
         },
         {
           "path": "web/openaero-dfw/manifest.webmanifest",
-          "bytes": 774,
-          "sha256": "0a65c85be733dc88d69570af27d5dbf67aa0a6bb97a227e742a87598c5e68185"
+          "bytes": 765,
+          "sha256": "62c45cb95f4ba72f3a12b6443ba6f730b66d8c58406a5cafeca1a328c6e95085"
         },
         {
           "path": "web/openaero-dfw/models/twinjet-v1.glb",
@@ -15218,15 +15249,16 @@
         },
         {
           "path": "web/openaero-dfw/tv.html",
-          "bytes": 48186,
-          "sha256": "89ea082965f82716ef193aae8b786833304993b7f908f0e8c99fa7192a6f0615"
+          "bytes": 48125,
+          "sha256": "c63d1ed6682c030abeae2502c9fbee595bd34f4c064d1256cf4492c3805d1748"
         }
       ]
     },
     {
       "id": "nova-lancer",
-      "zh": "新星枪骑兵",
-      "en": "Nova Lancer",
+      "zh": "NOVA LANCER",
+      "en": "NOVA LANCER",
+      "author": "たぬ",
       "category": "arcade",
       "kind": "project",
       "files": [
@@ -15237,8 +15269,8 @@
         },
         {
           "path": "web/nova-lancer/android-entry.html",
-          "bytes": 62195,
-          "sha256": "3e8eddc325238dd51c33cedab97c9821f267736750de8aa82a5188e9fe618d1e"
+          "bytes": 62646,
+          "sha256": "3f2d9211731528990abc01c03979ff478b829f9e06d84e96311c6e40b6591c40"
         },
         {
           "path": "web/nova-lancer/controller.css",
@@ -15257,8 +15289,8 @@
         },
         {
           "path": "web/nova-lancer/game-config.json",
-          "bytes": 422,
-          "sha256": "2129a06a47d78d6504466b23b51906fe4e142d1e000262f97f9632dcd044c1ee"
+          "bytes": 418,
+          "sha256": "a7df8181697e200b18cc0c19ab7fb932d1c58a90406ca22da2f3921e537ec7c5"
         },
         {
           "path": "web/nova-lancer/nova-lancer.js",
@@ -15317,22 +15349,23 @@
         },
         {
           "path": "web/nova-lancer/tv.html",
-          "bytes": 62344,
-          "sha256": "869b3299e215ad4e50ec61a1252836ca787f28dde0c4d922c23fe2d5be54605c"
+          "bytes": 62795,
+          "sha256": "835eeca1c47a7f60b6297b54f8c4a7ca8ad248a584912b4d5adb2a63f6b2d778"
         }
       ]
     },
     {
       "id": "super-mario",
-      "zh": "Super Mario",
-      "en": "Super Mario",
+      "zh": "Super Mario Bros.",
+      "en": "Super Mario Bros.",
+      "author": "Nintendo",
       "category": "arcade",
       "kind": "project",
       "files": [
         {
           "path": "web/super-mario/android-entry.html",
-          "bytes": 4136,
-          "sha256": "4b2a37184f66aafc45229e0852a35e82a1abb9906cb88f4aeb55a1ba51a44dae"
+          "bytes": 4142,
+          "sha256": "3cb57e9eb730141c4ae781577add67dfea82aa7fc5ba2b8b99b93955a0273324"
         },
         {
           "path": "web/super-mario/audio.js",
@@ -15351,13 +15384,13 @@
         },
         {
           "path": "web/super-mario/controller.html",
-          "bytes": 4430,
-          "sha256": "b8641fb40da38a10fad9a2f1567982c73611d7c83190dc48b87243cd1f0c456a"
+          "bytes": 4434,
+          "sha256": "ea561dc0d170b74577b7019c2364a9918f1423f191a059086a5a965ed1300e7e"
         },
         {
           "path": "web/super-mario/controller.js",
-          "bytes": 24264,
-          "sha256": "620d8f1c7ef307eb8640244b6409bd6635d4bad2d1391e2161ae03991bf7afbd"
+          "bytes": 24274,
+          "sha256": "e39b528a95fb432e8347110648fe71f7ca70243bc983111eebb953f6bba453d9"
         },
         {
           "path": "web/super-mario/game-model.js",
@@ -15366,8 +15399,8 @@
         },
         {
           "path": "web/super-mario/game.js",
-          "bytes": 1076,
-          "sha256": "ea50bf2e4d5db1795a95f49a465c20b2d0197929702efef48cfd50f52563cda7"
+          "bytes": 1081,
+          "sha256": "22a9866233e1e70d3fabaa6082239c6af85b05d38fd2ee8264408c24f01a90e5"
         },
         {
           "path": "web/super-mario/puretv-controller.js",
@@ -15411,8 +15444,8 @@
         },
         {
           "path": "web/super-mario/tv.html",
-          "bytes": 3895,
-          "sha256": "b2ad27e2ff3c661e0f5d3fcb4fe0d7fe5247bd649a46a7547cd84e9258552753"
+          "bytes": 3901,
+          "sha256": "234d8e726127d0d73ae8ad35148e396e046fd82b77f64ece3e2e9c6553c7dc49"
         }
       ]
     },
@@ -15420,13 +15453,14 @@
       "id": "jackal",
       "zh": "Jackal",
       "en": "Jackal",
+      "author": "Konami",
       "category": "arcade",
       "kind": "project",
       "files": [
         {
           "path": "web/jackal/android-entry.html",
-          "bytes": 4153,
-          "sha256": "78a54d937f578e627e458c3971ed5e2f7faadede43ce40bf72e6e5bb63665260"
+          "bytes": 4135,
+          "sha256": "6d2e0769bd395c59774a7d58c84daf6c306192dbf3b30ca35fd16604b4875967"
         },
         {
           "path": "web/jackal/art/boss_patches.json",
@@ -17290,13 +17324,13 @@
         },
         {
           "path": "web/jackal/controller.html",
-          "bytes": 4303,
-          "sha256": "1e059000dbf7e632da67a4fe94a6be105a8de3485fdbc8785b45410bf4a40094"
+          "bytes": 4291,
+          "sha256": "771b459f35493b4d4c757e217ecb0da966f4a0de077b21195920872142f59b2b"
         },
         {
           "path": "web/jackal/controller.js",
-          "bytes": 20492,
-          "sha256": "7b14e21eb9c1cc321396b0d759968a1b866f692de563428ad066feae11c3d570"
+          "bytes": 20483,
+          "sha256": "c883bb889402f958ba7eca62063b26cebe25d897620426447d6e3c36add44981"
         },
         {
           "path": "web/jackal/data/destruction.json",
@@ -17350,8 +17384,8 @@
         },
         {
           "path": "web/jackal/game.js",
-          "bytes": 868,
-          "sha256": "ad7ba0bc306500ca415fccf79427c3210da22928ac65e0371c6f374d685d1a72"
+          "bytes": 859,
+          "sha256": "f4837be4ef9fb5c3c4c1edcc9ba19c4678beaeb42b37677740d8d6c76b415d78"
         },
         {
           "path": "web/jackal/levels.js",
@@ -17440,22 +17474,23 @@
         },
         {
           "path": "web/jackal/tv.html",
-          "bytes": 3907,
-          "sha256": "f403be5587d83049a79cefcf2d8abdfa59d243659fb14e909cf1a1394025b3fe"
+          "bytes": 3889,
+          "sha256": "426e855fee3d78d32b662e705cf4e107c6db8e7d106841df2002ba7ce49c7fa7"
         }
       ]
     },
     {
       "id": "tank",
-      "zh": "Tank",
-      "en": "Tank",
+      "zh": "Battle City",
+      "en": "Battle City",
+      "author": "Namco",
       "category": "arcade",
       "kind": "project",
       "files": [
         {
           "path": "web/tank/android-entry.html",
-          "bytes": 4099,
-          "sha256": "c91a567e641c5ae2dcf601109e595690993ea134f48c06383bc67d70ee7c836c"
+          "bytes": 4096,
+          "sha256": "95b6d5ad97f04e51c93a835f9fa1729d69a7bab3bf33d7e0b3c784f103d2dc9b"
         },
         {
           "path": "web/tank/audio/bullet_hit_1.ogg",
@@ -17529,13 +17564,13 @@
         },
         {
           "path": "web/tank/controller.html",
-          "bytes": 4138,
-          "sha256": "cf873ffba48256ffa4774c001f0e82023f9e7c001105d2871e7ebf943ff396bb"
+          "bytes": 4136,
+          "sha256": "c3feba7308670fbd5d7cb67dd4cf724f830c778c44a7a11e4ae3ca483efa9a79"
         },
         {
           "path": "web/tank/controller.js",
-          "bytes": 20072,
-          "sha256": "6413d94f81c95ebf629389fb1fab72e1e788686a9c672b7398e5ae1341c54d76"
+          "bytes": 20078,
+          "sha256": "11b682963f08986111f067350b69df378289f4491d3b3b7db4b035cfc064f034"
         },
         {
           "path": "web/tank/game-model.js",
@@ -17544,8 +17579,8 @@
         },
         {
           "path": "web/tank/game.js",
-          "bytes": 398,
-          "sha256": "111e3249c6053c97bd8f93df7eafe0fcd2c24b7a8dbda2d577fc4245b59d36d2"
+          "bytes": 401,
+          "sha256": "fbb96f6c4707fa1f646da8fcc5ac5abec4dcba7f436eea3dea02d125475c9ade"
         },
         {
           "path": "web/tank/levels.js",
@@ -17559,8 +17594,8 @@
         },
         {
           "path": "web/tank/nes-renderer.js",
-          "bytes": 18556,
-          "sha256": "3dbeccaa1561aff7a8d1bea731ae0869d322b6ce19f619cf3799690fb50e1a03"
+          "bytes": 18469,
+          "sha256": "b95295284cc3504fdebd5ade2ab0d9739383ec89a909574efb462169d05136d1"
         },
         {
           "path": "web/tank/puretv-controller.js",
@@ -17614,15 +17649,16 @@
         },
         {
           "path": "web/tank/tv.html",
-          "bytes": 3863,
-          "sha256": "5ec4d60e0df95c1beaed1efa7b8a3fefcd38f0cd9e001cc839910858be1c53a8"
+          "bytes": 3860,
+          "sha256": "e3d3f902d168e0c4d8c1301dce624897bec57be7c0647b60bd9552e3f6383d7c"
         }
       ]
     },
     {
       "id": "glup",
-      "zh": "GLUP · 沼泽猫鱼",
-      "en": "GLUP",
+      "zh": "GLUP — Nila y el pez gato",
+      "en": "GLUP — Nila y el pez gato",
+      "author": "gavilanbe",
       "category": "arcade",
       "kind": "project",
       "files": [
@@ -17633,8 +17669,8 @@
         },
         {
           "path": "web/glup/android-entry.html",
-          "bytes": 1547859,
-          "sha256": "0bfc0d73f9b616433311b0912a28fe2cb367f3073d2813b46710da192fa88ffe"
+          "bytes": 1548337,
+          "sha256": "8c154a4ab773996ba188c01c62e1567c8587a19931ddf5f372cd7760d8d7eb81"
         },
         {
           "path": "web/glup/controller.css",
@@ -17653,8 +17689,8 @@
         },
         {
           "path": "web/glup/game-config.json",
-          "bytes": 339,
-          "sha256": "daaafaa54f32dbd57473f8baaa7ac09a5b687bbbe08c87e15607cb21fb328843"
+          "bytes": 369,
+          "sha256": "a09b9459c1c116d8f34133617f5cceac7defbd9a70daa5b6cf7bb983281a4817"
         },
         {
           "path": "web/glup/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -17708,15 +17744,16 @@
         },
         {
           "path": "web/glup/tv.html",
-          "bytes": 1548008,
-          "sha256": "0597e33d6a2e899e7a19abd185639d2a9eac3d94d4e558e732fea1a3a947c6f4"
+          "bytes": 1548486,
+          "sha256": "b35572769e9ebe15e8fd634beebc228ab941fecd52127a4a4dab652478cd11a7"
         }
       ]
     },
     {
       "id": "kaboom-arena",
-      "zh": "爆破竞技场",
+      "zh": "Kaboom Arena",
       "en": "Kaboom Arena",
+      "author": "Jan Roudaut",
       "category": "arcade",
       "kind": "project",
       "files": [
@@ -17752,8 +17789,8 @@
         },
         {
           "path": "web/kaboom-arena/android-entry.html",
-          "bytes": 118197,
-          "sha256": "a217a2cdfc4b8f8b94042a035aed22709846703c7af3bebacbb158994c4ac2f4"
+          "bytes": 118605,
+          "sha256": "4afb3e4752351f5bd81298b9259e272ddd43e82873f232b8dcb01dff8e29ce11"
         },
         {
           "path": "web/kaboom-arena/arena.js",
@@ -17777,8 +17814,8 @@
         },
         {
           "path": "web/kaboom-arena/game-config.json",
-          "bytes": 555,
-          "sha256": "c928503040c5c8d874211d961728c7e08b249736ac11c3aed28fbb03ca0d8ee5"
+          "bytes": 552,
+          "sha256": "b2c2a5cfde94e8e6feb8d93ace284514ed3618db804fe8ce8dfd645b9bbd55ad"
         },
         {
           "path": "web/kaboom-arena/portraits/baron.webp",
@@ -17907,15 +17944,16 @@
         },
         {
           "path": "web/kaboom-arena/tv.html",
-          "bytes": 118346,
-          "sha256": "6bafd759317b717ef4fbc3a692ac6ac4d8f8c07c6ffb0469ee587f1ed2bd1b0e"
+          "bytes": 118754,
+          "sha256": "952afd296431d0127f7e17968eb26cd7c50faf9b925ec29be7f94c499e393110"
         }
       ]
     },
     {
       "id": "mechapede",
-      "zh": "机甲蜈蚣",
+      "zh": "Mechapede",
       "en": "Mechapede",
+      "author": "David Bachman",
       "category": "arcade",
       "kind": "project",
       "files": [
@@ -17926,8 +17964,8 @@
         },
         {
           "path": "web/mechapede/android-entry.html",
-          "bytes": 19909,
-          "sha256": "f0bc6646dc42ea7fe41c6ed2aeee61fe8db8f9d7ec3295c80cff99f72526f3f4"
+          "bytes": 20330,
+          "sha256": "c243115f344b371156141f9d6d4c6a10d77e5f9a0dc5192b5d6d80be77a72c4b"
         },
         {
           "path": "web/mechapede/controller.css",
@@ -17951,8 +17989,8 @@
         },
         {
           "path": "web/mechapede/game-config.json",
-          "bytes": 493,
-          "sha256": "9b15d9df1b899d480b733fe68ba5401fd84e8132e14a982a931e15d83ce38d38"
+          "bytes": 490,
+          "sha256": "72281f6bad730961b9297d2ab2362d1f70cf991918c041a3bf86a102aa4d4dd0"
         },
         {
           "path": "web/mechapede/machine-interior.png",
@@ -18021,15 +18059,16 @@
         },
         {
           "path": "web/mechapede/tv.html",
-          "bytes": 20058,
-          "sha256": "7adb23edd7dce1301218ac072d41d1643912300ea0724464e913e93d0a760a70"
+          "bytes": 20479,
+          "sha256": "22072d33719d1e5d2a5b20e966c4a5309e0636af1f7f3af9cb7d02f02d9cab67"
         }
       ]
     },
     {
       "id": "marti",
-      "zh": "马尔蒂 · 博斯普鲁斯海鸥",
+      "zh": "Martı · Seagull Run",
       "en": "Martı · Seagull Run",
+      "author": "Furkiozknn",
       "category": "arcade",
       "kind": "project",
       "files": [
@@ -18065,8 +18104,8 @@
         },
         {
           "path": "web/marti/android-entry.html",
-          "bytes": 83526,
-          "sha256": "73c4253675cb2732c46c1b037302b2ad30d5fae87dcbf60d27bd06108e7e4f5e"
+          "bytes": 83487,
+          "sha256": "593c1fdca20bb4d5883a876b3b505d1a8155b9a648ebeb193e8e65126c86fdaf"
         },
         {
           "path": "web/marti/assets/3d/marti.webp",
@@ -18170,8 +18209,8 @@
         },
         {
           "path": "web/marti/game-config.json",
-          "bytes": 647,
-          "sha256": "e888da1f2487a7d3bbdd46768778b11cd0af81a13a3087d7f2211306bbc55100"
+          "bytes": 634,
+          "sha256": "240ea25212200d9b1284773d9d854e5e9e5fee21a97cc2e2aa10cf4469acefac"
         },
         {
           "path": "web/marti/game.js",
@@ -18240,15 +18279,16 @@
         },
         {
           "path": "web/marti/tv.html",
-          "bytes": 83675,
-          "sha256": "8ff58b5409d8b7394320739b57cb53cf47c3b84c9bd1d35a580c477ed5423e2b"
+          "bytes": 83636,
+          "sha256": "ec6a1fba71aba7c7f2662ccc3743bd12a2183732ee1acd80c6a4b2e7957c9f25"
         }
       ]
     },
     {
       "id": "emberbrood",
-      "zh": "Emberbrood · 余烬龙裔",
+      "zh": "Emberbrood",
       "en": "Emberbrood",
+      "author": "Andrew Wooldridge",
       "category": "strategy",
       "kind": "project",
       "files": [
@@ -18259,8 +18299,8 @@
         },
         {
           "path": "web/emberbrood/android-entry.html",
-          "bytes": 365845,
-          "sha256": "a0cf1b47f062447d1f3b3234d4528363c10e223a3cd627678a9ffd910043d2ac"
+          "bytes": 366300,
+          "sha256": "cc1230025768cfb56175552f4d84baed85d3028a765391e57eadee7e235f2cb6"
         },
         {
           "path": "web/emberbrood/controller.css",
@@ -18279,8 +18319,8 @@
         },
         {
           "path": "web/emberbrood/game-config.json",
-          "bytes": 474,
-          "sha256": "20fc47c873ffa9180620aab0b2ebd3e753e42c093645da4203feeb48186157b0"
+          "bytes": 472,
+          "sha256": "83798af5ac645c15b00723da0eb96f4833aee297d09c86a13b35aaea051a4936"
         },
         {
           "path": "web/emberbrood/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -18334,15 +18374,16 @@
         },
         {
           "path": "web/emberbrood/tv.html",
-          "bytes": 365994,
-          "sha256": "d3d2ec74939c4b11e77b636dbdaa48a1b175ac8e057307512c0994617b8f8ff5"
+          "bytes": 366449,
+          "sha256": "db75a5c1d741d0efec77dd0a8dfeb5241d3e145f6e355d1e009d295c25fbb7d8"
         }
       ]
     },
     {
       "id": "lumenrift",
-      "zh": "光隙守望",
-      "en": "Lumenrift",
+      "zh": "LUMENRIFT",
+      "en": "LUMENRIFT",
+      "author": "WhiteBlackGoose / Claude",
       "category": "strategy",
       "kind": "project",
       "files": [
@@ -18353,8 +18394,8 @@
         },
         {
           "path": "web/lumenrift/android-entry.html",
-          "bytes": 1122,
-          "sha256": "6e4a76f4b70966ecaac6149482df612bec44c3674dc338553fb0b30b1c07c32a"
+          "bytes": 1099,
+          "sha256": "aa6ecc8fb7542739f28f927d67341935ef1d8897ba76ed82002ace7e9d5e0f29"
         },
         {
           "path": "web/lumenrift/controller.css",
@@ -18373,8 +18414,8 @@
         },
         {
           "path": "web/lumenrift/game-config.json",
-          "bytes": 789,
-          "sha256": "0a4f731b7ba68d056fdd80c6b0c094872e4aec2eb73ea3b318595416949cd8c3"
+          "bytes": 786,
+          "sha256": "44b26d76f8597584795acc421f3a3184ee56ab6bb8dd9ea26d59ad75fc83c0f8"
         },
         {
           "path": "web/lumenrift/lumenrift.css",
@@ -18383,8 +18424,8 @@
         },
         {
           "path": "web/lumenrift/lumenrift.js",
-          "bytes": 1758524,
-          "sha256": "5c4d290639be2d56199d42da2cf3458caafd3699f760672b271c29335aa590fb"
+          "bytes": 1758464,
+          "sha256": "e1c422a5284ccfdef54730764bc1f29d1fe78f51046a697eedee61b19f7d8880"
         },
         {
           "path": "web/lumenrift/puretv-licenses/apk-assets_NOTICE.txt",
@@ -18438,15 +18479,16 @@
         },
         {
           "path": "web/lumenrift/tv.html",
-          "bytes": 1271,
-          "sha256": "613b948f3843581db7f3c9909af4d1323279d453a838e6f1825ce871983b7eca"
+          "bytes": 1248,
+          "sha256": "67adc8be7a90687d2a56502449397115113b14001d7d75c36122218975f1620e"
         }
       ]
     },
     {
       "id": "starfall",
-      "zh": "星落舰队",
+      "zh": "Starfall",
       "en": "Starfall",
+      "author": "Mike Luan",
       "category": "strategy",
       "kind": "project",
       "files": [
@@ -18462,8 +18504,8 @@
         },
         {
           "path": "web/starfall/android-entry.html",
-          "bytes": 1490,
-          "sha256": "be1724dc87501bc11de74d9f6cd82567fdb7e169992c5cfef4544b7593266882"
+          "bytes": 1478,
+          "sha256": "5da50bda8c3c4dc21e78939ae2669f238efe59ff5710989b92bc6d5bd999bf5e"
         },
         {
           "path": "web/starfall/audio/music/claimed-by-the-void.ogg",
@@ -18742,8 +18784,8 @@
         },
         {
           "path": "web/starfall/game-config.json",
-          "bytes": 427,
-          "sha256": "53ef4b31fe03a3b06f7917a27d1df6c098910f1f6e19540c94974f90d7fc9955"
+          "bytes": 423,
+          "sha256": "98dd7101e52e0f42d276403a97edcba129f02b318345b55e68b21a26302542f5"
         },
         {
           "path": "web/starfall/puretv-licenses/apk-assets_LICENSE.txt",
@@ -18807,8 +18849,8 @@
         },
         {
           "path": "web/starfall/starfall.js",
-          "bytes": 1354496,
-          "sha256": "f014f96426b79173345af5a4b660e87cfc9ab3c80a431c70cf1c63a3fa789afb"
+          "bytes": 1354448,
+          "sha256": "05f20e4da81c5bce76ed4294eae9866554184b0685ddc780ff8617c8990eb3e1"
         },
         {
           "path": "web/starfall/three-LICENSE.txt",
@@ -18827,8 +18869,8 @@
         },
         {
           "path": "web/starfall/tv.html",
-          "bytes": 1639,
-          "sha256": "5abcdc6ce93bc5773d47343c2f27ce3ac23d0c29223ff4f70307a29ae6d25d7d"
+          "bytes": 1627,
+          "sha256": "be47c63b57f6fc2600485bd2d0f129890de20f45fb54ae1a485bf6c147586c0d"
         }
       ]
     },
@@ -18836,6 +18878,7 @@
       "id": "emberwake",
       "zh": "长夜薪火",
       "en": "Emberwake",
+      "author": "Dylan",
       "category": "strategy",
       "upstream": "https://dylanslife.com/games/emberwake/",
       "playUrl": "https://ecojust.github.io/pureTV/games/emberwake/tv.html",
@@ -20663,13 +20706,14 @@
       "id": "tetris",
       "zh": "Tetris",
       "en": "Tetris",
+      "author": "Alexey Pajitnov",
       "category": "puzzle",
       "kind": "project",
       "files": [
         {
           "path": "web/tetris/android-entry.html",
-          "bytes": 4021,
-          "sha256": "60147e0d216067b50abb9de75c6fc76ac2ae0545a564d5b174cb6fcbc9102b13"
+          "bytes": 4003,
+          "sha256": "6d91905407b046cdbcc3601bf890af8a53bf74957bcb1c3fca5c51a8bb948591"
         },
         {
           "path": "web/tetris/audio.js",
@@ -20688,8 +20732,8 @@
         },
         {
           "path": "web/tetris/controller.html",
-          "bytes": 4212,
-          "sha256": "c0b3a58094d9437f069da296849597b5df57e316713de09d5c2f30aa11bf41bb"
+          "bytes": 4206,
+          "sha256": "2e11e172e6cb6781e5994a871d9ef836b9adc952418c58c9453dec992af06baf"
         },
         {
           "path": "web/tetris/controller.js",
@@ -20703,8 +20747,8 @@
         },
         {
           "path": "web/tetris/game.js",
-          "bytes": 730,
-          "sha256": "99bdf2beed34db8de46c3978aab4a92e0e34e55c4cff483e510ee61db80cc1a1"
+          "bytes": 715,
+          "sha256": "7b5c8e2964b03f1f458e7c3653a7caff64493b538fa3ee65bafd4434570194d7"
         },
         {
           "path": "web/tetris/puretv-controller.js",
@@ -20728,8 +20772,8 @@
         },
         {
           "path": "web/tetris/renderer.js",
-          "bytes": 15613,
-          "sha256": "2c4fcfb326ba02c1c787a92782dea5ad269d0e1c194820d55ea76a980c28b677"
+          "bytes": 15578,
+          "sha256": "7adb4d8bec3732fd72b76649fdbee9d074c3135bcbf6b329148dab16721d3389"
         },
         {
           "path": "web/tetris/runtime.js",
@@ -20748,8 +20792,8 @@
         },
         {
           "path": "web/tetris/tv.html",
-          "bytes": 3775,
-          "sha256": "bbd079eb567ae238e3a0858ef41182cb76ddd6e644887fdedd10b0a964130108"
+          "bytes": 3757,
+          "sha256": "e06ff5231538eaa8fbe9c1602f07e08738939af6b83bc0ba423512ab83c9af6f"
         }
       ]
     },
@@ -20757,13 +20801,14 @@
       "id": "jewel",
       "zh": "Magic Jewelry",
       "en": "Magic Jewelry",
+      "author": "Hwang Shinwei",
       "category": "puzzle",
       "kind": "project",
       "files": [
         {
           "path": "web/jewel/android-entry.html",
-          "bytes": 4119,
-          "sha256": "665fb054f10af991efb25041d7706bc0ca5c1fc44ccaf29a586075e9e025d3f8"
+          "bytes": 4111,
+          "sha256": "3b0f52f6e55088647b9c81b188743e6825c7e9052f6102b529ee5deac1209a98"
         },
         {
           "path": "web/jewel/audio.js",
@@ -20797,8 +20842,8 @@
         },
         {
           "path": "web/jewel/game.js",
-          "bytes": 670,
-          "sha256": "86a384c1d768981176104086074d6608ed43ce2d266b56b030f2a4453be39f64"
+          "bytes": 665,
+          "sha256": "d97677131a68815daa999ee14d8ca302cb4ce6fecfa6e6f3439f669889ce2dbb"
         },
         {
           "path": "web/jewel/puretv-controller.js",
@@ -20822,8 +20867,8 @@
         },
         {
           "path": "web/jewel/renderer.js",
-          "bytes": 20239,
-          "sha256": "4c09a72b9f08a68ca0d9d90cfec12f33f1c46ad271e820c87e8f442ac15cd0e5"
+          "bytes": 20135,
+          "sha256": "bf13c34f6fe7adfbb238000c2122cf0e233f8b9d2c1e6b644e65c7634172d4a4"
         },
         {
           "path": "web/jewel/runtime.js",
@@ -20842,15 +20887,16 @@
         },
         {
           "path": "web/jewel/tv.html",
-          "bytes": 3878,
-          "sha256": "850d342f48af3d3ea38a0ff2ff269c3eb0a962f76b5d8639c33561266a2e5987"
+          "bytes": 3870,
+          "sha256": "4a27e9434b911eeacd26974e0f2edc6db8e8e1abe4d21f25b1def42fd83be2c8"
         }
       ]
     },
     {
       "id": "alchemists-lattice",
-      "zh": "炼金方阵",
+      "zh": "Alchemist's Lattice",
       "en": "Alchemist's Lattice",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -20861,8 +20907,8 @@
         },
         {
           "path": "web/alchemists-lattice/android-entry.html",
-          "bytes": 3120663,
-          "sha256": "50a1a9d6f0bfdb2af51d37f6c949e59db8f95c4c3175c22150d01f8d0f031af1"
+          "bytes": 3121125,
+          "sha256": "2e19feea060facb28dfcdfbcbed2c18408bed8133ad39f319d422a56a47a9f24"
         },
         {
           "path": "web/alchemists-lattice/controller.css",
@@ -20881,8 +20927,8 @@
         },
         {
           "path": "web/alchemists-lattice/game-config.json",
-          "bytes": 467,
-          "sha256": "1cd5850d9b4ce01cb1b171e6cbfe7e498682a144cc841d18d679c8be62aab2ed"
+          "bytes": 474,
+          "sha256": "b23ce052ef2b7f949be2a82d49ecaff2596694a86e3332d3facea2a84f147885"
         },
         {
           "path": "web/alchemists-lattice/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -20936,15 +20982,16 @@
         },
         {
           "path": "web/alchemists-lattice/tv.html",
-          "bytes": 3120812,
-          "sha256": "e50bb52ec48c7682d02579a163fc2e3a37a8eeb529952107b63dd9aec39c933c"
+          "bytes": 3121274,
+          "sha256": "4d4dd3d1fc37a25036ecd3424f36cdc53bc7d8c7ee5f5dbe4f15c8695bc69f4e"
         }
       ]
     },
     {
       "id": "story-thief",
-      "zh": "灰斗篷山的故事大盗",
+      "zh": "The Story Thief of Greymantle",
       "en": "The Story Thief of Greymantle",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -20955,8 +21002,8 @@
         },
         {
           "path": "web/story-thief/android-entry.html",
-          "bytes": 384059,
-          "sha256": "4b274e6beaa7cf64cd1d1a92aa23176c27eec5069ac608ab8e0eda6d2b5b01b3"
+          "bytes": 384518,
+          "sha256": "6138f768583edbce845ec7a1b3d9c1c15cbb6668eae1da6f08a8c46dc8ba0604"
         },
         {
           "path": "web/story-thief/controller.css",
@@ -20975,8 +21022,8 @@
         },
         {
           "path": "web/story-thief/game-config.json",
-          "bytes": 464,
-          "sha256": "c65d16f48f06bf09f38ec83e5f7422169a2f0f890b1b990e402492a308ce51df"
+          "bytes": 466,
+          "sha256": "9d00d92046b27334ed6219f724c32dc9d9da5e724d35adc78c9e66829019fb31"
         },
         {
           "path": "web/story-thief/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -21030,15 +21077,16 @@
         },
         {
           "path": "web/story-thief/tv.html",
-          "bytes": 384208,
-          "sha256": "4cadbe5c8feb818d143517592e480d0af2c9df733d5e8570c4382f62d88a96ae"
+          "bytes": 384667,
+          "sha256": "9c233f9e42ad8b727e50c352a74df1fabbff9a0a941966fa85341fd9f652bd29"
         }
       ]
     },
     {
       "id": "bumble-basket",
-      "zh": "蜜蜂果篮",
+      "zh": "Bumble Basket",
       "en": "Bumble Basket",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -21049,8 +21097,8 @@
         },
         {
           "path": "web/bumble-basket/android-entry.html",
-          "bytes": 676672,
-          "sha256": "7a4e28f7eb5e5275255ea3cbe7a86374a8ab2f5be229b4549243583f3187cb68"
+          "bytes": 677128,
+          "sha256": "11e585162a31cdbb7bdfd2972e78aba4bcd5ac992836209e133ffae266eca9e1"
         },
         {
           "path": "web/bumble-basket/controller.css",
@@ -21069,8 +21117,8 @@
         },
         {
           "path": "web/bumble-basket/game-config.json",
-          "bytes": 389,
-          "sha256": "427be544fc1d3c24f749928a8a499b01906b4bf3f8177f8194cd3790d74f2f5f"
+          "bytes": 390,
+          "sha256": "84e3471e974fbf3d012bd95fc79db3ce859c159dbe159044c2577d3eb7875a97"
         },
         {
           "path": "web/bumble-basket/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -21124,15 +21172,16 @@
         },
         {
           "path": "web/bumble-basket/tv.html",
-          "bytes": 676821,
-          "sha256": "4213ab89894f15df8b5dfd0dc76d63b946d20a4e169bcca9ae63fff51d68a37b"
+          "bytes": 677277,
+          "sha256": "9b83a7ebf19d679c7617025116206467944c7facec4b8d9fc417410d033b2a81"
         }
       ]
     },
     {
       "id": "starsling",
-      "zh": "星际弹弓",
+      "zh": "STARSLING",
       "en": "STARSLING",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -21143,8 +21192,8 @@
         },
         {
           "path": "web/starsling/android-entry.html",
-          "bytes": 597576,
-          "sha256": "a37b0a92ef96543474ddacec985f6f19ba185fbbd5e3b26de451c91f7eac8f56"
+          "bytes": 598028,
+          "sha256": "1b26774ee2962b16e9173ccd5f28b73680fdeadead195891222df9d379d451d2"
         },
         {
           "path": "web/starsling/controller.css",
@@ -21163,8 +21212,8 @@
         },
         {
           "path": "web/starsling/game-config.json",
-          "bytes": 417,
-          "sha256": "c2c0d6df4e5c78902bb3206ac6eea94bf979def4944fe85b4ef3e02500d1985d"
+          "bytes": 414,
+          "sha256": "4eab0c13dd5b874e66516b04406fdc463b76f768acf176332ec86a0cb0db1580"
         },
         {
           "path": "web/starsling/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -21218,15 +21267,16 @@
         },
         {
           "path": "web/starsling/tv.html",
-          "bytes": 597725,
-          "sha256": "2712cfdded5803ea655f0120e3878cb2ee7fe4f04df0b67ede36fb6e312cfad2"
+          "bytes": 598177,
+          "sha256": "6a5d4239b9a74841f5649fad7267115e08b7b0de556567dc79252d8b70561df7"
         }
       ]
     },
     {
       "id": "solder-and-rain",
-      "zh": "雨夜维修铺",
+      "zh": "Solder & Rain",
       "en": "Solder & Rain",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -21237,8 +21287,8 @@
         },
         {
           "path": "web/solder-and-rain/android-entry.html",
-          "bytes": 955748,
-          "sha256": "9c39f32e6c2f4ee6e62f9c10d97a6dc8171f78e14326f986d40ebf4a66e8cdd8"
+          "bytes": 956201,
+          "sha256": "9ffadcabf70e71c7173408606631f4bba9b4946d38732e0ad1c41efbb720ceb3"
         },
         {
           "path": "web/solder-and-rain/controller.css",
@@ -21257,8 +21307,8 @@
         },
         {
           "path": "web/solder-and-rain/game-config.json",
-          "bytes": 422,
-          "sha256": "2fd421508316ed2aa4c7cc112a575b3fe3e07cd9911254a412d33bd05eb0aa0b"
+          "bytes": 420,
+          "sha256": "9d06ea988ebaf929d1fb6a7ee7b83fde4cf235d2d926fe0a21f277b4afa64afb"
         },
         {
           "path": "web/solder-and-rain/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -21312,15 +21362,16 @@
         },
         {
           "path": "web/solder-and-rain/tv.html",
-          "bytes": 955897,
-          "sha256": "e568e2cd5b7926ab5731af2975883fc184e73223f597c53555070dd6fa4ef8e9"
+          "bytes": 956350,
+          "sha256": "ebc5d06795fd7db719fd4aa83307205193cf7f55384dca36816b1523639f1615"
         }
       ]
     },
     {
       "id": "oathstones",
-      "zh": "誓约宝石",
+      "zh": "Oathstones",
       "en": "Oathstones",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -21331,8 +21382,8 @@
         },
         {
           "path": "web/oathstones/android-entry.html",
-          "bytes": 766155,
-          "sha256": "97409e064a8accd64c3bbf761345b194fd4cebb6aee16c140139f569ccfde43f"
+          "bytes": 766608,
+          "sha256": "8236a201ee3b23f3930ae6c16b9169e88efcec199caf382de30d25db51516ff8"
         },
         {
           "path": "web/oathstones/controller.css",
@@ -21351,8 +21402,8 @@
         },
         {
           "path": "web/oathstones/game-config.json",
-          "bytes": 398,
-          "sha256": "4d9e6991071417b063167ff470ff39e173a4c87bbbb42607eec05a7d499964c4"
+          "bytes": 396,
+          "sha256": "ba485e843e989b3e9b8eaf05cf87d83b23fec33142cebc96bb52fd7077cb015b"
         },
         {
           "path": "web/oathstones/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -21406,15 +21457,16 @@
         },
         {
           "path": "web/oathstones/tv.html",
-          "bytes": 766304,
-          "sha256": "cd13019691771665bfa69b4d953e2bee78864873462a38c783cb107c49359c1d"
+          "bytes": 766757,
+          "sha256": "64c9c1dba1281f27e3987d48ae53c35b41bac6392dbd1a661aca3c29ab1a71f5"
         }
       ]
     },
     {
       "id": "neon-arcana",
-      "zh": "霓虹秘仪",
+      "zh": "NEON ARCANA",
       "en": "NEON ARCANA",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -21425,8 +21477,8 @@
         },
         {
           "path": "web/neon-arcana/android-entry.html",
-          "bytes": 722242,
-          "sha256": "3405f509586ff19b479b11c0d2ab8fc7eaf051abdc6f0ae41d3bf943cbb0df25"
+          "bytes": 722694,
+          "sha256": "683a73995727d3e063e7bd87ca3e9f87500f98c9edfa0f3039036b63a0141926"
         },
         {
           "path": "web/neon-arcana/controller.css",
@@ -21445,8 +21497,8 @@
         },
         {
           "path": "web/neon-arcana/game-config.json",
-          "bytes": 424,
-          "sha256": "66a0d382c24b627f40a222e2e890a51dc60719026f2d113fd74ab5f6822f27f0"
+          "bytes": 423,
+          "sha256": "8192b90f0b50125af07a632d895d9b5255e259e653d390a27561a7f1fb661621"
         },
         {
           "path": "web/neon-arcana/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -21500,15 +21552,16 @@
         },
         {
           "path": "web/neon-arcana/tv.html",
-          "bytes": 722391,
-          "sha256": "47dd64e6e84ca23be895b5bdc6818b490e1be1daf08d8c7aa3a912d8c3c1d6ef"
+          "bytes": 722843,
+          "sha256": "2e5a8736f56b59fee7d4ff254ec94b3daa7e2dbaee4ef7500fee149ab979037e"
         }
       ]
     },
     {
       "id": "atlas-of-ink",
-      "zh": "墨绘地图集",
+      "zh": "Atlas of Ink",
       "en": "Atlas of Ink",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -21519,8 +21572,8 @@
         },
         {
           "path": "web/atlas-of-ink/android-entry.html",
-          "bytes": 471419,
-          "sha256": "a2296f3b858c9300327c232be167059e643130b3f4a7de6fc51c5d1e897e3d95"
+          "bytes": 471865,
+          "sha256": "b4db158c7c3b78c35b981777a3ea1fe2e17e1ede3923f5100782ce14cdaf8a4e"
         },
         {
           "path": "web/atlas-of-ink/controller.css",
@@ -21539,8 +21592,8 @@
         },
         {
           "path": "web/atlas-of-ink/game-config.json",
-          "bytes": 432,
-          "sha256": "e661bd3d9154b7dc0a5ca2ccbc5d85f8e556d8276dd6f1626bc3c0de34596003"
+          "bytes": 429,
+          "sha256": "574b3b52e73c272283747e2bc0a203e5472f9b8e5d05768f18dd50520e452c08"
         },
         {
           "path": "web/atlas-of-ink/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -21594,15 +21647,16 @@
         },
         {
           "path": "web/atlas-of-ink/tv.html",
-          "bytes": 471568,
-          "sha256": "138d09d9e043a87df779428aa03c0f8d5cae3584067897dbb4888cc770de6bfb"
+          "bytes": 472014,
+          "sha256": "ded294156128cfdb5e708440eee72175cc4caf283bda0f992817422218fb1a8f"
         }
       ]
     },
     {
       "id": "starbase-spooky",
-      "zh": "幽灵空间站",
+      "zh": "Starbase Spooky",
       "en": "Starbase Spooky",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -21613,8 +21667,8 @@
         },
         {
           "path": "web/starbase-spooky/android-entry.html",
-          "bytes": 201160,
-          "sha256": "ac2ec35089406aa08ad3691ebe3d5eb4ce7a8992fdcf12a70b348f0c153294fe"
+          "bytes": 201615,
+          "sha256": "bb0b53534ee8791dbbad740eae43989b79a280f76a364cfd54b5110ae9b6a364"
         },
         {
           "path": "web/starbase-spooky/art/bg/deck.webp",
@@ -22614,7 +22668,7 @@
         {
           "path": "web/starbase-spooky/game-config.json",
           "bytes": 553,
-          "sha256": "b9acbae20265bf129d763dc639bb8605f84f642f6df7f0cc28f58712c51645ad"
+          "sha256": "d0adbca90177aa3f96681768666c451f1f8df3eebee8d8e6e07aa4e9075c4ddb"
         },
         {
           "path": "web/starbase-spooky/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -22668,8 +22722,8 @@
         },
         {
           "path": "web/starbase-spooky/tv.html",
-          "bytes": 201309,
-          "sha256": "514ab11ab0778b9aca02859f9560b5de1e56f22cb8067bda2dbf3489ba35e2e2"
+          "bytes": 201764,
+          "sha256": "73e218a07997b4c9306bb4b5ba1a9f4ffe5980760a025f14f371f5542c5bf614"
         }
       ]
     },
@@ -22677,6 +22731,7 @@
       "id": "sugarplum-drop",
       "zh": "Sugarplum Drop",
       "en": "Sugarplum Drop",
+      "author": "Andrew Wooldridge",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -22687,8 +22742,8 @@
         },
         {
           "path": "web/sugarplum-drop/android-entry.html",
-          "bytes": 85148,
-          "sha256": "85327cc04ee588d1da22e8f47f5e09e8d93271b7cefcfbb9db485b42bc62e652"
+          "bytes": 85605,
+          "sha256": "cfb5fadbecceaa7134dde1e763c914bca637e63e61f839c562414e8637e48f69"
         },
         {
           "path": "web/sugarplum-drop/controller.css",
@@ -22707,8 +22762,8 @@
         },
         {
           "path": "web/sugarplum-drop/game-config.json",
-          "bytes": 442,
-          "sha256": "5b6cc6c65ad0ca494f1d60d7e1f7ec0d8f4eefc63640ef5d8288c1a58669607d"
+          "bytes": 444,
+          "sha256": "5b6de52ecfd794533324c5b66c8bee244e1082cc5d1390386534f4a8c0aa9541"
         },
         {
           "path": "web/sugarplum-drop/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -22757,15 +22812,16 @@
         },
         {
           "path": "web/sugarplum-drop/tv.html",
-          "bytes": 85297,
-          "sha256": "a7bf3ffd753c70337d789e53c20ee50c968cf3582956be167c398150ebc34b6f"
+          "bytes": 85754,
+          "sha256": "c116dec2de131b44ae4ee4a8285a855b431d96faf43ea8747a4df69da505d8ca"
         }
       ]
     },
     {
       "id": "bloom-hop",
-      "zh": "莲池跃蛙",
+      "zh": "Bloom Hop",
       "en": "Bloom Hop",
+      "author": "zeveck",
       "category": "puzzle",
       "kind": "project",
       "files": [
@@ -22776,8 +22832,8 @@
         },
         {
           "path": "web/bloom-hop/android-entry.html",
-          "bytes": 225189,
-          "sha256": "4af1db607eeebc13b23bdfceb8ff0abc39d7b4289ed9f1ce763514e72bb00940"
+          "bytes": 225638,
+          "sha256": "150400aa203f3519d7196c57d9699272de257a6167b678711afa0635031678b6"
         },
         {
           "path": "web/bloom-hop/audio-bank.js",
@@ -22881,8 +22937,8 @@
         },
         {
           "path": "web/bloom-hop/game-config.json",
-          "bytes": 378,
-          "sha256": "6f39d10baeba0ea4ebecf370b25d3e1ae429f3fd73ef4a79304028f7f7303cf3"
+          "bytes": 375,
+          "sha256": "b63eedaa21238e42ee675aa21663ede5401e9de5a4bfb05122716f63905ce7f8"
         },
         {
           "path": "web/bloom-hop/hint-worker.js",
@@ -23001,8 +23057,8 @@
         },
         {
           "path": "web/bloom-hop/tv.html",
-          "bytes": 225338,
-          "sha256": "9a2cd649982b7355cae725b83f0d82bd91647f95bd16309d3aafbfa7aa4cb30a"
+          "bytes": 225787,
+          "sha256": "a1f349a4dbeb363da03f571afcd13bf05d8095628cfa94ab3896e467362124c4"
         }
       ]
     }

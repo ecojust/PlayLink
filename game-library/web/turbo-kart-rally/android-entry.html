@@ -18,7 +18,10 @@
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -58,6 +61,9 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -128,8 +134,8 @@ globalThis.PureTVChinese.install({
     "Kart": "卡丁车",
     "RALLY": "拉力赛",
     "Rally": "拉力赛",
-    "Turbo Kart Rally": "涡轮卡丁车拉力赛",
-    "TURBO KART RALLY": "涡轮卡丁车拉力赛",
+    "Turbo Kart Rally": "Turbo Kart Rally",
+    "TURBO KART RALLY": "Turbo Kart Rally",
     "PRESS ENTER / CLICK TO START": "按回车或点击开始",
     "CHOOSE YOUR RACER": "选择车手",
     "Throttle": "油门",
@@ -262,7 +268,7 @@ globalThis.PureTVChinese.install({
     "RESULTS": "比赛成绩",
     "results": "比赛成绩",
     "RACE FAILED TO LOAD — SEE CONSOLE": "比赛加载失败，请查看控制台。",
-    "© Turbo Kart Rally · original procedural game": "© 涡轮卡丁车拉力赛 · 原创程序生成游戏",
+    "© Turbo Kart Rally · original procedural game": "© Turbo Kart Rally · 原创程序生成游戏",
     "Head": "视角",
     "Left": "左",
     "left": "左",

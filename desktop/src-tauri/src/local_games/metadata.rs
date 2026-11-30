@@ -18,6 +18,8 @@ pub(super) const LEGACY: &str = "请补充 game.json 和封面，然后重新添
 struct Manifest {
     title: Option<String>,
     name: Option<String>,
+    #[serde(default)]
+    author: serde_json::Value,
     cover: Option<String>,
 }
 
@@ -56,12 +58,8 @@ pub(super) fn title(value: Option<&str>) -> Result<&str, String> {
     Ok(title)
 }
 
-pub(super) fn metadata(
-    root: &Path,
-    explicit_title: Option<&str>,
-    explicit_cover: Option<&str>,
-) -> Result<(String, String), String> {
-    let manifest = match fs::symlink_metadata(root.join("game.json")) {
+fn manifest(root: &Path) -> Result<Option<Manifest>, String> {
+    match fs::symlink_metadata(root.join("game.json")) {
         Ok(_) => {
             let bytes = read_project_file(
                 root,
@@ -72,17 +70,32 @@ pub(super) fn metadata(
             if bytes.iter().copied().find(|b| !b.is_ascii_whitespace()) != Some(b'{') {
                 return Err(INVALID_MANIFEST.into());
             }
-            serde_json::from_slice::<Manifest>(&bytes).map_err(|_| INVALID_MANIFEST)?
+            serde_json::from_slice(&bytes)
+                .map(Some)
+                .map_err(|_| INVALID_MANIFEST.into())
         }
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            if explicit_title.is_none() || explicit_cover.is_none() {
-                return Err(
-                    "请在游戏文件夹中添加 game.json，填写游戏名称 title 和封面 cover。".into(),
-                );
-            }
-            Manifest::default()
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(_) => Err("无法读取游戏文件：game.json".into()),
+    }
+}
+
+pub(super) fn author(root: &Path) -> Option<String> {
+    let manifest = manifest(root).ok()??;
+    let author = manifest.author.as_str()?.trim();
+    (!author.is_empty()).then(|| author.to_owned())
+}
+
+pub(super) fn metadata(
+    root: &Path,
+    explicit_title: Option<&str>,
+    explicit_cover: Option<&str>,
+) -> Result<(String, String), String> {
+    let manifest = match manifest(root)? {
+        Some(manifest) => manifest,
+        None if explicit_title.is_some() && explicit_cover.is_some() => Manifest::default(),
+        None => {
+            return Err("请在游戏文件夹中添加 game.json，填写游戏名称 title 和封面 cover。".into())
         }
-        Err(_) => return Err("无法读取游戏文件：game.json".into()),
     };
     let name = title(
         explicit_title

@@ -223,7 +223,10 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -263,6 +266,9 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -377,7 +383,7 @@ PureTVChinese.install({
     "SCORE": "得分",
     "SELECT": "自我检查",
     "SPLIT": "发言",
-    "STARSLING": "星际弹弓",
+    "STARSLING": "STARSLING",
     "STARSLING game view": "STARSLING 游戏视图",
     "Save & Quit to Title": "保存并返回标题画面",
     "Saved game and stars deleted.": "已保存的游戏和星等已删除。",

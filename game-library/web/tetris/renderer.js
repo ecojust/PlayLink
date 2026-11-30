@@ -184,7 +184,7 @@
   };
   TetrisRenderer.prototype.title = function(game){
     this.background();this.frame(16,16,224,208);
-    this.center(this.chinese ? "俄罗斯方块" : "TETRIS",32,"#fcfcfc",3);
+    this.center("TETRIS",32,"#fcfcfc",3);
     this.center((game.mode||"A") + (this.chinese ? " 模式" : "-TYPE"),72,"#fcfcfc");
     this.text(game.selectedPlayers===2?" ":">",56,96,"#fcfcfc");this.text(this.chinese ? "单人游戏" : "1 PLAYER",80,96);
     this.text(game.selectedPlayers===2?">":" ",56,112,"#fcfcfc");this.text(this.chinese ? "双人游戏" : "2 PLAYERS",80,112);

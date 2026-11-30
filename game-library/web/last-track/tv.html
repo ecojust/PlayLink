@@ -25,7 +25,10 @@
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -65,6 +68,9 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -267,7 +273,7 @@ globalThis.PureTVChinese.install({
     "Electric Cyan": "电光青",
     "Engine Tune": "发动机调校",
     "Every track passed.": "每条赛道都经过",
-    "Everything legal in the Last Track league. Which is everything.": "末路狂飙联赛准许的一切装备，这里都有。换句话说，什么都可以买。",
+    "Everything legal in the Last Track league. Which is everything.": "LAST TRACK联赛准许的一切装备，这里都有。换句话说，什么都可以买。",
     "Ex-courier who never learned to lift. Spits lead at anyone in her mirrors and laughs about it.": "从未学会举起的前游侠,吐口水引着镜中任何人,笑起来.",
     "Ex-demolition derby queen with a steel plough welded to the nose. Does not brake. Does not apologise.": "钢犁焊在鼻子上,不要刹车,不要道歉",
     "FERRY 3": "三号码头渡轮",
@@ -357,7 +363,7 @@ globalThis.PureTVChinese.install({
     "LAPS": "圈数",
     "LAST": "末路",
     "LAST LIGHT": "最后一盏灯",
-    "LAST TRACK": "末路狂飙",
+    "LAST TRACK": "LAST TRACK",
     "LEFT": "左",
     "LEGEND": "传奇",
     "LIBERTY": "自由",
@@ -381,8 +387,8 @@ globalThis.PureTVChinese.install({
     "Las Vegas · STREET": "拉斯维加斯 · 街头",
     "Las Vegas — Neon, cash and a kilometre of flat-out tarmac. Missiles fly as fast as the cars.": "拉斯维加斯 —— 霓虹灯、钞票和一公里可以全速冲刺的柏油路。导弹与赛车竞速。",
     "Last": "末路",
-    "Last Track": "末路狂飙",
-    "Last Track could not start": "末路狂飙启动失败",
+    "Last Track": "LAST TRACK",
+    "Last Track could not start": "LAST TRACK启动失败",
     "Last light through red dust. The quay straight runs along the harbour, and the Lady watches from her island.": "落日余晖穿过红尘。沿码头直道掠过港湾，自由女神像在小岛上静静注视。",
     "Left door": "左门",
     "Left-handers through a dead steelworks. Hot light, long shadows, a hairpin that bites.": "穿过废弃钢厂的连续左弯。炽热的光照出长影，发夹弯暗藏凶险。",
@@ -662,7 +668,7 @@ globalThis.PureTVChinese.install({
     "Tarmac": "柏油",
     "Terminator Drone": "终结者无人机",
     "The Gravedigger": "掘墓者",
-    "The Last Track": "末路狂飙",
+    "The Last Track": "LAST TRACK",
     "The Razor": "剃刀",
     "The Surgeon": "外科医生",
     "The Warden": "典狱长",
@@ -765,7 +771,7 @@ globalThis.PureTVChinese.install({
     "kit": "基特",
     "lap": "圈数",
     "last": "末路",
-    "last track": "末路狂飙",
+    "last track": "LAST TRACK",
     "livery": "涂装",
     "loading": "载入中",
     "low": "低",
