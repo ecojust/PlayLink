@@ -35,6 +35,7 @@ function reset() {
 
 function setMode(next) {
   mode = next;
+  window.PureTVGameRoom?.setPlaying(next === 'race');
   menu.hidden = next === 'race';
   if (next === 'race') return;
   document.querySelector('#heading').textContent = next === 'pause' ? '比赛暂停' : next === 'finish' ? '比赛结束' : '公路乱斗';
@@ -70,7 +71,8 @@ button.addEventListener('click', start);
 function readInput() {
   let remote;
   try {
-    remote = JSON.parse(window.PureGameHost?.snapshot() || '{}').players?.find(seat => seat.connected && seat.inputActive !== false);
+    remote = window.PureTVGameRoom ? window.PureTVGameRoom.read()
+      : JSON.parse(window.PureGameHost?.snapshot() || '{}').players?.find(seat => seat.connected && seat.inputActive !== false);
   } catch {
     // Standard gamepad and keyboard inputs are sampled even while the host starts.
   }

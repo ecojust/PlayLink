@@ -21,7 +21,7 @@ index cc1fd81..5e57f41 100644
 - desert:{id:'desert',name:'沙漠旧城',subtitle:'DUST QUARTER',description:'旧城巷战 · 双侧绕行 · 持续对战',preview:'assets/ui/desert-preview.jpg',mode:'demolition',size:DESERT_SIZE,boxes:DESERT_BOXES,blueSpawns:DESERT_BLUE,redSpawns:DESERT_RED},
 + desert:{id:'desert',name:'沙漠旧城',subtitle:'DUST QUARTER',description:'旧城巷战 · 双侧绕行 · 持续对战',preview:'thumb.png',mode:'demolition',size:DESERT_SIZE,boxes:DESERT_BOXES,blueSpawns:DESERT_BLUE,redSpawns:DESERT_RED},
 diff --git a/src/main.ts b/src/main.ts
-index f4529f6..2838660 100644
+index f4529f6..578bf4e 100644
 --- a/src/main.ts
 +++ b/src/main.ts
 @@ -9 +8,0 @@ import {mobileSettings} from './game/mobileSettings';
@@ -89,7 +89,9 @@ index f4529f6..2838660 100644
 +  else if(simulation.state.paused)resume();
 +  else if(pad.pause){simulation.setPaused(true);releasePointer();audio.stop();input.clear();ui.update(simulation.state);}
 + }
-@@ -450 +452,13 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
+@@ -448,0 +451 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
++ controller.setPlaying(started && !simulation.state.paused && simulation.state.phase !== 'menu' && simulation.state.phase !== 'matchEnd');
+@@ -450 +453,13 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
 - const intent=input.consume(delta);const gyroDelta=gyro?.consume(input.precisionActive)??{x:0,y:0};intent.gyroDX=gyroDelta.x;intent.gyroDY=gyroDelta.y;
 + const intent=input.consume(delta);
 + if(controlsActive){
@@ -104,13 +106,13 @@ index f4529f6..2838660 100644
 +  intent.interact||=pad.interact;
 + }
 + const gyroDelta=gyro?.consume(input.precisionActive)??{x:0,y:0};intent.gyroDX=gyroDelta.x;intent.gyroDY=gyroDelta.y;
-@@ -476 +490 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
+@@ -476 +491 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
 -    registerCharacterHit(actors[e.targetId],hit.side,!!e.headshot,hit.front,e.weapon==='sniper'?1.4:1);
 +
-@@ -492 +506 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
+@@ -492 +507 @@ function animate(now:number){requestAnimationFrame(animate);if(debug&&debugFrame
 - for(let i=0;i<actors.length;i++){updateCharacter(actors[i],s.actors[i],s.time,visualDelta);if(!menu)solveCharacterFootIK(actors[i],firstPerson,visualDelta);actors[i].visible=s.actors[i].active!==false&&(menu||s.actors[i]!==view);}
 + for(let i=0;i<actors.length;i++){updateSoldier(actors[i],s.actors[i],s.time);actors[i].visible=s.actors[i].active!==false&&(menu||s.actors[i]!==view);}
-@@ -599,2 +613 @@ requestAnimationFrame(animate);
+@@ -599,2 +614 @@ requestAnimationFrame(animate);
 -async function offline(){if(!import.meta.env.PROD||debug){ui.setOffline('开发验证 · 离线缓存使用正式入口');return;}if(!('serviceWorker' in navigator)||!isSecureContext){ui.setOffline('局域网试玩 · 离线安装需 HTTPS');return;}
 - try{ui.setOffline('正在缓存离线资源…');const reg=await navigator.serviceWorker.register(new URL('./sw.js',location.href),{updateViaCache:'none'});void reg.update().catch(()=>{});await navigator.serviceWorker.ready;const check=()=>{const worker=navigator.serviceWorker.controller||reg.active;if(!worker)return;const channel=new MessageChannel();channel.port1.onmessage=e=>{if(e.data.ready)ui.setOffline('核心资源离线就绪 · 可添加到主屏幕');};worker.postMessage('CACHE_STATUS',[channel.port2]);};check();navigator.serviceWorker.addEventListener('controllerchange',check);reg.addEventListener('updatefound',()=>{const installing=reg.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&reg.active)ui.setOffline('新版本已缓存 · 重新打开游戏即可更新');});});}catch{ui.setOffline('缓存未完成 · 当前仍可在线试玩');}}
 +async function offline(){ui.setOffline('本地战场 · 可离线游玩');}
@@ -182,13 +184,16 @@ index c1b6b98..1cc2a48 100644
 +  const wood = new THREE.MeshStandardMaterial({ color: '#dcc69e', roughness: .94, vertexColors: true }); wood.name = 'CC0 weathered freight timber';
 diff --git a/src/ui/puretvPad.ts b/src/ui/puretvPad.ts
 new file mode 100644
-index 0000000..acf5712
+index 0000000..aea63dc
 --- /dev/null
 +++ b/src/ui/puretvPad.ts
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,65 @@
 +type Digital = Record<string, boolean | undefined>;
-+type Seat = {id: number; connected: boolean; inputActive?: boolean; cancelSeq?: number; buttons: Digital};
-+type HostWindow = Window & {PureGameHost?: {snapshot(): string}};
++type Seat = {id: number; connected: boolean; inputActive?: boolean; cancelSeq?: number | string; buttons: Digital};
++type HostWindow = Window & {
++  PureGameHost?: {snapshot(): string};
++  PureTVGameRoom?: {read(): Seat | null; setPlaying(playing: boolean): void};
++};
 +
 +export class PureTVPad {
 +  private identity = '';
@@ -199,11 +204,20 @@ index 0000000..acf5712
 +    window.addEventListener('blur', () => { this.identity = ''; });
 +  }
 +
++  setPlaying(playing: boolean) {
++    (window as HostWindow).PureTVGameRoom?.setPlaying(playing);
++  }
++
 +  read() {
 +    let seat: Seat | undefined;
 +    try {
-+      const snapshot = JSON.parse((window as HostWindow).PureGameHost?.snapshot() ?? '{}');
-+      seat = snapshot.players?.find((player: Seat) => player.connected && player.inputActive !== false);
++      const host = window as HostWindow;
++      const room = host.PureTVGameRoom;
++      if (room) seat = room.read() ?? undefined;
++      else {
++        const snapshot = JSON.parse(host.PureGameHost?.snapshot() ?? '{}');
++        seat = snapshot.players?.find((player: Seat) => player.connected && player.inputActive !== false);
++      }
 +    } catch {
 +      // Ordinary web input remains available while the native host starts.
 +    }

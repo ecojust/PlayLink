@@ -5497,8 +5497,8 @@
       "files": [
         {
           "path": "web/desert-bike-rally/android-entry.html",
-          "bytes": 800,
-          "sha256": "b5b5ece5dc01ec88b6f6e2823687c5f60c6b6501af39e60127d59df48b9becf5"
+          "bytes": 851,
+          "sha256": "60e5c4cc0446a2d29af8b76eaa3bcda38b5324cf4bf418e1ae37c6540ae77a61"
         },
         {
           "path": "web/desert-bike-rally/game-config.json",
@@ -5512,8 +5512,23 @@
         },
         {
           "path": "web/desert-bike-rally/game.js",
-          "bytes": 10439,
-          "sha256": "03992e4cf28c6a3670539b463e3d1d21c6c498c0a9434e1b099a1981164e2f64"
+          "bytes": 10554,
+          "sha256": "50e09cf4ed883be5fd25d135329e37a7b0c7f6c13634a1f6c333bba16ac03ac3"
+        },
+        {
+          "path": "web/desert-bike-rally/host/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/desert-bike-rally/host/input.js",
+          "bytes": 12348,
+          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
+        },
+        {
+          "path": "web/desert-bike-rally/host/room.js",
+          "bytes": 676,
+          "sha256": "e9dff179fd6ebf8f17b1313460f450c68993705282557b91eba2ccbecd100f52"
         },
         {
           "path": "web/desert-bike-rally/thumb.png",
@@ -6876,8 +6891,8 @@
       "files": [
         {
           "path": "web/stadium-football/android-entry.html",
-          "bytes": 913,
-          "sha256": "b0313cf35a704f9dada3a2aec21820585194778f1d429b91fa305196f21aa264"
+          "bytes": 964,
+          "sha256": "066cc30d7ec2f8d1c42d6940288724f7b7e7b97ca112c80bc12946cf3940488d"
         },
         {
           "path": "web/stadium-football/game-config.json",
@@ -6891,8 +6906,23 @@
         },
         {
           "path": "web/stadium-football/game.js",
-          "bytes": 10827,
-          "sha256": "3f7c5d4b49c0e7256d317fc935a073493d96f1098b08472e16c1d4a8ce518716"
+          "bytes": 10911,
+          "sha256": "ff0a0e26d522d0483f9650cfe781ee6ed257159f84bf10379eb4a658798ae022"
+        },
+        {
+          "path": "web/stadium-football/host/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/stadium-football/host/input.js",
+          "bytes": 12348,
+          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
+        },
+        {
+          "path": "web/stadium-football/host/room.js",
+          "bytes": 676,
+          "sha256": "e9dff179fd6ebf8f17b1313460f450c68993705282557b91eba2ccbecd100f52"
         },
         {
           "path": "web/stadium-football/thumb.png",
@@ -12930,8 +12960,8 @@
         },
         {
           "path": "web/sandline/android-entry.html",
-          "bytes": 3148,
-          "sha256": "a71466da0f8bec12907fa02fe96cf046882a968da2519be1be6b1a3cdf39e6b0"
+          "bytes": 3198,
+          "sha256": "2bcc7a69d9de483194a3f0c4302911b6efc2b0fe9a6fd511b20bd4d569c14cfb"
         },
         {
           "path": "web/sandline/assets/hitRegionQA-QtGcZAeW.js",
@@ -12944,9 +12974,9 @@
           "sha256": "352e20058e31521f1fb7acfcb3acf6529c0c96b201289c7466b6e8d46700c486"
         },
         {
-          "path": "web/sandline/assets/index-as8wUy00.js",
+          "path": "web/sandline/assets/index-DFXlrnDt.js",
           "bytes": 6120,
-          "sha256": "45fa7fc6f50110dd0724dbd35aa9bf1e1079a083aad8e03d82403cba557cc904"
+          "sha256": "aab5006dadd6a275bd895e0633bc27164f83eafe936c9f32950baec6f38daa34"
         },
         {
           "path": "web/sandline/assets/loadouts-DUfRvbwj.js",
@@ -12959,9 +12989,9 @@
           "sha256": "6f66f0f74809a6f52a61cd1c6213fbd6ec27daec784f2ed9fcefd79fef4776fd"
         },
         {
-          "path": "web/sandline/assets/main-C_mryinC.js",
-          "bytes": 2493582,
-          "sha256": "8fd21f2b66796176cd4ec3d36b3ea390f64b3be9b4d35e2d86b680e0925d3efb"
+          "path": "web/sandline/assets/main-CZpNx84N.js",
+          "bytes": 2493772,
+          "sha256": "13e9407da1d99562e3abe415445b38ca9ce59c75aaa9b05db453aab8f1c6b9be"
         },
         {
           "path": "web/sandline/assets/offlineModeQA-B8VWQtg1.js",
@@ -12989,6 +13019,21 @@
           "sha256": "8989548a2bbcfe8a9c2ce101f1ab30e63f5d4cdc7ce09ccd55941f680ff8e6e4"
         },
         {
+          "path": "web/sandline/host/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/sandline/host/input.js",
+          "bytes": 12348,
+          "sha256": "1d2605a37c0fbe8e2611850ea196b4e1cba9739bc0b4b08024a76769e2c540fa"
+        },
+        {
+          "path": "web/sandline/host/room.js",
+          "bytes": 676,
+          "sha256": "e9dff179fd6ebf8f17b1313460f450c68993705282557b91eba2ccbecd100f52"
+        },
+        {
           "path": "web/sandline/icon.svg",
           "bytes": 381,
           "sha256": "dcabfa96c3b80a47eabf5a92d6a9a7f3dd296abc0635f5f2487279b43b100385"
@@ -13001,7 +13046,7 @@
         {
           "path": "web/sandline/tv.html",
           "bytes": 3297,
-          "sha256": "d431b89d92b70fae974c72a059740f755e1c624e89e01784387b5cfa2c1a0269"
+          "sha256": "26fbd30d078b3caa02552ded5e11e6c17ffe6d19cdeaa7d0058ebf0d3b9a133f"
         }
       ]
     },

@@ -39,6 +39,7 @@ function newMatch() {
 
 function setMode(next) {
   mode = next;
+  window.PureTVGameRoom?.setPlaying(next === 'play');
   menu.hidden = next === 'play';
   if (next === 'play') return;
   title.textContent = next === 'pause' ? '比赛暂停' : '球场对决';
@@ -82,8 +83,8 @@ button.addEventListener('click', confirm);
 function readInput() {
   let host;
   try {
-    const snapshot = JSON.parse(window.PureGameHost?.snapshot() || '{}');
-    host = snapshot.players?.find(player => player.connected && player.inputActive !== false);
+    host = window.PureTVGameRoom ? window.PureTVGameRoom.read()
+      : JSON.parse(window.PureGameHost?.snapshot() || '{}').players?.find(player => player.connected && player.inputActive !== false);
   } catch {
     // The browser and keyboard remain available while the native host initializes.
   }
