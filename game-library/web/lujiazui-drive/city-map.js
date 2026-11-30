@@ -48,43 +48,72 @@ for (const [id, start, end] of routeSections) {
   for (let i = start; i !== end; i += step) vertices.push({ ...road.points[i], road });
 }
 
-// Trim each corner on both incident streets. Entry and exit tangents match
-// the centreline exactly. Width-limited trims keep the apex on the asphalt.
-const corners = vertices.map((p, i) => {
+// OSM ways are split at crossings and changes of lane count. Discard redundant
+// points along a single approach before fitting the turn inside the junction.
+let removed;
+do {
+  removed = false;
+  for (let i = vertices.length - 1; i >= 0; i--) {
+    const a = vertices[(i + vertices.length - 1) % vertices.length];
+    const b = vertices[i], c = vertices[(i + 1) % vertices.length];
+    if (a.road.name !== b.road.name) continue;
+    const ux = b.x-a.x, uz = b.z-a.z, vx = c.x-b.x, vz = c.z-b.z;
+    const chord = dist(a, c);
+    if (ux*vx + uz*vz > 0 && Math.abs(ux*vz - uz*vx) < .28*chord &&
+        Math.abs(Math.atan2(ux*vz-uz*vx, ux*vx+uz*vz)) < .09) {
+      vertices.splice(i, 1);
+      removed = true;
+    }
+  }
+} while (removed);
+
+const plans = vertices.map((p, i) => {
   const prev = vertices[(i + vertices.length - 1) % vertices.length];
   const next = vertices[(i + 1) % vertices.length];
   const incoming = dist(prev, p), outgoing = dist(p, next);
-  const trim = Math.min(14, Math.min(prev.road.width, p.road.width) * 1.05,
-                        incoming * .44, outgoing * .44);
-  return { entry: mix(p, prev, trim / incoming), apex: p, exit: mix(p, next, trim / outgoing) };
+  const ix = (p.x-prev.x)/incoming, iz = (p.z-prev.z)/incoming;
+  const ox = (next.x-p.x)/outgoing, oz = (next.z-p.z)/outgoing;
+  const angle = Math.atan2(ix*oz-iz*ox, ix*ox+iz*oz);
+  if (Math.abs(angle) < .0001) return { p, incoming, outgoing, trim: 0, angle: 0 };
+  const halfAngle = Math.abs(angle) / 2;
+  const halfWidth = Math.min(prev.road.width, p.road.width) / 2;
+  // Reserve the right lane and a metre of body half-width through the turn.
+  const insideLimit = (halfWidth - .18 - 3.05*Math.cos(halfAngle)) / (1-Math.cos(halfAngle));
+  const radius = Math.min(23, insideLimit);
+  return { p, prev, next, incoming, outgoing, angle, ix, iz, radius,
+           trim: radius*Math.tan(halfAngle) };
 });
 
-function quadratic(a, b, c, t) {
-  const u = 1 - t;
-  return { x: u*u*a.x + 2*u*t*b.x + t*t*c.x, z: u*u*a.z + 2*u*t*b.z + t*t*c.z };
-}
+const corners = plans.map((plan, i) => {
+  const { p, prev, next, incoming, outgoing, angle, ix, iz } = plan;
+  if (!angle) return { entry: p, exit: p, road: p.road, angle: 0 };
+  // A shallow bend needs little of the shared approach. Split the available
+  // tangent length in proportion to each turn's requested turning radius.
+  const before = plans[(i + plans.length - 1) % plans.length];
+  const after = plans[(i + 1) % plans.length];
+  const scale = Math.min(1, .98*incoming/(before.trim+plan.trim),
+                         .98*outgoing/(plan.trim+after.trim));
+  const trim = scale*plan.trim, radius = scale*plan.radius;
+  const entry = mix(p, prev, trim / incoming), exit = mix(p, next, trim / outgoing);
+  const sign = Math.sign(angle);
+  return { entry, exit, angle, radius, ix, iz, road: p.road,
+           cx: entry.x - sign*iz*radius, cz: entry.z + sign*ix*radius };
+});
 
 const sections = [];
 let length = 0;
-function addSection(a, b, control, road) {
-  const steps = control ? 16 : 1;
-  const arc = [0];
-  let previous = a;
-  for (let i = 1; i <= steps; i++) {
-    const p = control ? quadratic(a, control, b, i / steps) : b;
-    arc.push(arc[i - 1] + dist(previous, p));
-    previous = p;
-  }
-  const len = arc[steps];
-  if (len < .001) return;
-  sections.push({ a, b, control, road, arc, start: length, end: length + len });
-  length += len;
-}
-
 for (let i = 0; i < corners.length; i++) {
   const c = corners[i], next = corners[(i + 1) % corners.length];
-  addSection(c.entry, c.exit, c.apex, c.apex.road);
-  addSection(c.exit, next.entry, null, c.apex.road);
+  if (c.angle) {
+    const arc = Math.abs(c.angle)*c.radius;
+    sections.push({ start: length, end: length+arc, corner: c, road: c.road });
+    length += arc;
+  }
+  const line = dist(c.exit, next.entry);
+  if (line > .00001) {
+    sections.push({ start: length, end: length+line, a: c.exit, b: next.entry, road: c.road });
+    length += line;
+  }
 }
 export const routeLength = length;
 export const spawnDistance = 1585; // On Century Avenue, facing the Oriental Pearl tower.
@@ -97,17 +126,22 @@ export function sampleRoute(distance) {
     if (sections[mid].end <= s) lo = mid + 1;
     else hi = mid;
   }
-  const { a, b, control, arc, start, road } = sections[lo];
-  const local = s - start;
-  let i = 1;
-  while (i < arc.length - 1 && arc[i] < local) i++;
-  const t = (i - 1 + (local - arc[i - 1]) / (arc[i] - arc[i - 1])) / (arc.length - 1);
-  const p = control ? quadratic(a, control, b, t) : mix(a, b, t);
-  const dx = control ? (1-t)*(control.x-a.x) + t*(b.x-control.x) : b.x-a.x;
-  const dz = control ? (1-t)*(control.z-a.z) + t*(b.z-control.z) : b.z-a.z;
-  const scale = Math.hypot(dx, dz);
-  return { ...p, dx: dx / scale, dz: dz / scale, heading: Math.atan2(dx, dz),
-           roadName: road.name, roadId: road.id };
+  const part = sections[lo], t = (s - part.start)/(part.end-part.start);
+  let x, z, dx, dz;
+  if (part.corner) {
+    const c = part.corner, a = c.angle*t, cos = Math.cos(a), sin = Math.sin(a);
+    dx = c.ix*cos - c.iz*sin;
+    dz = c.ix*sin + c.iz*cos;
+    const direction = Math.sign(c.angle);
+    x = c.cx + direction*dz*c.radius;
+    z = c.cz - direction*dx*c.radius;
+  } else {
+    x = part.a.x + t*(part.b.x - part.a.x);
+    z = part.a.z + t*(part.b.z - part.a.z);
+    dx = (part.b.x-part.a.x)/(part.end-part.start);
+    dz = (part.b.z-part.a.z)/(part.end-part.start);
+  }
+  return { x, z, dx, dz, heading: Math.atan2(dx, dz), roadName: part.road.name, roadId: part.road.id };
 }
 
 const count = Math.ceil(routeLength / 3);
