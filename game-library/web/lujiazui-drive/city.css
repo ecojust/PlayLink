@@ -35,3 +35,9 @@
   .city-route { display: none; }
 }
 .city-load-error { padding: 2rem; color: #f1f6f4; font: 16px/1.5 system-ui, sans-serif; }
+
+/* The standalone loader shares its city photograph with the offline library. */
+.hd-loading {
+  background: linear-gradient(180deg, #09141d99, #101c2540 56%, #081118d9),
+              url('./thumb.png') center / cover no-repeat, #11212d;
+}
