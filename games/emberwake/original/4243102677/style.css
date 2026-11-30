@@ -1,0 +1,4544 @@
+/* EMBERWAKE 长夜薪火: the page shell and the DOM HUD built by src/ui.
+ *
+ * Scale: the root font size maps the viewport onto an 80 × 45 rem canvas (16 px per rem at
+ * 1280×720, 24 at 1920×1080, 32 at 2560×1440), so every size below is in rem and the whole HUD
+ * scales with the window. Regions anchor to the viewport edges.
+ *
+ * Materials: parchment sheets (.ew-panel, .ew-sheet, .ew-banner__card, .ew-goals) paint their
+ * paper on ::before, torn by the SVG filter #ew-torn, and a hand-inked border on ::after, wobbled
+ * by #ew-rough (both from src/ui/filters.js). The filtered layers are static, so the browser
+ * rasterizes them once. The quick bar, rail and resource plaque are dark wood.
+ *
+ * Hazards the scripts rely on:
+ * - Elements that src/ui animates with element.animate() get no CSS `transform` of their own
+ *   (.ew-res__n, .ew-slot__count, .ew-wave__count, .ew-toast, .ew-badge, .ew-boss__bar); CSS
+ *   motion on them uses the separate `translate` / `scale` properties.
+ * - Fill bars get their transform inline (scaleX / scaleY); only the origin is set here.
+ * - The clock's hand and segment groups are rotated by SVG attributes; no CSS transform there.
+ * - .ew-tip is positioned by an inline transform and measured while shown, and .ew-defs holds
+ *   the filters: neither may ever be display:none.
+ */
+
+:root {
+  --paper: #e8d9b5;
+  --paper-2: #dcc89c;
+  --paper-3: #cbb384;
+  --ink: #1a1410;
+  --ink-2: #3b2e22;
+  --ink-3: #6b5a45;
+  --ink-line: rgba(26, 20, 16, 0.28);
+  --wood: #2b1d14;
+  --wood-2: #3d2a1c;
+  --wood-hi: #5a3f28;
+  --wood-edge: #120b07;
+  --night-glass: rgba(20, 13, 8, 0.84);
+  --ember: #ff9a3c;
+  --ember-hi: #ffcf7a;
+  --ember-lo: #c2571b;
+  --blood: #b3261e;
+  --blood-hi: #e2483c;
+  --moon: #6f86c9;
+  --shard: #8f5bff;
+  --gold: #d4a93c;
+  --ok: #4f7a2e;
+  --ok-hi: #9bd46f;
+
+  --kai: "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
+  --num: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Kaiti SC", "STKaiti", "KaiTi", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  /* Paper: soft stains, fine grain and laid fibres, tiled seamlessly. */
+  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' width='256' height='256'%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.016' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 1 -.46'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 1 -.44'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .26' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .12 0 0 0 1.5 -.78'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23b)'/%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E");
+  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 128' width='512' height='128'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .2' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .025 0 0 0 0 .015 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Cfilter id='h' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01 .5' numOctaves='2' seed='13' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .22 0 0 0 1.4 -.8'/%3E%3C/filter%3E%3Crect width='512' height='128' filter='url(%23w)'/%3E%3Crect width='512' height='128' filter='url(%23h)'/%3E%3C/svg%3E");
+
+  --wood-bg:
+    var(--wood-grain) 0 0 / 24rem 6rem,
+    linear-gradient(180deg, #4b3322 0%, #33231a 45%, #24170f 100%);
+  --wood-shadow:
+    inset 0 0.1rem 0 rgba(255, 220, 170, 0.14),
+    inset 0 -0.25rem 0.45rem rgba(0, 0, 0, 0.4),
+    0 0 0 0.08rem rgba(232, 217, 181, 0.12),
+    0 0.3rem 0.8rem rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Page shell ---------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: clamp(12px, min(1.25vw, 2.2222vh), 32px);
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #07080b;
+}
+
+body {
+  font-family: var(--kai);
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---- UI root ------------------------------------------------------------------------------- */
+
+.ew-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none; /* the world gets the pointer except over interactive parts */
+  font-family: var(--kai);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-wrap: pretty; /* inherited: no wrapped line of prose ends on one lone character */
+  color: var(--paper);
+  user-select: none;
+  -webkit-user-select: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 46, 34, 0.5) transparent;
+}
+
+:where(.ew-ui) :is(h1, h2, h3, p, ul, dl, dd, figure) {
+  margin: 0;
+}
+
+:where(.ew-ui) ul {
+  padding: 0;
+  list-style: none;
+}
+
+:where(.ew-ui) :is(h1, h2, h3, b) {
+  font-weight: normal;
+}
+
+:where(.ew-ui) button {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.ew-ui) button:focus-visible {
+  outline: 0.14rem solid var(--ember);
+  outline-offset: 0.12rem;
+}
+
+:where(.ew-ui) img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.ew-ui ::-webkit-scrollbar {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+.ew-ui ::-webkit-scrollbar-thumb {
+  background: rgba(59, 46, 34, 0.45);
+  border-radius: 0.3rem;
+}
+
+.ew-ui ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ew-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.ew-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Interactive parts take the pointer back; their descendants inherit it. */
+.ew-panel,
+.ew-screen,
+.ew-resources,
+.ew-clock,
+.ew-badge,
+.ew-minimap,
+.ew-quickbar,
+.ew-rail {
+  pointer-events: auto;
+}
+
+/* ---- Glyphs -------------------------------------------------------------------------------- */
+
+.ew-glyph {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  overflow: visible;
+}
+
+/* The second tone: filled .g2 shapes fill with it, stroked ones (fill="none") stroke with it. */
+.ew-glyph .g2:not([fill="none"]) {
+  fill: var(--g2, currentColor);
+}
+
+.ew-glyph .g2[fill="none"] {
+  stroke: var(--g2, currentColor);
+}
+
+/* ---- Materials: parchment ------------------------------------------------------------------ */
+
+.ew-panel,
+.ew-sheet,
+.ew-banner__card,
+.ew-goals {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+}
+
+.ew-panel::before,
+.ew-sheet::before,
+.ew-banner__card::before,
+.ew-goals::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--paper-noise) 0 0 / 16rem 16rem,
+    radial-gradient(ellipse 70% 60% at 45% 40%, rgba(255, 249, 228, 0.42), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(122, 86, 40, 0.34) 100%),
+    var(--sheet, var(--paper));
+  border-radius: 0.3rem;
+  filter: url(#ew-torn) drop-shadow(0 0.3rem 0.55rem rgba(0, 0, 0, 0.5));
+  will-change: transform;
+}
+
+.ew-panel::after,
+.ew-sheet::after,
+.ew-banner__card::after,
+.ew-goals::after {
+  content: "";
+  position: absolute;
+  inset: 0.42rem;
+  z-index: -1;
+  border: 0.12rem solid rgba(26, 20, 16, 0.72);
+  border-radius: 0.25rem 0.4rem 0.3rem 0.45rem;
+  outline: 0.06rem solid rgba(26, 20, 16, 0.3);
+  outline-offset: -0.34rem;
+  filter: url(#ew-rough);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---- Atoms: keys, buttons, chips, meters, sliders, switches -------------------------------- */
+
+.ew-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  padding: 0 0.35em;
+  font: 600 0.7rem/1 var(--sans);
+  color: var(--ink);
+  white-space: nowrap;
+  vertical-align: 0.08em;
+  background: linear-gradient(180deg, #f6ecd2, #d8c498);
+  border: 0.07rem solid rgba(26, 20, 16, 0.75);
+  border-bottom-width: 0.16rem;
+  border-radius: 0.28rem;
+}
+
+.ew-key--mouse {
+  font-family: var(--kai);
+  font-weight: normal;
+  font-size: 0.72rem;
+}
+
+.ew-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.95rem 0.46rem;
+  font: 1rem/1.1 var(--kai);
+  color: var(--ink);
+  white-space: nowrap;
+  background: linear-gradient(180deg, #f2e6c8, #d6c096);
+  border: 0.12rem solid var(--ink-2);
+  border-radius: 0.5rem 0.35rem 0.55rem 0.3rem;
+  box-shadow: 0 0.16rem 0 var(--ink-2), 0 0.3rem 0.5rem rgba(0, 0, 0, 0.22);
+  --g2: var(--ember-lo);
+  transition: translate 0.08s, box-shadow 0.08s, filter 0.15s;
+}
+
+.ew-btn:hover {
+  filter: brightness(1.07) saturate(1.05);
+}
+
+.ew-btn:active {
+  translate: 0 0.12rem;
+  box-shadow: 0 0.04rem 0 var(--ink-2), 0 0.15rem 0.3rem rgba(0, 0, 0, 0.2);
+}
+
+.ew-btn__glyph {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.ew-btn .ew-key {
+  margin-left: 0.2rem;
+  font-size: 0.62rem;
+}
+
+.ew-btn--primary {
+  color: #fff4de;
+  text-shadow: 0 0.06rem 0 rgba(60, 18, 4, 0.6);
+  background: linear-gradient(180deg, #d4692c 0%, #a8431a 60%, #8a3212 100%);
+  border-color: #3e1608;
+  box-shadow: 0 0.16rem 0 #3e1608, 0 0.3rem 0.6rem rgba(120, 40, 8, 0.35), inset 0 0.08rem 0 rgba(255, 210, 150, 0.45);
+  --g2: #ffe08a;
+}
+
+.ew-btn--primary:active {
+  box-shadow: 0 0.04rem 0 #3e1608, inset 0 0.08rem 0 rgba(255, 210, 150, 0.45);
+}
+
+.ew-btn--danger {
+  color: #8a1d14;
+  border-color: #7a1a12;
+  box-shadow: 0 0.16rem 0 #7a1a12, 0 0.3rem 0.5rem rgba(0, 0, 0, 0.2);
+  --g2: #8a1d14;
+}
+
+.ew-btn--danger.is-armed {
+  color: #fff1e8;
+  text-shadow: 0 0.06rem 0 rgba(0, 0, 0, 0.4);
+  background: linear-gradient(180deg, #d1402f, #8f1c14);
+  animation: ew-armed 0.7s ease-in-out infinite alternate;
+}
+
+.ew-btn--big {
+  gap: 0.55rem;
+  padding: 0.62rem 1.6rem 0.66rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+}
+
+.ew-btn.is-off {
+  filter: saturate(0.25) opacity(0.62);
+}
+
+.ew-btn.is-off:hover {
+  filter: saturate(0.35) opacity(0.75);
+}
+
+/* Disabled outright, where .is-off still lets the game answer with its reason. */
+.ew-btn:disabled {
+  filter: saturate(0.2) opacity(0.5);
+  cursor: default;
+  translate: none;
+}
+
+.ew-cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.ew-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.08rem 0.42rem 0.08rem 0.12rem;
+  font: 700 0.74rem/1 var(--num);
+  color: var(--ink-2);
+  background: rgba(26, 20, 16, 0.07);
+  border: 0.08rem solid rgba(26, 20, 16, 0.24);
+  border-radius: 1rem;
+}
+
+.ew-chip__icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  object-fit: contain;
+}
+
+.ew-chip.is-short {
+  color: var(--blood);
+  background: rgba(179, 38, 30, 0.08);
+  border-color: rgba(179, 38, 30, 0.45);
+}
+
+.ew-meter {
+  position: relative;
+  height: 1.1rem;
+  overflow: hidden;
+  background: rgba(26, 20, 16, 0.2);
+  border: 0.1rem solid var(--ink-2);
+  border-radius: 0.3rem 0.25rem 0.35rem 0.2rem;
+  box-shadow: inset 0 0.1rem 0.2rem rgba(0, 0, 0, 0.25);
+}
+
+.ew-meter__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(180deg, #9ed667, #5c8f33 55%, #436d24);
+  box-shadow: inset 0 0.08rem 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.25s ease-out;
+}
+
+.ew-meter--hp.is-low .ew-meter__fill {
+  background: linear-gradient(180deg, #ec6a55, #b3261e 55%, #861711);
+}
+
+.ew-meter--xp .ew-meter__fill {
+  background: linear-gradient(180deg, #f3d27a, #cf9f35 55%, #a87a1f);
+}
+
+.ew-meter--skill .ew-meter__fill {
+  background: linear-gradient(180deg, #a7b8f0, #6f86c9 55%, #4c5f9c);
+}
+
+.ew-meter__num {
+  position: relative;
+  display: block;
+  font: 700 0.66rem/0.9rem var(--num);
+  text-align: center;
+  color: #fffaf0;
+  text-shadow: 0 0 0.18rem rgba(0, 0, 0, 0.9), 0 0.05rem 0 #000;
+  white-space: nowrap;
+}
+
+.ew-slider {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr 2.8rem;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.ew-slider__label {
+  font-size: 0.95rem;
+}
+
+.ew-slider__num {
+  font: 700 0.8rem var(--num);
+  text-align: right;
+  color: var(--ink-2);
+}
+
+.ew-slider__input {
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ew-slider__input:focus {
+  outline: none;
+}
+
+.ew-slider__input::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: linear-gradient(90deg, var(--ember-lo), var(--ember)) 0 0 / var(--v) 100% no-repeat, rgba(26, 20, 16, 0.18);
+  border-radius: 0.3rem;
+  box-shadow: inset 0 0 0 0.09rem var(--ink-2);
+}
+
+.ew-slider__input::-webkit-slider-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.375rem;
+  background: radial-gradient(circle at 36% 30%, #fff0c4, #e8922f 48%, #8e3c10);
+  border: 0.12rem solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0.12rem 0.3rem rgba(0, 0, 0, 0.4);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: scale 0.15s var(--ease-pop);
+}
+
+.ew-slider__input:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+
+.ew-slider__input::-moz-range-track {
+  height: 0.5rem;
+  background: rgba(26, 20, 16, 0.18);
+  border-radius: 0.3rem;
+  box-shadow: inset 0 0 0 0.09rem var(--ink-2);
+}
+
+.ew-slider__input::-moz-range-progress {
+  height: 0.5rem;
+  background: linear-gradient(90deg, var(--ember-lo), var(--ember));
+  border-radius: 0.3rem;
+}
+
+.ew-slider__input::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: radial-gradient(circle at 36% 30%, #fff0c4, #e8922f 48%, #8e3c10);
+  border: 0.12rem solid var(--ink);
+  border-radius: 50%;
+}
+
+.ew-seg {
+  display: inline-flex;
+  overflow: hidden;
+  border: 0.12rem solid var(--ink-2);
+  border-radius: 0.5rem 0.35rem 0.5rem 0.4rem;
+}
+
+.ew-seg__opt {
+  min-width: 3.6rem;
+  padding: 0.28rem 0.9rem 0.32rem;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--ink-2);
+  border-left: 0.1rem solid rgba(26, 20, 16, 0.35);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.ew-seg__opt:first-child {
+  border-left: 0;
+}
+
+.ew-seg__opt:hover {
+  background: rgba(26, 20, 16, 0.08);
+}
+
+.ew-seg__opt.is-on {
+  color: var(--paper);
+  background: var(--ink-2);
+}
+
+/* Stat lines, joined by joinParts() in src/ui/format.js ("伤害 20 · 射程 14 米 · 攻速 1.5"): with
+   the spaces inside a part unbreakable and no breaks between Chinese characters either, a line
+   that wraps breaks only after a "·". */
+.ew-card__sub,
+.ew-row__stat,
+.ew-bld__stat,
+.ew-bld__next,
+.ew-bag__stats,
+.ew-diff__line {
+  word-break: keep-all;
+}
+
+/* ---- Tooltip and its cards ----------------------------------------------------------------- */
+
+.ew-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  max-width: 18rem;
+  padding: 0.55rem 0.75rem 0.62rem;
+  color: var(--paper);
+  background: linear-gradient(180deg, rgba(40, 28, 19, 0.97), rgba(22, 15, 10, 0.97));
+  border: 0.1rem solid #6e5034;
+  border-radius: 0.35rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.55), inset 0 0 0 0.08rem rgba(255, 220, 160, 0.06);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s, visibility 0s 0.12s;
+}
+
+.ew-tip.is-on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.12s;
+}
+
+.ew-card__name {
+  font-size: 1.05rem;
+  color: var(--ember-hi);
+}
+
+.ew-card__sub {
+  margin-top: 0.1rem;
+  font: 0.7rem var(--sans);
+  color: #b9a888;
+}
+
+.ew-card__desc {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #eadcbd;
+}
+
+.ew-card__hint {
+  margin-top: 0.3rem;
+  font-size: 0.74rem;
+  font-style: italic;
+  color: #a8977a;
+}
+
+.ew-card--item .ew-card__name {
+  color: var(--rc);
+  text-shadow: 0 0 0.6rem color-mix(in srgb, var(--rc) 40%, transparent);
+}
+
+.ew-card__lines {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.4rem 0 0.1rem;
+  padding-top: 0.4rem;
+  border-top: 0.06rem solid rgba(232, 217, 181, 0.16);
+}
+
+.ew-card__lines li {
+  font: 0.76rem/1.45 var(--sans);
+  color: #e3d4b4;
+}
+
+.ew-card__set {
+  margin-top: 0.4rem;
+  padding-top: 0.35rem;
+  border-top: 0.06rem solid rgba(232, 217, 181, 0.16);
+}
+
+.ew-card__setname {
+  font-size: 0.82rem;
+  color: #7fd6a0;
+}
+
+.ew-card__bonus {
+  margin-top: 0.12rem;
+  font: 0.74rem/1.45 var(--sans);
+  color: #8a7c66;
+}
+
+.ew-card__bonus.is-on {
+  color: #9ff0bd;
+  text-shadow: 0 0 0.4rem rgba(120, 230, 160, 0.35);
+}
+
+.ew-card__lines li.is-flavor {
+  margin-top: 0.25rem;
+  font: italic 0.8rem/1.45 var(--kai);
+  color: #d9a55a;
+}
+
+/* ---- Overlays: darkness, low health, hurt flash, respawn ----------------------------------- */
+
+.ew-fx {
+  position: absolute;
+  inset: 0;
+}
+
+.ew-fx__dark,
+.ew-fx__low,
+.ew-fx__hurt {
+  position: absolute;
+  inset: 0;
+}
+
+.ew-fx__dark {
+  background: radial-gradient(ellipse 72% 68% at 50% 52%, transparent 18%, rgba(3, 4, 10, 0.62) 58%, rgba(0, 0, 2, 0.93) 100%);
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+}
+
+.ew-fx__dark.is-on {
+  opacity: 1;
+  animation: ew-breathe 5s ease-in-out 1.4s infinite alternate;
+}
+
+.ew-fx__whisper {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.35em;
+  white-space: nowrap;
+  color: rgba(222, 210, 188, 0.78);
+  text-shadow: 0 0 0.8rem rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.ew-fx__dark.is-on .ew-fx__whisper {
+  opacity: 1;
+  transition: opacity 2s 1.2s;
+}
+
+/* The closing "……", untracked: tracking would split it into two ellipses and push the line off centre. */
+.ew-fx__trail {
+  letter-spacing: 0;
+}
+
+.ew-fx__low {
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(150, 12, 8, 0.4) 85%, rgba(120, 0, 0, 0.72) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.ew-fx__low.is-on {
+  animation: ew-heartbeat 1.05s ease-in-out infinite;
+}
+
+.ew-fx__hurt {
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(170, 0, 0, 0) 38%, rgba(196, 18, 10, 0.5) 78%, rgba(130, 0, 0, 0.85) 100%);
+  opacity: 0;
+}
+
+.ew-respawn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 45%, rgba(20, 8, 4, 0.25), rgba(8, 4, 2, 0.72));
+  animation: ew-fade-in 0.8s ease-out;
+}
+
+.ew-respawn__title {
+  font-size: 2.6rem;
+  letter-spacing: 0.3em;
+  color: #f0dcb4;
+  text-shadow: 0 0 1.2rem rgba(179, 38, 30, 0.8), 0 0.15rem 0 #000;
+}
+
+.ew-respawn__count {
+  font: 700 5rem/1 var(--num);
+  color: var(--ember-hi);
+  text-shadow: 0 0 1.5rem rgba(255, 154, 60, 0.75), 0 0.2rem 0 #000;
+  animation: ew-throb 1s ease-in-out infinite;
+}
+
+.ew-respawn__sub {
+  font-size: 0.95rem;
+  color: #cdbb97;
+  text-shadow: 0 0.1rem 0.3rem #000;
+}
+
+/* ---- Regions ------------------------------------------------------------------------------- */
+
+.ew-region {
+  position: absolute;
+}
+
+/* Left: resources on top, the build/craft rail below; the goals note shares the flyout's cell. */
+.ew-region--left {
+  top: 1rem;
+  bottom: 7.2rem;
+  left: 1rem;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / auto auto;
+  grid-template-areas: "res res" "rail side";
+  gap: 0.8rem 0.7rem;
+  align-items: start;
+  justify-items: start;
+}
+
+.ew-sidebar {
+  display: contents;
+}
+
+.ew-resources {
+  grid-area: res;
+}
+
+.ew-rail {
+  grid-area: rail;
+}
+
+.ew-goals,
+.ew-flyouts {
+  grid-area: side;
+}
+
+.ew-flyouts {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-height: 0;
+}
+
+/* The objectives give way to an open flyout or the hero chat, which share their cell, and to the
+   temple and merchant panels, which are wide enough to cover them. */
+.ew-region--left:has(.ew-flyout:not([hidden])) .ew-goals,
+.ew-region--left:has(.ew-panel--chat:not([hidden])) .ew-goals,
+.ew-hud:has(.ew-panel--temple:not([hidden])) .ew-goals,
+.ew-hud:has(.ew-panel--merchant:not([hidden])) .ew-goals,
+.ew-hud:has(.ew-panel--smithy:not([hidden])) .ew-goals {
+  display: none;
+}
+
+/* Right: stat badges beside the clock, the building panel, the minimap at the bottom. */
+.ew-region--right {
+  top: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  width: 21rem;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / 1fr auto;
+  grid-template-areas: "badges clock" "panel panel" "map map";
+  gap: 0.8rem;
+  justify-items: end;
+}
+
+/* Centre: the bag and the temple, below the stat badges and above the hover pill. The one track
+   is definite, so a panel's max-height holds and its body scrolls if it ever runs out of room. */
+.ew-region--center {
+  inset: 6.9rem 0 8.4rem;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.ew-region--center > .ew-panel {
+  grid-area: 1 / 1;
+}
+
+/* Top: the hanging wave tag and boss bar; the banner hangs below them. */
+.ew-region--top {
+  top: 1rem;
+  left: 50%;
+  width: 34rem;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Bottom: toasts, the hover / build hints and the dock (level strip over the quick bar and the
+   skill slots), stacked upwards. */
+.ew-region--bottom {
+  bottom: 0.8rem;
+  left: 50%;
+  width: 52rem;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* ---- Resources ----------------------------------------------------------------------------- */
+
+.ew-resources {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 0.18rem 0.75rem;
+  padding: 0.42rem 0.8rem 0.46rem 0.55rem;
+  background: var(--wood-bg);
+  border: 0.15rem solid var(--wood-edge);
+  border-radius: 0.55rem 0.4rem 0.6rem 0.45rem;
+  box-shadow: var(--wood-shadow);
+}
+
+.ew-res {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 3.9rem;
+  transition: opacity 0.3s;
+}
+
+.ew-res__icon {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0.1rem 0.08rem rgba(0, 0, 0, 0.6));
+}
+
+.ew-res__n {
+  display: inline-block;
+  min-width: 1.4em;
+  font: 700 1rem/1 var(--num);
+  color: #f6e8c6;
+  text-shadow: 0 0.08rem 0 #000, 0 0 0.3rem rgba(0, 0, 0, 0.6);
+}
+
+.ew-res.is-zero {
+  opacity: 0.45;
+}
+
+/* ---- Objectives ---------------------------------------------------------------------------- */
+
+.ew-goals {
+  width: 15.5rem;
+  margin-top: 0.3rem;
+  padding: 0.85rem 1rem 0.95rem;
+  --sheet: #eadcb9;
+}
+
+.ew-goals__title {
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+/* A red pin holds the note. */
+.ew-goals__title::before {
+  content: "";
+  position: absolute;
+  top: -0.3rem;
+  left: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  translate: -50% 0;
+  background: radial-gradient(circle at 35% 30%, #ffb3a4, #c7342a 55%, #5e0f0a);
+  border-radius: 50%;
+  box-shadow: 0 0.18rem 0.2rem rgba(0, 0, 0, 0.45);
+}
+
+.ew-goals__list {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.ew-goal {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.ew-goal__box {
+  position: relative;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.1rem;
+  border: 0.12rem solid var(--ink-2);
+  border-radius: 0.15rem 0.28rem 0.2rem 0.32rem;
+}
+
+.ew-goal__check {
+  position: absolute;
+  top: -0.42rem;
+  left: -0.12rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  color: var(--blood);
+}
+
+.ew-goal.is-done .ew-goal__text {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: rgba(26, 20, 16, 0.45);
+}
+
+.ew-goal.is-fresh .ew-goal__check {
+  animation: ew-stamp 0.5s var(--ease-pop);
+}
+
+/* ---- Rail and flyouts ---------------------------------------------------------------------- */
+
+.ew-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 4.5rem;
+  padding: 0.4rem 0.35rem 0.45rem;
+  background: var(--wood-bg);
+  border: 0.15rem solid var(--wood-edge);
+  border-radius: 0.6rem 0.45rem 0.65rem 0.5rem;
+  box-shadow: var(--wood-shadow);
+}
+
+.ew-rail__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.ew-rail__group + .ew-rail__group {
+  padding-top: 0.5rem;
+  border-top: 0.1rem solid rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0.08rem 0 rgba(255, 220, 170, 0.08);
+}
+
+.ew-rail__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0 0.18rem;
+  color: var(--ember-hi);
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+.ew-rail__title {
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.ew-rail__key {
+  font-size: 0.58rem;
+}
+
+.ew-rail__head:hover,
+.ew-rail__head.is-on {
+  color: #fff2d6;
+  text-shadow: 0 0 0.5rem rgba(255, 154, 60, 0.8);
+}
+
+.ew-rail__tab {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.08rem;
+  padding: 0.38rem 0 0.3rem;
+  color: #dcc8a0;
+  background: rgba(0, 0, 0, 0.22);
+  border: 0.1rem solid rgba(0, 0, 0, 0.45);
+  border-radius: 0.45rem 0.35rem 0.5rem 0.4rem;
+  box-shadow: inset 0 0.08rem 0 rgba(255, 220, 170, 0.06);
+  --g2: var(--ember);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.ew-rail__tab:hover {
+  color: #fff3da;
+  background: rgba(255, 200, 130, 0.1);
+}
+
+.ew-rail__tab.is-on {
+  color: var(--ink);
+  background: linear-gradient(180deg, #f1e4c4, #d9c49a);
+  border-color: var(--ink);
+  box-shadow: 0 0 0.6rem rgba(255, 154, 60, 0.35);
+  --g2: var(--ember-lo);
+}
+
+.ew-rail__glyph {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
+.ew-rail__label {
+  font-size: 0.74rem;
+}
+
+.ew-rail__dot {
+  position: absolute;
+  top: 0.22rem;
+  right: 0.26rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--ok-hi);
+  border-radius: 50%;
+  box-shadow: 0 0 0.4rem var(--ok-hi);
+  opacity: 0;
+  scale: 0.3;
+  transition: opacity 0.2s, scale 0.25s var(--ease-pop);
+}
+
+.has-ready > .ew-rail__dot {
+  opacity: 1;
+  scale: 1;
+}
+
+.ew-flyout {
+  width: 22.5rem;
+  animation-name: ew-slide-in;
+}
+
+.ew-rows {
+  display: grid;
+  gap: 0.36rem;
+}
+
+.ew-row {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.42rem 0.5rem 0.46rem 0.4rem;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(255, 250, 235, 0.22);
+  border: 0.1rem solid rgba(26, 20, 16, 0.2);
+  border-radius: 0.45rem 0.35rem 0.5rem 0.3rem;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.ew-row:hover {
+  background: rgba(255, 250, 235, 0.5);
+  border-color: rgba(26, 20, 16, 0.5);
+}
+
+.ew-row__icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0.1rem 0.1rem rgba(26, 20, 16, 0.35));
+}
+
+.ew-row__main {
+  display: grid;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.ew-row__head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ew-row__name {
+  font-size: 1.02rem;
+}
+
+.ew-row__key {
+  font-size: 0.58rem;
+}
+
+.ew-row__desc {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.ew-row__stat {
+  font: 0.66rem/1.35 var(--sans);
+  color: var(--ink-3);
+}
+
+.ew-row .ew-cost {
+  margin-top: 0.12rem;
+}
+
+.ew-row__act {
+  align-self: center;
+  padding: 0.2rem 0.5rem 0.24rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--ink-3);
+  border-radius: 0.3rem;
+}
+
+.ew-row.is-ready .ew-row__act {
+  color: #f4f7e6;
+  background: linear-gradient(180deg, #679a3c, #45702a);
+  box-shadow: 0 0.1rem 0 #2c4a18;
+}
+
+.ew-row.is-short .ew-row__act {
+  color: var(--blood);
+}
+
+.ew-row.is-locked {
+  background: rgba(26, 20, 16, 0.05);
+}
+
+.ew-row.is-locked .ew-row__icon {
+  filter: grayscale(1) opacity(0.5);
+}
+
+.ew-row.is-locked .ew-row__name,
+.ew-row.is-locked .ew-row__desc {
+  color: var(--ink-3);
+}
+
+.ew-row.is-owned .ew-row__act,
+.ew-row.is-built .ew-row__act {
+  color: var(--ok);
+}
+
+/* A tool already owned or the temple already built has nothing left to pay. */
+.ew-row.is-owned .ew-cost,
+.ew-row.is-built .ew-cost {
+  display: none;
+}
+
+/* ---- Panels -------------------------------------------------------------------------------- */
+
+.ew-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  padding: 0.85rem 1rem;
+  animation: ew-rise 0.22s var(--ease-out);
+}
+
+.ew-panel__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.1rem 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 0.12rem solid rgba(26, 20, 16, 0.6);
+  box-shadow: 0 0.2rem 0 -0.08rem rgba(26, 20, 16, 0.14);
+}
+
+.ew-panel__glyph {
+  width: 1.7rem;
+  height: 1.7rem;
+  --g2: var(--ember-lo);
+}
+
+.ew-panel__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ew-panel__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ew-panel__tools:empty {
+  display: none;
+}
+
+.ew-panel__note {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.ew-panel__note:empty {
+  display: none;
+}
+
+.ew-panel__key {
+  font-size: 0.62rem;
+}
+
+.ew-panel__close {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-right: -0.25rem;
+  color: var(--ink-2);
+  border-radius: 50%;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.ew-panel__close .ew-glyph {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ew-panel__close:hover {
+  color: var(--blood);
+  background: rgba(179, 38, 30, 0.1);
+}
+
+.ew-panel__body {
+  min-height: 0;
+  margin: 0 -0.3rem;
+  padding: 0 0.3rem 0.1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---- Item slots ---------------------------------------------------------------------------- */
+
+.ew-slot {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  transition: border-color 0.2s, box-shadow 0.2s, filter 0.15s;
+}
+
+.ew-slot__icon {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.12rem 0.1rem rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.ew-slot__empty {
+  width: 52%;
+  height: 52%;
+}
+
+.has-item > .ew-slot__empty {
+  display: none;
+}
+
+.ew-slot__count {
+  position: absolute;
+  right: 0.22rem;
+  bottom: 0.14rem;
+  display: inline-block;
+  font: 700 0.86rem/1 var(--num);
+  color: #fffaf0;
+  text-shadow: 0 0 0.2rem #000, 0 0.08rem 0 #000;
+}
+
+.ew-slot__plus {
+  position: absolute;
+  top: 0.12rem;
+  right: 0.2rem;
+  font: 700 0.7rem/1 var(--num);
+  color: #ffe6a8;
+  text-shadow: 0 0 0.2rem #000, 0 0.06rem 0 #000;
+  pointer-events: none;
+}
+
+.ew-slot__key {
+  position: absolute;
+  top: 0.16rem;
+  left: 0.16rem;
+  min-width: 1.25em;
+  height: 1.25em;
+  padding: 0 0.2em;
+  font-size: 0.56rem;
+  border-bottom-width: 0.1rem;
+  opacity: 0.9;
+}
+
+.ew-slot.is-legendary {
+  animation: ew-legend 2.4s ease-in-out infinite;
+}
+
+.ew-slot.is-armed {
+  animation: ew-armed-slot 0.45s ease-in-out infinite alternate;
+}
+
+.ew-slot--bag {
+  width: 3.6rem;
+  height: 3.6rem;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 252, 240, 0.55), transparent 72%),
+    rgba(26, 20, 16, 0.08);
+  border: 0.12rem solid rgba(26, 20, 16, 0.42);
+  border-radius: 0.5rem 0.4rem 0.55rem 0.35rem;
+  box-shadow: inset 0 0.15rem 0.35rem rgba(26, 20, 16, 0.22);
+}
+
+.ew-slot--bag .ew-slot__empty {
+  color: rgba(26, 20, 16, 0.22);
+}
+
+.ew-slot--bag:hover {
+  border-color: rgba(26, 20, 16, 0.75);
+}
+
+.ew-slot--bag.has-item {
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--rc) 26%, transparent), transparent 75%),
+    rgba(40, 28, 19, 0.82);
+  border-color: color-mix(in srgb, var(--rc) 80%, var(--ink));
+  box-shadow: inset 0 0 0.6rem color-mix(in srgb, var(--rc) 35%, transparent), 0 0.1rem 0.25rem rgba(26, 20, 16, 0.3);
+}
+
+.ew-slot--bar {
+  width: 3.8rem;
+  height: 3.8rem;
+  background: radial-gradient(circle at 50% 34%, #4b3524, #22160e 76%);
+  border: 0.14rem solid #0f0905;
+  border-radius: 0.5rem 0.42rem 0.55rem 0.38rem;
+  box-shadow: inset 0 0.12rem 0 rgba(255, 220, 170, 0.1), inset 0 -0.3rem 0.5rem rgba(0, 0, 0, 0.45);
+}
+
+.ew-slot--bar:hover {
+  filter: brightness(1.18);
+}
+
+.ew-slot--bar .ew-slot__empty {
+  color: rgba(255, 232, 196, 0.16);
+}
+
+.ew-slot--bar.has-item {
+  border-color: color-mix(in srgb, var(--rc) 70%, #0f0905);
+  box-shadow: inset 0 0 0.7rem color-mix(in srgb, var(--rc) 30%, transparent), inset 0 -0.3rem 0.5rem rgba(0, 0, 0, 0.45);
+}
+
+/* ---- Quick bar ----------------------------------------------------------------------------- */
+
+.ew-quickbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  background: var(--wood-bg);
+  border: 0.18rem solid var(--wood-edge);
+  border-radius: 0.75rem 0.6rem 0.8rem 0.65rem;
+  box-shadow: var(--wood-shadow);
+}
+
+.ew-quickbar__group {
+  display: flex;
+  gap: 0.32rem;
+}
+
+.ew-quickbar__sep {
+  align-self: stretch;
+  width: 0.16rem;
+  margin: 0.25rem 0.05rem;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 0.1rem;
+  box-shadow: 0.08rem 0 0 rgba(255, 220, 170, 0.09);
+}
+
+.ew-use.is-empty .ew-slot__icon {
+  filter: grayscale(1) brightness(0.55);
+  opacity: 0.55;
+}
+
+.ew-use.is-empty .ew-slot__count {
+  color: #d98f80;
+}
+
+.ew-use.is-lit {
+  border-color: var(--ember);
+  box-shadow: inset 0 0 0.8rem rgba(255, 154, 60, 0.45), 0 0 0.9rem rgba(255, 154, 60, 0.55);
+}
+
+.ew-torchbar,
+.ew-torchbar__time {
+  display: none;
+}
+
+.ew-use.is-lit > .ew-torchbar {
+  position: absolute;
+  right: 0.32rem;
+  bottom: 0.2rem;
+  left: 0.32rem;
+  display: block;
+  height: 0.22rem;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 0.2rem;
+}
+
+.ew-torchbar__fill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, #ff6a14, #ffd27a);
+}
+
+.ew-use.is-lit > .ew-slot__count {
+  bottom: 0.5rem;
+}
+
+.ew-use.is-lit > .ew-torchbar__time {
+  position: absolute;
+  bottom: calc(100% + 0.3rem);
+  left: 50%;
+  display: block;
+  translate: -50% 0;
+  padding: 0.06rem 0.38rem 0.08rem;
+  font: 700 0.7rem/1 var(--num);
+  color: var(--ember-hi);
+  white-space: nowrap;
+  background: #1b120c;
+  border: 0.08rem solid var(--ember-lo);
+  border-radius: 0.6rem;
+  box-shadow: 0 0 0.5rem rgba(255, 154, 60, 0.35);
+}
+
+.ew-bagbtn__glyph {
+  width: 58%;
+  height: 58%;
+  color: #d8b886;
+  --g2: #5a3f28;
+}
+
+.ew-bagbtn .ew-slot__count {
+  font-size: 0.68rem;
+}
+
+.ew-bagbtn.is-full .ew-slot__count {
+  color: #ff8f74;
+}
+
+/* ---- Hint bar: hover pill and build strip -------------------------------------------------- */
+
+.ew-hintbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ew-hover,
+.ew-buildbar {
+  display: flex;
+  align-items: center;
+  color: var(--paper);
+  background: var(--night-glass);
+  border: 0.08rem solid rgba(232, 217, 181, 0.22);
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.45);
+}
+
+.ew-hover {
+  gap: 0.55rem;
+  padding: 0.26rem 0.9rem 0.3rem;
+  border-radius: 1.2rem;
+  animation: ew-fade-in 0.15s ease-out;
+}
+
+.ew-hover__label {
+  font-size: 1rem;
+  color: var(--rc, #fff1d2);
+}
+
+/* A hint line, "[左键] 查看 · [右键]/[Esc] 取消" (hintNodes in src/ui/hud/hint.js). */
+.ew-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  color: #d7c7a4;
+}
+
+.ew-hint__dot {
+  margin: 0 0.12rem;
+  opacity: 0.45;
+}
+
+.ew-hover.is-need .ew-hint {
+  color: #ff9f86;
+}
+
+.ew-buildbar {
+  gap: 0.6rem;
+  padding: 0.28rem 1rem 0.3rem 0.35rem;
+  border-radius: 1.6rem;
+}
+
+.ew-buildbar__icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: radial-gradient(circle, rgba(255, 220, 160, 0.18), transparent 70%);
+  border-radius: 50%;
+}
+
+.ew-buildbar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ew-buildbar__name {
+  font-size: 1.05rem;
+  color: var(--ember-hi);
+}
+
+.ew-buildbar .ew-chip {
+  color: #f1e3c2;
+  background: rgba(255, 240, 210, 0.08);
+  border-color: rgba(255, 240, 210, 0.2);
+}
+
+.ew-buildbar .ew-chip.is-short {
+  color: #ff9f86;
+  background: rgba(226, 72, 60, 0.12);
+  border-color: rgba(226, 72, 60, 0.5);
+}
+
+.ew-buildbar .ew-hint {
+  font-size: 0.82rem;
+  color: #cdbd9a;
+}
+
+.ew-buildbar__reason {
+  font-size: 0.82rem;
+  color: #ff9f86;
+}
+
+.ew-buildbar.is-bad {
+  border-color: rgba(226, 72, 60, 0.6);
+}
+
+/* ---- Toasts -------------------------------------------------------------------------------- */
+
+.ew-toasts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ew-toast {
+  --tc: var(--ember);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 36rem;
+  padding: 0.3rem 0.85rem 0.32rem 0.5rem;
+  font-size: 0.92rem;
+  color: var(--paper);
+  background: var(--night-glass);
+  border: 0.08rem solid rgba(232, 217, 181, 0.2);
+  border-left: 0.22rem solid var(--tc);
+  border-radius: 0.35rem 0.45rem 0.4rem 0.3rem;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.4);
+  animation: ew-toast-in 0.3s var(--ease-out);
+  transition: opacity 0.35s, translate 0.35s;
+}
+
+.ew-toast--warn {
+  --tc: #e8b23a;
+}
+
+.ew-toast--loot {
+  --tc: var(--rc, #cdbb97);
+}
+
+.ew-toast--error {
+  --tc: var(--blood-hi);
+}
+
+.ew-toast__glyph {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--tc);
+  --g2: #fff0c8;
+}
+
+.ew-toast.has-rarity .ew-toast__text {
+  color: var(--rc);
+}
+
+.ew-toast.is-legendary {
+  border-color: color-mix(in srgb, var(--rc) 70%, transparent);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--rc) 50%, transparent), 0 0.2rem 0.5rem rgba(0, 0, 0, 0.4);
+}
+
+.ew-toast__count {
+  font: 700 0.8rem var(--num);
+  color: var(--ember-hi);
+}
+
+.ew-toast__count:empty {
+  display: none;
+}
+
+.ew-toast.is-out {
+  opacity: 0;
+  translate: 0 0.35rem;
+}
+
+/* ---- Clock --------------------------------------------------------------------------------- */
+
+.ew-clock {
+  grid-area: clock;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 7.6rem;
+}
+
+.ew-clock__dial {
+  display: block;
+  width: 7.6rem;
+  height: 7.6rem;
+  overflow: visible;
+  filter: drop-shadow(0 0.25rem 0.4rem rgba(0, 0, 0, 0.55));
+}
+
+.ew-clock__back {
+  fill: #1f150e;
+  stroke: #0b0705;
+  stroke-width: 1.2;
+}
+
+.ew-clock__seg,
+.ew-clock__tick {
+  fill: none;
+}
+
+.ew-clock__seg {
+  stroke-width: 18;
+}
+
+.ew-clock__seg--day {
+  stroke: #dcae4c;
+}
+
+.ew-clock__seg--dusk {
+  stroke: #b85a2c;
+}
+
+.ew-clock__seg--night {
+  stroke: #2d3668;
+}
+
+.ew-clock__seg--dawn {
+  stroke: #c9906c;
+}
+
+.ew-clock.is-blood .ew-clock__seg--night {
+  stroke: #7c1117;
+}
+
+.ew-clock__tick {
+  stroke: #0b0705;
+  stroke-width: 19;
+}
+
+.ew-clock__face-bg {
+  fill: #efe3c4;
+  stroke: #1a1410;
+  stroke-width: 1.4;
+}
+
+.ew-clock__hand path {
+  fill: #1a1410;
+  stroke: #f4e4bf;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.ew-clock__hand circle {
+  fill: var(--ember);
+  stroke: #1a1410;
+  stroke-width: 0.9;
+}
+
+.ew-clock__face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 7.6rem;
+  height: 7.6rem;
+  padding-top: 0.2rem;
+  color: var(--ink);
+}
+
+.ew-clock__sun,
+.ew-clock__moon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.ew-clock__sun {
+  color: #d58c1b;
+}
+
+.ew-clock__moon {
+  color: #4e5f9e;
+}
+
+.ew-clock[data-phase="day"] .ew-clock__moon,
+.ew-clock[data-phase="dawn"] .ew-clock__moon,
+.ew-clock[data-phase="dusk"] .ew-clock__sun,
+.ew-clock[data-phase="night"] .ew-clock__sun {
+  display: none;
+}
+
+.ew-clock.is-blood .ew-clock__moon {
+  color: var(--blood);
+  filter: drop-shadow(0 0 0.3rem rgba(226, 72, 60, 0.9));
+  animation: ew-throb 2.4s ease-in-out infinite;
+}
+
+.ew-clock__day {
+  font-size: 0.8rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.ew-clock__line {
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.6rem 0.14rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--night-glass);
+  border: 0.08rem solid rgba(232, 217, 181, 0.2);
+  border-radius: 0.8rem;
+}
+
+.ew-clock.is-blood .ew-clock__line {
+  color: #ffb3a4;
+  border-color: rgba(226, 72, 60, 0.5);
+}
+
+/* ---- Stat badges --------------------------------------------------------------------------- */
+
+.ew-badges {
+  grid-area: badges;
+  display: flex;
+  gap: 0.5rem;
+  align-self: start;
+  margin-top: 1.9rem;
+}
+
+.ew-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+}
+
+.ew-badge__well {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #3a281b, #140c07);
+  border: 0.18rem solid #0f0905;
+  border-radius: 50%;
+  box-shadow: inset 0 0.2rem 0.45rem rgba(0, 0, 0, 0.65), 0 0 0 0.12rem rgba(232, 217, 181, 0.38), 0 0.25rem 0.55rem rgba(0, 0, 0, 0.5);
+}
+
+.ew-badge__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom;
+  transition: transform 0.35s ease-out;
+}
+
+.ew-badge--hp .ew-badge__fill {
+  background: linear-gradient(180deg, #e8574a, #a01d16 70%, #74110c);
+}
+
+.ew-badge--hunger .ew-badge__fill {
+  background: linear-gradient(180deg, #e3aa48, #a8661c 70%, #7a4510);
+}
+
+.ew-badge--fuel .ew-badge__fill {
+  background: linear-gradient(180deg, #ffbf5a, #d8661f 70%, #9c3b0f);
+}
+
+/* The fill's glassy highlight. */
+.ew-badge__well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 38% at 42% 22%, rgba(255, 255, 255, 0.3), transparent 70%);
+  border-radius: 50%;
+}
+
+.ew-badge__glyph {
+  position: relative;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-top: -0.55rem;
+  color: rgba(255, 246, 228, 0.95);
+  filter: drop-shadow(0 0.08rem 0.08rem rgba(0, 0, 0, 0.65));
+}
+
+.ew-badge--hunger .ew-badge__glyph {
+  --g2: #8c5212;
+}
+
+.ew-badge--fuel .ew-badge__glyph {
+  --g2: #ffcf7a;
+}
+
+.ew-badge__num {
+  position: absolute;
+  right: 0;
+  bottom: 0.42rem;
+  left: 0;
+  font: 700 0.84rem/1 var(--num);
+  text-align: center;
+  color: #fffaf0;
+  text-shadow: 0 0 0.25rem #000, 0 0.08rem 0 #000;
+}
+
+.ew-badge.is-low .ew-badge__well {
+  animation: ew-badge-low 0.9s ease-in-out infinite alternate;
+}
+
+/* ---- Minimap ------------------------------------------------------------------------------- */
+
+.ew-minimap {
+  grid-area: map;
+  position: relative;
+  width: 10.6rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.22rem #22160f, 0 0 0 0.34rem rgba(232, 217, 181, 0.36), 0 0.35rem 0.8rem rgba(0, 0, 0, 0.55);
+}
+
+.ew-minimap__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.ew-minimap__north {
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 0.32rem 0.04rem;
+  font-size: 0.78rem;
+  color: var(--ember-hi);
+  background: #22160f;
+  border: 0.08rem solid rgba(232, 217, 181, 0.36);
+  border-radius: 0.3rem;
+}
+
+/* ---- Wave tag and boss bar ----------------------------------------------------------------- */
+
+.ew-wave {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  animation: ew-drop 0.45s var(--ease-out);
+}
+
+.ew-wave__tag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.1rem;
+  padding: 0.3rem 1rem 0.34rem 0.4rem;
+  background: var(--wood-bg);
+  border: 0.14rem solid var(--wood-edge);
+  border-radius: 0.3rem 0.3rem 0.8rem 0.8rem;
+  box-shadow: var(--wood-shadow);
+}
+
+/* Two cords hang the tag from the top of the screen. */
+.ew-wave__tag::before,
+.ew-wave__tag::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 0.14rem;
+  height: 1.3rem;
+  background: linear-gradient(180deg, #5a3f28, #2b1d14);
+}
+
+.ew-wave__tag::before {
+  left: 1.4rem;
+}
+
+.ew-wave__tag::after {
+  right: 1.4rem;
+}
+
+.ew-wave__glyph {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: rgba(0, 0, 0, 0.38);
+  border-radius: 50%;
+  box-shadow: inset 0 0.08rem 0.2rem rgba(0, 0, 0, 0.6);
+}
+
+.ew-wave__glyph .ew-glyph {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: #c3cff2;
+  filter: drop-shadow(0 0 0.3rem rgba(160, 180, 240, 0.55));
+}
+
+.ew-wave.is-blood .ew-wave__glyph .ew-glyph {
+  color: var(--blood-hi);
+  --g2: #8f1c14;
+  filter: drop-shadow(0 0 0.35rem rgba(226, 72, 60, 0.8));
+}
+
+.ew-wave.is-boss .ew-wave__glyph .ew-glyph {
+  color: #f0dcc0;
+  filter: drop-shadow(0 0 0.35rem rgba(226, 72, 60, 0.9));
+}
+
+.ew-wave__night {
+  font-size: 1.1rem;
+  color: var(--ember-hi);
+  white-space: nowrap;
+}
+
+.ew-wave__name {
+  font-size: 1rem;
+  color: #f3e5c5;
+  white-space: nowrap;
+}
+
+.ew-wave__name::before,
+.ew-wave__left::before {
+  content: "·";
+  margin-right: 0.5rem;
+  color: rgba(232, 217, 181, 0.4);
+}
+
+.ew-wave__left {
+  font-size: 0.86rem;
+  color: #cdbb97;
+  white-space: nowrap;
+}
+
+.ew-wave__count {
+  display: inline-block;
+  min-width: 1.2em;
+  font: 700 1.08rem/1 var(--num);
+  text-align: center;
+  color: #fffaf0;
+}
+
+.ew-wave__tag.is-clear .ew-wave__left,
+.ew-wave__tag.is-clear .ew-wave__count {
+  color: var(--ok-hi);
+}
+
+.ew-boss {
+  display: grid;
+  gap: 0.2rem;
+  width: 30rem;
+  animation: ew-fade-in 0.6s ease-out;
+}
+
+.ew-boss__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.ew-boss__crown {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--gold);
+  filter: drop-shadow(0 0 0.3rem rgba(212, 169, 60, 0.7));
+}
+
+.ew-boss__name {
+  font-size: 1.25rem;
+  letter-spacing: 0.3em;
+  color: #f6dfb8;
+  text-shadow: 0 0 0.6rem rgba(179, 38, 30, 0.9), 0 0.1rem 0 #000;
+}
+
+.ew-boss__bar {
+  position: relative;
+  height: 1.3rem;
+  overflow: hidden;
+  background: #1c0f0b;
+  border: 0.14rem solid #0b0605;
+  border-radius: 0.35rem 0.3rem 0.4rem 0.3rem;
+  box-shadow: 0 0 0 0.1rem rgba(232, 217, 181, 0.3), 0 0.25rem 0.6rem rgba(0, 0, 0, 0.55), inset 0 0.15rem 0.3rem rgba(0, 0, 0, 0.6);
+}
+
+.ew-boss__trail,
+.ew-boss__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+}
+
+/* The trail catches up with the fill once the damage stops. */
+.ew-boss__trail {
+  background: #f3dcb4;
+  opacity: 0.75;
+  transition: transform 0.6s ease-in 0.4s;
+}
+
+.ew-boss__fill {
+  background: linear-gradient(180deg, #ef5a48, #b3261e 45%, #7a130e);
+  box-shadow: inset 0 0.1rem 0 rgba(255, 200, 180, 0.35);
+  transition: transform 0.12s ease-out;
+}
+
+.ew-boss__tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.16rem;
+  margin-left: -0.08rem;
+  background: #0b0605;
+  box-shadow: 0 0 0 0.05rem rgba(243, 220, 180, 0.55);
+}
+
+.ew-boss__tick.is-passed {
+  background: rgba(243, 220, 180, 0.3);
+  box-shadow: none;
+}
+
+.ew-boss__num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 0.72rem/1 var(--num);
+  color: #fffaf0;
+  text-shadow: 0 0 0.22rem #000, 0 0.06rem 0 #000;
+}
+
+/* ---- Rift trial: the hanging tag, its time bar and the guardian's bar ---------------------- */
+
+.ew-trial .ew-wave__glyph .ew-glyph {
+  color: #c9a8ff;
+  --g2: #5a2fb8;
+  filter: drop-shadow(0 0 0.35rem rgba(143, 91, 255, 0.85));
+}
+
+.ew-trial.is-low .ew-wave__count {
+  color: var(--blood-hi);
+}
+
+.ew-trial__time {
+  position: relative;
+  width: 16rem;
+  height: 0.42rem;
+  overflow: hidden;
+  background: #140c16;
+  border: 0.1rem solid #0b0605;
+  border-radius: 0.3rem;
+  box-shadow: 0 0 0 0.08rem rgba(232, 217, 181, 0.25);
+}
+
+.ew-trial__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(90deg, #5a2fb8, var(--shard) 70%, #c9a8ff);
+  transition: transform 0.25s linear;
+}
+
+.ew-trial.is-low .ew-trial__fill {
+  background: linear-gradient(90deg, #7a130e, var(--blood-hi));
+}
+
+/* ---- Banner -------------------------------------------------------------------------------- */
+
+.ew-banner {
+  position: absolute;
+  top: 7.4rem;
+  left: 50%;
+  width: 29rem;
+  translate: -50% 0;
+}
+
+.ew-banner.is-out {
+  opacity: 0;
+  translate: -50% -0.6rem;
+  transition: opacity 0.6s ease-in, translate 0.6s ease-in;
+}
+
+.ew-banner__card {
+  display: grid;
+  justify-items: center;
+  padding: 1.9rem 2rem 1.3rem;
+  text-align: center;
+  animation: ew-banner-in 0.6s var(--ease-out);
+}
+
+.ew-banner__crest {
+  position: absolute;
+  top: -1.55rem;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  translate: -50% 0;
+  background: radial-gradient(circle at 50% 35%, #2f3558, #11131f 75%);
+  border: 0.16rem solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.12rem rgba(232, 217, 181, 0.7), 0 0.3rem 0.6rem rgba(0, 0, 0, 0.45);
+}
+
+.ew-banner__glyph {
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #d2dcf8;
+  filter: drop-shadow(0 0 0.4rem rgba(170, 190, 250, 0.7));
+}
+
+/* The widest title, a night past the tenth ("第 10 夜 · 永夜降临"), fits on one line; one wider
+   still wraps at a space, into balanced lines. */
+.ew-banner__title {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  margin-right: -0.12em; /* the tracking after the last glyph */
+  word-break: keep-all;
+  text-wrap: balance;
+  color: var(--ink);
+  text-shadow: 0 0.06rem 0 rgba(255, 250, 235, 0.5);
+}
+
+.ew-banner__subtitle {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+.ew-banner__portraits {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+.ew-banner__portrait {
+  width: 4.3rem;
+  height: 4.3rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #54406c, #1b1322 72%);
+  border: 0.16rem solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.12rem rgba(255, 250, 235, 0.45), 0 0.2rem 0.45rem rgba(26, 20, 16, 0.45);
+}
+
+.ew-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ew-banner__lines {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  text-align: left;
+  border-top: 0.1rem solid rgba(26, 20, 16, 0.3);
+}
+
+.ew-banner__line {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.ew-banner__lead {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0 0.38rem 0.05rem;
+  font-size: 0.78rem;
+  color: var(--paper);
+  background: var(--ink-2);
+  border-radius: 0.2rem 0.3rem 0.25rem 0.2rem;
+}
+
+.ew-banner--boss {
+  --sheet: #e3c1a2;
+}
+
+.ew-banner--boss .ew-banner__crest {
+  background: radial-gradient(circle at 50% 35%, #7a1a14, #2a0806 75%);
+}
+
+.ew-banner--boss .ew-banner__glyph {
+  color: #f6dfc4;
+  filter: drop-shadow(0 0 0.45rem rgba(255, 80, 60, 0.8));
+}
+
+.ew-banner--boss .ew-banner__title {
+  color: #7a1a12;
+}
+
+.ew-banner--boss .ew-banner__lead {
+  background: #7a1a12;
+}
+
+.ew-banner--dawn {
+  --sheet: #efdcae;
+}
+
+.ew-banner--dawn .ew-banner__crest {
+  background: radial-gradient(circle at 50% 40%, #f7c35c, #b8561c 80%);
+}
+
+.ew-banner--dawn .ew-banner__glyph {
+  color: #fff4d2;
+  filter: drop-shadow(0 0 0.45rem rgba(255, 220, 120, 0.9));
+}
+
+/* ---- Bag panel ----------------------------------------------------------------------------- */
+
+.ew-panel--bag {
+  width: 27.5rem;
+}
+
+.ew-bag {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 1rem;
+  align-items: start;
+}
+
+.ew-bag__gear {
+  display: grid;
+  gap: 0.4rem;
+  padding-right: 1rem;
+  border-right: 0.1rem dashed rgba(26, 20, 16, 0.32);
+}
+
+.ew-bag__equip {
+  display: grid;
+  justify-items: center;
+  gap: 0.12rem;
+}
+
+.ew-bag__slotname {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.ew-bag__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 3.6rem);
+  gap: 0.45rem;
+}
+
+.ew-bag__stats {
+  margin-top: 0.8rem;
+  padding: 0.42rem 0.6rem 0.46rem;
+  font: 0.72rem/1.55 var(--sans);
+  color: var(--ink-2);
+  background: rgba(26, 20, 16, 0.06);
+  border: 0.08rem solid rgba(26, 20, 16, 0.14);
+  border-radius: 0.3rem;
+}
+
+.ew-bag__help {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+/* The set bonuses in effect, under the stats. */
+.ew-bag__sets {
+  margin-top: 0.35rem;
+  padding: 0.36rem 0.6rem 0.4rem;
+  font: 0.72rem/1.55 var(--sans);
+  white-space: pre-line;
+  color: #1f5a37;
+  background: rgba(60, 150, 95, 0.1);
+  border: 0.08rem solid rgba(40, 110, 70, 0.3);
+  border-radius: 0.3rem;
+}
+
+/* ---- Panel header parts: tabs, a building's durability (parts.js) ----------------------------- */
+
+.ew-tabs {
+  margin-right: 0.6rem;
+}
+
+.ew-durability {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-right: 0.6rem;
+}
+
+.ew-durability__label {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.ew-durability .ew-meter {
+  width: 11rem;
+}
+
+/* ---- Temple panel -------------------------------------------------------------------------- */
+
+.ew-panel--temple {
+  width: 56rem;
+}
+
+.ew-heroes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.ew-hero {
+  --hc: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.42rem 0.45rem 0.5rem;
+  background: rgba(255, 250, 235, 0.3);
+  border: 0.12rem solid rgba(26, 20, 16, 0.5);
+  border-radius: 0.5rem 0.4rem 0.55rem 0.35rem;
+  box-shadow: inset 0 0 0 0.18rem rgba(255, 250, 235, 0.35), 0 0.15rem 0.35rem rgba(26, 20, 16, 0.18);
+}
+
+.ew-hero--paladin {
+  --hc: #b88a2a;
+}
+
+.ew-hero--ranger {
+  --hc: #4f7a2e;
+}
+
+.ew-hero--pyromancer {
+  --hc: #b8421c;
+}
+
+.ew-hero--warden {
+  --hc: #2f6f58;
+}
+
+.ew-hero[data-mode="active"] {
+  background: rgba(255, 250, 235, 0.5);
+  border-color: var(--hc);
+}
+
+.ew-hero__art {
+  position: relative;
+  height: 5.8rem;
+  overflow: hidden;
+  background: #2a1c12;
+  border: 0.1rem solid var(--ink-2);
+  border-bottom: 0.2rem solid var(--hc);
+  border-radius: 0.3rem;
+}
+
+.ew-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: filter 0.3s;
+}
+
+.ew-hero__role,
+.ew-hero__level {
+  position: absolute;
+  top: 0.3rem;
+  padding: 0.04rem 0.35rem 0.08rem;
+  font-size: 0.68rem;
+  border-radius: 0.2rem;
+}
+
+.ew-hero__role {
+  left: 0.3rem;
+  color: #fff3dc;
+  background: color-mix(in srgb, var(--hc) 85%, #000);
+  box-shadow: 0 0.08rem 0.2rem rgba(0, 0, 0, 0.4);
+}
+
+.ew-hero__level {
+  right: 0.3rem;
+  font-family: var(--num);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--ember-hi);
+}
+
+.ew-hero__level:empty {
+  display: none;
+}
+
+.ew-hero__stamp {
+  display: none;
+}
+
+.ew-hero.is-fallen .ew-hero__stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  translate: -50% -50%;
+  rotate: -12deg;
+  padding: 0.05rem 0.5rem 0.1rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+  white-space: nowrap;
+  color: #ff6a58;
+  background: rgba(20, 8, 6, 0.4);
+  border: 0.16rem solid #ff6a58;
+  border-radius: 0.3rem;
+  text-shadow: 0 0 0.3rem rgba(0, 0, 0, 0.7);
+}
+
+.ew-hero.is-fallen .ew-hero__img {
+  filter: grayscale(1) sepia(0.3) brightness(0.55);
+}
+
+.ew-hero__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35rem;
+  margin: 0.35rem 0.1rem 0.1rem;
+}
+
+.ew-hero__name {
+  font-size: 1.1rem;
+}
+
+.ew-hero__title {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.ew-hero__desc {
+  margin: 0 0.1rem 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.ew-hero__skills {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 0.24rem;
+}
+
+.ew-hero__skill {
+  padding: 0.2rem 0.36rem 0.26rem;
+  font-size: 0.7rem;
+  line-height: 1.38;
+  background: rgba(26, 20, 16, 0.06);
+  border-radius: 0.25rem;
+}
+
+.ew-hero__kind {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.26rem 0.04rem;
+  font-size: 0.62rem;
+  color: var(--paper);
+  background: var(--ink-2);
+  border-radius: 0.16rem;
+  vertical-align: 0.06em;
+}
+
+.ew-hero__skillname {
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.ew-hero__skilldesc {
+  margin-top: 0.08rem;
+  color: var(--ink-2);
+}
+
+.ew-hero__foot {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+.ew-hero__field {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.ew-hero__field .ew-meter {
+  height: 1rem;
+}
+
+.ew-hero__field .ew-meter__num {
+  font-size: 0.62rem;
+  line-height: 0.8rem;
+}
+
+.ew-hero__offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ew-hero__btn {
+  padding: 0.3rem 0.7rem 0.34rem;
+  font-size: 0.92rem;
+}
+
+.ew-hero__note {
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--blood);
+}
+
+.ew-hero__note:empty {
+  display: none;
+}
+
+.ew-temple__help {
+  margin-top: 0.5rem;
+  font-size: 0.76rem;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+/* ---- Merchant panel (货物 / 锻造 / 洗点) --------------------------------------------------- */
+
+.ew-panel--merchant {
+  width: 46rem;
+}
+
+/* The black market's sheet goes dusky violet at the edges. */
+.ew-panel--merchant[data-type="black_market"] {
+  box-shadow: inset 0 0 2.4rem rgba(110, 60, 200, 0.28);
+}
+
+.ew-panel--merchant[data-type="black_market"] .ew-panel__glyph {
+  color: var(--shard);
+}
+
+.ew-panel--merchant .ew-panel__note {
+  font-family: var(--num);
+  color: #5b3aa8;
+}
+
+.ew-shop__head {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  border-bottom: 0.1rem dashed rgba(26, 20, 16, 0.3);
+}
+
+.ew-shop__side .ew-shop__head:not(:first-child) {
+  margin-top: 0.6rem;
+}
+
+.ew-shop,
+.ew-forge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.ew-shop__wares {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.ew-ware {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.3rem 0.45rem;
+  background: rgba(255, 250, 235, 0.3);
+  border: 0.1rem solid rgba(26, 20, 16, 0.3);
+  border-radius: 0.45rem 0.35rem 0.5rem 0.3rem;
+}
+
+.ew-ware__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.78rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--rc) 70%, var(--ink));
+}
+
+/* A ware's cell is narrow: the price sits over the button. */
+.ew-ware .ew-action {
+  grid-template-columns: auto;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.ew-ware .ew-action__btn {
+  padding: 0.22rem 0.6rem 0.26rem;
+  font-size: 0.82rem;
+}
+
+.ew-ware.is-sold .ew-ware__name {
+  color: var(--ink-3);
+}
+
+.ew-ware.is-sold .ew-slot {
+  opacity: 0.5;
+}
+
+.ew-good {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.35rem;
+  border-bottom: 0.06rem solid rgba(26, 20, 16, 0.12);
+}
+
+.ew-good__icon {
+  width: 2.3rem;
+  height: 2.3rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0.1rem 0.1rem rgba(0, 0, 0, 0.35));
+}
+
+.ew-good__name {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.ew-good__stat {
+  font-family: var(--num);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+
+.ew-good__desc {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+.ew-good .ew-action {
+  grid-template-columns: auto auto;
+  gap: 0.3rem;
+}
+
+.ew-forge__worn {
+  display: flex;
+  gap: 0.45rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 0.1rem dashed rgba(26, 20, 16, 0.3);
+}
+
+.ew-forge__bag {
+  display: grid;
+  grid-template-columns: repeat(4, 3.6rem);
+  gap: 0.45rem;
+}
+
+.ew-slot.is-picked {
+  outline: 0.18rem solid var(--ember);
+  outline-offset: 0.1rem;
+}
+
+/* The item on the anvil, in the tooltip's dark card. */
+.ew-forge__card {
+  padding: 0.55rem 0.75rem 0.62rem;
+  color: var(--paper);
+  background: linear-gradient(180deg, rgba(40, 28, 19, 0.97), rgba(22, 15, 10, 0.97));
+  border: 0.1rem solid #6e5034;
+  border-radius: 0.35rem;
+}
+
+.ew-forge__note {
+  margin: 0.55rem 0 0.25rem;
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+
+.ew-forge__note:empty {
+  display: none;
+}
+
+.ew-respec {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+/* A respec row has no icon: the text, then the priced button. */
+.ew-respec .ew-good {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.ew-respec__help {
+  margin-top: 0.6rem;
+  font-size: 0.76rem;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+/* ---- Smithy panel (打造 / 铁砧; the anvil tab shares the merchant's .ew-forge) --------------- */
+
+.ew-panel--smithy {
+  width: 52rem; /* the header holds durability, repair and the tabs */
+}
+
+.ew-smithy__forge {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.ew-smithy__help {
+  margin-top: 0.6rem;
+  font-size: 0.76rem;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+/* ---- Rift trial: the altar panel ---------------------------------------------------------- */
+
+.ew-panel--trial {
+  grid-area: panel;
+  align-self: start;
+  width: 19.5rem;
+}
+
+.ew-altar__focus {
+  margin-bottom: 0.2rem;
+  font: 1.05rem/1.2 var(--kai);
+  color: var(--focus);
+  text-shadow: 0 0.05rem 0 rgba(0, 0, 0, 0.35);
+}
+
+.ew-altar__desc {
+  font: 0.76rem/1.5 var(--sans);
+  color: var(--ink-2);
+}
+
+.ew-altar__tier {
+  align-items: center;
+}
+
+.ew-altar__stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ew-altar__step {
+  width: 1.7rem;
+  height: 1.55rem;
+  padding: 0;
+  font: 1rem/1 var(--sans);
+}
+
+.ew-altar__row {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.ew-altar__label {
+  color: var(--ink-3);
+}
+
+.ew-altar__value {
+  color: var(--ink);
+}
+
+.ew-altar__foot {
+  display: grid;
+  flex: none;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.ew-altar__note {
+  font-size: 0.76rem;
+  color: var(--blood);
+}
+
+.ew-altar__note:empty {
+  display: none;
+}
+
+/* ---- Building panel ------------------------------------------------------------------------ */
+
+.ew-panel--building {
+  grid-area: panel;
+  align-self: start;
+  width: 19.5rem;
+}
+
+.ew-pips {
+  display: inline-flex;
+  gap: 0.2rem;
+  vertical-align: -0.05rem;
+}
+
+.ew-pips i {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 0.1rem solid var(--ink-2);
+  border-radius: 50%;
+}
+
+.ew-pips i.is-on {
+  background: radial-gradient(circle at 35% 30%, #ffe4a0, var(--gold) 60%, #8a6414);
+  border-color: var(--ink);
+}
+
+.ew-bld {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.ew-bld__art {
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 252, 240, 0.7), rgba(203, 179, 132, 0.3) 72%);
+  border: 0.1rem solid rgba(26, 20, 16, 0.35);
+  border-radius: 0.45rem 0.35rem 0.5rem 0.3rem;
+}
+
+.ew-bld__img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.12rem 0.1rem rgba(26, 20, 16, 0.4));
+}
+
+.ew-bld__info {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ew-bld__stat {
+  font: 0.72rem/1.45 var(--sans);
+  color: var(--ink-2);
+}
+
+.ew-bld__next {
+  margin-top: 0.6rem;
+  padding: 0.32rem 0.5rem 0.36rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: #3d6322;
+  background: rgba(79, 122, 46, 0.1);
+  border-left: 0.2rem solid var(--ok);
+  border-radius: 0.15rem 0.3rem 0.3rem 0.15rem;
+}
+
+.ew-bld__actions {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.ew-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ew-action__btn {
+  padding: 0.3rem 0.75rem 0.34rem;
+  font-size: 0.92rem;
+}
+
+.ew-bld__demolish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 0.1rem dashed rgba(26, 20, 16, 0.3);
+}
+
+.ew-bld__demolish .ew-btn {
+  padding: 0.28rem 0.7rem 0.32rem;
+  font-size: 0.88rem;
+}
+
+.ew-bld__refund {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+/* ---- Hero chat ------------------------------------------------------------------------------- */
+
+/* Docked in the left column's lower corner, clear of the player and the heroes around them. */
+.ew-panel--chat {
+  grid-area: side;
+  align-self: end;
+  width: 25rem;
+}
+
+.ew-panel--chat .ew-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ew-chat__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.12rem 0.45rem 0.14rem 0.3rem;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  border: 0.08rem solid rgba(26, 20, 16, 0.35);
+  border-radius: 1rem;
+}
+
+.ew-chat__toggle:hover {
+  background: rgba(26, 20, 16, 0.08);
+}
+
+.ew-chat__toggle-glyph {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.ew-chat__to {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ew-chat__label {
+  margin-right: 0.1rem;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+/* Each hero's chip in its colour (.ew-hero--{id} sets --hc). */
+.ew-chat__chip {
+  padding: 0.12rem 0.6rem 0.16rem;
+  font-size: 0.86rem;
+  border: 0.1rem solid color-mix(in srgb, var(--hc, var(--ink-2)) 60%, transparent);
+  border-radius: 1rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.ew-chat__chip:hover {
+  background: rgba(26, 20, 16, 0.08);
+}
+
+.ew-chat__chip.is-on {
+  color: #fff6e2;
+  background: var(--hc, var(--ink-2));
+  border-color: var(--hc, var(--ink-2));
+}
+
+.ew-chat__chip:disabled {
+  text-decoration: line-through;
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ew-chat__log {
+  height: 10.5rem;
+  padding: 0.35rem 0.55rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  background: rgba(26, 20, 16, 0.06);
+  border: 0.08rem solid rgba(26, 20, 16, 0.18);
+  border-radius: 0.3rem;
+}
+
+.ew-chat__line {
+  margin-bottom: 0.18rem;
+  overflow-wrap: anywhere;
+}
+
+.ew-chat__who {
+  color: var(--ink-3);
+}
+
+/* Hero names in their colour, deepened to read on the paper. */
+.ew-chat__chip,
+.ew-chat__line--hero .ew-chat__who {
+  color: color-mix(in srgb, var(--hc, var(--ink-2)) 60%, var(--ink));
+}
+
+.ew-chat__who::after {
+  content: "：";
+}
+
+.ew-chat__line--player {
+  color: var(--ink-2);
+}
+
+.ew-chat__line--system {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.ew-chat__line--system.is-ok {
+  color: var(--ok);
+}
+
+.ew-chat__line--system.is-error {
+  color: var(--blood);
+}
+
+.ew-chat__help,
+.ew-chat__typing {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.ew-chat__typing::after {
+  content: "……";
+}
+
+.ew-chat__typing:not([hidden]) {
+  animation: ew-thinking 0.8s ease-in-out infinite alternate;
+}
+
+.ew-chat__hint {
+  padding: 0.28rem 0.5rem 0.32rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  background: rgba(212, 169, 60, 0.16);
+  border-left: 0.2rem solid var(--gold);
+  border-radius: 0.15rem 0.3rem 0.3rem 0.15rem;
+}
+
+.ew-chat__quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.ew-chat__order,
+.ew-chat__send,
+.ew-chat__keybtn {
+  padding: 0.26rem 0.5rem 0.3rem;
+  font-size: 0.86rem;
+}
+
+.ew-chat__say,
+.ew-chat__keyrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* The one place the HUD takes typing: text can be selected and edited. */
+.ew-chat__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0.32rem 0.55rem 0.36rem;
+  font: 0.92rem/1.2 var(--kai);
+  color: var(--ink);
+  background: rgba(255, 250, 235, 0.7);
+  border: 0.1rem solid var(--ink-2);
+  border-radius: 0.4rem 0.3rem 0.45rem 0.25rem;
+  box-shadow: inset 0 0.1rem 0.2rem rgba(26, 20, 16, 0.18);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ew-chat__field:focus {
+  border-color: var(--ember-lo);
+  box-shadow: inset 0 0.1rem 0.2rem rgba(26, 20, 16, 0.18), 0 0 0 0.12rem rgba(255, 154, 60, 0.45);
+}
+
+.ew-chat__field::placeholder {
+  color: var(--ink-3);
+  opacity: 0.8;
+}
+
+.ew-chat__field:read-only {
+  background: rgba(26, 20, 16, 0.08);
+}
+
+.ew-chat__field--key {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+}
+
+.ew-chat__key {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.45rem;
+  border-top: 0.1rem dashed rgba(26, 20, 16, 0.3);
+}
+
+.ew-chat__keylabel {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.ew-chat__note {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.ew-chat__link {
+  margin-left: 0.3rem;
+  color: var(--ember-lo);
+}
+
+/* ---- Screens: shared sheet parts ----------------------------------------------------------- */
+
+.ew-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.ew-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.12rem solid rgba(26, 20, 16, 0.6);
+  box-shadow: 0 0.2rem 0 -0.08rem rgba(26, 20, 16, 0.14);
+}
+
+.ew-sheet__glyph {
+  width: 1.9rem;
+  height: 1.9rem;
+  --g2: var(--ember-lo);
+}
+
+.ew-sheet__title {
+  font-size: 1.55rem;
+  letter-spacing: 0.14em;
+}
+
+.ew-sheet__note {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+.ew-sheet__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
+}
+
+.ew-ctrl {
+  display: grid;
+  grid-template-rows: repeat(var(--rows), auto);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.36rem 1.4rem;
+}
+
+.ew-ctrl__row {
+  display: grid;
+  grid-template-columns: 5.8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ew-ctrl__keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+
+.ew-ctrl__do {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* ---- Title screen -------------------------------------------------------------------------- */
+
+.ew-screen--title {
+  display: block;
+  overflow: hidden;
+  background: #07080b;
+}
+
+.ew-title__art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ew-title__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ew-drift 48s ease-in-out infinite alternate;
+}
+
+.ew-title__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 8%, rgba(4, 5, 10, 0.55), transparent 70%),
+    linear-gradient(90deg, rgba(5, 4, 3, 0.7) 0%, rgba(5, 4, 3, 0.3) 34%, transparent 55%),
+    linear-gradient(0deg, rgba(5, 4, 3, 0.65) 0%, transparent 28%);
+}
+
+.ew-logo {
+  position: absolute;
+  top: 2.6rem;
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+  color: #f7e6c0;
+  animation: ew-fade-in 1.6s ease-out;
+}
+
+.ew-logo__name {
+  font-size: 5.4rem;
+  line-height: 1.05;
+  letter-spacing: 0.24em;
+  margin-right: -0.24em;
+  white-space: nowrap;
+  text-shadow:
+    0 0.2rem 0 #1a0d05,
+    0 0 1.2rem rgba(255, 140, 40, 0.55),
+    0 0 3.2rem rgba(255, 110, 20, 0.35);
+  animation: ew-flicker 5s ease-in-out infinite;
+}
+
+.ew-logo__latin {
+  margin-top: 0.35rem;
+  font: 600 0.95rem/1 var(--num);
+  letter-spacing: 0.9em;
+  margin-right: -0.9em;
+  color: var(--ember-hi);
+  text-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.8);
+}
+
+.ew-logo__tagline {
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: #e6d3ad;
+  text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.9);
+}
+
+.ew-screen--title.is-unfolded .ew-logo__tagline {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* The language switch in the top corner, over the art: the page's language lit, the other dim. */
+.ew-lang {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.6rem;
+  display: flex;
+  gap: 0.3rem;
+  animation: ew-fade-in 1.6s ease-out;
+}
+
+.ew-lang__opt {
+  padding: 0.2rem 0.5rem;
+  font: 0.9rem/1.2 var(--num);
+  color: #cdb994;
+  border-bottom: 0.08rem solid transparent;
+  text-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.9);
+}
+
+.ew-lang__opt:hover {
+  color: #f7e6c0;
+}
+
+.ew-lang__opt.is-on {
+  color: var(--ember-hi);
+  border-bottom-color: currentColor;
+  cursor: default;
+}
+
+.ew-title__menu {
+  position: absolute;
+  top: 50%;
+  left: 4rem;
+  display: grid;
+  gap: 0.75rem;
+  width: 21rem;
+  padding: 1.45rem 1.55rem 1.35rem;
+  translate: 0 -38%;
+  animation: ew-rise 0.7s var(--ease-out) 0.2s both;
+}
+
+.ew-title__menu > .ew-sheet__title {
+  text-align: center;
+}
+
+.ew-diffs {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ew-diffs__opt {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem 0.55rem 0.6rem;
+  color: var(--ink);
+  background: rgba(255, 250, 235, 0.22);
+  border: 0.1rem solid rgba(26, 20, 16, 0.26);
+  border-radius: 0.45rem 0.35rem 0.5rem 0.3rem;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.ew-diffs__opt:hover {
+  background: rgba(255, 250, 235, 0.5);
+  border-color: rgba(26, 20, 16, 0.5);
+}
+
+.ew-diffs__opt.is-on {
+  background: rgba(194, 87, 27, 0.12);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 0.06rem var(--ink);
+}
+
+.ew-diff__box {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.12rem;
+  border: 0.14rem solid var(--ink-2);
+  border-radius: 0.2rem 0.35rem 0.25rem 0.3rem;
+}
+
+.ew-diff__check {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.35rem -0.1rem 0 0;
+  color: var(--blood);
+  opacity: 0;
+  scale: 0.5;
+  transition: opacity 0.15s, scale 0.25s var(--ease-pop);
+}
+
+.ew-diffs__opt.is-on .ew-diff__check {
+  opacity: 1;
+  scale: 1;
+}
+
+.ew-diff__text {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.ew-diff__name {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+
+.ew-diff__desc {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.ew-diff__line {
+  font: 0.66rem/1.35 var(--sans);
+  color: var(--ink-3);
+}
+
+.ew-title__menu > .ew-btn--big {
+  margin-top: 0.3rem;
+}
+
+.ew-title__help {
+  justify-self: center;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ew-title__help:hover {
+  color: var(--ink);
+  filter: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ew-title__help:active {
+  translate: none;
+  box-shadow: none;
+}
+
+.ew-title__touch {
+  display: none;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--blood);
+}
+
+@media not all and (any-pointer: fine) {
+  .ew-title__touch {
+    display: block;
+  }
+}
+
+.ew-title__side {
+  position: absolute;
+  top: 50%;
+  left: 26.5rem;
+  display: grid;
+  gap: 0.8rem;
+  width: 38rem;
+  padding: 1.45rem 1.7rem 1.5rem;
+  translate: 0 -38%;
+  animation: ew-slide-in 0.3s var(--ease-out);
+}
+
+.ew-title__side > .ew-sheet__title {
+  padding-bottom: 0.45rem;
+  border-bottom: 0.12rem solid rgba(26, 20, 16, 0.6);
+}
+
+.ew-title__heroes > .ew-btn--big {
+  justify-self: end;
+  min-width: 12rem;
+}
+
+/* The hero pick: three cards side by side, each a portrait over its name, numbers and factions. */
+.ew-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.ew-picks__opt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem 0.6rem;
+  color: var(--ink);
+  text-align: left;
+  background: rgba(255, 250, 235, 0.22);
+  border: 0.1rem solid rgba(26, 20, 16, 0.26);
+  border-radius: 0.45rem 0.35rem 0.5rem 0.3rem;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.ew-picks__opt:hover {
+  background: rgba(255, 250, 235, 0.5);
+  border-color: rgba(26, 20, 16, 0.5);
+}
+
+.ew-picks__opt.is-on {
+  background: rgba(194, 87, 27, 0.12);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 0.06rem var(--ink);
+}
+
+.ew-pick__frame {
+  height: 7.5rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #54406c, #1b1322 72%);
+  border: 0.1rem solid var(--ink-2);
+  border-radius: 0.3rem;
+}
+
+.ew-pick__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: saturate(0.75) brightness(0.85);
+  transition: filter 0.2s;
+}
+
+.ew-picks__opt.is-on .ew-pick__portrait,
+.ew-picks__opt:hover .ew-pick__portrait {
+  filter: none;
+}
+
+.ew-pick__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.45rem;
+}
+
+.ew-pick__name {
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+
+.ew-pick__role {
+  font-size: 0.78rem;
+  color: var(--blood);
+}
+
+.ew-pick__line {
+  font: 0.66rem/1.35 var(--sans);
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+
+.ew-pick__desc {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.ew-pick__factions {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  border-top: 0.08rem dashed rgba(26, 20, 16, 0.35);
+}
+
+.ew-pick__faction {
+  font-size: 0.78rem;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* ---- Pause screen -------------------------------------------------------------------------- */
+
+.ew-screen--pause {
+  background: radial-gradient(ellipse at 50% 50%, rgba(10, 7, 5, 0.35), rgba(5, 3, 2, 0.72));
+  backdrop-filter: blur(5px) saturate(0.8);
+  -webkit-backdrop-filter: blur(5px) saturate(0.8);
+  animation: ew-fade-in 0.2s ease-out;
+}
+
+.ew-pause {
+  width: 58rem;
+  max-height: calc(100% - 3rem);
+  padding: 1.4rem 1.8rem 1.4rem;
+  animation: ew-rise 0.3s var(--ease-out);
+}
+
+.ew-pause__body {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.ew-pause__settings {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-right: 2rem;
+  border-right: 0.1rem dashed rgba(26, 20, 16, 0.3);
+}
+
+.ew-pause__label {
+  font-size: 1.05rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-3);
+}
+
+.ew-pause__settings > .ew-pause__label:not(:first-child) {
+  margin-top: 0.7rem;
+}
+
+.ew-pause__settings > .ew-seg {
+  justify-self: start;
+}
+
+.ew-pause__controls {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+/* ---- End screens --------------------------------------------------------------------------- */
+
+.ew-screen--end {
+  background: radial-gradient(ellipse at 50% 50%, rgba(10, 7, 5, 0.3), rgba(4, 2, 1, 0.8));
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: ew-fade-in 0.8s ease-out;
+}
+
+.ew-screen--gameover {
+  background: radial-gradient(ellipse at 50% 50%, rgba(40, 6, 4, 0.35), rgba(8, 1, 1, 0.86));
+}
+
+.ew-screen--victory {
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 190, 110, 0.18), rgba(20, 10, 4, 0.78));
+}
+
+.ew-end {
+  width: 34rem;
+  padding: 2.3rem 2.4rem 1.7rem;
+  text-align: center;
+  animation: ew-rise 0.6s var(--ease-out) 0.25s both;
+}
+
+.ew-end__head {
+  display: grid;
+  justify-items: center;
+}
+
+.ew-end__crest {
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  translate: -50% 0;
+  background: radial-gradient(circle at 50% 35%, #3b2a1d, #140c07 75%);
+  border: 0.18rem solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.14rem rgba(232, 217, 181, 0.75), 0 0.35rem 0.7rem rgba(0, 0, 0, 0.5);
+}
+
+.ew-end__crestglyph {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.ew-screen--gameover .ew-end__crestglyph {
+  color: #e8d8c0;
+  filter: drop-shadow(0 0 0.45rem rgba(226, 72, 60, 0.85));
+}
+
+.ew-screen--victory .ew-end__crest {
+  background: radial-gradient(circle at 50% 40%, #f7c35c, #b8561c 80%);
+}
+
+.ew-screen--victory .ew-end__crestglyph {
+  color: #fff6da;
+  filter: drop-shadow(0 0 0.5rem rgba(255, 220, 120, 0.9));
+}
+
+.ew-end__title {
+  font-size: 2.7rem;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  margin-right: -0.22em;
+}
+
+.ew-screen--gameover .ew-end__title {
+  color: #6e1710;
+}
+
+.ew-end__text {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+.ew-end__note {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.ew-end__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+
+.ew-end__stat {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-areas: "glyph label" "glyph value";
+  align-items: center;
+  gap: 0.05rem 0.65rem;
+  padding: 0.55rem 0.8rem 0.6rem;
+  text-align: left;
+  background: rgba(26, 20, 16, 0.06);
+  border: 0.1rem solid rgba(26, 20, 16, 0.22);
+  border-radius: 0.45rem 0.35rem 0.5rem 0.3rem;
+}
+
+.ew-end__glyph {
+  grid-area: glyph;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--ink-2);
+  --g2: var(--ember-lo);
+}
+
+.ew-end__label {
+  grid-area: label;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.ew-end__value {
+  grid-area: value;
+  min-width: 0;
+  font: 700 1.4rem/1.15 var(--num);
+  color: var(--ink);
+}
+
+.ew-end__none {
+  font: 1rem var(--kai);
+  color: var(--ink-3);
+}
+
+.ew-end__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  margin-top: 0.1rem;
+  padding: 0.1rem 0.55rem 0.1rem 0.12rem;
+  font: 0.9rem/1.2 var(--kai);
+  color: var(--rc);
+  background: #22170f;
+  border: 0.08rem solid color-mix(in srgb, var(--rc) 70%, transparent);
+  border-radius: 0.35rem;
+  cursor: help;
+}
+
+.ew-end__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.ew-end__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ew-end__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ew-end__endless {
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-line; /* a sentence a line */
+  color: var(--ink-2);
+  border: 0.1rem dashed rgba(26, 20, 16, 0.35);
+  border-radius: 0.35rem;
+}
+
+/* ---- Player progression: level strip, skill slots, 修行 panel ------------------------------ */
+
+/* The quick bar and the R V X slots share a row; the level strip spans it from above. */
+.ew-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+}
+
+.ew-dock__row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.ew-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.3rem;
+}
+
+.ew-progress__seal {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -0.5rem 0 -0.3rem;
+  color: #ffe9bf;
+  background: radial-gradient(circle at 50% 35%, #7a3f18, #3a1c0b 75%);
+  border: 0.14rem solid #0f0905;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.12rem rgba(212, 169, 60, 0.75), 0 0.2rem 0.5rem rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.ew-progress__seal:hover {
+  filter: brightness(1.2);
+}
+
+.ew-progress__lv {
+  position: absolute;
+  top: 0.28rem;
+  font: 600 0.46rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.ew-progress__n {
+  margin-top: 0.4rem;
+  font: 700 1.05rem/1 var(--num);
+  text-shadow: 0 0.06rem 0 #000;
+}
+
+/* Points to spend: an ember dot on the seal. */
+.ew-progress__seal.has-points::after {
+  content: "";
+  position: absolute;
+  top: -0.12rem;
+  right: -0.12rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: radial-gradient(circle at 40% 35%, var(--ember-hi), var(--ember) 55%, var(--ember-lo));
+  border: 0.1rem solid #2a1206;
+  border-radius: 50%;
+  box-shadow: 0 0 0.5rem var(--ember);
+  animation: ew-points 1.4s ease-in-out infinite alternate;
+}
+
+.ew-progress__xp {
+  flex: 1;
+  height: 0.95rem;
+  border-color: #0f0905;
+  background: rgba(10, 6, 3, 0.72);
+}
+
+.ew-progress__xp .ew-meter__num {
+  font-size: 0.58rem;
+  line-height: 0.75rem;
+}
+
+/* The R V X slots, in a wooden frame like the quick bar's. */
+.ew-skillbar {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.42rem 0.55rem;
+  background: var(--wood-bg);
+  border: 0.18rem solid var(--wood-edge);
+  border-radius: 0.8rem 0.6rem 0.75rem 0.65rem;
+  box-shadow: var(--wood-shadow);
+}
+
+.ew-skill {
+  --sc: #c9b48a;
+  overflow: hidden;
+  color: var(--sc);
+}
+
+.ew-skill[data-faction="skyfire"] {
+  --sc: #ff9a3c;
+}
+
+.ew-skill[data-faction="bedrock"] {
+  --sc: #d9c07a;
+}
+
+.ew-skill[data-faction="nightblade"] {
+  --sc: #a7b8f0;
+}
+
+.ew-skill[data-faction="wrath"] {
+  --sc: #ff6a4a;
+}
+
+.ew-skill[data-faction="windhunt"] {
+  --sc: #9fe8c8;
+}
+
+.ew-skill[data-faction="frost"] {
+  --sc: #a8dcff;
+}
+
+.ew-skill__mark {
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--sc) 55%, transparent));
+}
+
+/* The cooldown: a dark sweep that uncovers the slot clockwise as the skill comes back. */
+.ew-skill__sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(rgba(8, 5, 3, 0.74) calc(var(--cd, 0) * 360deg), transparent 0);
+  pointer-events: none;
+}
+
+.ew-skill__time {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 1.15rem/1 var(--num);
+  color: #fffaf0;
+  text-shadow: 0 0 0.3rem #000, 0 0.08rem 0 #000;
+  pointer-events: none;
+}
+
+.ew-skill.is-locked .ew-skill__mark {
+  font-size: 1.3rem;
+  color: rgba(255, 232, 196, 0.2);
+  filter: none;
+}
+
+.ew-skill.is-cooling .ew-skill__mark {
+  filter: grayscale(0.6) brightness(0.7);
+}
+
+.ew-skill.is-active {
+  border-color: var(--sc);
+  box-shadow: inset 0 0 0.8rem color-mix(in srgb, var(--sc) 45%, transparent), 0 0 0.8rem color-mix(in srgb, var(--sc) 55%, transparent);
+}
+
+/* The 修行 panel. */
+.ew-panel--cultivate {
+  width: 58rem;
+}
+
+.ew-cult__xp .ew-meter {
+  width: 14rem;
+  margin-right: 0.6rem;
+}
+
+.ew-cult {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.ew-cult__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.ew-cult__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.08rem solid var(--ink-line);
+}
+
+.ew-cult__h {
+  margin: 0;
+  font: 1.15rem/1.2 var(--kai);
+  color: var(--ink);
+}
+
+.ew-cult__points {
+  font: 700 0.8rem/1 var(--num);
+  color: var(--ember-lo);
+}
+
+.ew-cult__note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.ew-cult__note:empty {
+  display: none;
+}
+
+.ew-cult__plus {
+  align-self: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  font: 700 1.2rem/1 var(--num);
+}
+
+.ew-attr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name value plus" "desc desc plus";
+  gap: 0.1rem 0.5rem;
+  padding: 0.35rem 0.45rem;
+  background: rgba(255, 250, 235, 0.3);
+  border: 0.1rem solid rgba(26, 20, 16, 0.35);
+  border-radius: 0.4rem 0.3rem 0.45rem 0.3rem;
+}
+
+.ew-attr__name {
+  grid-area: name;
+  font: 1rem/1.2 var(--kai);
+  color: var(--ink);
+}
+
+.ew-attr__value {
+  grid-area: value;
+  font: 700 1rem/1.2 var(--num);
+  color: var(--ink);
+}
+
+.ew-attr__desc {
+  grid-area: desc;
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+.ew-attr .ew-cult__plus {
+  grid-area: plus;
+}
+
+.ew-factions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.ew-faction {
+  --sc: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem 0.55rem 0.6rem;
+  background: rgba(255, 250, 235, 0.35);
+  border: 0.12rem solid color-mix(in srgb, var(--sc) 70%, var(--ink));
+  border-top-width: 0.3rem;
+  border-radius: 0.5rem 0.4rem 0.55rem 0.35rem;
+}
+
+.ew-faction--skyfire {
+  --sc: #b8421c;
+}
+
+.ew-faction--bedrock {
+  --sc: #8a6a1c;
+}
+
+.ew-faction--nightblade {
+  --sc: #4c5f9c;
+}
+
+.ew-faction--wrath {
+  --sc: #a8261c;
+}
+
+.ew-faction--windhunt {
+  --sc: #2f7a5c;
+}
+
+.ew-faction--frost {
+  --sc: #3a7aa8;
+}
+
+.ew-faction__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.4rem;
+}
+
+.ew-faction__glyph {
+  font-size: 1.3rem;
+  color: var(--sc);
+}
+
+.ew-faction__name {
+  margin: 0;
+  font: 1.25rem/1.2 var(--kai);
+  color: var(--ink);
+}
+
+.ew-faction__role {
+  padding: 0.05rem 0.35rem 0.08rem;
+  font-size: 0.66rem;
+  color: #fff3dc;
+  background: var(--sc);
+  border-radius: 0.2rem;
+}
+
+.ew-faction__desc {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.ew-faction__skills {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+  list-style: none;
+}
+
+.ew-faction__skills li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ew-faction__pick {
+  margin-top: auto;
+}
+
+.ew-cult__tag {
+  padding: 0.05rem 0.3rem 0.08rem;
+  font-size: 0.62rem;
+  white-space: nowrap;
+  color: var(--ink-2);
+  border: 0.08rem solid var(--ink-line);
+  border-radius: 0.2rem;
+}
+
+/* The actives take whole lines; the two passives, short, share one. */
+.ew-skillrows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.ew-skillrow--active {
+  grid-column: 1 / -1;
+}
+
+.ew-skillrow {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  grid-template-areas: "mark head plus" "mark desc plus" "mark next plus";
+  gap: 0.12rem 0.55rem;
+  padding: 0.35rem 0.45rem;
+  background: rgba(255, 250, 235, 0.3);
+  border: 0.1rem solid rgba(26, 20, 16, 0.35);
+  border-radius: 0.4rem 0.3rem 0.45rem 0.3rem;
+}
+
+.ew-skillrow__mark {
+  grid-area: mark;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.4rem;
+  color: #ffd9a0;
+  background: radial-gradient(circle at 50% 34%, #4b3524, #22160e 76%);
+  border: 0.12rem solid #0f0905;
+  border-radius: 0.4rem 0.3rem 0.45rem 0.3rem;
+}
+
+.ew-skillrow--passive .ew-skillrow__mark {
+  border-radius: 50%;
+}
+
+.ew-skillrow__head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ew-skillrow__name {
+  font: 1rem/1.2 var(--kai);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ew-skillrow__lock {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--blood);
+}
+
+.ew-skillrow__desc,
+.ew-skillrow__next {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.ew-skillrow__desc {
+  grid-area: desc;
+}
+
+.ew-skillrow__next {
+  grid-area: next;
+  color: var(--ink-3);
+}
+
+.ew-skillrow .ew-cult__plus {
+  grid-area: plus;
+}
+
+.ew-skillrow.is-locked .ew-skillrow__mark {
+  filter: grayscale(1) brightness(0.7);
+}
+
+.ew-skillrow.is-locked :is(.ew-skillrow__name, .ew-skillrow__desc) {
+  opacity: 0.6;
+}
+
+.ew-pips {
+  display: flex;
+  gap: 0.18rem;
+}
+
+.ew-pip {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: rgba(26, 20, 16, 0.15);
+  border: 0.08rem solid var(--ink-2);
+  border-radius: 50%;
+}
+
+.ew-pip.is-on {
+  background: radial-gradient(circle at 40% 35%, var(--ember-hi), var(--ember) 60%, var(--ember-lo));
+  border-color: #6a2a0c;
+}
+
+.ew-cult__help {
+  margin: 0.6rem 0.1rem 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.ew-cult__help .ew-key {
+  margin: 0 0.1rem;
+}
+
+@keyframes ew-points {
+  to {
+    box-shadow: 0 0 0.9rem 0.1rem var(--ember-hi);
+  }
+}
+
+/* ---- English --------------------------------------------------------------------------------- */
+
+/* The page in English (<html lang="en">, set at boot from src/i18n): a book serif in place of the
+   Kaiti hand, and titles without the wide tracking that spaces out a few Chinese characters, which
+   would stretch an English word past its slot. */
+:root[lang="en"] {
+  --kai: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+:root[lang="en"] :is(.ew-btn--big, .ew-fx__whisper, .ew-respawn__title, .ew-goals__title, .ew-rail__title,
+  .ew-panel__title, .ew-boss__name, .ew-banner__title, .ew-hero__stamp, .ew-sheet__title, .ew-logo__name,
+  .ew-logo__tagline, .ew-diff__name, .ew-pick__name, .ew-pause__label, .ew-end__title, .ew-end__note) {
+  letter-spacing: normal;
+}
+
+/* Those titles also drop the negative margin that took back the tracking after the last character. */
+:root[lang="en"] :is(.ew-banner__title, .ew-hero__stamp, .ew-logo__name, .ew-end__title) {
+  margin-right: 0;
+}
+
+/* English hero copy runs a line longer than the Chinese; tighter leading keeps the temple unscrolled. */
+:root[lang="en"] :is(.ew-hero__desc, .ew-hero__skill) {
+  line-height: 1.26;
+}
+
+/* An English item name (affixes, then the base) outgrows the best-loot chip: it wraps instead. */
+:root[lang="en"] .ew-end__name {
+  white-space: normal;
+}
+
+/* The chat speaker's colon and the typing dots in English punctuation. */
+:root[lang="en"] .ew-chat__who::after {
+  content: ": ";
+}
+
+:root[lang="en"] .ew-chat__typing::after {
+  content: "\2026";
+}
+
+/* ---- Motion -------------------------------------------------------------------------------- */
+
+@keyframes ew-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ew-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+}
+
+@keyframes ew-slide-in {
+  from {
+    opacity: 0;
+    translate: -0.8rem 0;
+  }
+}
+
+@keyframes ew-drop {
+  from {
+    opacity: 0;
+    translate: 0 -1.2rem;
+  }
+}
+
+@keyframes ew-banner-in {
+  from {
+    opacity: 0;
+    translate: 0 -1rem;
+    scale: 0.96;
+  }
+}
+
+@keyframes ew-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes ew-stamp {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+@keyframes ew-throb {
+  50% {
+    scale: 1.08;
+  }
+}
+
+@keyframes ew-breathe {
+  to {
+    opacity: 0.86;
+  }
+}
+
+@keyframes ew-thinking {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes ew-heartbeat {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  18% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes ew-armed {
+  to {
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes ew-armed-slot {
+  from {
+    box-shadow: 0 0 0 0.12rem rgba(226, 72, 60, 0.9), 0 0 0.3rem rgba(226, 72, 60, 0.4);
+  }
+  to {
+    box-shadow: 0 0 0 0.18rem rgba(226, 72, 60, 1), 0 0 1rem rgba(226, 72, 60, 0.75);
+  }
+}
+
+@keyframes ew-legend {
+  50% {
+    box-shadow: inset 0 0 0.9rem color-mix(in srgb, var(--rc) 55%, transparent), 0 0 0.9rem color-mix(in srgb, var(--rc) 70%, transparent);
+  }
+}
+
+@keyframes ew-badge-low {
+  to {
+    box-shadow: inset 0 0.2rem 0.45rem rgba(0, 0, 0, 0.65), 0 0 0 0.14rem rgba(255, 110, 80, 0.95), 0 0 1rem rgba(255, 60, 40, 0.85);
+  }
+}
+
+@keyframes ew-drift {
+  from {
+    scale: 1.04;
+    translate: 0.6% 0.4%;
+  }
+  to {
+    scale: 1.12;
+    translate: -0.8% -0.6%;
+  }
+}
+
+@keyframes ew-flicker {
+  0%,
+  100% {
+    text-shadow: 0 0.2rem 0 #1a0d05, 0 0 1.2rem rgba(255, 140, 40, 0.55), 0 0 3.2rem rgba(255, 110, 20, 0.35);
+  }
+  45% {
+    text-shadow: 0 0.2rem 0 #1a0d05, 0 0 1.5rem rgba(255, 150, 50, 0.7), 0 0 3.8rem rgba(255, 110, 20, 0.45);
+  }
+  60% {
+    text-shadow: 0 0.2rem 0 #1a0d05, 0 0 1rem rgba(255, 130, 40, 0.45), 0 0 2.8rem rgba(255, 100, 20, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ew-ui *,
+  .ew-ui *::before,
+  .ew-ui *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
