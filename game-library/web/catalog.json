@@ -5487,6 +5487,47 @@
       ]
     },
     {
+      "id": "desert-bike-rally",
+      "zh": "公路乱斗",
+      "en": "Desert Bike Rally",
+      "category": "racing",
+      "playUrl": "https://ecojust.github.io/pureTV/games/desert-bike-rally/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/desert-bike-rally/android-entry.html",
+          "bytes": 800,
+          "sha256": "b5b5ece5dc01ec88b6f6e2823687c5f60c6b6501af39e60127d59df48b9becf5"
+        },
+        {
+          "path": "web/desert-bike-rally/game-config.json",
+          "bytes": 332,
+          "sha256": "85347139c3da9f58b576be7b456a86738c0358ca240d072f770d518b8a801ea5"
+        },
+        {
+          "path": "web/desert-bike-rally/game.css",
+          "bytes": 1328,
+          "sha256": "b52eeb1616000d0dbed281579eea6872ef8a4b7b234cb37062fe228126100bcc"
+        },
+        {
+          "path": "web/desert-bike-rally/game.js",
+          "bytes": 10439,
+          "sha256": "03992e4cf28c6a3670539b463e3d1d21c6c498c0a9434e1b099a1981164e2f64"
+        },
+        {
+          "path": "web/desert-bike-rally/thumb.png",
+          "bytes": 45713,
+          "sha256": "fe057e4f9effe69a9dde2aedc1725c95ebc649751dfd9383658d0961c4acce8b"
+        },
+        {
+          "path": "web/desert-bike-rally/tv.html",
+          "bytes": 964,
+          "sha256": "2ef9709e6121afa4c4d81d803f2e7800adda89696754c6f1a0aaae84705f7cdb"
+        }
+      ]
+    },
+    {
       "id": "horizon-drive",
       "zh": "地平线驾驶",
       "en": "Horizon Drive",
