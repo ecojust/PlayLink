@@ -12904,6 +12904,108 @@
       ]
     },
     {
+      "id": "sandline",
+      "zh": "沙线行动",
+      "en": "Sandline",
+      "category": "action",
+      "upstream": "https://github.com/xilinnihao-afk/sandline-threejs-fps",
+      "playUrl": "https://ecojust.github.io/pureTV/games/sandline/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/sandline/LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "345c33d859e618f8cbdcd95b8ffa30d67066ea7ca4d7de2919fc89c0a7546747"
+        },
+        {
+          "path": "web/sandline/RAPIER-LICENSE.txt",
+          "bytes": 11343,
+          "sha256": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519"
+        },
+        {
+          "path": "web/sandline/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+        },
+        {
+          "path": "web/sandline/android-entry.html",
+          "bytes": 3148,
+          "sha256": "a71466da0f8bec12907fa02fe96cf046882a968da2519be1be6b1a3cdf39e6b0"
+        },
+        {
+          "path": "web/sandline/assets/hitRegionQA-QtGcZAeW.js",
+          "bytes": 1551,
+          "sha256": "1e4042f136ab71bdc257a20458adaf17cbbddc171479a03516f46b9c7364c7c4"
+        },
+        {
+          "path": "web/sandline/assets/index-9uhgAqk5.css",
+          "bytes": 7293,
+          "sha256": "352e20058e31521f1fb7acfcb3acf6529c0c96b201289c7466b6e8d46700c486"
+        },
+        {
+          "path": "web/sandline/assets/index-as8wUy00.js",
+          "bytes": 6120,
+          "sha256": "45fa7fc6f50110dd0724dbd35aa9bf1e1079a083aad8e03d82403cba557cc904"
+        },
+        {
+          "path": "web/sandline/assets/loadouts-DUfRvbwj.js",
+          "bytes": 5109,
+          "sha256": "43cadcee7e3b048bc2aadc8f041247b8b3847b3b2410b315f1764c8d6c800977"
+        },
+        {
+          "path": "web/sandline/assets/main-BeJvHC-5.css",
+          "bytes": 83199,
+          "sha256": "6f66f0f74809a6f52a61cd1c6213fbd6ec27daec784f2ed9fcefd79fef4776fd"
+        },
+        {
+          "path": "web/sandline/assets/main-C_mryinC.js",
+          "bytes": 2493582,
+          "sha256": "8fd21f2b66796176cd4ec3d36b3ea390f64b3be9b4d35e2d86b680e0925d3efb"
+        },
+        {
+          "path": "web/sandline/assets/offlineModeQA-B8VWQtg1.js",
+          "bytes": 2091,
+          "sha256": "3eab44f034d720c518cb2d947fd85403a5ec85854d0d06fd6c7f4eb62fc245d3"
+        },
+        {
+          "path": "web/sandline/assets/startup-DDocedgz.js",
+          "bytes": 8741,
+          "sha256": "6119ecc696cd81f8dbf0b2be7ce068126e9a2d51aaf42cd0ecdf322916a5d779"
+        },
+        {
+          "path": "web/sandline/assets/three-DoO9NcJK.js",
+          "bytes": 584468,
+          "sha256": "a9437573eaab3dd3b20718f1331e722e9234ceff5332c52eefcbeb3eef3221b2"
+        },
+        {
+          "path": "web/sandline/assets/weaponSwitch-DLvUKwGs.js",
+          "bytes": 2273,
+          "sha256": "bfa3a1c6471ef3a81b1f14104ddbec6b5f621d3ab1dc58a77a6f06b141a62544"
+        },
+        {
+          "path": "web/sandline/game-config.json",
+          "bytes": 489,
+          "sha256": "8989548a2bbcfe8a9c2ce101f1ab30e63f5d4cdc7ce09ccd55941f680ff8e6e4"
+        },
+        {
+          "path": "web/sandline/icon.svg",
+          "bytes": 381,
+          "sha256": "dcabfa96c3b80a47eabf5a92d6a9a7f3dd296abc0635f5f2487279b43b100385"
+        },
+        {
+          "path": "web/sandline/thumb.png",
+          "bytes": 343598,
+          "sha256": "a08fbdc8c971ac7cf5ce41213444a6d6194f35401f4a93403a13fbc05b563624"
+        },
+        {
+          "path": "web/sandline/tv.html",
+          "bytes": 3297,
+          "sha256": "d431b89d92b70fae974c72a059740f755e1c624e89e01784387b5cfa2c1a0269"
+        }
+      ]
+    },
+    {
       "id": "valle-morta",
       "zh": "死亡山谷",
       "en": "Valle Morta",

@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-30-006](2026-11-30-006.md) | in-progress | 新增五款手柄网页游戏 | 球场对决、公路乱斗通过浏览器验证，另三款进行中。 |
+| [2026-11-30-006](2026-11-30-006.md) | in-progress | 新增五款手柄网页游戏 | 三款通过浏览器验证，荒野之笔中文适配进行中，长夜薪火待核实授权。 |
 | [2026-11-30-005](2026-11-30-005.md) | completed | 篮球双队全场赛与球星外观 | [《全场争锋》1.2](https://ecojust.github.io/pureTV/games/opus-2k/tv.html)重做单人跟拍、十人外观和篮球动作，双人共享全场。已验证四节、加时、模拟手柄和电视验包。[实拍对照](../reference/docs/guide/opus-2k/comparison.jpg) · [PR #159](https://github.com/ecojust/pureTV/pull/159) |
 | [2026-11-30-004](2026-11-30-004.md) | completed | 新增游戏《长风》 | [网页版](https://ecojust.github.io/pureTV/games/long-wind/tv.html)已上线，桌面输入、扫码手机、Wi-Fi 手柄与电视验包通过。[PR #156](https://github.com/ecojust/pureTV/pull/156) |
 | [2026-11-30-003](2026-11-30-003.md) | completed | 参考 GitHub 项目还原陆家嘴建筑 | 七个地标、明珠环与震旦国际大楼已建模，晴雨行车验证通过。[明珠环 PR #155](https://github.com/ecojust/pureTV/pull/155)[建筑实拍](../reference/docs/guide/lujiazui-drive/) · [PR #154](https://github.com/ecojust/pureTV/pull/154) |
