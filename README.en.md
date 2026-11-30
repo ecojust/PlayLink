@@ -86,15 +86,17 @@ Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi con
 
 Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 3.63 km circuit from Century Avenue past the Oriental Pearl Tower and back along the Huangpu River. [Play in English](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en) · [Route and controls (Chinese)](reference/docs/guide/lujiazui-drive/README.md)
 
+Full Court Rivals is a Chinese-language, 5-on-5 basketball game developed independently by pureTV and inspired by Opus 2K. Play a full-court match against the computer or a second player on the same device.
+
 <!-- game-index:start -->
 
-**57 games**
+**58 games**
 
-[Racing and sports (18)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
+[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (9)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (14)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### Racing and sports (18)
+### Racing and sports (19)
 
 <table>
   <tr>
@@ -123,8 +125,8 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/opus-2k/tv.html?lang=en"><img src="game-library/web/opus-2k/thumb.png" width="180" alt=""><br>Full Court Rivals</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
-    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
@@ -267,6 +269,7 @@ Licenses apply to the source revision used by pureTV. Each game’s bundled noti
 | Horizon Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [Undeclared](reference/docs/guide/horizon-drive/README.md) |
 | Lujiazui Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [Lujiazui map and scene](game-library/web/lujiazui-drive/) | vuyp (engine), pureTV (scene), OpenStreetMap contributors (map) | [Map data ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [Original game undeclared](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [Original release](https://maad-maxxing.vercel.app/) | Andrew Blumson | [Undeclared](game-library/web/maad-maxxing/NOTICE.md) |
+| Full Court Rivals | [pureTV source](game-library/web/opus-2k/) · [Opus 2K inspiration](https://genex.games/opus-2k) | pureTV contributors | [MIT](game-library/web/opus-2k/LICENSE.txt) |
 | Starry Nightrider | [Original release](https://starrynightrider.com/) | @ebbyamir | [Undeclared](game-library/web/starry-nightrider/NOTICE.txt) |
 | Alien Shooter | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | CF Transport Ship | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |

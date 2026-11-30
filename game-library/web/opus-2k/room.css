@@ -1,0 +1,22 @@
+#opus-room {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  padding: 7px 10px;
+  max-width: min(178px, 21vw);
+  border-radius: 6px;
+  background: #151923ed;
+  color: #fff;
+  text-align: right;
+  font: 12px/1.35 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  pointer-events: none;
+}
+#opus-room img { width: min(105px, 18vh); aspect-ratio: 1; image-rendering: pixelated; }
+#opus-room[hidden], #opus-room img[hidden] { display: none; }
+#opus-room[data-playing="true"] { top: calc(3vh + 2.7rem); right: 2.4vw; padding: 3px 6px; font-size: 10px; }

@@ -1,0 +1,40 @@
+{
+  "qr": "ZXing decoded screenshot of Android entry",
+  "phoneStart": true,
+  "phoneMovement": [
+    [
+      0,
+      -10,
+      0
+    ],
+    [
+      0,
+      -9.313606086551426,
+      0
+    ]
+  ],
+  "phoneShot": 1,
+  "phoneDisconnectPause": true,
+  "wifiMovement": [
+    [
+      0,
+      -9.056837385065181,
+      0
+    ],
+    [
+      0,
+      -9.049622341516185,
+      0.39231893302615095
+    ]
+  ],
+  "wifiPause": true,
+  "wifiAcknowledgements": 16,
+  "pageErrors": [],
+  "host": "Repository LanGameServer and WifiControllerServer on a JVM, Android bridge relayed to Chromium on loopback",
+  "phone": "Independent Chromium touch browser using the QR from android-entry.html; Chinese UI verified with lang=en",
+  "wifi": "Repository JoystickClient over TCP",
+  "movementSample": "[player id, world x (m), world z (m)]",
+  "physicalPhoneTested": false,
+  "physicalTvTested": false,
+  "physicalControllerTested": false
+}
