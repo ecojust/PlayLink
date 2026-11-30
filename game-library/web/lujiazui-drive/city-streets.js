@@ -4,7 +4,7 @@ const TAU=Math.PI*2;
 const glassColors=[0x7996a1,0x7295a7,0x99aaaa,0x789396,0x92abb1,0x688e9e];
 const stoneColors=[0xa29e92,0xb7afa0,0x9a9c9a,0xb8b2a6,0xa89a88];
 const XZ=p=>Array.isArray(p)?p:[p.x,p.z];
-function polygon(points) {
+export function polygon(points) {
   const a=points.map(XZ);
   if (a.length>1&&a[0][0]===a.at(-1)[0]&&a[0][1]===a.at(-1)[1]) a.pop();
   let area=0;
@@ -36,12 +36,12 @@ function shape(THREE,poly) {
   s.closePath();
   return s;
 }
-function roof(batch,poly,y,color,kind='solid') {
+export function roof(batch,poly,y,color,underside=false) {
   const geometry=new batch.THREE.ShapeGeometry(shape(batch.THREE,poly));
   const p=geometry.getAttribute('position'),index=geometry.index;
   for(let i=0;i<index.count;i+=3) {
     const tri=[0,1,2].map(j=>{const k=index.getX(i+j);return [p.getX(k),y,-p.getY(k)];});
-    batch.face(kind,tri,color);
+    batch.face('solid',underside ? tri.reverse() : tri,color);
   }
   geometry.dispose();
 }
@@ -50,43 +50,117 @@ function rise(batch,poly,y,h,kind,color,bay=2.65,storey=3.8) {
 }
 function scaled(poly,c,f) {return poly.map(([x,z])=>[c[0]+(x-c[0])*f,c[1]+(z-c[1])*f]);}
 
-function building(batch,detail,raw) {
-  const poly=polygon(raw.points);
-  if(poly.length<3)return;
-  const ctr=centroid(poly),seed=Math.floor(hash(Math.floor(ctr[0]*7),Math.floor(ctr[1]*11))*1e6);
-  const tint=(palette,n)=>palette[Math.floor(hash(seed,n)*palette.length)];
-  const h=Math.max(3.5,raw.height||16), tall=h>44;
-  const stone=tint(stoneColors,1),glass=tint(glassColors,2);
-  const lobby=Math.min(h*.30,tall?10:4.4);
-  rise(batch,poly,.01,lobby,'glass',tall?0x657f87:stone,tall?2.4:2.0,3.7);
-  rise(batch,poly,lobby,lobby+.42,'solid',stone);
-  const archStyle=hash(seed,7);
-  rise(batch,poly,lobby+.42,h,'glass',tall?glass:tint([0x9a9d97,0xb1ac9f,0x889a9d,0xa19788],3),tall?2.5:2.05,tall?4.05:3.3);
-  // Floors with projecting sill bands catch low sun on the river terraces.
-  if(h>20&&archStyle<.34) {
-    const rim=scaled(poly,ctr,1.008);
-    for(let i=lobby+8;i<h-3;i+=tall?16:7.4) rise(detail,rim,i,i+.54,'solid',stone);
-  }
-  if(tall&&archStyle>.60) {
-    for(let j=0;j<poly.length;j++) {
-      const a=poly[j],b=poly[(j+1)%poly.length];
-      const len=Math.hypot(a[0]-b[0],a[1]-b[1]);
-      if(len<12)continue;
-      const count=Math.min(9,Math.ceil(len/10));
-      const nx=(b[1]-a[1])/len*.17,nz=(a[0]-b[0])/len*.17;
-      for(let k=0;k<count;k++) {
-        const at=t=>[a[0]+(b[0]-a[0])*t+nx,a[1]+(b[1]-a[1])*t+nz];
-        const l=at(k/count),r=at(k/count+.62/len);
-        detail.face('solid',[[l[0],lobby,l[1]],[l[0],h,l[1]],[r[0],h,r[1]],[r[0],lobby,r[1]]],stone);
-      }
+const masonryUses = new Set([
+  'residential', 'apartments', 'dormitory', 'school', 'kindergarten', 'hospital', 'hotel', 'museum'
+]);
+
+// Locate a frontage from the outward normal of each footprint edge. This
+// keeps the main entrance oriented towards an actual mapped carriageway.
+function entrance(batch, poly, lobbyHeight, onRoad, trim) {
+  let frontage, nearest = 34;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const length = Math.hypot(b[0]-a[0], b[1]-a[1]);
+    if (length < 9) continue;
+    const tx = (b[0]-a[0])/length, tz = (b[1]-a[1])/length;
+    const x = (a[0]+b[0])/2, z = (a[1]+b[1])/2;
+    for (let d = 4; d < nearest; d += 4) {
+      if (!onRoad(x+tz*d, z-tx*d)) continue;
+      nearest = d;
+      frontage = (u,y,v) => [x+tx*u+tz*v, y, z+tz*u-tx*v];
+      break;
     }
   }
-  rise(batch,poly,h,h+.6,'solid',stone);
-  roof(batch,poly,h+.6,tall?0x859294:0xa2a096);
-  if(h>24&&archStyle>.43&&poly.length<32&&inside(...ctr,poly)) {
-    const housing=scaled(poly,ctr,tall?.46:.34),crest=h+Math.min(8,h*.06);
-    rise(detail,housing,h+.6,crest,'solid',tall?0x92a0a1:0xa7a79e);
-    roof(detail,housing,crest,0xb6b8af);
+  if (!frontage) return;
+  const door = Math.min(3.4, lobbyHeight-.35);
+  const front = (left,right,low,high,depth,color) => batch.face('solid', [
+    frontage(left,low,depth), frontage(left,high,depth),
+    frontage(right,high,depth), frontage(right,low,depth)
+  ], color);
+  // Glazed vestibule, paired sliding doors, and a shallow metal canopy.
+  front(-2.65,2.65,.04,door,.10,0x627980);
+  front(-1.52,1.52,.04,door-.25,.12,0x354d54);
+  for (const u of [-1.57,-.045,1.48]) front(u,u+.09,.04,door-.25,.14,0xb1b6b3);
+  // Keep the canopy shallower than the 1.8 m sidewalk and retain clearance
+  // along its full front edge at oblique intersections.
+  for (let u = -3.2; u <= 3.2; u += .8) {
+    const [x,,z] = frontage(u,0,1.65);
+    if (onRoad(x,z) || inside(x,z,poly)) return;
+  }
+  // Local positive depth points out from the facade, reversing plan winding.
+  prism(batch,frontage,[[-3.2,1.6],[3.2,1.6],[3.2,0],[-3.2,0]],door,door+.22,trim);
+}
+
+function building(batch, detail, raw, onRoad) {
+  const poly = polygon(raw.points);
+  if (poly.length < 3) return;
+  const center = centroid(poly), site = raw.parentId || raw.id;
+  const tint = (palette, salt) => palette[Math.floor(hash(site, salt) * palette.length)];
+  const base = Math.max(0, raw.baseHeight || 0), top = raw.height || 16;
+  if (top <= base) return;
+  const height = top - base, tall = top > 44;
+  const aurora = site === 164970992; // gold curtain wall on the riverfront
+  const hotel = site === 281580982 || site === 281583582; // Shangri-La wings
+  const retail = raw.kind === 'retail' || site === 40779113 || site === 526005642;
+  const masonry = hotel || masonryUses.has(raw.kind) ||
+    (!tall && !retail && raw.kind !== 'commercial' && raw.kind !== 'office');
+  const stone = hotel ? 0xc9bdab : aurora ? 0xc49b58 : tint(stoneColors, 1);
+  const glazing = aurora ? 0xcfb53b : tint(glassColors, 2);
+  const style = hash(site, 7);
+  // Keep mapped assemblies at their surveyed heights. A small mechanical
+  // penthouse fits inside the height of a simple, freestanding office block.
+  const penthouse = tall && !masonry && !retail && !aurora && !raw.hasParts &&
+    !raw.parentId && !raw.name && style > .6 && poly.length === 4 && inside(...center, poly);
+  const eave = penthouse ? top - Math.min(4.2, height * .05) : top;
+
+  // A mapped upper part starts above its podium. Carry its window grid to
+  // the roof without adding a second street entrance halfway up the facade.
+  let sill = base;
+  if (base === 0) {
+    const lobby = Math.min(height * .28, tall ? 8 : 4.6);
+    rise(batch, poly, .01, lobby, 'glass', aurora ? glazing : 0x72888e, 2.0, lobby);
+    sill = lobby + Math.min(.55, height * .05);
+    rise(batch, poly, lobby, sill, 'solid', stone);
+    if (!raw.parentId && lobby >= 3 && (retail || tall || raw.kind === 'office' || raw.kind === 'commercial')) {
+      entrance(detail, poly, lobby, onRoad, stone);
+    }
+  } else {
+    roof(batch, poly, base, stone, true);
+  }
+  const roofY = eave - Math.min(.65, height * .06);
+  // Signed bay/storey sizes select recessed windows or ribbon glazing in
+  // the shared facade shader. Magnitudes still express metres per window.
+  const bay = masonry ? -3.3 : retail ? 3.6 : 2.45;
+  const storey = retail ? -4.8 : masonry ? 3.25 : 4.05;
+  rise(batch, poly, sill, roofY, 'glass', masonry || retail ? stone : glazing, bay, storey);
+  rise(batch, poly, roofY, eave, 'solid', stone);
+  roof(batch, poly, eave, tall ? 0x859294 : 0xa2a096);
+  if (penthouse) {
+    const housing = scaled(poly, center, .48);
+    rise(batch, housing, eave, top, 'solid', 0x93a1a3);
+    roof(batch, housing, top, 0xb5b8b4);
+  }
+  if (height > 20 && (retail || (!masonry && !aurora && style < .34))) {
+    const rim = scaled(poly, center, 1.008);
+    for (let y = sill + (retail ? 4.8 : 12); y < roofY - 1; y += retail ? 4.8 : 16) {
+      rise(detail, rim, y, y + .45, 'solid', stone);
+    }
+  }
+  if ((tall && !masonry && style > .60) || retail) {
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
+      if (len < 12) continue;
+      const count = Math.ceil(len / (retail ? 9 : 12));
+      const at = (t, y) => [a[0] + dx*t + .17*dz/len, y, a[1] + dz*t - .17*dx/len];
+      // Retail piers separate the shopfronts at pavement level. Office
+      // mullions continue up the shaft, above the double-height lobby.
+      const lo = retail && base === 0 ? .01 : sill, hi = retail && base === 0 ? sill : roofY;
+      for (let j = 0; j < count; j++) {
+        const l = j / count, r = l + (retail ? .95 : .62) / len;
+        detail.face('solid', [at(l,lo), at(l,hi), at(r,hi), at(r,lo)], stone);
+      }
+    }
   }
 }
 
@@ -362,11 +436,12 @@ export function buildDistrict(THREE,root,map,baseMaterials) {
     }
     return cells.get(key).batch;
   };
+  const onRoad=roadGrid(map.roads);
   map.buildings.forEach(raw=>{
     const p=XZ(raw.points[0]);
-    building(batchFor(...p,'blocks'),batchFor(...p,'cornices'),raw);
+    building(batchFor(...p,'blocks'),batchFor(...p,'cornices'),raw,onRoad);
   });
-  const onRoad=roadGrid(map.roads),blocked=containsBuilding(map.buildings,map.landmarks);
+  const blocked=containsBuilding(map.buildings,map.landmarks);
   map.roads.forEach(road=>avenue(road,batchFor,onRoad,blocked));
   map.parks.forEach((p,i)=>park(batchFor,p,i,onRoad,blocked));
   promenade(map,batchFor);

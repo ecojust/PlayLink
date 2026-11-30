@@ -1,6 +1,6 @@
 // Geographic input and the driveable circuit use east/south coordinates in metres.
 import {
-  roadRows, routeSections, landmarkRows, buildingRows, parkRows, riverOutline, pudongBank
+  roadRows, routeSections, landmarkRows, buildingRows, buildingPartRows, parkRows, riverOutline, pudongBank
 } from './city-map-data.js';
 
 export const origin = { longitude: 121.5020, latitude: 31.2360 };
@@ -22,8 +22,14 @@ export const roads = roadRows.map(([id, name, lanes, oneway, width, pairs]) =>
   ({ id, name, lanes, oneway: Boolean(oneway), width, points: unpack(pairs) }));
 export const landmarks = landmarkRows.map(([id, name, osmId, height, x, z, pairs]) =>
   ({ id, name, osmId, height, x, z, points: unpack(pairs) }));
-export const buildings = buildingRows.map(([id, name, height, pairs]) =>
-  ({ id, name, height, points: unpack(pairs) }));
+export const buildings = buildingRows.map(([id, name, height, pairs, kind]) =>
+  ({ id, name, height, kind, points: unpack(pairs) }));
+const buildingsById = new Map(buildings.map(b => [b.id, b]));
+for (const [id, parentId, baseHeight, height, pairs] of buildingPartRows) {
+  const parent = buildingsById.get(parentId);
+  parent.hasParts = true;
+  buildings.push({id, parentId, baseHeight, height, name: parent.name, kind: parent.kind, points: unpack(pairs)});
+}
 export const parks = parkRows.map(([id, name, pairs]) => ({ id, name, points: unpack(pairs) }));
 export const river = unpack(riverOutline);
 export const shoreline = unpack(pudongBank);
