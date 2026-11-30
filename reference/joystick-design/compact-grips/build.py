@@ -289,6 +289,11 @@ def label(assembly, profile):
 def build(code):
     if not re.fullmatch(r'S\d{2}',code):
         raise ValueError(f'Expected a grip ID such as S01, got {code!r}')
+    if code == 'S11':
+        # S11 uses the saved S01 assembly, then changes its underside and hardware.
+        from runpy import run_path
+        run_path(str(ROOT/'S11'/'build_support.py'))['build'](label)
+        return
     dest = ROOT/code
     profile = json.loads((dest/'profile.json').read_text(encoding='utf-8'))
     if profile['id']!=code:
