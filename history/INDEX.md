@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | [2026-11-30-010](2026-11-30-010.md) | completed | Web 游戏原名与原作者 | 56 款 Web 游戏核对原名与署名，桌面卡片兼容旧目录。[PR #166](https://github.com/ecojust/pureTV/pull/166) |
 | [2026-11-30-009](2026-11-30-009.md) | completed | 游戏栏目手柄测试 | 游戏页右上角可查看 USB／蓝牙与 pureTV Wi-Fi 手柄输入；弹窗回归与 TCP 协议验证通过。[PR #165](https://github.com/ecojust/pureTV/pull/165) |
-| [2026-11-30-008](2026-11-30-008.md) | completed | 长夜薪火原版手柄与手动存档 | S 确认、取消覆盖、死亡恢复和刷新续玩已通过[存档验证](../reference/docs/guide/emberwake/QA.md)。 |
+| [2026-11-30-008](2026-11-30-008.md) | completed | 长夜薪火 Pages 直接游玩、暂停菜单存档 | 公开页面已上线，Esc 面板存档、死亡恢复及刷新续玩在线复验通过。[PR #168](https://github.com/ecojust/pureTV/pull/168) |
 | [2026-11-30-007](2026-11-30-007.md) | completed | 移除七款游戏，前三款可恢复原作 | [PR #161](https://github.com/ecojust/pureTV/pull/161) 已合并。[游戏主页](https://ecojust.github.io/pureTV/)已发布 55 款本地游戏及三个原站入口，七个旧地址均已下线。 |
 | [2026-11-30-006](2026-11-30-006.md) | in-progress | 新增五款手柄网页游戏 | 原四款交付记录见 006。长夜薪火后续改用原创荒野角色，见 [008](2026-11-30-008.md)。 |
 | [2026-11-30-005](2026-11-30-005.md) | completed | 篮球双队全场赛与球星外观 | [《全场争锋》1.2](https://ecojust.github.io/pureTV/games/opus-2k/tv.html)重做单人跟拍、十人外观和篮球动作，双人共享全场。已验证四节、加时、模拟手柄和电视验包。[实拍对照](../reference/docs/guide/opus-2k/comparison.jpg) · [PR #159](https://github.com/ecojust/pureTV/pull/159) |

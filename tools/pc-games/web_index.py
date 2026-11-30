@@ -10,7 +10,6 @@ from web_projects import WEB
 def write_index(output):
     catalog = json.loads((WEB / "catalog.json").read_text(encoding="utf-8"))["games"]
     links = []
-    adapter = ""
     for game in catalog:
         slug, title, english = (escape(game[key]) for key in ("id", "zh", "en"))
         second_title = f'<span lang="en">{english}</span>' if title != english else ""
@@ -19,9 +18,6 @@ def write_index(output):
             f'src="games/{slug}/thumb.png" alt=""><strong>{title}</strong>'
             f'{second_title}</a>'
         )
-        if slug == "emberwake":
-            adapter = (f'<p class="originals"><a href="games/{slug}/adapter.user.js">用脚本管理器安装《{title}》手柄支持 '
-                       f'<small lang="en">· Install with a userscript manager for {english} gamepad support</small></a></p>\n')
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text("""<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -42,8 +38,9 @@ strong,span{padding:0 .8rem}strong{margin-top:.5rem}span{color:#c3d0d5;font-size
 <a href="https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA">Claude 原作（需登录）<small lang="en"> · Sign-in required</small></a>
 <a lang="en" href="https://opus-2k.genex.technology/">Opus 5.5 NBA 2K</a>
 <a lang="en" href="https://soccar-one.vercel.app/">Soccar</a>
+<a href="https://dylanslife.com/games/emberwake/">长夜薪火 <small lang="en">· Emberwake</small></a>
 </nav>
-""" + adapter + "<main>" + "\n".join(links) + "</main></html>\n", encoding="utf-8")
+<main>""" + "\n".join(links) + "</main></html>\n", encoding="utf-8")
     (output / ".nojekyll").touch()
 
 

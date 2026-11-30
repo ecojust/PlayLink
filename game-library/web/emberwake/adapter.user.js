@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Emberwake · pureTV controller
 // @namespace    https://github.com/ecojust/pureTV
-// @version      1.1.0
+// @version      1.2.0
 // @description  Controller support and manual checkpoints for the original Emberwake.
 // @match        https://dylanslife.com/games/emberwake/*
 // @inject-into  page
@@ -42,7 +42,9 @@
   }
 
   function createCheckpointUI({ capture, restore, difficulties, heroes, resetControls }) {
-    let game, checkpoint, continueFrom, dialog, suppressS = false, deaths = 0;
+    let game, checkpoint, continueFrom, dialog, deaths = 0;
+    let saveButton, saveStatus;
+    const label = (zh, en) => document.documentElement.lang.startsWith('en') ? en : zh;
     let titleButton, titleObserver, savedSlot, backdrop;
 
     // Each run owns its death checkpoint. The persistent slot is only used
@@ -78,7 +80,7 @@
       titleButton.type = 'button';
       titleButton.id = 'emberwake-resume-checkpoint';
       titleButton.className = 'ew-btn';
-      titleButton.textContent = document.documentElement.lang === 'en' ? 'Continue from save' : '继续存档';
+      titleButton.textContent = label('继续存档', 'Continue from save');
       titleButton.addEventListener('click', () => {
         if (document.getElementById('ui')?.dataset.screen !== 'title' || !valid(savedSlot)) return;
         const { data } = savedSlot;
@@ -107,7 +109,30 @@
       addResumeButton();
     }).catch(() => {}); // Availability only matters when a player chooses to save.
 
-    function notify(message, kind = 'info') { game?.ui.toast(message, kind); }
+    function addSaveButton() {
+      const footer = document.querySelector('.ew-pause .ew-sheet__foot');
+      if (saveButton || !footer) return;
+      saveButton = document.createElement('button');
+      saveButton.type = 'button';
+      saveButton.id = 'emberwake-save-checkpoint';
+      saveButton.className = 'ew-btn';
+      saveButton.textContent = label('存档', 'Save');
+      saveButton.addEventListener('click', openPrompt);
+      footer.insertBefore(saveButton, footer.querySelector('.ew-btn--primary'));
+      saveStatus = document.createElement('p');
+      saveStatus.className = 'ew-sheet__note';
+      saveStatus.setAttribute('role', 'status');
+      saveStatus.hidden = true;
+      footer.after(saveStatus);
+    }
+
+    function notify(zh, en, kind = 'info') {
+      const message = label(zh, en);
+      if (saveStatus && game?.paused) {
+        saveStatus.hidden = false;
+        saveStatus.textContent = message;
+      } else game?.ui.toast(message, kind);
+    }
 
     function restoreCheckpoint(record) {
       try {
@@ -117,7 +142,7 @@
         resetControls?.();
       } catch {
         checkpoint = null;
-        notify('无法读取此存档', 'error');
+        notify('无法读取此存档', 'Could not read this save.', 'error');
       }
       deaths = game.sim.stats.deaths;
     }
@@ -128,16 +153,16 @@
         record = { data: capture(game) };
         if (!valid(record)) throw new Error('Invalid checkpoint');
       } catch {
-        notify('存档失败', 'error');
+        notify('存档失败', 'Could not save.', 'error');
         return;
       }
       checkpoint = record;
       slot(record).then(() => {
         savedSlot = record;
         addResumeButton();
-        if (checkpoint === record) notify('已存档');
+        if (checkpoint === record) notify('已存档', 'Game saved.');
       }).catch(() => {
-        if (checkpoint === record) notify('无法写入本地存储，存档仅在本局有效', 'warn');
+        if (checkpoint === record) notify('无法写入本地存储，存档仅在本局有效', 'Local storage is unavailable. This save lasts for this run.', 'warn');
       });
     }
 
@@ -147,30 +172,32 @@
       dialog.remove();
       backdrop?.remove();
       backdrop = dialog = null;
+      saveButton.focus({ preventScroll: true });
       game.input.reset();
       resetControls?.();
       if (confirm) save();
     }
 
     function openPrompt() {
+      if (dialog || !game?.paused || game.over || !game.sim.world.player.alive) return;
       game.input.reset();
       resetControls?.();
       dialog = document.createElement('dialog');
       dialog.id = 'emberwake-checkpoint-dialog';
-      dialog.lang = 'zh-CN';
+      dialog.lang = document.documentElement.lang;
       dialog.setAttribute('aria-labelledby', 'emberwake-checkpoint-question');
       dialog.style.cssText = 'position:fixed;inset:0;margin:auto;width:max-content;height:max-content;' +
         'padding:1.4rem 2rem;color:#261b11;background:#e8d9b5;border:2px solid #583e24;' +
         'border-radius:.4rem;text-align:center;z-index:2147483647';
       const question = document.createElement('h2');
       question.id = 'emberwake-checkpoint-question';
-      question.textContent = '是否存档';
+      question.textContent = label('是否存档', 'Save game?');
       question.style.margin = '0 0 1rem';
       dialog.appendChild(question);
-      for (const [label, confirm] of [['是', true], ['否', false]]) {
+      for (const [answer, confirm] of [[label('是', 'Yes'), true], [label('否', 'No'), false]]) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = label;
+        button.textContent = answer;
         button.style.cssText = 'margin:0 .4rem;padding:.35rem 1.1rem;font:inherit;cursor:pointer';
         button.onclick = () => closePrompt(confirm);
         dialog.appendChild(button);
@@ -206,27 +233,32 @@
         }
         return;
       }
-      if (event.code !== 'KeyS' || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
-          event.isComposing || event.target?.isContentEditable ||
-          event.target?.closest?.('input,textarea,select,[role=textbox]')) return;
-      if (!game || game.paused || game.over || !game.sim.world.player.alive || game.ui.currentPanel() === 'chat' ||
-          document.getElementById('ui')?.dataset.screen !== 'none') return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (suppressS || event.repeat) return;
-      suppressS = true;
-      openPrompt();
+      if (!game?.paused || !saveButton || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.code === 'Tab') {
+        // The original gameplay listener consumes Tab. While paused, cycle
+        // the actual pause controls, including the save button and sliders.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const controls = menuButtons(saveButton.closest('.ew-screen--pause'));
+        const index = controls.indexOf(document.activeElement);
+        const direction = event.shiftKey ? -1 : 1;
+        const next = index < 0 ? (saveButton.disabled ? controls[0] : saveButton)
+          : controls[(index + direction + controls.length) % controls.length];
+        next?.focus();
+      } else if (event.target === saveButton &&
+          ['Enter', 'NumpadEnter', 'Space'].includes(event.code)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!event.repeat) openPrompt();
+      }
     }
     window.addEventListener('keydown', keydown, true);
-    window.addEventListener('keyup', event => {
-      if (event.code === 'KeyS') suppressS = false;
-    }, true);
-    window.addEventListener('blur', () => { suppressS = false; });
     return {
       beforeFrame(current) {
         if (game !== current) {
           if (dialog) closePrompt(false);
           game = current;
+          addSaveButton();
           checkpoint = null;
           deaths = game.sim.stats.deaths;
           if (continueFrom) {
@@ -234,6 +266,11 @@
             continueFrom = null;
             restoreCheckpoint(pending);
           }
+        }
+        if (game.paused && saveButton) saveButton.disabled = !game.sim.world.player.alive;
+        if (!game.paused && saveStatus && !saveStatus.hidden) {
+          saveStatus.hidden = true;
+          saveStatus.textContent = '';
         }
         return !dialog;
       },

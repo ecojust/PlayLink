@@ -25,7 +25,9 @@ class WebIndexTests(unittest.TestCase):
         self.assertEqual(html.count("Solder &amp; Rain"), 1)
         self.assertIn('<strong>竞速</strong><span lang="en">Race</span>', html)
         self.assertIn('href="games/rain/tv.html"', html)
-        self.assertIn('href="games/emberwake/adapter.user.js"', html)
+        self.assertIn('href="games/emberwake/tv.html"', html)
+        self.assertIn('href="https://dylanslife.com/games/emberwake/"', html)
+        self.assertNotIn('adapter.user.js', html)
         self.assertIn('href="https://soccar-one.vercel.app/"', html)
 
 

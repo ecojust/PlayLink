@@ -1,4 +1,4 @@
-"""Checkpoint regression through the installed game page, without the upstream debug flag."""
+"""Exercise pause-menu checkpoints on the public or installed page in a fresh browser."""
 import argparse
 
 from playwright.sync_api import expect, sync_playwright
@@ -69,12 +69,57 @@ def spend_torch(page):
     wait(page, "() => testGame.sim.world.player.torchLit")
 
 
+def open_save(page):
+    page.keyboard.press("Escape")
+    pause = page.locator("#ui[data-screen=pause] .ew-pause")
+    save = pause.get_by_role("button", name="存档", exact=True)
+    expect(save).to_be_in_viewport()
+    save.click()
+    expect(page.locator(DIALOG).get_by_text("是否存档", exact=True)).to_be_visible()
+
+
+def resume(page):
+    pause = page.locator("#ui[data-screen=pause] .ew-pause")
+    expect(pause).to_be_visible()
+    pause.locator(".ew-btn--primary").click()
+    wait(page, "() => !testGame.paused")
+
+
+def verify_pad_menu(page):
+    # Only the standard controller input is simulated. The page supplies its own adapter.
+    page.evaluate("""() => {
+      const pad = {connected:true, index:0, id:'test pad', mapping:'standard',
+        axes:[0,0,0,0], buttons:Array.from({length:17}, () => ({pressed:false}))};
+      Object.defineProperty(navigator, 'getGamepads', {value:() => [pad]});
+      const frame = () => new Promise(requestAnimationFrame);
+      window.testPadTap = async i => {
+        await frame();
+        pad.buttons[i].pressed=true;
+        await frame();
+        pad.buttons[i].pressed=false;
+        await frame();
+      };
+    }""")
+    page.evaluate("testPadTap(9)")  # START
+    pause = page.locator("#ui[data-screen=pause] .ew-pause")
+    save = pause.get_by_role("button", name="存档", exact=True)
+    expect(save).to_be_in_viewport()
+    page.evaluate("testPadTap(12)")  # D-pad up, from Continue to Save
+    expect(save).to_be_focused()
+    page.evaluate("testPadTap(0)")  # A
+    expect(page.locator(DIALOG).get_by_text("是否存档", exact=True)).to_be_visible()
+    page.evaluate("testPadTap(1)")  # B
+    expect(page.locator(DIALOG)).to_be_hidden()
+    expect(pause).to_be_visible()
+
+
 def exercise(page, url):
     page.set_default_timeout(180000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url, wait_until="domcontentloaded")
     expect(page.locator("#ui")).to_have_attribute("data-screen", "title", timeout=180000)
+    assert page.url == url, f"Unexpected redirect to {page.url}"
     assert not page.evaluate("Boolean(window.emberwake)")
     page.evaluate(OBSERVE)
     page.keyboard.press("s")
@@ -85,17 +130,18 @@ def exercise(page, url):
     # Select the original Low preset for this software-rendered simulation.
     page.keyboard.press("Escape")
     page.locator(".ew-pause__settings [role=radio]").first.click()
-    page.locator(".ew-pause .ew-btn--primary").click()
-    wait(page, "() => !testGame.paused")
+    resume(page)
 
     dialog = page.locator(DIALOG)
+    move(page, "s")
+    expect(dialog).to_be_hidden()
     before = page.evaluate("testPosition()")
-    page.keyboard.press("s")
-    expect(dialog.get_by_text("是否存档", exact=True)).to_be_visible()
+    open_save(page)
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
     assert before == page.evaluate("testPosition()")
     assert slot_digest(page) is None
+    resume(page)
 
     # The upstream death counter, respawn and game-over menu still work with no slot.
     starve(page)
@@ -108,8 +154,7 @@ def exercise(page, url):
     print("Original respawn and game-over restart passed without a checkpoint.", flush=True)
 
     move(page, "ArrowDown")
-    page.keyboard.press("s")
-    expect(dialog.get_by_text("是否存档", exact=True)).to_be_visible()
+    open_save(page)
     expected = page.evaluate("""() => {
       const sim=testGame.sim;
       const node=sim.world.nodes.values().next().value;
@@ -118,14 +163,16 @@ def exercise(page, url):
     }""")
     page.keyboard.press("Enter")
     expect(dialog).to_be_hidden()
-    expect(page.get_by_text("已存档", exact=True)).to_be_visible(timeout=30000)
+    expect(page.locator(".ew-pause").get_by_text("已存档", exact=True)).to_be_visible(timeout=30000)
+    resume(page)
     slot = slot_digest(page)
     assert slot
     move(page, "ArrowRight")
     spend_torch(page)
-    page.keyboard.press("s")
+    open_save(page)
     dialog.get_by_role("button", name="否", exact=True).click()
     assert slot == slot_digest(page)
+    resume(page)
 
     restored = """e => {
       const g=testGame, sim=g.sim, p=sim.world.player;
@@ -150,13 +197,15 @@ def exercise(page, url):
     page.locator("#emberwake-resume-checkpoint").click()
     wait(page, "() => !!window.testGame")
     wait(page, restored, expected)
-    assert not errors, errors
     print("Reloaded the stored checkpoint from the title screen.", flush=True)
+    verify_pad_menu(page)
+    assert not errors, errors
+    print("Standard controller reached the save button and canceled back to pause.", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("url", help="Assembled Emberwake tv.html or android-entry.html URL")
+    parser.add_argument("url", help="Direct Emberwake tv.html or android-entry.html URL")
     parser.add_argument("--chromium", default="/usr/bin/chromium")
     options = parser.parse_args()
     with sync_playwright() as pw:

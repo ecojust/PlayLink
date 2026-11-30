@@ -33,13 +33,15 @@ python3 reference/docs/guide/emberwake/verify-browser.py \
 
 ## 手动存档
 
-在普通 `tv.html` 入口用 S 打开「是否存档」，分别以 Esc、鼠标「否」取消及回车确认。首回合取消后仍走原作的倒地、重生和薪火熄灭结算流程。次回合离开出生点存档，再移动并消耗火把。取消覆盖前后的 IndexedDB 记录摘要相同。角色饿死、薪火熄灭和刷新后点击「继续存档」三次都恢复到同一记录的位置、生命、背包火把、角色、地图节点和死亡计数。恢复后可继续移动。
+GitHub Pages 部署 `3c858d1e` 后，在全新的 Chromium 配置中从游戏库卡片的网址直接进入。两个公开入口都在本站加载游戏，已逐项复核发布的 353 个原版运行文件。下列存档回归在公开页面通过。[公开入口](https://ecojust.github.io/pureTV/games/emberwake/tv.html) · [Pages 部署记录](https://github.com/ecojust/pureTV/actions/runs/46451205934)
 
-为可重复地触发死亡，测试把饥饿伤害倒计时或营火余量设置在原作死亡判定前一刻。确认存档和恢复进度均走普通页面和真实键鼠事件。验证环境为 Linux Chromium 156，未接入实体设备。[浏览器回归脚本](verify-save.py)
+在普通 `tv.html` 入口按住 S，角色按原版操作移动。Esc 打开暂停面板，其中的「存档」按钮在视口内且可点击。点击后出现「是否存档」，Esc 和「否」都能取消并返回暂停面板。回车确认后面板显示「已存档」。首回合取消后仍走原作的倒地、重生和薪火熄灭结算流程。次回合离开出生点存档，再移动并消耗火把。取消覆盖前后的 IndexedDB 记录摘要相同。角色饿死、薪火熄灭和刷新后点击「继续存档」三次都恢复到同一记录的位置、生命、背包火把、角色、地图节点和死亡计数。恢复后可继续移动。
+
+为可重复地触发死亡，测试把饥饿伤害倒计时或营火余量设置在原作死亡判定前一刻。复验在全新浏览器上下文中进行，页面自行加载游戏和适配脚本。先用实际键鼠事件操作，刷新续玩之后才模拟标准手柄，检查 START 暂停、方向键选中存档、A 打开确认框及 B 取消。验证环境为 Linux Chromium 156，未接入实体设备。[浏览器回归脚本](verify-save.py)
 
 ```sh
 EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
-python3 reference/docs/guide/emberwake/verify-save.py http://127.0.0.1:8662/web/emberwake/tv.html
+python3 reference/docs/guide/emberwake/verify-save.py https://ecojust.github.io/pureTV/games/emberwake/tv.html
 ```
 
 两个不同种子的首夜战斗分别在六个敌人在场时存档。每份存档重复恢复两次，继续运行四秒后的模拟状态与从未中断的对照组相同，包括随机数进度和实体间引用。[状态回归脚本](verify-checkpoint.mjs)
@@ -48,4 +50,4 @@ python3 reference/docs/guide/emberwake/verify-save.py http://127.0.0.1:8662/web/
 node reference/docs/guide/emberwake/verify-checkpoint.mjs /path/to/emberwake/original
 ```
 
-管理器生成的本地测试 APK 共 4,951,162 字节，已校验 v2 签名、包内存档脚本及其余 361 项索引资产。353 个原版运行文件的校验值保持一致。
+管理器生成的本地测试 APK 共 4,951,556 字节，已校验 v2 签名、包内存档脚本及其余 361 项索引资产。353 个原版运行文件的校验值保持一致。

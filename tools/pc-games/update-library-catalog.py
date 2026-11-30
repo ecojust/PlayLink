@@ -3,9 +3,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import re
 
-from web_projects import web_projects
+from web_projects import emberwake_originals, web_projects
 
 
 TOOLS = Path(__file__).resolve().parent
@@ -23,25 +22,6 @@ def receipt(root, path):
         stream.seek(0)
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     return {'path': path.relative_to(root).as_posix(), 'bytes': path.stat().st_size, 'sha256': digest}
-
-
-def emberwake_originals():
-    files = []
-    seen = set()
-    for item in read_json(TOOLS / 'emberwake-original.json'):
-        name = item['path']
-        if (not all(re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]*', part) for part in name.split('/'))
-                or name.lower() in seen or item['bytes'] <= 0
-                or not re.fullmatch(r'[0-9a-f]{64}', item['sha256'])):
-            raise ValueError(f'Invalid Emberwake upstream receipt: {name}')
-        seen.add(name.lower())
-        # The author's unversioned landing page identifies the release. The local
-        # entries load that release directly, including after the landing page changes.
-        if name != 'index.html':
-            files.append({**item, 'path': f'web/emberwake/original/{name}'})
-    if 'index.html' not in seen:
-        raise ValueError('Missing Emberwake original entry')
-    return files
 
 
 def build(root):
@@ -88,7 +68,8 @@ def build(root):
                 raise ValueError(f'Missing cover: {ident}')
             entry['files'] = [receipt(root, path) for path in sorted(files) if path.is_file()]
             if ident == 'emberwake':
-                originals = emberwake_originals()
+                originals = [{**item, 'path': 'web/emberwake/original/' + item['path']}
+                             for item in emberwake_originals(TOOLS / 'emberwake-original.json')]
                 upstream_paths.update(item['path'] for item in originals)
                 entry['files'].extend(originals)
                 entry['files'].sort(key=lambda item: item['path'])
