@@ -1,0 +1,1 @@
+import{t as e}from"./globals-z4CLEczR.js";export{e as G};
