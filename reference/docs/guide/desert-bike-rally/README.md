@@ -1,5 +1,7 @@
 # 公路乱斗
 
+此页记录已下架的 pureTV 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/pureTV/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/desert-bike-rally)
+
 单人 2.8 公里荒漠摩托赛，与四名电脑车手争夺名次。在赛道上拾取弹簧拳套或泡沫弹。弹簧拳套适合近距离，泡沫弹可以干扰前方稍远的对手。
 
 | 操作 | 键盘 | 标准手柄 | pureTV 宿主 |

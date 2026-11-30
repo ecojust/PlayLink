@@ -6,9 +6,6 @@ from playwright.sync_api import sync_playwright
 
 
 GAMES = {
-    'stadium-football': ("mode === 'play'", 'active.y < 250'),
-    'desert-bike-rally': ("mode === 'race'", 'player.distance > 10'),
-    'sandline': ("!document.querySelector('#game-ui').classList.contains('is-menu')", None),
     'wildbrush': ("Boolean(document.querySelector('.wb-title.out'))", None),
 }
 MOCK_HOST = """

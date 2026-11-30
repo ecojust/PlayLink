@@ -14,7 +14,7 @@ from package import REPOSITORY_RAW
 ROOT = Path(__file__).resolve().parents[2]
 BOTH_PLATFORMS = {
     "alien-shooter", "clawd-pop",
-    "jackal", "jewel", "lumenrift", "operation-ironhold", "saber-magic-tower",
+    "jackal", "jewel", "lumenrift", "operation-ironhold",
     "super-mario", "tank", "tetris", "turbo-kart-rally", "used-car-racing",
 }
 WINDOWS_ONLY = {"cf-transport-ship", "emberbrood", "glup", "neon-rush", "qq-speed"}

@@ -19,7 +19,7 @@ MOVEMENT = {'alien-shooter', 'jackal', 'super-mario', 'tank'}
 PIECES = {'tetris': 'piece', 'jewel': 'active'}
 RESOURCE = MOVEMENT | PIECES.keys() | {'neon-rush', 'used-car-racing'}
 JOYSTICK = {'cf-transport-ship', 'clawd-pop', 'emberbrood', 'glup', 'lumenrift', 'operation-ironhold',
-            'qq-speed', 'saber-magic-tower', 'turbo-kart-rally'}
+            'qq-speed', 'turbo-kart-rally'}
 SOFTWARE_2D = (RESOURCE - {'alien-shooter', 'neon-rush', 'used-car-racing'}) | {
     'emberbrood', 'glup', 'lumenrift'}
 
@@ -160,12 +160,10 @@ def exercise(page, url, slug):
         else:
             changed('w', 'player.position')
     else:
-        key = {'saber-magic-tower': 'z', 'operation-ironhold': 'Enter'}.get(slug, 'p')
+        key = 'Enter' if slug == 'operation-ironhold' else 'p'
         act(key, stage, equals('playing'))
         if slug == 'lumenrift':
             act('l', 'gameplay.toolbar', equals(True))
-        elif slug == 'saber-magic-tower':
-            increase('ArrowRight', 'gameplay.steps')
         else:
             if slug == 'clawd-pop':
                 wait('gameplay.time', lambda elapsed: elapsed is not None and elapsed > 1.5)

@@ -1,6 +1,5 @@
 // Run a Manager frontend locally, and set LOCAL_GAME_BASE to the installed game's loopback session URL.
 // Example: MANAGER_URL=http://127.0.0.1:1420 QA_OUTPUT=/tmp/manager-qa node tools/pc-games/qa/manager-two-ports.mjs
-// Use GAME_IDS=starfall,zof-duty for the next two local ports. The default remains the original pair.
 // Set CHROMIUM_PATH to use installed Chromium, GAME_ID to run one title or EXPECT_DENIED=1 to require the blocked storage case.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -18,7 +17,6 @@ const games = [
   {id:'openaero-dfw', name:'达拉斯飞行模拟', category:'flight', start:'#btnStartFlight'},
   {id:'claude-of-tanks', name:'克劳德坦克', category:'action', start:'.cot-battle'},
   {id:'starfall', name:'星落舰队', category:'strategy', start:'#launch', assets:['starfall.js']},
-  {id:'zof-duty', name:'光球挑战', category:'arcade', start:'#primary', assets:['game.js','core.js','arena.js','targets.js']},
 ];
 const wait = (frame, check, arg) => frame.waitForFunction(check, arg, {polling:200, timeout:180000});
 const state = frame => frame.evaluate(() => window.JoystickGameQA.snapshot());
@@ -87,20 +85,6 @@ async function playFleet(page, frame, send) {
   return {initial, keyboardFleetSize, selected, command, afterOrder:(await state(frame)).gameplay};
 }
 
-async function playOrbs(page, frame, send) {
-  const initial = (await state(frame)).gameplay;
-  await pressAndWait(frame, send, 'A', () => {
-    const g = window.JoystickGameQA.snapshot().gameplay;
-    return g.hits === 1 && g.score === 100;
-  });
-  await page.keyboard.down('ArrowLeft');
-  try { await wait(frame, x => window.JoystickGameQA.snapshot().gameplay.cursorX < x - .04, initial.cursorX); }
-  finally { await page.keyboard.up('ArrowLeft'); }
-  const keyboard = (await state(frame)).gameplay;
-  await pressAndWait(frame, send, 'RIGHT', x => window.JoystickGameQA.snapshot().gameplay.cursorX > x + .07, keyboard.cursorX);
-  return {initial, keyboard, pad:(await state(frame)).gameplay};
-}
-
 async function play(page, frame, send, game) {
   const tanks = game.id === 'claude-of-tanks';
   if (game.id === 'openaero-dfw') {
@@ -116,7 +100,6 @@ async function play(page, frame, send, game) {
   if (tanks) await wait(frame, () => !document.querySelector('.cot-bl.on, .cot-bl.leaving, .cot-prebattle.on'));
   await page.locator('dialog.game-player iframe').focus();
   if (game.id === 'starfall') return playFleet(page, frame, send);
-  if (game.id === 'zof-duty') return playOrbs(page, frame, send);
   const readMotion = () => frame.evaluate(tanks => {
     const g = window.JoystickGameQA.snapshot().gameplay;
     return tanks ? {x:g.x, z:g.z, yaw:g.yaw} : {rollInput:g.rollInput, bank:window.openaeroDebug().bankRightDeg};

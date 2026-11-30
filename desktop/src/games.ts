@@ -7,6 +7,7 @@ import {locale, message, t} from './i18n';
 import type {MarketProgress} from './types';
 import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-packaging';
+import retiredWebGames from './retired-web-games.json';
 
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
 const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
@@ -246,6 +247,7 @@ export class Games {
     try {
       const catalog = desktop ? await invoke<Catalog>('game_library_catalog') : await browserCatalog();
       if (!validCatalog(catalog)) throw new Error(t('游戏列表格式无效。'));
+      if (!desktop) catalog.games = catalog.games.filter(game => !retiredWebGames.includes(game.id));
       // A download may finish after the native command snapshots its cache status.
       for (const game of catalog.games) {
         const completed = this.completedDuringRefresh.get(game.id);
@@ -314,7 +316,13 @@ export class Games {
     if (!this.catalog && !this.loading && !this.catalogError) void this.refresh();
     const reload = `<button type="button" data-refresh-games${this.loading ? ' disabled' : ''}>${this.icon('refresh')}${this.loading ? t('正在读取游戏列表…') : this.catalogError ? t('重试') : t('刷新列表')}</button>`;
     const error = this.catalogError ? `<p role="alert">${escape(message(this.catalogError))}</p>` : '';
-    if (!this.catalog) return {tools:reload, content:error};
+    const originals = `<nav class="original-game-sites" aria-label="${t('原作网站')}">
+      <strong>${t('原作网站')}</strong>
+      <button type="button" class="text-button link-button" data-act="claudeArtifact">${t('原版 Claude 作品（需登录）')}</button>
+      <button type="button" class="text-button link-button" data-act="opus2k">Opus 5.5 NBA 2K</button>
+      <button type="button" class="text-button link-button" data-act="soccar">Soccar</button>
+    </nav>`;
+    if (!this.catalog) return {tools:reload, content:error + originals};
     const {games, groups} = this.catalog;
     const options = groups.map(group => `<option value="${escape(group.id)}"${group.id === this.group ? ' selected' : ''}>${escape(locale() === 'en' ? group.en : t(group.zh))}</option>`).join('');
     const listed = games.filter(game => !this.group || game.category === this.group);
@@ -328,7 +336,7 @@ export class Games {
     };
     const tools = `<label>${t('游戏分类')} <select name="gameGroup"><option value="">${t('全部游戏')}</option>${options}</select></label>
       <span class="game-library-count">${t('游戏数量')} · ${listed.length}</span>${reload}`;
-    const content = `${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(card).join('')}</div>`;
+    const content = `${error}<div class="web-game-grid" data-scroll="games-${this.group || 'all'}">${listed.map(card).join('')}</div>${originals}`;
     return {tools, content};
   }
 
