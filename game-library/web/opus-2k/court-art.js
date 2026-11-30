@@ -40,26 +40,10 @@ function fin(c) {
 
 export function floorTexture() {
   return texture(2048, 1152, (c, w, h) => {
-    const rnd = random(202611);
-    c.scale(w/woodWidth, h/woodDepth); c.translate(woodWidth/2,woodDepth/2);
-    c.fillStyle = '#182c3e'; c.fillRect(-17,-9.5,34,19);
+    c.scale(w/woodWidth,h/woodDepth); c.translate(woodWidth/2,woodDepth/2);
+    c.fillStyle='#101d32'; c.fillRect(-17,-9.5,34,19);
+    c.clearRect(-14,-7.5,28,15);
     c.save(); c.beginPath(); c.rect(-14,-7.5,28,15); c.clip();
-    const row = .19;
-    for (let z=-7.52; z<7.5; z+=row) {
-      for (let x=-17-rnd()*2; x<14;) {
-        const len=1.5+rnd()*1.75, v=rnd(), hue=30+rnd()*8;
-        c.fillStyle = 'hsl('+hue+' 49% '+(52+v*14)+'%)'; c.fillRect(x,z,len+.01,row+.008);
-        c.fillStyle='rgba(72,38,19,.15)'; c.fillRect(x,z,len,.009); c.fillRect(x,z,.014,row);
-        for(let i=0;i<11;i++) {
-          const start=x+rnd()*len*.45, yy=z+rnd()*row;
-          c.beginPath(); c.moveTo(start,yy);
-          c.bezierCurveTo(x+len*.53,yy-.015,x+len*.56,yy+.02,x+len*(.63+.36*rnd()), yy+.006);
-          c.strokeStyle=i%2?'rgba(96,50,18,.18)':'rgba(255,237,177,.27)';
-          c.lineWidth=.006+rnd()*.009; c.stroke();
-        }
-        x+=len;
-      }
-    }
     // Stained keys and a contrasting chevron just inside each end line.
     for(const side of [-1,1]) {
       c.save(); c.scale(side,1);
@@ -99,24 +83,31 @@ export function floorTexture() {
       c.fillStyle='#95cfd0'; c.font='900 .70px sans-serif'; c.fillText('海 港 球 馆',0,0); c.restore();
     }
     c.fillStyle='#559297'; c.fillRect(-13.9,-8.02,27.8,.034); c.fillRect(-13.9,7.93,27.8,.034);
-    // Soft pools of warm light crossing the hardwood.
-    for(const x of [-9,0,9]) {
-      const g=c.createRadialGradient(x,-2,0,x,-2,7.3);
-      g.addColorStop(0,'rgba(255,243,200,.19)');g.addColorStop(1,'rgba(255,243,200,0)');
-      c.fillStyle=g;c.fillRect(x-7.3,-9.3,14.6,14.6);
-    }
   });
 }
 
 export function jerseyTexture(profile, team) {
   return texture(768,384,(c,w,h)=>{
-    const base=team?'#d45132':'#126e88', accent=team?'#ffcd8a':'#9ef3e3', ink=team?'#6b2929':'#0d394d';
-    const thread=team?'#ba422c':'#125e78', paper='#fff6d9';
+    const base=team?'#b94732':'#e1e5de', accent=team?'#f1bb81':'#66adae', ink=team?'#582728':'#14485f';
+    const thread=team?'#9b382b':'#27647b', paper=team?'#fff2da':'#113d54';
     c.fillStyle=base;c.fillRect(0,0,w,h);
     const swatch=document.createElement('canvas');swatch.width=8;swatch.height=7;
     const sc=swatch.getContext('2d');sc.fillStyle='rgba(247,240,212,.12)';sc.fillRect(1,2,1,2);
     sc.fillStyle='rgba(12,27,38,.24)';sc.fillRect(5,4,1,2);
     c.fillStyle=c.createPattern(swatch,'repeat');c.fillRect(0,0,w,h);
+    // Bias folds gather around the underarms and the tucked waistband.
+    c.save();
+    for (const cx of [w*.25,w*.75]) for(const side of [-1,1]) {
+      for(let k=0;k<4;k++) {
+        const y=212+43*k, reach=39+(k%3)*10;
+        c.strokeStyle='rgba(36,45,51,.065)';c.lineWidth=2.5;
+        c.beginPath();c.moveTo(cx+side*139,y);
+        c.quadraticCurveTo(cx+side*(121-reach*.24),y+5,cx+side*(125-reach),y+14+(k%2)*7);c.stroke();
+        c.strokeStyle='rgba(255,250,232,.10)';c.lineWidth=2;
+        c.beginPath();c.moveTo(cx+side*137,y-3);c.lineTo(cx+side*(135-reach),y+11);c.stroke();
+      }
+    }
+    c.restore();
     // Sublimated side panels at the two shirt seams. The same stripe continues down each leg.
     for(const x of [0,w/2,w]) {
       c.save();c.translate(x,0);
@@ -141,8 +132,8 @@ export function jerseyTexture(profile, team) {
     for(const [cx,cy] of [[front,211],[back,192]]) {
       // Heavy stitched numerals stay distinct on the broadcast view and in portrait closeups.
       c.font='900 124px "Barlow Condensed","Arial Narrow",sans-serif';
-      c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=10;c.strokeText(String(profile.number),cx,cy,167);
-      c.strokeStyle=accent;c.lineWidth=4;c.strokeText(String(profile.number),cx,cy,167);
+      c.lineJoin='round';c.strokeStyle=team?ink:'#568b92';c.lineWidth=9;c.strokeText(String(profile.number),cx,cy,167);
+      c.strokeStyle=team?accent:'#f0eee3';c.lineWidth=4;c.strokeText(String(profile.number),cx,cy,167);
       c.fillStyle=paper;c.fillText(String(profile.number),cx,cy,167);
     }
     // A small original woven crest, yearless and free of commercial marks.
@@ -154,7 +145,7 @@ export function jerseyTexture(profile, team) {
     else {c.moveTo(-10,-4);c.quadraticCurveTo(-3,-4,1,3);c.quadraticCurveTo(5,-5,12,-7);c.quadraticCurveTo(7,2,4,4);c.lineTo(2,9);c.lineTo(-1,8);}
     c.closePath();c.fill();c.restore();
     c.fillStyle=ink;c.fillRect(front-94,h-40,38,22);c.fillStyle=accent;c.fillRect(front-91,h-37,32,3);
-    c.fillStyle=paper;c.font='bold 10px sans-serif';c.fillText(String(profile.number),front-75,h-24);
+    c.fillStyle='#f3eedf';c.font='bold 10px sans-serif';c.fillText(String(profile.number),front-75,h-24);
     // The skin atlas and cloth meet on the same continuous upper-body surface.
     const skin='#'+profile.skin.toString(16).padStart(6,'0');
     function cutout() {
@@ -182,51 +173,15 @@ export function jerseyTexture(profile, team) {
 }
 
 export function ribbonTexture() {
-  return texture(2048,96,(c,w,h)=>{
-    const gradient=c.createLinearGradient(0,0,w,0);
-    gradient.addColorStop(0,'#18455b');gradient.addColorStop(.5,'#156577');gradient.addColorStop(1,'#203e53');
-    c.fillStyle=gradient;c.fillRect(0,0,w,h);
-    for(let x=-50;x<w;x+=88) {
-      c.fillStyle='rgba(158,255,245,.075)';c.beginPath();c.moveTo(x,0);c.lineTo(x+40,0);c.lineTo(x+5,h);c.lineTo(x-35,h);c.fill();
-    }
-    c.textAlign='center';c.textBaseline='middle';c.fillStyle='#d6fff6';c.font='bold 53px sans-serif';
-    c.fillText('海 港 蓝 鲸',w*.18,h*.51);c.fillText('全 场 篮 球',w*.5,h*.51);c.fillText('山 城 赤 狐',w*.82,h*.51);
-  });
-}
-
-export function spectatorsTexture() {
-  return texture(768,512,c=>{
-    const rng=random(4810);
-    const shirts=['#8193a5','#82a2a5','#2e7188','#816266','#4e6884','#c09470','#9c694d','#78898a','#3f7c75','#9e9890','#495d70'];
-    const skins=['#c88f76','#a07663','#ddaa8a','#b98a70','#bb897e','#846a59'];
-    for(let i=0;i<48;i++) {
-      c.save();c.translate((i%8)*96,Math.floor(i/8)*85);
-      const skin=skins[i%skins.length], shirt=shirts[Math.floor(rng()*shirts.length)],hair=i%3?'#342b2c':'#50433c';
-      const x=46+rng()*5, y=18+rng()*7, sway=(rng()-.5)*5;
-      function oval(x,y,rx,ry,fill,tilt=0) {
-        c.beginPath();c.ellipse(x,y,rx,ry,tilt,0,Math.PI*2);c.fillStyle=fill;c.fill();
+  return texture(1536,80,(c,w,h)=>{
+    c.fillStyle='#1c1830';c.fillRect(0,0,w,h);
+    for(let x=0;x<w;x+=256){
+      for(let i=0;i<6;i++){
+        c.fillStyle=i%2?'#847196':'#564b6d';c.beginPath();c.moveTo(x+i*8,72);
+        c.lineTo(x+i*8+4,72);c.lineTo(x+i*8+55,8);c.lineTo(x+i*8+51,8);c.fill();
       }
-      function stroke(a,b,cc,w) {c.lineCap='round';c.strokeStyle=cc;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();}
-      // Small portraits include a jaw, hair, a jersey neckline and a variety of seated poses.
-      const cheered=i%9===1;
-      c.fillStyle=shirt;c.beginPath();c.moveTo(x-6,y+13);c.bezierCurveTo(x-15,y+15,x-21,y+17,x-24,y+24);
-      c.lineTo(x-20,75);c.quadraticCurveTo(x,82,x+21,75);c.lineTo(x+23,y+24);
-      c.quadraticCurveTo(x+18,y+15,x+7,y+13);c.fill();
-      for(const s of [-1,1]) {
-        const shoulder=[x+18*s,y+23],elbow=cheered?[x+29*s,y+8]:[x+23*s,y+39];
-        const wrist=cheered?[x+25*s,y-5]:[x+(13+rng()*7)*s,y+45];
-        stroke(shoulder,elbow,shirt,10);stroke(elbow,wrist,skin,6);oval(...wrist,3.7,4.5,skin);
-      }
-      if(i%4===1) {stroke([x-17,y+20],[x-11,y+58],'#7abebf',3);stroke([x+17,y+20],[x+11,y+58],'#7abebf',3);}
-      stroke([x,y+6],[x,y+16],skin,9);
-      oval(x+sway,y,9.4,12.2,skin,sway*.02);
-      c.fillStyle=hair;c.beginPath();c.moveTo(x+sway-9,y+1);
-      c.bezierCurveTo(x+sway-15,y-16,x+sway+10,y-19,x+sway+10,y-3);
-      c.lineTo(x+sway+7,y+1);c.lineTo(x+sway+5,y-7);c.quadraticCurveTo(x+sway-3,y-2,x+sway-7,y-4);c.fill();
-      if(i%6===2)oval(x+sway-9,y+3,3.2,8.2,hair,-.17);
-      c.fillStyle='#543e3b';c.fillRect(x-5+sway,y,2,1.3);c.fillRect(x+3+sway,y,2,1.3);
-      c.fillStyle='rgba(20,30,40,.3)';c.fillRect(x+1,y+9,3,1.3);
-      c.restore();
+      c.fillStyle='#d8d2dd';c.textAlign='center';c.textBaseline='middle';
+      c.font='700 28px "Noto Sans SC",sans-serif';c.fillText(x%512?'海港球馆':'城市篮球联赛',x+169,41,150);
     }
   });
 }

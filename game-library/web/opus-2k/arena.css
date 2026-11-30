@@ -150,3 +150,9 @@ body[data-screen="roster"] #menu {
   .roster-bio { gap:1.4em; margin:1.1vh 0; padding:.6vh 0; }
   .roster-bio div { display:flex; align-items:center; gap:.45em; }
 }
+
+body[data-screen="credits"] #menu { background:linear-gradient(90deg,#07121afc 27%,#09131deb 58%,#09131d61); }
+body[data-screen="credits"] .menu-inner { width:min(650px,83vw); }
+.credit-notes { font-size:clamp(12px,min(1.3vw,2.8vh),18px); max-height:46vh; overflow:auto; }
+.credit-notes h3,.credit-notes p { margin:0 0 .65em; }
+.credit-notes a { color:#a2e4e5; text-underline-offset:3px; overflow-wrap:anywhere; }
