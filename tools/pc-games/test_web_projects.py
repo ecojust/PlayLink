@@ -1,5 +1,7 @@
 """Web projects stage and enter the catalog without a prebuilt APK."""
 import importlib
+import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -85,6 +87,34 @@ class WebProjectTests(unittest.TestCase):
         _, game = catalog.build(self.library)['games']
         originals = [item for item in game['files'] if '/original/' in item['path']]
         self.assertEqual(originals, [{**script, 'path': 'web/emberwake/original/' + script['path']}])
+        self.assertFalse((folder / 'original').exists())
+
+    def test_public_emberwake_staging_verifies_files_before_publishing_both_entries(self):
+        folder = self.web / 'emberwake'
+        self.manifest.parent.rename(folder)
+        entry = '<script src="adapter.user.js"></script>'
+        (folder / 'android-entry.html').write_text('  <script type="module" src="./host/room.js"></script>\n' + entry)
+        (folder / 'adapter.user.js').write_text('adapter')
+        (folder / 'tv.html').write_text('desktop entry')
+        body = b'original module'
+        script = {'path': '4243102677/src/main.js', 'bytes': len(body),
+                  'sha256': hashlib.sha256(body).hexdigest()}
+        output = self.root / 'public'
+        projects = [{'id': 'emberwake'}]
+        with patch.object(web_projects, 'emberwake_originals', return_value=[script]), \
+                patch.object(web_projects, 'urlopen') as fetch:
+            fetch.return_value = io.BytesIO(b'x' * len(body))
+            with self.assertRaisesRegex(ValueError, 'SHA-256'):
+                web_projects.stage_web_projects(output, projects, public_pages=True)
+            self.assertFalse((output / 'emberwake').exists())
+            fetch.return_value = io.BytesIO(body)
+            web_projects.stage_web_projects(output, projects, public_pages=True)
+        self.assertEqual(fetch.call_args.args[0].full_url, 'https://dylanslife.com/games/emberwake/' + script['path'])
+        self.assertEqual((output / 'emberwake/original' / script['path']).read_bytes(), body)
+        for name in ('index.html', 'tv.html'):
+            self.assertEqual((output / 'emberwake' / name).read_text(), entry)
+        self.assertFalse((output / 'emberwake/android-entry.html').exists())
+        self.assertEqual((folder / 'tv.html').read_text(), 'desktop entry')
         self.assertFalse((folder / 'original').exists())
 
 

@@ -2,18 +2,19 @@
 
 pureTV 将手柄按键映射到《长夜薪火》原有的键盘、鼠标和菜单操作。画面、角色、规则和设置由原作提供。[进入原作](https://dylanslife.com/games/emberwake/)
 
-## 在浏览器中使用手柄
+## 浏览器入口
 
-1. 在装有用户脚本管理器（如 Violentmonkey 或 Tampermonkey）的浏览器中打开安装链接，确认安装。脚本只匹配原作游戏网址。[安装手柄脚本](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js)
-2. 打开或刷新游戏，连接浏览器支持的标准手柄，按一下按键唤醒手柄。在标题画面按 A 进入英雄选择，再按 A 开始。[开始游戏](https://dylanslife.com/games/emberwake/)
+从 pureTV 游戏库进入即可使用手柄和存档。连接标准手柄并按任意键唤醒，标题画面按 A 选英雄，再按 A 开始。[直接游玩](https://ecojust.github.io/pureTV/games/emberwake/tv.html)
 
-使用键盘或鼠标时可直接进入原作。pureTV 管理器游戏入口和由它准备的电视 APK 自带手柄适配。管理器第一次准备游戏时从原站下载版本 `4243102677`，按[文件清单](../../../../tools/pc-games/emberwake-original.json)中的大小和 SHA-256 校验。电视上的手机手柄使用菜单里的房间二维码连接。
+如果选择在作者网站游玩，可通过用户脚本管理器安装同一份适配脚本。以前在作者网站保存的进度仍可在那里读取。GitHub Pages 的进度保存在当前浏览器的 pureTV 网址下。[原作网站](https://dylanslife.com/games/emberwake/) · [作者站适配脚本](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js)
+
+pureTV 管理器游戏入口和由它准备的电视 APK 自带手柄适配。管理器第一次准备游戏时从原站下载版本 `4243102677`，按[文件清单](../../../../tools/pc-games/emberwake-original.json)中的大小和 SHA-256 校验。电视上的手机手柄使用菜单里的房间二维码连接。
 
 在线英雄对话需要在作者网站的对话面板填入自己的 DeepSeek API 密钥，并能连通该服务。管理器和电视的离线游戏环境限制外部 API 访问。
 
 ## 手动存档
 
-游玩时按 **S**，画面会暂停并询问「是否存档」。确认后，当前进度会覆盖本机上一次存档。取消或按 Esc 可返回游戏。向下移动使用 **↓** 或手柄方向键。
+游玩时按 **Esc**（手柄 **START**）打开暂停面板，选择 **存档**。看到「是否存档」后选「是」会覆盖上一次存档，选「否」或按 Esc 会回到暂停面板。选择「继续」返回游戏。键盘 S 和 ↓ 都能向下移动。
 
 角色倒下或营火熄灭时，游戏会自动回到本局最近一次确认的存档。重新打开游戏后，也可以从标题画面继续已保存的进度。直接开始新游戏会按原作规则开局。存档保存在当前浏览器或客户端的本地数据中。
 

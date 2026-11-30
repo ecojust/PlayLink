@@ -19,7 +19,6 @@ from web_projects import stage_web_projects, web_projects
 from web_titles import restore_web_titles
 
 sys.path.insert(0, str(ROOT / 'tools'))
-from game_icons import save_banner
 
 # These pages need desktop-specific presentation newer than their signed TV assets.
 WEB_BUNDLES = {
@@ -30,6 +29,7 @@ WEB_BUNDLES = {
 
 
 def write_player_cover(directory, target):
+    from game_icons import save_banner
     save_banner(ROOT / directory, target / 'thumb.png', size=(480, 270))
 
 
@@ -117,7 +117,8 @@ def main():
         if not args.game or args.game == game['id']:
             stage(game, args.output, args.apk_cache, revision)
 
-    stage_web_projects(args.output, [p for p in projects if not args.game or args.game == p['id']])
+    selected = [p for p in projects if not args.game or args.game == p['id']]
+    stage_web_projects(args.output, selected, public_pages=True)
 
 
 if __name__ == '__main__':
