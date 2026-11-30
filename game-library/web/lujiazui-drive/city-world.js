@@ -36,6 +36,55 @@ class Grid {
   get(x, z) { return this.cells.get(key(x, z)) || []; }
 }
 
+// Keep opposing traffic on the streets that have a legal return lane. An
+// oncoming car reaching a one-way junction brakes at the stop line and stays
+// in the world until the player passes it and it is out of sight.
+class TrafficRules {
+  constructor(map) {
+    this.map = map;
+    this.roads = new Map(map.roads.map(road => [road.id, road]));
+    this.starts = [];
+    const count = Math.ceil(map.routeLength / 3);
+    for (let i = 1; i <= count; i++) {
+      let left = (i - 1) * map.routeLength / count, right = i * map.routeLength / count;
+      if (!this.oneWay(left) || this.oneWay(right)) continue;
+      for (let j = 0; j < 14; j++) {
+        const mid = (left + right) / 2;
+        if (this.oneWay(mid)) left = mid;
+        else right = mid;
+      }
+      this.starts.push(right % map.routeLength);
+    }
+    this.starts.sort((a, b) => a - b);
+  }
+  oneWay(d) { return this.roads.get(this.map.sampleRoute(d).roadId).oneway; }
+  oncomingRoom(d) {
+    if (this.oneWay(d)) return 0;
+    if (!this.starts.length) return Infinity;
+    const length = this.map.routeLength, station = ((d % length) + length) % length;
+    let last = this.starts[this.starts.length - 1] - length;
+    for (const start of this.starts) {
+      if (start > station) break;
+      last = start;
+    }
+    return station - last;
+  }
+  canSpawn(d, direction) { return direction > 0 || this.oncomingRoom(d) >= 85; }
+  limitAcceleration(car, command, dt) {
+    if (car.direction > 0) return command;
+    const room = this.oncomingRoom(car.d) - car.length / 2 - 4;
+    const limit = Math.sqrt(2 * 2.4 * Math.max(0, room));
+    // The second term guarantees the front bumper cannot cross the stop line
+    // within this time step, including a sudden impact from another vehicle.
+    return Math.min(command, (limit - car.speed) / .35,
+      (Math.max(0, room) / dt - car.speed) / dt);
+  }
+  waitingAtJunction(car) {
+    return car.direction < 0 && Math.abs(car.speed) < .5 &&
+      this.oncomingRoom(car.d) < car.length / 2 + 6;
+  }
+}
+
 class Circuit {
   constructor(three, map) {
     this.three = three;
@@ -76,6 +125,7 @@ class Circuit {
   // city, d already measures arc length, so the stretch is always one.
   dx() { return 0; }
   dy() { return 0; }
+  y(d) { return this.surfaceHeight(d); }
   surfaceHeight() { return 0.028; }
   arcLength(d) { return d; }
   nearest(x, z, out = {}) {
@@ -293,5 +343,5 @@ export function createCityWorld(THREE, ctx, map, createVisuals) {
   const landscape = new UrbanGround(map, road);
   const visuals = createVisuals(THREE, ctx, map);
   const streets = createStreets(THREE, ctx, map);
-  return { road, landscape, visuals, streets, map };
+  return { road, landscape, visuals, streets, map, trafficRules: new TrafficRules(map) };
 }
