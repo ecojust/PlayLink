@@ -1,4 +1,4 @@
-import {Surfaces, oval, bevelRect, frame, ring, join, cap, prism, tube} from './city-mesh.js';
+import {Surfaces, bevelRect, frame, join, cap, prism, tube} from './city-mesh.js';
 
 const TAU=Math.PI*2;
 const glassColors=[0x7996a1,0x7295a7,0x99aaaa,0x789396,0x92abb1,0x688e9e];
@@ -50,7 +50,7 @@ function rise(batch,poly,y,h,kind,color,bay=2.65,storey=3.8) {
 }
 function scaled(poly,c,f) {return poly.map(([x,z])=>[c[0]+(x-c[0])*f,c[1]+(z-c[1])*f]);}
 
-function building(batch,raw,number) {
+function building(batch,detail,raw) {
   const poly=polygon(raw.points);
   if(poly.length<3)return;
   const ctr=centroid(poly),seed=Math.floor(hash(Math.floor(ctr[0]*7),Math.floor(ctr[1]*11))*1e6);
@@ -65,7 +65,7 @@ function building(batch,raw,number) {
   // Floors with projecting sill bands catch low sun on the river terraces.
   if(h>20&&archStyle<.34) {
     const rim=scaled(poly,ctr,1.008);
-    for(let i=lobby+8;i<h-3;i+=tall?16:7.4) rise(batch,rim,i,i+.54,'solid',stone);
+    for(let i=lobby+8;i<h-3;i+=tall?16:7.4) rise(detail,rim,i,i+.54,'solid',stone);
   }
   if(tall&&archStyle>.60) {
     for(let j=0;j<poly.length;j++) {
@@ -77,7 +77,7 @@ function building(batch,raw,number) {
       for(let k=0;k<count;k++) {
         const at=t=>[a[0]+(b[0]-a[0])*t+nx,a[1]+(b[1]-a[1])*t+nz];
         const l=at(k/count),r=at(k/count+.62/len);
-        batch.face('solid',[[l[0],lobby,l[1]],[l[0],h,l[1]],[r[0],h,r[1]],[r[0],lobby,r[1]]],stone);
+        detail.face('solid',[[l[0],lobby,l[1]],[l[0],h,l[1]],[r[0],h,r[1]],[r[0],lobby,r[1]]],stone);
       }
     }
   }
@@ -85,8 +85,8 @@ function building(batch,raw,number) {
   roof(batch,poly,h+.6,tall?0x859294:0xa2a096);
   if(h>24&&archStyle>.43&&poly.length<32&&inside(...ctr,poly)) {
     const housing=scaled(poly,ctr,tall?.46:.34),crest=h+Math.min(8,h*.06);
-    rise(batch,housing,h+.6,crest,'solid',tall?0x92a0a1:0xa7a79e);
-    roof(batch,housing,crest,0xb6b8af);
+    rise(detail,housing,h+.6,crest,'solid',tall?0x92a0a1:0xa7a79e);
+    roof(detail,housing,crest,0xb6b8af);
   }
 }
 
@@ -142,12 +142,6 @@ function lamp(batch,x,z,nx,nz,height=8.8) {
   tube(batch,[x,.10,z],[x,h,z],.16,0x718184,7,.09);
   tube(batch,[x,h-.8,z],[x+vx,h+.12,z+vz],.09,0x819092,6,.065);
   tube(batch,[x+vx*.76,h+.08,z+vz*.76],[x+vx*1.24,h+.09,z+vz*1.24],.18,0xffe4ac,6,.13,'lamp');
-}
-function rib(batch,a,b,depth,height,y,color) {
-  const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.01)return;
-  const nx=-dz/l*depth/2,nz=dx/l*depth/2;
-  const p=[[a[0]+nx,a[1]+nz],[a[0]-nx,a[1]-nz],[b[0]-nx,b[1]-nz],[b[0]+nx,b[1]+nz]];
-  rise(batch,p,y,y+height,'solid',color);cap(batch,p.map(([x,z])=>[x,y+height,z]),'solid',color);
 }
 function roadGrid(roads) {
   const cells=new Map(),size=48;
@@ -209,7 +203,7 @@ function containsBuilding(buildings,landmarks) {
   for(const b of [...buildings,...landmarks]){
     if(!b.points?.length)continue;
     const p=polygon(b.points);
-    const c=centroid(p),lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
+    const lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
     for(const [x,z] of p){lo[0]=Math.min(lo[0],x);lo[1]=Math.min(lo[1],z);hi[0]=Math.max(hi[0],x);hi[1]=Math.max(hi[1],z);}
     for(let i=Math.floor(lo[0]/size);i<=Math.floor(hi[0]/size);i++)for(let j=Math.floor(lo[1]/size);j<=Math.floor(hi[1]/size);j++){
       const k=i+','+j;if(!cells.has(k))cells.set(k,[]);cells.get(k).push(p);
@@ -217,7 +211,7 @@ function containsBuilding(buildings,landmarks) {
   }
   return (x,z)=>(cells.get(Math.floor(x/size)+','+Math.floor(z/size))||[]).some(p=>inside(x,z,p));
 }
-function avenue(road,id,get,onRoad,blocked) {
+function avenue(road,get,onRoad,blocked) {
   const p=road.points.map(XZ),side=road.width/2,depth=1.8;
   let total=0,nextTree=13+hash(road.id,1)*15, nextLamp=14+hash(road.id,2)*35;
   const treeGap=road.width>=12?23:34, lampGap=road.width>=12?43:58;
@@ -249,7 +243,7 @@ function avenue(road,id,get,onRoad,blocked) {
     while(nextLamp<total+len){
       for(const sign of [-1,1]){
         const [x,z]=spot(nextLamp-total,sign*(side+1.24));
-        if(!onRoad(x,z)&&!blocked(x,z))lamp(get(x,z,'street'),x,z,-nx*sign,-nz*sign,road.width>12?9.2:7.8);
+        if(!onRoad(x,z)&&!blocked(x,z))lamp(get(x,z,'lamps'),x,z,-nx*sign,-nz*sign,road.width>12?9.2:7.8);
       }
       nextLamp+=lampGap;
     }
@@ -308,27 +302,56 @@ export function buildDistrict(THREE,root,map,baseMaterials) {
   landAndRiver(THREE,root,map,materials);
   const cells=new Map();
   const batchFor=(x,z,layer)=>{
-    const tile=layer==='blocks'?730:520;
+    const tile=layer==='blocks'||layer==='park'?730:330;
     const key=layer+' / '+Math.floor(x/tile)+','+Math.floor(z/tile);
     if(!cells.has(key))cells.set(key,{layer,batch:new Surfaces(THREE,root,materials)});
     return cells.get(key).batch;
   };
-  map.buildings.forEach((raw,i)=>{
+  map.buildings.forEach(raw=>{
     const p=XZ(raw.points[0]);
-    building(batchFor(...p,'blocks'),raw,i);
+    building(batchFor(...p,'blocks'),batchFor(...p,'cornices'),raw);
   });
   const onRoad=roadGrid(map.roads),blocked=containsBuilding(map.buildings,map.landmarks);
-  map.roads.forEach((road,i)=>avenue(road,i,batchFor,onRoad,blocked));
+  map.roads.forEach(road=>avenue(road,batchFor,onRoad,blocked));
   map.parks.forEach((p,i)=>park(batchFor,p,i,onRoad,blocked));
   promenade(map,batchFor);
+  // At a low chase camera, distant 8 cm rail posts and individual crowns
+  // cost more than the skyline. Cull their tiles by distance to their true
+  // bounds. Tower silhouettes, block facades, parks, terrain and water stay.
+  const visibility=[];
   for(const [key,{layer,batch}] of cells) {
     const meshes=batch.finish(key,{shadows:layer==='blocks'});
-    if(layer==='trees'||layer==='street'||layer==='quay') {
-      for(const mesh of meshes)mesh.userData.noReflection=true;
+    if(layer==='blocks'||layer==='park'||!meshes.length)continue;
+    let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+    for(const mesh of meshes) {
+      if(layer!=='cornices')mesh.userData.noReflection=true;
+      mesh.geometry.computeBoundingBox();
+      const {min,max}=mesh.geometry.boundingBox;
+      x0=Math.min(x0,min.x);x1=Math.max(x1,max.x);z0=Math.min(z0,min.z);z1=Math.max(z1,max.z);
     }
+    visibility.push({layer,meshes,x0,x1,z0,z1});
   }
+  const ranges={
+    low:{trees:235,lamps:175,street:290,quay:340,cornices:425},
+    medium:{trees:395,lamps:300,street:460,quay:560,cornices:800},
+    high:{trees:680,lamps:530,street:760,quay:900,cornices:1350},
+    ultra:{trees:950,lamps:740,street:1000,quay:1200,cornices:1700}
+  };
+  let lastX=Infinity,lastZ=Infinity,range=ranges.low;
+  function setQuality(config) {range=ranges[config?.name]||ranges.high;lastX=Infinity;}
   return {
-    update(frame,night){water.phase.value=((frame?.time||0)%900);lampMaterial.emissiveIntensity=.08+night*1.6;},
-    setQuality() {}
+    update(frame,night){
+      water.phase.value=((frame?.time||0)%900);
+      lampMaterial.emissiveIntensity=.08+night*1.6;
+      const eye=frame?.cameraAbs;
+      if(!eye||(Math.abs(eye.x-lastX)<12&&Math.abs(eye.z-lastZ)<12))return;
+      lastX=eye.x;lastZ=eye.z;
+      for(const cell of visibility){
+        const dx=Math.max(cell.x0-eye.x,0,eye.x-cell.x1),dz=Math.max(cell.z0-eye.z,0,eye.z-cell.z1);
+        const visible=dx*dx+dz*dz < range[cell.layer]**2;
+        for(const mesh of cell.meshes)mesh.visible=visible;
+      }
+    },
+    setQuality
   };
 }

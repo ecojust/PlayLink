@@ -195,9 +195,9 @@ export function createCityVisuals(THREE,ctx,map) {
       const batch=new Surfaces(THREE,root,materials);
       build(batch,at);
       batch.finish(site.name||site.id,{shadows:true});
-
     }
     district=buildDistrict(THREE,root,map,materials);
+    district.setQuality(ctx.config);
     if(ctx.origin) root.position.set(-ctx.origin.x,0,-ctx.origin.z);
   }
   return {init,buildingFootprints,
