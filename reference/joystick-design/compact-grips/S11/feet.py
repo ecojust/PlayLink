@@ -107,7 +107,11 @@ def shoe(name, shell, collection, side):
         for a in angles:
             x = side*69.25 + scale*11.4*math.cos(a)
             y = -49.7 + scale*9.1*math.sin(a)
-            top = height(shell, x, y) - 0.48
+            top = height(shell, x, y) - .48
+            # The full-width pad lies above the flat contact land. Keep enough
+            # stock below the stud roots when the board support is shortened.
+            if top - TABLE_Z < 1.5:
+                raise ValueError(f'Insufficient sole stock at ({x:.2f}, {y:.2f})')
             result.append((x, y, TABLE_Z + level*(top-TABLE_Z)))
         return result
 
@@ -136,7 +140,9 @@ def snap(shell, collection, cx, cy):
 
     # Sample both sides before making the holes. This keeps each lip on its
     # own local cavity-floor slope and lets each collar seat on the exterior.
-    rings = [ring(3.18, False, -1.15)]
+    # Sample the underside across each root as well as its perimeter. A
+    # single nonplanar cap could bridge a steep area and trap a small cavity.
+    rings = [ring(r, False, -1.15) for r in (.25, .85, 1.5, 2.1, 2.7, 3.18)]
     rings.extend(ring(3.18 - i*(3.18-NECK_RADIUS)/10, False, -.18)
                  for i in range(11))
     rings.extend([ring(NECK_RADIUS, True, .22),
@@ -144,12 +150,18 @@ def snap(shell, collection, cx, cy):
                   ring(1.45, True, 1.85)])
     stud = revolved('Split snap stud', rings, collection)
     triangulate(stud)
-    bottom = min(v[2] for v in rings[0]) - 1
+    # Terminate the slot just above the outside wall. Follow its slope so
+    # both prongs have usable flex length and the collar stays in one piece.
     top = max(v[2] for v in rings[-1]) + 1
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(cx, cy, (bottom+top)/2))
-    slot = bpy.context.object
-    slot.dimensions = (SLOT_WIDTH, 8, top-bottom)
-    bpy.context.view_layer.update()
+    slot_rings = []
+    for i in range(17):
+        y = cy - 4 + i*.5
+        left, right = cx - SLOT_WIDTH/2, cx + SLOT_WIDTH/2
+        slot_rings.append([(left, y, height(shell, left, y) + .12),
+                           (left, y, top), (right, y, top),
+                           (right, y, height(shell, right, y) + .12)])
+    slot = revolved('Sloped prong slot', slot_rings, collection)
+    triangulate(slot)
     boolean(stud, slot, 'DIFFERENCE')
     return stud
 

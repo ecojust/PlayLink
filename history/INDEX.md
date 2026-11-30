@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-30-001](2026-11-30-001.md) | 进行中 | ESP32 槽支撑与可拆握把脚 | [S11 模型与剖图](../reference/joystick-design/compact-grips/S11/)，中段减薄约 5 mm，两只卡扣脚独立拆装。 |
+| [2026-11-30-001](2026-11-30-001.md) | completed | ESP32 槽支撑与可拆握把脚 | [S11 直焊版模型与剖图](../reference/joystick-design/compact-grips/S11/)，槽处 29.7 mm，较排针版薄 4.1 mm。两只脚独立拆装。 |
 | [2026-11-29-007](2026-11-29-007.md) | completed | 十种紧凑握持方案 | 已完成 10/10 款独立模型和标注图。[尺寸与方案对照](../reference/joystick-design/compact-grips/) |
 | [2026-11-29-006](2026-11-29-006.md) | completed | 归档模块化手柄机械设计 | reference/joystick-design 已包含 Blender 模型、生成脚本、预览、尺寸及装配验证边界。 |
 | [2026-11-29-005](2026-11-29-005.md) | completed | 保留 Web 游戏原版操作与界面 | 移除地平线驾驶额外按钮，两款射击游戏通过键鼠、模拟手柄和混合输入回归。[PR #136](https://github.com/ecojust/pureTV/pull/136) |

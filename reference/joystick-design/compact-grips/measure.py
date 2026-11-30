@@ -241,7 +241,8 @@ def shell_fixtures():
         assert m and h,(bolt.name,'shoulder/seat')
         assert abs(seat-h.z)<.035 and .08<boss-m.z<.60,(bolt.name,seat,h.z,boss,m.z)
         assert .25<lo[2]-underside<1.6 and 4.5<hi[2]-boss and hi[2]+.5<pilot,(bolt.name,lo,hi,underside,boss,pilot)
-        assert abs(hi[2]-h.z-20.)<.07
+        nominal_length = bolt.get('Nominal underhead length (mm)', 20.)
+        assert abs(hi[2]-h.z-nominal_length)<.07
         for i in range(10):
             a=math.tau*i/10
             assert positive_hit(base,(x+1.18*math.cos(a),y+1.18*math.sin(a),underside-1),(0,0,1),m.z-underside+1.10) is None, (bolt.name,'shank blocked',i)

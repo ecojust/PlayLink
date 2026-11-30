@@ -7,6 +7,7 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import electronics
 import feet
 import shell
 
@@ -54,18 +55,40 @@ def build(label):
     bpy.ops.wm.open_mainfile(filepath=str(HERE.parent/'S01'/'M12-S01.blend'))
     assembly = next(s for s in bpy.data.scenes if s.name.startswith('01'))
     bpy.context.window.scene = assembly
+    electronics.apply()
     shell.apply()
     feet.apply()
     label(assembly, {'id': 'S11'})
+    deck = next(o for o in assembly.objects if o.name.startswith('Top shell |'))
+    # These ink markings were printed on the flat Z=13 shoulder deck in S01.
+    # Conform their existing outlines to the new roof and retain the ink offset.
+    for name in ('Product makers mark', 'Series mark'):
+        mark = assembly.objects[name]
+        for vertex in mark.data.vertices:
+            world = mark.matrix_world @ vertex.co
+            hit, surface, _, _ = deck.ray_cast((world.x, world.y, 25), (0, 0, -1))
+            if not hit:
+                raise ValueError(f'Missing shoulder surface beneath {name}')
+            vertex.co.z += surface.z - 13.
+        mark.data.update()
     for scene in bpy.data.scenes:
         scene.name = scene.name.replace('S01', 'S11')
         if scene.name[:2] in ('01', '02', '03', '07', '08'):
             ground = next(o for o in scene.objects if o.name.startswith('Backdrop'))
             ground_z = (ground.matrix_world @ Vector(ground.bound_box[0])).z
             ground.location.z += shell.TABLE_Z - .05 - ground_z
-    assembly['Grip design'] = 'S11 · ESP32 槽支撑与可拆握把脚'
+    board_view = next(s for s in bpy.data.scenes if s.name.startswith('08'))
+    harness = next(c for c in assembly.collection.children if c.name.startswith('09 '))
+    board_view.collection.children.link(harness)
+    assembly['Grip design'] = 'S11 · ESP32 直接焊线与薄支脚'
+    assembly['Shell thickness (mm)'] = round(max((deck.matrix_world @ Vector(v)).z
+                                                 for v in deck.bound_box) - shell.TABLE_Z, 2)
     notes = next(t for t in bpy.data.texts if '阅读我' in t.name)
-    spec = notes.as_string().split('pureTV M12-S01｜', 1)[1].replace('裸壳最大厚度 31.8 mm。', '')
+    paragraphs = notes.as_string().split('pureTV M12-S01｜', 1)[1].splitlines()
+    board_note = ('ESP32 拆除两排公针，导线直接焊到原排针孔。场景 08 可查看开发板、焊点和走线。'
+                  '六根示意线用于校核装配空间，实际接线请按固件与开发板引脚定义核对。')
+    spec = '\n'.join(board_note if p.startswith('ESP32-DevKitC V4') else p for p in paragraphs)
+    spec = spec.replace('四颗 M2.5 × 20 合壳螺钉', '四颗合壳螺钉')
     notes.clear()
     notes.name = '阅读我 · M12-S11'
     notes.write('S11 · ESP32 槽支撑与可拆握把脚\n'
