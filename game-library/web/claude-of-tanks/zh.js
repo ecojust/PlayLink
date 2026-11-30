@@ -3,7 +3,7 @@
   'use strict';
   document.documentElement.lang = 'zh-CN';
   const labels = {
-    'Claude of Tanks': '克劳德坦克', 'Press any key to continue': '按任意键继续', 'Retry loading': '重新加载',
+    'Claude of Tanks': 'Claude of Tanks', 'Press any key to continue': '按任意键继续', 'Retry loading': '重新加载',
     'Starting engine': '正在启动引擎', 'Initialising renderer': '正在启动渲染器',
     'Baking sky and atmosphere': '正在生成天空', 'Placing sun and shadow cascades': '正在布置光照',
     'Assembling the garage bay': '正在准备车库', 'Painting your vehicle': '正在绘制车辆',

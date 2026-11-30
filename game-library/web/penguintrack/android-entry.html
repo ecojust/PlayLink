@@ -23,7 +23,10 @@
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -63,6 +66,9 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -849,7 +855,7 @@
       "Oval": "椭圆赛道",
       "Overlaps another block": "重叠到另一个街区",
       "PENGUIN": "企鹅",
-      "PENGUINTRACK": "企鹅雪道",
+      "PENGUINTRACK": "PENGUINTRACK",
       "PLAY": "开始游戏",
       "POINTS": "积分",
       "POS": "名次",
@@ -890,11 +896,11 @@
       "Penguin driver": "企鹅车手",
       "Penguins": "企鹅",
       "Penguins here": "企鹅来了",
-      "Penguintrack": "企鹅雪道",
+      "Penguintrack": "PENGUINTRACK",
       "Penguintrack 3D view": "企鹅轨道 3D 视图",
       "Penguintrack could not start:": "无法启动企鹅轨道：",
       "Penguintrack dev": "企鹅轨道 dev",
-      "Penguintrack draws its tracks with WebGL, and this browser (or its settings) has it switched off. Try a recent Chrome, Edge, Firefox or Safari, or turn on hardware acceleration. The menus and your saved tracks still work here.": "企鹅雪道需要 WebGL 来绘制赛道。请开启浏览器的硬件加速，或使用新版 Chrome、Edge、Firefox 或 Safari。你仍然可以浏览菜单和已保存的赛道。",
+      "Penguintrack draws its tracks with WebGL, and this browser (or its settings) has it switched off. Try a recent Chrome, Edge, Firefox or Safari, or turn on hardware acceleration. The menus and your saved tracks still work here.": "PENGUINTRACK需要 WebGL 来绘制赛道。请开启浏览器的硬件加速，或使用新版 Chrome、Edge、Firefox 或 Safari。你仍然可以浏览菜单和已保存的赛道。",
       "Permafrost Gauntlet": "永冻土挑战",
       "Personal best": "个人最佳",
       "Personal bests": "个人最佳",
@@ -1644,7 +1650,7 @@
       "paused": "已暂停",
       "pb:": "pb: 数据来源",
       "penguin": "企鹅",
-      "penguintrack": "企鹅雪道",
+      "penguintrack": "PENGUINTRACK",
       "penguintrack:": "企鹅轨：",
       "penguintrack:entitlements": "企鹅轨道: 资格",
       "penguintrack:settings": "企鹅轨迹: 设置",

@@ -425,7 +425,10 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -465,6 +468,9 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -920,7 +926,7 @@ PureTVChinese.install({
     "Slowly. Properly.": "慢慢来，正确",
     "Small parts: chips, capacitors, fuses.": "小型部件:芯片，电容器，引信。",
     "Smooth. Did you take out the governor?": "平稳，你干掉州长了吗？",
-    "Solder & Rain": "雨夜维修铺",
+    "Solder & Rain": "Solder & Rain",
     "Solder and Rain: the repair bench": "索德和雨:修理长凳",
     "Something alive on the shelf.": "货架上有活的",
     "Something burnt out.": "东西烧焦了。",

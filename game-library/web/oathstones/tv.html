@@ -382,7 +382,10 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -422,6 +425,9 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -620,7 +626,7 @@ PureTVChinese.install({
     "Not enough crystals.": "水晶不够",
     "Not yet bound": "尚未绑定",
     "Nyx": "尼克斯语Name",
-    "Oathstones": "誓约宝石",
+    "Oathstones": "Oathstones",
     "Oathstones board": "誓书板",
     "On arrival:": "抵达时:",
     "Onward": "前进",
