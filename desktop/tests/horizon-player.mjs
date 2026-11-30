@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { gameLibrary } from './fixtures.mjs';
 
-const play = '[data-play-game="horizon-drive"]';
 const dialog = 'dialog.game-player[open]';
-const local = 'http://127.0.0.1:48731/games/horizon-drive/tv.html';
-const online = 'https://apps.b14f.com/game-library/web/horizon-drive/tv.html';
+const localBase = 'http://127.0.0.1:48731/games/';
+const onlineBase = 'https://apps.b14f.com/game-library/web/';
 
 // Simulate a slow, initially white WebGL document. Controller readiness and
 // the first rendered frame are independent signals from the real game.
@@ -19,15 +18,15 @@ const game = `<!doctype html><html style="background:white"><body><script>
   window.addEventListener('keydown', event => keys.push(event.key));
 </script></body></html>`;
 
-function catalogVersion(versionCode) {
-  return {...gameLibrary, games:gameLibrary.games.map(game => game.id === 'horizon-drive' ? {...game, versionCode} : game)};
+function catalogVersion(id, versionCode) {
+  return {...gameLibrary, games:gameLibrary.games.map(game => game.id === id ? {...game, versionCode} : game)};
 }
 
-async function prepare(page, source) {
+async function prepare(page, source, id) {
   page.setDefaultTimeout(10000);
   await page.route(source + '*', route => route.fulfill({contentType:'text/html', body:game}));
   await page.locator('[data-page="games"]').click();
-  return page.locator(play);
+  return page.locator(`[data-play-game="${id}"]`);
 }
 
 async function loadedFrame(page, source) {
@@ -38,7 +37,7 @@ async function loadedFrame(page, source) {
   return frame;
 }
 
-function send(frame, type, gameId = 'horizon-drive') {
+function send(frame, type, gameId) {
   return frame.evaluate(data => parent.postMessage(data, '*'), {type, gameId});
 }
 
@@ -72,9 +71,12 @@ async function reveal(page) {
   if (await handle.isVisible()) await handle.focus();
 }
 
-export async function checkHorizonPlayer(check, withoutAdb) {
-  await check('Horizon reopens with fresh wireless sessions, a stable first frame and the existing window mode', async page => {
-    const card = await prepare(page, local);
+async function checkPlayer(check, withoutAdb, id, title, versionCode) {
+  const local = localBase + id + '/tv.html';
+  const online = onlineBase + id + '/tv.html';
+  const catalog = catalogVersion(id, versionCode);
+  await check(`${title} reopens with fresh wireless sessions, a stable first frame and the existing window mode`, async page => {
+    const card = await prepare(page, local, id);
     for (let round = 1; round <= 3; round++) {
       const fullscreen = round === 3;
       await page.evaluate(full => {
@@ -102,11 +104,11 @@ export async function checkHorizonPlayer(check, withoutAdb) {
       await frame.waitForFunction(() => states.some(state => state.revision === 1));
       assert.deepEqual(await frame.evaluate(() => states.map(s => s.revision)), [0, 1]);
       assert.equal(await frame.evaluate(() => states.at(-1).players[0].buttons.UP), true);
-      await send(frame, 'puretv:game-first-frame', 'another-game');
+      await send(frame, 'puretv:game-first-frame', id === 'lujiazui-drive' ? 'horizon-drive' : 'lujiazui-drive');
       // Wait for the posted message to be processed before inspecting the cover.
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.deepEqual(await assertMasked(page), initial);
-      await send(frame, 'puretv:game-first-frame');
+      await send(frame, 'puretv:game-first-frame', id);
       assert.deepEqual(await assertShown(page), initial);
       const frameHasFocus = () => document.activeElement === document.querySelector('dialog[open] iframe');
       await page.waitForFunction(frameHasFocus);
@@ -155,15 +157,15 @@ export async function checkHorizonPlayer(check, withoutAdb) {
       assert.equal(await page.evaluate(() => window.__windowFullscreen), fullscreen);
     }
     assert.deepEqual(await page.evaluate(() => window.__fullscreenRequests), []);
-  }, withoutAdb(), {gameCatalog:catalogVersion(4)});
+  }, withoutAdb(), {gameCatalog:catalog});
 
-  await check('Horizon browser preview respects the current window mode and reveals game startup errors', async page => {
-    const card = await prepare(page, online);
+  await check(`${title} browser preview respects the current window mode and reveals game startup errors`, async page => {
+    const card = await prepare(page, online, id);
     await card.click();
     const frame = await loadedFrame(page, online);
     await assertMasked(page);
     assert.equal(await page.evaluate(() => !!document.fullscreenElement), false);
-    await send(frame, 'puretv:game-start-error');
+    await send(frame, 'puretv:game-start-error', id);
     const child = page.locator(dialog + ' iframe');
     await page.locator(dialog + ':not([data-awaiting-game-frame])').waitFor();
     assert.deepEqual(await page.locator(dialog + ' .game-player-toolbar button').allTextContents(), ['← 返回游戏列表']);
@@ -171,10 +173,16 @@ export async function checkHorizonPlayer(check, withoutAdb) {
     await send(frame, 'puretv:game-exit');
     await page.locator(dialog).waitFor({state:'detached'});
     assert.equal(await card.evaluate(el => document.activeElement === el), true);
-  }, null, {gameCatalog:catalogVersion(4)});
+  }, null, {gameCatalog:catalog});
+}
+
+export async function checkHorizonPlayer(check, withoutAdb) {
+  await checkPlayer(check, withoutAdb, 'horizon-drive', 'Horizon', 4);
+  await checkPlayer(check, withoutAdb, 'lujiazui-drive', 'Lujiazui', 1);
 
   await check('Horizon cached packages without a first-frame signal still open and accept controllers', async page => {
-    const card = await prepare(page, local);
+    const local = localBase + 'horizon-drive/tv.html';
+    const card = await prepare(page, local, 'horizon-drive');
     await card.click();
     const frame = await loadedFrame(page, local);
     assert.equal(new URL(frame.url()).searchParams.has('hostSplash'), false);
@@ -182,5 +190,5 @@ export async function checkHorizonPlayer(check, withoutAdb) {
     await frame.waitForFunction(() => states.some(state => state.revision === 0));
     await assertShown(page);
     assert.equal(await page.evaluate(() => window.__windowFullscreen), false);
-  }, withoutAdb(), {gameCatalog:catalogVersion(3)});
+  }, withoutAdb(), {gameCatalog:catalogVersion('horizon-drive', 3)});
 }
