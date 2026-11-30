@@ -205,7 +205,8 @@ class UrbanGround {
       const pts = building.points;
       if (!pts || pts.length < 3) continue;
       const xs = pts.map(p => p.x), zs = pts.map(p => p.z);
-      this.buildings.insert({ points: pts, height: building.height ?? 20 }, Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs));
+      this.buildings.insert({ points: pts, base: building.baseHeight ?? 0, height: building.height ?? 20 },
+        Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs));
     }
   }
   info(x, z, out) { return this.road.nearest(x, z, out); }
@@ -217,7 +218,7 @@ class UrbanGround {
     return this.buildingAt(x, 0, z);
   }
   buildingAt(x, y, z) {
-    return this.buildings.get(x, z).some(b => y <= b.height && contains(b.points, x, z));
+    return this.buildings.get(x, z).some(b => y >= b.base && y <= b.height && contains(b.points, x, z));
   }
   obstructsView(a, b, margin) {
     const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
@@ -226,12 +227,20 @@ class UrbanGround {
     const minZ = Math.floor(Math.min(a.z, b.z) / CELL), maxZ = Math.floor(Math.max(a.z, b.z) / CELL);
     for (let ix = minX; ix <= maxX; ix++) for (let iz = minZ; iz <= maxZ; iz++) {
       for (const building of this.buildings.cells.get(ix + ',' + iz) || []) {
-        const roof = building.height + margin;
-        if (seen.has(building) || Math.min(a.y, b.y) > roof) continue;
+        const floor = building.base - margin, roof = building.height + margin;
+        if (seen.has(building) || Math.min(a.y, b.y) > roof || Math.max(a.y, b.y) < floor) continue;
         seen.add(building);
+        // Clip to the occupied storeys first. A camera ray can pass beneath an
+        // elevated skybridge or enter through the roof without crossing a wall.
+        let enter = 0, leave = 1;
+        if (dy !== 0) {
+          const atFloor = (floor - a.y) / dy, atRoof = (roof - a.y) / dy;
+          enter = Math.max(0, Math.min(atFloor, atRoof));
+          leave = Math.min(1, Math.max(atFloor, atRoof));
+        }
         const points = building.points;
-        if ((a.y <= roof && contains(points, a.x, a.z)) ||
-            (b.y <= roof && contains(points, b.x, b.z))) return true;
+        if (contains(points, a.x + enter * dx, a.z + enter * dz) ||
+            contains(points, a.x + leave * dx, a.z + leave * dz)) return true;
         // Intersect the exact footprint edges. A grazing ray can spend less
         // than two metres inside a tower between cinematic terrain samples.
         for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
@@ -240,7 +249,7 @@ class UrbanGround {
           if (Math.abs(cross) < 1e-8) continue;
           const px = p.x - a.x, pz = p.z - a.z;
           const t = (px * ez - pz * ex) / cross, u = (px * dz - pz * dx) / cross;
-          if (t >= 0 && t <= 1 && u >= 0 && u <= 1 && a.y + t * dy <= roof) return true;
+          if (t >= enter && t <= leave && u >= 0 && u <= 1) return true;
         }
       }
     }

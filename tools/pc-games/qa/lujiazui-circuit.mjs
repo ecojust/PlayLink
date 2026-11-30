@@ -212,12 +212,22 @@ async function cinematicCamera() {
   assert.equal(ctx.landscape.buildingAt(camera.x, camera.y, camera.z), false);
   assert.equal(ctx.landscape.buildingAt(target.x, target.y, target.z), false);
   assert.equal(engine.cameraSightline(ctx, camera, target), false);
-  const roof = map.buildings.find(building => String(building.id) === '520990202');
-  assert.ok(roof?.height > 10);
+  // The Citigroup Tower shaft is mapped separately from its two-storey podium.
+  const roof = map.buildings.find(building => building.id === 446935273);
+  assert.equal(roof?.parentId, 520990202);
   camera.y = target.y = roof.height + 10;
   assert.equal(engine.cameraSightline(ctx, camera, target), true);
+
+  // Look east through the Shanghai Stock Exchange, between its end towers.
+  // The lower block tops out at 60m and the bridge occupies 120–160m.
+  for (const [y, occupied] of [[40, true], [90, false], [140, true], [190, false]]) {
+    assert.equal(ctx.landscape.buildingAt(458, y, -250), occupied);
+    assert.equal(ctx.landscape.obstructsView({x:400,y,z:-250}, {x:495,y,z:-250}, 0), occupied);
+  }
+  assert.ok(ctx.landscape.obstructsView({x:458,y:90,z:-250}, {x:458,y:190,z:-250}, 0));
   return { road: map.sampleRoute(3550).roadName, stationMetres: 3550, building: roof.name,
-    obstructedShotRejected: true, elevatedSightlineMetres: camera.y, elevatedShotVisible: true };
+    obstructedShotRejected: true, elevatedSightlineMetres: camera.y, elevatedShotVisible: true,
+    stockExchangeOpeningVisible: true };
 }
 
 try {

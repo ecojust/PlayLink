@@ -20,3 +20,13 @@ https://opendatacommons.org/licenses/odbl/1-0/
 上海中心 https://www.openstreetmap.org/way/165792123
 金茂大厦 https://www.openstreetmap.org/way/376075961
 上海环球金融中心 https://www.openstreetmap.org/way/10691100
+
+建筑用途与分部
+街区建筑的住宅、公寓、商业等用途按 OSM way ID 匹配自 contione/shanghai-3d-city 的 2026-09-07 离线摘录。该摘录的几何与属性由 OpenStreetMap 贡献者提供，遵循 ODbL 1.0。
+https://github.com/contione/shanghai-3d-city/blob/4b7afde05da122e0400545240e2b0233cc9b6a9d/public/data/lujiazui.json
+https://github.com/contione/shanghai-3d-city/blob/4b7afde05da122e0400545240e2b0233cc9b6a9d/public/data/LICENSE.md
+
+buildingPartRows 保存浦东 21 组楼宇的 34 个上部体块，来自上述 2026-11-30 OSM 浦东金融区摘录。每行分别保留 building:part 的 way ID、主体 way ID、上下标高与独立轮廓。塔身和连桥优先采用 height 和 min_height，缺项时以每层 3.6 米估算顶部，或以相接的裙房屋面作为渲染起点。上交所 120 至 160 米的连桥下保留通透空间。
+中银大厦塔身 https://www.openstreetmap.org/way/164957792
+交银金融大厦高塔 https://www.openstreetmap.org/way/447130387
+上海证券交易所连桥 https://www.openstreetmap.org/way/153273252

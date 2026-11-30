@@ -96,8 +96,8 @@
     "startSpeedKph": 21.6,
     "durationSeconds": 3,
     "start": {
-      "x": -571.995,
-      "z": -641.393
+      "x": -574.58,
+      "z": -636.162
     },
     "travelledTowardWallMetres": 7.792,
     "closestCentreToWallMetres": 2.208,
@@ -111,7 +111,8 @@
     "stationMetres": 3550,
     "building": "花旗集团大厦",
     "obstructedShotRejected": true,
-    "elevatedSightlineMetres": 161.2,
-    "elevatedShotVisible": true
+    "elevatedSightlineMetres": 190,
+    "elevatedShotVisible": true,
+    "stockExchangeOpeningVisible": true
   }
 }
