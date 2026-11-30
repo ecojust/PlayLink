@@ -28,7 +28,7 @@ async function loadPhysics() {
   const code = await readFile(url, 'utf8');
   const entry = 'fE().catch(showStartupError);';
   assert.equal(code.trimEnd().endsWith(entry), true, 'Packaged simulator entry changed');
-  const exports = 'export {x5 as Car,$5 as Autopilot,h7 as Traffic,A7 as cameraSightline,L as Vector3,ci as Group,pf as EventBus,ps as MeshStandardMaterial};';
+  const exports = 'export {x5 as Car,$5 as Autopilot,h7 as Traffic,A7 as cameraSightline,L as Vector3,ci as Group,pf as EventBus,ps as MeshStandardMaterial,Zo as Shape,as as ShapeGeometry};';
   return import('data:text/javascript;base64,' + Buffer.from(code.replace(entry, exports)).toString('base64'));
 }
 
@@ -225,9 +225,18 @@ async function cinematicCamera() {
     assert.equal(ctx.landscape.obstructsView({x:400,y,z:-250}, {x:495,y,z:-250}, 0), occupied);
   }
   assert.ok(ctx.landscape.obstructsView({x:458,y:90,z:-250}, {x:458,y:190,z:-250}, 0));
+  // The loop crosses beneath opposing sides of the Pearl Ring. A camera
+  // ray looking upward must meet the steel soffit while a coach can pass.
+  for (const station of [2036,2154]) {
+    const {x,z} = map.sampleRoute(station);
+    assert.equal(ctx.landscape.obstructsView({x,y:1,z},{x,y:5.5,z},0),false);
+    assert.equal(ctx.landscape.obstructsView({x,y:5.5,z},{x,y:12,z},0),true);
+  }
+  const island = {x:-563,z:-465};
+  assert.equal(ctx.landscape.obstructsView({...island,y:1},{...island,y:12},0),false);
   return { road: map.sampleRoute(3550).roadName, stationMetres: 3550, building: roof.name,
     obstructedShotRejected: true, elevatedSightlineMetres: camera.y, elevatedShotVisible: true,
-    stockExchangeOpeningVisible: true };
+    stockExchangeOpeningVisible: true, skywalkCrossingsClear: 2 };
 }
 
 try {
