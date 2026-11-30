@@ -70,9 +70,14 @@ class TrafficRules {
     return station - last;
   }
   canSpawn(d, direction) { return direction > 0 || this.oncomingRoom(d) >= 85; }
+  stopDistance(car) {
+    // Reserve the intersection arc and space for a turning coach before
+    // parking a queue on the approach to a no-entry street.
+    return this.oncomingRoom(car.d) - car.length / 2 - 22;
+  }
   limitAcceleration(car, command, dt) {
     if (car.direction > 0) return command;
-    const room = this.oncomingRoom(car.d) - car.length / 2 - 4;
+    const room = this.stopDistance(car);
     const limit = Math.sqrt(2 * 2.4 * Math.max(0, room));
     // The second term guarantees the front bumper cannot cross the stop line
     // within this time step, including a sudden impact from another vehicle.
@@ -81,7 +86,7 @@ class TrafficRules {
   }
   waitingAtJunction(car) {
     return car.direction < 0 && Math.abs(car.speed) < .5 &&
-      this.oncomingRoom(car.d) < car.length / 2 + 6;
+      this.stopDistance(car) < 2;
   }
 }
 
@@ -200,7 +205,7 @@ class UrbanGround {
       const pts = building.points;
       if (!pts || pts.length < 3) continue;
       const xs = pts.map(p => p.x), zs = pts.map(p => p.z);
-      this.buildings.insert(pts, Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs));
+      this.buildings.insert({ points: pts, height: building.height ?? 20 }, Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs));
     }
   }
   info(x, z, out) { return this.road.nearest(x, z, out); }
@@ -209,7 +214,37 @@ class UrbanGround {
   blocked(x, z) {
     const b = this.map.bounds;
     if (b && (x < b.minX || x > b.maxX || z < b.minZ || z > b.maxZ)) return true;
-    return this.buildings.get(x, z).some(p => contains(p, x, z));
+    return this.buildingAt(x, 0, z);
+  }
+  buildingAt(x, y, z) {
+    return this.buildings.get(x, z).some(b => y <= b.height && contains(b.points, x, z));
+  }
+  obstructsView(a, b, margin) {
+    const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+    const seen = new Set();
+    const minX = Math.floor(Math.min(a.x, b.x) / CELL), maxX = Math.floor(Math.max(a.x, b.x) / CELL);
+    const minZ = Math.floor(Math.min(a.z, b.z) / CELL), maxZ = Math.floor(Math.max(a.z, b.z) / CELL);
+    for (let ix = minX; ix <= maxX; ix++) for (let iz = minZ; iz <= maxZ; iz++) {
+      for (const building of this.buildings.cells.get(ix + ',' + iz) || []) {
+        const roof = building.height + margin;
+        if (seen.has(building) || Math.min(a.y, b.y) > roof) continue;
+        seen.add(building);
+        const points = building.points;
+        if ((a.y <= roof && contains(points, a.x, a.z)) ||
+            (b.y <= roof && contains(points, b.x, b.z))) return true;
+        // Intersect the exact footprint edges. A grazing ray can spend less
+        // than two metres inside a tower between cinematic terrain samples.
+        for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+          const p = points[j], q = points[i], ex = q.x - p.x, ez = q.z - p.z;
+          const cross = dx * ez - dz * ex;
+          if (Math.abs(cross) < 1e-8) continue;
+          const px = p.x - a.x, pz = p.z - a.z;
+          const t = (px * ez - pz * ex) / cross, u = (px * dz - pz * dx) / cross;
+          if (t >= 0 && t <= 1 && u >= 0 && u <= 1 && a.y + t * dy <= roof) return true;
+        }
+      }
+    }
+    return false;
   }
   blockedBody(body, dims) {
     const tx = -Math.sin(body.yaw), tz = -Math.cos(body.yaw);

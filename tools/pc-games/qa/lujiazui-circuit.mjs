@@ -28,7 +28,7 @@ async function loadPhysics() {
   const code = await readFile(url, 'utf8');
   const entry = 'fE().catch(showStartupError);';
   assert.equal(code.trimEnd().endsWith(entry), true, 'Packaged simulator entry changed');
-  const exports = 'export {x5 as Car,$5 as Autopilot,h7 as Traffic,L as Vector3,ci as Group,pf as EventBus,ps as MeshStandardMaterial};';
+  const exports = 'export {x5 as Car,$5 as Autopilot,h7 as Traffic,A7 as cameraSightline,L as Vector3,ci as Group,pf as EventBus,ps as MeshStandardMaterial};';
   return import('data:text/javascript;base64,' + Buffer.from(code.replace(entry, exports)).toString('base64'));
 }
 
@@ -66,17 +66,44 @@ async function driveLap(weather, count) {
   const { ctx, player, autopilot, traffic, events } = await simulator(weather, count);
   const state = player.state;
   const start = state.d;
+  const frame = {
+    dt: step, cameraAbs: new engine.Vector3(),
+    camera: { fov: 60, aspect: 16 / 9,
+      getWorldDirection: out => out.set(-Math.sin(state.yaw), 0, -Math.cos(state.yaw)) }
+  };
   let frames = 0, maxOffset = 0, maxYawRate = 0, maxStep = 0, maxIdle = 0, idle = 0;
   let maxVehicles = 0, maxSpeed = 0;
+  let wrongWay = 0, oncomingFrames = 0, oneWayFrames = 0, nearChanges = 0, passingFrames = 0;
+  const roadById = new Map(map.roads.map(road => [road.id, road]));
   const surfaces = {}, streets = new Set();
   // Include another 50 m on the start street after driving the entire loop.
   while (state.d - start < map.routeLength + 50 && frames < 27000) {
     const before = { x: player.body.x, z: player.body.z, yaw: state.yaw };
     const vehicles = traffic.getVehicles();
     maxVehicles = Math.max(maxVehicles, vehicles.length);
+    const previousTraffic = new Map(vehicles.map(car => [car, {
+      d: car.d, x: car.position.x, z: car.position.z
+    }]));
     const controls = autopilot.compute(step, state, vehicles);
     player.update(step, controls, vehicles);
-    traffic.update({ dt: step }, state);
+    frame.cameraAbs.copy(state.position);
+    traffic.update(frame, state);
+    const active = new Set(traffic.getVehicles());
+    const nearPlayer = position => Math.hypot(position.x - player.body.x, position.z - player.body.z) < 75;
+    for (const car of active) {
+      const oneWay = roadById.get(map.sampleRoute(car.d).roadId).oneway;
+      if (oneWay) oneWayFrames++;
+      if (car.direction < 0) {
+        oncomingFrames++;
+        if (car.speed > 1 && Math.hypot(car.position.x - player.body.x, car.position.z - player.body.z) < 35) passingFrames++;
+        if (oneWay) wrongWay++;
+      }
+      const prior = previousTraffic.get(car);
+      if ((!prior || Math.abs(prior.d - car.d) > 10) && nearPlayer(car.position)) nearChanges++;
+    }
+    for (const [car, prior] of previousTraffic) {
+      if ((!active.has(car) || Math.abs(prior.d - car.d) > 10) && nearPlayer(prior)) nearChanges++;
+    }
     frames++;
     surfaces[state.surface] = (surfaces[state.surface] || 0) + 1;
     streets.add(map.sampleRoute(state.d).roadName);
@@ -93,9 +120,16 @@ async function driveLap(weather, count) {
   assert.deepEqual(events, { resets: 0, collisions: {} });
   assert.equal(surfaces.asphalt, frames, 'Car left the pavement');
   assert.ok(maxVehicles >= count && streets.size >= 10);
+  assert.ok(oneWayFrames > 100 && oncomingFrames > 100, `Traffic coverage too small: ${weather} ${oneWayFrames} one-way, ${oncomingFrames} oncoming`);
+  assert.ok(passingFrames > 0, 'No moving oncoming car passed the driver');
+  assert.equal(wrongWay, 0, 'An oncoming vehicle entered a one-way street');
+  assert.equal(nearChanges, 0, 'A traffic vehicle appeared or vanished within 75 m');
   return {
     weather, wetness: ctx.state.wetness, peakActiveTraffic: maxVehicles,
     progressMetres: rounded(state.d - start), seconds: rounded(frames * step), frames,
+    oneWayVehicleFrames: oneWayFrames, oncomingVehicleFrames: oncomingFrames,
+    movingOncomingVehicleFramesWithin35m: passingFrames,
+    wrongWayVehicleFrames: wrongWay, trafficAppearanceChangesWithin75m: nearChanges,
     surfaces, streets: [...streets], peakLateralMetres: rounded(maxOffset),
     peakYawDegreesPerSecond: rounded(maxYawRate), peakSpeedKph: rounded(maxSpeed * 3.6),
     longestStationarySeconds: rounded(maxIdle), maxDisplacementPerStepMetres: rounded(maxStep),
@@ -168,13 +202,31 @@ async function buildingCollision() {
   throw new Error('No unobstructed landmark approach');
 }
 
+async function cinematicCamera() {
+  const { ctx } = await simulator();
+  // The telephoto candidate on Fucheng Road passes through Citigroup Tower.
+  // Its endpoints are in free space, so checking the camera position alone
+  // cannot reject this shot.
+  const camera = new engine.Vector3(-543.52, 5.2, 68.99);
+  const target = new engine.Vector3(-631.27, 1.1, 35.18);
+  assert.equal(ctx.landscape.buildingAt(camera.x, camera.y, camera.z), false);
+  assert.equal(ctx.landscape.buildingAt(target.x, target.y, target.z), false);
+  assert.equal(engine.cameraSightline(ctx, camera, target), false);
+  const roof = map.buildings.find(building => String(building.id) === '520990202');
+  assert.ok(roof?.height > 10);
+  camera.y = target.y = roof.height + 10;
+  assert.equal(engine.cameraSightline(ctx, camera, target), true);
+  return { road: map.sampleRoute(3550).roadName, stationMetres: 3550, building: roof.name,
+    obstructedShotRejected: true, elevatedSightlineMetres: camera.y, elevatedShotVisible: true };
+}
+
 try {
   const report = {
     command: 'node tools/pc-games/qa/lujiazui-circuit.mjs',
     environment: 'Shipped vehicle, tyres, suspension, autopilot and traffic stepped without rendering.',
     seed, timestepSeconds: '1/30', routeLengthMetres: rounded(map.routeLength),
     laps: [await driveLap('clear', 6), await driveLap('storm', 10)],
-    water: await waterRecovery(), building: await buildingCollision()
+    water: await waterRecovery(), building: await buildingCollision(), cinematic: await cinematicCamera()
   };
   console.log(JSON.stringify(report, null, 2));
 } catch (error) {

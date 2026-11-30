@@ -9,11 +9,16 @@
       "weather": "clear",
       "wetness": 0,
       "peakActiveTraffic": 6,
-      "progressMetres": 3678.409,
-      "seconds": 384.133,
-      "frames": 11524,
+      "progressMetres": 3678.589,
+      "seconds": 392.833,
+      "frames": 11785,
+      "oneWayVehicleFrames": 32693,
+      "oncomingVehicleFrames": 4370,
+      "movingOncomingVehicleFramesWithin35m": 451,
+      "wrongWayVehicleFrames": 0,
+      "trafficAppearanceChangesWithin75m": 0,
       "surfaces": {
-        "asphalt": 11524
+        "asphalt": 11785
       },
       "streets": [
         "世纪大道",
@@ -27,10 +32,10 @@
         "陆家嘴环路",
         "陆家嘴东路"
       ],
-      "peakLateralMetres": 2.898,
-      "peakYawDegreesPerSecond": 46.712,
-      "peakSpeedKph": 53.975,
-      "longestStationarySeconds": 0.267,
+      "peakLateralMetres": 2.897,
+      "peakYawDegreesPerSecond": 46.574,
+      "peakSpeedKph": 53.962,
+      "longestStationarySeconds": 4.033,
       "maxDisplacementPerStepMetres": 0.5,
       "resets": 0,
       "collisions": {}
@@ -39,11 +44,16 @@
       "weather": "storm",
       "wetness": 1,
       "peakActiveTraffic": 10,
-      "progressMetres": 3678.413,
-      "seconds": 415.667,
-      "frames": 12470,
+      "progressMetres": 3678.562,
+      "seconds": 416.2,
+      "frames": 12486,
+      "oneWayVehicleFrames": 60390,
+      "oncomingVehicleFrames": 6407,
+      "movingOncomingVehicleFramesWithin35m": 667,
+      "wrongWayVehicleFrames": 0,
+      "trafficAppearanceChangesWithin75m": 0,
       "surfaces": {
-        "asphalt": 12470
+        "asphalt": 12486
       },
       "streets": [
         "世纪大道",
@@ -58,8 +68,8 @@
         "陆家嘴东路"
       ],
       "peakLateralMetres": 2.923,
-      "peakYawDegreesPerSecond": 46.547,
-      "peakSpeedKph": 42.978,
+      "peakYawDegreesPerSecond": 46.505,
+      "peakSpeedKph": 43.034,
       "longestStationarySeconds": 0.267,
       "maxDisplacementPerStepMetres": 0.398,
       "resets": 0,
@@ -95,5 +105,13 @@
     "collisions": {
       "terrain": 2
     }
+  },
+  "cinematic": {
+    "road": "富城路",
+    "stationMetres": 3550,
+    "building": "花旗集团大厦",
+    "obstructedShotRejected": true,
+    "elevatedSightlineMetres": 161.2,
+    "elevatedShotVisible": true
   }
 }
