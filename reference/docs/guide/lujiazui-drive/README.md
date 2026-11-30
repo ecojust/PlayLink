@@ -2,7 +2,7 @@
 
 [开始驾驶](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html) · [低画质](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?q=low) · [English](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en)
 
-![陆家嘴实玩画面](../../../../game-library/web/lujiazui-drive/thumb.png)
+![更新后的世纪大道，追尾镜头朝向东方明珠](driving.jpg)
 
 出生点位于世纪大道，车头朝向东方明珠。3.63 km 环线经过陆家嘴环岛、丰和路、滨江大道，再沿富城路回到塔群。沿途可以看到东方明珠、上海中心、金茂大厦和上海环球金融中心。暂停时的路线图以北为上，箭头标出车辆的实际位置和车头朝向。
 
@@ -23,7 +23,7 @@
 
 ![从黄浦江回望东方明珠、金茂、环球金融中心与上海中心](skyline.jpg)
 
-这张图在游戏拍照模式中从江面上方约 34 m 朝浦东拍摄。页首封面则在陆家嘴东路的车后拍摄，车头朝向世纪大道。
+这张图在游戏拍照模式中从江面上方约 46 m 朝浦东拍摄。页首画面来自世纪大道出生点，车辆正在驶向东方明珠。
 
 ## 地图与离线包
 
@@ -31,7 +31,7 @@
 
 从滨江大道回望浦东，能看到东方明珠的三条斜撑和两层玫瑰色观景球。上海中心的圆角三角形幕墙向上旋转 120°，金茂大厦沿十字形平面逐层退台，环球金融中心顶部 432 至 476 米之间留有梯形开口。国金中心双塔采用各自的底面轮廓，国际会议中心沿江岸展开，两端的玻璃球大小不同。[地标比例参考 · IsanaNao/3d_city](https://github.com/IsanaNao/3d_city/blob/5713aaa4a7e39ff41b531e6b17be37fdc25e21b4/src/world/landmarks.js)
 
-中银大厦的 226 米塔身由独立轮廓从裙房上升起。上交所两翼之间的连桥下方可以看穿。另有 241 栋街区建筑按 OSM 编号匹配用途，住宅窗洞、商业窗带和办公幕墙采用不同的开窗比例；缺少资料的楼高和立面细节仍按游戏尺度估算。[街区用途参考 · contione/shanghai-3d-city](https://github.com/contione/shanghai-3d-city/blob/4b7afde05da122e0400545240e2b0233cc9b6a9d/public/data/lujiazui.json)
+中银大厦的 226 米塔身由独立轮廓从裙房上升起。上交所两翼之间的连桥下方可以看穿。另有 241 栋街区建筑按 OSM 编号匹配用途，住宅窗洞、商业窗带和办公幕墙采用不同的开窗比例。缺少资料的楼高按楼层或体量估算，立面细节由程序近似。[街区用途参考 · contione/shanghai-3d-city](https://github.com/contione/shanghai-3d-city/blob/4b7afde05da122e0400545240e2b0233cc9b6a9d/public/data/lujiazui.json)
 
 网页入口为 `game-library/web/lujiazui-drive/tv.html`，电视入口为 `android-entry.html`。从仓库根目录运行 `python3 tools/pc-games/sync-lujiazui-runtime.py --check` 可核对两个游戏共用的文件。原版驾驶运行时更新后，运行同一脚本并去掉 `--check` 即可重新生成城市离线包内的对应文件。
 
