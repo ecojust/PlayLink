@@ -116,7 +116,7 @@ for (let i = 0; i < corners.length; i++) {
   }
 }
 export const routeLength = length;
-export const spawnDistance = 1585; // On Century Avenue, facing the Oriental Pearl tower.
+export const spawnDistance = 1608; // On Century Avenue, facing the Oriental Pearl tower.
 
 export function sampleRoute(distance) {
   const s = ((distance % routeLength) + routeLength) % routeLength;

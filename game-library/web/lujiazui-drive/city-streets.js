@@ -186,6 +186,37 @@ function roadGrid(roads) {
   };
 }
 
+// Slab courses and fine aggregate use the existing street and quay batches.
+// Derivatives fade grout as it becomes narrower than a screen pixel.
+function pavingMaterial(THREE) {
+  const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.90,metalness:.025});
+  const applyAtmosphere=material.onBeforeCompile.bind(material);
+  material.onBeforeCompile=(shader,renderer)=>{
+    applyAtmosphere(shader,renderer);
+    shader.vertexShader=shader.vertexShader
+      .replace('#include <common>','#include <common>\nvarying vec4 cityPaving;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\ncityPaving=vec4(position.xz,normal.y,position.y);');
+    shader.fragmentShader=shader.fragmentShader
+      .replace('#include <common>','#include <common>\nvarying vec4 cityPaving;')
+      .replace('#include <color_fragment>',`#include <color_fragment>
+        if(cityPaving.z>.85 && cityPaving.w<.22) {
+          vec2 p=cityPaving.xy;
+          vec2 slab=vec2((p.x*.93-p.y*.37)/.86,(p.x*.37+p.y*.93)/.48);
+          slab.x+=.5*mod(floor(slab.y),2.);
+          vec2 width=max(fwidth(slab),vec2(.002));
+          vec2 edge=.5-abs(fract(slab)-.5);
+          vec2 groove=1.-smoothstep(vec2(.009)-width*.5,vec2(.009)+width*.5,edge);
+          float closeDetail=1.-smoothstep(.11,.60,max(width.x,width.y));
+          vec2 cell=floor(slab);
+          float tone=fract(sin(dot(mod(cell,vec2(169.,117.)),vec2(12.9898,78.233)))*43758.5453);
+          diffuseColor.rgb*=mix(1.,(.94+tone*.105)*(1.-.38*max(groove.x,groove.y)),closeDetail);
+        } else if(abs(cityPaving.z)<.20 && cityPaving.w>=0. && cityPaving.w<.29) {
+          diffuseColor.rgb*=mix(.73,1.15,smoothstep(0.,.15,cityPaving.w));
+        }`);
+  };
+  return material;
+}
+
 function waterMaterial(THREE) {
   const phase={value:0};
   const material=new THREE.MeshStandardMaterial({color:0x437985,roughness:.25,metalness:.38});
@@ -321,10 +352,14 @@ export function buildDistrict(THREE,root,map,baseMaterials) {
   const materials={...baseMaterials,water:water.material,lamp:lampMaterial,leaves};
   landAndRiver(THREE,root,map,materials);
   const cells=new Map();
+  const paving={...materials,solid:pavingMaterial(THREE)};
   const batchFor=(x,z,layer)=>{
     const tile=layer==='blocks'||layer==='park'?730:330;
     const key=layer+' / '+Math.floor(x/tile)+','+Math.floor(z/tile);
-    if(!cells.has(key))cells.set(key,{layer,batch:new Surfaces(THREE,root,materials)});
+    if(!cells.has(key)) {
+      const palette=layer==='street'||layer==='quay'?paving:materials;
+      cells.set(key,{layer,batch:new Surfaces(THREE,root,palette)});
+    }
     return cells.get(key).batch;
   };
   map.buildings.forEach(raw=>{
