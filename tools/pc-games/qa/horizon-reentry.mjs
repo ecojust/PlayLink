@@ -71,12 +71,13 @@ try {
     }, gameUrl);
     await page.waitForFunction(round => window.ready === round, round);
     const frame = page.frames().find(frame => frame.url() === gameUrl);
+    await state();
+    await activity(true);
+    await frame.waitForFunction(() => !!window.__app?.controls._readGamepad);
     // The iframe remains DOM-blurred for the rest of the run, like the native fullscreen transition.
     await page.locator('iframe').focus();
     await page.locator('#toolbar').focus();
-    await frame.waitForFunction(() => !document.hasFocus() && window.__app?.controls._readGamepad);
-    await state();
-    await activity(true);
+    await frame.waitForFunction(() => !document.hasFocus());
     const wait = predicate => frame.waitForFunction(predicate, undefined, {timeout:5000});
     const received = () => frame.waitForFunction(number => window.lastRevision === number, revision - 1, {polling:10});
     // Native full-screen transitions can deliver several host events without an intervening paint.
