@@ -1,34 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171b1a">
-<link rel="icon" href="data:,">
 <title>长夜薪火 · Emberwake</title>
-<link rel="stylesheet" href="game.css">
-<script>const pureTVPCConfig = { alias: null, gameKit: false };</script>
-<script src="../web-host.js" defer></script>
-<script src="../pc-bridge.js" defer></script>
-<script type="module" src="main.js"></script>
-</head>
-<body>
-<main id="game" aria-label="长夜薪火">
-  <canvas id="world" aria-label="林地营火"></canvas>
-  <section id="title-screen">
-    <header id="masthead"><h1>长夜薪火</h1><div>EMBERWAKE</div></header>
-    <section id="menu" class="sheet" aria-label="开始菜单"></section>
-  </section>
-  <section id="hud" hidden aria-label="游戏状态">
-    <div class="resources plaque"><span>木材 <b id="resource-wood">0</b></span><span>石料 <b id="resource-stone">0</b></span><span>浆果 <b id="resource-berries">0</b></span></div>
-    <div class="clock plaque"><strong id="phase"></strong><span id="clock"></span><button data-action="pause" title="暂停">Ⅱ</button></div>
-    <aside class="vitals plaque"><label>营火 <b id="fire-value"></b></label><meter id="fire-bar" min="0" max="100"></meter><label id="ranger-status"></label><meter id="hp-bar" min="0" max="100"></meter></aside>
-    <aside id="objective" class="quest" aria-label="守夜目标"><strong>守夜目标</strong><span id="goal-text"></span></aside>
-    <canvas id="map" width="148" height="148" aria-label="林地地图"></canvas>
-    <div id="hint"></div><div id="notice" role="status"></div>
-    <footer class="actions plaque"><button data-action="build">建造 <kbd>B</kbd></button><button data-action="craft">制作 <kbd>C</kbd></button><button data-action="bag">行囊 <kbd>I</kbd></button><button data-action="skill" id="skill"></button><button data-action="night" id="call-night">入夜 <kbd>N</kbd></button></footer>
-  </section>
-  <section id="overlay" hidden><div id="panel" class="sheet" role="dialog" aria-labelledby="panel-title"></div></section>
-</main>
-</body>
+<script>
+  location.replace('https://dylanslife.com/games/emberwake/' + location.search + location.hash);
+</script>
+<a href="https://dylanslife.com/games/emberwake/">进入长夜薪火 · Play Emberwake</a>
 </html>
