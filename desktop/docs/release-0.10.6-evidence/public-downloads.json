@@ -1,0 +1,57 @@
+{
+  "checkedAtUtc": "2026-11-30T17:09:23.441415+00:00",
+  "releaseUrl": "https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.6",
+  "latestTag": "desktop-v0.10.6",
+  "publishedAt": "2026-11-30T17:09:17Z",
+  "manifest": {
+    "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.6/SHA256SUMS.txt",
+    "bytes": 531,
+    "sha256": "fc488956d18a0eeab1c993a4e5ce8815e7d200e8580ac801a4f9f577d386edc1"
+  },
+  "packages": [
+    {
+      "name": "pureTV-Manager-0.10.6-linux-x64.deb",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.6/pureTV-Manager-0.10.6-linux-x64.deb",
+      "bytes": 8730298,
+      "sha256": "c412c154c65d04c4c11a8041d2f72a33998d9397c8a21f0887d281965009143c"
+    },
+    {
+      "name": "pureTV-Manager-0.10.6-macos-arm64.dmg",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.6/pureTV-Manager-0.10.6-macos-arm64.dmg",
+      "bytes": 13855033,
+      "sha256": "d4c3b42493374fd4da32a31cbc9549c818a8a90a35ab272bf4811ce5aaaf3649"
+    },
+    {
+      "name": "pureTV-Manager-0.10.6-macos-x64.dmg",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.6/pureTV-Manager-0.10.6-macos-x64.dmg",
+      "bytes": 13867173,
+      "sha256": "8450edc5f175f25a4163287ea95df0491794d0fc30147740008d9b70a3348c21"
+    },
+    {
+      "name": "pureTV-Manager-0.10.6-windows-x64-portable.exe",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.6/pureTV-Manager-0.10.6-windows-x64-portable.exe",
+      "bytes": 14536704,
+      "sha256": "d26798c11cb40b6a7b192fa85a8f840f21d17516eb9b5fa07b0127a0319839eb"
+    },
+    {
+      "name": "pureTV-Manager-0.10.6-windows-x64-setup.exe",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.6/pureTV-Manager-0.10.6-windows-x64-setup.exe",
+      "bytes": 5936975,
+      "sha256": "4b6d52c80af8ea8efac139ab96220d87f4bb6b0e8843bf288b39595ddfaf9f21"
+    }
+  ],
+  "totalPackageBytes": 56926183,
+  "inAppUpdateSource": {
+    "url": "https://apps.b14f.com/client/",
+    "latestListedPerPlatform": {
+      "windows-x64-setup.exe": "0.10.5",
+      "windows-x64-portable.exe": "0.10.5",
+      "macos-arm64.dmg": "0.10.5",
+      "macos-x64.dmg": "0.10.5",
+      "linux-x64.deb": "0.10.5"
+    },
+    "versionListedFiles": [],
+    "verifiedFiles": [],
+    "allCurrentPlatformInstallersAvailable": false
+  }
+}
