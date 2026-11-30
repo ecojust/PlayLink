@@ -89,9 +89,9 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 Play the originals on their creators’ sites. [Original Claude artifact (sign-in required)](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar (car soccer)](https://soccar-one.vercel.app/)
 
 <!-- game-index:start -->
-**55 games**
+**56 games**
 
-[Racing and sports (18)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (3)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
+[Racing and sports (18)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -189,14 +189,14 @@ Play the originals on their creators’ sites. [Original Claude artifact (sign-i
 
 <a id="controller-strategy"></a>
 
-### Strategy, tower defense and card games (3)
+### Strategy, tower defense and card games (4)
 
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/emberbrood/tv.html?lang=en"><img src="game-library/web/emberbrood/thumb.png" width="180" alt=""><br>Emberbrood</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/lumenrift/tv.html?lang=en"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>Lumenrift</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starfall/tv.html?lang=en"><img src="game-library/web/starfall/thumb.png" width="180" alt=""><br>Starfall</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/emberwake/tv.html?lang=en"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>Emberwake</a></td>
   </tr>
 </table>
 

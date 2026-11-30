@@ -89,9 +89,9 @@
 以下三款作品可在作者网站打开。[原版 Claude 作品（需登录）](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar（汽车足球）](https://soccar-one.vercel.app/)
 
 <!-- game-index:start -->
-**55 款游戏**
+**56 款游戏**
 
-[竞速与体育（18）](#controller-racing) · [动作、角色扮演与探索（12）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（3）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
+[竞速与体育（18）](#controller-racing) · [动作、角色扮演与探索（12）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -189,14 +189,14 @@
 
 <a id="controller-strategy"></a>
 
-### 策略、塔防与卡牌（3）
+### 策略、塔防与卡牌（4）
 
 <table>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/emberbrood/tv.html"><img src="game-library/web/emberbrood/thumb.png" width="180" alt=""><br>Emberbrood · 余烬龙裔</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/lumenrift/tv.html"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>光隙守望</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starfall/tv.html"><img src="game-library/web/starfall/thumb.png" width="180" alt=""><br>星落舰队</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/emberwake/tv.html"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>长夜薪火</a></td>
   </tr>
 </table>
 
