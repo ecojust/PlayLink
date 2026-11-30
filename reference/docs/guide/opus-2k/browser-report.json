@@ -1,0 +1,190 @@
+{
+  "browser": "156.0.8078.79",
+  "renderer": "Chromium, Mesa llvmpipe, WebGL 2",
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "physicalGamepadTested": false,
+  "visualRun": {
+    "entry": "game-library/web/opus-2k/tv.html",
+    "viewports": [
+      [
+        960,
+        540
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "menuOverflow": {
+      "960x540": [
+        0,
+        0
+      ],
+      "1280x720": [
+        0,
+        0
+      ]
+    },
+    "teams": {
+      "海港蓝鲸": 5,
+      "山城赤狐": 5
+    },
+    "solo": {
+      "movement": [
+        {
+          "x": -10,
+          "z": 0
+        },
+        {
+          "x": -9.443199844330314,
+          "z": 0
+        }
+      ],
+      "completedPasses": 1,
+      "fieldGoalAttempts": 1,
+      "cancelledShotOnPause": true,
+      "pausedClockStayedStill": true
+    },
+    "twoPlayer": {
+      "controlled": [
+        0,
+        5
+      ],
+      "seatLabels": "主队：键盘＋手柄 1　·　客队：手柄 2",
+      "movement": [
+        {
+          "id": 0,
+          "from": [
+            -10,
+            0
+          ],
+          "to": [
+            -9.44248605011266,
+            0
+          ]
+        },
+        {
+          "id": 5,
+          "from": [
+            -5,
+            0
+          ],
+          "to": [
+            -5.68632162545354,
+            0
+          ]
+        }
+      ]
+    },
+    "network": {
+      "distinctURLs": 19,
+      "externalRequests": [],
+      "requestOrPageErrors": [],
+      "consoleErrors": []
+    }
+  },
+  "fullMatchRun": {
+    "method": "Each quarter was set to one minute via the public menu. A 30 Hz animation clock drove the normal match loop with keyboard input. GPU draws were skipped for this clock run. The screenshots are from a separate normal render run.",
+    "quarterStarts": [
+      {
+        "quarter": 1,
+        "score": [
+          0,
+          0
+        ],
+        "attack": [
+          1,
+          -1
+        ]
+      },
+      {
+        "quarter": 2,
+        "score": [
+          7,
+          11
+        ],
+        "attack": [
+          1,
+          -1
+        ]
+      },
+      {
+        "quarter": 3,
+        "score": [
+          14,
+          15
+        ],
+        "attack": [
+          -1,
+          1
+        ]
+      },
+      {
+        "quarter": 4,
+        "score": [
+          17,
+          25
+        ],
+        "attack": [
+          -1,
+          1
+        ]
+      }
+    ],
+    "result": {
+      "quarter": 4,
+      "phase": "final",
+      "clock": 0,
+      "score": [
+        20,
+        31
+      ],
+      "stats": [
+        {
+          "fgm": 8,
+          "fga": 20,
+          "threes": 4,
+          "threeAttempts": 16,
+          "rebounds": 10,
+          "assists": 0,
+          "steals": 7,
+          "blocks": 1,
+          "turnovers": 11,
+          "passes": 0,
+          "dunks": 0
+        },
+        {
+          "fgm": 15,
+          "fga": 26,
+          "threes": 1,
+          "threeAttempts": 4,
+          "rebounds": 12,
+          "assists": 9,
+          "steals": 11,
+          "blocks": 0,
+          "turnovers": 7,
+          "passes": 17,
+          "dunks": 4
+        }
+      ]
+    },
+    "replay": {
+      "quarter": 1,
+      "phase": "inbound",
+      "score": [
+        0,
+        0
+      ]
+    },
+    "errors": [],
+    "externalRequests": []
+  },
+  "screenshotSources": {
+    "court.js": "c8cda33bf8b53d3690e6717c8b0d85b087fb71e21beea23a3430a62ab57fd4eb",
+    "court-art.js": "129d333a20e38bbf28e721b1587e25ef1dfcc10a82c8a0a6af2c4e43fb38d5fd",
+    "menu.jpg": "d290ca3173dc3bc27e98d19c721c0aaf89c1eb6344d16d122124f41e79d7e07a",
+    "gameplay.jpg": "aa712a8ce1b7b7db9f8b1435f39f06066b29c4739a3d8bf46ef382380df65025",
+    "thumb.png": "fef08568a9dabc05c3d6cf5c50032e150e7976aead85c1887cd4ad77677f12fc"
+  }
+}

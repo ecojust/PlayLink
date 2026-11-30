@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-11-30-005](2026-11-30-005.md) | in_progress | 篮球双队全场赛 | 五对五及四节全场比赛已通过浏览器实测，正在复核双人输入与发布。 |
+| [2026-11-30-005](2026-11-30-005.md) | completed | 篮球双队全场赛 | [《全场争锋》](https://ecojust.github.io/pureTV/games/opus-2k/tv.html)上线。四节全场、模拟双手柄、扫码手机与 Wi-Fi 输入已验证。[PR #157](https://github.com/ecojust/pureTV/pull/157) |
 | [2026-11-30-004](2026-11-30-004.md) | completed | 新增游戏《长风》 | [网页版](https://ecojust.github.io/pureTV/games/long-wind/tv.html)已上线，桌面输入、扫码手机、Wi-Fi 手柄与电视验包通过。[PR #156](https://github.com/ecojust/pureTV/pull/156) |
 | [2026-11-30-003](2026-11-30-003.md) | completed | 参考 GitHub 项目还原陆家嘴建筑 | 七个地标、明珠环与震旦国际大楼已建模，晴雨行车验证通过。[明珠环 PR #155](https://github.com/ecojust/pureTV/pull/155)[建筑实拍](../reference/docs/guide/lujiazui-drive/) · [PR #154](https://github.com/ecojust/pureTV/pull/154) |
 | [2026-11-30-002](2026-11-30-002.md) | completed | 陆家嘴驾驶游戏 | [网页版](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html)已上线。3.63 km 真实街道环线、7 个地标、晴雨两圈与浏览器对照通过。[验证与实拍](../reference/docs/guide/lujiazui-drive/) · [PR #153](https://github.com/ecojust/pureTV/pull/153) |
