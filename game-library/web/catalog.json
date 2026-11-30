@@ -5493,7 +5493,7 @@
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/pureTV/games/horizon-drive/tv.html",
-      "versionCode": 4,
+      "versionCode": 5,
       "kind": "project",
       "files": [
         {
@@ -5534,7 +5534,7 @@
         {
           "path": "web/horizon-drive/game-config.json",
           "bytes": 616,
-          "sha256": "d5940fdd289f2af72dc0a26cc79e2d101780bc74c88570066f5e41ddb36b0555"
+          "sha256": "6719d6d60372d39d98f12aaf18f7f1b7104e811fc3f412d732fa4151a2c203ea"
         },
         {
           "path": "web/horizon-drive/horizon-drive.css",
@@ -5543,8 +5543,8 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1500980,
-          "sha256": "174cf5f6abfb4d108705fbdea2ca3f90fa8cead9923ee970bd575a591947e6d3"
+          "bytes": 1503800,
+          "sha256": "b813bbef0b2cb6bdbefe36a148406e3db5857375fb9cabfadd451dbcdc4a2d83"
         },
         {
           "path": "web/horizon-drive/input.js",
@@ -5575,6 +5575,153 @@
           "path": "web/horizon-drive/tv.html",
           "bytes": 753,
           "sha256": "ee4626a594c93de5c1561a5c3b409ce6640a3a587ab04b8acb0b4a3756546c1d"
+        }
+      ]
+    },
+    {
+      "id": "lujiazui-drive",
+      "zh": "陆家嘴驾驶",
+      "en": "Lujiazui Drive",
+      "category": "racing",
+      "upstream": "https://github.com/vuyp/horizon-drive",
+      "playUrl": "https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/lujiazui-drive/THIRD-PARTY-NOTICES.txt",
+          "bytes": 4250,
+          "sha256": "4b9977a7a68408268d821845246d8efcffd2390d82689611437d4e22a7d76aba"
+        },
+        {
+          "path": "web/lujiazui-drive/android-entry.html",
+          "bytes": 697,
+          "sha256": "2c60b93c6f380813812c9fabb1907b6b0442ee11a52e6c0dc62273e3d87c3f78"
+        },
+        {
+          "path": "web/lujiazui-drive/city-map-data.js",
+          "bytes": 140003,
+          "sha256": "2eb484e93b0219880a8f2018392c7a0f8f9f5738f36cb457fe47bad0d42c9347"
+        },
+        {
+          "path": "web/lujiazui-drive/city-map.js",
+          "bytes": 7209,
+          "sha256": "8f8b9e75122f6478b842bdfac8d44e125656988bab4e6a0ba0998c91ef270a64"
+        },
+        {
+          "path": "web/lujiazui-drive/city-mesh.js",
+          "bytes": 5985,
+          "sha256": "7eeb9bf6b23a6ccab5fe8861f4e97d835c43063443f5b1d05a62c9bd71c07c80"
+        },
+        {
+          "path": "web/lujiazui-drive/city-signs.js",
+          "bytes": 4058,
+          "sha256": "5e9ac6ca88c617eaab601aedb255afc198f102a20da68ac6ffecf1dbf1d48464"
+        },
+        {
+          "path": "web/lujiazui-drive/city-streets.js",
+          "bytes": 19452,
+          "sha256": "8a17782d053666b603a39655d3e2228846b2d58d9ff2475029a292551fbf93aa"
+        },
+        {
+          "path": "web/lujiazui-drive/city-visuals.js",
+          "bytes": 9370,
+          "sha256": "649d9293cff443e21277c37a96889008ec403d144088be6c09805fc352984fb3"
+        },
+        {
+          "path": "web/lujiazui-drive/city-world.js",
+          "bytes": 15932,
+          "sha256": "32cdc9c21aedb3f40fa8fe2bee126fdb266e2e34c592b23464bb09f67087fee2"
+        },
+        {
+          "path": "web/lujiazui-drive/city.css",
+          "bytes": 1397,
+          "sha256": "e1ed7dd32ba205561f7362f36262678f16d402bb81663f6f8f8c8c8b62ed1026"
+        },
+        {
+          "path": "web/lujiazui-drive/controller-clients.js",
+          "bytes": 7746,
+          "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+        },
+        {
+          "path": "web/lujiazui-drive/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/lujiazui-drive/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/lujiazui-drive/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/lujiazui-drive/engine-worklet.js",
+          "bytes": 11993,
+          "sha256": "7219972ae839f06087acbcddc756e9893a567825f25a7b2f99c7edef0111671d"
+        },
+        {
+          "path": "web/lujiazui-drive/game-config.json",
+          "bytes": 620,
+          "sha256": "322db4d30c4f69da7e4572d2fed757f013a9d010069e657f0224b25c951ccdc0"
+        },
+        {
+          "path": "web/lujiazui-drive/horizon-drive.css",
+          "bytes": 33578,
+          "sha256": "7a2706cfb47746f0c049a039d3abb44f00220ff79e33a82790bdd169240f7c9e"
+        },
+        {
+          "path": "web/lujiazui-drive/horizon-drive.js",
+          "bytes": 1503800,
+          "sha256": "b813bbef0b2cb6bdbefe36a148406e3db5857375fb9cabfadd451dbcdc4a2d83"
+        },
+        {
+          "path": "web/lujiazui-drive/input.js",
+          "bytes": 13874,
+          "sha256": "a9bc9da3edb4f06acb641c51411bf1297ca45db8eb6e823ffa3e1bd5084e65df"
+        },
+        {
+          "path": "web/lujiazui-drive/manager-bridge.js",
+          "bytes": 5572,
+          "sha256": "cf48e98fd2803489dfbb14b9eb6eb54473cd1571538e3940376c09ee37dd5717"
+        },
+        {
+          "path": "web/lujiazui-drive/map-attribution.txt",
+          "bytes": 2305,
+          "sha256": "d03848b62752cf14fb57242760a3b88868d8bc33f26a1e00537a1eb35c8b461d"
+        },
+        {
+          "path": "web/lujiazui-drive/pause-map.js",
+          "bytes": 3971,
+          "sha256": "fb9fb7214ecf8dfa5940d7dac1780b4e0a0c066f76cf37de2765b3612e76a52f"
+        },
+        {
+          "path": "web/lujiazui-drive/start.js",
+          "bytes": 1838,
+          "sha256": "8a2503f10a3337de239c103f6c8b181dd45f9d0ccbb996b7a100f25ada65ec7b"
+        },
+        {
+          "path": "web/lujiazui-drive/thumb.png",
+          "bytes": 145214,
+          "sha256": "048c6520d8f01e7da11396989c47e5991f62f7ddf9ae2b51a3142e4eeba9dee1"
+        },
+        {
+          "path": "web/lujiazui-drive/traveling-light.mp3",
+          "bytes": 3338912,
+          "sha256": "dee78d50650a853a82407331ba071fd7440e8e0e79c6ad22c7aa1b9a31186572"
+        },
+        {
+          "path": "web/lujiazui-drive/tv-controls.js",
+          "bytes": 12798,
+          "sha256": "ed5fcafd2a12c118298076feb789fb2bc7127549dc6d32ac24b5cbbec71d6473"
+        },
+        {
+          "path": "web/lujiazui-drive/tv.html",
+          "bytes": 832,
+          "sha256": "df1f4af7b80c4c04a5294a21698d32146fc31e5f0fad9b466930c13ff7f07e30"
         }
       ]
     },
