@@ -2,12 +2,15 @@
 import bmesh
 import bpy
 import numpy as np
+from math import atan, degrees
 from mathutils import Vector
 
 from roof import prepare_roof
 
 TABLE_Z = -17.8
 FLOOR_LIFT = 5.0
+PRINT_SLOPE = .10
+PRINT_Z_AT_CENTER = -13.8
 ESP_X = 3.07
 
 
@@ -16,7 +19,7 @@ def smooth(t):
     return t*t*(3.0 - 2.0*t)
 
 
-def form(points):
+def shoulder_form(points):
     x, y, z = points.T
     across = 1 - smooth((np.abs(x - ESP_X) - 35)/15)
     bay = across * smooth(y/22)
@@ -38,6 +41,69 @@ def form(points):
     pad = (1-smooth((np.abs(x-ESP_X)-19)/11)) * (1-smooth((np.abs(y-42)-5.85)/6))
     outer = smooth((-16.9-z)/1.35)
     return lift + pad*outer*(TABLE_Z-z-lift)
+
+
+def regular_underside(points, unrolled_z):
+    """Map the two skins of the old floor to a tapered printable pan.
+
+    The print datum runs up toward the wrists. The casing separates from
+    this plane only at the edge chamfers, the four fasteners and the ESP bay.
+    The installed desk contact stays horizontal beyond the end of the ramp.
+    """
+    x, y, z = points.T
+    print_plane = PRINT_Z_AT_CENTER - PRINT_SLOPE*y
+    side_chamfer = .23*np.maximum(np.abs(x)-66., 0.) * (1-smooth((y-12)/13))
+    end_chamfer = .20*np.maximum(-y-51., 0.)
+    landing = np.maximum(TABLE_Z, print_plane) + np.maximum(side_chamfer, end_chamfer)
+    landing += 1.7*smooth((np.abs(x-ESP_X)-24)/15)*smooth((y-22)/16)
+    # Flat skin thickness includes a local relief below the unmodified ribbon.
+    ribbon = (1-smooth((np.abs(x)-9.)/5)) * (1-smooth((np.abs(y+22.)-6)/5))
+    thickness = 2.15 - .35*ribbon
+    u = np.clip((unrolled_z+18.8)/2.6, 0., 1.)
+    floor = landing + u*thickness
+    side = np.clip((unrolled_z+16.2)/19.2, 0., 1.)
+    formed = np.where(unrolled_z < -16.2, floor,
+                      np.where(unrolled_z < 3., (1-side)*(landing+thickness)+side*3., z))
+
+    # The shoulder switch seats, cable throat and ESP fixture use their own
+    # interior datums; transition back to them above the exterior print face.
+    original_shoulder = z + shoulder_form(points)
+    preserve = smooth((y-24.)/9.)*smooth((z+18.2)/1.7)
+    formed += preserve*(original_shoulder-formed)
+    rear_roll = smooth((y-47.9)/3.3)
+    formed += rear_roll*(np.maximum(original_shoulder, formed)-formed)
+
+    shoulder_screw = 1-smooth((np.hypot(np.abs(x)-73.5,y-30.)-5.6)/9.)
+    formed += shoulder_screw*(original_shoulder-formed)
+    wrist_screw = 1-smooth((np.hypot(np.abs(x)-63.,y+37.5)-4.7)/8.)
+    # A sloped outer counterbore mouth surrounds a horizontal screw-head
+    # bearing at Z=-6.85. Retain the upper pilot, the parting lip and boss top.
+    u = np.clip((z+18.8)/3.3, 0., 1.)
+    boss = np.where(z <= -15.5, (1-u)*landing + u*(-6.85),
+                    np.interp(z,(-15.5,-4.25,5.6),(-6.85,-4.25,5.6)))
+    formed += wrist_screw*(boss-formed)
+    return formed
+
+
+def unroll_wrist(points):
+    """Reduce the S01 palm rise with a monotone map across both skins.
+
+    Smooth longitudinal reference sections keep the new grip receiver face
+    regular through the old palm radius. The case-screw land stays concentric.
+    """
+    x,y,z = points.T
+    width = smooth((np.abs(x)-43.)/15.)
+    tip = smooth((-y-41.)/16.)
+    floor = -18.8 + 4.4*tip
+    inner = floor + 2.6 + 1.85*smooth((-y-37.)/13.)
+    new_floor = -18.8 + .20*(floor+18.8)
+    above_floor = (z-floor)/(inner-floor)
+    side = np.clip((z-inner)/(3.-inner), 0., 1.)
+    unrolled = np.where(z <= floor, -18.8 + .20*(z+18.8),
+                        np.where(z < inner, new_floor + 2.6*above_floor,
+                                 (1-side)*(new_floor+2.6)+side*3.))
+    free = width * smooth((-y-32.)/9.) * smooth((np.hypot(np.abs(x)-63.,y+37.5)-4.7)/5.)
+    return np.where(z < 3., z + free*(unrolled-z), z)
 
 
 def section(mesh, stations, select):
@@ -119,8 +185,8 @@ def prepare_base(base, pose):
     # Slice the existing shell at the exact boundary of the new bay. Its outer
     # skin stays continuous. Only the interior patch containing obsolete pin
     # troughs, vertical-board rails and guide towers is removed.
-    stations = [(0, sorted(set(np.arange(-86.31,88,2.5)).union(BAY_X))),
-                (1, sorted(set(np.arange(-61.23,54,2.5)).union(BAY_Y)))]
+    stations = [(0, sorted(set(np.arange(-86.31,88,2.5)).union(BAY_X, (-66.,66.)))),
+                (1, sorted(set(np.arange(-61.23,54,2.5)).union(BAY_Y, (-51.,40.))))]
     section(base.data, stations, lambda f: min(v.co.z for v in f.verts)<-3)
     xmin,xmax=BAY_X
     ymin,ymax=BAY_Y
@@ -134,8 +200,9 @@ def prepare_base(base, pose):
                            abs(v.co.y-ymax)) < .001 for v in rim), 'incomplete board-bay boundary'
     vlist=list(bm.verts)
     pts=np.array([list(v.co) for v in vlist])
-    for v,dz in zip(vlist,form(pts)):
-        v.co.z+=dz
+    formed = regular_underside(pts, unroll_wrist(pts))
+    for vertex, height in zip(vlist, formed):
+        vertex.co.z = height
 
     # The grid has explicit stations along both cut edges, the soldered lead
     # relief and the two guide walls. The original rim may have a different
@@ -176,15 +243,26 @@ def apply():
     prepare_base(base,layout)
     prepare_roof(top,layout)
     screws = [o for o in scene.objects if o.name.startswith('Case fixing ')]
-    # All four instances share one mesh. Preserve the head, thread tip and pilot
-    # engagement while bringing the head four mm inward along the smooth shank.
-    for v in screws[0].data.vertices:
+    # Rear fasteners use 12 mm underhead length, advancing their heads
+    # 8.65 mm and tips 0.65 mm relative to S01. The shoulder pair uses 16 mm.
+    original = screws[0].data
+    wrist_mesh = original.copy()
+    for v in wrist_mesh.vertices:
+        v.co.z += 8.65 if v.co.z < -12 else .65
+    wrist_mesh.update()
+    for v in original.vertices:
         if v.co.z < -12:
             v.co.z += 4
-    screws[0].data.update()
+    original.update()
     for obj in screws:
-        obj.name = obj.name.replace('× 20','× 16')
-        obj['Nominal underhead length (mm)'] = 16.
+        wrist = obj.location.y < 0
+        if wrist:
+            obj.data = wrist_mesh
+        length = 12 if wrist else 16
+        obj.name = obj.name.replace('× 20', f'× {length}')
+        obj['Nominal underhead length (mm)'] = float(length)
+    base['Print rotation X (deg)'] = degrees(atan(PRINT_SLOPE))
+    base['Print plane center Z (mm)'] = PRINT_Z_AT_CENTER
     bpy.context.view_layer.update()
     base['ESP32 support plane (mm)'] = TABLE_Z
     base['Central floor rise vs S01 (mm)'] = FLOOR_LIFT
