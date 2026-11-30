@@ -6589,8 +6589,8 @@
         },
         {
           "path": "web/opus-2k/arena.js",
-          "bytes": 19259,
-          "sha256": "734cbf07a18899b1935c22fd6ff2a5f23ef0399f8d611963cb66185e81e539e4"
+          "bytes": 19343,
+          "sha256": "378b6fd0c2754ce98aff78849f2e71289f4c53e679d9ffe925f26d73280d0bb9"
         },
         {
           "path": "web/opus-2k/controller.css",
@@ -6694,8 +6694,8 @@
         },
         {
           "path": "web/opus-2k/thumb.png",
-          "bytes": 182223,
-          "sha256": "1b3cae4c5ecd3e2db29150c574416561cd624f92e7ba9207d7b8c493d1657754"
+          "bytes": 182557,
+          "sha256": "a74d3d2a30eedeba6bd3ef03d4a7280050aacdeb12277d1bf1d227c45a07f855"
         },
         {
           "path": "web/opus-2k/tv.html",

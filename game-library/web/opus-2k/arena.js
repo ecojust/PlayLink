@@ -334,8 +334,11 @@ function frame(now) {
 // Read-only snapshots are also used by the browser's full-game input regression.
 window.fullCourt = Object.freeze({ snapshot: () => match ? JSON.parse(JSON.stringify(match)) : null });
 async function openArena() {
-  // The Chinese club names are baked into the jerseys when the rigs are built.
-  if (document.fonts) await document.fonts.load('900 37px "Noto Sans SC"','海港蓝鲸山城赤狐').catch(()=>{});
+  // Both the club name and the number are baked into each jersey at startup.
+  if (document.fonts) await Promise.allSettled([
+    document.fonts.load('900 37px "Noto Sans SC"','海港蓝鲸山城赤狐'),
+    document.fonts.load('900 124px "Barlow Condensed"','0123456789')
+  ]);
   try { court=createCourt(canvas); }
   catch (error) {
     console.error(error);
