@@ -108,21 +108,75 @@ export function floorTexture() {
   });
 }
 
-export function jerseyTexture(number, team) {
-  return texture(256,128,(c,w,h)=>{
-    const base=team?'#e55b32':'#127391', accent=team?'#ffd49a':'#9dfcf1', ink=team?'#701e16':'#07425d';
+export function jerseyTexture(profile, team) {
+  return texture(768,384,(c,w,h)=>{
+    const base=team?'#d45132':'#126e88', accent=team?'#ffcd8a':'#9ef3e3', ink=team?'#6b2929':'#0d394d';
+    const thread=team?'#ba422c':'#125e78', paper='#fff6d9';
     c.fillStyle=base;c.fillRect(0,0,w,h);
-    for(const x of [4,132]) {
-      c.fillStyle=ink;c.fillRect(x,0,14,h);
-      c.fillStyle=accent;c.fillRect(x+12,0,3,h);
+    const swatch=document.createElement('canvas');swatch.width=8;swatch.height=7;
+    const sc=swatch.getContext('2d');sc.fillStyle='rgba(247,240,212,.12)';sc.fillRect(1,2,1,2);
+    sc.fillStyle='rgba(12,27,38,.24)';sc.fillRect(5,4,1,2);
+    c.fillStyle=c.createPattern(swatch,'repeat');c.fillRect(0,0,w,h);
+    // Sublimated side panels at the two shirt seams. The same stripe continues down each leg.
+    for(const x of [0,w/2,w]) {
+      c.save();c.translate(x,0);
+      for(const s of [-1,1]) {
+        c.save();c.scale(s,1);c.fillStyle=ink;c.beginPath();c.moveTo(0,0);c.lineTo(36,0);
+        c.bezierCurveTo(15,90,12,155,25,208);c.lineTo(41,h);c.lineTo(0,h);c.fill();
+        c.strokeStyle=accent;c.lineWidth=3;c.beginPath();c.moveTo(33,0);c.bezierCurveTo(13,92,12,158,22,203);c.lineTo(36,h);c.stroke();
+        c.fillStyle=thread;
+        for(let y=52;y<h;y+=25) {c.beginPath();c.moveTo(0,y);c.lineTo(12,y+14);c.lineTo(0,y+6);c.fill();}
+        c.restore();
+      }
+      c.restore();
     }
-    c.textAlign='center'; c.textBaseline='middle';
-    for(const x of [64,192]) {
-      c.fillStyle=accent; c.font='bold 13px sans-serif'; c.fillText(team?'山城':'海港',x,39);
-      c.strokeStyle=ink;c.lineWidth=4;c.font='900 51px sans-serif';
-      c.strokeText(String(number),x,78);c.fillStyle='#fff3da';c.fillText(String(number),x,78);
-      c.fillStyle=ink;c.beginPath();c.moveTo(x-18,0);c.lineTo(x,21);c.lineTo(x+18,0);c.fill();
-      c.strokeStyle=accent;c.lineWidth=3;c.stroke();
+    c.fillStyle=ink;c.fillRect(0,0,w,13);c.fillStyle=accent;c.fillRect(0,4,w,4);
+    c.fillStyle='rgba(250,244,220,.32)';c.fillRect(0,h-9,w,2);
+    c.setLineDash([3,3]);c.strokeStyle=ink;c.lineWidth=1;c.beginPath();c.moveTo(0,h-4);c.lineTo(w,h-4);c.stroke();c.setLineDash([]);
+    const front=w*.75, back=w*.25;
+    c.textAlign='center'; c.textBaseline='middle';c.fillStyle=paper;
+    c.font='900 37px "Noto Sans SC",sans-serif'; c.fillText(team?'山 城 赤 狐':'海 港 蓝 鲸',front,137,225);
+    c.font='bold 28px Arial,sans-serif';
+    c.fillText(profile.surname,back,91,220);
+    for(const [cx,cy] of [[front,211],[back,192]]) {
+      // Heavy stitched numerals stay distinct on the broadcast view and in portrait closeups.
+      c.font='900 124px "Barlow Condensed","Arial Narrow",sans-serif';
+      c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=10;c.strokeText(String(profile.number),cx,cy,167);
+      c.strokeStyle=accent;c.lineWidth=4;c.strokeText(String(profile.number),cx,cy,167);
+      c.fillStyle=paper;c.fillText(String(profile.number),cx,cy,167);
+    }
+    // A small original woven crest, yearless and free of commercial marks.
+    c.save();c.translate(front+89,81);c.fillStyle=ink;
+    c.beginPath();c.moveTo(-14,-12);c.lineTo(14,-12);c.lineTo(12,7);c.lineTo(0,16);c.lineTo(-12,7);c.closePath();c.fill();
+    c.strokeStyle=accent;c.lineWidth=2;c.stroke();
+    c.fillStyle=accent;c.beginPath();
+    if(team) { c.moveTo(-9,-7);c.lineTo(-1,-2);c.lineTo(8,-8);c.lineTo(5,5);c.lineTo(-1,10);c.lineTo(-6,4); }
+    else {c.moveTo(-10,-4);c.quadraticCurveTo(-3,-4,1,3);c.quadraticCurveTo(5,-5,12,-7);c.quadraticCurveTo(7,2,4,4);c.lineTo(2,9);c.lineTo(-1,8);}
+    c.closePath();c.fill();c.restore();
+    c.fillStyle=ink;c.fillRect(front-94,h-40,38,22);c.fillStyle=accent;c.fillRect(front-91,h-37,32,3);
+    c.fillStyle=paper;c.font='bold 10px sans-serif';c.fillText(String(profile.number),front-75,h-24);
+    // The skin atlas and cloth meet on the same continuous upper-body surface.
+    const skin='#'+profile.skin.toString(16).padStart(6,'0');
+    function cutout() {
+      c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=8;c.stroke();
+      c.strokeStyle=accent;c.lineWidth=4;c.stroke();c.fillStyle=skin;c.fill();
+    }
+    for (const [cx,depth] of [[front,106],[back,73]]) {
+      c.beginPath();c.moveTo(cx-168,-8);c.lineTo(cx-125,27);
+      c.bezierCurveTo(cx-97,37,cx-92,depth-17,cx-5,depth);
+      c.quadraticCurveTo(cx,depth+2,cx+5,depth);
+      c.bezierCurveTo(cx+92,depth-17,cx+97,37,cx+125,27);c.lineTo(cx+168,-8);c.closePath();cutout();
+    }
+    for(const x of [0,w/2,w]) {
+      c.beginPath();c.moveTo(x,37);c.bezierCurveTo(x+18,40,x+39,70,x+40,105);
+      c.quadraticCurveTo(x+40,145,x,155);c.quadraticCurveTo(x-40,145,x-40,105);
+      c.bezierCurveTo(x-39,70,x-18,40,x,37);c.closePath();cutout();
+    }
+    c.fillStyle=skin;c.fillRect(0,0,w,28);
+    c.strokeStyle='rgba(106,58,34,.18)';c.lineWidth=2.5;
+    for(const side of [-1,1]) {
+      c.beginPath();c.moveTo(front+side*8,67);
+      c.bezierCurveTo(front+side*33,59,front+side*55,62,front+side*78,51);c.stroke();
     }
   });
 }

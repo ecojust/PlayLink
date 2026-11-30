@@ -1,0 +1,289 @@
+{
+  "browser": "156.0.8078.79",
+  "quarterStarts": [
+    {
+      "quarter": 1,
+      "phase": "inbound",
+      "clock": 60,
+      "shotClock": 24,
+      "score": [
+        0,
+        0
+      ],
+      "possession": 0,
+      "controlled": [
+        0,
+        -1
+      ],
+      "attack": [
+        1,
+        -1
+      ],
+      "stats": [
+        {
+          "fgm": 0,
+          "fga": 0,
+          "threes": 0,
+          "threeAttempts": 0,
+          "rebounds": 0,
+          "assists": 0,
+          "steals": 0,
+          "blocks": 0,
+          "turnovers": 0,
+          "passes": 0,
+          "dunks": 0
+        },
+        {
+          "fgm": 0,
+          "fga": 0,
+          "threes": 0,
+          "threeAttempts": 0,
+          "rebounds": 0,
+          "assists": 0,
+          "steals": 0,
+          "blocks": 0,
+          "turnovers": 0,
+          "passes": 0,
+          "dunks": 0
+        }
+      ]
+    },
+    {
+      "quarter": 2,
+      "phase": "inbound",
+      "clock": 60,
+      "shotClock": 24,
+      "score": [
+        6,
+        18
+      ],
+      "possession": 1,
+      "controlled": [
+        4,
+        -1
+      ],
+      "attack": [
+        1,
+        -1
+      ],
+      "stats": [
+        {
+          "fgm": 2,
+          "fga": 3,
+          "threes": 2,
+          "threeAttempts": 3,
+          "rebounds": 1,
+          "assists": 0,
+          "steals": 1,
+          "blocks": 0,
+          "turnovers": 7,
+          "passes": 0,
+          "dunks": 0
+        },
+        {
+          "fgm": 8,
+          "fga": 10,
+          "threes": 2,
+          "threeAttempts": 2,
+          "rebounds": 2,
+          "assists": 2,
+          "steals": 7,
+          "blocks": 0,
+          "turnovers": 1,
+          "passes": 2,
+          "dunks": 2
+        }
+      ]
+    },
+    {
+      "quarter": 3,
+      "phase": "inbound",
+      "clock": 60,
+      "shotClock": 24,
+      "score": [
+        9,
+        26
+      ],
+      "possession": 0,
+      "controlled": [
+        0,
+        -1
+      ],
+      "attack": [
+        -1,
+        1
+      ],
+      "stats": [
+        {
+          "fgm": 3,
+          "fga": 6,
+          "threes": 3,
+          "threeAttempts": 5,
+          "rebounds": 3,
+          "assists": 0,
+          "steals": 3,
+          "blocks": 0,
+          "turnovers": 11,
+          "passes": 0,
+          "dunks": 0
+        },
+        {
+          "fgm": 12,
+          "fga": 17,
+          "threes": 2,
+          "threeAttempts": 2,
+          "rebounds": 5,
+          "assists": 4,
+          "steals": 11,
+          "blocks": 1,
+          "turnovers": 3,
+          "passes": 5,
+          "dunks": 3
+        }
+      ]
+    },
+    {
+      "quarter": 4,
+      "phase": "inbound",
+      "clock": 56.32222222222165,
+      "shotClock": 24,
+      "score": [
+        18,
+        38
+      ],
+      "possession": 0,
+      "controlled": [
+        0,
+        -1
+      ],
+      "attack": [
+        -1,
+        1
+      ],
+      "stats": [
+        {
+          "fgm": 6,
+          "fga": 11,
+          "threes": 6,
+          "threeAttempts": 10,
+          "rebounds": 3,
+          "assists": 0,
+          "steals": 7,
+          "blocks": 0,
+          "turnovers": 15,
+          "passes": 0,
+          "dunks": 0
+        },
+        {
+          "fgm": 17,
+          "fga": 23,
+          "threes": 4,
+          "threeAttempts": 5,
+          "rebounds": 7,
+          "assists": 6,
+          "steals": 15,
+          "blocks": 1,
+          "turnovers": 7,
+          "passes": 8,
+          "dunks": 3
+        }
+      ]
+    }
+  ],
+  "result": {
+    "quarter": 4,
+    "phase": "final",
+    "clock": 0,
+    "shotClock": 23.833333333333414,
+    "score": [
+      23,
+      48
+    ],
+    "possession": 0,
+    "controlled": [
+      0,
+      -1
+    ],
+    "attack": [
+      -1,
+      1
+    ],
+    "stats": [
+      {
+        "fgm": 8,
+        "fga": 14,
+        "threes": 7,
+        "threeAttempts": 12,
+        "rebounds": 5,
+        "assists": 0,
+        "steals": 9,
+        "blocks": 0,
+        "turnovers": 20,
+        "passes": 0,
+        "dunks": 0
+      },
+      {
+        "fgm": 21,
+        "fga": 29,
+        "threes": 6,
+        "threeAttempts": 7,
+        "rebounds": 8,
+        "assists": 7,
+        "steals": 20,
+        "blocks": 1,
+        "turnovers": 9,
+        "passes": 10,
+        "dunks": 4
+      }
+    ]
+  },
+  "replay": {
+    "quarter": 1,
+    "phase": "inbound",
+    "clock": 60,
+    "shotClock": 24,
+    "score": [
+      0,
+      0
+    ],
+    "possession": 0,
+    "controlled": [
+      0,
+      -1
+    ],
+    "attack": [
+      1,
+      -1
+    ],
+    "stats": [
+      {
+        "fgm": 0,
+        "fga": 0,
+        "threes": 0,
+        "threeAttempts": 0,
+        "rebounds": 0,
+        "assists": 0,
+        "steals": 0,
+        "blocks": 0,
+        "turnovers": 0,
+        "passes": 0,
+        "dunks": 0
+      },
+      {
+        "fgm": 0,
+        "fga": 0,
+        "threes": 0,
+        "threeAttempts": 0,
+        "rebounds": 0,
+        "assists": 0,
+        "steals": 0,
+        "blocks": 0,
+        "turnovers": 0,
+        "passes": 0,
+        "dunks": 0
+      }
+    ]
+  },
+  "errors": [],
+  "externalRequests": []
+}
