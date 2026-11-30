@@ -1,0 +1,47 @@
+{
+  "game": "lujiazui-drive",
+  "browser": "156.0.8078.79",
+  "host": "production Java LanGameServer, browser Android bridge adapter",
+  "controller": "independent Chromium touch viewport 780x390; CDP routed touch events",
+  "start_resumed": true,
+  "stick_drive": {
+    "steer": 1,
+    "throttle": 1,
+    "brake": 0,
+    "handbrake": false,
+    "active": true
+  },
+  "state_after_drive": {
+    "m": 1608.0719,
+    "speed_kmh": 2.6822,
+    "camera": "chase",
+    "paused": false,
+    "autopilot": false
+  },
+  "state_after_camera": {
+    "m": 1608.1121,
+    "speed_kmh": 3.0833,
+    "camera": "far",
+    "paused": false,
+    "autopilot": false
+  },
+  "release_neutral": true,
+  "disconnect_pauses": true,
+  "page_errors": [],
+  "source_sha256": {
+    "city-map-data.js": "2eb484e93b0219880a8f2018392c7a0f8f9f5738f36cb457fe47bad0d42c9347",
+    "city-map.js": "8f8b9e75122f6478b842bdfac8d44e125656988bab4e6a0ba0998c91ef270a64",
+    "city-mesh.js": "7eeb9bf6b23a6ccab5fe8861f4e97d835c43063443f5b1d05a62c9bd71c07c80",
+    "city-signs.js": "5e9ac6ca88c617eaab601aedb255afc198f102a20da68ac6ffecf1dbf1d48464",
+    "city-streets.js": "8a17782d053666b603a39655d3e2228846b2d58d9ff2475029a292551fbf93aa",
+    "city-visuals.js": "649d9293cff443e21277c37a96889008ec403d144088be6c09805fc352984fb3",
+    "city-world.js": "32cdc9c21aedb3f40fa8fe2bee126fdb266e2e34c592b23464bb09f67087fee2",
+    "controller-clients.js": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a",
+    "controller.js": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a",
+    "horizon-drive.js": "b813bbef0b2cb6bdbefe36a148406e3db5857375fb9cabfadd451dbcdc4a2d83",
+    "input.js": "a9bc9da3edb4f06acb641c51411bf1297ca45db8eb6e823ffa3e1bd5084e65df",
+    "pause-map.js": "fb9fb7214ecf8dfa5940d7dac1780b4e0a0c066f76cf37de2765b3612e76a52f",
+    "start.js": "8a2503f10a3337de239c103f6c8b181dd45f9d0ccbb996b7a100f25ada65ec7b",
+    "tv-controls.js": "ed5fcafd2a12c118298076feb789fb2bc7127549dc6d32ac24b5cbbec71d6473"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "host": {
+    "os": "Debian 13, x86_64",
+    "cpu": "Intel Xeon Platinum 8573C, 2-CPU cgroup quota",
+    "gpu": "Mesa llvmpipe software rasterizer",
+    "display": "Headless Chromium, no physical TV, phone, or gamepad"
+  },
+  "method": "Each game runs in a separate Chromium process with an empty profile, low PC preset, chase camera, and an unchanged 720x405 render buffer. Record browser requestAnimationFrame intervals when the game’s rendered frame count advances, after the first 12 frames. This short sample covers 35 successive intervals. First-live wall time is navigation until observing frame 2 or later, including compilation. Frame-count sampling and raw draw/triangle counts apply only to this short segment.",
+  "baseline_commit": "aff2c00",
+  "horizon": {
+    "game": "horizon-drive",
+    "entry": "horizon-drive/tv.html",
+    "browser": "156.0.8078.79",
+    "viewport_css_px": [
+      960,
+      540
+    ],
+    "device_scale_factor": 1,
+    "renderer_flags": [
+      "--use-gl=angle",
+      "--use-angle=gl-egl",
+      "--ignore-gpu-blocklist",
+      "--disable-software-rasterizer",
+      "--ozone-platform=headless",
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding"
+    ],
+    "warmup_frames": 12,
+    "sample_frames": 35,
+    "time_hours": 15,
+    "weather": "clear",
+    "first_live_observed_s": 96.8511,
+    "initial_activity": {
+      "hidden": false,
+      "focused": true,
+      "paused": false
+    },
+    "renderer": {
+      "frames": 35,
+      "first_frame": 12,
+      "last_frame": 47,
+      "elapsed_s": 35.4487,
+      "fps": 0.9873,
+      "median_ms": 966.6,
+      "p95_ms": 1983.2,
+      "mean_draw_calls": 207.0571,
+      "mean_triangles": 1905172.9714,
+      "canvas_pixels": [
+        "720x405"
+      ],
+      "quality": "low",
+      "start_distance_m": 120.0023,
+      "end_distance_m": 124.7138,
+      "autopilot": true,
+      "camera": "chase",
+      "gpu": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "shader_programs": 92
+    },
+    "page_errors": [],
+    "webgl_warnings": [],
+    "source_sha256": {
+      "controller-clients.js": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a",
+      "horizon-drive.js": "174cf5f6abfb4d108705fbdea2ca3f90fa8cead9923ee970bd575a591947e6d3",
+      "input.js": "a9bc9da3edb4f06acb641c51411bf1297ca45db8eb6e823ffa3e1bd5084e65df",
+      "manager-bridge.js": "cf48e98fd2803489dfbb14b9eb6eb54473cd1571538e3940376c09ee37dd5717",
+      "tv-controls.js": "ed5fcafd2a12c118298076feb789fb2bc7127549dc6d32ac24b5cbbec71d6473"
+    }
+  },
+  "lujiazui": {
+    "game": "lujiazui-drive",
+    "entry": "lujiazui-drive/tv.html",
+    "browser": "156.0.8078.79",
+    "viewport_css_px": [
+      960,
+      540
+    ],
+    "device_scale_factor": 1,
+    "renderer_flags": [
+      "--use-gl=angle",
+      "--use-angle=gl-egl",
+      "--ignore-gpu-blocklist",
+      "--disable-software-rasterizer",
+      "--ozone-platform=headless",
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding"
+    ],
+    "warmup_frames": 12,
+    "sample_frames": 35,
+    "time_hours": 15,
+    "weather": "clear",
+    "first_live_observed_s": 38.4763,
+    "initial_activity": {
+      "hidden": false,
+      "focused": true,
+      "paused": false
+    },
+    "renderer": {
+      "frames": 35,
+      "first_frame": 12,
+      "last_frame": 47,
+      "elapsed_s": 29.8822,
+      "fps": 1.1713,
+      "median_ms": 599.9,
+      "p95_ms": 2433.2,
+      "mean_draw_calls": 166.8286,
+      "mean_triangles": 790990.6,
+      "canvas_pixels": [
+        "720x405"
+      ],
+      "quality": "low",
+      "start_distance_m": 120.005,
+      "end_distance_m": 124.3076,
+      "autopilot": true,
+      "camera": "chase",
+      "gpu": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "shader_programs": 64
+    },
+    "page_errors": [],
+    "webgl_warnings": [],
+    "inputs": {
+      "keyboard_driving": [
+        {
+          "m": 126.6508,
+          "speed_kmh": 16.7645,
+          "camera": "chase",
+          "paused": false,
+          "autopilot": false
+        },
+        {
+          "m": 127.9333,
+          "speed_kmh": 21.4205,
+          "camera": "chase",
+          "paused": false,
+          "autopilot": false
+        }
+      ],
+      "keyboard_camera": [
+        "chase",
+        "far"
+      ],
+      "keyboard_cockpit": {
+        "m": 128.1569,
+        "speed_kmh": 22.6266,
+        "camera": "cockpit",
+        "paused": false,
+        "autopilot": false
+      },
+      "keyboard_reset": {
+        "m": 128.1569,
+        "speed_kmh": 0,
+        "camera": "cockpit",
+        "paused": false,
+        "autopilot": false
+      },
+      "pause_map": {
+        "caption": "花园石桥路 · 3.63 km",
+        "car_xz": [
+          -480.9341,
+          6.2445
+        ],
+        "marker_xy": [
+          67,
+          91
+        ],
+        "marker_light_pixels": 20,
+        "road": "花园石桥路",
+        "canvas": [
+          153,
+          122
+        ]
+      },
+      "autopilot_pause_resume": [
+        {
+          "m": 128.1569,
+          "speed_kmh": 0,
+          "camera": "cockpit",
+          "paused": true,
+          "autopilot": true
+        },
+        {
+          "m": 128.1569,
+          "speed_kmh": 0.0197,
+          "camera": "cockpit",
+          "paused": false,
+          "autopilot": true
+        }
+      ],
+      "simulated_gamepad_drive": {
+        "steer": 0.4902,
+        "throttle": 0.8,
+        "brake": 0,
+        "handbrake": false,
+        "active": true
+      },
+      "simulated_gamepad_camera": [
+        "cockpit",
+        "cinematic"
+      ],
+      "simulated_gamepad_disconnect_pauses": true
+    },
+    "source_sha256": {
+      "city-map-data.js": "2eb484e93b0219880a8f2018392c7a0f8f9f5738f36cb457fe47bad0d42c9347",
+      "city-map.js": "8f8b9e75122f6478b842bdfac8d44e125656988bab4e6a0ba0998c91ef270a64",
+      "city-mesh.js": "7eeb9bf6b23a6ccab5fe8861f4e97d835c43063443f5b1d05a62c9bd71c07c80",
+      "city-signs.js": "5e9ac6ca88c617eaab601aedb255afc198f102a20da68ac6ffecf1dbf1d48464",
+      "city-streets.js": "8a17782d053666b603a39655d3e2228846b2d58d9ff2475029a292551fbf93aa",
+      "city-visuals.js": "649d9293cff443e21277c37a96889008ec403d144088be6c09805fc352984fb3",
+      "city-world.js": "32cdc9c21aedb3f40fa8fe2bee126fdb266e2e34c592b23464bb09f67087fee2",
+      "controller-clients.js": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a",
+      "horizon-drive.js": "b813bbef0b2cb6bdbefe36a148406e3db5857375fb9cabfadd451dbcdc4a2d83",
+      "input.js": "a9bc9da3edb4f06acb641c51411bf1297ca45db8eb6e823ffa3e1bd5084e65df",
+      "manager-bridge.js": "cf48e98fd2803489dfbb14b9eb6eb54473cd1571538e3940376c09ee37dd5717",
+      "pause-map.js": "fb9fb7214ecf8dfa5940d7dac1780b4e0a0c066f76cf37de2765b3612e76a52f",
+      "start.js": "8a2503f10a3337de239c103f6c8b181dd45f9d0ccbb996b7a100f25ada65ec7b",
+      "tv-controls.js": "ed5fcafd2a12c118298076feb789fb2bc7127549dc6d32ac24b5cbbec71d6473"
+    }
+  }
+}
