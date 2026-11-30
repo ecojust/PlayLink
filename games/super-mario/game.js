@@ -1,7 +1,7 @@
 /* Local room integration for the independent classic platform game. */
 startTvGame({
-  title: "SUPER MARIO TV",
-  titleZh: "超级马里奥",
+  title: "Super Mario Bros.",
+  titleZh: "Super Mario Bros.",
   bridge: "MarioHost",
   api: "MarioTV",
   actions: { a: ["跳跃", "JUMP"], b: ["加速 / 火球", "RUN / FIRE"] },

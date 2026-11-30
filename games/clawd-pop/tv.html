@@ -3958,7 +3958,10 @@
     if (installed) return;
     installed = true;
 
+    const originalGameTitle = document.title.toLowerCase();
+    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
+      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -3998,6 +4001,9 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
+      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
+      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
+          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -4054,7 +4060,7 @@
 
 globalThis.PureTVChinese.install({
   strings: {
-    "Clawd Pop 3D": "爆裂实验室 3D",
+    "Clawd Pop 3D": "Clawd Pop 3D",
     "Downloading game": "正在下载游戏",
     "Still downloading…": "仍在下载…",
     "Slow connection — try reloading": "连接较慢，请尝试重新加载",
@@ -4296,7 +4302,7 @@ globalThis.PureTVChinese.install({
     "Sector secure": "区域已安全",
     "Optional sector secure": "可选区域已安全",
     "Wave clear": "本波已清除",
-    "Clawd Pop": "爆裂实验室",
+    "Clawd Pop": "Clawd Pop",
   },
   patterns: [
     [/^Sector (\d+)$/i, "第 $1 区"],
