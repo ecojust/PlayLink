@@ -9,4 +9,4 @@
 
 原创关卡、绘图代码和合成音效遵循 PlayLink 仓库许可证。
 
-直接使用网页入口 `tv.html`，或在管理器中使用 `android-entry.html` 打包电视应用。英文界面可在地址后加 `?lang=en`。
+直接使用网页入口 `tv.html`，或在管理器中使用 `android-entry.html` 打包电视应用。菜单、订单和操作提示统一使用简体中文。

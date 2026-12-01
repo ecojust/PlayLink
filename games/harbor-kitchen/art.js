@@ -1,15 +1,15 @@
 import { blocked, recipes, target } from './model.js';
 
-export function renderer(canvas, lang) {
+export function renderer(canvas) {
   const c = canvas.getContext('2d');
   const labels = {
-    tomato:['番茄','Tomato'], mushroom:['菌菇','Mushroom'], pumpkin:['南瓜','Pumpkin'],
-    board:['备料','Chop'], bowls:['净碗','Bowls'], serve:['出餐','Serve'],
-    pot:['汤炉','Stove'], counter:['传菜台','Pass'], trash:['厨余','Scraps'], sink:['洗碗','Wash'],
+    tomato:'番茄', mushroom:'菌菇', pumpkin:'南瓜',
+    board:'备料', bowls:'净碗', serve:'出餐',
+    pot:'汤炉', counter:'传菜台', trash:'厨余', sink:'洗碗',
   };
   const strings = {
-    served:['准时出餐！','Order served!'], missed:['订单超时 −25','Order expired −25'],
-    wrong:['没有匹配的订单','No matching order'],
+    served:'准时出餐！', missed:'订单超时 −25',
+    wrong:'没有匹配的订单',
   };
   const palette = ['#68dbec','#f6ac61'];
   function box(x,y,w,h,fill,r=0) {
@@ -123,7 +123,7 @@ export function renderer(canvas, lang) {
       box(x-25,y+10,50*Math.min(1,s.work/1.5),5,'#cbedaa',2);
     }
     if(s.kind==='sink'&&state.wash) box(x-25,y+10,50*state.wash/1.75,5,'#7ce5e7',2);
-    text(labels[s.kind][lang],x,y+22,12,'#fff2d6','center');
+    text(labels[s.kind],x,y+22,12,'#fff2d6','center');
   }
   function chef(p,i,selected,now) {
     const x=px(p.x),y=py(p.y);
@@ -177,7 +177,7 @@ export function renderer(canvas, lang) {
       const x=px(5),y=py(3);
       box(x+1,y-17,78,52,'#5b4a37',6);
       for(let i=4;i<73;i+=13) box(x+i,y-15,7,24,'#efb456',1);
-      text(lang?'CART':'餐车',x+40,y+22,12,'#fff1cf','center');
+      text('餐车',x+40,y+22,12,'#fff1cf','center');
     }
     const focus=state.chefs.map(p=>target(state,p));
     const actors=[
@@ -185,29 +185,29 @@ export function renderer(canvas, lang) {
       ...state.chefs.map((p,i)=>[p.y,()=>chef(p,i,!solo||seat===i,now)]),
     ];
     actors.sort((a,b)=>a[0]-b[0]).forEach(([,drawActor])=>drawActor());
-    text(lang?'SERVICE TICKETS':'待出餐',34,23,14,'#e8b676');
+    text('待出餐',34,23,14,'#e8b676');
     state.orders.forEach((ticket,i)=>{
       const x=34+i*176;
       const recipe=recipes[ticket.recipe];
       box(x,40,164,81,'#eee2c8',8);
       box(x,40,164,5,recipe.color,3);
       ingredient(recipe.food,x+24,69);
-      text(recipe.name[lang],x+44,67,14,'#203239');
-      text(lang?'CHOP → COOK → BOWL':'切料 → 煮汤 → 装碗',x+14,93,11,'#4a6467');
+      text(recipe.name,x+44,67,14,'#203239');
+      text('切料 → 煮汤 → 装碗',x+14,93,11,'#4a6467');
       box(x+12,106,140,5,'#bec0aa',3);
       box(x+12,106,140*ticket.life/48,5,ticket.life<10?'#da6552':'#668f77',3);
     });
     const seconds=Math.ceil(state.time);
-    text(lang?'SCORE':'积分',853,24,13,'#e8b676');
+    text('积分',853,24,13,'#e8b676');
     text(state.score,853,60,31);
-    text(lang?'TIME LEFT':'剩余时间',968,24,13,'#e8b676');
+    text('剩余时间',968,24,13,'#e8b676');
     text(Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'),968,60,31,seconds<=20?'#ff9971':'#faefd9');
-    text(lang?`Served ${state.served}   ·   Missed ${state.missed}`:`出餐 ${state.served}   ·   超时 ${state.missed}`,853,101,14);
+    text(`出餐 ${state.served}   ·   超时 ${state.missed}`,853,101,14);
     if(state.noticeTime>0) {
       box(408,614,284,34,'#203e45',12);
-      text(strings[state.notice][lang],550,631,16,'#ffe1a4','center');
+      text(strings[state.notice],550,631,16,'#ffe1a4','center');
     } else {
-      text(lang?'M.V. EVENING STAR   /   GALLEY 07':'晚星号渡轮  /  07 号厨房',550,631,14,'#9fbfc2','center');
+      text('晚星号渡轮  /  07 号厨房',550,631,14,'#9fbfc2','center');
     }
   };
 }
