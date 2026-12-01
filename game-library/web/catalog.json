@@ -2546,8 +2546,8 @@
         },
         {
           "path": "web/penguintrack/android-entry.html",
-          "bytes": 119605,
-          "sha256": "ab8461b2c5490f62327e94970ec46c00cd1554d989ba284cc02d9571de300876"
+          "bytes": 120171,
+          "sha256": "fb46fa40c5a953fdf2b3bffd732e13d0739c0f8fe8a3b9b72da3a129dc13fddc"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -3306,8 +3306,8 @@
         },
         {
           "path": "web/penguintrack/tv.html",
-          "bytes": 119756,
-          "sha256": "d0e205c8ac326b4c1404b9313332b1fa016cc32707fe7aeade06d027e88319a3"
+          "bytes": 120322,
+          "sha256": "bd0d1dff34651358d5c7ee48257977e3fc0466d60783beb1a5ea610fd4f3bfcd"
         },
         {
           "path": "web/penguintrack/vendor/THREE_LICENSE",
@@ -4931,8 +4931,8 @@
         },
         {
           "path": "web/kart-royale/android-entry.html",
-          "bytes": 19866,
-          "sha256": "f95315ff601722837b974fc393068c5832f48fe904572cb9ffcb0c6d32fc118c"
+          "bytes": 20111,
+          "sha256": "2fa98743fdf3001c051507a83227dc864322ce19c6fdbb98f493ea47329c5c86"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -5021,8 +5021,8 @@
         },
         {
           "path": "web/kart-royale/tv.html",
-          "bytes": 20017,
-          "sha256": "da7c02eca09adac56bc34454704c4f6bd93b7eb3995438fbbc6eeda8faa6246c"
+          "bytes": 20262,
+          "sha256": "c2b30af58cbfcae635225e7348c18788c8caa4a0fe328ca3921773a058b400fc"
         }
       ]
     },
