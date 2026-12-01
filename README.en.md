@@ -97,10 +97,9 @@ Games that support saves store progress on your device. Open the game in the sam
 Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom controllers and software clients can use the same protocol to send button events over a TCP socket. [Controller protocol (Chinese)](playlink-joystick/README.md#游戏-app-接入-playlink-wi-fi-手柄)
 
 <!-- game-index:start -->
+**59 games**
 
-**58 games**
-
-[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (13)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
+[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (14)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -141,7 +140,7 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (13)
+### Action, RPGs and exploration (14)
 
 <table>
   <tr>
@@ -159,12 +158,12 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html?lang=en"><img src="game-library/web/micro-wilds/thumb.png" width="180" alt=""><br>Underleaf</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html?lang=en"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>Thread &amp; Thimble</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html"><img src="game-library/web/micro-wilds/thumb.png" width="180" alt=""><br>Underleaf</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -245,7 +244,6 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
-
 <!-- game-index:end -->
 
 ### Game sources, authors and licenses
