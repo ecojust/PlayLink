@@ -80,7 +80,7 @@
     'about 2 s a lap quicker than your pace': '对手每圈比你快约 2 秒',
   };
   function rivalLevel(level) {
-    return level === 'the gentlest level' ? '最低难度' : `难度 ${level.slice(6, -6)}/10`;
+    return level === 'the gentlest level' ? '最低难度' : `难度 ${level.split(' ')[1]}/10`;
   }
   function qualifyingPace(text) {
     return text.replace(/^: your rivals are set (about 3 s a lap slower than your pace|at your pace|about 2 s a lap quicker than your pace)(.*)\.$/,
@@ -95,6 +95,29 @@
         }
         return `：${rivalPaces[pace]}。根据本圈表现，对手设为${rivalLevel(level)}。`;
       });
+  }
+  function nextRaceAdvice(text) {
+    return text
+      .replace(/Fixed level (\d+) of 10 is about your pace\./, '固定难度 $1/10 与你的速度相当。')
+      .replace(/Your best lap was ([\d:.]+): a rival at level (\d+) of 10 laps about as fast \(this one was level (\d+)\)\. Choose "Fixed level \2" under Difficulty\./,
+        '你的最快圈是 $1，与难度 $2/10 的对手速度相当（本场难度为 $3）。可在「难度」中选择「固定难度 $2」。')
+      .replace(/Started (\w+), finished (\w+): (\d+) places? (gained|lost)\./,
+        (_, start, finish, count, change) => `第 ${gridPlaces.indexOf(start) + 1} 位发车，第 ${gridPlaces.indexOf(finish) + 1} 名完赛，${change === 'gained' ? '上升' : '下降'} ${count} 位。`)
+      .replace(/Started and finished (\w+)\./,
+        (_, place) => `发车和完赛均为第 ${gridPlaces.indexOf(place) + 1} 位。`)
+      .replace(/You won easily: /, '你轻松夺冠。')
+      .replace(/You won: /, '你赢得了比赛。')
+      .replace(/Off the podium: /, '你未能登上领奖台。')
+      .replace(/your rivals are already at (the gentlest level|level \d+(?:\.\d+)? of 10), (the quickest, )?and stay there\./,
+        (_, level, quickest) => `对手维持${rivalLevel(level)}${quickest ? '，已达到最快速度' : ''}。`)
+      .replace(/your rivals (?:get quicker|ease) for the next race, still at the gentlest level \(about ([\d.]+) s a lap (quicker|slower)\)\./,
+        (_, seconds, pace) => `下场仍为最低难度，对手每圈将${pace === 'quicker' ? '加快' : '放慢'}约 ${seconds} 秒。`)
+      .replace(/your rivals (?:step up|ease) for the next race, from (level [\d.]+(?: of 10)?|the gentlest level) to (level [\d.]+ of 10|the gentlest level) \(about ([\d.]+) s a lap (quicker|slower)\)\./,
+        (_, from, to, seconds, pace) => `下场对手由${rivalLevel(from)}调整为${rivalLevel(to)}，每圈${pace === 'quicker' ? '加快' : '放慢'}约 ${seconds} 秒。`)
+      .replace(/On the podium: your rivals stay at (the gentlest level|level \d+(?:\.\d+)? of 10)\.( Win, and they step up\.)?/,
+        (_, level, win) => `你登上了领奖台，对手维持${rivalLevel(level)}。${win ? '赢得比赛后难度会提高。' : ''}`)
+      .replace(/No qualifying lap, so this race began with your rivals at (level \d+(?:\.\d+)? of 10)(, and you were quicker than that field)?\. From how you drove it, your rivals are set at (the gentlest level|level \d+(?:\.\d+)? of 10) for the next race\. A qualifying lap also gives you a grid place by your time\./,
+        (_, initial, faster, next) => `本场跳过排位赛，对手以${rivalLevel(initial)}起步${faster ? '，你的速度超过了他们' : ''}。根据本场表现，下场对手设为${rivalLevel(next)}。参加排位赛可按圈速决定发车顺序。`);
   }
   const menuPatterns = [
     [/^(\d+) drivers? in the world$/, '全球共有 $1 名车手'],
@@ -120,6 +143,9 @@
       let translated = menuText.get(label) ?? raceText.get(label) ?? label;
       if (node.previousSibling?.id === 'quali-difficulty') {
         translated = qualifyingPace(label);
+      }
+      if (parent?.id === 'suggest') {
+        translated = nextRaceAdvice(label);
       }
       if (parent?.matches('#grid-place') && gridPlaces.includes(label)) {
         translated = `第 ${gridPlaces.indexOf(label) + 1} 位`;
