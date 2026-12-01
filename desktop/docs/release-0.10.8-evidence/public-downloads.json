@@ -1,0 +1,64 @@
+{
+  "checkedAtUtc": "2026-12-01T14:43:24.813265+00:00",
+  "releaseUrl": "https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8",
+  "latestTag": "desktop-v0.10.8",
+  "publishedAt": "2026-12-01T14:43:18Z",
+  "tagCommit": "ec620911ab77a8b5720f9c2856e212c4b29a517c",
+  "manifest": {
+    "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.8/SHA256SUMS.txt",
+    "bytes": 501,
+    "sha256": "fc2c29f92f13290ad1f5476dcb704516e972d481cd0802245cee587ff4da0121",
+    "githubAssetDigest": "sha256:fc2c29f92f13290ad1f5476dcb704516e972d481cd0802245cee587ff4da0121"
+  },
+  "packages": [
+    {
+      "name": "PlayLink-0.10.8-linux-x64.deb",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.8/PlayLink-0.10.8-linux-x64.deb",
+      "bytes": 8751044,
+      "sha256": "3683b07abdd9df065a814f69b9cf60c6d784d34e56c71698f66fdc7322e650e2",
+      "githubAssetDigest": "sha256:3683b07abdd9df065a814f69b9cf60c6d784d34e56c71698f66fdc7322e650e2"
+    },
+    {
+      "name": "PlayLink-0.10.8-macos-arm64.dmg",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.8/PlayLink-0.10.8-macos-arm64.dmg",
+      "bytes": 13879514,
+      "sha256": "825bd978147493faebc9c96eacf767a15c440e5fcfbfd12ae13c094c964c59ee",
+      "githubAssetDigest": "sha256:825bd978147493faebc9c96eacf767a15c440e5fcfbfd12ae13c094c964c59ee"
+    },
+    {
+      "name": "PlayLink-0.10.8-macos-x64.dmg",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.8/PlayLink-0.10.8-macos-x64.dmg",
+      "bytes": 13892816,
+      "sha256": "cdc66c3dce45169cf222702a8766fd5993cf4ed52e50e3cdb79a865ed9be8d74",
+      "githubAssetDigest": "sha256:cdc66c3dce45169cf222702a8766fd5993cf4ed52e50e3cdb79a865ed9be8d74"
+    },
+    {
+      "name": "PlayLink-0.10.8-windows-x64-portable.exe",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.8/PlayLink-0.10.8-windows-x64-portable.exe",
+      "bytes": 14618112,
+      "sha256": "2ba1fce18b2ccd251e697c6b946e64bb57d7999ed9e688e999ac1e9af9312041",
+      "githubAssetDigest": "sha256:2ba1fce18b2ccd251e697c6b946e64bb57d7999ed9e688e999ac1e9af9312041"
+    },
+    {
+      "name": "PlayLink-0.10.8-windows-x64-setup.exe",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.8/PlayLink-0.10.8-windows-x64-setup.exe",
+      "bytes": 5954783,
+      "sha256": "3fdc76f199d67449521e187b6635e1bbf8480051cb6adfd9d9e9e82c7cf8b59b",
+      "githubAssetDigest": "sha256:3fdc76f199d67449521e187b6635e1bbf8480051cb6adfd9d9e9e82c7cf8b59b"
+    }
+  ],
+  "totalPackageBytes": 57096269,
+  "inAppUpdateSource": {
+    "url": "https://apps.b14f.com/client/",
+    "latestListedPerPlatform": {
+      "linux-x64.deb": "0.10.7",
+      "macos-arm64.dmg": "0.10.7",
+      "macos-x64.dmg": "0.10.7",
+      "windows-x64-portable.exe": "0.10.7",
+      "windows-x64-setup.exe": "0.10.7"
+    },
+    "versionListedFiles": [],
+    "verifiedFiles": [],
+    "allCurrentPlatformInstallersAvailable": false
+  }
+}
