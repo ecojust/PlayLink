@@ -1,3 +1,5 @@
+[![GitHub Release 总下载量](https://img.shields.io/github/downloads/ecojust/pureTV/total?style=flat-square&label=downloads&color=16a34a)](https://github.com/ecojust/pureTV/releases)
+
 <div align="center">
   <img src="reference/docs/branding/puretv-logo.png" width="112" alt="pureTV 生肖龙 Logo">
 </div>
@@ -5,6 +7,9 @@
 **简体中文** · [English](README.en.md) · [使用说明](reference/docs/guide/README.md) · [开发与 MCP 文档](reference/docs/guide/development.md)
 
 [管理工具与应用工具](#管理工具与应用工具) · [启动器与电视应用](#启动器与电视应用资源) · [游戏专栏](#games) · [第三方电视应用](reference/fork/README.md) · [游戏参考清单](reference/docs/claude-games/catalog.md)
+
+**PlayLink 连接网页应用、手柄、电脑与电视。** 让网页应用接入手柄控制，在电脑客户端游玩，并将支持的应用部署到 Android TV / Google TV；同时提供 ADB 应用管理、启动器切换和桌面布局定制。
+
 
 <a id="管理工具"></a>
 <a id="应用-工具1"></a>
@@ -15,7 +20,7 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>PlayLink</a><br>在电脑上管理电视应用和启动器<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8">下载 0.10.8</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>PlayLink</a><br>网页应用接入手柄，电脑游玩与电视部署<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8">下载 0.10.8</a></td>
     <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="tv-apps/apps/putrtv-store/thumb.png" width="180" alt=""><br>putrtv商城</a><br>直接在电视上浏览、安装应用和检查更新<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">下载 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
@@ -295,3 +300,11 @@
 | Starbase Spooky | [triptych/web-games-andrew / game-130](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-130) | Andrew Wooldridge | [MIT](game-library/web/starbase-spooky/puretv-licenses/game-LICENSE) |
 | Sugarplum Drop | [triptych/web-games-andrew / game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078) | Andrew Wooldridge | [MIT](game-library/web/sugarplum-drop/puretv-licenses/game-LICENSE) |
 | Bloom Hop | [zeveck/bloom-hop](https://github.com/zeveck/bloom-hop) | zeveck | [MIT](game-library/web/bloom-hop/puretv-licenses/game-LICENSE) |
+
+## 交流与反馈
+
+微信扫码加入 **PlayLink** 交流群，交流使用体验、反馈问题和分享应用。
+
+<img src="reference/docs/community/playlink-wechat-qr.png" width="300" alt="PlayLink 微信交流群二维码">
+
+二维码有效期至 **2026 年 12 月 8 日前**。如已过期，请通过 Issue 联系维护者更新。

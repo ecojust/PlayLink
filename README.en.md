@@ -1,3 +1,5 @@
+[![GitHub Release downloads](https://img.shields.io/github/downloads/ecojust/pureTV/total?style=flat-square&label=downloads&color=16a34a)](https://github.com/ecojust/pureTV/releases)
+
 <div align="center">
   <img src="reference/docs/branding/puretv-logo.png" width="112" alt="pureTV Chinese zodiac dragon logo">
 </div>
@@ -5,6 +7,9 @@
 [简体中文](README.md) · **English** · [User guide](reference/docs/guide/README.en.md) · [Development and MCP](reference/docs/guide/development.en.md)
 
 [Management apps and TV tools](#management-apps-and-tv-tools) · [Launchers and TV apps](#launcher-and-tv-app-resources) · [Game catalog](#games) · [Third-party TV apps](reference/fork/README.md) · [Game reference catalog](reference/docs/claude-games/catalog.en.md)
+
+**PlayLink connects web apps, controllers, computers and TVs.** Play web apps on your computer with controller support and deploy supported apps to Android TV / Google TV. It also provides ADB tools for managing TV apps, launchers and desktop layouts.
+
 
 <a id="management-apps"></a>
 <a id="apps---tools-1"></a>
@@ -15,7 +20,7 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>PlayLink</a><br>Manage TV apps and launchers from a computer<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8">Download 0.10.8</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>PlayLink</a><br>Play web apps with controllers and deploy to TV<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8">Download 0.10.8</a></td>
     <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="reference/docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>putrtv Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
@@ -295,3 +300,11 @@ Licenses apply to the source revision used by pureTV. For games independently im
 | Starbase Spooky | [triptych/web-games-andrew / game-130](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-130) | Andrew Wooldridge | [MIT](game-library/web/starbase-spooky/puretv-licenses/game-LICENSE) |
 | Sugarplum Drop | [triptych/web-games-andrew / game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078) | Andrew Wooldridge | [MIT](game-library/web/sugarplum-drop/puretv-licenses/game-LICENSE) |
 | Bloom Hop | [zeveck/bloom-hop](https://github.com/zeveck/bloom-hop) | zeveck | [MIT](game-library/web/bloom-hop/puretv-licenses/game-LICENSE) |
+
+## Community
+
+Scan with WeChat to join the **PlayLink** group for feedback and discussion.
+
+<img src="reference/docs/community/playlink-wechat-qr.png" width="300" alt="PlayLink WeChat group QR code">
+
+This QR code is valid before **December 8, 2026**. If it has expired, please open an Issue to request a new code.
