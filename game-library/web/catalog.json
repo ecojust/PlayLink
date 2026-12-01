@@ -5041,8 +5041,8 @@
         },
         {
           "path": "web/qq-speed/android-entry.html",
-          "bytes": 740033,
-          "sha256": "c539f35a80b7030a8f6aaecdc1c3107732e2c7ce25064275d235cb691f1999c8"
+          "bytes": 740093,
+          "sha256": "6e3e756b16dc42c2ebd73ea6e317d9bc6b5d02b4956e0148a652ad530e1dff22"
         },
         {
           "path": "web/qq-speed/controller.css",
@@ -5106,8 +5106,8 @@
         },
         {
           "path": "web/qq-speed/tv.html",
-          "bytes": 740184,
-          "sha256": "ab715d468b55f016e947de98faa8156b7e2dcf5481d7f480fad7160dfd1262d7"
+          "bytes": 740244,
+          "sha256": "b8948357592e9fa991e85a73fe30c8d3bd28731ee56b3e7df030ec5759f095ab"
         }
       ]
     },
@@ -9331,8 +9331,8 @@
         },
         {
           "path": "web/clawd-pop/android-entry.html",
-          "bytes": 223192,
-          "sha256": "2c445c04e6331fa8313e425b747d7438c053bdb2fe2b4f97e4a0f1e334f1f41d"
+          "bytes": 223246,
+          "sha256": "3f140c6e4e490e76ac4d720e61acc7ead5aafc5a996b65352ab6d0dd2562b363"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9406,8 +9406,8 @@
         },
         {
           "path": "web/clawd-pop/tv.html",
-          "bytes": 223343,
-          "sha256": "e4ae320bbe12908bf82e1288925b431ca29797fa56fb8dfbcae5149102cf9c44"
+          "bytes": 223397,
+          "sha256": "37e8a9d61d54288172963cef3de14e39b71287aa133835bae3cb6c7e3898a279"
         },
         {
           "path": "web/clawd-pop/webgl.js",
