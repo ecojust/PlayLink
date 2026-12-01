@@ -306,8 +306,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -691,7 +691,7 @@ PureTVChinese.install({
     "Star chart": "星图",
     "Star stickers": "星标",
     "Starbase": "幽灵",
-    "Starbase Spooky": "Starbase Spooky",
+    "Starbase Spooky": "惊魂星际基地",
     "Starbase Spooky game view": "星基Spooky游戏视图",
     "Stars twinkle because the moving air around Earth bends their light. Out here in space, they don't twinkle at all!": "星星闪烁，因为地球周围的移动空气会弯曲光芒，在太空里，它们根本就闪烁不动！",
     "Station Keeper of the Year": "年度空间站管理员",

@@ -532,8 +532,8 @@ body {
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -631,7 +631,7 @@ body {
 
 globalThis.PureTVChinese.install({
   strings: {
-    "KINDLE — a small world, and the dark": "KINDLE：小小世界里的长夜",
+    "KINDLE — a small world, and the dark": "点灯：小小世界里的长夜",
     "KINDLE": "点灯",
     "a small world, and the dark": "小小世界里的长夜",
     "striking flint": "正在敲击燧石",

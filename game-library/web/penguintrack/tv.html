@@ -26,8 +26,8 @@
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -900,7 +900,7 @@
       "Penguintrack 3D view": "企鹅轨道 3D 视图",
       "Penguintrack could not start:": "无法启动企鹅轨道：",
       "Penguintrack dev": "企鹅轨道 dev",
-      "Penguintrack draws its tracks with WebGL, and this browser (or its settings) has it switched off. Try a recent Chrome, Edge, Firefox or Safari, or turn on hardware acceleration. The menus and your saved tracks still work here.": "PENGUINTRACK需要 WebGL 来绘制赛道。请开启浏览器的硬件加速，或使用新版 Chrome、Edge、Firefox 或 Safari。你仍然可以浏览菜单和已保存的赛道。",
+      "Penguintrack draws its tracks with WebGL, and this browser (or its settings) has it switched off. Try a recent Chrome, Edge, Firefox or Safari, or turn on hardware acceleration. The menus and your saved tracks still work here.": "企鹅赛道需要 WebGL 来绘制赛道。请开启浏览器的硬件加速，或使用新版 Chrome、Edge、Firefox 或 Safari。你仍然可以浏览菜单和已保存的赛道。",
       "Permafrost Gauntlet": "永冻土挑战",
       "Personal best": "个人最佳",
       "Personal bests": "个人最佳",

@@ -33,8 +33,8 @@
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -142,7 +142,7 @@
       "(reversed)": "（反向）",
       "...Gus, that is a lawnmower with a seat bolted on.": "……格斯，这不就是台装了座椅的割草机吗？",
       "...What are you doing here? Dad says you're a \"nuisance\". He's never called anybody that who wasn't fast.": "……你怎么在这儿？我爸说你是个“麻烦”。他喊过“麻烦”的车手，个个都快得很。",
-      "...and it's official, folks! Ravenwood Motors has bought every dirt track in the county. Victor Ravenwood says this year's Dirt Crown is \"by invitation only\". His boy Colt is the favourite, naturally!": "各位，消息已经证实！雷文伍德车业买下了全县的泥地赛道。维克托宣布，今年的DIRT CROWN只接受受邀车手。他儿子科尔特自然是夺冠热门！",
+      "...and it's official, folks! Ravenwood Motors has bought every dirt track in the county. Victor Ravenwood says this year's Dirt Crown is \"by invitation only\". His boy Colt is the favourite, naturally!": "各位，消息已经证实！雷文伍德车业买下了全县的泥地赛道。维克托宣布，今年的泥地王冠只接受受邀车手。他儿子科尔特自然是夺冠热门！",
       "1st": "第 1 名",
       "2nd": "第 2 名",
       "3rd": "第 3 名",
@@ -244,7 +244,7 @@
       "Bypass Shocks": "副路过震撼",
       "CAR": "车辆",
       "CHAMPION": "冠军",
-      "CHAMPION OF THE DIRT CROWN!": "你赢得了DIRT CROWN！",
+      "CHAMPION OF THE DIRT CROWN!": "你赢得了泥地王冠！",
       "CROWN": "之冠",
       "Camera": "视角",
       "Camera shake": "镜头震动",
@@ -342,7 +342,7 @@
       "Filling the grandstands…": "观众正在入场……",
       "Finish": "终点",
       "Finish in the top three to move on. First place pays the full purse.": "进入前三名即可晋级。夺冠可获得全部奖金。",
-      "Finish on the podium and you're in the Dirt Crown against Colt Ravenwood!": "登上领奖台，就能在DIRT CROWN挑战科尔特·雷文伍德！",
+      "Finish on the podium and you're in the Dirt Crown against Colt Ravenwood!": "登上领奖台，就能在泥地王冠挑战科尔特·雷文伍德！",
       "Fire": "开火",
       "First gold bonus": "首次夺金奖励",
       "First win bonus": "首胜奖励",
@@ -387,7 +387,7 @@
       "Gulch Run Time Trial": "峡谷计时赛",
       "Gus": "格斯",
       "Gus Halloway, retired legend": "格斯·霍洛威，退役传奇车手",
-      "Gus — Dirt Crown runner-up, 1996": "格斯——1996 年DIRT CROWN亚军",
+      "Gus — Dirt Crown runner-up, 1996": "格斯——1996 年泥地王冠亚军",
       "HALLOWAY": "霍洛威",
       "HALLOWAY'S GARAGE": "霍洛威车库",
       "HUGE AIR! +N₂O": "超远飞跃！氮气增加",
@@ -424,7 +424,7 @@
       "Knobby tyres on five-spoke rims": "5个圆形的Knobby轮胎",
       "Knocked out!": "已被淘汰！",
       "LADIES AND GENTLEMEN! It's MAAAAX VOLT!": "各位观众！出场的是——马克斯·沃尔特！",
-      "LADIES AND GENTLEMEN, THE DIRT CROWN! Colt Ravenwood in the Ravenwing, and {name} Halloway in a car that used to be a Bucket!": "各位观众，DIRT CROWN开赛了！科尔特驾驶着渡鸦之翼，{name}·霍洛威驾驶的正是那辆脱胎换骨的老爷车！",
+      "LADIES AND GENTLEMEN, THE DIRT CROWN! Colt Ravenwood in the Ravenwing, and {name} Halloway in a car that used to be a Bucket!": "各位观众，泥地王冠开赛了！科尔特驾驶着渡鸦之翼，{name}·霍洛威驾驶的正是那辆脱胎换骨的老爷车！",
       "LAP": "圈数",
       "LEFT": "左",
       "LOADING": "载入中",
@@ -669,7 +669,7 @@
       "Swamp dirt": "沼泽土",
       "Swamp roads by lantern light. Deep mud, shallow water and a bridge that creaks.": "灯火照着沼泽小道，前面有深泥、浅水和一座吱呀作响的桥。",
       "THE BLACK GOLD": "黑金刚",
-      "THE DIRT CROWN": "DIRT CROWN",
+      "THE DIRT CROWN": "泥地王冠",
       "THE FINAL": "决赛",
       "THUNDERDOME": "雷霆体育场",
       "THUNDERDOME ★ NIGHT OF THUNDER ★": "汤姆·迪米 晚上的汤姆·迪米",
@@ -691,7 +691,7 @@
       "The Crown Comes Home": "王冠归来",
       "The Crown Run": "王冠赛",
       "The Crown Run. I've driven it in my sleep for thirty years. That kicker before the gully is where Victor cut me off.": "王冠赛。这条路，我在梦里跑了三十年。维克托当年就是在大沟前那个跳台把我挤出去的。",
-      "The Dirt Crown": "DIRT CROWN",
+      "The Dirt Crown": "泥地王冠",
       "The Dust Devil": "尘埃恶魔",
       "The Golden Bucket": "黄金老爷车",
       "The Heir": "继承人",
@@ -772,7 +772,7 @@
       "Welcome to Dustwater, folks! Remember: hold the drift button through the bends to fill your nitro, and fly off those jumps to fill it faster!": "欢迎来到尘水平原！记住，过弯时按住漂移键就能攒氮气，飞跃跳台攒得更快！",
       "Welcome to Ravenwood Speedway for the CROWN QUALIFIER! A grid full of champions, and one Halloway!": "欢迎来到雷文伍德赛车场的王冠资格赛！满场都是冠军，还有一位霍洛威！",
       "Well, butter my biscuits. The Halloway kid in Gus's old Bucket!": "哎哟，瞧瞧！霍洛威家的小家伙，开着格斯那辆老爷车来了！",
-      "Where the Dirt Crown is decided. Ravenwood ground, Ravenwood rules.": "这里将决出DIRT CROWN。雷文伍德的地盘，雷文伍德的规矩。",
+      "Where the Dirt Crown is decided. Ravenwood ground, Ravenwood rules.": "这里将决出泥地王冠。雷文伍德的地盘，雷文伍德的规矩。",
       "White": "白色",
       "Whoever is last when the leader finishes a lap is knocked out. Finish top three to move on.": "领先车手每跑完一圈，末位车手就会被淘汰。进入前三即可晋级。",
       "Why are you telling me this?": "为什么告诉我？",
@@ -902,7 +902,7 @@
       "window": "窗口",
       "wins": "胜场",
       "wrong way": "逆向行驶",
-      "{name} HALLOWAY WINS THE DIRT CROWN! The Bucket has done it! I am out of breath, folks!": "{name}·霍洛威夺得DIRT CROWN！老爷车做到了！各位，我激动得快喘不过气来了！",
+      "{name} HALLOWAY WINS THE DIRT CROWN! The Bucket has done it! I am out of breath, folks!": "{name}·霍洛威夺得泥地王冠！老爷车做到了！各位，我激动得快喘不过气来了！",
       "{name}. Victor Ravenwood. Let's be adults about this. Name a number.": "{name}。我是维克托·雷文伍德。咱们明人不说暗话。开个价吧。",
       "↻ Restart race": "重新开始比赛",
       "↻ Retry": "重试",
@@ -917,8 +917,8 @@
       "🏎️ Free Race": "🏎️ 自由竞速",
       "🏎️ Free race": "🏎️ 自由竞速",
       "👑 Champion! Free race": "👑 已夺冠！进入自由竞速",
-      "👑 Dirt Crown champion": "👑 DIRT CROWN冠军",
-      "👑 The Dirt Crown is on the trophy shelf. Every track is open for free races.": "👑 DIRT CROWN已收入奖杯架。所有赛道均已开放自由竞速。",
+      "👑 Dirt Crown champion": "👑 泥地王冠冠军",
+      "👑 The Dirt Crown is on the trophy shelf. Every track is open for free races.": "👑 泥地王冠已收入奖杯架。所有赛道均已开放自由竞速。",
       "📜 Credits": "📜 制作名单",
       "📣 Rowdy Rex:": "劳迪·雷克斯:",
       "🔇 Muted": "静音",

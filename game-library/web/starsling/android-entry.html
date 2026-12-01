@@ -226,8 +226,8 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -383,8 +383,8 @@ PureTVChinese.install({
     "SCORE": "得分",
     "SELECT": "自我检查",
     "SPLIT": "发言",
-    "STARSLING": "STARSLING",
-    "STARSLING game view": "STARSLING 游戏视图",
+    "STARSLING": "星辰弹弓",
+    "STARSLING game view": "星辰弹弓 游戏视图",
     "Save & Quit to Title": "保存并返回标题画面",
     "Saved game and stars deleted.": "已保存的游戏和星等已删除。",
     "Sector cleared": "星区已清除",

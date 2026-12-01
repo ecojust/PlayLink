@@ -436,8 +436,8 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -559,7 +559,7 @@ PureTVChinese.install({
     "Big & Small": "大和小块",
     "Blueberry": "蓝莓",
     "Bumble": "蜜蜂",
-    "Bumble Basket": "Bumble Basket",
+    "Bumble Basket": "蜜蜂采集篮",
     "Buzz Bomb": "巴斯炸弹",
     "Buzz on!": "继续采蜜！",
     "Cherry": "樱桃",

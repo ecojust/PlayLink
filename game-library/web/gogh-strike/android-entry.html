@@ -27,8 +27,8 @@
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -126,12 +126,12 @@
 
 globalThis.PureTVChinese.install({
   strings: {
-    "Gogh Strike · Paint Clash": "Gogh Strike · 颜料大战",
+    "Gogh Strike · Paint Clash": "梵高突击 · 颜料大战",
     "Gogh Strike": "梵高突击",
     "GOGH": "梵高",
     "STRIKE": "突击",
     "Opening the town…": "正在进入小镇…",
-    "Van Gogh Strike home": "Gogh Strike首页",
+    "Van Gogh Strike home": "梵高突击首页",
     "Settings": "设置",
     "Choose your artist": "选择画家",
     "VAN GOGH’S TOWN": "梵高的小镇",

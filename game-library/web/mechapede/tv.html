@@ -27,8 +27,8 @@
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -165,9 +165,9 @@ globalThis.PureTVChinese.install({
     "MECHA": "机甲",
     "MECHAPEDE": "机械蜈蚣",
     "MOUNTED GEAR": "固定齿轮",
-    "Mechapede game. Move pointer or use arrow keys. Hold Space to fire. Enter to start. P to pause.": "MECHAPEDE。移动指针或按方向键移动，按住空格射击，回车开始，P 暂停。",
-    "Mechapede home": "MECHAPEDE首页",
-    "Mechapede — Mechanical Arcade": "MECHAPEDE · 机械街机",
+    "Mechapede game. Move pointer or use arrow keys. Hold Space to fire. Enter to start. P to pause.": "机械蜈蚣。移动指针或按方向键移动，按住空格射击，回车开始，P 暂停。",
+    "Mechapede home": "机械蜈蚣首页",
+    "Mechapede — Mechanical Arcade": "机械蜈蚣 · 机械街机",
     "Move": "移动",
     "Mute sound": "静音",
     "Mute sound (M)": "静音（M）",

@@ -130,8 +130,8 @@
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -229,7 +229,7 @@
 
 globalThis.PureTVChinese.install({
   strings: {
-    "NERD OF DUTY — A Fintech NerdCon Game": "NERD OF DUTY · 金融科技大会游戏",
+    "NERD OF DUTY — A Fintech NerdCon Game": "极客使命 · 金融科技大会游戏",
     "HOLD THE LEDGER": "守住账本",
     "NERD OF DUTY": "极客使命",
     "A FINTECH NERDCON GAME": "金融科技大会游戏",

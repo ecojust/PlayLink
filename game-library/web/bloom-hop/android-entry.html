@@ -32,8 +32,8 @@
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -140,8 +140,8 @@ PureTVChinese.install({
     "Beetle Bother": "贝托·伯德",
     "Beetles block pads: flick them away with your tongue (Shift + arrow, or tap the beetle).": "贝特尔斯块垫:用舌头(Shift + sh箭，或敲击甲虫)来闪开。",
     "Beetles block pads: tap one to flick it away with your tongue.": "贝特尔斯挡板:用舌头敲一击，",
-    "Bloom Hop": "Bloom Hop",
-    "Bloom Hop lily pond puzzle": "Bloom Hop谜题",
+    "Bloom Hop": "花间跳跃",
+    "Bloom Hop lily pond puzzle": "花间跳跃谜题",
     "Breeze Pond": "微风池",
     "Cancel": "取消",
     "Cattail Pond": "猫尾水塘",

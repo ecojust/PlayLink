@@ -2546,7 +2546,7 @@
         {
           "path": "web/penguintrack/android-entry.html",
           "bytes": 120052,
-          "sha256": "fe3843179243cbd259980c193da41831ca44e7fc0f395dee4265b309c19af556"
+          "sha256": "1b8034ca40583608bf1e2ff720b7e0b2cb67b6ae9a792cdea96b5de1b2185e5d"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -3306,7 +3306,7 @@
         {
           "path": "web/penguintrack/tv.html",
           "bytes": 120201,
-          "sha256": "2afc97595d7663b70e783205edaa4e0dd3c6ec17463e0485e95e18ac5ef1848a"
+          "sha256": "82ef2767da90fd5f047b60d166ae347eac32ba0144ebea5a0e86a7b0df64bad3"
         },
         {
           "path": "web/penguintrack/vendor/THREE_LICENSE",
@@ -3385,8 +3385,8 @@
         },
         {
           "path": "web/last-track/android-entry.html",
-          "bytes": 43939,
-          "sha256": "3c68fc4ff123558efce3152acced39562f51039477733631d92d9fbc3b8af6b1"
+          "bytes": 43945,
+          "sha256": "d1f29e4f8b0549c98996ebdc795dca36e5e63d1c797b99436cac1a4c01bcefcb"
         },
         {
           "path": "web/last-track/assets/icons/apple-touch-icon.png",
@@ -4180,8 +4180,8 @@
         },
         {
           "path": "web/last-track/tv.html",
-          "bytes": 44088,
-          "sha256": "8e65e4c6045c0f893873558005fb39f3edbafbc1593ad8ebfef0a71829ce7abd"
+          "bytes": 44094,
+          "sha256": "4321ffbcde06f64cfbab58c085340479a44358e44b4a08b575e5e4c087dfcd4a"
         },
         {
           "path": "web/last-track/vendor/three.module.js",
@@ -4210,8 +4210,8 @@
         },
         {
           "path": "web/dirt-crown/android-entry.html",
-          "bytes": 61147,
-          "sha256": "62737c854ec32f86428ad2c52fdb85004a240ea75e0d13d653d3c95f7306562a"
+          "bytes": 61169,
+          "sha256": "22ec9b43b168566d592c8f6784384d9b0f897f132e68b30dd9d5b129952d5d49"
         },
         {
           "path": "web/dirt-crown/asset-provenance.json",
@@ -4480,8 +4480,8 @@
         },
         {
           "path": "web/dirt-crown/tv.html",
-          "bytes": 61296,
-          "sha256": "731b278a7d7b08fb510e14e8e12408ce75336f3c2399655a9288a1e28523b43e"
+          "bytes": 61318,
+          "sha256": "83cdc4e17d2fce9ee1018c43d1aac850c3f889883c99296580a418008b0a4d3d"
         },
         {
           "path": "web/dirt-crown/vendor/fonts/081450ba228c97ae5a.ttf",
@@ -4930,8 +4930,8 @@
         },
         {
           "path": "web/kart-royale/android-entry.html",
-          "bytes": 20315,
-          "sha256": "29d0499d5e26e3482a3b2259083a0084b10a877941ab4d8096afec8398d77c11"
+          "bytes": 20322,
+          "sha256": "22058d83233d25ff87f20f6eba3e69c3c98c5660e0c53130afb4ce6f66b0dac0"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -5020,8 +5020,8 @@
         },
         {
           "path": "web/kart-royale/tv.html",
-          "bytes": 20464,
-          "sha256": "82639366d35020175f87c33ec10d0e1b021760c6d08a1da5e533be4840ed914e"
+          "bytes": 20471,
+          "sha256": "c879653a996ba5bdce7fbff37f6ddcec07ba867955be5897fe54d0d7d9c7adaf"
         }
       ]
     },
@@ -5125,8 +5125,8 @@
         },
         {
           "path": "web/turbo-kart-rally/android-entry.html",
-          "bytes": 10879,
-          "sha256": "1495959b08d52986498f36a3787842eb4782ed2c8b5aae547b783a9860d66745"
+          "bytes": 10887,
+          "sha256": "ee988622a0d5c3b060cec365b04066463cee06daee0120430ef7d34fc5b3a8ad"
         },
         {
           "path": "web/turbo-kart-rally/controller.css",
@@ -5210,8 +5210,8 @@
         },
         {
           "path": "web/turbo-kart-rally/tv.html",
-          "bytes": 11028,
-          "sha256": "021008ca0643cc3d7e9ed87ce92d976dc1e58099911b2047443db85739950579"
+          "bytes": 11036,
+          "sha256": "d0ddd65b95ec22c0c47e75da3de7be35f6e93a3539e6410d87bdb27621b744a2"
         }
       ]
     },
@@ -9516,7 +9516,7 @@
         {
           "path": "web/kindle/android-entry.html",
           "bytes": 284943,
-          "sha256": "68490c709a9e22528eff3207c0a1d28cfcf49625a57e1118850b494f16b73a12"
+          "sha256": "e0d887a0b5401c81d09c19f6f99061ffecd0a5bce6bcb3485047659e018c08e8"
         },
         {
           "path": "web/kindle/controller.css",
@@ -9596,7 +9596,7 @@
         {
           "path": "web/kindle/tv.html",
           "bytes": 285092,
-          "sha256": "48ed35f6fc3506d9b10691fd1dc97625049117d0726c566c29a84cf7f2966124"
+          "sha256": "0881229dd5340b516c524ecc2d729b50570f4bda6adc64855246a5e2d78565da"
         }
       ]
     },
@@ -9616,7 +9616,7 @@
         {
           "path": "web/nerd-of-duty/android-entry.html",
           "bytes": 23032,
-          "sha256": "8fa45d66ff67fc2b4eb5f29c6d5923aee4882df88bd092797d9b4aecf64a5c24"
+          "sha256": "43350131364a587905c420222747e86ab931f39253a0cc58ca4fdac6ab776ff8"
         },
         {
           "path": "web/nerd-of-duty/controller.css",
@@ -9696,7 +9696,7 @@
         {
           "path": "web/nerd-of-duty/tv.html",
           "bytes": 23226,
-          "sha256": "ac6de29bda2ca7e2a3dbd4758bad11001916d59f83e25def0d22519441970c12"
+          "sha256": "b85a439673c1d8298722871c3642e80a11fb1c48879e8cce0ef596471442a6db"
         },
         {
           "path": "web/nerd-of-duty/web-layout.css",
@@ -9720,8 +9720,8 @@
         },
         {
           "path": "web/gogh-strike/android-entry.html",
-          "bytes": 33973,
-          "sha256": "327f1ff50c0d546fbb520f7b26ff10e959c11681b8657ae326d9b1ecd8413966"
+          "bytes": 33975,
+          "sha256": "dbaada43856b4cb141f735af0d7ec0f497b1044602272c41237a432ff7f6e447"
         },
         {
           "path": "web/gogh-strike/assets/characters/cassatt-head.glb",
@@ -10050,8 +10050,8 @@
         },
         {
           "path": "web/gogh-strike/tv.html",
-          "bytes": 34122,
-          "sha256": "84e3aba4cb7879764ce55801f5094f79a23d3930a3e21598e25c161eb0296331"
+          "bytes": 34124,
+          "sha256": "edbf58536d882b6d570b9884be29bf64bff3cd90b4ac6bb4f5cb1e6397044b7f"
         }
       ]
     },
@@ -19562,8 +19562,8 @@
         },
         {
           "path": "web/mechapede/android-entry.html",
-          "bytes": 20386,
-          "sha256": "d7d2f3850efdfe25f9233f3a83a4b9df3ed1cd105256751d14351c11939b49bb"
+          "bytes": 20395,
+          "sha256": "3242fa1434625730d7c6c31920ac997c122e254504ac9430e88172587b4fbc99"
         },
         {
           "path": "web/mechapede/controller.css",
@@ -19657,8 +19657,8 @@
         },
         {
           "path": "web/mechapede/tv.html",
-          "bytes": 20535,
-          "sha256": "93ce9058f550a209bee5a25719c494a9657a6ba05c1a7ff385d3ec328dfcb7c8"
+          "bytes": 20544,
+          "sha256": "fe45ddf1d3d45b4ad6afccf18791a689a7481bae25c545b2d6e6799c5f185809"
         }
       ]
     },
@@ -22505,8 +22505,8 @@
         },
         {
           "path": "web/alchemists-lattice/android-entry.html",
-          "bytes": 3121179,
-          "sha256": "8b23b6b546bd75445702969b54b11e65d1c6e45ebab8b45265dda43d014fefc6"
+          "bytes": 3121172,
+          "sha256": "ca74080952cf6804d91b7afe9d90ebb5ef5f712076a21e418662db18a03490e0"
         },
         {
           "path": "web/alchemists-lattice/controller.css",
@@ -22580,8 +22580,8 @@
         },
         {
           "path": "web/alchemists-lattice/tv.html",
-          "bytes": 3121328,
-          "sha256": "a0126fb5f605a5a291644c4a5fc91bd7ae88180b15d7680aa9a955b83e186f7c"
+          "bytes": 3121321,
+          "sha256": "c7ae48f947c82ecea70026a706479edac3e6509fb62160282865082a5c706e22"
         }
       ]
     },
@@ -22600,8 +22600,8 @@
         },
         {
           "path": "web/story-thief/android-entry.html",
-          "bytes": 384560,
-          "sha256": "7b1dec7b7973141227a39fd3057aec6ec134187ae9f4650ae60b40176d9b0047"
+          "bytes": 384550,
+          "sha256": "272d04aa829e607e7594c8a295081d3b6f0b523091cb50e6c9ee7e13e46e31bf"
         },
         {
           "path": "web/story-thief/controller.css",
@@ -22675,8 +22675,8 @@
         },
         {
           "path": "web/story-thief/tv.html",
-          "bytes": 384709,
-          "sha256": "aa83fbcd3af5d451824bc7d27f1c91dcd9c283b9b83934f4b54f0a5ea69460ca"
+          "bytes": 384699,
+          "sha256": "c7b9bba1658be6e0841dc379c5ad5da5b5b4231395cb816c931337abbdcfa8ac"
         }
       ]
     },
@@ -22695,8 +22695,8 @@
         },
         {
           "path": "web/bumble-basket/android-entry.html",
-          "bytes": 677177,
-          "sha256": "d73d848c803f60677e1c5b511205073ec9179903a0a29a179d5966775d8d039f"
+          "bytes": 677179,
+          "sha256": "f4fa79ca0a9bd96fee6be653069729b77a72f72690b254bd9462c948c78d02a6"
         },
         {
           "path": "web/bumble-basket/controller.css",
@@ -22770,8 +22770,8 @@
         },
         {
           "path": "web/bumble-basket/tv.html",
-          "bytes": 677326,
-          "sha256": "4e6732520ec052fb09aa5c28c30d2b579d598e7e93fecda410d4c3bd6882637e"
+          "bytes": 677328,
+          "sha256": "7d413f02f1c6fcb3da62a9a735d0b77b0b99e761e65544bf25a4c76c1ba91f44"
         }
       ]
     },
@@ -22790,8 +22790,8 @@
         },
         {
           "path": "web/starsling/android-entry.html",
-          "bytes": 598105,
-          "sha256": "5dd7b2338237ae327ea772f6556ed0c306d0b6d0158676073f728eac449c7559"
+          "bytes": 598111,
+          "sha256": "86cc7f91de8a9d43cecf51bdc32a1afbb61a2ca625c665b1294d65a8640e3e09"
         },
         {
           "path": "web/starsling/controller.css",
@@ -22865,8 +22865,8 @@
         },
         {
           "path": "web/starsling/tv.html",
-          "bytes": 598254,
-          "sha256": "581f371b0abee7a09aae67f0538ff189df06f393d87e47026bf0173a28d31f09"
+          "bytes": 598260,
+          "sha256": "367e24caf980f142da3e96f567a8e14fd8330ffbdc5cdd435379257af439e20b"
         }
       ]
     },
@@ -22885,8 +22885,8 @@
         },
         {
           "path": "web/solder-and-rain/android-entry.html",
-          "bytes": 956251,
-          "sha256": "d937b48abc304095375a30d720cea0bbe10ec522c7f344155290cbd25cc8235b"
+          "bytes": 956250,
+          "sha256": "fe9422c406475a474aa753e76a40e49d12fce21354e5c28e97909069bb0f8664"
         },
         {
           "path": "web/solder-and-rain/controller.css",
@@ -22960,8 +22960,8 @@
         },
         {
           "path": "web/solder-and-rain/tv.html",
-          "bytes": 956400,
-          "sha256": "06093bd98318184c50269dad414f44c3ec91ca6e1a1582339c445ec0e8fa425a"
+          "bytes": 956399,
+          "sha256": "9d2293c82c3463eb5036fd5e91c374cdd35d1e529956b431e2a417e4fa8ef349"
         }
       ]
     },
@@ -22980,8 +22980,8 @@
         },
         {
           "path": "web/oathstones/android-entry.html",
-          "bytes": 766682,
-          "sha256": "25af4a9c121c010f523fa9bfdbf991afd3af5ed5ccc58f548ffc4b5f51aff233"
+          "bytes": 766684,
+          "sha256": "f85b94d4ff321f8ef3b9a1d532f6f133e3731ef8473fbb6279eb87ab5675bfea"
         },
         {
           "path": "web/oathstones/controller.css",
@@ -23055,8 +23055,8 @@
         },
         {
           "path": "web/oathstones/tv.html",
-          "bytes": 766831,
-          "sha256": "a9368d85551bb7fec1f049b67e6468b59a80412bab1a275b22befac34c1fe714"
+          "bytes": 766833,
+          "sha256": "3edd4b25509c5d57f5fc730b188e019715a837cd02d1b0c15f9e5b72edb2053e"
         }
       ]
     },
@@ -23075,8 +23075,8 @@
         },
         {
           "path": "web/neon-arcana/android-entry.html",
-          "bytes": 722742,
-          "sha256": "e5602241ce60589362c1383ff8d306cd661cd1a867b3b16bb6ca8a4ad4360d92"
+          "bytes": 722745,
+          "sha256": "6c1f66ffd62b7b92050fb8dcf629e8577507df86a07f3175f9bd1e17e50e2d0b"
         },
         {
           "path": "web/neon-arcana/controller.css",
@@ -23150,8 +23150,8 @@
         },
         {
           "path": "web/neon-arcana/tv.html",
-          "bytes": 722891,
-          "sha256": "3d69c107751e89f9e15030505af857a346ee4d33da20a185acced1c105a681b7"
+          "bytes": 722894,
+          "sha256": "8aaff8eec31c1fc7648cd6ee9985969028731c4ad19873bd44fc142b5e81f2e1"
         }
       ]
     },
@@ -23171,7 +23171,7 @@
         {
           "path": "web/atlas-of-ink/android-entry.html",
           "bytes": 471912,
-          "sha256": "59a70584adff949e288d5b624ffa567ed6a2ebd96437c68486ca5fed5684ceb6"
+          "sha256": "9f753d3fa8b6ab50d81688568763cfef9a17126ee471bff07675405fe47e0f8f"
         },
         {
           "path": "web/atlas-of-ink/controller.css",
@@ -23246,7 +23246,7 @@
         {
           "path": "web/atlas-of-ink/tv.html",
           "bytes": 472061,
-          "sha256": "48803615523f21a397d6916c647452d73aeb7a3276dd213a1c9c11436025bab8"
+          "sha256": "f5ad2a1be1583473264106b76b5caaa99a1d95cde70336c0ed24664f4dd48d26"
         }
       ]
     },
@@ -23265,8 +23265,8 @@
         },
         {
           "path": "web/starbase-spooky/android-entry.html",
-          "bytes": 201689,
-          "sha256": "1b3ae9e106985c0ebfa18b94705c221fa4c3955af74feb0d4f20f8b67b69763f"
+          "bytes": 201692,
+          "sha256": "1f7b6903cae4e594489f0183b27beca057dae8ddeb28b6bd3ae11798883785d1"
         },
         {
           "path": "web/starbase-spooky/art/bg/deck.webp",
@@ -24320,8 +24320,8 @@
         },
         {
           "path": "web/starbase-spooky/tv.html",
-          "bytes": 201838,
-          "sha256": "189df289ce22ac0649361b963a7aabb03c9b7da0161df5408a41b82d532928cf"
+          "bytes": 201841,
+          "sha256": "fcf540ded324edf38779dd21a30c7e111e4fa8f16549a29d9b2bfe0a63923a0c"
         }
       ]
     },
@@ -24340,8 +24340,8 @@
         },
         {
           "path": "web/sugarplum-drop/android-entry.html",
-          "bytes": 85669,
-          "sha256": "e144e79acca8db1a01cdc7c8d653f4d2961bbb2e7b816790dbcadf84e85d4759"
+          "bytes": 85667,
+          "sha256": "49aefd917d3a9bd9fe6a1f640376babad8e16b3ccd5e7fa12aaea9ba441f079e"
         },
         {
           "path": "web/sugarplum-drop/controller.css",
@@ -24410,8 +24410,8 @@
         },
         {
           "path": "web/sugarplum-drop/tv.html",
-          "bytes": 85818,
-          "sha256": "73fbaab39674e20d28fc21a1345354c5b8f233331ea669279dbf17f3ba369df8"
+          "bytes": 85816,
+          "sha256": "563f35d0cf27f0bc8f54a74065c3e4b5981e2dfb60b1d7675c16d4c542a9cc30"
         }
       ]
     },
@@ -24430,8 +24430,8 @@
         },
         {
           "path": "web/bloom-hop/android-entry.html",
-          "bytes": 225694,
-          "sha256": "624a9a9bcc72fba621de5d77ca29d78f77aed4c42d121176c7811d37164c7e2b"
+          "bytes": 225700,
+          "sha256": "1212fa21ebb8f230334231f2b8175137b85fec77923e7db45d4b4142940145dd"
         },
         {
           "path": "web/bloom-hop/audio-bank.js",
@@ -24655,8 +24655,8 @@
         },
         {
           "path": "web/bloom-hop/tv.html",
-          "bytes": 225843,
-          "sha256": "7cf4145ee659cb1da3119dee0d1b57cca2ccaefef3087acadc74b8a051fa2c7c"
+          "bytes": 225849,
+          "sha256": "3c114098f730b88197399dfc222e91fe0b5f20ec7e20cef16f3e1c0474140844"
         }
       ]
     }

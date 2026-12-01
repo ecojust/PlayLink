@@ -68,8 +68,8 @@
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -365,7 +365,7 @@ globalThis.PureTVChinese.install({
     "Lap 1": "第 1 圈",
     "Rotate your device": "请旋转设备",
     "rotate your device": "请旋转设备",
-    "Kart Royale plays in landscape.": "请横屏游玩Kart Royale。",
+    "Kart Royale plays in landscape.": "请横屏游玩卡丁车大乱斗。",
     "D-pad Focus   A Select   B Back   X / Y Previous / Next   START Back": "方向键选择 · A 确认 · B 返回 · X / Y 上一项 / 下一项 · START 返回",
     "↑ / A Gas   ↓ Brake   ← → Steer   B Drift   X Item   Y Look back   START Pause": "↑ / A 油门 · ↓ 刹车 · ← → 转向 · B 漂移 · X 道具 · Y 回看 · START 暂停",
     "Total": "总计",

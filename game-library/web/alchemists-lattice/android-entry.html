@@ -317,8 +317,8 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -436,7 +436,7 @@ PureTVChinese.install({
     "Aether Philter": "爱瑟菲尔特",
     "Ah! A young alchemist. You have the look — slightly harried, slightly brilliant.": "一个年轻的炼金术师，你看起来有点气愤，有点聪明",
     "Alchemist's": "炼金",
-    "Alchemist's Lattice": "Alchemist's Lattice",
+    "Alchemist's Lattice": "炼金方阵",
     "Already cleared.": "已经清除了",
     "An apprentice, a cracked cauldron and a lattice that hides what lies beneath. Fill rows and columns, uncover the elements, brew, battle, and earn your guild mark.": "从学徒和一口开裂的坩埚开始。在方阵里填满行列，发掘元素、调制药水、战胜敌人，赢得公会的徽章。",
     "And a Gold cauldron. It will take Aether. Nobody yet knows all the shapes that will come out of it.": "和金色的烧锅，它会带走以太。没有人知道它会产生什么形状。",

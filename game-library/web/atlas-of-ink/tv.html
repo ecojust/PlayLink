@@ -243,8 +243,8 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -344,14 +344,14 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
 PureTVChinese.install({
   strings: {
     "to cast. Standing still builds focus; moving bleeds it. A steady cast is wide and true. A rushed one is small and smudged, and it cannot see a town, ore vein or reef at all. Faded ink is ink you are unsure of, and a surer cast can redo it.": "施法。站定不动可以积蓄力量，移动则会消耗它。充分蓄力后，探查范围更广，图也更准确。匆忙施法，图上的墨迹会模糊，连城镇、矿脉和暗礁也探不出来。褪色的墨迹表示地形尚未探明，蓄足力再探一次就能重画。",
-    "Atlas of Ink needs JavaScript.": "Atlas of Ink需要启用 JavaScript。",
+    "Atlas of Ink needs JavaScript.": "墨之图鉴需要启用 JavaScript。",
     "Judged on the road he really walks: a map that sends him into water or over a peak fails; one that finds the swift, safe way earns three stars.": "按骑士实际走过的路评分。地图若把他引向河水或险峰，委托就会失败。标出快捷安全的路线可得三星。",
     "Always": "始终显示",
     "Apprentice Scribe": "见习抄绘员",
     "Arrows / WASD": "方向键／WASD",
     "Ashford": "阿什福德",
-    "Atlas of Ink": "Atlas of Ink",
-    "Atlas of Ink map table": "Atlas of Ink的绘图桌",
+    "Atlas of Ink": "墨之图鉴",
+    "Atlas of Ink map table": "墨之图鉴的绘图桌",
     "Automatic": "自动",
     "Back to the map": "返回地图",
     "Barleymow": "麦堆村",

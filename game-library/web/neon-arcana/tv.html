@@ -314,8 +314,8 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -419,7 +419,7 @@ PureTVChinese.install({
     "Pick up a glyph and drop it; or tap a glyph, then tap where it goes": "拖起符块再放下，也可以先点符块，再点要放置的位置",
     "1 2 3 / Tab": "1、2、3／Tab",
     "Esc / P": "Esc／P",
-    "NEON ARCANA needs JavaScript.": "NEON ARCANA需要启用 JavaScript。",
+    "NEON ARCANA needs JavaScript.": "霓虹奥秘需要启用 JavaScript。",
     "0 · The Fool": "0 · 愚者",
     ": it returns to the sky, the world grows brighter, and the next card brings a harder omen. Light you gather is never lost: a reading that ends keeps its embers for the next.": "，飞回夜空，世界就会亮一些。下一张牌会带来更难的预兆。这次占卜留下的余火，会带入下一次。",
     "A lantern in the dark. Call on the Hermit to place a single light anywhere.": "一盏灯划破黑暗。借助隐者的力量，点亮任意一个空格。",
@@ -475,8 +475,8 @@ PureTVChinese.install({
     "Move it on the lattice": "在方阵上移动符块",
     "Music": "音乐",
     "NEON": "霓虹",
-    "NEON ARCANA": "NEON ARCANA",
-    "NEON ARCANA game view: the lattice and your hand of glyphs": "NEON ARCANA游戏画面，显示方阵和手中的符块",
+    "NEON ARCANA": "霓虹奥秘",
+    "NEON ARCANA game view: the lattice and your hand of glyphs": "霓虹奥秘游戏画面，显示方阵和手中的符块",
     "No glyph fits — call on the Arcana.": "手里的符块都放不下了！试试秘仪牌的能力。",
     "No glyph fits. Call on the Arcana —": "手里的符块都放不下了。可以借助秘仪牌的能力，",
     "Off": "关",

@@ -184,8 +184,8 @@ body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
     const originalGameTitle = document.title.toLowerCase();
     const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
+      if (text === document.title) return text;
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
       for (const [pattern, replacement] of patterns) {
@@ -336,7 +336,7 @@ PureTVChinese.install({
     "Space / ↓ / S": "空间 / + / S",
     "Stick or d-pad, A drops, Start pauses": "粘贴或 d- 粘贴，滴滴，开始暂停",
     "Sugarplum": "糖梅",
-    "Sugarplum Drop": "Sugarplum Drop",
+    "Sugarplum Drop": "糖梅坠落",
     "Sugarplum Drop game view": "糖浆滴弃游戏视图",
     "TEXTAREA": "特 施塔雷亚",
     "That save could not be read.": "无法读取此保存。",
