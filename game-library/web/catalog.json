@@ -433,7 +433,7 @@
     },
     {
       "id": "backroad-rally",
-      "zh": "backroad rally",
+      "zh": "乡野拉力",
       "en": "backroad rally",
       "author": "jason-c-dev",
       "category": "racing",
@@ -2178,7 +2178,7 @@
     },
     {
       "id": "ponpoko-kart",
-      "zh": "ぽんぽこカート",
+      "zh": "狸猫卡丁车",
       "en": "ぽんぽこカート",
       "author": "たぬ",
       "category": "racing",
@@ -2533,7 +2533,7 @@
     },
     {
       "id": "penguintrack",
-      "zh": "Penguintrack",
+      "zh": "企鹅雪道",
       "en": "Penguintrack",
       "author": "SilverNinja71",
       "category": "racing",
@@ -3373,7 +3373,7 @@
     },
     {
       "id": "last-track",
-      "zh": "Last Track",
+      "zh": "末路战车",
       "en": "Last Track",
       "author": "Alexander Uspenskiy",
       "category": "racing",
@@ -4193,7 +4193,7 @@
     },
     {
       "id": "dirt-crown",
-      "zh": "Dirt Crown",
+      "zh": "尘土王冠",
       "en": "Dirt Crown",
       "author": "Andrew Wooldridge",
       "category": "racing",
@@ -4603,7 +4603,7 @@
     },
     {
       "id": "turbo-kart-rush",
-      "zh": "Turbo Kart Rush",
+      "zh": "涡轮卡丁车冲刺",
       "en": "Turbo Kart Rush",
       "author": "BridgeMind",
       "category": "racing",
@@ -4708,7 +4708,7 @@
     },
     {
       "id": "kart-rush",
-      "zh": "Kart Rush",
+      "zh": "卡丁狂飙",
       "en": "Kart Rush",
       "author": "stevkazt",
       "category": "racing",
@@ -4918,7 +4918,7 @@
     },
     {
       "id": "kart-royale",
-      "zh": "Kart Royale",
+      "zh": "海湾卡丁车",
       "en": "Kart Royale",
       "author": "Ryan Campbell",
       "category": "racing",
@@ -5113,7 +5113,7 @@
     },
     {
       "id": "turbo-kart-rally",
-      "zh": "Turbo Kart Rally",
+      "zh": "涡轮卡丁拉力赛",
       "en": "Turbo Kart Rally",
       "author": "BridgeMind",
       "category": "racing",
@@ -5218,7 +5218,7 @@
     },
     {
       "id": "dolmus",
-      "zh": "Dolmuş",
+      "zh": "伊斯坦布尔小巴",
       "en": "Dolmuş",
       "author": "Furkiozknn",
       "category": "racing",
@@ -5508,7 +5508,7 @@
     },
     {
       "id": "horizon-drive",
-      "zh": "Horizon Drive",
+      "zh": "地平线驾驶",
       "en": "Horizon Drive",
       "author": "vuyp",
       "category": "racing",
@@ -5774,7 +5774,7 @@
     },
     {
       "id": "maad-maxxing",
-      "zh": "MAAD MAXXING",
+      "zh": "狂野追逐",
       "en": "MAAD MAXXING",
       "author": "Andrew Blumson",
       "category": "racing",
@@ -6602,7 +6602,7 @@
     },
     {
       "id": "starry-nightrider",
-      "zh": "Starry Nightrider",
+      "zh": "星夜骑行",
       "en": "Starry Nightrider",
       "author": "@ebbyamir",
       "category": "racing",
@@ -9318,7 +9318,7 @@
     },
     {
       "id": "clawd-pop",
-      "zh": "Clawd Pop 3D",
+      "zh": "爆裂实验室 3D",
       "en": "Clawd Pop 3D",
       "author": "VibezZzCoder / Clawd Pop 3D contributors",
       "category": "action",
@@ -9423,7 +9423,7 @@
     },
     {
       "id": "operation-ironhold",
-      "zh": "Operation Ironhold",
+      "zh": "铁垒行动",
       "en": "Operation Ironhold",
       "author": "StarKnightt",
       "category": "action",
@@ -9523,7 +9523,7 @@
     },
     {
       "id": "kindle",
-      "zh": "KINDLE",
+      "zh": "星球点灯人",
       "en": "KINDLE",
       "author": "Tony Downey",
       "category": "action",
@@ -9628,7 +9628,7 @@
     },
     {
       "id": "nerd-of-duty",
-      "zh": "NERD OF DUTY",
+      "zh": "账本保卫战",
       "en": "NERD OF DUTY",
       "author": "Fintech NerdCon / Matt Shumer",
       "category": "action",
@@ -9733,7 +9733,7 @@
     },
     {
       "id": "gogh-strike",
-      "zh": "Gogh Strike",
+      "zh": "梵高突击",
       "en": "Gogh Strike",
       "author": "Peter and Gogh Strike contributors",
       "category": "action",
@@ -10083,7 +10083,7 @@
     },
     {
       "id": "claude-of-tanks",
-      "zh": "Claude of Tanks",
+      "zh": "克劳德坦克",
       "en": "Claude of Tanks",
       "author": "Kevin B. Liu",
       "category": "action",
@@ -16153,7 +16153,7 @@
     },
     {
       "id": "wildbrush",
-      "zh": "Wildbrush",
+      "zh": "荒野之笔",
       "en": "Wildbrush",
       "author": "Orb",
       "category": "action",
@@ -16491,7 +16491,7 @@
     },
     {
       "id": "openaero-dfw",
-      "zh": "OpenAero DFW",
+      "zh": "达拉斯飞行模拟",
       "en": "OpenAero DFW",
       "author": "Mutaaf Aziz",
       "category": "flight",
@@ -17121,7 +17121,7 @@
     },
     {
       "id": "nova-lancer",
-      "zh": "NOVA LANCER",
+      "zh": "新星枪骑兵",
       "en": "NOVA LANCER",
       "author": "たぬ",
       "category": "arcade",
@@ -17221,7 +17221,7 @@
     },
     {
       "id": "super-mario",
-      "zh": "Super Mario Bros.",
+      "zh": "超级马里奥兄弟",
       "en": "Super Mario Bros.",
       "author": "Nintendo",
       "category": "arcade",
@@ -17316,7 +17316,7 @@
     },
     {
       "id": "jackal",
-      "zh": "Jackal",
+      "zh": "赤色要塞",
       "en": "Jackal",
       "author": "Konami",
       "category": "arcade",
@@ -19346,7 +19346,7 @@
     },
     {
       "id": "tank",
-      "zh": "Battle City",
+      "zh": "坦克大战",
       "en": "Battle City",
       "author": "Namco",
       "category": "arcade",
@@ -19521,7 +19521,7 @@
     },
     {
       "id": "glup",
-      "zh": "GLUP — Nila y el pez gato",
+      "zh": "沼泽猫鱼",
       "en": "GLUP — Nila y el pez gato",
       "author": "gavilanbe",
       "category": "arcade",
@@ -19616,7 +19616,7 @@
     },
     {
       "id": "kaboom-arena",
-      "zh": "Kaboom Arena",
+      "zh": "爆破竞技场",
       "en": "Kaboom Arena",
       "author": "Jan Roudaut",
       "category": "arcade",
@@ -19816,7 +19816,7 @@
     },
     {
       "id": "mechapede",
-      "zh": "Mechapede",
+      "zh": "机甲蜈蚣",
       "en": "Mechapede",
       "author": "David Bachman",
       "category": "arcade",
@@ -19931,7 +19931,7 @@
     },
     {
       "id": "marti",
-      "zh": "Martı · Seagull Run",
+      "zh": "博斯普鲁斯海鸥",
       "en": "Martı · Seagull Run",
       "author": "Furkiozknn",
       "category": "arcade",
@@ -20151,7 +20151,7 @@
     },
     {
       "id": "emberbrood",
-      "zh": "Emberbrood",
+      "zh": "余烬龙裔",
       "en": "Emberbrood",
       "author": "Andrew Wooldridge",
       "category": "strategy",
@@ -20246,7 +20246,7 @@
     },
     {
       "id": "lumenrift",
-      "zh": "LUMENRIFT",
+      "zh": "光隙守望",
       "en": "LUMENRIFT",
       "author": "WhiteBlackGoose / Claude",
       "category": "strategy",
@@ -20351,7 +20351,7 @@
     },
     {
       "id": "starfall",
-      "zh": "Starfall",
+      "zh": "星落舰队",
       "en": "Starfall",
       "author": "Mike Luan",
       "category": "strategy",
@@ -22569,7 +22569,7 @@
     },
     {
       "id": "tetris",
-      "zh": "Tetris",
+      "zh": "俄罗斯方块",
       "en": "Tetris",
       "author": "Alexey Pajitnov",
       "category": "puzzle",
@@ -22664,7 +22664,7 @@
     },
     {
       "id": "jewel",
-      "zh": "Magic Jewelry",
+      "zh": "钻石方块",
       "en": "Magic Jewelry",
       "author": "Hwang Shinwei",
       "category": "puzzle",
@@ -22759,7 +22759,7 @@
     },
     {
       "id": "alchemists-lattice",
-      "zh": "Alchemist's Lattice",
+      "zh": "炼金方阵",
       "en": "Alchemist's Lattice",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -22854,7 +22854,7 @@
     },
     {
       "id": "story-thief",
-      "zh": "The Story Thief of Greymantle",
+      "zh": "灰斗篷山的故事大盗",
       "en": "The Story Thief of Greymantle",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -22949,7 +22949,7 @@
     },
     {
       "id": "bumble-basket",
-      "zh": "Bumble Basket",
+      "zh": "蜜蜂果篮",
       "en": "Bumble Basket",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23044,7 +23044,7 @@
     },
     {
       "id": "starsling",
-      "zh": "STARSLING",
+      "zh": "星际弹弓",
       "en": "STARSLING",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23139,7 +23139,7 @@
     },
     {
       "id": "solder-and-rain",
-      "zh": "Solder & Rain",
+      "zh": "雨夜维修铺",
       "en": "Solder & Rain",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23234,7 +23234,7 @@
     },
     {
       "id": "oathstones",
-      "zh": "Oathstones",
+      "zh": "誓约宝石",
       "en": "Oathstones",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23329,7 +23329,7 @@
     },
     {
       "id": "neon-arcana",
-      "zh": "NEON ARCANA",
+      "zh": "霓虹秘仪",
       "en": "NEON ARCANA",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23424,7 +23424,7 @@
     },
     {
       "id": "atlas-of-ink",
-      "zh": "Atlas of Ink",
+      "zh": "墨绘地图集",
       "en": "Atlas of Ink",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23519,7 +23519,7 @@
     },
     {
       "id": "starbase-spooky",
-      "zh": "Starbase Spooky",
+      "zh": "幽灵空间站",
       "en": "Starbase Spooky",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -24594,7 +24594,7 @@
     },
     {
       "id": "sugarplum-drop",
-      "zh": "Sugarplum Drop",
+      "zh": "糖梅落落",
       "en": "Sugarplum Drop",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -24684,7 +24684,7 @@
     },
     {
       "id": "bloom-hop",
-      "zh": "Bloom Hop",
+      "zh": "莲池跃蛙",
       "en": "Bloom Hop",
       "author": "zeveck",
       "category": "puzzle",
