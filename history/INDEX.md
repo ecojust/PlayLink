@@ -112,3 +112,5 @@
 | [2026-11-03-001](2026-11-03-001.md) | completed | 持续完成100款游戏；保存每次prompt与行动 | master100/100，最后单款提交47df656；全量交付一致性审计0错误，历史留存限制见[审计说明](../reference/game-kit/docs/delivery-audits/README.md)。AGENTS/history已交付，待办队列为空；自动停止接口缺失的环境限制见记录A65。 |
 
 | [2026-12-01-community-qr](2026-12-01-community-qr.md) | completed | README软件定位、下载量徽章及群二维码 | 中英文README与无头像二维码已完成，注明有效期。 |
+
+| [2026-12-01-platform-badges](2026-12-01-platform-badges.md) | completed | README三端、手柄与电视徽章 | 中英文首行补齐五枚支持徽章，保留下载量。 |
