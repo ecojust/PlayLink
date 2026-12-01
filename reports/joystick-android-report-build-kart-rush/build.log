@@ -1,0 +1,4 @@
+Note: /home/runner/work/_temp/unsigned/kart-rush/compose-sgjm49s4/kit/android/src/main/java/com/ecojust/gamekit/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+{"apk": "/home/runner/work/_temp/unsigned/kart-rush/build/unsigned.apk", "bytes": 1014838, "sha256": "0b9090d389c6f06d96ed9eb22e5e2339eb6accd08fe5e151e60080a265fb23ea", "unsigned": true}
+{"game": "kart-rush", "apk": "/home/runner/work/_temp/unsigned/kart-rush/unsigned.apk", "bytes": 1014838, "sha256": "0b9090d389c6f06d96ed9eb22e5e2339eb6accd08fe5e151e60080a265fb23ea", "unsigned": true}
