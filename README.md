@@ -2,7 +2,7 @@
 [![Windows](https://img.shields.io/badge/Windows-supported-0078D4?style=flat-square)](https://github.com/ecojust/pureTV/releases/latest)
 [![macOS](https://img.shields.io/badge/macOS-supported-555555?style=flat-square&logo=apple)](https://github.com/ecojust/pureTV/releases/latest)
 [![Linux](https://img.shields.io/badge/Linux-supported-FCC624?style=flat-square&logo=linux)](https://github.com/ecojust/pureTV/releases/latest)
-[![Controller](https://img.shields.io/badge/Controller-supported-7c3aed?style=flat-square)](reference/docs/guide/README.md)
+[![Controller](https://img.shields.io/badge/Controller-supported-7c3aed?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik03IDVoMTBjMiAwIDMgMiAzLjUgNGwyIDljLjQgMi0xLjYgMy0zIDFsLTMtM2gtOWwtMyAzYy0xLjQgMi0zLjQgMS0zLTFsMi05QzQgNyA1IDUgNyA1WiIvPjxwYXRoIGZpbGw9IiM3YzNhZWQiIGQ9Ik03IDhoMnYyaDJ2Mkg5djJIN3YtMkg1di0yaDJaIi8%2BPGNpcmNsZSBmaWxsPSIjN2MzYWVkIiBjeD0iMTYiIGN5PSIxMCIgcj0iMS40Ii8%2BPGNpcmNsZSBmaWxsPSIjN2MzYWVkIiBjeD0iMTkiIGN5PSIxMyIgcj0iMS40Ii8%2BPC9zdmc%2B)](reference/docs/guide/README.md)
 [![Android TV](https://img.shields.io/badge/Android%20TV-supported-3DDC84?style=flat-square&logo=android)](reference/docs/guide/README.md)
 
 <div align="center">
