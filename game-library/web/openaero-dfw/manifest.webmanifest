@@ -1,6 +1,7 @@
 {
-  "name": "OpenAero DFW",
-  "short_name": "OpenAero",
+  "name": "达拉斯飞行模拟",
+  "lang": "zh-CN",
+  "short_name": "达拉斯飞行模拟",
   "description": "在达拉斯—沃思堡地区体验六自由度飞行模拟。",
   "start_url": "./tv.html",
   "scope": "./",

@@ -1,7 +1,8 @@
 {
-  "name": "Kart Royale",
-  "short_name": "Kart Royale",
-  "description": "A kart racer with no art assets — every texture, mesh and sound generated in code.",
+  "name": "卡丁车大乱斗",
+  "lang": "zh-CN",
+  "short_name": "卡丁车大乱斗",
+  "description": "卡丁车竞速游戏，贴图、模型和音效均由程序生成。",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",

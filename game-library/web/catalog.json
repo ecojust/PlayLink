@@ -4965,8 +4965,8 @@
         },
         {
           "path": "web/kart-royale/manifest.webmanifest",
-          "bytes": 318,
-          "sha256": "02503bfe6460e8f1859cf8755dbb5e9e71e08a89dd8511b7300a5e737871e289"
+          "bytes": 336,
+          "sha256": "7c431dc5718e07b672ffb9a0f54ba9f4e51670611ff81f5ad6dee3e037da157d"
         },
         {
           "path": "web/kart-royale/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -16242,8 +16242,8 @@
         },
         {
           "path": "web/openaero-dfw/android-entry.html",
-          "bytes": 48038,
-          "sha256": "0dbd4d2ad1e54d2bae05e791024c5fed6be6b2fe875cd86e741afea7f4152c92"
+          "bytes": 48047,
+          "sha256": "f25f9f9bb01bd4cc1ed2477d500523a4b2a6e62c230d0919528798c901f3bb14"
         },
         {
           "path": "web/openaero-dfw/assets/BufferAttribute-CM2iXJnh.js",
@@ -16672,8 +16672,8 @@
         },
         {
           "path": "web/openaero-dfw/credits.html",
-          "bytes": 5539,
-          "sha256": "6d1b9ae0863da595120c7c20741078b351ba6de8f92acb0e45f139b5665caa41"
+          "bytes": 5548,
+          "sha256": "341d56874935798bd17217057dc5202c94ad07f01a9aafc7553aa26e5e34b53a"
         },
         {
           "path": "web/openaero-dfw/draco/draco_decoder.wasm",
@@ -16692,8 +16692,8 @@
         },
         {
           "path": "web/openaero-dfw/guide/index.html",
-          "bytes": 2559,
-          "sha256": "24da66db9eb38e7a99c9a57dcd10af17afc51b96082af469cba3ecd4bb00aa22"
+          "bytes": 2568,
+          "sha256": "14aef264135c09f0ffe90487939866248c6c05b5bf909cde7b9dbb58407aefff"
         },
         {
           "path": "web/openaero-dfw/icons/apple-touch-icon.png",
@@ -16777,8 +16777,8 @@
         },
         {
           "path": "web/openaero-dfw/manifest.webmanifest",
-          "bytes": 765,
-          "sha256": "62c45cb95f4ba72f3a12b6443ba6f730b66d8c58406a5cafeca1a328c6e95085"
+          "bytes": 806,
+          "sha256": "00849af8496250cf55e18977e61fedcfbe9aef0120120f40de9d0e4d3dddeb43"
         },
         {
           "path": "web/openaero-dfw/models/twinjet-v1.glb",
@@ -16847,8 +16847,8 @@
         },
         {
           "path": "web/openaero-dfw/tv.html",
-          "bytes": 48187,
-          "sha256": "d443faf91e35273c6119035a8f7a4e515156a9581fe81d9adabb34af072aba7d"
+          "bytes": 48196,
+          "sha256": "4f6169d9f897631befc1a10f8e8cd45d97fc86d66a1497405e2b8bfa8102ccf9"
         }
       ]
     },
@@ -16962,8 +16962,8 @@
       "files": [
         {
           "path": "web/super-mario/android-entry.html",
-          "bytes": 4198,
-          "sha256": "3427a5faa457f2680ca567b7e9e9016b40a982df23db66bc9288d9bcc4cf8396"
+          "bytes": 4199,
+          "sha256": "5bfc30b2c72155a54613bf721a6d9a8817c8a0744902e44c954edd0389affd47"
         },
         {
           "path": "web/super-mario/audio.js",
@@ -17042,8 +17042,8 @@
         },
         {
           "path": "web/super-mario/tv.html",
-          "bytes": 3957,
-          "sha256": "26a0ce57de12c3aa3ffa2ae361956850ea3039174c8091a2d87b64fc2e9349bd"
+          "bytes": 3958,
+          "sha256": "644dbbdbda8798a909e13b918fb4e113e35220988a1e031857a56e57e1d47bdb"
         }
       ]
     },
