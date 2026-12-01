@@ -227,7 +227,7 @@ if (window.PureGameHost) {
 }
 
 const padId = info => info.transport + ':' + info.id + ':' + info.controllerId;
-window.PureTVGamepad?.connect({
+window.PlayLinkGamepad?.connect({
   onInput(input) {
     if (padId(input) !== selectedPad) return;
     if (input.pressed) {

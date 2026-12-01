@@ -11,6 +11,5 @@
   "actionAEn": "Jump / Confirm",
   "actionB": "借取 / 修补",
   "actionBEn": "Borrow / Mend",
-  "phoneControllerButtons": 9,
-  "playUrl": "https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html"
+  "phoneControllerButtons": 9
 }
