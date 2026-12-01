@@ -1,0 +1,15 @@
+{
+  "id": "thread-and-thimble",
+  "name": "针脚小径",
+  "nameEn": "Thread & Thimble",
+  "category": "action",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "players": 1,
+  "actions": 2,
+  "actionA": "跳跃 / 确认",
+  "actionAEn": "Jump / Confirm",
+  "actionB": "借取 / 修补",
+  "actionBEn": "Borrow / Mend",
+  "phoneControllerButtons": 9
+}

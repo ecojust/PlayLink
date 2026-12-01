@@ -288,5 +288,11 @@
     "title": "Tachyon Sprint",
     "author": "Satyam Kumar (@_satyam_ai)",
     "source": "https://github.com/satyam-fp/race/tree/48623f4acf86ca3a7e1747c94b9cb25733b4ca13/v2"
+  },
+  "thread-and-thimble": {
+    "title": "针脚小径",
+    "titleEn": "Thread & Thimble",
+    "author": "PlayLink",
+    "source": "https://github.com/ecojust/PlayLink/tree/master/game-library/web/thread-and-thimble"
   }
 }
