@@ -119,6 +119,20 @@
     'QUALIFYING SKIPPED · YOUR RIVALS FIND YOUR PACE DURING THE FIRST LAP':
       '已跳过排位赛 · 对手会在第一圈适应你的速度',
   }));
+  const penaltyReasons = {
+    'CORNER CUT': '抄近路', 'TRACK LIMITS': '驶出赛道',
+    'PUT BACK ON THE ROAD': '重置到赛道', cut: '抄近路', wide: '驶出赛道',
+  };
+  function cornerName(corner) {
+    const turn = /^turn (\d+)$/i.exec(corner);
+    if (turn) return `第 ${turn[1]} 弯`;
+    return {esses: 'S 弯', sweep: '高速弯', hairpin: '发夹弯', chicane: '减速弯'}[
+      corner.toLowerCase().replace(/^the /, '')
+    ] ?? corner;
+  }
+  function penaltyLabel(reason, corner) {
+    return corner ? `${cornerName(corner)} · ${penaltyReasons[reason]}` : penaltyReasons[reason];
+  }
   const racePatterns = [
     [/^Power -(\d+) %$/, '动力下降 $1%'],
     [/^(\d+) files$/, '$1 个文件'],
@@ -129,7 +143,16 @@
     [/^SECTOR (\d+)\s+(.+?)\s+BEST$/, '第 $1 赛段 · $2 · 最佳'],
     [/^SECTOR (\d+)\s+(.+)$/, '第 $1 赛段 · $2'],
     [/^LAP (.+?)\s+BEST LAP$/, '单圈 $1 · 最快圈'],
-    [/^LAP (.+?)\s+NOT COUNTED: (.+)$/, '单圈 $1 · 成绩无效：$2'],
+    [/^LAP (.+?)\s+NOT COUNTED: (TRACK LIMITS|PUT BACK ON THE ROAD)$/,
+      (_, lap, reason) => `单圈 ${lap} · 成绩无效：${penaltyReasons[reason]}`],
+    [/^(CORNER CUT|TRACK LIMITS)(?: AT (.+?))?: (?:gained ([\d.]+) s|no time gained), \+([\d.]+) s PENALTY$/,
+      (_, reason, corner, gain, penalty) => {
+        const advantage = gain ? `节省了 ${gain} 秒` : '未节省时间';
+        return `${penaltyLabel(reason, corner)} · ${advantage} · 加罚 ${penalty} 秒`;
+      }],
+    [/^(CORNER CUT|TRACK LIMITS)(?: AT (.+?))?: LAP WILL NOT COUNT$/,
+      (_, reason, corner) => `${penaltyLabel(reason, corner)} · 本圈成绩无效`],
+    [/^(cut|wide)(?: (.+))?$/, (_, reason, corner) => penaltyLabel(reason, corner)],
     [/^LAP (.+)$/, '单圈 $1'],
   ];
   function translateRaceText(element) {
@@ -157,7 +180,7 @@
     }
   });
   const hudLabels = document.querySelectorAll(
-    '#wait-stage, #wait-detail, #wait-calm, #notice, #target, #ghost, #worn, #trial-box .tag'
+    '#wait-stage, #wait-detail, #wait-calm, #notice, #target, #ghost, #worn, #pen-why, #trial-box .tag'
   );
   for (const element of hudLabels) {
     translateRaceText(element);
