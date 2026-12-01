@@ -83,7 +83,7 @@ python3 tools/pc-games/host.py --game lumenrift --apk .local-games/lumenrift.zip
 
 | 游戏 | Android TV | macOS | Windows x64 |
 | --- | --- | --- | --- |
-| [运输船 CF](cf-transport-ship/) | [APK 0.1.3](cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe) |
+| [运输船 CF](cf-transport-ship/) | [APK 0.1.4](cf-transport-ship/cf-transport-ship-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe) |
 | [QQ 飞车](qq-speed/) | [APK 0.1.3](qq-speed/qq-speed-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-windows-x64-setup.exe) |
 
 Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包同时包含 Apple Silicon 与 Intel。两平台均需要 **WebGL2**，旧电视的系统 WebView／GPU 可能无法运行。Mac 包采用 ad-hoc 签名，尚未 Apple 公证。
