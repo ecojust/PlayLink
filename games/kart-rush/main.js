@@ -8361,7 +8361,7 @@ function stepPhysics(dt) {
       k.ctl.steer = clamp((input.right ? 1 : 0) - (input.left ? 1 : 0) + input.axis, -1, 1);
       k.ctl.brake = input.brake;
       // Vertical view: no gas button, always on; it lifts only for a really tight corner coming up too fast (build 64.27)
-      k.ctl.gas = input.gas; // pureTV always requires explicit throttle in every view.
+      k.ctl.gas = input.gas; // PlayLink always requires explicit throttle in every view.
       if (input.item && canDrive && !k.finished) useItem(k);
       else if (input.itemAlt && canDrive && !k.finished) useItem(k, true);
     }
@@ -9409,7 +9409,7 @@ function loop(now) {
 }
 
 // Leaving the app (call, app switch, lock) pauses the race instead of dropping you back into it
-// pureTV owns focus/background cancellation and manual resume.
+// PlayLink owns focus/background cancellation and manual resume.
 
 /**
  * iOS compiles a GPU program the first time each material is drawn (and again for its shadow pass),

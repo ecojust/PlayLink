@@ -34,7 +34,7 @@
 
   // The original standard-pad bindings include analog steering and triggers.
   // Nine-key controllers feed the same action keys as the local keyboard.
-  const sdk = window.PureTVGamepad;
+  const sdk = window.PlayLinkGamepad;
   const actions = {UP: 'throttle', DOWN: 'brake', LEFT: 'left', RIGHT: 'right',
     A: 'handbrake', B: 'brake', X: 'back', Y: 'view'};
   const navigation = {UP: 'ArrowUp', DOWN: 'ArrowDown', LEFT: 'ArrowLeft', RIGHT: 'ArrowRight',

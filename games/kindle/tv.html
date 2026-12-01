@@ -10,7 +10,7 @@
   noise, the trees are code, the music is oscillators.
 -->
 <html lang="en">
-<head><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+<head><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
@@ -626,10 +626,10 @@ body {
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "KINDLE — a small world, and the dark": "KINDLE：小小世界里的长夜",
     "KINDLE": "KINDLE",

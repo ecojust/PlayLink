@@ -1,4 +1,4 @@
-// Saltline polls the standard Gamepad API. Present the pureTV controller at that boundary.
+// Saltline polls the standard Gamepad API. Present the PlayLink controller at that boundary.
 (() => {
   'use strict';
   let lastSource = null;

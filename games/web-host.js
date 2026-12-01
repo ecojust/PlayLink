@@ -1,7 +1,7 @@
-// Shared configuration for the static pages, both standalone and inside pureTV Manager.
+// Shared configuration for the static pages, both standalone and inside PlayLink Manager.
 (() => {
   'use strict';
-  document.documentElement.dataset.puretvGame = location.pathname.split('/').slice(-2)[0];
+  document.documentElement.dataset.playlinkGame = location.pathname.split('/').slice(-2)[0];
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = '../web-host.css';
@@ -13,7 +13,7 @@
   if (!embedded) {
     document.addEventListener('DOMContentLoaded', () => {
       const notice = document.createElement('div');
-      notice.id = 'puretv-web-notice';
+      notice.id = 'playlink-web-notice';
       notice.setAttribute('role', 'status');
       notice.lang = language;
       notice.textContent = language === 'en' ? 'Play with your keyboard.' : '可使用键盘游玩。';
@@ -21,16 +21,16 @@
       setTimeout(() => notice.remove(), 3500);
     }, {once: true});
   }
-  pureTVPCConfig.info = {
+  playLinkPCConfig.info = {
     platform: 'pc', language, qr: '', url: '', addresses: [],
     wifiController: { state: 'unavailable', inputEnabled: true }
   };
 
   // These games reuse the pairing cards for the score and lives once a player joins.
-  const game = document.documentElement.dataset.puretvGame;
+  const game = document.documentElement.dataset.playlinkGame;
   if (['tank', 'super-mario', 'jackal', 'tetris', 'jewel'].includes(game)) {
     document.documentElement.setAttribute('data-player-scorecards', '');
-    pureTVPCConfig.onPublish = state => {
+    playLinkPCConfig.onPublish = state => {
       const players = Array.isArray(state?.players) ? state.players : [];
       for (const id of [1, 2]) {
         const joined = players.some(player => player?.id === id && player.joined);
@@ -43,7 +43,7 @@
       // The guide is attached to the body during each game's asynchronous startup.
       const observer = new MutationObserver(labelGuide);
       function labelGuide() {
-        const panel = document.getElementById('puretv-controller-panel');
+        const panel = document.getElementById('playlink-controller-panel');
         if (panel) {
           panel.setAttribute('aria-label', language === 'en' ? 'Game controls' : '游戏操作说明');
           observer.disconnect();
@@ -60,7 +60,7 @@
   }
 
   let parentOrigin;
-  pureTVPCConfig.subscribe = receive => {
+  playLinkPCConfig.subscribe = receive => {
     if (!embedded) return () => {};
     function onMessage(event) {
       if (event.source !== parent || !managerOrigin(event.origin)) return;
@@ -70,7 +70,7 @@
       if (!Number.isSafeInteger(revision) || players.length > 2 ||
           players.some(player => ![1, 2].includes(player?.id) || !player.buttons)) return;
       parentOrigin = event.origin;
-      pureTVPCConfig.info.wifiController.state = 'available';
+      playLinkPCConfig.info.wifiController.state = 'available';
       receive(message.state);
     }
     addEventListener('message', onMessage);
@@ -78,7 +78,7 @@
     parent.postMessage({ type: 'puretv:game-ready' }, '*');
     return () => removeEventListener('message', onMessage);
   };
-  pureTVPCConfig.exit = () => {
+  playLinkPCConfig.exit = () => {
     if (embedded) parent.postMessage({ type: 'puretv:game-exit' }, parentOrigin || '*');
     else location.assign(new URL('../../', location.href).href);
   };

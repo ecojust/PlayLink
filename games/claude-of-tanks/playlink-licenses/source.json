@@ -1,0 +1,6 @@
+{
+  "game": "claude-of-tanks",
+  "game_directory": "https://github.com/ecojust/PlayLink/tree/31f5ec4dab91dc50e99b43090fd23e10d1283a63/joystick-games/claude-of-tanks",
+  "source_apk": "https://github.com/ecojust/PlayLink/raw/31f5ec4dab91dc50e99b43090fd23e10d1283a63/joystick-games/claude-of-tanks/claude-of-tanks-0.1.0.apk",
+  "apk_sha256": "989695d339996985a629adb42b0bccbbc166ffbf88a713053404d1df0c7118b5"
+}

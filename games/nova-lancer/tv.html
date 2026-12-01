@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script><meta charset="utf-8">
+<html lang="zh-CN"><head><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NOVA LANCER</title>
 <meta property="og:type" content="website">
@@ -43,7 +43,7 @@
   #hud { opacity: 0; transition: opacity .5s; }
   #hud.on { opacity: 1; }
   .hud-tl { position: absolute; left: var(--gutter); top: calc(14px + env(safe-area-inset-top, 0px)); display: grid; gap: 8px; }
-  #puretv-controller-panel[data-playing="true"] { top: calc(120px + env(safe-area-inset-top, 0px)) !important; }
+  #playlink-controller-panel[data-playing="true"] { top: calc(120px + env(safe-area-inset-top, 0px)) !important; }
   .hud-tr { position: absolute; right: var(--gutter); top: calc(12px + env(safe-area-inset-top, 0px)); text-align: right; }
   .hud-br { position: absolute; right: var(--gutter); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: end; gap: 6px; }
   .g-row { display: flex; align-items: center; gap: 10px; }
@@ -489,10 +489,10 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "NOVA LANCER": "NOVA LANCER",
     "SHIELD": "护盾",
@@ -734,7 +734,7 @@ globalThis.PureTVChinese.install({
         </dl>
         <p class="p-note">リングを通過するとシールド回復。ゴールドリングを3つ集めるとシールド最大値アップ。敵を撃墜して HITS を稼ごう。</p>
       </div>
-      <p style="font:13px/1.4 system-ui">pureTV · 方向：移动　A：射击／确认　B：炸弹／返回　X：加速　Y：减速　START：暂停<br>按住 X 后两次点按左／右：翻滚</p>
+      <p style="font:13px/1.4 system-ui">PlayLink · 方向：移动　A：射击／确认　B：炸弹／返回　X：加速　Y：减速　START：暂停<br>按住 X 后两次点按左／右：翻滚</p>
       <div class="p-actions"><button class="mi sel" data-act="back"><span>戻る</span><span class="en">BACK</span></button></div>
     </div>
   </section>

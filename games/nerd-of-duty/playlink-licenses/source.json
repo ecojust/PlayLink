@@ -1,0 +1,11 @@
+{
+  "game": "nerd-of-duty",
+  "game_directory": "https://github.com/ecojust/PlayLink/tree/ea839bffdae258555e6c8da4b2ba8a5f0baecb7c/joystick-games/nerd-of-duty",
+  "source_apk": "https://github.com/ecojust/PlayLink/raw/ea839bffdae258555e6c8da4b2ba8a5f0baecb7c/joystick-games/nerd-of-duty/nerd-of-duty-0.1.1.apk",
+  "apk_sha256": "8b5b536207896ebf9ff479234cd62c023cd2287b55eb151a0dd429ad2f354567",
+  "web_bundle": {
+    "path": "joystick-games/nerd-of-duty/dist/nerd-of-duty.js",
+    "sha256": "a02128a01eaf06c040b8cf94c2a37c7a3159520da80cf0d99c71774ace79e038",
+    "published_sha256": "224c328e727cf57691bb9c9743f05ba0c5677b5570f5c4561a057c508866119c"
+  }
+}

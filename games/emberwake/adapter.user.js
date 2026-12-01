@@ -1,6 +1,6 @@
 // ==UserScript==
-// @name         Emberwake · pureTV controller
-// @namespace    https://github.com/ecojust/pureTV
+// @name         Emberwake · PlayLink controller
+// @namespace    https://github.com/ecojust/PlayLink
 // @version      1.2.0
 // @description  Controller support and manual checkpoints for the original Emberwake.
 // @match        https://dylanslife.com/games/emberwake/*
@@ -418,7 +418,7 @@
   const physicalKeys = new Set();
 
   function sample() {
-    const room = window.PureTVGameRoom?.poll();
+    const room = window.PlayLinkGameRoom?.poll();
     const down = new Set(Object.keys(room?.buttons || {}).filter(name => room.buttons[name]));
     if (room?.connected || room?.cancelled) {
       return { down, source: room.source || (room.connected ? 'room' : ''), cancelled: room.cancelled };
@@ -585,7 +585,7 @@
 
   function frame(now) {
     requestAnimationFrame(frame);
-    const room = window.PureTVGameRoom;
+    const room = window.PlayLinkGameRoom;
     const ui = document.getElementById('ui');
     const screen = ui?.dataset.screen;
     room?.setPlaying?.(screen === 'none');

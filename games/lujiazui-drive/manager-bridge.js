@@ -2,7 +2,7 @@
 // web-host.js authenticates controller snapshots and provides the bridge handshake.
 (() => {
   'use strict';
-  const { info } = pureTVPCConfig;
+  const { info } = playLinkPCConfig;
   const keys = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'START', 'A', 'B', 'X', 'Y'];
   const seats = new Map();
   let managerActive;
@@ -102,18 +102,18 @@
     publish(text) {
       if (typeof text !== 'string' || text.length > 65536) return;
       try { published = JSON.parse(text); } catch { return; }
-      pureTVPCConfig.onPublish?.(published);
+      playLinkPCConfig.onPublish?.(published);
     },
-    exit: () => pureTVPCConfig.exit()
+    exit: () => playLinkPCConfig.exit()
   });
-  window.PureTVPC = Object.freeze({
+  window.PlayLinkPC = Object.freeze({
     get active() { return active; },
     published: () => published && JSON.parse(JSON.stringify(published))
   });
 
   info.wifiController.inputActive = active;
   info.wifiController.connected = false;
-  unsubscribe = pureTVPCConfig.subscribe(receive);
+  unsubscribe = playLinkPCConfig.subscribe(receive);
   addEventListener('blur', () => {
     focused = false;
     updateActivity();
@@ -132,6 +132,6 @@
     onPage = true;
     focused = document.hasFocus();
     updateActivity();
-    unsubscribe ??= pureTVPCConfig.subscribe(receive);
+    unsubscribe ??= playLinkPCConfig.subscribe(receive);
   });
 })();

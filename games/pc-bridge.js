@@ -1,7 +1,7 @@
 // Keep the native synchronous API while receiving independent controller sessions from the PC.
 (() => {
   'use strict';
-  const { info, alias, gameKit } = pureTVPCConfig;
+  const { info, alias, gameKit } = playLinkPCConfig;
   if (info.gameIcon) document.addEventListener('DOMContentLoaded', () => {
     const link = document.createElement('link');
     link.rel = 'icon';
@@ -90,20 +90,20 @@
     publish(text) {
       if (typeof text !== 'string' || text.length > 65536) return;
       try { published = JSON.parse(text); } catch { return; }
-      pureTVPCConfig.onPublish?.(published);
+      playLinkPCConfig.onPublish?.(published);
     },
-    exit() { if (pureTVPCConfig.exit) pureTVPCConfig.exit(); else window.close(); },
+    exit() { if (playLinkPCConfig.exit) playLinkPCConfig.exit(); else window.close(); },
   });
   window.PureGameHost = host;
   if (alias) window[alias] = host;
-  window.PureTVPC = Object.freeze({
+  window.PlayLinkPC = Object.freeze({
     published: () => published && JSON.parse(JSON.stringify(published))
   });
 
   function openStream() {
     if (stream) return;
-    if (pureTVPCConfig.subscribe) {
-      stream = { close: pureTVPCConfig.subscribe(receive) };
+    if (playLinkPCConfig.subscribe) {
+      stream = { close: playLinkPCConfig.subscribe(receive) };
       return;
     }
     stream = new EventSource('/__puretv/events');

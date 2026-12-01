@@ -23,7 +23,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-// Game-side input for pureTV web games. Load as a classic script before the game.
+// Game-side input for PlayLink web games. Load as a classic script before the game.
 (() => {
   'use strict';
   const indexes = {UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15, START: 9, A: 0, B: 1, X: 2, Y: 3};
@@ -434,5 +434,6 @@ SOFTWARE.
     }};
   }
 
-  window.PureTVGamepad = Object.freeze({keys, connect, getGamepads, createSystemReader, subscribeHost, readSave, writeSave});
+  window.PlayLinkGamepad = Object.freeze({keys, connect, getGamepads, createSystemReader, subscribeHost, readSave, writeSave});
+  window.PureTVGamepad = window.PlayLinkGamepad; // Games built with earlier SDK releases.
 })();

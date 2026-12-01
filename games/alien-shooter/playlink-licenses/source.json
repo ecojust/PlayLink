@@ -1,0 +1,14 @@
+{
+  "game": "alien-shooter",
+  "game_directory": "https://github.com/ecojust/PlayLink/tree/84cea60ef08f13426b5680bf91994d9c1bd0fd1c/joystick-games/alien-shooter",
+  "source_apk": "https://github.com/ecojust/PlayLink/raw/84cea60ef08f13426b5680bf91994d9c1bd0fd1c/joystick-games/alien-shooter/alien-shooter-0.1.7.apk",
+  "apk_sha256": "48c40117289e96035d07b894fcc0404b4e54df1eb3630ff67c6ece828e073e58",
+  "author": "ecojust / 桔子桑",
+  "license": "MIT",
+  "romIncluded": false,
+  "web_bundle": {
+    "path": "joystick-games/alien-shooter/src/main/assets/runtime.js",
+    "sha256": "63b96efe22dfb37dae6eb9c02d8a7207cd585e4bd24e7b999ea8309b7e974cfc",
+    "published_sha256": "10020fc655d675506a809c2dd278f7b0ed015743ce4af13e6ea619d552ced3a0"
+  }
+}

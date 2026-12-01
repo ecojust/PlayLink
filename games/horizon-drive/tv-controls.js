@@ -27,12 +27,12 @@ const padStatus = document.createElement('span');
 padStatus.className = 'horizon-pad-status';
 padStatus.hidden = true;
 padStatus.textContent = english ? '1P · Gamepad' : '1P · 标准手柄';
-document.querySelector('#puretv-controller-panel').append(padStatus);
+document.querySelector('#playlink-controller-panel').append(padStatus);
 
 const style = document.createElement('style');
 style.textContent = `
-  #puretv-controller-panel {max-height:78vh}
-  #puretv-controller-panel:has(.horizon-pad-status:not([hidden])) .ptv-status {display:none}
+  #playlink-controller-panel {max-height:78vh}
+  #playlink-controller-panel:has(.horizon-pad-status:not([hidden])) .ptv-status {display:none}
   .horizon-pad-status {background:#0c192bee;color:white;padding:3px 6px;border-radius:4px}
   .hd .hd-sound-hint.is-visible {pointer-events:auto;cursor:pointer}
   .hd [data-pad-focus] {outline:3px solid #ffb866;outline-offset:2px}
@@ -52,12 +52,12 @@ function releaseDrive() {
 }
 
 function isActive() {
-  return !document.hidden && (window.PureTVPC?.active ?? focused);
+  return !document.hidden && (window.PlayLinkPC?.active ?? focused);
 }
 
 function suspend(reason) {
   releaseDrive();
-  if (reason === 'network' || reason === 'suspend' || !window.PureTVPC) {
+  if (reason === 'network' || reason === 'suspend' || !window.PlayLinkPC) {
     resumeOnActive = false;
     pause();
   } else if (!isActive() && app) {
@@ -247,9 +247,9 @@ function install(engine) {
     ? '↑ Gas · ↓ Brake / reverse · ← → Steer · A Handbrake / confirm · B Reset / back · X Autopilot · Y Camera · START Pause / resume'
     : '↑ 油门 · ↓ 刹车 / 倒车 · ← → 转向 · A 手刹 / 确认 · B 复位 / 返回 · X 自动驾驶 · Y 视角 · START 暂停 / 继续';
   app.hud.pauseMenu.el.querySelector('.hd-pause__panel').append(guide);
-  if (window.PureGameHost && !window.PureTVPC) pause(); // Offer phone pairing before the first drive on TV.
+  if (window.PureGameHost && !window.PlayLinkPC) pause(); // Offer phone pairing before the first drive on TV.
   if (isActive() && !app.ctx.state.paused) enableSound();
-  else if (!isActive() && window.PureTVPC) suspend('focus');
+  else if (!isActive() && window.PlayLinkPC) suspend('focus');
 }
 
 function tick() {

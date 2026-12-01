@@ -1,12 +1,12 @@
 # Night Racer · 霓虹街区
 
-Non-official pureTV adaptation of zhuqipaopao-maker/night-racer-public,
+Non-official PlayLink adaptation of zhuqipaopao-maker/night-racer-public,
 fixed commit 3a432cd3bf059dbaaa00d700f0f83e0e5313d40b.
 
 Original game code and assets retain the upstream MIT LICENSE and its attribution.
 The exact downloaded file list, Git blob IDs and SHA256 values are in
 docs/upstream-full-source-audit.json. Original package and dependency lock are
-preserved under src/. The pureTV changes add controller/menu input, cancellation,
+preserved under src/. The PlayLink changes add controller/menu input, cancellation,
 native persistence and offline packaging; the original driving/track rules remain.
 
 Three.js: MIT, https://github.com/mrdoob/three. The installed dependency's license

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+<head><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Penguintrack</title>
@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="vendor/fonts/baloo-2.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/game.css">
-<link rel="stylesheet" href="css/puretv.css">
+<link rel="stylesheet" href="css/playlink.css">
 <script>
 // Offline Simplified Chinese for ports whose upstream UI draws its own text.
 (() => {
@@ -120,13 +120,13 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
 // Player-facing labels for the offline game.
 (() => {
-  const zh = value => globalThis.PureTVChinese.translate(value);
-  globalThis.PureTVChinese.install({
+  const zh = value => globalThis.PlayLinkChinese.translate(value);
+  globalThis.PlayLinkChinese.install({
     strings: {
       "'respawn' takes no arguments": "\"春光\"不用争辩",
       "(evolution strategies): nudge one central driver in the direction that the better-scoring random variations pointed.": "(演化策略):向一个中心驱动器倾斜,以更好的评分随机变化所指明的方向.",
@@ -1555,7 +1555,7 @@
       "dirt": "泥地",
       "display": "显示",
       "distance at that time": "时的距离",
-      "div#puretv-key-hint": "div# puretv 键形",
+      "div#playlink-key-hint": "div# playlink 键形",
       "drift": "漂移",
       "drive": "驾驶",
       "driver": "车手",
