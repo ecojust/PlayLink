@@ -15,16 +15,16 @@
       "sha256": "09531fe72e6e531887f924a337e1a9ffb2cc5b4716c6b78251c339e261576a3d"
     },
     "tv.html": {
-      "bytes": 31299,
-      "sha256": "244a7af53a7f3786c3668fb578f19e14170652a9390fe8de957d3e731d0d2d88"
+      "bytes": 33129,
+      "sha256": "e2100d065e80d4465eac24285a510228e4d9f5466e8dde038527f61bc37a8196"
     },
     "karts.js": {
       "bytes": 28240,
       "sha256": "d701b824f43926ee328c463568087714da8720d8ad57b5d905167bc15383d838"
     },
     "main.js": {
-      "bytes": 566483,
-      "sha256": "0f06b66f3401f56b66f9c7761af27a460c4d9fea76c5f82e79c5082501a976f2"
+      "bytes": 566456,
+      "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
     },
     "sound.js": {
       "bytes": 40979,
@@ -39,8 +39,8 @@
       "sha256": "ed3d741303663c9f1ee8ba98a7fb6574afc802bc252be3f7d28ea8e8b1f2764b"
     },
     "tv.css": {
-      "bytes": 1997,
-      "sha256": "01b0935602b3e48de2fd611aec66da49dc98cd8628abab0df0c2aa03e8546551"
+      "bytes": 2005,
+      "sha256": "06a8738f0b7ea5e2c9018329932c2d9b718ac0023658f6f435f6a8efb85a076a"
     },
     "tv.js": {
       "bytes": 6919,
@@ -67,20 +67,24 @@
       "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
     },
     "shared/web/input.js": {
-      "bytes": 13578,
-      "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+      "bytes": 13642,
+      "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286"
     },
     "shared/web/controller-clients.js": {
-      "bytes": 7746,
-      "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+      "bytes": 7831,
+      "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef"
     },
     "THIRD-PARTY-NOTICES.txt": {
-      "bytes": 1675,
-      "sha256": "3fb3b1c23a17c3cc3f56653e09a9ddac845326cc26ca8b611e113ba0499bd117"
+      "bytes": 1679,
+      "sha256": "ee8bc3cb3e41411bdf9f1968a7c93d3f88db497d34952c926cb880fcee6daf9e"
     },
     "UPSTREAM-LICENSE.txt": {
       "bytes": 504,
       "sha256": "b09f8d6867c7526d119423c20b7e092f9d0f680dadf8e0ecd54edd5debf490bf"
+    },
+    "playlink-gamepad.js": {
+      "bytes": 17102,
+      "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d"
     }
   }
 }

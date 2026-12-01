@@ -83,7 +83,7 @@ python3 tools/pc-games/host.py --game lumenrift --apk .local-games/lumenrift.zip
 
 | 游戏 | Android TV | macOS | Windows x64 |
 | --- | --- | --- | --- |
-| [运输船 CF](cf-transport-ship/) | [APK 0.1.3](cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe) |
+| [运输船 CF](cf-transport-ship/) | [APK 0.1.4](cf-transport-ship/cf-transport-ship-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe) |
 | [QQ 飞车](qq-speed/) | [APK 0.1.3](qq-speed/qq-speed-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-windows-x64-setup.exe) |
 
 Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包同时包含 Apple Silicon 与 Intel。两平台均需要 **WebGL2**，旧电视的系统 WebView／GPU 可能无法运行。Mac 包采用 ad-hoc 签名，尚未 Apple 公证。
@@ -112,7 +112,7 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 | [Last Track](last-track/) | [APK 0.1.3](last-track/last-track-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-windows-x64-setup.exe) |
 | [Dirt Crown](dirt-crown/) | [APK 0.1.3](dirt-crown/dirt-crown-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-windows-x64-setup.exe) |
 | [Turbo Kart Rush](turbo-kart-rush/) | [APK 0.1.4](turbo-kart-rush/turbo-kart-rush-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-windows-x64-setup.exe) |
-| [Kart Rush](kart-rush/) | [APK 0.1.3](kart-rush/kart-rush-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe) |
+| [Kart Rush](kart-rush/) | [APK 0.1.4](kart-rush/kart-rush-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe) |
 | [Kart Royale](kart-royale/) | [APK 0.1.8](kart-royale/kart-royale-0.1.8.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-royale-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-royale-windows-x64-setup.exe) |
 
 首发验收覆盖九款游戏当时的 Android TV、macOS 与 Windows 客户端。原批次共 45 个安装文件，均已从公开地址完整下载并核对 SHA-256。[首批 45 个文件的下载校验](../docs/racing-nine/download-verification-20261120.json) · [0.1.2 三个签名测试包](../docs/racing-nine/test-download-updates-20261120.json) · [首批测试包校验](../docs/racing-nine/test-downloads-20261120.json)

@@ -1,6 +1,10 @@
 # 运输船 CF · PlayLink 手柄适配
 
-[Android TV 0.1.3 · APK](cf-transport-ship-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe)
+[Android TV 0.1.4 · APK](cf-transport-ship-0.1.4.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe)
+
+Android TV 0.1.4 在英文系统下也使用简体中文，覆盖系统提示、手机手柄、阵营选择、对战界面及货舱标识。 [构建与验证记录](https://github.com/ecojust/PlayLink/actions/runs/46689411630)
+
+历史安装包 · [Android TV 0.1.3](cf-transport-ship-0.1.3.apk?raw=1)
 
 历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](cf-transport-ship-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/cf-transport-ship-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/cf-transport-ship-windows-x64-setup.exe)
 

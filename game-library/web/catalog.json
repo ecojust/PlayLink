@@ -4714,9 +4714,9 @@
       "category": "racing",
       "kind": "online",
       "apk": {
-        "fileName": "kart-rush-0.1.3.apk",
-        "bytes": 1022309,
-        "sha256": "c1e650b3108db209ca7d2a8ac52e9b6d8625b86f2bdd08134151abe4d28c7d94"
+        "fileName": "kart-rush-0.1.4.apk",
+        "bytes": 1026477,
+        "sha256": "85259cf3e559a5309789a16f8b21c799e3c9f7d9d75079dfa8fb8ca3ceadccc0"
       },
       "files": [
         {
@@ -4736,8 +4736,8 @@
         },
         {
           "path": "web/kart-rush/asset-provenance.json",
-          "bytes": 2809,
-          "sha256": "91492936e26e26d45f49d45de3a4a0b00e7e3284366442ee2bdcecea90e588cf"
+          "bytes": 2950,
+          "sha256": "832a4ca214518d5437082a11504eab1cae6b1441b64749dff1ff66cf31b75692"
         },
         {
           "path": "web/kart-rush/controller.css",
@@ -4761,8 +4761,8 @@
         },
         {
           "path": "web/kart-rush/game-config.json",
-          "bytes": 741,
-          "sha256": "02acc46bbf84bbde17467c0837c39bf61291629c1723d96bf07d92220e4238d8"
+          "bytes": 766,
+          "sha256": "aff3bae963031a864fcf2cce66f58302809a8207d18360986d445706b12c4b11"
         },
         {
           "path": "web/kart-rush/icons/apple-touch-icon.png",
@@ -4786,8 +4786,8 @@
         },
         {
           "path": "web/kart-rush/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
-          "bytes": 1675,
-          "sha256": "3fb3b1c23a17c3cc3f56653e09a9ddac845326cc26ca8b611e113ba0499bd117"
+          "bytes": 1679,
+          "sha256": "ee8bc3cb3e41411bdf9f1968a7c93d3f88db497d34952c926cb880fcee6daf9e"
         },
         {
           "path": "web/kart-rush/playlink-licenses/apk-assets_UPSTREAM-LICENSE.txt",
@@ -4796,8 +4796,8 @@
         },
         {
           "path": "web/kart-rush/playlink-licenses/apk-assets_asset-provenance.json",
-          "bytes": 2809,
-          "sha256": "91492936e26e26d45f49d45de3a4a0b00e7e3284366442ee2bdcecea90e588cf"
+          "bytes": 2950,
+          "sha256": "832a4ca214518d5437082a11504eab1cae6b1441b64749dff1ff66cf31b75692"
         },
         {
           "path": "web/kart-rush/playlink-licenses/apk-assets_vendor_CANNON-LICENSE.txt",
@@ -4821,8 +4821,8 @@
         },
         {
           "path": "web/kart-rush/playlink-licenses/game-NOTICE.md",
-          "bytes": 1675,
-          "sha256": "3fb3b1c23a17c3cc3f56653e09a9ddac845326cc26ca8b611e113ba0499bd117"
+          "bytes": 1679,
+          "sha256": "ee8bc3cb3e41411bdf9f1968a7c93d3f88db497d34952c926cb880fcee6daf9e"
         },
         {
           "path": "web/kart-rush/playlink-licenses/game-upstream.json",
@@ -4831,8 +4831,8 @@
         },
         {
           "path": "web/kart-rush/playlink-licenses/source.json",
-          "bytes": 385,
-          "sha256": "82726d13a1d55a998ea967a860219f19f9767324d28ffb24b982c2fd930572c5"
+          "bytes": 405,
+          "sha256": "182f30fcd4e461386c33f0e849a6997b7d9ffefb56066689f2736435fc0dc262"
         },
         {
           "path": "web/kart-rush/playlink-licenses/zxing-LICENSE.txt",
@@ -9234,9 +9234,9 @@
       "category": "action",
       "kind": "online",
       "apk": {
-        "fileName": "cf-transport-ship-0.1.3.apk",
-        "bytes": 668745,
-        "sha256": "4ba2be529c899b6aed4e1303ce7d1fd48007c48075db540b8de5d09986ce7b65"
+        "fileName": "cf-transport-ship-0.1.4.apk",
+        "bytes": 677009,
+        "sha256": "175de066d60dd6a65946003555121381259f06a4c296312b143cf3faa576c448"
       },
       "files": [
         {
@@ -9267,12 +9267,12 @@
         {
           "path": "web/cf-transport-ship/game-config.json",
           "bytes": 351,
-          "sha256": "04b46e22cf4a0682f98d3e4e4730656df452de74e9a6dbe1538c176c617e6d3d"
+          "sha256": "4d956ffdc7901d16b6855d00ff5b00477f67aeee8784ed0c83ee5797f6bf682e"
         },
         {
           "path": "web/cf-transport-ship/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
-          "bytes": 2257,
-          "sha256": "190efd7cdb014660722b4d6e0a1688d317373598e9ba8adb610dd129feb717b6"
+          "bytes": 2261,
+          "sha256": "80862b691cae4e50ec7a85dc453fa4957fc3667a69b4de9b5196cc5d9218412a"
         },
         {
           "path": "web/cf-transport-ship/playlink-licenses/apk-res_raw_license.txt",
@@ -9286,13 +9286,13 @@
         },
         {
           "path": "web/cf-transport-ship/playlink-licenses/game-NOTICE.md",
-          "bytes": 1157,
-          "sha256": "d1b7faefe590133d87f265215655dd9a9f781e4c79c4c937613cf0069ec1e735"
+          "bytes": 1161,
+          "sha256": "bc30a1020b55e77b12f11d3d769d66ec8e7ca63fc0ce227a90e3106c324072c1"
         },
         {
           "path": "web/cf-transport-ship/playlink-licenses/source.json",
-          "bytes": 417,
-          "sha256": "d066ecc3d7d3bd7973698f388acdc25664264e34371b8df753a2b67400426fe5"
+          "bytes": 437,
+          "sha256": "3e46b56fc0beace199d22cc3c5901ce990aae1e6d8a06ea5331e57683c139fbd"
         },
         {
           "path": "web/cf-transport-ship/playlink-licenses/zxing-LICENSE.txt",
