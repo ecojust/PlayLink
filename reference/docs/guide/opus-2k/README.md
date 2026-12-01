@@ -53,7 +53,7 @@
 
 ## 来源
 
-本作根据 Opus 2K 单人篮球试玩的题材，为 pureTV 独立制作。比赛规则、两队阵容、球馆布置、音效与中文界面由 pureTV 实现。场景使用本地 three.js，字体使用 Noto Sans SC 与 Barlow Condensed，各自的许可随游戏分发。[参考作品](https://genex.games/opus-2k) · [游戏代码许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/LICENSE.txt) · [three.js 许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/vendor/THREE_LICENSE)
+本作根据 Opus 2K 单人篮球试玩的题材，为 pureTV 独立制作。比赛规则、两队阵容、球馆布置、音效与中文界面由 pureTV 实现。场景使用本地 three.js，字体使用 Noto Sans SC 与 Barlow Condensed，各自的许可随游戏分发。[游戏代码许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/LICENSE.txt) · [three.js 许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/vendor/THREE_LICENSE)
 
 1.2 的十张面部参考图取自公有领域、CC BY 或 CC BY-SA 摄影作品。每位球员的曲面纹理和相应深度数据沿用来源图的许可。[逐人来源及许可](https://github.com/ecojust/pureTV/blob/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/opus-2k/faces/credits.js) · [面部资源生成记录](face-sources/)
 

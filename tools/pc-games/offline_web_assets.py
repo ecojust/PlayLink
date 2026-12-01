@@ -39,6 +39,7 @@ def adapt_android_entry(slug, target):
 def stage(apks, output):
     source = Path(__file__).resolve().parent
     catalog = json.loads((source / 'catalog.json').read_text(encoding='utf-8'))
+    projects = web_projects(catalog_ids=[game['id'] for game in catalog])
     revision = source_revision()
     output.mkdir(parents=True, exist_ok=True)
     stage_shared_assets(output)
@@ -70,7 +71,7 @@ def stage(apks, output):
             adapt_android_entry(slug, target)
             write_player_assets(archive, pinned, directory, target)
 
-    stage_web_projects(output, web_projects())
+    stage_web_projects(output, projects)
 
 
 if __name__ == '__main__':

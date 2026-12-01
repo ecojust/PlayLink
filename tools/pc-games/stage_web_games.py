@@ -120,7 +120,7 @@ def main():
     featured = [Path(item.get('page') or item['resource']).name for genre in genres for item in genre['games']]
     if [game['id'] for game in games] != featured or len(featured) != len(set(featured)):
         raise ValueError('Desktop and README game catalogs differ')
-    projects = web_projects()
+    projects = web_projects(catalog_ids=featured)
     if args.game and args.game not in featured and args.game not in {p['id'] for p in projects}:
         parser.error('Unknown game ID')
     revision = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()

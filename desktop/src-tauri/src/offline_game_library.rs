@@ -21,15 +21,6 @@ const RELEASE_SOURCE: &str = concat!(
     env!("PURETV_GAME_REVISION"),
     "/game-library/"
 );
-pub(crate) fn external_game_url(id: &str) -> Option<&'static str> {
-    match id {
-        "frontline-warfare-deathmatch" => {
-            Some("https://www.spawn.co/@robot/frontline-warfare-deathmatch")
-        }
-        _ => None,
-    }
-}
-
 const INDEX_LIMIT: u64 = 4 * 1024 * 1024;
 // Release receipts for directory listings and published projects awaiting a mirror sync.
 const ORIGINAL_INDEX: &[u8] = include_bytes!("../../../game-library/web/catalog.json");
@@ -62,8 +53,6 @@ pub(crate) struct Game {
     author: Option<String>,
     category: String,
     pub kind: String,
-    #[serde(rename = "externalPlayUrl", skip_serializing_if = "Option::is_none")]
-    external_play_url: Option<String>,
     #[serde(rename = "playUrl", skip_serializing)]
     play_url: Option<String>,
     #[serde(rename = "versionCode", skip_serializing_if = "Option::is_none")]
@@ -130,9 +119,6 @@ impl Game {
     }
 
     fn has_web_entry(&self) -> bool {
-        if self.external_play_url.is_some() {
-            return false;
-        }
         let entry = format!("web/{}/tv.html", self.id);
         self.files
             .iter()
@@ -201,21 +187,14 @@ impl Catalog {
             .any(|file| file.path == "web/puretv-gamepad.js" && file.bytes > 0);
         for mut game in release.games {
             let existing = self.games.iter_mut().find(|entry| entry.id == game.id);
-            let official = game.official_web_project() || game.external_play_url.is_some();
+            let official = game.official_web_project();
             let use_release = match &existing {
-                Some(entry) => {
-                    !mirror_has_sdk
-                        || (official && !entry.covers_release(&game))
-                        || (game.external_play_url.is_some()
-                            && game.external_play_url != entry.external_play_url)
-                }
+                Some(entry) => !mirror_has_sdk || (official && !entry.covers_release(&game)),
                 None => official,
             };
             if use_release {
                 game.release_base = Some(RELEASE_SOURCE);
-                if game.external_play_url.is_none() {
-                    game.release_shared = Some(release.shared.clone());
-                }
+                game.release_shared = Some(release.shared.clone());
                 if let Some(entry) = existing {
                     *entry = game;
                 } else {
@@ -305,12 +284,9 @@ impl Catalog {
         let retired: Vec<&str> =
             serde_json::from_str(include_str!("../../src/retired-web-games.json"))
                 .map_err(|_| INVALID)?;
-        catalog.games.retain(|game| {
-            !retired.contains(&game.id.as_str())
-                && game.external_play_url.as_ref().is_none_or(|url| {
-                    game.kind == "hosted" && external_game_url(&game.id) == Some(url.as_str())
-                })
-        });
+        catalog
+            .games
+            .retain(|game| !retired.contains(&game.id.as_str()));
         Ok(catalog)
     }
 }
@@ -826,7 +802,12 @@ mod tests {
         let category = games[0]["category"].clone();
         games[0].as_object_mut().unwrap().remove("author");
         games[0]["zh"] = "Old localized title".into();
-        for id in ["silent-meridian", "zof-duty", "new-game"] {
+        for id in [
+            "silent-meridian",
+            "zof-duty",
+            "frontline-warfare-deathmatch",
+            "new-game",
+        ] {
             games.push(serde_json::json!({
                 "id": id, "zh": id, "en": id, "category": category,
                 "kind": "hosted", "files": []
@@ -845,6 +826,7 @@ mod tests {
             assert_eq!(upgraded.author, original.author);
             assert!(index.game("silent-meridian").is_err());
             assert!(index.game("zof-duty").is_err());
+            assert!(index.game("frontline-warfare-deathmatch").is_err());
             assert!(index.game("tetris").is_ok());
             assert!(index.game("new-game").is_ok());
         }
@@ -895,50 +877,6 @@ mod tests {
                 .count(),
             1
         );
-    }
-
-    #[test]
-    fn external_game_uses_the_official_page_and_has_no_downloadable_package() {
-        let id = "frontline-warfare-deathmatch";
-        let url = external_game_url(id).unwrap();
-        let release = Catalog::parse(ORIGINAL_INDEX).unwrap();
-        let frontend = release.game(id).unwrap();
-        assert_eq!(frontend.kind, "hosted");
-        assert_eq!(frontend.external_play_url.as_deref(), Some(url));
-        assert!(!frontend.has_web_entry());
-
-        let directory = tempfile::tempdir().unwrap();
-        let old = from_listing(br#"<a href="tetris/">T</a>"#).unwrap();
-        refresh(directory.path(), Ok(old)).unwrap();
-        let restored =
-            with_download_status(directory.path(), saved(directory.path()).unwrap()).unwrap();
-        let game = restored.game(id).unwrap();
-        assert_eq!(game.external_play_url.as_deref(), Some(url));
-        assert_eq!(game.downloaded, None);
-        assert_eq!(
-            install(
-                directory.path(),
-                &restored,
-                id,
-                &AtomicBool::new(false),
-                |_| Ok(()),
-                |_| panic!("external game requested a download")
-            )
-            .unwrap_err(),
-            "暂无可下载的游戏包"
-        );
-
-        let mut mirror = serde_json::to_value(release).unwrap();
-        let external = mirror["games"]
-            .as_array_mut()
-            .unwrap()
-            .iter_mut()
-            .find(|game| game["id"] == id)
-            .unwrap();
-        external["externalPlayUrl"] = "https://example.org/fake-game".into();
-        let parsed = Catalog::parse(&serde_json::to_vec(&mirror).unwrap()).unwrap();
-        assert!(parsed.game(id).is_err());
-        assert!(parsed.game("tetris").is_ok());
     }
 
     #[test]

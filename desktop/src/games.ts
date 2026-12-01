@@ -2,7 +2,7 @@ import './game-player.css';
 import {Channel, invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
-import {desktop, externalGameResource, openResource} from './bridge';
+import {desktop} from './bridge';
 import {locale, message, t} from './i18n';
 import type {MarketProgress} from './types';
 import type {TestedGamepad} from './gamepad-test';
@@ -19,13 +19,13 @@ const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; previewPages?:boolean; externalPlayUrl?:string; releaseBase?:string; releaseShared?:Asset[]; controls?:{zh:string; en:string}};
+type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; previewPages?:boolean; releaseBase?:string; releaseShared?:Asset[]; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
 declare const __PURETV_BROWSER_GAMES__: Pick<Catalog, 'games' | 'groups'>;
 
 function hasWebPackage(game:Game):boolean {
-  return !game.externalPlayUrl && game.files.some(file => file.path === `web/${game.id}/tv.html` && file.bytes > 0);
+  return game.files.some(file => file.path === `web/${game.id}/tv.html` && file.bytes > 0);
 }
 
 function packageRevision(catalog:Catalog, game:Game):string {
@@ -57,12 +57,8 @@ async function browserCatalog():Promise<Catalog> {
       const published = __PURETV_BROWSER_GAMES__;
       for (const game of published.games) {
         if (retiredWebGames.includes(game.id)) continue;
-        const index = mirror.games.findIndex(item => item.id === game.id);
-        if (index >= 0 && (!game.externalPlayUrl ||
-            mirror.games[index].externalPlayUrl === game.externalPlayUrl)) continue;
-        const card = {...game, previewPages:true};
-        if (index < 0) mirror.games.push(card);
-        else mirror.games[index] = card;
+        if (mirror.games.some(item => item.id === game.id)) continue;
+        mirror.games.push({...game, previewPages:true});
         if (!mirror.groups.some(group => group.id === game.category)) {
           mirror.groups.push(published.groups.find(group => group.id === game.category)!);
         }
@@ -79,7 +75,7 @@ type LocalGame = {
 };
 type GameCard = {
   id:string; title:string; author?:string; cover:string | null; source:GameSource; playable:boolean; deployable:boolean;
-  details?:string; downloaded?:boolean; external?:boolean;
+  details?:string; downloaded?:boolean;
 };
 type GameSource = 'online' | 'local';
 type ControllerSession = {webSocketUrl?:string; session:string; port:number; addresses:string[]; discovery:boolean};
@@ -274,8 +270,7 @@ export class Games {
       const catalog = desktop ? await invoke<Catalog>('game_library_catalog') : await browserCatalog();
       if (!validCatalog(catalog)) throw new Error(t('游戏列表格式无效。'));
       if (!desktop) {
-        catalog.games = catalog.games.filter(game => !retiredWebGames.includes(game.id) && (game.externalPlayUrl == null ||
-          (game.kind === 'hosted' && !!externalGameResource(game.id, game.externalPlayUrl))));
+        catalog.games = catalog.games.filter(game => !retiredWebGames.includes(game.id));
         // Some mirrors still serve titles from before original credits were recorded.
         const credits = new Map<string, {title:string; titleEn?:string; author:string}>(Object.entries(gameCredits));
         for (const game of catalog.games) {
@@ -340,14 +335,13 @@ export class Games {
     const author = game.author?.trim();
     const byline = author ? `${t('原作者')} · ${escape(author)}` : t('未知作者');
     const deployLabel = t('部署到电视');
-    const showDeploy = desktop && !game.external;
-    return `<article class="web-game-card${showDeploy ? ' with-deploy' : ''}">
+    return `<article class="web-game-card${desktop ? ' with-deploy' : ''}">
       <button type="button" class="web-game-cover" data-play-${suffix}="${id}" aria-label="${title}"${game.playable ? '' : ' disabled'}${description ? ` aria-describedby="${description}"` : ''}>
         <span class="web-game-image"><span class="web-game-placeholder" aria-hidden="true">${this.icon('gamepad')}${image ? '' : t('缺少封面')}</span>${image}${badge}</span>
         <strong>${title}</strong></button>
       <small class="web-game-author">${byline}</small>
       ${game.details ? `<small class="web-game-unavailable" id="${detailsId}">${escape(game.details)}</small>` : ''}
-      ${showDeploy ? `<button type="button" class="web-game-deploy" data-deploy-${suffix}="${id}"
+      ${desktop ? `<button type="button" class="web-game-deploy" data-deploy-${suffix}="${id}"
         aria-label="${title} · ${deployLabel}"${game.deployable ? '' : ` disabled aria-describedby="${detailsId}"`}>
         ${this.icon('monitor')}<span>${deployLabel}</span></button>` : ''}
       </article>`;
@@ -361,13 +355,12 @@ export class Games {
     const {games, groups} = this.catalog;
     const options = groups.map(group => `<option value="${escape(group.id)}"${group.id === this.group ? ' selected' : ''}>${escape(locale() === 'en' ? group.en : t(group.zh))}</option>`).join('');
     const listed = games.filter(game => !this.group || game.category === this.group).map((game):GameCard => {
-      const imagePath = encodeURIComponent(game.id) + (game.kind === 'hosted' && !game.externalPlayUrl ? '/thumb.webp' : '/thumb.png');
-      const external = !!game.externalPlayUrl;
-      const playable = external || hasWebPackage(game);
+      const imagePath = encodeURIComponent(game.id) + (game.kind === 'hosted' ? '/thumb.webp' : '/thumb.png');
+      const playable = hasWebPackage(game);
       const coverBase = desktop && game.releaseBase ? game.releaseBase + 'web/' : game.previewPages ? pagesWeb : libraryWeb;
       return {id:game.id, title:gameName(game), author:game.author, cover:coverBase + imagePath, source:'online',
-        playable, external, deployable:!external, downloaded:desktop && !external && playable && game.downloaded,
-        details:external ? t('在浏览器中游玩') : playable ? '' : t('暂无可下载的游戏包')};
+        playable, deployable:true, downloaded:desktop && playable && game.downloaded,
+        details:playable ? '' : t('暂无可下载的游戏包')};
     }).sort((a, b) => Number(!!b.downloaded) - Number(!!a.downloaded));
     const tools = `<label>${t('游戏分类')} <select name="gameGroup"><option value="">${t('全部游戏')}</option>${options}</select></label>
       <span class="game-library-count">${t('游戏数量')} · ${listed.length}</span>${reload}`;
@@ -386,7 +379,7 @@ export class Games {
     }
     const catalog = this.catalog;
     const game = catalog?.games.find(entry => entry.id === id);
-    if (!catalog || !game || game.externalPlayUrl) return;
+    if (!catalog || !game) return;
     const revision = packageRevision(catalog, game);
     this.packaging.open(id, gameName(game), game.kind, opener, () => this.markDownloaded(game, revision));
   }
@@ -538,16 +531,7 @@ export class Games {
 
   open(id:string):void {
     const game = this.catalog?.games.find(entry => entry.id === id);
-    if (!game || this.active) return;
-    if (game.externalPlayUrl) {
-      const resource = externalGameResource(id, game.externalPlayUrl);
-      if (resource) void openResource(resource).catch(error => {
-        this.catalogError = error instanceof Error ? error.message : String(error);
-        this.changed();
-      });
-      return;
-    }
-    if (!hasWebPackage(game)) return;
+    if (!game || this.active || !hasWebPackage(game)) return;
     const loading = desktop && !game.downloaded ? t('正在准备本地游戏，首次使用需要下载…') : t('正在加载游戏…');
     const hint = game.controls ? game.controls[gameLanguage()] : desktop ? t('正在启动无线手柄服务…') : t('可使用键盘游玩。');
     const active = this.createPlayer(id, gameName(game), loading, hint, game.versionCode);

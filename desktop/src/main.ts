@@ -1077,7 +1077,6 @@ async function doAction(button: HTMLButtonElement): Promise<void> {
     case 'download-adb': await downloadTools(); break;
     case 'redownload-adb': await downloadTools(true); break;
     case 'claudeArtifact':
-    case 'opus2k':
     case 'soccar': await api.openResource(action); break;
     case 'platform-tools': await api.openResource('platformTools'); break;
     case 'platform-tools-license': await api.openResource('platformToolsLicense'); break;

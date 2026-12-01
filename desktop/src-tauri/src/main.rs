@@ -946,11 +946,10 @@ fn open_resource(resource: &str, app: tauri::AppHandle) -> Result<(), String> {
         "forum" => forum::SOURCE_URL,
         "forumCreate" => forum::NEW_POST_URL,
         "claudeArtifact" => "https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA",
-        "opus2k" => "https://genex.games/opus-2k",
         "soccar" => "https://soccar-one.vercel.app/",
         "platformTools" => "https://developer.android.com/tools/releases/platform-tools",
         "platformToolsLicense" => "https://developer.android.com/studio/terms",
-        id => offline_game_library::external_game_url(id).ok_or("不支持的资源")?,
+        _ => return Err("不支持的资源".into()),
     };
     app.opener()
         .open_url(url, None::<&str>)

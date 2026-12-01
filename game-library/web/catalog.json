@@ -7460,8 +7460,8 @@
       "files": [
         {
           "path": "web/tachyon-sprint/NOTICE.md",
-          "bytes": 1362,
-          "sha256": "b70dea0f30e56cf106aa1d9850d848cda292b9f65bb0a03d4ea0b0c92c37e63f"
+          "bytes": 1873,
+          "sha256": "f8c9070967bc7c5cb2db098e931ef7dc6fd3c8c5bdb1c7ad7fe03c9159653983"
         },
         {
           "path": "web/tachyon-sprint/android-entry.html",
@@ -12587,29 +12587,6 @@
           "path": "web/claude-of-tanks/zh.js",
           "bytes": 11200,
           "sha256": "9616df8b77939c6cf2ac4a5e2b0f5d086e8eb63cf39f5bb9380b9929227e8298"
-        }
-      ]
-    },
-    {
-      "id": "frontline-warfare-deathmatch",
-      "zh": "Frontline Warfare: Deathmatch",
-      "en": "Frontline Warfare: Deathmatch",
-      "author": "@robot",
-      "category": "action",
-      "upstream": "https://www.spawn.co/@robot/frontline-warfare-deathmatch",
-      "playUrl": "https://ecojust.github.io/pureTV/games/frontline-warfare-deathmatch/tv.html",
-      "externalPlayUrl": "https://www.spawn.co/@robot/frontline-warfare-deathmatch",
-      "kind": "hosted",
-      "files": [
-        {
-          "path": "web/frontline-warfare-deathmatch/game-config.json",
-          "bytes": 310,
-          "sha256": "55cd56a6714813312743ac9daf96e916abd75000a355d250ff37bf24e1a7838a"
-        },
-        {
-          "path": "web/frontline-warfare-deathmatch/thumb.png",
-          "bytes": 295527,
-          "sha256": "3dd8ff10054bf365d7859f2a5814284eb27a4d0247ff1192a97ef75809396e3e"
         }
       ]
     },

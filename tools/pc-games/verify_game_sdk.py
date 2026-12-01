@@ -30,8 +30,7 @@ def verify(root):
     if checked_bytes(receipt) != (root / 'puretv-joystick/puretv-gamepad.js').read_bytes():
         raise ValueError('The web library SDK differs from puretv-joystick/puretv-gamepad.js')
 
-    games = [game for game in catalog['games'] if not game.get('externalPlayUrl')]
-    for game in games:
+    for game in catalog['games']:
         assets = {item['path']: item for item in game['files']}
         for name in ('tv.html', 'android-entry.html'):
             path = f"web/{game['id']}/{name}"
@@ -42,7 +41,7 @@ def verify(root):
             src = '../puretv-gamepad.js'
             if parser.sources[:1] != [src] or parser.sources.count(src) != 1:
                 raise ValueError(f'{path} must load the shared SDK once before the game scripts')
-    print(f"Verified the shared gamepad SDK for {len(games)} local games.")
+    print(f"Verified the shared gamepad SDK for {len(catalog['games'])} games.")
 
 
 if __name__ == '__main__':

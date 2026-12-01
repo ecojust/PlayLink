@@ -65,18 +65,16 @@ class WebProjectTests(unittest.TestCase):
         for source in self.manifest.parent.iterdir():
             self.assertEqual((output / 'alpine' / source.name).read_bytes(), source.read_bytes())
 
-    def test_external_game_links_to_the_publisher_without_an_android_project(self):
-        url = 'https://publisher.example/play'
-        self.write_json(self.manifest, {**self.config, 'externalPlayUrl': url})
-        (self.manifest.parent / 'android-entry.html').unlink()
-        _, external = catalog.build(self.library)['games']
-        self.assertEqual(external['kind'], 'hosted')
-        self.assertEqual(external['externalPlayUrl'], url)
-        self.assertTrue(external['playUrl'].endswith('/alpine/tv.html'))
-        self.assertNotIn('apk', external)
-        files = {asset['path'] for asset in external['files']}
-        self.assertIn('web/alpine/thumb.png', files)
-        self.assertNotIn('web/alpine/tv.html', files)
+    def test_retired_games_cannot_be_republished_from_stale_inputs(self):
+        retired = 'frontline-warfare-deathmatch'
+        with self.assertRaisesRegex(ValueError, retired):
+            web_projects.web_projects(self.web, catalog_ids=[retired])
+
+        stale = self.web / retired
+        stale.mkdir()
+        self.write_json(stale / 'game-config.json', {**self.config, 'id': retired})
+        with self.assertRaisesRegex(ValueError, retired):
+            catalog.build(self.library)
 
     def test_every_card_requires_an_original_credit(self):
         self.write_json(catalog.TOOLS / 'game-credits.json', {'legacy': self.credits['legacy']})
