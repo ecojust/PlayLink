@@ -2545,8 +2545,8 @@
         },
         {
           "path": "web/penguintrack/android-entry.html",
-          "bytes": 120242,
-          "sha256": "a3cc0fc80f88f76280717523334ecddb888a2ed33720e8ce673b77f98b68035f"
+          "bytes": 120632,
+          "sha256": "73f0fa6acf88309f9c7409a109ca7b6ba4dfaf71582c0607a1d47de3941e6b57"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -3305,8 +3305,8 @@
         },
         {
           "path": "web/penguintrack/tv.html",
-          "bytes": 120393,
-          "sha256": "24f0d5b62900d30b5be4732069182e14967564634975e0575e8b2536a115ca4d"
+          "bytes": 120783,
+          "sha256": "9fbcac13873b72d1c27455db057b07d4698b842064a6a1cbfb776c0f099b2d45"
         },
         {
           "path": "web/penguintrack/vendor/THREE_LICENSE",
