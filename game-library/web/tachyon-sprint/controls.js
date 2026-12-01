@@ -95,6 +95,32 @@
       '急刹时防止车轮锁死，使车辆仍能转向。',
     'Brakes a wheel to catch a slide before it becomes a spin.':
       '车辆侧滑时对单个车轮制动，防止车辆打转。',
+    Display: '显示', Sound: '声音', 'Hear each…': '逐项试听…',
+    'How many laps a race is. The time trial is flying laps without end.':
+      '设置比赛圈数。计时赛可以不限圈数连续驾驶。',
+    'Full: a hard blow slows the car for the rest of the race. Marks only: it shows on the car and costs nothing.':
+      '完整车损：严重碰撞会让车辆在本场余下时间减速。仅外观损伤：车身会留下痕迹，性能不受影响。',
+    'Holds back the throttle when the rear wheels spin. Low lets the car slide a little.':
+      '后轮打滑时限制油门。低档允许车辆轻微侧滑。',
+    'A line drawn on the road, red where to brake. Corners: only near each corner.':
+      '在路面上绘制建议走线，红色表示需要刹车。选择「仅弯道」时只在弯道附近显示。',
+    "Choose the key or the pad's button for each action.": '为各项操作设置键盘或手柄按键。',
+    'How much the game draws. High is the game as made; Medium and Low keep the frame rate up on a slower machine; Auto picks for this one and steps down when frames run late.':
+      '高画质显示完整效果。中、低画质可在性能较弱的设备上提高帧率。自动会根据设备性能选择画质，并在帧率下降时调低设置。',
+    'Part of a change takes effect after a restart.': '部分画质改动将在重启后生效。',
+    'Not needed now: the game is drawing every part of the detail chosen. After Detail is changed, this loads the game again so every part of the new one applies.':
+      '当前画质已完全生效。更改画质后可使用此项重启游戏，让新设置完全生效。',
+    'Frames drawn a second, in the corner below the dashboard, on the title and while driving.':
+      '在标题页和驾驶时显示每秒帧数，位置在仪表板下方一角。',
+    'The speed on the dashboard.': '设置仪表板的速度单位。',
+    'Numbers from the simulation in a corner while driving, for whoever works on the game.':
+      '驾驶时在画面一角显示模拟数据，供开发调试使用。',
+    'Every sound at once.': '调节所有声音的音量。',
+    'Your engine, tyres and the road, and the rivals round you.':
+      '调节引擎、轮胎、路面及周围对手的声音。',
+    'The start lights, a lap, a penalty, and moves in the menus.':
+      '调节发车灯、圈速、处罚和菜单操作音效。',
+    'The music in the menus. A race has none.': '调节菜单音乐，比赛期间没有背景音乐。',
   }));
   const actionByNote = new Map(Object.entries(controlActions).map(([action, label]) => [action.toLowerCase(), label]));
   const keyLabels = {
@@ -158,6 +184,21 @@
         (_, initial, faster, next) => `本场跳过排位赛，对手以${rivalLevel(initial)}起步${faster ? '，你的速度超过了他们' : ''}。根据本场表现，下场对手设为${rivalLevel(next)}。参加排位赛可按圈速决定发车顺序。`);
   }
   const menuPatterns = [
+    [/^(\d+) laps?$/, '$1 圈'],
+    [/^Auto (?:\((High|Medium|Low)\)|· (\d+)%)$/,
+      (_, quality, scale) => quality ? `自动（${menuText.get(quality)}）` : `自动 · ${scale}%`],
+    [/^Where the race is seen from\. (.+) changes it while driving\.$/,
+      '设置比赛视角。驾驶时按 $1 切换。'],
+    [/^The game fills the screen\. (.+) does the same at any time\.$/,
+      '让游戏占满屏幕。随时按 $1 可切换全屏。'],
+    [/^Only part of (High|Medium|Low) is drawn yet\. For all of it, choose the row below: Restart with this detail\.$/,
+      (_, quality) => `当前只启用了部分${menuText.get(quality)}画质效果。要启用全部效果，请选择下方的「按当前画质重新启动」。`],
+    [/^Loads the game again so every part of (High|Medium|Low) applies\. Until then only part of it is drawn\.$/,
+      (_, quality) => `重启游戏以启用全部${menuText.get(quality)}画质效果。重启前只显示部分效果。`],
+    [/^Auto is drawing (High|Medium|Low) at (\d+)% of its picture a side because this device ran slow frames; it comes back by itself when there is room\.$/,
+      (_, quality, scale) => `设备帧率较低，自动模式正以${menuText.get(quality)}画质和 ${scale}% 的宽高比例渲染。性能回升后会自动调高比例。`],
+    [/^By hand: change up and down yourself \((.+) and (.+), or the pad's shoulders\)\.$/,
+      (_, up, down) => `手动挡：按 ${bindingValue(up)} 升挡，按 ${bindingValue(down)} 降挡，也可使用手柄肩键。`],
     [/^Press the key or the pad's button for (.+) now\. Escape keeps what it was\.$/,
       (original, action) => actionByNote.has(action) ? `请按下「${actionByNote.get(action)}」的新按键。按 Esc 保留原设置。` : original],
     [/^Choose it, then press the key or the pad's button for (.+)\. The new one takes the place of the keys it had\.$/,
