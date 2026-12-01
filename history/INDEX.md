@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-01-008](2026-12-01-008.md) | in-progress | 新增微缩生存游戏 | 《露境》已实现，网页键盘和规则检查通过，待合并与公开部署 |
 | [2026-12-01-007](2026-12-01-007.md) | completed | 新增布艺微缩探险游戏 | 《针脚小径》已合入并上线，实测借物、修补、重开，18 项线上资产通过校验。中英文 README 已同步游戏卡片。[试玩](https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html) · [PR #190](https://github.com/ecojust/PlayLink/pull/190) |
 | [2026-12-01-006](2026-12-01-006.md) | completed | 仓库统一更名 PlayLink | [PR #188](https://github.com/ecojust/PlayLink/pull/188) 已合并，[游戏站](https://ecojust.github.io/PlayLink/) 已上线。57 个网页游戏、87 个 APK、双语目录及 221 个桌面 UI 场景通过验证。 |
 | [2026-12-01-005](2026-12-01-005.md) | completed | 桌面软件改名 PlayLink 并发布新版 | [PlayLink 0.10.8](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8) 已发布，五个安装包的公开下载校验通过。旧版需手动升级一次。[发布验收](../desktop/docs/release-0.10.8-evidence/) |
