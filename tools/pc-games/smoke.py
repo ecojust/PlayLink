@@ -61,11 +61,11 @@ def exercise(command, browser_channel):
                 browser = pw.chromium.launch(**options)
                 page = browser.new_page(viewport={'width': 1280, 'height': 720})
                 page.goto(url, wait_until='domcontentloaded')
-                phase = 'window.PureTVQA?.snapshot().phase'
+                phase = 'window.PlayLinkQA?.snapshot().phase'
                 wait_for(page, '() => ' + phase + ' === "title"')
                 page.keyboard.press('Enter', delay=100)
                 wait_for(page, '() => ' + phase + ' === "playing"')
-                piece_x = 'window.PureTVQA.snapshot().players[0].piece?.x'
+                piece_x = 'window.PlayLinkQA.snapshot().players[0].piece?.x'
                 start_x = page.evaluate('() => ' + piece_x)
                 page.keyboard.down('ArrowLeft')
                 try:
