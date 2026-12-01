@@ -15,8 +15,8 @@
       "sha256": "fbd825abaf2609145169c3ded5dcefbde34b43d78818068576f74cb96c2ee393"
     },
     "tv.html": {
-      "bytes": 60648,
-      "sha256": "0145c63b65e5069ca5663ecaa86c6717190fd43c943a18e698a23a83dda7a2f2"
+      "bytes": 60735,
+      "sha256": "5d0768874bd6fcf1f888812521c69289a29bce367b183c970ca2c949244cfd06"
     },
     "js/audio.js": {
       "bytes": 19167,
@@ -95,8 +95,8 @@
       "sha256": "2674792cab237ee3d598e9fbb3089f4509238663acbcfc808af594f59fabecfb"
     },
     "js/ui/screens.js": {
-      "bytes": 38878,
-      "sha256": "9a8d4f518e6f9263be849fed271b57eba77611ec6b882a883e67556067f1d568"
+      "bytes": 38954,
+      "sha256": "446c3e6077af44820be9d051101908bca0b3ac886e9b78ba375df1fe071d9876"
     },
     "js/view/carmodel.js": {
       "bytes": 32112,

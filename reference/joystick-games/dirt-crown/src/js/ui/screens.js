@@ -354,7 +354,8 @@ function drawCountyMap(cv, p, sel) {
         if (done) { g.font = '28px sans-serif'; g.fillText('🏆', X + 28, Y - 26); }
         g.font = '900 20px Bungee, Impact, sans-serif';
         g.fillStyle = '#2a1a0c';
-        g.fillText(c.name.toUpperCase(), X, Y + 58);
+        const name = globalThis.PlayLinkChinese?.translate(c.name) ?? c.name;
+        g.fillText(name.toUpperCase(), X, Y + 58);
     });
     g.font = '900 22px Bungee, Impact, sans-serif';
     g.fillStyle = 'rgba(42,26,12,0.55)'; g.textAlign = 'left';
