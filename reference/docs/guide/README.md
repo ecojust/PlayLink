@@ -2,23 +2,23 @@
 
 **简体中文** · [English](README.en.md) · [返回首页](../../../README.md) · [开发指南](development.md)
 
-pureTV Manager 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上直接浏览、安装应用或检查更新，可以安装 putrtv 商城。在电脑上玩游戏，可以从管理器的「游戏」栏目进入，也可以直接打开网页版。在电视上游玩时，先安装对应的游戏 APK，再连接手柄。[电视端商城 APK 0.1.3](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [按类型浏览游戏](../../../README.md#games)
+PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上直接浏览、安装应用或检查更新，可以安装 putrtv 商城。在电脑上玩游戏，可以从管理器的「游戏」栏目进入，也可以直接打开网页版。在电视上游玩时，先安装对应的游戏 APK，再连接手柄。[电视端商城 APK 0.1.3](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [按类型浏览游戏](../../../README.md#games)
 
 ## 安装与升级电脑管理器
 
-从 **pureTV Manager 0.10.7** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.10.7](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.7)
+从 **PlayLink 0.10.8** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.10.8](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)
 
 | 电脑系统 | 安装方式 |
 | --- | --- |
 | Windows x64 | 选择安装版 EXE 或便携版 EXE。便携版通过客户端更新时会转为安装版。 |
-| macOS 11 及以上 | 按芯片选择 Apple Silicon ARM64 或 Intel x86_64 DMG。将 `pureTV Manager.app` 拖入「应用程序」，再从那里打开。管理器使用 ad-hoc 签名，尚未经过 Apple 公证。[首次打开与校验](../../../desktop/README.md#macos-安装与首次打开) |
+| macOS 11 及以上 | 按芯片选择 Apple Silicon ARM64 或 Intel x86_64 DMG。将 `PlayLink.app` 拖入「应用程序」，再从那里打开。管理器使用 ad-hoc 签名，尚未经过 Apple 公证。[首次打开与校验](../../../desktop/README.md#macos-安装与首次打开) |
 | Linux x64 | 下载 DEB。客户端自动安装更新时使用系统的 `pkexec` 和 `dpkg`。 |
 
-**从 0.5.7 及更早版本升级，请手动安装 0.10.7。** 退出旧管理器后覆盖安装即可，电视上的应用和管理器配置可以保留。旧客户端继续使用原下载地址，0.5.9 将 APK 市场和客户端更新迁移到了 `apps.b14f.com`。新管理器在启动后检查一次更新，也可点击左下角版本旁的「检查更新」。选择「下载并安装」后，它才下载、校验并交给更新助手安装、重启。应用内可更新的版本以服务器实际提供的对应平台文件为准。[客户端目录](https://apps.b14f.com/client/) · [分平台更新与旧版故障处理](../../../desktop/docs/client-updates.md)
+**从 pureTV Manager 0.10.7 或更早版本升级时，请先退出旧应用，手动安装一次 PlayLink。** 旧客户端按原产品名查找安装包。新版沿用原有配置和已下载的游戏。若配置过 MCP，请在 PlayLink 中重新复制命令路径。新管理器在启动后检查一次更新，也可点击左下角版本旁的「检查更新」。选择「下载并安装」后，它才下载、校验并交给更新助手安装、重启。应用内可更新的版本以服务器实际提供的对应平台文件为准。[客户端目录](https://apps.b14f.com/client/) · [分平台更新与旧版故障处理](../../../desktop/docs/client-updates.md)
 
 0.8.1 内置完整游戏资源，较早版本更新器的单文件上限为 256 MiB。若提示文件过大，可直接从发布页下载对应平台的安装文件并覆盖安装。
 
-![pureTV 管理器的晴空主题，画面使用模拟设备数据](../previews/manager-zh.png)
+![PlayLink 的晴空主题，画面使用模拟设备数据](../previews/manager-zh.png)
 
 ## 连接电视
 
@@ -50,7 +50,7 @@ pureTV Manager 在电脑上通过 ADB 管理 Android TV / Google TV。要在电�
 
 ### 在电脑上玩
 
-在「游戏」页右上角点击手柄图标，可在启动游戏前检查按键。连接 USB 或蓝牙手柄后按任意键。使用 pureTV Wi-Fi 手柄时，将它与电脑接入同一局域网，再按手柄的搜索键。弹窗为每只已连接的手柄显示一个 3D 模型，对应按键会在按住时高亮，松开时复位。线上游戏卡片在原名下显示原作者。
+在「游戏」页右上角点击手柄图标，可在启动游戏前检查按键。连接 USB 或蓝牙手柄后按任意键。使用 pureTV Wi-Fi 手柄时，将它与电脑接入同一局域网，再按手柄的搜索键。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称。按住按键时，模型上的对应位置会高亮，松开后复位。线上游戏卡片在原名下显示原作者。
 
 线上游戏的下载方式自 0.10.0 起适用。旧版 0.9.0 会为其中八款游戏打开远程网页。
 

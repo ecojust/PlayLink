@@ -32,7 +32,7 @@ Version 0.5.0 uses the new shared pureTV signing certificate and cannot update i
 
 ## 安装与自定义
 
-1. 使用 pureTV Manager 导入 APK，在启动器页面安装并激活 Nova TV。
+1. 使用 PlayLink 导入 APK，在启动器页面安装并激活 Nova TV。
 2. 使用管理器 **0.3.7 或更新版本**中的“调整布局”编辑首页和应用页。可以修改应用、位置、尺寸、文案、SVG、文字颜色、图标颜色和背景。
 3. 两个页面可独立设置背景图片。首页默认使用原创生成的峡湾照片，应用页默认使用深色背景；管理器与电视读取同一份 layout v5 内容。
 4. 系统组件由启动器定义，管理器中只读。可编辑用户应用必须已经安装且可启动。

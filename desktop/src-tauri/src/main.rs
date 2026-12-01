@@ -1502,6 +1502,15 @@ fn main() {
         return;
     }
     let context = tauri::generate_context!();
+    #[cfg(target_os = "linux")]
+    let context = {
+        // The Linux bundler derives the dpkg package ID from productName.
+        // Keep that ID on disk while exposing the new name to the running app.
+        let mut context = context;
+        context.package_info_mut().name = "PlayLink".into();
+        context.config_mut().product_name = Some("PlayLink".into());
+        context
+    };
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -1526,7 +1535,7 @@ fn main() {
                 .truncate(false)
                 .open(directory.join("manager.lock"))?;
             lock.try_lock()
-                .map_err(|_| "pureTV 管理器已运行，请使用已有窗口")?;
+                .map_err(|_| "PlayLink 已运行，请使用已有窗口")?;
             app.manage(lock);
             app.manage(ui_preferences::Settings::load(directory.clone()));
             app.manage(package_insights::State::new(directory.clone()));
@@ -1623,7 +1632,7 @@ fn main() {
             game_mcp_info
         ])
         .build(context)
-        .expect("无法启动 pureTV 电视管理器")
+        .expect("无法启动 PlayLink")
         .run(|app, event| {
             if matches!(event, tauri::RunEvent::Exit) {
                 app.state::<GameControllers>().close();

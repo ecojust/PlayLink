@@ -11,7 +11,7 @@
 		</dict>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>pureTV connects to your television using ADB and receives input from Wi-Fi game controllers on your local network.</string>
+	<string>PlayLink connects to your television using ADB and receives input from Wi-Fi game controllers on your local network.</string>
 	<key>NSBonjourServices</key>
 	<array><string>_puretv._tcp</string></array>
 </dict>

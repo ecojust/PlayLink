@@ -140,13 +140,15 @@ jobs:
           from pathlib import Path
           config = json.loads(Path('src-tauri/tauri.conf.json').read_text())
           version = config['version']
+          assert config['productName'] == 'PlayLink', 'Unexpected desktop product name'
+          assert config['identifier'] == 'com.ecojust.puretv.manager', 'Keep the installed app identity'
           assert re.fullmatch(r'\d+\.\d+\.\d+', version), 'Use a stable semantic version'
           assert json.loads(Path('package.json').read_text())['version'] == version
           for manifest in ('src-tauri/Cargo.toml', 'core/Cargo.toml'):
               assert tomllib.loads(Path(manifest).read_text())['package']['version'] == version, manifest
           if os.environ['GITHUB_REF'].startswith('refs/tags/'):
               assert os.environ['GITHUB_REF_NAME'] == f'desktop-v{version}', 'Tag does not match desktop version'
-          print(f'pureTV Manager {version} — {os.environ["BUILD_PLATFORM"]}')
+          print(f'PlayLink {version} — {os.environ["BUILD_PLATFORM"]}')
           PYTHON
       - name: Install frontend dependencies
         run: npm ci
@@ -211,7 +213,7 @@ jobs:
           target = Path('src-tauri/target') / os.environ['BUILD_TARGET'] / 'release'
           output = Path('release')
           output.mkdir(exist_ok=True)
-          prefix = f'pureTV-Manager-{version}-{platform}'
+          prefix = f'PlayLink-{version}-{platform}'
           bundles = target / 'bundle'
           if platform == 'windows-x64':
               matches = list((bundles / 'nsis').glob('*.exe'))
@@ -238,7 +240,7 @@ jobs:
           PYTHON
       - uses: actions/upload-artifact@v4
         with:
-          name: puretv-manager-${{ matrix.platform }}
+          name: playlink-${{ matrix.platform }}
           path: desktop/release/*
           if-no-files-found: error
           retention-days: 14
@@ -268,7 +270,7 @@ jobs:
             /desktop/docs/release-notes.md
       - uses: actions/download-artifact@v4
         with:
-          pattern: puretv-manager-*
+          pattern: playlink-*
           path: release
           merge-multiple: true
       - name: Verify complete artifact set and publish
@@ -284,11 +286,11 @@ jobs:
           assert os.environ['RELEASE_TAG'] == f'desktop-v{version}'
           root = Path('release')
           expected = {
-              f'pureTV-Manager-{version}-windows-x64-setup.exe',
-              f'pureTV-Manager-{version}-windows-x64-portable.exe',
-              f'pureTV-Manager-{version}-macos-arm64.dmg',
-              f'pureTV-Manager-{version}-macos-x64.dmg',
-              f'pureTV-Manager-{version}-linux-x64.deb',
+              f'PlayLink-{version}-windows-x64-setup.exe',
+              f'PlayLink-{version}-windows-x64-portable.exe',
+              f'PlayLink-{version}-macos-arm64.dmg',
+              f'PlayLink-{version}-macos-x64.dmg',
+              f'PlayLink-{version}-linux-x64.deb',
           }
           verified = {}
           for platform in ('windows-x64', 'macos-arm64', 'macos-x64', 'linux-x64'):
@@ -306,7 +308,7 @@ jobs:
           if notes.exists():
               body = notes.read_text()
           else:
-              body = '''pureTV 电视管理器：在电脑上通过 ADB 连接 Android TV / Google TV，扫描应用，停用／启用、为当前用户卸载／恢复、安装 APK 和切换启动器。
+              body = '''PlayLink 在电脑上通过 ADB 连接 Android TV / Google TV，扫描应用，停用／启用、为当前用户卸载／恢复、安装 APK 和切换启动器。
 
           分别提供 Windows x64 安装版与便携版、macOS Apple Silicon（ARM64）与 Intel（x86_64）DMG、Linux x64 DEB。电脑需要可用的 Android Platform Tools；Windows 使用系统 WebView2。安装包尚未进行商业代码签名／Apple 公证，构建通过不代表电视实机兼容性已验证。
 
@@ -316,7 +318,7 @@ jobs:
           if gh release view "$RELEASE_TAG" --json isDraft >/dev/null 2>&1; then
             test "$(gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft')" = true
           else
-            gh release create "$RELEASE_TAG" --verify-tag --draft --title "pureTV Manager ${RELEASE_TAG#desktop-v}" --notes-file release-notes.txt
+            gh release create "$RELEASE_TAG" --verify-tag --draft --title "PlayLink ${RELEASE_TAG#desktop-v}" --notes-file release-notes.txt
           fi
           gh release upload "$RELEASE_TAG" release/*.exe release/*.dmg release/*.deb release/SHA256SUMS.txt --clobber
           gh release edit "$RELEASE_TAG" --draft=false --latest

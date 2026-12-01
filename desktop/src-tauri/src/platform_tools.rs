@@ -477,7 +477,7 @@ fn download_one(
         .redirect(reqwest::redirect::Policy::none())
         .connect_timeout(Duration::from_secs(10))
         .timeout(Duration::from_secs(10))
-        .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|_| "无法准备 HTTPS 下载".to_string())?;
     let mut response = client

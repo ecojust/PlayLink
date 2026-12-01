@@ -2,23 +2,23 @@
 
 [简体中文](README.md) · **English** · [Home](../../../README.en.md) · [Developer guide](development.en.md)
 
-pureTV Manager runs on your computer and manages Android TV and Google TV devices over ADB. To browse, install or check for apps directly on your TV, install putrtv Store. On your computer, open **Games** in the manager or play directly in a browser. On a TV, install the game and connect the controller. [putrtv Store 0.1.3 APK](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [Browse games by genre](../../../README.en.md#games)
+PlayLink runs on your computer and manages Android TV and Google TV devices over ADB. To browse, install or check for apps directly on your TV, install putrtv Store. On your computer, open **Games** in the manager or play directly in a browser. On a TV, install the game and connect the controller. [putrtv Store 0.1.3 APK](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [Browse games by genre](../../../README.en.md#games)
 
 ## Install or upgrade the desktop manager
 
-Download **pureTV Manager 0.10.7** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.10.7](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.7)
+Download **PlayLink 0.10.8** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.10.8](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)
 
 | Platform | Installation |
 | --- | --- |
 | Windows x64 | Choose the setup EXE or portable EXE. Updating from the portable edition through the manager switches to the installed edition. |
-| macOS 11 or later | Choose the Apple Silicon ARM64 or Intel x86_64 DMG. Drag `pureTV Manager.app` to Applications and open it there. The manager uses an ad-hoc signature and has no Apple notarization. [First launch and file verification (Chinese)](../../../desktop/README.md#macos-安装与首次打开) |
+| macOS 11 or later | Choose the Apple Silicon ARM64 or Intel x86_64 DMG. Drag `PlayLink.app` to Applications and open it there. The manager uses an ad-hoc signature and has no Apple notarization. [First launch and file verification (Chinese)](../../../desktop/README.md#macos-安装与首次打开) |
 | Linux x64 | Download the DEB. The in-app updater uses the system's `pkexec` and `dpkg`. |
 
-**When upgrading from 0.5.7 or earlier, install 0.10.7 manually.** Quit the old manager and replace it. You can keep its settings and the apps on your TV. The older client retains its original download address. Version 0.5.9 uses `apps.b14f.com` for the APK market and client updates. It checks once after startup or when you choose **Check for updates** next to the version in the sidebar. **Download and install** downloads and verifies the selected package before handing it to the installer and restarting the manager. In-app availability depends on which packages the update server provides for your platform. [Client directory](https://apps.b14f.com/client/) · [Update behavior and troubleshooting](../../../desktop/docs/client-updates.md#update-behavior-english)
+**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The old updater looks for packages under the previous product name. PlayLink keeps your settings and downloaded games. If you use MCP, copy the new command path from PlayLink. PlayLink checks once after startup or when you choose **Check for updates** next to the version in the sidebar. **Download and install** downloads and verifies the selected package before handing it to the installer and restarting the manager. In-app availability depends on which packages the update server provides for your platform. [Client directory](https://apps.b14f.com/client/) · [Update behavior and troubleshooting](../../../desktop/docs/client-updates.md#update-behavior-english)
 
 Version 0.8.1 includes the offline game library. Earlier updaters have a 256 MiB file limit. If the updater rejects the file size, download the installer for your platform directly from the release and install it over your current copy.
 
-![pureTV Manager in the Sky theme with simulated device data](../previews/manager-en.png)
+![PlayLink in the Sky theme with simulated device data](../previews/manager-en.png)
 
 ## Connect the TV
 
@@ -50,7 +50,7 @@ In Manager 0.10.0, **TV Apps** reads the media and launcher directories. Current
 
 ### Play on a computer
 
-On the **Games** page, select the gamepad icon in the upper-right corner to test the controls before launching a game. For USB or Bluetooth, connect the controller and press any button. For a pureTV Wi-Fi controller, join the same LAN as the computer and press the controller’s search button. The dialog displays a 3D model for each connected controller. Buttons light up while held and clear on release. Online game cards show the original title and its author.
+On the **Games** page, select the gamepad icon in the upper-right corner to test the controls before launching a game. For USB or Bluetooth, connect the controller and press any button. For a pureTV Wi-Fi controller, join the same LAN as the computer and press the controller’s search button. The dialog always shows one 3D controller, with the names of connected controllers below it. Buttons on the model light up while held and clear on release. Online game cards show the original title and its author.
 
 The online download instructions apply from version 0.10.0 onward. Version 0.9.0 opens remote pages for eight of these games.
 
@@ -62,7 +62,7 @@ To load games or send test inputs to the desktop game from an agent, copy the `p
 
 Kart Rush and CF Transport Ship have separate downloads for desktop play and the official TV APK. **Downloaded** refers to the desktop files.
 
-Horizon Drive and Lujiazui Drive open in Manager’s current window mode. The toolbar hides when a fullscreen game is ready. Move the pointer to the top edge, tap the handle at the top center, or use the keyboard to focus the toolbar. Choose **Back to games** to return to the library. A window that was already fullscreen stays fullscreen when you leave the game.
+Horizon Drive and Lujiazui Drive open in PlayLink’s current window mode. The toolbar hides when a fullscreen game is ready. Move the pointer to the top edge, tap the handle at the top center, or use the keyboard to focus the toolbar. Choose **Back to games** to return to the library. A window that was already fullscreen stays fullscreen when you leave the game.
 
 To use a pureTV Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open.
 

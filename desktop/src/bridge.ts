@@ -5,7 +5,7 @@ import { emptySnapshot, type Snapshot, type DeviceTarget, type LocalNetworkInfo,
 
 export const demo = new URLSearchParams(location.search).get('demo') === '1';
 export const desktop = '__TAURI_INTERNALS__' in window;
-const unavailable = '浏览器预览不能连接电视，请运行 pureTV 桌面应用。';
+const unavailable = '浏览器预览不能连接电视，请运行 PlayLink 桌面应用。';
 const sample = emptySnapshot();
 let demoDownloadCancelled = false, demoToolsInstalled = false;
 if (demo) {
@@ -205,7 +205,7 @@ export async function checkClientUpdate(): Promise<ClientUpdateInfo> {
   if (demo) {
     await new Promise(resolve => setTimeout(resolve, 180));
     const parts = appVersion.split('.').map(Number), latestVersion = `${parts[0]}.${parts[1]}.${parts[2] + 1}`;
-    return { currentVersion: appVersion, platform: 'windows-x64', supported: true, status: 'available', available: true, latestVersion, revision: 'demo-client-revision', fileName: `pureTV-Manager-${latestVersion}-windows-x64-setup.exe`, bytes: 2097152, sourceUrl: 'https://apps.b14f.com/client/', checkedAt: Date.now() };
+    return { currentVersion: appVersion, platform: 'windows-x64', supported: true, status: 'available', available: true, latestVersion, revision: 'demo-client-revision', fileName: `PlayLink-${latestVersion}-windows-x64-setup.exe`, bytes: 2097152, sourceUrl: 'https://apps.b14f.com/client/', checkedAt: Date.now() };
   }
   if (!desktop) throw new Error(unavailable);
   return invoke<ClientUpdateInfo>('check_client_update');

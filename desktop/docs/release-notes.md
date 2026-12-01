@@ -1,19 +1,19 @@
-# pureTV Manager 0.10.7
+# PlayLink 0.10.8
 
 ## 简体中文
 
-- 「线上游戏」现在只显示游戏卡片。已下载的游戏排在当前分类的最前面，封面上的「已下载」标签使用荧光绿。
-- 在「游戏」页右上角打开手柄测试，每只已连接的手柄都有自己的 3D 模型。同时按住多个按键，它们会一起高亮，松开后各自复位。标准 USB 或蓝牙手柄的摇杆也会跟随移动。
-- 网页游戏开发者可以把单文件 `puretv-gamepad.js` 复制到游戏目录，通过同一个接口读取 pureTV Wi-Fi 手柄和浏览器标准手柄的输入。「果园贪吃蛇」和「五步冲线」都提供了可离线运行的接入示例。[SDK 接入说明](https://github.com/ecojust/pureTV/blob/desktop-v0.10.7/puretv-joystick/README.md)
+- pureTV Manager 更名为 **PlayLink**，沿用原有图标。桌面应用、窗口和下载文件均使用新名称。
+- 从 0.10.7 或更早版本升级，请先退出旧程序，再从本页下载对应系统的安装包手动安装一次。macOS 用户请将 `PlayLink.app` 拖入「应用程序」；使用 MCP 的用户若曾手动配置旧应用路径，请从新版重新复制配置。
+- 手柄测试常驻一个手柄模型，连接后在下方显示设备名。网页游戏的共享 SDK 新增本机存档读写，游戏可自行决定何时保存和恢复。[手柄与存档 SDK](https://github.com/ecojust/pureTV/blob/desktop-v0.10.8/puretv-joystick/README.md)
 
 ## 繁體中文
 
-- 「線上遊戲」現在只顯示遊戲卡片。已下載的遊戲排在目前分類的最前面，封面上的「已下載」標籤使用螢光綠。
-- 在「遊戲」頁右上角開啟手把測試，每支已連線的手把都有自己的 3D 模型。同時按住多個按鍵，它們會一起亮起，放開後各自復位。標準 USB 或藍牙手把的搖桿也會跟著移動。
-- 網頁遊戲開發者可以將單一檔案 `puretv-gamepad.js` 複製到遊戲資料夾，透過同一個介面讀取 pureTV Wi-Fi 手把和瀏覽器標準手把的輸入。「果園貪吃蛇」和「五步衝線」都提供可離線執行的範例。[SDK 使用說明](https://github.com/ecojust/pureTV/blob/desktop-v0.10.7/puretv-joystick/README.md)
+- pureTV Manager 更名為 **PlayLink**，沿用原有圖示。桌面應用程式、視窗和下載檔案均使用新名稱。
+- 從 0.10.7 或更早版本升級，請先結束舊程式，再從本頁下載適用於您系統的安裝程式，手動安裝一次。macOS 使用者請將 `PlayLink.app` 拖入「應用程式」。若曾手動設定 MCP 的舊應用程式路徑，請從新版重新複製設定。
+- 手把測試會顯示一個手把模型，連線後在下方顯示裝置名稱。網頁遊戲共用的 SDK 新增本機存檔讀寫，遊戲可自行決定儲存和讀取進度的時機。[手把與存檔 SDK](https://github.com/ecojust/pureTV/blob/desktop-v0.10.8/puretv-joystick/README.md)
 
 ## English
 
-- **Online games** now shows only game cards. Downloaded games appear first in the selected category, with a neon green **Downloaded** label on each cover.
-- Open the gamepad tester in the upper-right corner of **Games** to see a 3D model for each connected controller. Buttons light up together when held and clear individually on release. The sticks on the model also follow movement on standard USB and Bluetooth gamepads.
-- Web game developers can copy `puretv-gamepad.js` into a game folder and use one interface for pureTV Wi-Fi controllers and standard browser gamepads. The Snake and Button Race examples include an offline copy of the SDK. [SDK guide](https://github.com/ecojust/pureTV/blob/desktop-v0.10.7/puretv-joystick/README.md)
+- pureTV Manager is now **PlayLink**. The desktop app, window and downloads use the new name and keep the original icon.
+- To upgrade from 0.10.7 or earlier, quit the old app and install the package for your platform from this release. On macOS, drag `PlayLink.app` into Applications. If your MCP configuration points to the old app path, copy the configuration from PlayLink.
+- The controller tester displays one controller and shows its name when connected. The shared web game SDK now lets games save and load progress locally. [Controller and save SDK](https://github.com/ecojust/pureTV/blob/desktop-v0.10.8/puretv-joystick/README.md)

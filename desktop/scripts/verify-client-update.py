@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the native updater with shipped packages in an isolated CI installation.
 
-Windows and macOS upgrade a SHA256-pinned 0.4.10 installation using the current
+Windows and macOS upgrade a SHA256-pinned 0.10.7 installation using the current
 build's real helper, then query the relaunched Manager over its local MCP socket.
 Linux validates the real DEB and preparation plan without installing a system
 package. This script never changes HOME, APPDATA or the release signing setup.
@@ -26,11 +26,12 @@ import urllib.parse
 import urllib.request
 
 
-BASELINE_VERSION = "0.4.10"
+BASELINE_VERSION = "0.10.7"
+BASELINE_PRODUCT = "pureTV Manager"
 BASELINES = {
-    "aarch64-apple-darwin": ("macos-arm64.dmg", "b9ef93e27c896ea5caed1f3e3afea7ea3e5bab960a697fea338a60aa05af8442"),
-    "x86_64-apple-darwin": ("macos-x64.dmg", "d4623c0b63e0bea70c5abf178718563a241ae2ff5867738e2ef364bee0744bd2"),
-    "x86_64-pc-windows-msvc": ("windows-x64-setup.exe", "253c34e9c96ff513e898a37f2934b454899764c43c3e18f2a5fc5122a366eb0f"),
+    "aarch64-apple-darwin": ("macos-arm64.dmg", "f8dccd43e071a204f3a4ffe47eb3f22a50beecd208bb9bdd8006ff51e0a15ead"),
+    "x86_64-apple-darwin": ("macos-x64.dmg", "a549bb1ba6823f125c2e7b835a5c4a4fc8af4ad17282ce6d5c66e1ffd096ada7"),
+    "x86_64-pc-windows-msvc": ("windows-x64-setup.exe", "e986f9c8ddf030d61d065e1c6f05103d983d0caf2df49b8bb7e73ee26754f460"),
 }
 PLATFORMS = {
     "aarch64-apple-darwin": ("darwin", "dmg", "*.dmg"),
@@ -38,7 +39,7 @@ PLATFORMS = {
     "x86_64-pc-windows-msvc": ("win32", "nsis", "*.exe"),
     "x86_64-unknown-linux-gnu": ("linux", "deb", "*.deb"),
 }
-UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\pureTV Manager"
+UNINSTALL_ROOT = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
 TEST_NAME = "client_install::tests::native_update_package_preparation"
 
 
@@ -110,10 +111,10 @@ def standard_data_dir(identifier):
     raise RuntimeError("A GUI profile is not required for the Linux metadata check")
 
 
-def windows_registration():
+def windows_registration(product):
     import winreg
     try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, UNINSTALL_KEY) as key:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, UNINSTALL_ROOT + "\\" + product) as key:
             registration = {name: winreg.QueryValueEx(key, name)[0]
                             for name in ("DisplayName", "DisplayVersion", "InstallLocation", "UninstallString")}
             # Tauri NSIS writes InstallLocation surrounded by literal quotes.
@@ -129,7 +130,8 @@ def reject_existing_windows_install():
     import winreg
     for hive in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
         for view in (winreg.KEY_WOW64_64KEY, winreg.KEY_WOW64_32KEY):
-            for path in (UNINSTALL_KEY, r"Software\pureTV Manager", r"Software\com.ecojust.puretv.manager"):
+            for path in (UNINSTALL_ROOT + "\\" + BASELINE_PRODUCT, UNINSTALL_ROOT + r"\PlayLink",
+                         r"Software\pureTV Manager", r"Software\PlayLink", r"Software\com.ecojust.puretv.manager"):
                 try:
                     with winreg.OpenKey(hive, path, 0, winreg.KEY_READ | view):
                         raise RuntimeError("Refusing an existing Manager registry entry")
@@ -137,7 +139,7 @@ def reject_existing_windows_install():
                     pass
 
 
-def extract_macos_package(package, directory, config, version):
+def extract_macos_package(package, directory, config, version, product):
     installed = directory / "installed"
     installed.mkdir()
     mount = directory / "package-mount"
@@ -149,7 +151,7 @@ def extract_macos_package(package, directory, config, version):
              "-mountpoint", mount, package])
         mounted = True
         bundles = list(mount.glob("*.app"))
-        assert len(bundles) == 1 and bundles[0].name == config["productName"] + ".app"
+        assert len(bundles) == 1 and bundles[0].name == product + ".app"
         target = installed / bundles[0].name
         run(["/usr/bin/ditto", bundles[0], target])
         with (target / "Contents/Info.plist").open("rb") as stream:
@@ -169,12 +171,12 @@ def extract_macos_package(package, directory, config, version):
 
 def install_baseline(package, directory, config):
     if sys.platform == "darwin":
-        return extract_macos_package(package, directory, config, BASELINE_VERSION)
+        return extract_macos_package(package, directory, config, BASELINE_VERSION, BASELINE_PRODUCT)
     installed = directory / "installed"
     installed.mkdir()
     reject_existing_windows_install()
     run([package, "/S", f"/D={installed}"], timeout=240)
-    registration = windows_registration()
+    registration = windows_registration(BASELINE_PRODUCT)
     assert registration and registration["DisplayVersion"] == BASELINE_VERSION
     assert Path(registration["InstallLocation"]).samefile(installed), "Baseline escaped the temporary installation"
     executable = installed / "puretv-desktop.exe"
@@ -315,8 +317,10 @@ def gui_upgrade(desktop, package, helper_executable, target, directory, config):
             new_session = wait_until(restarted, "updated Manager relaunch and version confirmation", timeout=90)
             assert sentinel.read_text() == "existing Manager data must survive the update\n"
             if sys.platform == "win32":
-                registration = windows_registration()
+                registration = windows_registration(config["productName"])
                 assert registration and registration["DisplayVersion"] == config["version"]
+                assert registration["DisplayName"] == config["productName"]
+                assert windows_registration(BASELINE_PRODUCT) is None, "Stale uninstall entry after migration"
                 assert Path(registration["InstallLocation"]).samefile(old_executable.parent), "Update escaped the temporary installation"
             else:
                 bundle = old_executable.parents[2]
@@ -350,12 +354,13 @@ def gui_upgrade(desktop, package, helper_executable, target, directory, config):
         try:
             if sys.platform == "win32":
                 uninstaller = old_executable.parent / "uninstall.exe"
-                registration = windows_registration()
+                registration = windows_registration(config["productName"]) or windows_registration(BASELINE_PRODUCT)
                 if registration:
                     assert Path(registration["InstallLocation"]).samefile(old_executable.parent), "Refusing cleanup outside the test installation"
                     assert uninstaller.is_file(), "Test installation is missing its uninstaller"
                     run([uninstaller, "/S"], timeout=120)
-                    wait_until(lambda: windows_registration() is None, "temporary NSIS installation cleanup", timeout=30)
+                    wait_until(lambda: not (windows_registration(config["productName"]) or windows_registration(BASELINE_PRODUCT)),
+                               "temporary NSIS installation cleanup", timeout=30)
         except Exception as error:
             cleanup_errors.append(str(error))
         if data_created:
@@ -395,7 +400,7 @@ def main():
             # the signed executable from the exact package being tested.
             current_build = directory / "current-build"
             current_build.mkdir()
-            executable = extract_macos_package(packages[0].resolve(), current_build, config, config["version"])
+            executable = extract_macos_package(packages[0].resolve(), current_build, config, config["version"], config["productName"])
         if host == "linux":
             linux_check(desktop, packages[0].resolve(), executable.resolve(), directory, config)
         else:

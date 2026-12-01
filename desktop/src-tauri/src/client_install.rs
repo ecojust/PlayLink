@@ -16,7 +16,7 @@ use std::{
 #[cfg(target_os = "macos")]
 const APP_ID: &str = "com.ecojust.puretv.manager";
 #[cfg(target_os = "macos")]
-const APP_NAME: &str = "pureTV Manager.app";
+const APP_NAME: &str = "PlayLink.app";
 const HELPER_FLAG: &str = "--apply-client-update";
 const JOBS: &str = "client-update-install";
 const MAX_PACKAGE: u64 = 512 * 1024 * 1024;
@@ -608,7 +608,7 @@ fn powershell() -> Result<Command, String> {
 #[cfg(target_os = "windows")]
 fn verify_windows(payload: &Path, version: &str, cancel: &AtomicBool) -> Result<(), String> {
     let mut command = powershell()?;
-    command.arg("$ErrorActionPreference='Stop'; $v=[Diagnostics.FileVersionInfo]::GetVersionInfo($env:PURETV_UPDATE_PAYLOAD); if($v.ProductName -ne 'pureTV Manager' -or $v.ProductVersion -notin @($env:PURETV_UPDATE_VERSION,($env:PURETV_UPDATE_VERSION+'.0'))){throw 'Installer identity or version mismatch'}")
+    command.arg("$ErrorActionPreference='Stop'; $v=[Diagnostics.FileVersionInfo]::GetVersionInfo($env:PURETV_UPDATE_PAYLOAD); if($v.ProductName -ne 'PlayLink' -or $v.ProductVersion -notin @($env:PURETV_UPDATE_VERSION,($env:PURETV_UPDATE_VERSION+'.0'))){throw 'Installer identity or version mismatch'}")
         .env("PURETV_UPDATE_PAYLOAD", payload).env("PURETV_UPDATE_VERSION", version);
     run(&mut command, Duration::from_secs(30), cancel).map(|_| ())
 }
@@ -633,23 +633,33 @@ fn install_windows(payload: &Path, version: &str, cancel: &AtomicBool) -> Result
         return Err("Windows 客户端安装程序未确认成功".into());
     }
     let mut command = powershell()?;
-    command.arg("$ErrorActionPreference='Stop'; $p=Get-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\pureTV Manager'; if($p.DisplayVersion -ne $env:PURETV_UPDATE_VERSION){throw 'Installed version was not confirmed'}")
+    command.arg("$ErrorActionPreference='Stop'; $p=Get-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PlayLink'; if($p.DisplayName -ne 'PlayLink' -or $p.DisplayVersion -ne $env:PURETV_UPDATE_VERSION){throw 'Installed version was not confirmed'}")
         .env("PURETV_UPDATE_VERSION", version);
     run(&mut command, Duration::from_secs(30), cancel).map(|_| ())
+}
+
+// An in-place replacement may retain the previous bundle directory. Both names
+// require the same application identifier, executable and installation checks.
+#[cfg(target_os = "macos")]
+fn is_installed_bundle_name(path: &Path) -> bool {
+    matches!(
+        path.file_name().and_then(|name| name.to_str()),
+        Some(APP_NAME | "pureTV Manager.app")
+    )
 }
 
 #[cfg(target_os = "macos")]
 fn installed_bundle(executable: &Path) -> Result<PathBuf, String> {
     let bundle = executable
         .ancestors()
-        .find(|p| p.file_name().is_some_and(|n| n == APP_NAME))
-        .ok_or("请从已安装的 pureTV Manager.app 检查更新")?;
+        .find(|p| is_installed_bundle_name(p))
+        .ok_or("请从已安装的 PlayLink.app 检查更新")?;
     if bundle.starts_with("/Volumes")
         || bundle
             .components()
             .any(|p| p.as_os_str() == "AppTranslocation")
     {
-        return Err("请先将 pureTV Manager 移入 Applications，再进行自动更新".into());
+        return Err("请先将 PlayLink 移入 Applications，再进行自动更新".into());
     }
     if executable != bundle.join("Contents/MacOS/puretv-desktop")
         || fs::symlink_metadata(bundle)
@@ -798,7 +808,7 @@ fn shell_quote(path: &Path) -> Result<String, String> {
 fn install_macos(directory: &Path, plan: &Plan, cancel: &AtomicBool) -> Result<MacChange, String> {
     let target = plan.target.as_ref().ok_or("macOS 更新目标无效")?;
     if !target.is_absolute()
-        || target.file_name().is_none_or(|n| n != APP_NAME)
+        || !is_installed_bundle_name(target)
         || fs::symlink_metadata(target)
             .map_err(|_| "当前客户端不存在")?
             .is_symlink()

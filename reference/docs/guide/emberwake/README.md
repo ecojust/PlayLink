@@ -8,7 +8,7 @@ pureTV 将手柄按键映射到《长夜薪火》原有的键盘、鼠标和菜�
 
 如果选择在作者网站游玩，可通过用户脚本管理器安装同一份适配脚本。以前在作者网站保存的进度仍可在那里读取。GitHub Pages 的进度保存在当前浏览器的 pureTV 网址下。[原作网站](https://dylanslife.com/games/emberwake/) · [作者站适配脚本](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js)
 
-pureTV 管理器游戏入口和由它准备的电视 APK 自带手柄适配。管理器第一次准备游戏时从原站下载版本 `4243102677`，按[文件清单](../../../../tools/pc-games/emberwake-original.json)中的大小和 SHA-256 校验。电视上的手机手柄使用菜单里的房间二维码连接。
+从 PlayLink 打开游戏或用它准备电视 APK，均可使用手柄。管理器第一次准备游戏时从原站下载版本 `4243102677`，按[文件清单](../../../../tools/pc-games/emberwake-original.json)中的大小和 SHA-256 校验。电视上的手机手柄使用菜单里的房间二维码连接。
 
 在线英雄对话需要在作者网站的对话面板填入自己的 DeepSeek API 密钥，并能连通该服务。管理器和电视的离线游戏环境限制外部 API 访问。
 

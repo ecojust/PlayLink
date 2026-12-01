@@ -53,7 +53,7 @@ export function packageInsight(packageName, overrides = {}) {
 export function clientUpdate(overrides = {}) {
   return {
     currentVersion:managerVersion,platform:'macos-arm64',supported:true,status:'upToDate',available:false,
-    latestVersion:managerVersion,revision:'e'.repeat(64),fileName:`pureTV-Manager-${managerVersion}-macos-arm64.dmg`,bytes:4866503,
+    latestVersion:managerVersion,revision:'e'.repeat(64),fileName:`PlayLink-${managerVersion}-macos-arm64.dmg`,bytes:4866503,
     sourceUrl:'https://apps.b14f.com/client/',checkedAt:1793358000000,...overrides,
   };
 }
@@ -257,7 +257,7 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
           if (command === options.failMcpInfo) throw new Error(command + ' unavailable');
           const game = command === 'game_mcp_info';
           const sessionPath = game ? '/Users/test/game-mcp-session.json' : '/Users/test/mcp-session.json';
-          const server = {command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop', args:[game ? '--game-mcp' : '--mcp', sessionPath]};
+          const server = {command:'/Applications/PlayLink.app/Contents/MacOS/puretv-desktop', args:[game ? '--game-mcp' : '--mcp', sessionPath]};
           return {config:{mcpServers:{[game ? 'puretv-games' : 'puretv']:server}}, sessionPath};
         }
         if(command==='get_launcher_covers')return structuredClone(covers);

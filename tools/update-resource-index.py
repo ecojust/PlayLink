@@ -90,7 +90,7 @@ def management_table(tool_apps, locale):
         platforms = 'Windows, macOS, Linux'
         guide = 'reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager'
         download = 'Download'
-    manager = card_link(guide, f'reference/docs/previews/manager-{locale}.png', 'pureTV Manager', '')
+    manager = card_link(guide, f'reference/docs/previews/manager-{locale}.png', 'PlayLink', '')
     manager += f'<br>{description}<br>{platforms}<br><a href="{release}">{download} {version}</a>'
     cards = [manager]
     cards.extend(resource_card(key, info, 'tv-apps/', locale, show_download=True) for key, info in tool_apps)

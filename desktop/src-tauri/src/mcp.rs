@@ -39,16 +39,16 @@ impl Service {
     fn settings(self) -> ServiceSettings {
         match self {
             Self::Device => ServiceSettings {
-                name: "pureTV Manager",
-                instructions: "Manage the current TV and Android user in the open pureTV Manager. get_state/get_status show actual results. Protected core components cannot be disabled/uninstalled. SDK download requires user license acceptance.",
+                name: "PlayLink",
+                instructions: "Manage the current TV and Android user in the running PlayLink app. get_state/get_status show actual results. Protected core components cannot be disabled/uninstalled. SDK download requires user license acceptance.",
                 config_key: "puretv",
                 cli_flag: "--mcp",
                 session_file: "mcp-session.json",
                 http_path: "/mcp",
             },
             Self::Games => ServiceSettings {
-                name: "pureTV Games",
-                instructions: "Register and run local web games in the open pureTV Manager and inspect or test controller input. Games run on this computer without a TV. Check localGameId and the active session before sending test input.",
+                name: "PlayLink Games",
+                instructions: "Register and run local web games in the running PlayLink app and inspect or test controller input. Games run on this computer without a TV. Check localGameId and the active session before sending test input.",
                 config_key: "puretv-games",
                 cli_flag: "--game-mcp",
                 session_file: "game-mcp-session.json",
@@ -421,7 +421,7 @@ pub fn start(
 pub fn relay(service: Service, path: &Path) -> Result<(), String> {
     let mut data = Vec::new();
     fs::File::open(path)
-        .map_err(|_| "请先打开 pureTV 管理器，再连接 MCP")?
+        .map_err(|_| "请先打开 PlayLink，再连接 MCP")?
         .take(8193)
         .read_to_end(&mut data)
         .map_err(|_| "无法读取 MCP 会话文件")?;
@@ -835,7 +835,7 @@ mod tests {
                 "puretv",
                 "--mcp",
                 "mcp-session.json",
-                "pureTV Manager",
+                "PlayLink",
                 "/mcp",
             ),
             (
@@ -845,7 +845,7 @@ mod tests {
                 "puretv-games",
                 "--game-mcp",
                 "game-mcp-session.json",
-                "pureTV Games",
+                "PlayLink Games",
                 "/game-mcp",
             ),
         ] {
@@ -964,7 +964,7 @@ mod tests {
             .send()
             .unwrap();
         let value: Value = serde_json::from_slice(&response.bytes().unwrap()).unwrap();
-        assert_eq!(value["result"]["serverInfo"]["name"], "pureTV Manager");
+        assert_eq!(value["result"]["serverInfo"]["name"], "PlayLink");
         let url = endpoint.url.clone();
         let token = endpoint.token.clone();
         let other = client.clone();

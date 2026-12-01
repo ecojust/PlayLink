@@ -1,14 +1,14 @@
-# pureTV 电视系统管理器
+# PlayLink 电视系统管理器
 
-**pureTV Manager 0.10.7** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
+**PlayLink 0.10.8** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
 
-下载：[0.10.7 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.7)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
+下载：[0.10.8 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
 
-在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 pureTV Wi-Fi 手柄。弹窗为每只已连接的手柄显示一个 3D 模型，按键随按下和松开实时高亮与复位。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../puretv-joystick/README.md#网页游戏-sdk)
+在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 pureTV Wi-Fi 手柄。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称，模型上的按键随按下和松开实时高亮与复位。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../puretv-joystick/README.md#网页游戏-sdk)
 
 **0.10.0**统一从游戏库下载后游玩。在「游戏 → 线上游戏」中点击可玩的封面，管理器会从 `apps.b14f.com/game-library/web/` 下载游戏文件，校验后从本机启动。自 0.10.2 起，若服务器尚未同步《地平线驾驶》的当前配乐版本，管理器会从自己的 GitHub 版本标签下载这款游戏。封面右下角出现「已下载」后可离线重玩，升级管理器会保留下载。尚未提供桌面游戏包的卡片会提示暂不可玩。「部署到电视」可准备 APK 并安装到已授权的电视。《Kart Rush》和《CF 运输船》首次部署时会另行下载正式电视安装包。[使用说明](../reference/docs/guide/README.md#在电脑上玩)
 
-0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，现从 `launcher/` 和 `media/` 读取电视应用，从 `client/` 读取管理器更新。论坛仍使用 Gitee Issues。**0.5.7 及更早版本请从上方发布页手动安装 0.10.7**，旧客户端不会自动切换下载地址。
+0.5.9 将 APK 市场和客户端更新迁移到 [apps.b14f.com](https://apps.b14f.com/launcher/)，现从 `launcher/` 和 `media/` 读取电视应用，从 `client/` 读取管理器更新。论坛仍使用 Gitee Issues。**从 pureTV Manager 0.10.7 或更早版本升级时，请退出旧客户端，从上方发布页手动安装一次 PlayLink。** macOS 用户请将新应用拖入「应用程序」，从 PlayLink 启动。原有配置和已下载的游戏沿用同一数据目录。
 
 0.8.1 内置完整游戏资源，较早版本更新器的单文件上限为 256 MiB。若提示文件过大，可直接从发布页下载对应平台的安装文件并覆盖安装。
 
@@ -47,26 +47,26 @@
 
 ## macOS 安装与首次打开
 
-提供 **Apple Silicon ARM64** 和 **Intel x86_64** 两种 DMG，最低系统均为 **macOS 11**，请按电脑芯片选择。打开 DMG，将 `pureTV Manager.app` 拖入 `Applications`，再从「应用程序」打开。
+提供 **Apple Silicon ARM64** 和 **Intel x86_64** 两种 DMG，最低系统均为 **macOS 11**，请按电脑芯片选择。打开 DMG，将 `PlayLink.app` 拖入 `Applications`，再从「应用程序」打开。
 
 应用对整个 `.app` 执行 ad-hoc 签名，最低系统版本为 macOS 11。**ad-hoc 签名不是 Developer ID 签名，也不代表通过 Apple 公证**；首次打开仍可能出现来源或开发者验证提示。
 
-- 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 pureTV Manager 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
-- 提示「已损坏，无法打开」：先从本仓库的 [0.10.7 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.7) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
+- 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 PlayLink 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
+- 提示「已损坏，无法打开」：先从本仓库的 [0.10.8 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
 
   ```bash
   cd ~/Downloads
-  shasum -a 256 pureTV-Manager-0.10.7-macos-arm64.dmg
+  shasum -a 256 PlayLink-0.10.8-macos-arm64.dmg
   ```
 
-  Intel Mac 将上述文件名换为 `pureTV-Manager-0.10.7-macos-x64.dmg`。
+  Intel Mac 将上述文件名换为 `PlayLink-0.10.8-macos-x64.dmg`。
 
   将输出的完整 SHA256 与 `SHA256SUMS.txt` 中同名文件的一行比较；不一致时重新下载，不要打开该副本。校验一致后，重新将 DMG 中的应用拖入「应用程序」，覆盖旧版。
 
   如果校验一致、确认文件来自本仓库，重新安装后仍因下载隔离属性被拦截，可在终端对这一份可信应用解除隔离，然后再打开：
 
   ```bash
-  xattr -dr com.apple.quarantine "/Applications/pureTV Manager.app"
+  xattr -dr com.apple.quarantine "/Applications/PlayLink.app"
   ```
 
   此命令仅移除上述应用的下载隔离属性，不使用 `sudo`，不关闭全局 Gatekeeper。如果仍打不开，请提供完整提示和 macOS 版本；不要扩大命令作用范围。**此方法不适用于「将损坏电脑」或其他恶意软件警报。**
@@ -90,7 +90,7 @@
 
 ### 连接失败排查
 
-- **No route to host／无法通过局域网到达**：电脑当前无法到达电视，先确认电视在线且 IP 未变化，电脑与电视处于可互通的局域网，检查 VPN、防火墙和路由器访客网络／设备隔离。如果使用 macOS，进入「系统设置 → 隐私与安全性 → 本地网络」允许 pureTV Manager，然后重新打开应用连接。
+- **No route to host／无法通过局域网到达**：电脑当前无法到达电视，先确认电视在线且 IP 未变化，电脑与电视处于可互通的局域网，检查 VPN、防火墙和路由器访客网络／设备隔离。如果使用 macOS，进入「系统设置 → 隐私与安全性 → 本地网络」允许 PlayLink，然后重新打开应用连接。
 - **Connection refused／拒绝连接**：检查电视是否开启网络 ADB 调试，以及端口是否与电视显示一致；端口不一定是 5555。
 - **连接超时**：检查电视是否休眠、地址／端口、网络和防火墙是否放行。
 
