@@ -798,7 +798,7 @@
         content: none;
       }
       #scoreboard.muted .sb-label::before {
-        content: 'Muted';
+        content: '已静音';
         display: inline-block;
         margin-right: 8px;
         padding: 2px 5px 2px 17px;
@@ -1579,7 +1579,7 @@
         box-shadow: 0 0 16px rgba(31, 201, 194, 0.4), inset 0 0 12px rgba(31, 201, 194, 0.25);
       }
       #touch-knob::after {
-        content: 'Run';
+        content: '奔跑';
         position: absolute;
         inset: 0;
         display: grid;
@@ -4324,12 +4324,12 @@ globalThis.PlayLinkChinese.install({
              on once the game code has arrived (`setBootStage`). -->
         <div class="boot-status">
           <span class="boot-label"><span class="boot-text">
-            <span class="boot-msg boot-msg-download">Downloading game</span>
-            <span class="boot-msg boot-msg-slow">Still downloading…</span>
-            <span class="boot-msg boot-msg-stuck">Slow connection — try reloading</span>
-            <span class="boot-msg boot-msg-build">Building laboratory</span>
-            <span class="boot-msg boot-msg-compile">Warming up shaders</span>
-            <span class="boot-msg boot-msg-rebuild">Rebuilding laboratory</span>
+            <span class="boot-msg boot-msg-download">正在下载游戏</span>
+            <span class="boot-msg boot-msg-slow">仍在下载…</span>
+            <span class="boot-msg boot-msg-stuck">连接较慢，请尝试重新加载</span>
+            <span class="boot-msg boot-msg-build">正在生成实验室</span>
+            <span class="boot-msg boot-msg-compile">正在预热着色器</span>
+            <span class="boot-msg boot-msg-rebuild">正在重建实验室</span>
           </span></span>
           <span class="boot-bar"><b></b><i></i></span>
         </div>
@@ -4461,7 +4461,7 @@ globalThis.PlayLinkChinese.install({
            stays in view on the right; narrow screens stack it centred. -->
       <div class="overlay overlay-live title-screen" id="screen-title" role="dialog" aria-labelledby="title-name">
         <div class="menu-panel title-panel stagger">
-          <div class="title-kicker"><span class="kicker-lamp" aria-hidden="true"></span>Specimen containment facility</div>
+          <div class="title-kicker"><span class="kicker-lamp" aria-hidden="true"></span>标本收容设施</div>
           <div class="title" id="title-name" role="heading" aria-level="1" aria-label="猫爪射击 3D">
             <div class="title-main" aria-hidden="true">
               <span class="title-clawd">CLAWD</span>
@@ -4470,24 +4470,24 @@ globalThis.PlayLinkChinese.install({
           </div>
           <div class="tagline">封锁失效 <span class="tagline-sub">深入实验室，抵达核心</span></div>
           <div class="btn-row title-actions">
-            <button class="btn btn-primary" id="btn-start" data-autofocus aria-describedby="start-desc">进入实验室<small class="btn-sub" id="start-desc"><span class="sub-idle">A new lab every run</span><span class="sub-busy">Building laboratory…</span></small><span class="btn-load" aria-hidden="true"></span></button>
-            <button class="btn btn-daily" id="btn-daily" aria-describedby="daily-desc">每日挑战<small class="btn-sub" id="daily-desc"><span class="sub-idle">Same lab for every player today</span><span class="sub-busy">Building today's lab…</span></small><span class="btn-load" aria-hidden="true"></span></button>
+            <button class="btn btn-primary" id="btn-start" data-autofocus aria-describedby="start-desc">进入实验室<small class="btn-sub" id="start-desc"><span class="sub-idle">每次行动都会生成新的实验室</span><span class="sub-busy">Building laboratory…</span></small><span class="btn-load" aria-hidden="true"></span></button>
+            <button class="btn btn-daily" id="btn-daily" aria-describedby="daily-desc">每日挑战<small class="btn-sub" id="daily-desc"><span class="sub-idle">今天所有玩家挑战同一座实验室</span><span class="sub-busy">Building today's lab…</span></small><span class="btn-load" aria-hidden="true"></span></button>
             <button class="btn" id="btn-options">选项</button>
           </div>
           <div class="title-records" id="title-records" hidden></div>
           <div class="hint hint-desktop">
-            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; mouse aim
-            &nbsp;·&nbsp; click fire<br />
-            <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>Space</kbd> dash
-            &nbsp;·&nbsp; <kbd>Esc</kbd> pause &nbsp;·&nbsp; <kbd>M</kbd> mute
+            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 &nbsp;·&nbsp; 鼠标瞄准
+            &nbsp;·&nbsp; 点击射击<br />
+            <kbd>Shift</kbd> 奔跑 &nbsp;·&nbsp; <kbd>Space</kbd> 闪避
+            &nbsp;·&nbsp; <kbd>Esc</kbd> 暂停 &nbsp;·&nbsp; <kbd>M</kbd> 静音
           </div>
           <div class="hint hint-touch">
-            Left stick moves &nbsp;·&nbsp; push past the rim to run<br />
-            Drag right to aim &nbsp;·&nbsp; hold <b>Fire</b> and slide to shoot while turning
-            &nbsp;·&nbsp; <b>Dash</b> dodges
+            左摇杆移动 &nbsp;·&nbsp; 推到外圈奔跑<br />
+            拖动右侧瞄准 &nbsp;·&nbsp; 按住<b>射击</b>并滑动可边转向边射击
+            &nbsp;·&nbsp; 按<b>闪避</b>躲开攻击
           </div>
-          <div class="pad-controls">↑↓ 前后 · ←→ 转向 · A 射击 · B 闪避<br>X + 方向 平移 / 仰俯 · Y 奔跑 · START 暂停</div><div class="orientation-note">Landscape plays best — portrait works too</div>
-          <div class="project-credit">A fan project by <a href="https://github.com/VibezZzCoder/clawd-pop" target="_blank" rel="noopener noreferrer">VibezZzCoder</a></div>
+          <div class="pad-controls">↑↓ 前后 · ←→ 转向 · A 射击 · B 闪避<br>X + 方向 平移 / 仰俯 · Y 奔跑 · START 暂停</div><div class="orientation-note">建议横屏游玩，也支持竖屏</div>
+          <div class="project-credit">同人作品，作者为 <a href="https://github.com/VibezZzCoder/clawd-pop" target="_blank" rel="noopener noreferrer">VibezZzCoder</a></div>
         </div>
         <div class="title-lab-chip" aria-hidden="true"><span>Lab</span><b id="title-lab"></b></div>
       </div>
@@ -4509,12 +4509,12 @@ globalThis.PlayLinkChinese.install({
           </div>
           <div class="pause-note" id="pause-note" aria-live="polite"></div>
           <div class="hint hint-desktop">
-            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; mouse aim &nbsp;·&nbsp; click fire<br />
-            <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>Space</kbd> dash &nbsp;·&nbsp; <kbd>M</kbd> mute<br />
-            <kbd>Esc</kbd> resume &nbsp;·&nbsp; <kbd>R</kbd> twice restarts
+            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 &nbsp;·&nbsp; 鼠标瞄准 &nbsp;·&nbsp; 点击射击<br />
+            <kbd>Shift</kbd> 奔跑 &nbsp;·&nbsp; <kbd>Space</kbd> 闪避 &nbsp;·&nbsp; <kbd>M</kbd> 静音<br />
+            <kbd>Esc</kbd> 继续 &nbsp;·&nbsp; 连按两次 <kbd>R</kbd> 重新开始
           </div>
-          <div class="hint hint-touch">Tap anywhere off a button to resume</div>
-          <div class="orientation-note">Landscape plays best — portrait works too</div>
+          <div class="hint hint-touch">点按按钮以外的区域继续</div>
+          <div class="orientation-note">建议横屏游玩，也支持竖屏</div>
         </div>
       </div>
 
@@ -4572,14 +4572,14 @@ globalThis.PlayLinkChinese.install({
               <div class="setting setting-keys opt-mouse-only" role="group" aria-label="Keys">
                 <span class="setting-name">Keys</span>
                 <dl class="keymap">
-                  <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
-                  <div><dt><kbd>Mouse</kbd></dt><dd>Aim · click to fire</dd></div>
-                  <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
-                  <div><dt><kbd>Space</kbd></dt><dd>Dash</dd></div>
-                  <div><dt><kbd>Esc</kbd></dt><dd>Pause</dd></div>
-                  <div><dt><kbd>R</kbd> <kbd>R</kbd></dt><dd>Restart</dd></div>
-                  <div><dt><kbd>M</kbd></dt><dd>Mute</dd></div>
-                  <div><dt><kbd>F3</kbd></dt><dd>Diagnostics</dd></div>
+                  <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>移动</dd></div>
+                  <div><dt><kbd>Mouse</kbd></dt><dd>瞄准 · 点击射击</dd></div>
+                  <div><dt><kbd>Shift</kbd></dt><dd>奔跑</dd></div>
+                  <div><dt><kbd>Space</kbd></dt><dd>闪避</dd></div>
+                  <div><dt><kbd>Esc</kbd></dt><dd>暂停</dd></div>
+                  <div><dt><kbd>R</kbd> <kbd>R</kbd></dt><dd>重新开始</dd></div>
+                  <div><dt><kbd>M</kbd></dt><dd>静音</dd></div>
+                  <div><dt><kbd>F3</kbd></dt><dd>诊断</dd></div>
                 </dl>
               </div>
               <!-- Touch sessions on haptic-capable hardware only (input/Haptics.ts). -->

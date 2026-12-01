@@ -9305,8 +9305,8 @@
         },
         {
           "path": "web/clawd-pop/android-entry.html",
-          "bytes": 223419,
-          "sha256": "1c4d19364ca246c4b5d6c1de5c4a029cc8b0214cbe4591b1e79c97d1a14cb2f2"
+          "bytes": 223490,
+          "sha256": "881857e538858eea465f7f42774c1efa659a64c3084fcebc5a2faba307940498"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9380,8 +9380,8 @@
         },
         {
           "path": "web/clawd-pop/tv.html",
-          "bytes": 223570,
-          "sha256": "98d3e59dc4e925ee9cd9ad3ce21278bf0b1cb3795810d47a6ce4afb2f425e280"
+          "bytes": 223641,
+          "sha256": "1ac774ced44b2948e558a2ee8b7fbfc839041e19dd8b67fb2a02607c9aa28950"
         },
         {
           "path": "web/clawd-pop/webgl.js",
@@ -14916,8 +14916,8 @@
         },
         {
           "path": "web/valle-morta/assets/index-DvFC06Uc.css",
-          "bytes": 41517,
-          "sha256": "d5f1217d2497b25626a24ef6fa47a6fbeb851b06d41d03415f5021dc6d5e7cf5"
+          "bytes": 41518,
+          "sha256": "96d9411859e1ebc4e3ee037361de8aa033a746f11ec313210cd4561ae88325e4"
         },
         {
           "path": "web/valle-morta/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
