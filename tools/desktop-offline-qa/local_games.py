@@ -1,4 +1,4 @@
-"""Verify the repository's local games using the installed Manager and Android TV display."""
+"""Verify the repository's local games using the installed desktop app and Android TV."""
 from io import BytesIO
 import hashlib
 import json
@@ -29,7 +29,9 @@ def register_samples(manager, session, samples):
     try:
         init = request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
                        "clientInfo": {"name": "offline-tv", "version": "1"}}, 1)
-        assert init["serverInfo"]["name"] == "pureTV Games"
+        server = init["serverInfo"]
+        version = tuple(map(int, server["version"].split(".")))
+        assert server["name"] == ("PlayLink Games" if version >= (0, 10, 8) else "pureTV Games"), server
         relay.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
         for serial, folder in enumerate(samples, 2):
             manifest = json.loads((folder / "game.json").read_text())
