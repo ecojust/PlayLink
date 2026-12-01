@@ -255,6 +255,7 @@ jobs:
             reference/game-kit
             reference/docs/puzzle-nine/browser
             tools
+            playlink-joystick
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
