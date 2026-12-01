@@ -183,6 +183,9 @@ try {
   await test('Joystick clamps diagonal magnitude, ignores second stick pointer and resets on blur', async () => {
     const { context, page } = await fixture();
     const origin = await dragStick(page, 21, 200, 200, await zonePoint(page, .3, .4));
+    // A heartbeat can throttle the move; wait for the first movement packet from this gesture.
+    await page.waitForFunction(() => window.__sent.some(frame =>
+      frame.type === 'input' && (frame.x !== 0 || frame.y !== 0)), null, { timeout: 3000 });
     const diagonal = await input(page);
     assert.ok(Math.abs(diagonal.x - .707) < .002 && Math.abs(diagonal.y - .707) < .002);
     await press(page, 'joystick-zone', 22, await zonePoint(page, .8, .7));
