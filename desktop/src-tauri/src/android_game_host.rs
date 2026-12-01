@@ -16,6 +16,20 @@ use std::{
 use zip::{write::SimpleFileOptions, CompressionMethod, ZipArchive, ZipWriter};
 
 const HOST: &[u8] = include_bytes!("../../web-game-templates/android-host.zip");
+const PHONE_CONTROLLER: [(&str, &[u8]); 3] = [
+    (
+        "controller.html",
+        include_bytes!("../../../reference/game-kit/web/controller.html"),
+    ),
+    (
+        "controller.css",
+        include_bytes!("../../../reference/game-kit/web/controller.css"),
+    ),
+    (
+        "controller.js",
+        include_bytes!("../../../reference/game-kit/web/controller.js"),
+    ),
+];
 const ORIGINAL: &str = "com.ecojust.neonrushtv";
 const SIGNATURE_ALGORITHM: u32 = 0x0103; // RSA PKCS#1 v1.5 with SHA-256
 
@@ -294,7 +308,70 @@ pub(crate) fn build<'a>(
     if !index.contains(&"tv.html") {
         return Err("游戏缺少 Android 入口".into());
     }
+    if !index.contains(&"controller.html") && index.contains(&"game-config.json") {
+        let config = fs::File::open(root.join("web").join(id).join("game-config.json"))?;
+        let config: serde_json::Value = serde_json::from_reader(config)?;
+        if config["phoneControllerButtons"]
+            .as_u64()
+            .is_some_and(|count| count > 0)
+        {
+            for (name, data) in PHONE_CONTROLLER {
+                if !index.contains(&name) {
+                    archive.start_file(format!("assets/{name}"), compressed)?;
+                    archive.write_all(data)?;
+                    index.push(name);
+                }
+            }
+        }
+    }
     archive.start_file("assets/assets-index.json", compressed)?;
     serde_json::to_writer(&mut archive, &index)?;
     finish(directory, archive, output, cancel)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn phone_enabled_project_exports_the_shared_phone_page_and_indexes_its_assets() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path();
+        let game = root.join("web/original");
+        fs::create_dir_all(&game).unwrap();
+        fs::write(game.join("thumb.png"), []).unwrap();
+        fs::write(game.join("android-entry.html"), "<title>露境</title>").unwrap();
+        fs::write(
+            game.join("game-config.json"),
+            r#"{"phoneControllerButtons":9}"#,
+        )
+        .unwrap();
+        let files = [
+            "web/original/android-entry.html",
+            "web/original/game-config.json",
+        ];
+        let mut buffer = Vec::new();
+        build(
+            root,
+            root,
+            "original",
+            files.into_iter(),
+            "露境",
+            &mut buffer,
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        let mut apk = ZipArchive::new(Cursor::new(buffer)).unwrap();
+        let index: Vec<String> =
+            serde_json::from_reader(apk.by_name("assets/assets-index.json").unwrap()).unwrap();
+        for (name, expected) in PHONE_CONTROLLER {
+            assert_eq!(index.iter().filter(|path| path.as_str() == name).count(), 1);
+            let mut actual = Vec::new();
+            apk.by_name(&format!("assets/{name}"))
+                .unwrap()
+                .read_to_end(&mut actual)
+                .unwrap();
+            assert_eq!(actual, expected);
+        }
+    }
 }

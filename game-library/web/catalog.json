@@ -9436,8 +9436,8 @@
         },
         {
           "path": "web/operation-ironhold/android-entry.html",
-          "bytes": 307587,
-          "sha256": "85f8f9f2ad91b4646038a15e78b12ad25cc7e8019869712efe7b7ef1e6e3947c"
+          "bytes": 307571,
+          "sha256": "0e58cb28ded0eb50cc05c4edc169d675deffa84fa1cdbd1eed271d1572b3b382"
         },
         {
           "path": "web/operation-ironhold/controller.css",
@@ -9516,8 +9516,8 @@
         },
         {
           "path": "web/operation-ironhold/tv.html",
-          "bytes": 307738,
-          "sha256": "9b212e9bc2e7b32fa3833be2066487aad2093668fb2e99dc3e7aa6eb202c1e5b"
+          "bytes": 307722,
+          "sha256": "ddcf7bdeb5ae6c38f55c8776d76266efa213dca9596c10614889e9a9fa76b335"
         }
       ]
     },
