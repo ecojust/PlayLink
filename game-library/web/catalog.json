@@ -4930,8 +4930,8 @@
         },
         {
           "path": "web/kart-royale/android-entry.html",
-          "bytes": 20328,
-          "sha256": "aa1df1daa22122663919730d6b16177df00694708adef845e4c46920ca7304b2"
+          "bytes": 20573,
+          "sha256": "78e20b3de5a4302e88dae879855f23ab83b26b85c75f60ae5f092e47b444d6c1"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -5020,8 +5020,8 @@
         },
         {
           "path": "web/kart-royale/tv.html",
-          "bytes": 20479,
-          "sha256": "2750138436986b846289c7adacddd461cf6ba135e7dad878d3ce7f200ca7478a"
+          "bytes": 20724,
+          "sha256": "d5c61781ba286a02aced8c75712996668efe484eda434bbfc046102f95934588"
         }
       ]
     },
