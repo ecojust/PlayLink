@@ -2330,8 +2330,8 @@
         },
         {
           "path": "web/night-racer/android-entry.html",
-          "bytes": 1249819,
-          "sha256": "d3ed4901d390a06e7f65051cc85bb4ca684be5910d6e7de7b9a62b0b486159d6"
+          "bytes": 1249766,
+          "sha256": "df1fb0d9865b4476f1c03860dd659eca897e9431f446b5577226bf154ede1818"
         },
         {
           "path": "web/night-racer/controller.css",
@@ -2525,8 +2525,8 @@
         },
         {
           "path": "web/night-racer/tv.html",
-          "bytes": 1249970,
-          "sha256": "8ce6c0bcd165d7d40d5666c35b8e6a2b6be6404542bc33dbc36dfc01138813b5"
+          "bytes": 1249917,
+          "sha256": "f9cc0a4fc4f10b8ee80fda80ad6866b498b4f0cb084d0a2f02c85dd40f0eb266"
         }
       ]
     },
