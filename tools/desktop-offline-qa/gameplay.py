@@ -1,6 +1,6 @@
 """Cold-start installed game URLs with Chromium isolated from the internet.
 
-Install Python packages playwright and Pillow, then use the running Manager game base.
+Install Python packages playwright and Pillow, then use the running desktop app's game base.
 
 python tools/desktop-offline-qa/gameplay.py --base http://127.0.0.1:PORT/games/TOKEN/ \
     --browser /usr/bin/chromium --report /tmp/gameplay.json

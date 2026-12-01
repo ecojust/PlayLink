@@ -6,7 +6,7 @@
 
 | Directory | What you’ll find there |
 | --- | --- |
-| [desktop/](../../../desktop/README.md) | The desktop TV manager, including its interface, ADB operations and Tauri host. |
+| [desktop/](../../../desktop/README.md) | PlayLink, the desktop TV manager, including its interface, ADB operations and Tauri host. |
 | [tv-apps/](../../../tv-apps/README.md) | Source, APKs and manifests for published TV launchers and applications. |
 | [reference/joystick-games/](../../joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
 | [puretv-joystick/](../../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
@@ -19,21 +19,21 @@ For changes and test results across versions 0.5.0–0.5.2 of the nine Android T
 
 | Component | Starting point |
 | --- | --- |
-| Desktop manager | Build the interface in `desktop/`, run the Rust core and Tauri host tests, and run the UI tests. [Build commands and platforms (Chinese)](../../../desktop/README.md#开发与验证) |
+| PlayLink | Build the interface in `desktop/`, run the Rust core and Tauri host tests, and run the UI tests. [Build commands and platforms (Chinese)](../../../desktop/README.md#开发与验证) |
 | TV launchers and apps | The Android Gradle projects use Android SDK Platform 35 and Build Tools 34.0.0. For example, from `tv-apps/launcher/puretv/`, run `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`. [Development and verification (Chinese)](../../README-development.md#开发与验证) |
 | Game Kit games | Keep gameplay and offline assets in the game's directory and reuse Game Kit's Android host. [Toolchain, build, signing and checks](../../game-kit/BUILD.md) |
 | Published resources | Each first-party software directory holds its APK, preview, licenses and SHA256 checksums. Each TV app's 64×64 `logo.svg` supplies its icon for the layout editor. Update the manifests and indexes when adding a resource or version. [App resource convention (Chinese)](../../README-development.md#应用资源与-logosvg-约定) · [Maintenance commands](../resource-maintenance.md) |
 
 ## MCP and agents
 
-Starting with 0.10.0, Manager provides two stdio services. Copy the configuration for your task into your agent client and keep the manager open. To use both, add both entries to the same `mcpServers` object.
+PlayLink provides two stdio services. Copy the configuration for your task into your agent client and keep the manager open. To use both, add both entries to the same `mcpServers` object.
 
 - **Games → Local games** provides `puretv-games`, using `--game-mcp` and `game-mcp-session.json`. Its six tools register, list and open local web games, describe the controller protocol, inspect controller state and send a test button press.
 - **Connection → Device MCP** provides `puretv`, using `--mcp` and `mcp-session.json`. The agent shares the current TV, Android user, ADB settings and operation history with the window. Call `get_state` to check the device before managing apps, launcher layouts or market downloads.
 
 The published 0.9.0 release shows the same `puretv` configuration on both pages and includes both game and device tools. [Configuration, tool parameters and game examples (Chinese)](../../../desktop/docs/mcp.md)
 
-For a local game targeting the current source, put `index.html`, `game.json` and a cover image in the static build folder. A manifest can contain `{"title":"Orchard Snake","cover":"cover.png"}`. Select the cover to play on your computer or choose **Deploy to TV** to package the same folder for an authorized TV. On either device, read `puretvSocket` from the launch URL and open that WebSocket to receive `puretv:controller-state` messages. MCP test inputs target the desktop session. [Ready-to-add game example](../../../desktop/docs/examples/snake/) · [Controller protocol (Chinese)](../../../desktop/docs/mcp.md#接入自制网页游戏)
+For a local game targeting PlayLink, put `index.html`, `game.json` and a cover image in the static build folder. A manifest can contain `{"title":"Orchard Snake","cover":"cover.png"}`. Select the cover to play on your computer or choose **Deploy to TV** to package the same folder for an authorized TV. On either device, read `puretvSocket` from the launch URL and open that WebSocket to receive `puretv:controller-state` messages. MCP test inputs target the desktop session. [Ready-to-add game example](../../../desktop/docs/examples/snake/) · [Controller protocol (Chinese)](../../../desktop/docs/mcp.md#接入自制网页游戏)
 
 ## Custom launcher layouts
 

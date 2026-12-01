@@ -91,6 +91,9 @@ try {
   }
   browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM_PATH || undefined, args:['--no-sandbox']});
   await check('browser preview never pretends to connect', async p => {
+    assert.equal(await p.title(), 'PlayLink');
+    const brand = p.getByRole('link', {name:'PlayLink 电视管理器'});
+    assert.equal(await brand.innerText(), 'PlayLink');
     assert.match(await p.locator('.warning-banner').innerText(), /浏览器预览/);
     assert.equal(await act(p,'connect').isDisabled(), true);
     assert.equal(await act(p,'download-adb').isDisabled(), true);
@@ -217,7 +220,7 @@ try {
       const copied = await p.evaluate(() => navigator.clipboard.readText());
       assert.equal(copied, visible);
       assert.deepEqual(JSON.parse(copied), {mcpServers:{
-        [key]:{command:'/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop', args:[flag, '/Users/test/' + session]}
+        [key]:{command:'/Applications/PlayLink.app/Contents/MacOS/puretv-desktop', args:[flag, '/Users/test/' + session]}
       }});
     }
     await p.getByRole('heading', {name:'设备 MCP'}).waitFor();
@@ -908,7 +911,7 @@ try {
   const updateAction=(p,name)=>updateDialog(p).locator(`[data-client-update-action="${name}"]`).first();
   const updateRequests=p=>p.evaluate(()=>window.__clientUpdateRequests);
   const updateInstalls=async p=>(await updateRequests(p)).filter(item=>item.command==='install_client_update');
-  const newerClient=clientUpdate({status:'available',available:true,latestVersion:'0.4.12',fileName:'pureTV-Manager-0.4.12-macos-arm64.dmg',bytes:5242880});
+  const newerClient=clientUpdate({status:'available',available:true,latestVersion:'0.4.12',fileName:'PlayLink-0.4.12-macos-arm64.dmg',bytes:5242880});
   async function startupUpdate(p) {await p.waitForFunction(()=>window.__clientUpdateRequests.some(item=>item.command==='check_client_update'));}
   async function openUpdate(p,state='available') {
     await act(p,'client-update').click();
@@ -945,7 +948,7 @@ try {
     const text=await updateDialog(p).innerText();
     assert.match(text,/0\.4\.12/);assert.ok(text.includes(newerClient.currentVersion));
     assert.match(text,/Apple Silicon/);assert.match(text,/5\.0 MiB/);
-    assert.match(text,/pureTV-Manager-0\.4\.12-macos-arm64\.dmg/);
+    assert.match(text,/PlayLink-0\.4\.12-macos-arm64\.dmg/);
     assert.doesNotMatch(text,/更新来源|https:\/\/apps\.b14f\.com\/client\//);
     assert.equal(await updateAction(p,'install').isEnabled(),true);
     await updateAction(p,'source').click();assert.deepEqual(await p.evaluate(()=>window.__resources),['client']);
@@ -994,7 +997,7 @@ try {
   },snapshot(),{clientUpdate:newerClient,holdActions:['installClientUpdate']});
   await check('client update: changed catalog rejection preserves the client and retry requires a fresh selection',async p=>{
     await startupUpdate(p);await openUpdate(p);
-    const updated=clientUpdate({...newerClient,latestVersion:'0.4.13',fileName:'pureTV-Manager-0.4.13-macos-arm64.dmg',revision:'f'.repeat(64)});
+    const updated=clientUpdate({...newerClient,latestVersion:'0.4.13',fileName:'PlayLink-0.4.13-macos-arm64.dmg',revision:'f'.repeat(64)});
     await p.evaluate(value=>window.__clientUpdateInfo=value,updated);
     await updateAction(p,'install').click();await updateDialog(p).locator('[data-client-update-state="error"]').waitFor();
     assert.match(await updateDialog(p).innerText(),/目录已变化/);assert.equal(await updateAction(p,'install').isDisabled(),true);
@@ -1404,7 +1407,7 @@ try {
     assert.equal(await p.evaluate(()=>localStorage.getItem('puretv.preferences').includes('192.168.1.50')),false);
   });
   const rememberedState={...snapshot(),device:null,lastConnection:{host:'192.168.0.191',port:5555}};
-  const routeError="无法通过局域网到达 192.168.0.192:37777。请确认电视在线、IP 正确、电脑与电视在同一网络，并检查 VPN、防火墙和访客网络隔离。macOS 请在系统设置 → 隐私与安全性 → 本地网络中允许 pureTV。原始错误：ADB 操作失败：failed to connect: No route to host";
+  const routeError="无法通过局域网到达 192.168.0.192:37777。请确认电视在线、IP 正确、电脑与电视在同一网络，并检查 VPN、防火墙和访客网络隔离。macOS 请在系统设置 → 隐私与安全性 → 本地网络中允许 PlayLink。原始错误：ADB 操作失败：failed to connect: No route to host";
   await check('native remembered address prefills without connecting and failures retain edits with localized guidance',async p=>{
     await p.waitForFunction(()=>document.querySelector('[name="host"]').value==='192.168.0.191');
     assert.equal(await p.locator('[name="port"]').inputValue(),'5555');assert.deepEqual(await requests(p),[]);

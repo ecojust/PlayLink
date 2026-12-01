@@ -296,7 +296,7 @@ a {
   margin: 0 12px;
   line-height: 1.1;
 }
-.brand span {
+.brand-name span {
   color: var(--sidebar-active-text);
 }
 .brand-caption {

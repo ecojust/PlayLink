@@ -297,7 +297,7 @@ fn client() -> Result<Client, String> {
         .redirect(Policy::none())
         .connect_timeout(Duration::from_secs(8))
         .timeout(Duration::from_secs(300))
-        .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|_| "无法准备游戏下载".into())
 }

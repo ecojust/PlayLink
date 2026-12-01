@@ -240,7 +240,7 @@ impl Discovery {
         if info.addresses.is_empty() {
             return None;
         }
-        let name = format!("pureTV-Manager-{}", &info.session[..8]);
+        let name = format!("PlayLink-{}", &info.session[..8]);
         let svc = ServiceInfo::new(
             "_puretv._tcp.local.",
             &name,

@@ -92,7 +92,7 @@ fn identity(directory: &Path) -> Result<(PKey<Private>, X509)> {
     }
     let key = PKey::from_rsa(Rsa::generate(2048)?)?;
     let mut name = X509NameBuilder::new()?;
-    name.append_entry_by_text("CN", "pureTV Manager Local Games")?;
+    name.append_entry_by_text("CN", "PlayLink Local Games")?;
     let name = name.build();
     let mut cert = X509::builder()?;
     cert.set_version(2)?;

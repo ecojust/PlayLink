@@ -8,7 +8,7 @@
 
 [下载 BiliTV 0.1.0 APK](bilibili-0.1.0.apk) · [校验清单](SHA256SUMS.txt) · [验证记录](docs/VALIDATION.md)
 
-下载 APK 后，可通过 pureTV 管理器的本地 APK 安装功能安装到电视，也可执行 `adb install -r bilibili-0.1.0.apk`。在电视应用列表中打开 **BiliTV**，直接搜索，或选择右上角「扫码登录」后使用收藏和历史。
+下载 APK 后，可通过 PlayLink 的本地 APK 安装功能安装到电视，也可执行 `adb install -r bilibili-0.1.0.apk`。在电视应用列表中打开 **BiliTV**，直接搜索，或选择右上角「扫码登录」后使用收藏和历史。
 
 ![BiliTV 搜索界面](thumb.png)
 

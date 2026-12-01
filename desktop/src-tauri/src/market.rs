@@ -466,7 +466,7 @@ fn client() -> Result<Client, String> {
         .redirect(redirect::Policy::none())
         .connect_timeout(NETWORK_TIMEOUT)
         .timeout(NETWORK_TIMEOUT)
-        .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|_| "无法准备市场 HTTPS 连接".into())
 }
@@ -957,7 +957,7 @@ fn save_optional_logo(directory: &Path, apk: &Path, item: &Item, cancel: &Atomic
             .redirect(redirect::Policy::none())
             .connect_timeout(Duration::from_secs(3))
             .timeout(Duration::from_secs(3))
-            .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
             .build()
             .map_err(|_| "无法准备图标下载")?;
         fetch_bytes(&client, address, cancel, crate::app_logos::MAX_LOGO as u64)

@@ -37,7 +37,7 @@ pub(crate) fn download(
     let response = reqwest::blocking::Client::builder()
         .https_only(true)
         .redirect(Policy::none())
-        .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(Duration::from_secs(10))
         .timeout(Duration::from_secs(20))
         .build()

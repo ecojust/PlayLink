@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Manager version to test
+        description: Desktop version to test
         required: true
         type: string
       build_run:
@@ -61,11 +61,18 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           mkdir -p "$RUNNER_TEMP/installer" "$RUNNER_TEMP/evidence"
           cd "$RUNNER_TEMP/installer"
-          deb="pureTV-Manager-$VERSION-linux-x64.deb"
+          if dpkg --compare-versions "$VERSION" ge 0.10.8; then
+            deb="PlayLink-$VERSION-linux-x64.deb"
+            artifact=playlink-linux-x64
+          else
+            # Manual runs can still verify older installations and their original artifacts.
+            deb="pureTV-Manager-$VERSION-linux-x64.deb"
+            artifact=puretv-manager-linux-x64
+          fi
           if [[ -n "$BUILD_RUN" ]]; then
             [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
             test "$(gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN" --jq .path)" = '.github/workflows/desktop.yml'
-            gh run download "$BUILD_RUN" -R "$GH_REPO" -n puretv-manager-linux-x64
+            gh run download "$BUILD_RUN" -R "$GH_REPO" -n "$artifact"
             manifest=SHA256SUMS-linux-x64.txt
           else
             gh release download "desktop-v$VERSION" -R "$GH_REPO" -p "$deb" -p SHA256SUMS.txt
@@ -90,10 +97,15 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$sdktools/avdmanager" create avd -n offlineTV -k 'system-images;android-36;android-tv;x86_64' -d tv_1080p --force
           test -s "$ANDROID_AVD_HOME/offlineTV.ini"
-      - name: Start the installed Manager and real TV with loopback as their only network
+      - name: Start the installed desktop app and TV emulator with loopback as their only network
         run: |
           set -euo pipefail
           pkg=$(dpkg-deb -f "$RUNNER_TEMP"/installer/*.deb Package)
+          if dpkg --compare-versions "$VERSION" ge 0.10.8; then
+            test "$pkg" = pure-tv-manager
+            desktop_entry=$(dpkg-query -L "$pkg" | awk '/^\/usr\/share\/applications\/[^/]+\.desktop$/')
+            grep -Fxq 'Name=PlayLink' "$desktop_entry"
+          fi
           exe=$(dpkg-query -L "$pkg" | awk '/^\/usr\/bin\/[^/]+$/')
           test -x "$exe"
           runtime=$(mktemp -d)

@@ -1,6 +1,6 @@
 # 用 MCP 接入本地游戏与管理电视
 
-pureTV Manager 从 0.10.0 起提供两个标准输入输出（stdio）服务。在制作网页游戏时，选用游戏页提供的 `puretv-games`。两个服务都需要保持管理器窗口打开。在电脑上游玩和测试手柄无需连接电视或配置 ADB。
+PlayLink 提供两个标准输入输出（stdio）服务。在制作网页游戏时，选用游戏页提供的 `puretv-games`。两个服务都需要保持管理器窗口打开。在电脑上游玩和测试手柄无需连接电视或配置 ADB。
 
 | 任务 | 在哪里复制配置 | 服务名 | 启动参数与会话文件 |
 | --- | --- | --- | --- |
@@ -15,24 +15,24 @@ pureTV Manager 从 0.10.0 起提供两个标准输入输出（stdio）服务。�
 {
   "mcpServers": {
     "puretv-games": {
-      "command": "/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop",
+      "command": "/Applications/PlayLink.app/Contents/MacOS/puretv-desktop",
       "args": ["--game-mcp", "/Users/you/Library/Application Support/com.ecojust.puretv.manager/game-mcp-session.json"]
     },
     "puretv": {
-      "command": "/Applications/pureTV Manager.app/Contents/MacOS/puretv-desktop",
+      "command": "/Applications/PlayLink.app/Contents/MacOS/puretv-desktop",
       "args": ["--mcp", "/Users/you/Library/Application Support/com.ecojust.puretv.manager/mcp-session.json"]
     }
   }
 }
 ```
 
-Windows 的 `command` 使用已安装的管理器 EXE 或便携 EXE，Linux 使用管理器的实际可执行文件。两种代理分别读取自己的本机会话文件。管理器在 `127.0.0.1` 监听，每次启动生成随机凭据，验证请求凭据并拒绝携带浏览器 Origin 的请求。Agent 配置只需包含可执行文件和会话文件的路径。管理器重启后，在 Agent 客户端重新连接服务。若移动了可执行文件，请从相应页面重新复制配置。
+Windows 的 `command` 使用已安装的管理器 EXE 或便携 EXE，Linux 使用管理器的实际可执行文件。两种代理分别读取自己的本机会话文件。管理器在 `127.0.0.1` 监听，每次启动生成随机凭据，验证请求凭据并拒绝携带浏览器 Origin 的请求。Agent 配置只需包含可执行文件和会话文件的路径。管理器重启后，在 Agent 客户端重新连接服务。若从旧版升级到 PlayLink，或移动了可执行文件，请从相应页面重新复制配置。
 
 **0.9.0 版本** 在游戏页和设备页给出同一个 `puretv` 配置，使用 `--mcp` 和 `mcp-session.json`，其中同时包含游戏和设备工具。使用该版时，等主界面显示后再调用 `open_local_game`。若已收到 `requested: true` 却没有打开游戏，可用同一 ID 再请求一次。升级到 0.10.0 后，保留 `puretv` 用于设备管理，再从「游戏 → 本地游戏」复制游戏配置。
 
 ## 接入自制网页游戏
 
-已发布的 0.10.0 可以在电脑上打开含 `index.html` 的游戏目录，并使用游戏 MCP 测试手柄。以下名称与封面校验、封面卡片及本地游戏电视部署适用于本仓库当前源码。
+PlayLink 0.10.8 可在电脑上打开自制网页游戏，读取名称和封面，通过游戏 MCP 测试手柄，并将游戏部署到电视。
 
 准备一个可以直接运行的静态目录。使用 Vite 等构建工具时，选择构建后的 `dist/`，将脚本、图片和音频一并放入其中，网页用相对 URL 加载它们（例如 `./assets/game.js`，Vite 可设 `base: "./"`）。在 `index.html` 旁创建 `game.json`，并将真实的游戏封面放在清单指定的位置。
 

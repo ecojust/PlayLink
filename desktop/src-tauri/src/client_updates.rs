@@ -165,7 +165,7 @@ fn client() -> Result<Client, String> {
         .redirect(redirect::Policy::none())
         .connect_timeout(Duration::from_secs(10))
         .timeout(Duration::from_secs(10))
-        .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|_| "无法准备客户端更新连接".into())
 }
@@ -286,7 +286,8 @@ fn select_file(bytes: &[u8], target: &str) -> Result<Option<(String, String)>, S
             continue;
         }
         let Some(value) = file_name
-            .strip_prefix("pureTV-Manager-")
+            .strip_prefix("PlayLink-")
+            .or_else(|| file_name.strip_prefix("pureTV-Manager-"))
             .and_then(|s| s.strip_suffix(&format!("-{ending}")))
         else {
             continue;
@@ -294,10 +295,12 @@ fn select_file(bytes: &[u8], target: &str) -> Result<Option<(String, String)>, S
         let Some(parsed) = version(value) else {
             continue;
         };
-        if selected
-            .as_ref()
-            .is_none_or(|(old, _)| parsed > version(old).unwrap())
-        {
+        // Mirrors may list both names during the transition. Prefer the current
+        // brand at the same version regardless of the directory listing order.
+        let priority = (parsed, file_name.starts_with("PlayLink-"));
+        if selected.as_ref().is_none_or(|(old, name)| {
+            priority > (version(old).unwrap(), name.starts_with("PlayLink-"))
+        }) {
             selected = Some((value.into(), file_name.into()));
         }
     }
@@ -792,6 +795,23 @@ mod tests {
             "0.4.10"
         );
         assert!(select_file(&entries, "linux-x64").unwrap().is_none());
+    }
+    #[test]
+    fn mixed_release_names_prefer_latest_version_then_playlink() {
+        let branded = "PlayLink-0.10.8-windows-x64-setup.exe";
+        let alias = "pureTV-Manager-0.10.8-windows-x64-setup.exe";
+        for names in [[alias, branded], [branded, alias]] {
+            assert_eq!(
+                select_file(&listing(&names), "windows-x64").unwrap(),
+                Some(("0.10.8".into(), branded.into()))
+            );
+        }
+        let newer = "PlayLink-0.10.10-windows-x64-setup.exe";
+        let older = "pureTV-Manager-0.10.9-windows-x64-setup.exe";
+        assert_eq!(
+            select_file(&listing(&[older, newer]), "windows-x64").unwrap(),
+            Some(("0.10.10".into(), newer.into()))
+        );
     }
     #[test]
     fn discovery_heads_only_latest_matching_package_and_uses_exact_metadata() {

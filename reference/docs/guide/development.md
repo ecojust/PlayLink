@@ -6,7 +6,7 @@
 
 | 目录 | 开发与维护内容 |
 | --- | --- |
-| [desktop/](../../../desktop/README.md) | 电脑端电视管理器，包括界面、ADB 操作与 Tauri 宿主。 |
+| [desktop/](../../../desktop/README.md) | PlayLink 电脑端电视管理器，包括界面、ADB 操作与 Tauri 宿主。 |
 | [tv-apps/](../../../tv-apps/README.md) | 已上线的电视启动器与应用，含源码、APK 及清单。 |
 | [reference/joystick-games/](../../joystick-games/README.md) | pureTV Wi-Fi 手柄游戏。每款的源码、平台安装包和验收记录见对应游戏目录。 |
 | [puretv-joystick/](../../../puretv-joystick/README.md) | ESP32 手柄固件、TCP 协议、Python SDK 与联调工具。 |
@@ -19,21 +19,21 @@
 
 | 要开发的部分 | 入口 |
 | --- | --- |
-| 电脑端管理器 | 在 `desktop/` 构建界面、测试 Rust 核心与 Tauri 宿主，再运行 UI 测试。[构建命令与平台说明](../../../desktop/README.md#开发与验证) |
+| PlayLink | 在 `desktop/` 构建界面、测试 Rust 核心与 Tauri 宿主，再运行 UI 测试。[构建命令与平台说明](../../../desktop/README.md#开发与验证) |
 | 电视启动器与应用 | 电视端 Gradle 工程使用 Android SDK Platform 35 和 Build Tools 34.0.0。以启动器为例，在 `tv-apps/launcher/puretv/` 运行 `./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest`。[开发与验证](../../README-development.md#开发与验证) |
 | Game Kit 游戏 | 在游戏目录维护玩法与离线资源，复用 Game Kit 的 Android 宿主。工具链、构建、签名与核验步骤见 [Game Kit 构建指南](../../game-kit/BUILD.md)。 |
 | 发布资源 | 自研 APK、封面、许可证及 SHA256 跟随各软件目录。电视应用目录中的 64×64 `logo.svg` 供布局编辑器使用。新增资源或更新版本时同步清单与索引。[应用资源约定](../../README-development.md#应用资源与-logosvg-约定) · [维护命令](../resource-maintenance.md) |
 
 ## MCP / Agent
 
-从 0.10.0 起，管理器提供两项 stdio 配置。从对应页面复制配置到 Agent 客户端并保持管理器打开。需要同时使用时，将两项加入同一个 `mcpServers` 对象。
+PlayLink 提供两项 stdio 配置。从对应页面复制配置到 Agent 客户端并保持管理器打开。需要同时使用时，将两项加入同一个 `mcpServers` 对象。
 
 - 「游戏 → 本地游戏」提供 `puretv-games`，使用 `--game-mcp` 和 `game-mcp-session.json`。六个游戏工具支持登记、列出、打开本机网页游戏，查询手柄协议与状态，以及发送测试按键。
 - 「设备连接 → 设备 MCP」提供 `puretv`，使用 `--mcp` 和 `mcp-session.json`。Agent 与窗口共用当前电视、Android 用户、ADB 配置和操作记录。连接后可用 `get_state` 确认设备，再管理应用、启动器布局或市场下载。
 
 已发布的 0.9.0 在两处均提供包含游戏与设备工具的 `puretv` 配置。[完整配置、工具参数与游戏示例](../../../desktop/docs/mcp.md)
 
-为当前源码制作本地游戏时，将 `index.html`、`game.json` 和封面放进静态发布目录。清单使用例如 `{"title":"果园贪吃蛇","cover":"cover.png"}`。点击卡片封面在电脑上测玩，点击「部署到电视」可把同一目录打包并安装到已授权的电视。两端的网页都从启动 URL 读取 `puretvSocket`，通过 WebSocket 接收 `puretv:controller-state` 消息。MCP 的模拟按键用于电脑上的游戏。可直接登记示例目录，对照两端表现。[示例与协议](../../../desktop/docs/mcp.md#接入自制网页游戏)
+为 PlayLink 制作本地游戏时，将 `index.html`、`game.json` 和封面放进静态发布目录。清单使用例如 `{"title":"果园贪吃蛇","cover":"cover.png"}`。点击卡片封面在电脑上测玩，点击「部署到电视」可把同一目录打包并安装到已授权的电视。两端的网页都从启动 URL 读取 `puretvSocket`，通过 WebSocket 接收 `puretv:controller-state` 消息。MCP 的模拟按键用于电脑上的游戏。可直接登记示例目录，对照两端表现。[示例与协议](../../../desktop/docs/mcp.md#接入自制网页游戏)
 
 ## 自定义启动器布局
 

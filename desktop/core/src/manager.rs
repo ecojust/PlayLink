@@ -1231,7 +1231,7 @@ fn connection_error(serial: &str, error: String) -> String {
         .iter()
         .any(|text| lower.contains(text))
     {
-        format!("无法通过局域网到达 {serial}。请确认电视在线、IP 正确、电脑与电视在同一网络，并检查 VPN、防火墙和访客网络隔离。macOS 请在系统设置 → 隐私与安全性 → 本地网络中允许 pureTV。原始错误：{error}")
+        format!("无法通过局域网到达 {serial}。请确认电视在线、IP 正确、电脑与电视在同一网络，并检查 VPN、防火墙和访客网络隔离。macOS 请在系统设置 → 隐私与安全性 → 本地网络中允许 PlayLink。原始错误：{error}")
     } else if lower.contains("refused") || lower.contains("(10061)") {
         format!("{serial} 拒绝了 ADB 连接。请开启电视的网络调试，并使用电视显示的调试端口（不一定是 5555）。原始错误：{error}")
     } else if lower.contains("timed out")

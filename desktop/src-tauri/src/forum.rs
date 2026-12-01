@@ -154,7 +154,7 @@ fn check_page(page: u32) -> Result<(), String> {
 }
 fn client() -> Result<Client, String> {
     Client::builder()
-        .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(Duration::from_secs(8))
         .timeout(Duration::from_secs(25))
         .https_only(true)

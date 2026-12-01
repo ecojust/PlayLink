@@ -354,7 +354,7 @@ fn download() -> Result<Vec<u8>, String> {
         .redirect(redirect::Policy::none())
         .connect_timeout(CONNECT_TIMEOUT)
         .timeout(ATTEMPT_TIMEOUT)
-        .user_agent(concat!("pureTV-Manager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PlayLink/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|_| "无法准备包名资料 HTTPS 连接".to_string())?;
     download_with(SOURCES, TOTAL_TIMEOUT, |source, budget| {

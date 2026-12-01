@@ -1,0 +1,9 @@
+{
+  "productName": "pureTV Manager",
+  "bundle": {
+    "linux": {
+      "deb": { "desktopTemplate": "linux/PlayLink.desktop" },
+      "rpm": { "desktopTemplate": "linux/PlayLink.desktop" }
+    }
+  }
+}

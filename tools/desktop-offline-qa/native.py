@@ -1,4 +1,4 @@
-"""Drive an installed Manager with AT-SPI. ADB observes and boots the real Android TV."""
+"""Drive the installed desktop app with AT-SPI. ADB observes and boots Android TV."""
 import errno
 import hashlib
 import json
@@ -131,7 +131,7 @@ def deployment_photo():
                             capture_output=True, text=True, timeout=8)
     windows = lookup.stdout.splitlines()
     initial_active = xid in windows
-    print("Manager window count", len(windows), "active belongs to Manager", initial_active, flush=True)
+    print("Desktop window count", len(windows), "active belongs to the app", initial_active, flush=True)
     if not initial_active and windows:
         xid = windows[-1]
         command("xdotool", "windowactivate", "--sync", xid)
@@ -213,7 +213,7 @@ def host_isolation():
 
 
 def open_games():
-    nav = wait("Manager sidebar", lambda: next((n for r, name, _, n in entries()
+    nav = wait("desktop sidebar", lambda: next((n for r, name, _, n in entries()
                if r in ("button", "push button") and name in ("Games", "游戏")), None), 65)
     if nav.name == "Games":
         language = next(n for r, name, _, n in entries() if r == "combo box" and name == "Interface language")
@@ -275,20 +275,26 @@ def disconnected_and_play(samples):
     click(button("Tetris"))
     canvas = wait("Tetris game canvas", lambda: next((n for r, name, _, n in entries()
                   if r == "canvas" and name in ("Tetris", "TETRIS TV")), None), 75)
-    box = canvas.queryComponent().getExtents(at.DESKTOP_COORDS)
-    assert box.width > 128 and box.height > 120 and box.x >= 0 and box.y >= 0, tuple(box)
-    command("xdotool", "mousemove", str(box.x + box.width // 2), str(box.y + box.height // 2), "click", "1")
-    # Park inside the game so the fullscreen controls stay collapsed during play.
-    command("xdotool", "mousemove", str(box.x + box.width - 8), str(box.y + box.height - 8))
-    time.sleep(2)
-
     def board(filename):
+        # Fullscreen and the iframe's first layout can complete after AT-SPI exposes the canvas.
+        box = canvas.queryComponent().getExtents(at.DESKTOP_COORDS)
+        if box.width <= 128 or box.height <= 120 or box.x < 0 or box.y < 0:
+            return None
         path = out / (filename + ".png")
         command("import", "-window", "root", "-crop", f"{box.width}x{box.height}+{box.x}+{box.y}", str(path))
         with Image.open(path) as opened:
             image = opened.convert("RGB").resize((128, 120))
-        assert len(image.getcolors(128 * 120)) > 10, "Game has not rendered a board"
-        return image
+        return image, box
+
+    def title_screen():
+        frame = board("game-title")
+        if frame:
+            image, _ = frame
+            # The white TETRIS logo at the top is visible in both game languages.
+            logo = image.crop((28, 16, 100, 27)).convert("L")
+            bright = sum(logo.histogram()[220:]) / (logo.width * logo.height)
+            if .15 < bright < .65:
+                return frame
 
     def changed_fraction(before, after):
         gray = ImageChops.difference(before, after).convert("L")
@@ -297,7 +303,10 @@ def disconnected_and_play(samples):
     def press_start_until(before, filename, threshold, transition):
         # A short key pulse can fall entirely between two software-rendered frames.
         def observed():
-            after = board(filename)
+            frame = board(filename)
+            if not frame:
+                return None
+            after, _ = frame
             changed = changed_fraction(before, after)
             return (after, changed) if changed > threshold else None
 
@@ -307,11 +316,21 @@ def disconnected_and_play(samples):
         finally:
             command("xdotool", "keyup", "p")
 
-    menu = board("game-title")
-    playing, changed = press_start_until(menu, "game-playing", 0.08, "START to replace the title with a board")
-    key("Right")
-    time.sleep(0.25)
-    _, changed_again = press_start_until(playing, "game-paused", 0.025, "the pause overlay to appear")
+    try:
+        menu, box = wait("visible Tetris title", title_screen, 25)
+        command("xdotool", "mousemove", str(box.x + box.width // 2), str(box.y + box.height // 2), "click", "1")
+        command("xdotool", "mousemove", str(box.x + box.width - 8), str(box.y + box.height - 8))
+        playing, changed = press_start_until(menu, "game-playing", 0.08, "START to replace the title with a board")
+        key("Right")
+        time.sleep(0.25)
+        _, changed_again = press_start_until(playing, "game-paused", 0.025, "the pause overlay to appear")
+    except (RuntimeError, AssertionError):
+        photo("tetris-desktop-error")
+        visible = [name or value for _, name, value, _ in entries() if name or value]
+        record("tetrisError", {"activeWindow": command("xdotool", "getactivewindow", "getwindowname"),
+                               "canvas": list(canvas.queryComponent().getExtents(at.DESKTOP_COORDS)),
+                               "visibleText": visible[-55:]})
+        raise
     record("offlineDesktop", {"game": "Tetris", "input": ["START", "Right", "Pause"],
                               "menuToBoardChangedFraction": round(changed, 4),
                               "boardToPauseChangedFraction": round(changed_again, 4)})
@@ -373,7 +392,7 @@ def boot_tv():
             subprocess.run(["adb", "-s", "emulator-5554", "shell", *args], capture_output=True, timeout=10)
         except subprocess.TimeoutExpired:
             pass
-    # A QEMU port redirection survives Manager restarting the host ADB daemon during connection.
+    # A QEMU port redirection survives the desktop app restarting ADB during connection.
     # Expose real guest adbd over guest Ethernet as on a network-enabled television.
     adb("emulator-5554", "emu", "redir", "add", "tcp:15555:5555")
     adb("emulator-5554", "tcpip", "5555")

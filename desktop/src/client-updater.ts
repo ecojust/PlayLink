@@ -72,7 +72,7 @@ export class ClientUpdater {
   sidebar(): string {
     const available = this.info?.available && !this.error;
     const text = this.working ? t('查看更新进度') : this.checking ? t('正在检查更新…') : available ? ui`发现新版本 ${esc(this.info?.latestVersion)}` : this.error ? t('更新检查失败') : this.previousResult?.success === false ? t('查看更新结果') : t('检查更新');
-    return `<button type="button" class="client-update-link${available ? ' has-update' : ''}${this.error || this.previousResult?.success === false ? ' update-error' : ''}" data-act="client-update"${!api.desktop && !api.demo ? ' disabled' : ''} aria-label="${t('检查 PureTV Manager 更新')}">${this.checking ? '<span class="spinner" aria-hidden="true"></span>' : updateIcon}<span>${text}</span>${available ? '<i class="client-update-dot" aria-hidden="true"></i>' : ''}</button>`;
+    return `<button type="button" class="client-update-link${available ? ' has-update' : ''}${this.error || this.previousResult?.success === false ? ' update-error' : ''}" data-act="client-update"${!api.desktop && !api.demo ? ' disabled' : ''} aria-label="${t('检查 PlayLink 更新')}">${this.checking ? '<span class="spinner" aria-hidden="true"></span>' : updateIcon}<span>${text}</span>${available ? '<i class="client-update-dot" aria-hidden="true"></i>' : ''}</button>`;
   }
 
   open(opener?: HTMLElement): void {
@@ -172,13 +172,13 @@ export class ClientUpdater {
     const downloaded = progress && Number.isFinite(progress.downloaded) ? Math.max(0, Math.min(progress.downloaded, total)) : 0;
     const installable = info?.supported && info.available && info.status === 'available' && !!info.latestVersion && !!info.revision;
     const locked = this.options.busy() && !this.working;
-    const content = ui`<header class="modal-heading"><h2 id="client-update-title">Manager 更新</h2><button type="button" class="icon-button" data-client-update-action="close" aria-label="关闭"${this.working ? ' disabled' : ''}>${closeIcon}</button></header>
+    const content = ui`<header class="modal-heading"><h2 id="client-update-title">${t('PlayLink 更新')}</h2><button type="button" class="icon-button" data-client-update-action="close" aria-label="关闭"${this.working ? ' disabled' : ''}>${closeIcon}</button></header>
       <div class="client-update-content" data-client-update-content>
         <p class="client-update-status" data-client-update-state="${state}" role="status">${this.checking || this.working ? '<span class="spinner" aria-hidden="true"></span>' : ''}${esc(status)}</p>
         ${this.error ? `<p class="client-update-error" role="alert">${esc(diagnostic(this.error))}</p>` : ''}
         <dl class="client-update-details"><dt>当前版本</dt><dd>${esc(info?.currentVersion || appVersion)}</dd>${info?.latestVersion ? `<dt>${t('服务器版本')}</dt><dd>${esc(info.latestVersion)}</dd>` : ''}${platform ? `<dt>${t('适用系统')}</dt><dd>${esc(platforms[platform] || platform)}</dd>` : ''}${info?.bytes != null ? `<dt>${t('下载大小')}</dt><dd>${esc(formatBytes(info.bytes))}</dd>` : ''}${info?.fileName ? `<dt>${t('安装包')}</dt><dd>${esc(info.fileName)}</dd>` : ''}${info?.checkedAt ? `<dt>${t('检查时间')}</dt><dd>${esc(new Date(info.checkedAt).toLocaleString(locale()))}</dd>` : ''}</dl>
         ${this.working && progress ? `<div class="client-update-progress" data-client-update-stage="${progress.stage}">${progress.stage === 'downloading' && total > 0 ? `<progress data-client-update-meter aria-label="${t('客户端更新下载进度')}" max="${total}" value="${downloaded}"></progress><span>${esc(formatBytes(downloaded))} / ${esc(formatBytes(total))}</span>` : ''}</div>` : ''}
-        ${installable ? `<p class="client-update-method">${esc(method)}</p><p class="hint">${esc(t('点击“下载并安装”后，校验通过会关闭 Manager、安装新版本并重新打开。系统可能要求确认授权。'))}</p>` : ''}
+        ${installable ? `<p class="client-update-method">${esc(method)}</p><p class="hint">${esc(t('点击“下载并安装”后，校验通过会关闭 PlayLink、安装新版本并重新打开。系统可能要求确认授权。'))}</p>` : ''}
         ${locked && installable ? t('<p class="client-update-warning">请等待当前操作完成，再安装客户端更新。</p>') : ''}
         ${this.cancelError ? `<p class="client-update-error" role="alert">${esc(diagnostic(this.cancelError))}</p>` : ''}
         ${this.previousResult ? `<section class="client-update-result${this.previousResult.success ? '' : ' update-result-error'}" data-client-update-result="${this.previousResult.success ? 'success' : 'error'}"><h3>${t('上次更新结果')}</h3><p>${esc(diagnostic(this.previousResult.message))}</p><code>${esc(this.previousResult.version)}</code></section>` : ''}
