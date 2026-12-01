@@ -929,6 +929,7 @@
       "🔧 Tip: win races for coins, then spend them in the": "🔧 提示：赢得比赛可获得金币，然后去这里花费金币："
     },
     patterns: [
+      [/^Something went wrong:\s+(.+)$/s, "游戏启动失败：$1"],
       [/^·\s+(.+)$/, (_, part) => "· " + zh(part)],
       [/^Not enough coins\. Win a few races first! \(🪙 (\d+) short\)$/, "还差 $1 枚金币。先赢几场比赛再来！"],
       [/^Not enough coins \(🪙 (\d+) short\)\.$/, "还差 $1 枚金币。"],

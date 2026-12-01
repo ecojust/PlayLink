@@ -2545,8 +2545,8 @@
         },
         {
           "path": "web/penguintrack/android-entry.html",
-          "bytes": 120066,
-          "sha256": "f9eb0b2625f7a09b5be7ebc91f3ba4d3755503f94c793e9dcb52343d12bc49ba"
+          "bytes": 120242,
+          "sha256": "a3cc0fc80f88f76280717523334ecddb888a2ed33720e8ce673b77f98b68035f"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -3305,8 +3305,8 @@
         },
         {
           "path": "web/penguintrack/tv.html",
-          "bytes": 120217,
-          "sha256": "cb762aff077f59c542ff2f23888070cc4b9e0de90b6d3c34cd6a4f721e2b744a"
+          "bytes": 120393,
+          "sha256": "24f0d5b62900d30b5be4732069182e14967564634975e0575e8b2536a115ca4d"
         },
         {
           "path": "web/penguintrack/vendor/THREE_LICENSE",
@@ -4210,8 +4210,8 @@
         },
         {
           "path": "web/dirt-crown/android-entry.html",
-          "bytes": 61177,
-          "sha256": "b2282020e5745eb803cb8495c77b6e87b03583fff9c1bee6efd962971bbe97bd"
+          "bytes": 61247,
+          "sha256": "13053b5be414ebeb8ff3534c5449bcd12c95c234c7e28c744a74fa80d2b336ce"
         },
         {
           "path": "web/dirt-crown/asset-provenance.json",
@@ -4480,8 +4480,8 @@
         },
         {
           "path": "web/dirt-crown/tv.html",
-          "bytes": 61328,
-          "sha256": "79d4aca99f42ca58fa81b2d354b58fc1f9becbbd372b1bd5073e007ee904960a"
+          "bytes": 61398,
+          "sha256": "596a2d8c991f62314d402f51143f4696dc083b945b74e86e7ea7e11a466df6a6"
         },
         {
           "path": "web/dirt-crown/vendor/fonts/081450ba228c97ae5a.ttf",
