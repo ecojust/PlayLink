@@ -206,7 +206,7 @@ export class HUD {
     r.className = 'res ' + (win ? 'win' : 'lose');
     this.el.endSc.textContent = `潜伏者 ${score.BL} : ${score.GR} 保卫者`;
     const mvp = [...actors].sort((a, b) => (b.stats.k * 2 - b.stats.d + b.stats.hs) - (a.stats.k * 2 - a.stats.d + a.stats.hs))[0];
-    this.el.endMvp.textContent = mvp ? `MVP：${mvp.name}（${mvp.stats.k} 杀 / ${mvp.stats.hs} 爆头）` : '';
+    this.el.endMvp.textContent = mvp ? `最佳队员：${mvp.name}（${mvp.stats.k} 杀 / ${mvp.stats.hs} 爆头）` : '';
     const me = actors.find((a) => a.id === myId);
     const acc = me && me.stats.shots ? ((me.stats.hits / me.stats.shots) * 100).toFixed(1) : '0';
     this.el.endMe.textContent = me ? `你的战绩：${me.stats.k} 击杀 · ${me.stats.d} 死亡 · ${me.stats.hs} 爆头 · 命中率 ${acc}%` : '';
@@ -324,15 +324,14 @@ const TEMPLATE = `
   <div id="touch" class="hidden"></div>
 </div>
 
-<div id="loading" class="screen"><div class="t">运 输 船</div><div class="s" id="loadTxt">LOADING</div><div class="bar"><i id="loadBar"></i></div><div class="tip">小提示：蹲下再跳（蹲跳）可以跳得更高，踩着木箱就能爬上对面集装箱的二楼。</div></div>
+<div id="loading" class="screen"><div class="t">运 输 船</div><div class="s" id="loadTxt">正在载入</div><div class="bar"><i id="loadBar"></i></div><div class="tip">小提示：蹲下再跳（蹲跳）可以跳得更高，踩着木箱就能爬上对面集装箱的二楼。</div></div>
 
 <div id="menu" class="screen hidden">
   <div class="menuBox">
     <div class="title">
-      <div class="logo">CROSSFIRE · 团队竞技</div>
+      <div class="logo">穿越火线 · 团队竞技</div>
       <h1>运输船</h1>
-      <div class="en">TRANSPORT SHIP</div>
-      <p>联合国维和行动在监视非法军火出口时，发现一艘从俄罗斯驶往尼日利亚的可疑货轮。保卫者（Global Risk）奉命登船突击检查，却遭到潜伏者（Black List）伏击。<br>船头船尾两个船舱出生，中路 V 形斜放集装箱、两侧 L 形箱堆，左右各有一条只能从己方出生点进入的集装箱管道，管道顶上就是可以架枪的二楼。</p>
+      <p>联合国维和行动在监视非法军火出口时，发现一艘从俄罗斯驶往尼日利亚的可疑货轮。保卫者奉命登船突击检查，却遭到潜伏者伏击。<br>船头船尾两个船舱出生，中路 V 形斜放集装箱、两侧 L 形箱堆，左右各有一条只能从己方出生点进入的集装箱管道，管道顶上就是可以架枪的二楼。</p>
       <div class="pad-help"><b>PlayLink 手柄</b><br>↑↓ 前后 · ←→ 转向 · A 射击<br>X 换弹 · Y 跳跃 · B + 方向精细瞄准<br>B + X 切枪 · B + Y 开镜 / 重击<br>START 开始 / 暂停 · 菜单方向选择 / A 确认</div>
       <div class="keys">
         <kbd>W A S D</kbd><span>移动　<kbd>Shift</kbd> 静步　<kbd>空格</kbd> 跳　<kbd>C</kbd> 蹲</span>
@@ -344,7 +343,7 @@ const TEMPLATE = `
       <div class="note hidden" id="touchNote">检测到触屏设备：已启用虚拟摇杆（左侧移动、右侧滑动视角）。电脑 + 鼠标体验最佳。</div>
     </div>
     <div class="opts">
-      <div class="opt"><div class="lab">阵营</div><div class="seg team" data-k="team"><button data-v="BL">潜伏者<small>Black List</small></button><button data-v="GR">保卫者<small>Global Risk</small></button></div></div>
+      <div class="opt"><div class="lab">阵营</div><div class="seg team" data-k="team"><button data-v="BL">潜伏者</button><button data-v="GR">保卫者</button></div></div>
       <div class="opt"><div class="lab">主武器</div><div class="seg" data-k="primary"><button data-v="ak47">AK-47</button><button data-v="m4a1">M4A1</button><button data-v="awm">AWM</button><button data-v="mp5">MP5</button></div></div>
       <div class="row2">
         <div class="opt"><div class="lab">对战规模</div><div class="seg" data-k="size"><button data-v="4">4v4</button><button data-v="6">6v6</button><button data-v="8">8v8</button></div></div>
@@ -357,7 +356,7 @@ const TEMPLATE = `
       </div>
       <div class="row3">
         <div class="opt"><div class="lab">灵敏度</div><div class="slider" data-k="sens"><input type="range" min="0.2" max="3" step="0.05"><span></span></div></div>
-        <div class="opt"><div class="lab">视野 FOV</div><div class="slider" data-k="fov"><input type="range" min="65" max="100" step="1"><span></span></div></div>
+        <div class="opt"><div class="lab">视野</div><div class="slider" data-k="fov"><input type="range" min="65" max="100" step="1"><span></span></div></div>
         <div class="opt"><div class="lab">音量</div><div class="slider" data-k="vol"><input type="range" min="0" max="1" step="0.05"><span></span></div></div>
       </div>
       <button class="go" id="btnStart">开 始 游 戏</button>
@@ -369,7 +368,7 @@ const TEMPLATE = `
 
 <div id="pause" class="screen hidden"><div class="pauseBox"><h2>暂停</h2>
   <div class="opt"><div class="lab">鼠标灵敏度</div><div class="slider" data-k="sens"><input type="range" min="0.2" max="3" step="0.05"><span></span></div></div>
-  <div class="opt"><div class="lab">视野 FOV</div><div class="slider" data-k="fov"><input type="range" min="65" max="100" step="1"><span></span></div></div>
+  <div class="opt"><div class="lab">视野</div><div class="slider" data-k="fov"><input type="range" min="65" max="100" step="1"><span></span></div></div>
   <div class="opt"><div class="lab">音量</div><div class="slider" data-k="vol"><input type="range" min="0" max="1" step="0.05"><span></span></div></div>
   <div class="opt"><div class="lab">时间</div><div class="seg" data-k="tod"><button data-v="day">白天</button><button data-v="dusk">黄昏</button></div></div>
   <div class="pad-options"><button id="btnLoadout">更换主武器</button><button id="btnCrouch">姿态：站立</button><button id="btnStrafe">左右键：转向</button></div><button class="go" id="btnResume">继 续</button><button class="go sec" id="btnQuit" style="margin-top:10px">退出到主菜单</button>

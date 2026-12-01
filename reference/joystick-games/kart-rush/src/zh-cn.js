@@ -7,7 +7,7 @@ globalThis.PlayLinkChinese.install({
     "Kart": "卡丁车",
     "RUSH": "冲刺",
     "Rush": "冲刺",
-    "Kart Rush": "卡丁车冲刺",
+    "Kart Rush": "卡丁狂飙",
     "GRAND PRIX": "大奖赛",
     "Grand Prix": "大奖赛",
     "CHOOSE A TRACK": "选择赛道",

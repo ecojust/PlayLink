@@ -283,11 +283,10 @@ def main(argv=None, *, limits=None, target_sdk=29, artwork_game=None):
         res = work / 'res'
         shutil.copytree(KIT / 'android/src/main/res', res)
         launcher_art = install_launcher_art(game, res, artwork_game)
-        for folder, title in (('values', meta['name']), ('values-en', meta['nameEn'])):
-            path = res / folder / 'strings.xml'
-            tree = ET.parse(path)
-            tree.find(".//string[@name='app_name']").text = android_string_literal(title)
-            tree.write(path, encoding='utf-8', xml_declaration=True)
+        path = res / 'values/strings.xml'
+        tree = ET.parse(path)
+        tree.find(".//string[@name='app_name']").text = android_string_literal(meta['name'])
+        tree.write(path, encoding='utf-8', xml_declaration=True)
         asset_dir = work / 'assets'
         asset_dir.mkdir()
         for name, content in data.items():
