@@ -39,6 +39,19 @@
     Choose: '移动选项', Change: '调整', Select: '确定', Page: '翻页', Back: '返回',
     'Change…': '更改…', Refresh: '刷新', Driver: '车手', Lap: '圈数', Gap: '差距',
     Qualifying: '排位赛', 'Race time': '比赛用时', 'Fastest lap': '最快圈', Best: '最佳',
+    'Best lap': '最快圈', Date: '日期', Mode: '模式', Time: '用时', Leave: '退出',
+    World: '全球', 'My records': '我的记录', 'Loading…': '正在加载…',
+    'Each driver\'s best lap · race laps with their penalties added': '各车手最快圈 · 比赛圈速含罚时',
+    'No laps yet.': '暂无圈速记录。',
+    'No laps yet: set a time in a race, the time trial or qualifying.': '暂无圈速记录。可在比赛、计时赛或排位赛中取得成绩。',
+    'Offline: the board cannot be reached now. Try again later.': '暂时无法连接排行榜，请稍后再试。',
+    'Offline: the boards cannot be reached now; what this browser keeps.': '暂时无法连接排行榜，正在显示本机记录。',
+    'Not on the boards: choose Join the boards to give a name and a country.': '尚未加入排行榜。请选择「加入排行榜」，填写车手名称和国家或地区。',
+    'The boards do not know this driver yet: they did not take its registration. What this browser keeps:': '排行榜尚未收到该车手的注册信息，正在显示本机记录。',
+    'Your best': '个人最快圈', 'Did not finish': '未完赛', 'Still racing': '仍在比赛',
+    'Not counted': '未计入', 'Not sent': '未提交', Counted: '已计入',
+    '· best lap': '· 最快圈', 'Your lap': '你的圈速', 'not counted': '未计入',
+    'on the grid': '发车位', 'on pole': '杆位',
     'One hill circuit. Seven rivals. Or the clock.': '在山地赛道挑战七名对手，或单独挑战计时。',
     'The hill circuit · eight cars · a standing start': '山地赛道 · 八辆赛车 · 静止发车',
     'The hill circuit · alone · against your best': '山地赛道 · 单人驾驶 · 挑战个人纪录',
@@ -52,14 +65,31 @@
       '车辆侧滑时对单个车轮制动，防止车辆打转。',
   }));
 
+  const menuPatterns = [
+    [/^(\d+) drivers? in the world$/, '全球共有 $1 名车手'],
+    [/^(\d+) drivers? in (.+)$/, '$2共有 $1 名车手'],
+    [/^(\d+)(?:st|nd|rd|th) in the world$/, '全球第 $1 名'],
+    [/^(\d+)(?:st|nd|rd|th) in (.+)$/, '$2第 $1 名'],
+    [/^of (\d+)( · race time)?$/, (_, total, time) => `共 ${total} 名车手${time ? ' · 比赛用时' : ''}`],
+    [/^· started (\d+)(?:st|nd|rd|th)$/, '· 第 $1 位发车'],
+    [/^\+(\d+(?:\.\d+)?) s penalty$/, '加罚 $1 秒'],
+    [/^\+(\d+) lap$/, '落后 $1 圈'],
+  ];
   function translateMenu() {
     const walker = document.createTreeWalker(menu, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (node.parentElement?.closest('td, [contenteditable]')) continue;
+      const parent = node.parentElement;
+      if (parent?.closest('[contenteditable]')) continue;
+      if (parent?.closest('td') &&
+          !parent.closest('#result td:nth-child(3), #result td:nth-child(5), .board td[colspan], .board td:nth-child(4)')) continue;
       const label = node.data.trim();
-      const translated = menuText.get(label);
-      if (translated) node.data = node.data.replace(label, translated);
+      let translated = menuText.get(label) ?? raceText.get(label) ?? label;
+      for (const [pattern, replacement] of menuPatterns) {
+        if (translated !== label) break;
+        translated = label.replace(pattern, replacement);
+      }
+      if (translated !== label) node.data = node.data.replace(label, () => translated);
     }
     for (const element of menu.querySelectorAll('[aria-label], [title]')) {
       for (const attribute of ['aria-label', 'title']) {
@@ -87,10 +117,21 @@
     translateMenu();
   });
   observer.observe(menu, {childList: true, characterData: true, subtree: true});
-  quickRace();
-  translateMenu();
 
   const raceText = new Map(Object.entries({
+    'YOUR NAME IS NOT SHOWN ON THE BOARDS': '你的名字未在排行榜上显示',
+    'LAP NOT COUNTED: THE BOARDS REFUSED IT': '单圈成绩无效：排行榜拒绝了该成绩',
+    'LAP NOT COUNTED: PAST THE TRACK LIMITS': '单圈成绩无效：驶出赛道',
+    'LAP NOT COUNTED: THE REPLAY FOUND ANOTHER LAP': '单圈成绩无效：回放中的圈速不一致',
+    'LAP NOT COUNTED: THE SERVER COULD NOT REPLAY IT': '单圈成绩无效：服务器无法播放回放',
+    'LAP NOT COUNTED: THIS VERSION HAS NO BOARD': '单圈成绩无效：该版本没有排行榜',
+    'LAP NOT SENT: TOO MANY LAPS': '提交的圈速记录过多，本圈未提交',
+    'LAP NOT COUNTED: DRIVEN UNDER ANOTHER DRIVER': '单圈成绩无效：记录中的车手不一致',
+    'LAP NOT COUNTED: THE RECORDING NAMES NO DRIVER': '单圈成绩无效：录像中没有车手名称',
+    'LAP NOT COUNTED: RECORDED FOR ANOTHER BOARD': '单圈成绩无效：本圈属于其他排行榜',
+    'LAP NOT COUNTED: THE RACE RAN TOO LONG FOR THE SERVER TO CHECK THIS LAP': '单圈成绩无效：比赛时间太长，服务器未能验证本圈',
+    'LAP NOT COUNTED: THE SERVER RAN OUT OF TIME CHECKING IT': '单圈成绩无效：服务器验证超时',
+    'LAP NOT COUNTED': '单圈成绩无效',
     'Ready in a moment': '即将就绪',
     'Warming up the track: drawing every corner once': '正在预载赛道弯道',
     'Between the corners': '弯道之间',
@@ -119,6 +160,8 @@
     'QUALIFYING SKIPPED · YOUR RIVALS FIND YOUR PACE DURING THE FIRST LAP':
       '已跳过排位赛 · 对手会在第一圈适应你的速度',
   }));
+  quickRace();
+  translateMenu();
   const penaltyReasons = {
     'CORNER CUT': '抄近路', 'TRACK LIMITS': '驶出赛道',
     'PUT BACK ON THE ROAD': '重置到赛道', cut: '抄近路', wide: '驶出赛道',
