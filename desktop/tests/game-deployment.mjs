@@ -33,7 +33,10 @@ export async function checkGameDeployment(check, snapshot, withoutAdb) {
   await check('game deployment without an authorized TV explains the connection before preparing a package', async page=>{
     await openGames(page);
     await deploy(page).waitFor();
-    assert.equal(await page.locator('[data-deploy-game]').count(),await page.locator('[data-play-game]').count());
+    const deployableIds = await page.evaluate(() => window.__gameCatalog.games
+      .filter(game => !game.externalPlayUrl).map(game => game.id).sort());
+    const buttons = page.locator('[data-deploy-game]');
+    assert.deepEqual(await buttons.evaluateAll(items => items.map(item => item.dataset.deployGame).sort()), deployableIds);
     await deploy(page).click();
     assert.match(await dialog(page).innerText(),/请先连接电视并完成 ADB 授权/);
     assert.equal((await page.evaluate(()=>window.__gameApkRequests)).length,0);
