@@ -49,6 +49,7 @@ def build_runtime(work, icon):
         sys.executable, '-m', 'PyInstaller', '--noconfirm', '--onedir', '--icon', str(icon),
         '--contents-directory', '.', '--name', 'puretv-runtime',
         '--add-data', f'{SOURCE / "pc-bridge.js"}{os.pathsep}.',
+        '--add-data', f'{SOURCE.parents[1] / "puretv-joystick/puretv-gamepad.js"}{os.pathsep}.',
         '--collect-all', 'zeroconf', '--recursive-copy-metadata', 'zeroconf',
         '--specpath', str(work), '--distpath', str(work / 'dist'),
         '--workpath', str(work / 'build'), str(SOURCE / 'standalone.py')

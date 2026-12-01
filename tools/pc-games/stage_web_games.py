@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from host import ALIASES
+from host import ALIASES, APK_SDK_TAG, with_controller_scripts
 from launcher import cache_directory, fetch_game
 from package import REPOSITORY_RAW
 from prepare_standalone import ROOT, tracked_file, write_notices
@@ -26,6 +26,16 @@ WEB_BUNDLES = {
     'nerd-of-duty': 'dist/nerd-of-duty.js',
     'used-car-racing': 'src/main/assets/game.js',
 }
+
+
+SDK_TAG = '<script src="../puretv-gamepad.js"></script>'
+
+
+def stage_shared_assets(output):
+    source = Path(__file__).resolve().parent
+    shutil.copyfile(ROOT / 'puretv-joystick/puretv-gamepad.js', output / 'puretv-gamepad.js')
+    for name in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
+        shutil.copyfile(source / name, output / name)
 
 
 def write_player_cover(directory, target):
@@ -47,7 +57,7 @@ def write_player_assets(archive, game, directory, target):
         source_file.write_text(json.dumps(source, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     entry = target / 'tv.html'
     config = json.dumps({'alias': ALIASES.get(slug), 'gameKit': slug == 'neon-rush'})
-    scripts = (f'<script>const pureTVPCConfig={config};</script>'
+    scripts = (f'{SDK_TAG}<script>const pureTVPCConfig={config};</script>'
                '<script src="../web-host.js"></script><script src="../pc-bridge.js"></script>')
     layout = Path(__file__).with_name('web-layouts') / f'{slug}.css'
     if layout.is_file():
@@ -57,11 +67,15 @@ def write_player_assets(archive, game, directory, target):
     if adapter.is_file():
         shutil.copyfile(adapter, target / 'web-layout.js')
         scripts += '<script src="web-layout.js"></script>'
-    html, matches = re.subn(r'<head(?:\s[^>]*)?>', lambda match: match.group() + scripts,
-                            archive.read('assets/tv.html').decode('utf-8-sig'), count=1, flags=re.I)
-    if not matches:
-        raise ValueError(f'{slug} has no game page head')
-    entry.write_text(html, encoding='utf-8')
+    source = archive.read('assets/tv.html').decode('utf-8-sig')
+    entry.write_text(with_controller_scripts(source, scripts), encoding='utf-8')
+    if APK_SDK_TAG in source and (target / 'puretv-gamepad.js').is_file():
+        # The generated game page uses the SDK at the library root.
+        (target / 'puretv-gamepad.js').unlink()
+        index = target / 'assets-index.json'
+        if index.exists():
+            assets = [name for name in json.loads(index.read_bytes()) if name != 'puretv-gamepad.js']
+            index.write_text(json.dumps(assets, separators=(',', ':')) + '\n', encoding='utf-8')
     restore_web_titles(target, game)
     write_player_cover(directory, target)
 
@@ -111,8 +125,7 @@ def main():
         parser.error('Unknown game ID')
     revision = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
     args.output.mkdir(parents=True, exist_ok=True)
-    for asset in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
-        shutil.copyfile(source / asset, args.output / asset)
+    stage_shared_assets(args.output)
     for game in games:
         if not args.game or args.game == game['id']:
             stage(game, args.output, args.apk_cache, revision)

@@ -4,16 +4,7 @@ button[data-test-gamepad] { width: 40px; padding: 8px; flex: none; }
 .gamepad-test .modal-heading { flex: none; margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .gamepad-test h2 { margin: 0; font-size: 19px; }
 .gamepad-test-body { min-height: 0; overflow: auto; padding: 0 20px 18px; }
-.gamepad-test-body p { margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
-.gamepad-test h3 { margin: 18px 0 10px; font-size: 15px; overflow-wrap: anywhere; }
-.gamepad-test h4 { margin: 10px 0 6px; font-size: 12px; color: var(--muted); }
-.gamepad-test dl { margin: 0; grid-template-columns: repeat(auto-fit, minmax(65px, 1fr)); gap: 6px; }
-.gamepad-test dl > div { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-muted); }
-.gamepad-test dt { color: var(--text-strong); font-weight: 600; }
-.gamepad-test dd { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.gamepad-test [data-pressed="true"] { border-color: var(--green); background: var(--green); }
-.gamepad-test [data-pressed="true"] > * { color: var(--on-accent); }
-
+.gamepad-test-body p { margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
 .gamepad-scene {
   perspective: 700px;
   max-width: 396px;
@@ -22,7 +13,6 @@ button[data-test-gamepad] { width: 40px; padding: 8px; flex: none; }
   pointer-events: none;
   user-select: none;
 }
-.gamepad-test-body:has([data-system-pads] > section, [data-wifi-pads] > section) > .gamepad-scene { display: none; }
 .gamepad-model {
   position: relative;
   aspect-ratio: 400 / 220;

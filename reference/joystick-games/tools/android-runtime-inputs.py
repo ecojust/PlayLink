@@ -86,6 +86,8 @@ def expected_inputs(root, commit, slug):
     exact = {kit + 'build.py', 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
              '.github/workflows/joystick-games-android.yml', *(kit + 'web/' + name for name in build.PHONE),
              *[game + name for name in ('game.json', 'package.json', 'package-lock.json', 'build.mjs')]}
+    if json.loads(frozen(root, commit, game + 'game.json')).get('androidGamepadSdk'):
+        exact.add(build.GAMEPAD_SDK)
     exact |= tree(root, commit, games + 'tools/asset-policy.py')
     exact.update(game + name for name in build.GAME_BUILD_FILES.get(slug, ()))
     extra_folders = [game + name for name in build.GAME_BUILD_DIRECTORIES.get(slug, ())]
@@ -115,7 +117,7 @@ def production_path(name, slug):
     name = current_name(name)
     game = 'reference/joystick-games/' + slug + '/'
     return (name in build.ARTWORK_TOOLS or Path(name).suffix.lower() in {'.jpg', '.jpeg', '.webp', '.png'} or
-            name in (build.REGISTRY, build.POLICY_PATH) or name.startswith(('reference/joystick-games/shared/crisp/', 'reference/joystick-games/shared/triptych/')) or
+            name in (build.REGISTRY, build.POLICY_PATH, build.GAMEPAD_SDK) or name.startswith(('reference/joystick-games/shared/crisp/', 'reference/joystick-games/shared/triptych/')) or
             name.startswith(KIT + 'android/src/main/') or name in {KIT + 'web/' + file for file in build.PHONE} or
             (name.startswith('reference/joystick-games/shared/web/') and '.test.' not in name) or
             name.startswith(game + 'src/') or name.startswith(game + 'dist/') or

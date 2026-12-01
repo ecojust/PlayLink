@@ -5,6 +5,10 @@ on:
       - 'README*.md'
       - 'game-library/web/catalog.json'
       - 'game-library/web/*/tv.html'
+      - 'game-library/web/*/android-entry.html'
+      - 'game-library/web/puretv-gamepad.js'
+      - 'puretv-joystick/puretv-gamepad.js'
+      - 'tools/pc-games/verify_game_sdk.py'
       - 'game-library/web/*/thumb.png'
       - 'tools/readme_game_gallery.py'
       - 'tools/tests/test_readme_game_gallery.py'
@@ -42,6 +46,10 @@ jobs:
             /README*.md
             /game-library/web/catalog.json
             /game-library/web/*/tv.html
+            /game-library/web/*/android-entry.html
+            /game-library/web/puretv-gamepad.js
+            /puretv-joystick/puretv-gamepad.js
+            /tools/pc-games/verify_game_sdk.py
             /game-library/web/*/thumb.png
             /tools/readme_game_gallery.py
             /tools/tests/test_readme_game_gallery.py
@@ -58,6 +66,8 @@ jobs:
             /tools/readme-app-games.json
             /tools/pc-games/catalog.json
             /reference/joystick-games/tools/verify-apk-catalog.py
+      - name: Verify the shared game SDK and every catalog entry
+        run: python3 tools/pc-games/verify_game_sdk.py
       - name: Test web game card rendering
         run: python3 tools/tests/test_readme_game_gallery.py
       - name: Verify native APKs and bilingual web game galleries

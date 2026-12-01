@@ -4,14 +4,16 @@ const { join } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
+const sdk = readFileSync(join(__dirname, '../../puretv-joystick/puretv-gamepad.js'), 'utf8');
 const code = readFileSync(join(__dirname, 'pc-bridge.js'), 'utf8');
 
-function desktop(family) {
+function desktop(family, gameId, pads = []) {
   const listeners = {};
   let stream;
   const sandbox = {
+    navigator: {getGamepads: () => pads},
     pureTVPCConfig: {
-      alias: family === 'legacy' ? 'TetrisHost' : null,
+      gameId, alias: family === 'legacy' ? 'TetrisHost' : null,
       gameKit: family === 'kit',
       info: { language: 'en', wifiController: {} }
     },
@@ -23,6 +25,7 @@ function desktop(family) {
     }
   };
   sandbox.window = sandbox;
+  vm.runInNewContext(sdk, sandbox);
   vm.runInNewContext(code, sandbox);
   return {
     event: (revision, players) => stream.onmessage({data: JSON.stringify({revision, players})}),
@@ -103,6 +106,7 @@ test('static pages accept controller snapshots only from the embedding Manager',
     removeEventListener: name => listeners.delete(name),
   };
   sandbox.window = sandbox;
+  vm.runInNewContext(sdk, sandbox);
   vm.runInNewContext(readFileSync(join(__dirname, 'web-host.js'), 'utf8'), sandbox);
   vm.runInNewContext(code, sandbox);
   const origin = 'tauri://localhost';
@@ -124,4 +128,27 @@ test('static pages accept controller snapshots only from the embedding Manager',
   assert.deepEqual(messages[1], ['puretv:game-exit', origin]);
   listeners.get('pagehide')();
   assert.equal(listeners.has('message'), false);
+});
+
+test('snapshot-only ports share independent system and host seats, suppressing old held buttons', () => {
+  const buttons = Array.from({length: 16}, () => ({pressed: false}));
+  const pads = [{index: 0, id: 'Bluetooth Pad', mapping: 'standard', connected: true, buttons, axes: [0, 0]}];
+  const pc = desktop('legacy', 'tetris', pads);
+  buttons[0].pressed = true;
+  assert.equal(pc.snapshot().players[0].a, false);
+  buttons[0].pressed = false;
+  pc.snapshot();
+  buttons[0].pressed = true;
+  assert.equal(pc.snapshot().players[0].a, true);
+  pc.event(1, [player(1)]);
+  const reassigned = pc.snapshot().players;
+  assert.deepEqual(reassigned.map(p => [p.id, p.controllerId, p.a]),
+    [[1, 'test-1', false], [2, 'Bluetooth Pad', false]]);
+  pads[0].axes[0] = 1;
+  assert.equal(pc.snapshot().players[1].x, 1);
+  pc.listeners.blur();
+  pc.listeners.focus();
+  assert.equal(pc.snapshot().players[1].x, 0);
+  pads.pop();
+  assert.equal(pc.snapshot().connections, 1);
 });

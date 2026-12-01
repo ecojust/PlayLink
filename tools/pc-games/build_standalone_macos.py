@@ -29,7 +29,8 @@ def build_players(work):
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--console",
         "--name", "player", "--target-architecture", "universal2",
         "--distpath", work, "--specpath", work, "--workpath", work / "pyinstaller",
-        "--add-data", f"{SOURCE / 'pc-bridge.js'}:.", "--collect-all", "zeroconf",
+        "--add-data", f"{SOURCE / 'pc-bridge.js'}:.",
+        "--add-data", f"{SOURCE.parents[1] / 'puretv-joystick/puretv-gamepad.js'}:.", "--collect-all", "zeroconf",
         "--recursive-copy-metadata", "zeroconf", SOURCE / "standalone.py", cwd=work,
     )
     parts = []

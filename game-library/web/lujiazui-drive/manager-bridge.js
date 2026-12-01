@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const { info } = pureTVPCConfig;
-  const keys = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'START', 'A', 'B', 'X', 'Y'];
+  const keys = PureTVGamepad.keys;
   const seats = new Map();
   let managerActive;
   let focused = !document.hidden;
@@ -30,14 +30,10 @@
     window.PureGame?.focus?.(active);
   }
 
-  addEventListener('message', event => {
-    if (parent === window || event.source !== parent || event.data?.type !== 'puretv:game-activity' ||
-        typeof event.data.active !== 'boolean') return;
-    if (!['tauri://localhost', 'http://tauri.localhost', 'https://tauri.localhost'].includes(event.origin) &&
-        !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(event.origin)) return;
-    managerActive = event.data.active;
+  function activity(value) {
+    managerActive = value;
     updateActivity();
-  });
+  }
 
   function receive(state) {
     const present = new Set();
@@ -113,7 +109,7 @@
 
   info.wifiController.inputActive = active;
   info.wifiController.connected = false;
-  unsubscribe = pureTVPCConfig.subscribe(receive);
+  unsubscribe = pureTVPCConfig.subscribe(receive, activity, () => receive({revision, players: []}));
   addEventListener('blur', () => {
     focused = false;
     updateActivity();
@@ -132,6 +128,6 @@
     onPage = true;
     focused = document.hasFocus();
     updateActivity();
-    unsubscribe ??= pureTVPCConfig.subscribe(receive);
+    unsubscribe ??= pureTVPCConfig.subscribe(receive, activity, () => receive({revision, players: []}));
   });
 })();

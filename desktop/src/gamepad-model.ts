@@ -1,3 +1,11 @@
+type Reading = {label:string; value:number};
+export type TestedGamepad = {
+  key:string;
+  name:string;
+  buttons:(Reading & {pressed:boolean})[];
+  axes:Reading[];
+};
+
 // Positions on the 400 × 220 controller face, in Gamepad API standard button order.
 const controls = [
   ['A', 'face', 313, 106], ['B', 'face', 338, 81], ['X', 'face', 288, 81], ['Y', 'face', 313, 56],
@@ -65,11 +73,11 @@ function shell() {
   return canvas;
 }
 
-export function createGamepadModel(buttonLabels:string[] = []) {
+export function createGamepadModel(name:string) {
   const scene = document.createElement('div');
   scene.className = 'gamepad-scene';
-  // The live, accessible names and readings are listed below the model.
-  scene.setAttribute('aria-hidden', 'true');
+  scene.setAttribute('role', 'img');
+  scene.setAttribute('aria-label', name);
   const body = document.createElement('div');
   body.className = 'gamepad-model';
   body.append(shell());
@@ -87,26 +95,39 @@ export function createGamepadModel(buttonLabels:string[] = []) {
     body.append(cap);
   }
 
-  const mapped = buttonLabels.map(label => {
-    // Raw Gamepad API buttons have no physical mapping. Label their illustrative slots by index.
-    const raw = /^B(\d+)$/.exec(label);
-    const cap = caps.get(raw ? standardButtons[Number(raw[1])] : (aliases[label] || label));
-    if (cap && raw) cap.textContent = label;
-    return cap;
-  });
-  const sticks = [caps.get('L3')!, caps.get('R3')!];
   return {
     scene,
-    press(index:number, pressed:string) {
-      const cap = mapped[index];
-      if (cap && cap.dataset.pressed !== pressed) cap.dataset.pressed = pressed;
-    },
-    move(axis:string, value:number) {
-      if (!['LX', 'LY', 'RX', 'RY'].includes(axis)) return;
-      const stick = sticks[axis[0] === 'L' ? 0 : 1];
-      const property = axis[1] === 'X' ? '--stick-x' : '--stick-y';
-      const offset = Math.round(value * 20) + '%';
-      if (stick.style.getPropertyValue(property) !== offset) stick.style.setProperty(property, offset);
+    update(pads:TestedGamepad[]) {
+      const pressed = new Set<string>();
+      const rawLabels = new Map<string, string>();
+      const axes = new Map<string, number>();
+      for (const pad of pads) {
+        for (const {label, pressed:isDown} of pad.buttons) {
+          const raw = /^B(\d+)$/.exec(label);
+          const slot = raw ? standardButtons[Number(raw[1])] : aliases[label] || label;
+          if (raw && slot) rawLabels.set(slot, label);
+          if (isDown && slot) pressed.add(slot);
+        }
+        for (const {label, value} of pad.axes) {
+          if (Math.abs(value) > Math.abs(axes.get(label) ?? 0)) axes.set(label, value);
+        }
+      }
+
+      for (const [slot, cap] of caps) {
+        const active = String(pressed.has(slot));
+        if (cap.dataset.pressed !== active) cap.dataset.pressed = active;
+        const label = rawLabels.get(slot) ?? (slot === 'Home' ? '⌂' : slot);
+        if (cap.textContent !== label) cap.textContent = label;
+      }
+      for (const axis of ['LX', 'LY', 'RX', 'RY']) {
+        const stick = caps.get(axis[0] === 'L' ? 'L3' : 'R3')!;
+        const property = axis[1] === 'X' ? '--stick-x' : '--stick-y';
+        const offset = Math.round((axes.get(axis) ?? 0) * 20) + '%';
+        if (stick.style.getPropertyValue(property) !== offset) stick.style.setProperty(property, offset);
+      }
+      const reading = [name, ...Array.from(pressed, slot => rawLabels.get(slot) ?? slot),
+        ...Array.from(axes, ([label, value]) => label + ' ' + value.toFixed(2))].join(' · ');
+      if (scene.getAttribute('aria-label') !== reading) scene.setAttribute('aria-label', reading);
     }
   };
 }

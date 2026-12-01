@@ -32,6 +32,30 @@ ALIASES = {
 }
 
 
+# The dedicated Android packager places this tag immediately after <head>.
+APK_SDK_TAG = '<script src="puretv-gamepad.js"></script>'
+
+
+def with_controller_scripts(html, scripts):
+    head = r"(<head(?:\s[^>]*)?>)(?:" + re.escape(APK_SDK_TAG) + r")?"
+    entry, count = re.subn(head, lambda match: match[1] + scripts, html, count=1, flags=re.I)
+    if not count:
+        raise ValueError("APK assets/tv.html has no head element")
+    return entry
+
+
+def controller_scripts():
+    directory = Path(__file__).resolve().parent
+    sdk = directory / "puretv-gamepad.js"
+    if not sdk.is_file():
+        # Source checkouts keep the SDK in its own project. Bundles place it next to host.py.
+        sdk = directory / "../../puretv-joystick/puretv-gamepad.js"
+    scripts = [sdk.read_bytes(), (directory / "pc-bridge.js").read_bytes()]
+    if not all(script.strip() for script in scripts):
+        raise ValueError("Empty controller script")
+    return b"\n".join(scripts)
+
+
 class Seat:
     """State for one physical controller and its independently cancellable session."""
 
@@ -407,15 +431,7 @@ def main(argv=None):
         with contextlib.ExitStack() as stack:
             archive = stack.enter_context(ZipFile(args.apk))
             original = archive.read("assets/tv.html").decode("utf-8-sig")
-            entry, n = re.subn(
-                r"<head(?:\s[^>]*)?>",
-                lambda m: m.group() + '<script src="/__puretv/bridge.js"></script>',
-                original,
-                count=1,
-                flags=re.I,
-            )
-            if not n:
-                raise ValueError("APK assets/tv.html has no head element")
+            entry = with_controller_scripts(original, '<script src="/__puretv/bridge.js"></script>')
             room = Room(
                 2 if args.game in ALIASES and args.game != "alien-shooter" else 1
             )
@@ -468,13 +484,14 @@ def main(argv=None):
             if web.game_icon:
                 info['gameIcon'] = '/__puretv/game.ico'
             config = dict(
+                gameId=args.game,
                 info=info,
                 alias=ALIASES.get(args.game),
                 gameKit=args.game == "neon-rush",
             )
             web.bridge = (
                 "const pureTVPCConfig=" + json.dumps(config, ensure_ascii=True) + ";\n"
-            ).encode() + Path(__file__).with_name("pc-bridge.js").read_bytes()
+            ).encode() + controller_scripts()
             web.archive, web.html, web.room, web.stopped = (
                 archive,
                 entry.encode(),

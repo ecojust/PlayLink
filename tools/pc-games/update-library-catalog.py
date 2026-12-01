@@ -94,6 +94,13 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true', help='Verify the existing catalog without writing it')
     args = parser.parse_args()
     catalog_path = args.library / 'web' / 'catalog.json'
+    sdk_path = catalog_path.with_name('puretv-gamepad.js')
+    sdk = (TOOLS.parents[1] / 'puretv-joystick/puretv-gamepad.js').read_bytes()
+    if args.check:
+        if not sdk_path.is_file() or sdk_path.read_bytes() != sdk:
+            parser.exit(1, 'Web library SDK differs from puretv-joystick/puretv-gamepad.js\n')
+    else:
+        sdk_path.write_bytes(sdk)
     data = (json.dumps(build(args.library), indent=2, ensure_ascii=False) + '\n').encode('utf-8')
     if args.check:
         if catalog_path.read_bytes() != data:

@@ -19,8 +19,9 @@ from urllib.parse import quote
 from urllib.request import ProxyHandler, build_opener
 from zipfile import ZipFile
 
+from host import controller_scripts
+
 HTTP = build_opener(ProxyHandler({}))
-BRIDGE = Path(__file__).with_name('pc-bridge.js')
 INJECTION = '<script src="/__puretv/bridge.js"></script>'
 
 
@@ -104,7 +105,7 @@ def verify_server(base, game, source, log, child):
 
     with HTTP.open(base + '/__puretv/bridge.js', timeout=6) as response:
         config, script = response.read().split(b'\n', 1)
-    if script.replace(b'\r\n', b'\n') != BRIDGE.read_bytes().replace(b'\r\n', b'\n'):
+    if script.replace(b'\r\n', b'\n') != controller_scripts().replace(b'\r\n', b'\n'):
         raise ValueError('Controller bridge does not match the build source')
     settings = json.loads(config.removeprefix(b'const pureTVPCConfig=').removesuffix(b';'))
     pad = settings['info']['wifiController']

@@ -20,6 +20,7 @@ LEGACY_PACKAGES = {'cf-transport-ship': 'com.ecojust.joystickcf', 'qq-speed': 'c
 REGISTRY = 'reference/joystick-games/catalog-registry.json'
 CATALOG_WORKFLOW = '.github/workflows/joystick-catalog-android.yml'
 PHONE = ('controller.html', 'controller.js', 'controller.css')
+GAMEPAD_SDK = 'puretv-joystick/puretv-gamepad.js'
 # These upstream layouts use build inputs outside the conventional src/ tree.
 GAME_BUILD_FILES = {
     'claude-of-tanks': ('input.patch', 'puretv-input.js', 'zh.js', 'THIRD-PARTY-NOTICES.txt'),
@@ -153,10 +154,12 @@ ARTWORK_TOOLS = ('tools/game_icons.py', 'tools/game-icon-sources.json', 'tools/g
 
 def sources(slug):
     from game_icons import source_image
-    metadata(slug)
+    meta = metadata(slug)
     game = ROOT / 'reference/joystick-games' / slug
     paths = [KIT / 'build.py', ROOT / POLICY_PATH, ROOT / 'tools/resource_catalog.py', ROOT / 'tools/puretv-release-certificate-v2.sha256',
              game / 'game.json', game / 'package.json', game / 'package-lock.json', game / 'build.mjs']
+    if meta.get('androidGamepadSdk'):
+        paths.append(ROOT / GAMEPAD_SDK)
     paths += [ROOT / name for name in ARTWORK_TOOLS]
     paths.append(source_image(game))
     paths += [KIT / 'web' / name for name in PHONE]
@@ -225,6 +228,21 @@ def prepare(slug, directory):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
     assert (assets / 'tv.html').is_file(), 'Build the committed Web game first'
+    if meta.get('androidGamepadSdk'):
+        sdk = assets / 'puretv-gamepad.js'
+        assert not sdk.exists(), 'Distribution conflicts with the shared controller SDK'
+        shutil.copyfile(ROOT / GAMEPAD_SDK, sdk)
+        entry = assets / 'tv.html'
+        html, count = re.subn(rb'<head(?:\s[^>]*)?>', rb'\g<0><script src="puretv-gamepad.js"></script>',
+                              entry.read_bytes(), count=1, flags=re.I)
+        assert count == 1, 'Missing game entry head'
+        entry.write_bytes(html)
+        provenance = assets / 'asset-provenance.json'
+        if provenance.exists():
+            manifest = json.loads(provenance.read_text())
+            for changed in (entry, sdk):
+                manifest['files'][changed.name] = record(changed)
+            write(provenance, manifest)
     write(staged / 'game.json', {**meta, 'phoneControllerButtons': 9})
     original.KIT = kit
     return kit, staged, original.payload(staged, policy)

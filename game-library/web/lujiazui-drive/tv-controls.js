@@ -200,10 +200,8 @@ window.addEventListener('blur', () => syncRadio());
 document.addEventListener('visibilitychange', () => document.hidden ? syncRadio() : resume());
 
 function browserPad() {
-  try {
-    const pads = Array.from(navigator.getGamepads?.() || []).filter(pad => pad?.connected);
-    return pads.find(pad => pad.mapping === 'standard') || pads[0];
-  } catch { return null; } // Embedded views may disable Gamepad API through Permissions Policy.
+  const pads = PureTVGamepad.getGamepads().filter(pad => pad?.connected);
+  return pads.find(pad => pad.mapping === 'standard') || pads[0];
 }
 
 function readPad(pad, inMenu) {

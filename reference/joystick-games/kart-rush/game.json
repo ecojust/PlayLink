@@ -1,4 +1,5 @@
 {
+  "androidGamepadSdk": true,
   "id": "kart-rush",
   "name": "Kart Rush",
   "nameEn": "Kart Rush",

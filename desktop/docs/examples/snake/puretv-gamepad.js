@@ -29,16 +29,229 @@ SOFTWARE.
   const indexes = {UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15, START: 9, A: 0, B: 1, X: 2, Y: 3};
   const keys = Object.freeze(Object.keys(indexes));
 
+  // Android Game Kit exposes a synchronous, pulse-consuming Java interface. Share its
+  // samples between SDK subscribers and games that still poll the original interface.
+  function adaptGameKit(host) {
+    if (!host || typeof host.snapshot !== 'function' || typeof host.getInfo !== 'function') return null;
+    const listeners = new Set();
+    let pending = new Map();
+    const flags = ['a', 'b', 'buttonX', 'buttonY', 'start', 'select'];
+    let frame, lastText, state = {revision: -1, players: [], connections: 0};
+
+    function sample() {
+      const text = host.snapshot();
+      if (text === lastText) return;
+      const raw = JSON.parse(text);
+      if (!Array.isArray(raw.players)) return;
+      const players = raw.players.map(p => ({...p, transport: p.transport || 'phone',
+        controllerId: p.controllerId ?? 'phone-' + p.id,
+        buttons: p.buttons || {UP: p.y < -.5, DOWN: p.y > .5, LEFT: p.x < -.5, RIGHT: p.x > .5,
+          A: !!p.a, B: !!p.b, X: !!p.buttonX, Y: !!p.buttonY, START: !!p.start}
+      }));
+      const nextPending = new Map();
+      for (const p of players) {
+        if (!p.connected || raw.inputActive === false || p.inputActive === false) continue;
+        const old = state.players.find(previous => previous.id === p.id);
+        const same = old?.connected && old.controllerId === p.controllerId && old.transport === p.transport &&
+          old.session === p.session && old.cancelSeq === p.cancelSeq;
+        const taps = (same && pending.get(p.id)) || new Set();
+        for (const key of keys) if (p.buttons[key] && !(same && old.buttons[key])) taps.add(key);
+        for (const key of flags) if (p[key] && !(same && old[key])) taps.add(key);
+        if (taps.size) nextPending.set(p.id, taps);
+      }
+      pending = nextPending;
+      lastText = text;
+      state = {...raw, players, revision: state.revision + 1, inputEnabled: raw.inputActive !== false};
+      for (const listener of listeners) listener(state);
+    }
+
+    function snapshot() {
+      sample();
+      const players = state.players.map(p => {
+        const taps = pending.get(p.id);
+        if (!taps) return p;
+        const player = {...p, buttons: {...p.buttons}};
+        for (const key of taps) {
+          if (keys.includes(key)) player.buttons[key] = true;
+          else player[key] = true;
+        }
+        if (p.transport === 'wifi') {
+          player.x ||= Number(!!player.buttons.RIGHT) - Number(!!player.buttons.LEFT);
+          player.y ||= Number(!!player.buttons.DOWN) - Number(!!player.buttons.UP);
+        }
+        return player;
+      });
+      pending.clear();
+      return JSON.stringify({...state, players});
+    }
+
+    window.PureGameHost = Object.freeze({snapshot, getInfo: () => host.getInfo(),
+      publish: value => host.publish(value), exit: () => host.exit()});
+    function poll() {
+      sample();
+      if (listeners.size) frame = requestAnimationFrame(poll);
+    }
+    return function subscribe(listener) {
+      sample();
+      listener(state);
+      listeners.add(listener);
+      if (listeners.size === 1) frame = requestAnimationFrame(poll);
+      return () => {
+        listeners.delete(listener);
+        if (!listeners.size) cancelAnimationFrame(frame);
+      };
+    };
+  }
+
+  const subscribeGameKit = adaptGameKit(window.PureGameHost);
+
+  function saveKey(gameId, slot) {
+    if (typeof gameId !== 'string' || !gameId.trim() || typeof slot !== 'string' || !slot.trim()) {
+      throw new TypeError('Expected a game ID and a save slot');
+    }
+    return 'puretv:save:' + JSON.stringify([gameId, slot]);
+  }
+
+  function readSave(gameId, slot) {
+    try {
+      const saved = window.localStorage.getItem(saveKey(gameId, slot));
+      return saved === null ? null : JSON.parse(saved);
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSave(gameId, slot, value) {
+    try {
+      const key = saveKey(gameId, slot);
+      const saved = JSON.stringify(value);
+      if (saved === undefined) return false;
+      window.localStorage.setItem(key, saved);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function managerOrigin(origin) {
     return ['tauri://localhost', 'http://tauri.localhost', 'https://tauri.localhost'].includes(origin) ||
       /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/.test(origin);
   }
 
+  // Preserve native indexes, analog axes and extended buttons for game-specific mappings.
+  const nativePads = typeof navigator !== 'undefined' && navigator.getGamepads?.bind(navigator);
+  function getGamepads() {
+    try { return nativePads ? Array.from(nativePads()) : []; }
+    catch { return []; }
+  }
+
+  // Keep seats stable even when a host controller arrives before or after a local pad.
+  function createSystemReader() {
+    const seats = new Map();
+    let session = 0;
+    return function sample(reserved, active) {
+      const devices = getGamepads().filter(p => p && p.connected && p.mapping === 'standard');
+      for (const [index, seat] of seats) {
+        if (reserved.has(seat.id) || !devices.some(d => d.index === index && d.id === seat.controllerId)) {
+          seats.delete(index);
+        }
+      }
+      const taken = new Set([...reserved, ...Array.from(seats.values(), seat => seat.id)]);
+      return devices.map(device => {
+        let seat = seats.get(device.index);
+        const baseline = !seat;
+        if (!seat) {
+          let id = 1;
+          while (taken.has(id)) id++;
+          taken.add(id);
+          seat = {id, controllerId: device.id, session: 'system-' + (++session), blocked: new Set()};
+          seats.set(device.index, seat);
+        }
+        const buttons = {};
+        for (const key of keys) buttons[key] = !!device.buttons[indexes[key]]?.pressed;
+        const [x, y] = device.axes;
+        buttons.LEFT ||= x < -.5;
+        buttons.RIGHT ||= x > .5;
+        buttons.UP ||= y < -.5;
+        buttons.DOWN ||= y > .5;
+        for (const key of keys) {
+          if (!buttons[key]) seat.blocked.delete(key);
+          else if (!active || baseline) seat.blocked.add(key);
+          buttons[key] = active && buttons[key] && !seat.blocked.has(key);
+        }
+        return {id: seat.id, controllerId: seat.controllerId, session: seat.session, index: device.index,
+          connected: true, transport: 'gamepad', buttons};
+      });
+    };
+  }
+
+  // Snapshot adapters and the event API share the same host transports and trust checks.
+  function subscribeHost({onState, onActivity, onDisconnect, onStatus, localEvents} = {}) {
+    let revision = -1, session;
+    function accept(state, origin) {
+      if (!Array.isArray(state?.players) || !Number.isSafeInteger(state.revision) || state.revision < 0 ||
+          state.players.some(p => !Number.isSafeInteger(p?.id) || p.id < 1 || !p.buttons)) return;
+      if (session === state.session && state.revision <= revision) return;
+      session = state.session;
+      revision = state.revision;
+      onState?.(state, origin);
+      onStatus?.('ready');
+    }
+
+    if (subscribeGameKit) return subscribeGameKit(accept);
+    if (localEvents) {
+      const stream = new EventSource('/__puretv/events');
+      stream.onmessage = ({data}) => {
+        let state;
+        try { state = JSON.parse(data); } catch { return; }
+        accept(state);
+      };
+      stream.onerror = () => { revision = -1; onDisconnect?.(); };
+      return () => stream.close();
+    }
+
+    const address = new URLSearchParams(location.search).get('puretvSocket');
+    if (address) {
+      onStatus?.('connecting');
+      try {
+        const url = new URL(address);
+        if (url.protocol !== 'ws:' || url.hostname !== '127.0.0.1') throw Error('Invalid host');
+        const socket = new WebSocket(url.href);
+        let failed = false;
+        socket.onmessage = ({data}) => {
+          let message;
+          try { message = JSON.parse(data); } catch { return; }
+          if (message?.type === 'puretv:controller-state') accept(message.state);
+        };
+        socket.onerror = () => { failed = true; onStatus?.('error'); };
+        socket.onclose = () => { onDisconnect?.(); if (!failed) onStatus?.('closed'); };
+        return () => {
+          socket.onmessage = socket.onerror = socket.onclose = null;
+          socket.close();
+        };
+      } catch { onStatus?.('error'); }
+    } else if (window !== window.parent) {
+      function fromManager(event) {
+        if (event.source !== window.parent || !managerOrigin(event.origin)) return;
+        const message = event.data;
+        if (message?.type === 'puretv:controller-state') accept(message.state, event.origin);
+        else if (message?.type === 'puretv:game-activity' && typeof message.active === 'boolean') {
+          onActivity?.(message.active);
+        }
+      }
+      window.addEventListener('message', fromManager);
+      window.parent.postMessage({type: 'puretv:game-ready'}, '*');
+      onStatus?.('ready');
+      return () => window.removeEventListener('message', fromManager);
+    } else onStatus?.('ready');
+    return () => {};
+  }
+
   function connect({onInput, onPlayers, onStatus} = {}) {
     const address = new URLSearchParams(location.search).get('puretvSocket');
-    const embedded = window !== window.parent;
     const host = new Map(), system = new Map();
-    let revision = -1, room, socket, frame, running = false, foreground;
+    let readSystem = createSystemReader();
+    let revision = -1, room, unsubscribe, frame, running = false, foreground;
     let roster, status, windowActive, managerActive;
 
     function setStatus(value) {
@@ -105,11 +318,7 @@ SOFTWARE.
       pads.clear();
     }
 
-    function receive(message) {
-      const state = message && message.state;
-      if (!state || message.type !== 'puretv:controller-state' || !Array.isArray(state.players) ||
-          !Number.isSafeInteger(state.revision) || state.revision < 0) return;
-      if (state.players.some(p => !p || !Number.isSafeInteger(p.id) || p.id < 1 || !p.buttons)) return;
+    function receive(state) {
       if (state.session !== room) {
         forget(host);
         revision = -1;
@@ -144,47 +353,25 @@ SOFTWARE.
       playerList();
     }
 
-    function receiveParent(event) {
-      if (event.source !== window.parent || !managerOrigin(event.origin)) return;
-      const message = event.data;
-      if (message && message.type === 'puretv:game-activity' && typeof message.active === 'boolean') {
-        managerActive = message.active;
-        syncFocus();
-      } else receive(message);
-    }
-
     function poll() {
-      let devices;
-      try { devices = Array.from(navigator.getGamepads()).filter(p => p && p.connected && p.mapping === 'standard'); }
-      catch (error) { devices = []; }
+      const players = readSystem(new Set(host.keys()), foreground);
       let rosterChanged = roster === undefined;
       for (const [index, pad] of system) {
-        if (!devices.some(p => p.index === index && p.id === pad.info.controllerId)) {
+        if (!players.some(p => p.index === index && p.session === pad.session)) {
           cancel(pad);
           system.delete(index);
           rosterChanged = true;
         }
       }
-      const taken = new Set([...host.values(), ...system.values()].map(pad => pad.info.id));
-      for (const device of devices) {
-        let pad = system.get(device.index);
-        const baseline = !pad;
+      for (const player of players) {
+        let pad = system.get(player.index);
         if (!pad) {
-          let id = 1;
-          while (taken.has(id)) id++;
-          taken.add(id);
-          pad = makePad(id, device.id, 'gamepad');
-          system.set(device.index, pad);
+          pad = makePad(player.id, player.controllerId, player.transport);
+          pad.session = player.session;
+          system.set(player.index, pad);
           rosterChanged = true;
         }
-        const buttons = {};
-        for (const key of keys) buttons[key] = !!(device.buttons[indexes[key]] && device.buttons[indexes[key]].pressed);
-        const [x, y] = device.axes;
-        buttons.LEFT = buttons.LEFT || x < -.5;
-        buttons.RIGHT = buttons.RIGHT || x > .5;
-        buttons.UP = buttons.UP || y < -.5;
-        buttons.DOWN = buttons.DOWN || y > .5;
-        update(pad, buttons, null, baseline);
+        update(pad, player.buttons, null, false);
       }
       if (rosterChanged) playerList();
       if (running) frame = requestAnimationFrame(poll);
@@ -209,25 +396,11 @@ SOFTWARE.
       managerActive = true;
       windowActive = !document.hidden;
       syncFocus();
-      if (address) {
-        setStatus('connecting');
-        try {
-          const url = new URL(address);
-          if (url.protocol !== 'ws:' || url.hostname !== '127.0.0.1') throw Error('Invalid host');
-          socket = new WebSocket(url.href);
-          socket.onmessage = ({data}) => {
-            let message;
-            try { message = JSON.parse(data); } catch (error) { return; }
-            receive(message);
-          };
-          socket.onerror = () => setStatus('error');
-          socket.onclose = () => { forget(host); playerList(); if (status !== 'error') setStatus('closed'); };
-        } catch (error) { setStatus('error'); }
-      } else if (embedded) {
-        window.addEventListener('message', receiveParent);
-        window.parent.postMessage({type: 'puretv:game-ready'}, '*');
-        setStatus('ready');
-      } else setStatus('ready');
+      unsubscribe = subscribeHost({
+        onState: receive, onStatus: setStatus,
+        onActivity(active) { managerActive = active; syncFocus(); },
+        onDisconnect() { forget(host); playerList(); },
+      });
       window.addEventListener('blur', blur);
       window.addEventListener('focus', focus);
       document.addEventListener('visibilitychange', visibility);
@@ -239,18 +412,14 @@ SOFTWARE.
     function stop() {
       if (!running) return;
       running = false;
-      window.removeEventListener('message', receiveParent);
+      unsubscribe();
       window.removeEventListener('blur', blur);
       window.removeEventListener('focus', focus);
       document.removeEventListener('visibilitychange', visibility);
       if (frame !== undefined) cancelAnimationFrame(frame);
-      if (socket) {
-        socket.onmessage = socket.onerror = socket.onclose = null;
-        socket.close();
-        socket = undefined;
-      }
       forget(host);
       forget(system);
+      readSystem = createSystemReader();
       revision = -1;
       playerList();
       setStatus('closed');
@@ -265,5 +434,5 @@ SOFTWARE.
     }};
   }
 
-  window.PureTVGamepad = Object.freeze({keys, connect});
+  window.PureTVGamepad = Object.freeze({keys, connect, getGamepads, createSystemReader, subscribeHost, readSave, writeSave});
 })();

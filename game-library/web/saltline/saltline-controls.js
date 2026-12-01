@@ -22,11 +22,8 @@
   window.addEventListener('blur', () => { suspended = true; });
   window.addEventListener('focus', () => { suspended = false; });
 
-  const nativeGamepads = navigator.getGamepads?.bind(navigator);
   function standardPad() {
-    let pads;
-    try { pads = nativeGamepads?.(); } catch { return null; }
-    return Array.from(pads || []).find(pad => pad?.connected && pad.mapping === 'standard');
+    return PureTVGamepad.getGamepads().find(pad => pad?.connected && pad.mapping === 'standard');
   }
 
   function read(frame) {

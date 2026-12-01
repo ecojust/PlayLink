@@ -67,6 +67,8 @@ Windows 的 `command` 使用已安装的管理器 EXE 或便携 EXE，Linux 使�
 
 将 `puretv-gamepad.js` 复制到游戏的发布目录，与 `index.html` 一起打包。游戏订阅按键和席位变化即可。SDK 会读取管理器或本地游戏电视 APK 提供的 `puretvSocket`，处理连接、按键计数和松开事件。[下载 SDK](../../puretv-joystick/puretv-gamepad.js) · [完整接入说明](../../puretv-joystick/README.md#网页游戏-sdk)
 
+游戏可用固定的游戏 ID 和槽位保存 JSON 数据，例如 `PureTVGamepad.writeSave('button-race', 'progress', { steps: 3 })`。以后打开游戏时，调用 `PureTVGamepad.readSave('button-race', 'progress')` 即可读取。存档保存在当前设备和网页源，手柄未连接时也可使用。
+
 下面的页面显示已连接玩家，累计一号手柄按下 A 的次数。上面的两个游戏示例已包含同一份 SDK，可直接从管理器打开。
 
 ```html

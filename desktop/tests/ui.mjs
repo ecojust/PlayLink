@@ -922,13 +922,13 @@ try {
     assert.match(await updateDialog(p).innerText(),/未下载或安装任何文件/);assert.equal(p.isClosed(),false);assert.deepEqual(remote,[]);
     assert.equal(await updateAction(p,'close').isEnabled(),true);
   },null);
-  await check('client update: manual lookup shows the exact platform package and app server source before installation',async p=>{
+  await check('client update: manual lookup shows the exact platform package and hides the source URL',async p=>{
     await startupUpdate(p);await openUpdate(p);
     const text=await updateDialog(p).innerText();
     assert.match(text,/0\.4\.12/);assert.ok(text.includes(newerClient.currentVersion));
     assert.match(text,/Apple Silicon/);assert.match(text,/5\.0 MiB/);
     assert.match(text,/pureTV-Manager-0\.4\.12-macos-arm64\.dmg/);
-    assert.match(text,/https:\/\/apps\.b14f\.com\/client\//);
+    assert.doesNotMatch(text,/更新来源|https:\/\/apps\.b14f\.com\/client\//);
     assert.equal(await updateAction(p,'install').isEnabled(),true);
     await updateAction(p,'source').click();assert.deepEqual(await p.evaluate(()=>window.__resources),['client']);
     assert.deepEqual(await updateInstalls(p),[]);
@@ -1043,7 +1043,7 @@ try {
     await openUpdate(p);await updateAction(p,'check').click();
     await updateDialog(p).locator('[data-client-update-state="error"]').waitFor();
     assert.match(await updateDialog(p).innerText(),/valid file size/);
-    assert.match(await updateDialog(p).innerText(),/https:\/\/apps\.b14f\.com\/client\//);
+    assert.doesNotMatch(await updateDialog(p).innerText(),/https:\/\/apps\.b14f\.com\/client\//);
     assert.doesNotMatch(await updateDialog(p).innerText(),/[\u3400-\u9fff]|Gitee/);
     assert.deepEqual(await updateInstalls(p),[]);assert.deepEqual(await requests(p),[]);
   },snapshot(),{clientUpdate:newerClient});

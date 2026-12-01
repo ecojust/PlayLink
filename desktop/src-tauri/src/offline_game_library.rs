@@ -21,8 +21,8 @@ use tempfile::NamedTempFile;
 
 const SOURCE: &str = "https://apps.b14f.com/game-library/";
 const RELEASE_SOURCE: &str = concat!(
-    "https://raw.githubusercontent.com/ecojust/pureTV/desktop-v",
-    env!("CARGO_PKG_VERSION"),
+    "https://raw.githubusercontent.com/ecojust/pureTV/",
+    env!("PURETV_GAME_REVISION"),
     "/game-library/"
 );
 const INDEX_LIMIT: u64 = 4 * 1024 * 1024;
@@ -34,7 +34,7 @@ const INVALID: &str = "游戏库清单无效";
 pub(crate) struct Catalog {
     version: u32,
     groups: Vec<Group>,
-    shared: Vec<Asset>,
+    pub(crate) shared: Vec<Asset>,
     games: Vec<Game>,
 }
 #[derive(Debug, Deserialize, Serialize)]
@@ -67,6 +67,12 @@ pub(crate) struct Game {
         skip_serializing_if = "Option::is_none"
     )]
     release_base: Option<&'static str>,
+    #[serde(
+        rename = "releaseShared",
+        skip_deserializing,
+        skip_serializing_if = "Option::is_none"
+    )]
+    release_shared: Option<Vec<Asset>>,
     #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
     downloaded: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -82,7 +88,7 @@ pub(crate) struct Apk {
     pub bytes: u64,
     pub sha256: String,
 }
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub(crate) struct Asset {
     pub(crate) path: String,
     bytes: u64,
@@ -90,6 +96,10 @@ pub(crate) struct Asset {
 }
 
 impl Game {
+    pub(crate) fn shared_assets<'a>(&'a self, mirror_shared: &'a [Asset]) -> &'a [Asset] {
+        self.release_shared.as_deref().unwrap_or(mirror_shared)
+    }
+
     fn official_web_project(&self) -> bool {
         let page = format!("https://ecojust.github.io/pureTV/games/{}/tv.html", self.id);
         self.kind == "project" && self.play_url.as_deref() == Some(page.as_str())
@@ -161,7 +171,13 @@ impl Catalog {
         let release = Self::parse(ORIGINAL_INDEX)?;
         // Upgrade display metadata in old mirrors and cache files independently of asset versions.
         for entry in &mut self.games {
-            if entry.author.as_deref().unwrap_or_default().trim().is_empty() {
+            if entry
+                .author
+                .as_deref()
+                .unwrap_or_default()
+                .trim()
+                .is_empty()
+            {
                 if let Ok(original) = release.game(&entry.id) {
                     entry.author.clone_from(&original.author);
                     entry.zh.clone_from(&original.zh);
@@ -169,12 +185,25 @@ impl Catalog {
                 }
             }
         }
-        for mut game in release.games.into_iter().filter(Game::official_web_project) {
-            game.release_base = Some(RELEASE_SOURCE);
-            match self.games.iter_mut().find(|entry| entry.id == game.id) {
-                Some(entry) if !entry.covers_release(&game) => *entry = game,
-                None => self.games.push(game),
-                _ => {}
+        let mirror_has_sdk = self
+            .shared
+            .iter()
+            .any(|file| file.path == "web/puretv-gamepad.js" && file.bytes > 0);
+        for mut game in release.games {
+            let existing = self.games.iter_mut().find(|entry| entry.id == game.id);
+            let official = game.official_web_project();
+            let use_release = match &existing {
+                Some(entry) => !mirror_has_sdk || (official && !entry.covers_release(&game)),
+                None => official,
+            };
+            if use_release {
+                game.release_base = Some(RELEASE_SOURCE);
+                game.release_shared = Some(release.shared.clone());
+                if let Some(entry) = existing {
+                    *entry = game;
+                } else {
+                    self.games.push(game);
+                }
             }
         }
         for group in release.groups {
@@ -256,8 +285,9 @@ impl Catalog {
             }
         }
         // Both old mirrors and saved catalogs can still advertise withdrawn games.
-        let retired: Vec<&str> = serde_json::from_str(include_str!("../../src/retired-web-games.json"))
-            .map_err(|_| INVALID)?;
+        let retired: Vec<&str> =
+            serde_json::from_str(include_str!("../../src/retired-web-games.json"))
+                .map_err(|_| INVALID)?;
         catalog
             .games
             .retain(|game| !retired.contains(&game.id.as_str()));
@@ -313,8 +343,9 @@ fn from_listing(bytes: &[u8]) -> Result<Catalog, String> {
         return Err("游戏服务器未返回可识别的游戏列表".into());
     }
     let mut catalog = Catalog::parse(ORIGINAL_INDEX)?;
-    // A directory name alone gives no version receipt for a release-backed project.
-    // with_release_projects will supply its verified release files.
+    // A listing has no mirror receipts. Keep this distinction in the saved index so
+    // with_release_projects uses matching release files and shared scripts on every load.
+    catalog.shared.clear();
     catalog
         .games
         .retain(|game| ids.contains(game.id.as_str()) && !game.official_web_project());
@@ -369,7 +400,8 @@ pub(crate) fn catalog(directory: &Path) -> Result<Catalog, String> {
 }
 
 fn revision_directory(directory: &Path, shared: &[Asset], game: &Game) -> Result<PathBuf, String> {
-    let revision = serde_json::to_vec(&(shared, &game.files)).map_err(|_| INVALID)?;
+    let revision =
+        serde_json::to_vec(&(game.shared_assets(shared), &game.files)).map_err(|_| INVALID)?;
     Ok(directory
         .join("game-library/games")
         .join(&game.id)
@@ -382,10 +414,15 @@ fn with_download_status(directory: &Path, mut catalog: Catalog) -> Result<Catalo
             let root = revision_directory(directory, &catalog.shared, game)?;
             // Downloads publish verified files by rename. Inspect their sizes
             // here; the player and APK builder verify hashes on actual use.
-            game.downloaded = Some(catalog.shared.iter().chain(&game.files).all(|file| {
-                fs::metadata(root.join(&file.path))
-                    .is_ok_and(|info| info.is_file() && info.len() == file.bytes)
-            }));
+            game.downloaded = Some(
+                game.shared_assets(&catalog.shared)
+                    .iter()
+                    .chain(&game.files)
+                    .all(|file| {
+                        fs::metadata(root.join(&file.path))
+                            .is_ok_and(|info| info.is_file() && info.len() == file.bytes)
+                    }),
+            );
         }
     }
     Ok(catalog)
@@ -536,7 +573,11 @@ fn install(
     progress("verifying", 0, 0)?;
     let mut missing = Vec::new();
     let mut total = 0u64;
-    for asset in catalog.shared.iter().chain(&game.files) {
+    for asset in game
+        .shared_assets(&catalog.shared)
+        .iter()
+        .chain(&game.files)
+    {
         check_cancel(cancel)?;
         if !cached_file_matches(&root.join(&asset.path), asset, cancel)? {
             total = total.checked_add(asset.bytes).ok_or(INVALID)?;
@@ -602,18 +643,13 @@ pub(crate) fn ensure_with_catalog(
     cancel: &AtomicBool,
     report: impl FnMut(Progress) -> Result<(), String>,
 ) -> Result<PathBuf, String> {
-    let release_base = index.game(id)?.release_base;
-    let prefix = format!("web/{id}/");
+    let base = index.game(id)?.release_base.unwrap_or(SOURCE);
     let mut connection = None;
     install(directory, index, id, cancel, report, |asset| {
         let connection = match &connection {
             Some(client) => client,
             None => connection.insert(client()?),
         };
-        // Shared files follow the active mirror manifest for every project.
-        let base = release_base
-            .filter(|_| asset.path.starts_with(&prefix))
-            .unwrap_or(SOURCE);
         Ok(Box::new(response(connection, base, asset)?))
     })
 }
@@ -717,7 +753,10 @@ mod tests {
             index.game("horizon-drive").unwrap().release_base,
             Some(RELEASE_SOURCE)
         );
-        assert!(index.game("tetris").unwrap().release_base.is_none());
+        assert_eq!(
+            index.game("tetris").unwrap().release_base,
+            Some(RELEASE_SOURCE)
+        );
         assert!(index.game("neon-rush").is_err());
 
         // The saved data has the old server format and must work after upgrading offline.
@@ -750,6 +789,72 @@ mod tests {
                 .count(),
             1
         );
+    }
+
+    #[test]
+    fn stale_sdk_mirror_uses_matching_release_receipts_for_known_games_only() {
+        let directory = tempfile::tempdir().unwrap();
+        let release = Catalog::parse(ORIGINAL_INDEX).unwrap();
+        let mut remote = serde_json::to_value(&release).unwrap();
+        let tetris = remote["games"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|game| game["id"] == "tetris")
+            .unwrap()
+            .clone();
+        let mut unknown = tetris.clone();
+        unknown["id"] = "new-game".into();
+        for asset in unknown["files"].as_array_mut().unwrap() {
+            let name = asset["path"]
+                .as_str()
+                .unwrap()
+                .replace("/tetris/", "/new-game/");
+            asset["path"] = name.into();
+        }
+        // Neither the mirror nor a saved index can inject release-specific shared paths.
+        unknown["releaseShared"] = serde_json::json!([{"path":"../other"}]);
+        remote["games"] = serde_json::json!([tetris, unknown]);
+        remote["games"][0]["files"][0]["sha256"] = "c".repeat(64).into();
+        remote["shared"] = serde_json::json!([{
+            "path":"web/pc-bridge.js", "bytes":6, "sha256": "f".repeat(64)
+        }]);
+        let mirror = Catalog::parse(&serde_json::to_vec(&remote).unwrap()).unwrap();
+        let old_root = revision_directory(
+            directory.path(),
+            &mirror.shared,
+            mirror.game("tetris").unwrap(),
+        )
+        .unwrap();
+        let fresh = refresh(directory.path(), Ok(mirror)).unwrap();
+        for index in [fresh, saved(directory.path()).unwrap()] {
+            // Includes a known game on the mirror and an official project missing from it.
+            for id in ["tetris", "horizon-drive"] {
+                let game = index.game(id).unwrap();
+                assert_eq!(game.release_base, Some(RELEASE_SOURCE));
+                let files = game.shared_assets(&index.shared);
+                assert_eq!(
+                    serde_json::to_value(files).unwrap(),
+                    serde_json::to_value(&release.shared).unwrap()
+                );
+                assert_eq!(
+                    game.files[0].sha256,
+                    release.game(id).unwrap().files[0].sha256
+                );
+                assert!(serde_json::to_value(game).unwrap()["releaseShared"].is_array());
+            }
+            let root = revision_directory(
+                directory.path(),
+                &index.shared,
+                index.game("tetris").unwrap(),
+            )
+            .unwrap();
+            assert_ne!(root, old_root);
+            let game = index.game("new-game").unwrap();
+            assert!(game.release_base.is_none());
+            assert!(game.release_shared.is_none());
+            assert_eq!(game.shared_assets(&index.shared)[0].sha256, "f".repeat(64));
+        }
     }
 
     #[test]
@@ -827,7 +932,8 @@ mod tests {
             bytes: data.len() as u64,
             sha256: format!("{:x}", Sha256::digest(data)),
         };
-        catalog.shared = vec![asset("web/shared.js", shared)];
+        catalog.shared = vec![asset("web/old-bridge.js", b"old")];
+        catalog.games[0].release_shared = Some(vec![asset("web/shared.js", shared)]);
         catalog.games[0].files = vec![asset("web/tetris/tv.html", &large)];
         let mut progress = Vec::new();
         let mut run = |fetch: &mut dyn FnMut(&Asset) -> Result<Box<dyn Read>, String>| {
@@ -875,6 +981,8 @@ mod tests {
             vec![(0, total), (64 * 1024, total), (total, total)]
         );
         assert!(progress[2].is_empty());
+        let index = with_download_status(dir.path(), catalog).unwrap();
+        assert_eq!(index.game("tetris").unwrap().downloaded, Some(true));
     }
 
     #[test]

@@ -1,27 +1,23 @@
 """Stage desktop overlays from the verified upstream packages used to build local game projects."""
 import argparse
 import json
-import re
 from pathlib import Path
 import shutil
 from zipfile import ZipFile
 from pathlib import PurePosixPath
 
-from host import ALIASES
+from host import ALIASES, with_controller_scripts
 from launcher import matching_file
 from prepare_standalone import source_revision
-from stage_web_games import write_player_assets
+from stage_web_games import SDK_TAG, stage_shared_assets, write_player_assets
 from web_projects import stage_web_projects, web_projects
 
 
-def adapt_android_entry(slug, target):
-    if slug not in ALIASES:
-        return
+def android_bridge(slug):
     bridge = ALIASES[slug]
     api = bridge.removesuffix('Host') + 'TV'
-    entry = target / 'android-entry.html'
     # Adapt the older game runtime to the common Android JavaScript interface.
-    script = f"""<script>
+    return f"""<script>
     window.{bridge} = window.PureGameHost;
     window.PureGame = {{
       roomInfo: info => window.{api}?.updateRoom(info),
@@ -31,10 +27,12 @@ def adapt_android_entry(slug, target):
       focus: active => window.{api}?.suspend(!active)
     }};
     </script>"""
-    html, count = re.subn(r'<head(?:\s[^>]*)?>', lambda match: match.group() + script,
-                          entry.read_text(encoding='utf-8-sig'), count=1, flags=re.I)
-    if count != 1:
-        raise ValueError(f'{slug} has no Android entry head')
+
+
+def adapt_android_entry(slug, target):
+    entry = target / 'android-entry.html'
+    script = SDK_TAG + (android_bridge(slug) if slug in ALIASES else '')
+    html = with_controller_scripts(entry.read_text(encoding='utf-8-sig'), script)
     entry.write_text(html, encoding='utf-8')
 
 
@@ -43,8 +41,7 @@ def stage(apks, output):
     catalog = json.loads((source / 'catalog.json').read_text(encoding='utf-8'))
     revision = source_revision()
     output.mkdir(parents=True, exist_ok=True)
-    for name in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
-        shutil.copyfile(source / name, output / name)
+    stage_shared_assets(output)
 
     for game in catalog:
         slug = game['id']

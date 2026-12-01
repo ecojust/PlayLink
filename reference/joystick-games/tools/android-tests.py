@@ -26,8 +26,11 @@ class PayloadBoundaries(unittest.TestCase):
         self.game = self.root / 'reference/joystick-games/cf-transport-ship'
         self.dist = self.game / 'dist'
         self.dist.mkdir(parents=True)
-        (self.dist / 'tv.html').write_text('<!doctype html><title>Packaging fixture only</title>')
-        self.meta = {'id': 'cf-transport-ship', 'packageName': 'com.ecojust.joystickcf',
+        (self.dist / 'tv.html').write_text('<!doctype html><head><title>Packaging fixture only</title></head>')
+        sdk = self.root / build.GAMEPAD_SDK
+        sdk.parent.mkdir()
+        sdk.write_bytes(b'// Shared SDK fixture')
+        self.meta = {'id': 'cf-transport-ship', 'androidGamepadSdk': True, 'packageName': 'com.ecojust.joystickcf',
                      'name': '运输船 CF', 'nameEn': 'CF Transport Ship', 'version': '0.1.0', 'versionCode': 1}
         (self.game / 'game.json').write_text(json.dumps(self.meta))
         self.patcher = patch.object(build, 'ROOT', self.root)
@@ -47,7 +50,10 @@ class PayloadBoundaries(unittest.TestCase):
         kit, game, payload = self.prepare()
         actual = {p.relative_to(kit).as_posix(): build.record(p) for p in (kit / 'android/src/main').rglob('*') if p.is_file()}
         self.assertEqual(before, actual)
-        self.assertEqual(payload['tv.html'], (self.dist / 'tv.html').read_bytes())
+        sdk_tag = b'<script src="puretv-gamepad.js"></script>'
+        self.assertIn(b'<head>' + sdk_tag, payload['tv.html'])
+        self.assertEqual(payload['tv.html'].replace(sdk_tag, b'', 1), (self.dist / 'tv.html').read_bytes())
+        self.assertEqual(payload['puretv-gamepad.js'], (self.root / build.GAMEPAD_SDK).read_bytes())
         self.assertEqual(json.loads(payload['game-config.json']), {**self.meta, 'phoneControllerButtons': 9})
         self.assertEqual(json.loads((self.game / 'game.json').read_text()), self.meta)
         self.assertEqual(set(json.loads(payload['assets-index.json'])), set(payload) - {'assets-index.json'})
@@ -142,12 +148,18 @@ class TargetSdkBoundaries(unittest.TestCase):
 
 
 class SignatureInputBoundaries(unittest.TestCase):
+    def test_online_apks_use_the_common_gamepad_sdk(self):
+        online = json.loads((build.ROOT / 'tools/pc-games/online-only.json').read_text())
+        for game in online:
+            self.assertTrue(build.metadata(game).get('androidGamepadSdk'), game)
+
+
     def test_workflow_must_be_present_in_sparse_source_checkout(self):
         with tempfile.TemporaryDirectory(prefix='joystick-sparse-contract-') as tmp:
             root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'reference/joystick-games/cf-transport-ship'
             for folder in (kit / 'android/src/main', game / 'src', game / 'dist', root / 'reference/joystick-games/shared/web'):
                 folder.mkdir(parents=True)
-            files = [kit / 'build.py', root / build.POLICY_PATH, root / 'tools/resource_catalog.py', root / 'tools/puretv-release-certificate-v2.sha256',
+            files = [kit / 'build.py', root / build.GAMEPAD_SDK, root / build.POLICY_PATH, root / 'tools/resource_catalog.py', root / 'tools/puretv-release-certificate-v2.sha256',
                      *[game / n for n in ('game.json', 'package.json', 'package-lock.json', 'build.mjs')],
                      *[kit / 'web' / n for n in build.PHONE]]
             for path in files:
@@ -155,12 +167,14 @@ class SignatureInputBoundaries(unittest.TestCase):
             for name in build.ARTWORK_TOOLS:
                 (root / name).write_text('{}')
             (game / 'thumb.png').write_bytes(b'fixture capture')
-            with patch.object(build, 'ROOT', root), patch.object(build, 'KIT', kit), patch.object(build, 'metadata', return_value={}):
+            with patch.object(build, 'ROOT', root), patch.object(build, 'KIT', kit), patch.object(build, 'metadata', return_value={'androidGamepadSdk': True}):
                 with self.assertRaises(AssertionError):
                     build.sources('cf-transport-ship')
                 workflow = root / '.github/workflows/joystick-games-android.yml'
                 workflow.parent.mkdir(parents=True); workflow.write_text('fixture workflow')
-                self.assertIn('.github/workflows/joystick-games-android.yml', build.sources('cf-transport-ship'))
+                inputs = build.sources('cf-transport-ship')
+                self.assertIn('.github/workflows/joystick-games-android.yml', inputs)
+                self.assertEqual(inputs[build.GAMEPAD_SDK], build.record(root / build.GAMEPAD_SDK))
 
     def test_source_binding_rejects_unsafe_paths_before_reading(self):
         for name in ('../outside', '/outside', 'folder\\outside', 'source\x00.js'):
@@ -241,11 +255,15 @@ class CatalogRegistrationBoundaries(unittest.TestCase):
                          'tv.html', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'public/models/aircraft.glb')]]
             for name in files:
                 path = root / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('fixture')
+            (game / 'game.json').write_text('{"androidGamepadSdk":true}')
+            sdk = root / build.GAMEPAD_SDK
+            sdk.parent.mkdir()
+            sdk.write_bytes(b'fixture SDK')
             (root / build.REGISTRY).write_text(json.dumps(self.registry({'openaero-dfw': {'packageName': 'com.ecojust.joystick.openaerodfw'}})))
             for name in build.ARTWORK_TOOLS:
                 (root / name).write_text('{}')
             (game / 'thumb.png').write_bytes(b'fixture capture')
-            with patch.object(build, 'ROOT', root), patch.object(build, 'KIT', kit), patch.object(build, 'metadata', return_value={}):
+            with patch.object(build, 'ROOT', root), patch.object(build, 'KIT', kit), patch.object(build, 'metadata', return_value={'androidGamepadSdk': True}):
                 inputs = build.sources('openaero-dfw')
                 subprocess.run(['git', 'init', '-q', str(root)], check=True)
                 subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
@@ -257,6 +275,8 @@ class CatalogRegistrationBoundaries(unittest.TestCase):
                     name = 'reference/joystick-games/openaero-dfw/' + path
                     self.assertIn(name, inputs)
                     self.assertTrue(runtime.production_path(name, 'openaero-dfw'))
+                self.assertIn(build.GAMEPAD_SDK, inputs)
+                self.assertTrue(runtime.production_path(build.GAMEPAD_SDK, 'openaero-dfw'))
                 self.assertIn('reference/joystick-games/shared/crisp/vendor/engine.js', inputs)
                 self.assertIn('reference/joystick-games/shared/triptych/build.mjs', inputs)
                 (game / 'LICENSE').write_text('ambiguous second license')
