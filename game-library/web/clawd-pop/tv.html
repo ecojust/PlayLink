@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BetmiXO16W/806rv6mHgH6Se0gXrShIbxeJum3nVfIk=' 'sha256-rng8alyX/pIcmDlozImPDrs8yvgFzHVRq/8OX5Oai4I=' 'sha256-dGUM+x7cA8B8vZW72U14EXgiELrp1qsEXaahd+xezu8='; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; manifest-src blob:; worker-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rvuoSHIuJ/KHzCpju3orn1TVy4+wXkmxp0Dplx5wEd4=' 'sha256-HYxx9kpMYduJ0ffoeBURWmoBBlF2QfMvSJ5U2YpEzxY=' 'sha256-dGUM+x7cA8B8vZW72U14EXgiELrp1qsEXaahd+xezu8='; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; manifest-src blob:; worker-src 'none'; base-uri 'none'; form-action 'none'">
     <!-- No scale limit here, so menus stay zoomable. `ui/TouchLayer.ts` adds
          `maximum-scale=1, user-scalable=no` only while the touch controls are
          on screen: Firefox on iOS zoomed mid-fight, and nothing in play could
@@ -18,7 +18,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Clawd Pop" />
     <meta name="format-detection" content="telephone=no" />
-    <title>Clawd Pop 3D</title>
+    <title>爆裂实验室 3D</title>
     <link rel="icon" href="data:," />
     <style>
       /* ---------------------------------------------------------------
@@ -3958,10 +3958,7 @@
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -4001,9 +3998,6 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -4060,7 +4054,11 @@
 
 globalThis.PlayLinkChinese.install({
   strings: {
-    "Clawd Pop 3D": "Clawd Pop 3D",
+    "WebGL unavailable": "无法启用 WebGL",
+    "This game needs a browser with WebGL2 enabled.": "请在支持 WebGL 2 的浏览器中开启图形加速后重试。",
+    "CLAWD": "爆裂",
+    "POP": "实验室",
+    "Clawd Pop 3D": "爆裂实验室 3D",
     "Downloading game": "正在下载游戏",
     "Still downloading…": "仍在下载…",
     "Slow connection — try reloading": "连接较慢，请尝试重新加载",
@@ -4302,7 +4300,7 @@ globalThis.PlayLinkChinese.install({
     "Sector secure": "区域已安全",
     "Optional sector secure": "可选区域已安全",
     "Wave clear": "本波已清除",
-    "Clawd Pop": "Clawd Pop",
+    "Clawd Pop": "爆裂实验室",
   },
   patterns: [
     [/^Sector (\d+)$/i, "第 $1 区"],
@@ -4464,8 +4462,8 @@ globalThis.PlayLinkChinese.install({
           <div class="title-kicker"><span class="kicker-lamp" aria-hidden="true"></span>Specimen containment facility</div>
           <div class="title" id="title-name" role="heading" aria-level="1" aria-label="Clawd Pop 3D">
             <div class="title-main" aria-hidden="true">
-              <span class="title-clawd">CLAWD</span>
-              <span class="title-line2"><span class="title-pop">POP</span><span class="title-3d">3D</span></span>
+              <span class="title-clawd">爆裂</span>
+              <span class="title-line2"><span class="title-pop">实验室</span><span class="title-3d">3D</span></span>
             </div>
           </div>
           <div class="tagline">封锁失效 <span class="tagline-sub">深入实验室，抵达核心</span></div>

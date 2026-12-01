@@ -24,6 +24,7 @@ on:
     branches: [master, 'feat/catalog-game-controls-*']
     paths:
       - 'tools/pc-games/**'
+      - 'game-library/web/**'
       - 'desktop/src/retired-web-games.json'
       - '.github/workflows/pc-games.yml'
 
@@ -80,6 +81,13 @@ jobs:
             !/tools/*/
             /tools/pc-games/
             /desktop/src/retired-web-games.json
+            /game-library/web/**/*.html
+            /game-library/web/**/*.js
+            /game-library/web/**/*.mjs
+            /game-library/web/**/*.css
+            /game-library/web/**/*.json
+            /game-library/web/**/*.svg
+            /game-library/web/**/*.webmanifest
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -94,7 +102,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python package.py --output dist
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m PyInstaller --clean --onefile --name PlayLink-Games --add-data 'dist/portable-inputs/catalog.json:.' --add-data 'pc-bridge.js:.' --add-data '../../playlink-joystick/playlink-gamepad.js:.' --collect-all zeroconf --recursive-copy-metadata zeroconf launcher.py
+          python -m PyInstaller --clean --onefile --name PlayLink-Games --add-data 'dist/portable-inputs/catalog.json:.' --add-data 'dist/portable-inputs/players:players' --add-data 'pc-bridge.js:.' --add-data '../../playlink-joystick/playlink-gamepad.js:.' --collect-all zeroconf --recursive-copy-metadata zeroconf launcher.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $games = .\dist\PlayLink-Games.exe --list
           if ($LASTEXITCODE -ne 0 -or $games.Count -eq 0) { throw 'The packaged catalog did not open' }

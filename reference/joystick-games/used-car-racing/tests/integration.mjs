@@ -17,7 +17,7 @@ const part=process.env.USED_CAR_TEST_PART||'all';
 let passed=0;
 function pass(text){console.log('PASS '+(++passed)+': '+text);}
 async function fixture(language='zh',options={}){
-  const context=await browser.newContext({viewport:{width:960,height:540},...options.context});
+  const context=await browser.newContext({viewport:{width:960,height:540},locale:language==='en'?'en-US':'zh-CN',...options.context});
   await context.addInitScript(({language,noWebgl,legacy,phone})=>{
     window.__USED_CAR_SEED=1848753919;window.__snapshots=0;window.__published=[];
     window.__players=[1,2].map(id=>({id,connected:id===1&&phone!==false,x:0,y:0,a:false,b:false,start:false,select:false,cancelSeq:0}));
@@ -41,19 +41,19 @@ async function snapshot(page){return page.evaluate(()=>{const g=UsedCarTV.game;r
 try{
   for(const language of (part==='all'||part==='layout'?['zh','en']:[])){
     const {context,page,errors}=await fixture(language,{context:{viewport:{width:1280,height:720}}});
-    assert.equal(await page.locator('html').getAttribute('lang'),language==='zh'?'zh-CN':'en');
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
     assert.equal(await page.locator('#road').getAttribute('data-renderer'),'webgl1');assert.equal(await page.locator('.vehicle-card').count(),1);
     assert.match(await page.locator('.fault-box').innerText(),/1600 N/);
     assert.equal(await page.locator('#room').getAttribute('data-secure'),'true');
     assert.equal(await page.locator('#room-secure-code').isVisible(),true);
-    assert.match(await page.locator('#room-setup-label').innerText(),language==='zh'?/首次连接/:/First connection/);
-    assert.match(await page.locator('#room-secure-label').innerText(),language==='zh'?/已信任证书/:/Certificate trusted/);
+    assert.match(await page.locator('#room-setup-label').innerText(),/首次连接/);
+    assert.match(await page.locator('#room-secure-label').innerText(),/已信任证书/);
     assert.equal((await page.locator('#room-certificate-fingerprint').innerText()).replace(/\s/g,'').toLowerCase(),await page.evaluate(()=>__roomInfo.certificateFingerprint));
     const live=await snapshot(page);assert.ok(live.renderer.triangles>10000);assert.equal(live.players[0].car,'comet96');assert.equal(live.total,6);
     await page.screenshot({path:capture+'/used-car-racing-tv'+(language==='en'?'.en':'')+'.png'});
     await page.screenshot({path:diagnostic+'/garage-'+language+'.png'});
     const original=live.players[0].car;await input(page,1,{connected:true});await page.waitForFunction(()=>UsedCarTV.game.playerCount===2);
-    assert.equal((await snapshot(page)).players[0].car,original);assert.equal(await page.locator('.vehicle-card').count(),2);assert.equal(await page.locator('#ai-label').innerText(),language==='zh'?'+ 4 名电脑车手':'+ 4 AI');
+    assert.equal((await snapshot(page)).players[0].car,original);assert.equal(await page.locator('.vehicle-card').count(),2);assert.equal(await page.locator('#ai-label').innerText(),'+ 4 名电脑车手');
     await page.locator('[data-track="ridge"]').click();await page.waitForFunction(()=>UsedCarTV.game.trackId==='ridge');assert.equal((await snapshot(page)).players[0].car,original);
     await page.screenshot({path:diagnostic+'/garage-two-'+language+'.png'});
     await page.setViewportSize({width:960,height:540});await page.waitForFunction(()=>UsedCarTV.renderer.renderWidth===960);
@@ -68,7 +68,7 @@ try{
     assert.equal(await page.locator('#room-secure-code').isHidden(),true);assert.equal(await page.locator('#room-certificate').isHidden(),true);assert.equal(await page.locator('#room-security-error').isVisible(),true);
     await page.evaluate(()=>UsedCarTV.updateRoom(__roomInfo));
     await page.locator('#reroll').click();await page.waitForFunction(()=>UsedCarTV.game.players[0].spec.id!=='comet96'||UsedCarTV.game.players[0].condition.fault.id!=='weak-pedal');
-    assert.deepEqual(errors,[]);await context.close();pass(language+': real WebGL garage, bilingual car/fault card, preserved draw on join, track choice and 960×540 layout');
+    assert.deepEqual(errors,[]);await context.close();pass(language+': real WebGL garage, Chinese car/fault card, preserved draw on join, track choice and 960×540 layout');
   }
   if(part!=='layout'){
   if(part!=='input'){

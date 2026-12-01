@@ -8,21 +8,21 @@
   document.head.appendChild(style);
 
   const embedded = window.parent !== window;
-  const language = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+  document.documentElement.lang = 'zh-CN';
   // The Manager already displays host status outside its game frame.
   if (!embedded) {
     document.addEventListener('DOMContentLoaded', () => {
       const notice = document.createElement('div');
       notice.id = 'playlink-web-notice';
       notice.setAttribute('role', 'status');
-      notice.lang = language;
-      notice.textContent = language === 'en' ? 'Play with your keyboard.' : '可使用键盘游玩。';
+      notice.lang = 'zh-CN';
+      notice.textContent = '可使用键盘游玩。';
       document.body.appendChild(notice);
       setTimeout(() => notice.remove(), 3500);
     }, {once: true});
   }
   playLinkPCConfig.info = {
-    platform: 'pc', language, qr: '', url: '', addresses: [],
+    platform: 'pc', language: 'zh', qr: '', url: '', addresses: [],
     wifiController: { state: 'unavailable', inputEnabled: true }
   };
 
@@ -46,7 +46,7 @@
       function labelGuide() {
         const panel = document.querySelector('#playlink-controller-panel, #puretv-controller-panel');
         if (panel) {
-          panel.setAttribute('aria-label', language === 'en' ? 'Game controls' : '游戏操作说明');
+          panel.setAttribute('aria-label', '游戏操作说明');
           observer.disconnect();
         }
       }

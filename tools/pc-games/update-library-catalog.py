@@ -87,7 +87,7 @@ def build(root):
     indexed.update(item['path'] for game in games for item in game['files'])
     if indexed != expected:
         raise ValueError(f'Unindexed game resources: {sorted(expected - indexed)}')
-    return {'version': 1, 'groups': groups, 'shared': shared, 'games': games}
+    return {'version': 1, 'gameLanguage': 'zh-CN', 'groups': groups, 'shared': shared, 'games': games}
 
 
 if __name__ == '__main__':

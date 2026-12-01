@@ -247,7 +247,7 @@ try {
     await tv.evaluate(api=>window[api].suspend(false),api);
 
     assert.equal(await tv.locator('#room-qr').evaluate(img=>img.complete&&img.naturalWidth>0),true);
-    if(language==='en')assert.doesNotMatch(await tv.locator('body').innerText(),/[\u3400-\u9fff]/,'English TV UI contains no untranslated Chinese');
+    assert.match(await tv.locator('body').innerText(), /[\u3400-\u9fff]/, 'Chinese UI on ' + language + ' host');
     for(const [width,height] of [[720,480],[960,540],[1280,720],[1920,1080]]) {
       await resizeTv(tv,width,height);
       const bounds=await tv.locator('.sidebar').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,scrollHeight:document.documentElement.scrollHeight,scrollWidth:document.documentElement.scrollWidth}));
@@ -263,7 +263,7 @@ try {
     await phone.evaluate(state=>window.__sockets.at(-1).receive({type:'state',...state}),await tv.evaluate(()=>window.__lastState));
     assert.equal(await phone.locator('#button-start').isEnabled(),true);
     assert.equal(await phone.locator('#button-select').isEnabled(),true);
-    if(language==='en')assert.doesNotMatch(await phone.locator('body').innerText(),/[\u3400-\u9fff]/,'English phone UI contains no untranslated Chinese');
+    assert.match(await phone.locator('body').innerText(), /[\u3400-\u9fff]/, 'Chinese UI on ' + language + ' host');
     assert.equal(await phone.locator('#joystick').isHidden(),true);
     await phone.screenshot({path:resolve(output,`${kind}-controller${suffix}.png`)});
     const touchZone=await phone.locator('#joystick-zone').boundingBox();
@@ -378,4 +378,4 @@ try {
   }
   assert.deepEqual(failures,[],'Captures use only local assets');
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
-console.log(`${scenarios} bilingual ${process.env.JACKAL_FINAL_CAPTURE_ONLY === '1' ? 'final captures completed' : 'integration scenarios passed'}. Screenshots: ${output}`);
+console.log(`${scenarios} ${process.env.JACKAL_FINAL_CAPTURE_ONLY === '1' ? 'final captures completed' : 'integration scenarios passed'} across zh-CN and en-US hosts. Screenshots: ${output}`);

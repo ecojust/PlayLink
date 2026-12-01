@@ -5,9 +5,7 @@ import { RushAudio } from './audio.mjs';
 const root=window;
 let savedLanguage='';
 try{savedLanguage=localStorage.getItem('neon-rush.language')||'';}catch{}
-let nativeLanguage='';
-try{if(root.PureGameHost)nativeLanguage=JSON.parse(root.PureGameHost.getInfo()).language||'';}catch{}
-const english=(new URLSearchParams(location.search).get('lang')||savedLanguage||nativeLanguage)==='en';
+const english=savedLanguage==='en';
 const text=(zh,en)=>english?en:zh;
 const audio=new RushAudio();
 const $=id=>document.getElementById(id);
@@ -28,7 +26,7 @@ function install(){
   document.querySelector('.side-heading .eyebrow').textContent=text('扫码手柄','SCAN TO CONNECT');
   const wifi=document.createElement('section');wifi.id='rush-wifi-help';wifi.innerHTML='<strong>'+text('Wi-Fi 实体手柄','Wi-Fi CONTROLLER')+'</strong><p id="rush-wifi-status"></p>';document.querySelector('aside').insertBefore(wifi,document.querySelector('aside .divider'));
   wifi.append($('kit-wifi-clients'));
-  const lang=document.createElement('button');lang.id='rush-language-button';lang.type='button';lang.textContent=english?'中文':'EN';lang.setAttribute('aria-label',text('切换英文','Switch to Chinese'));lang.onclick=()=>{clearExtras();const next=english?'zh':'en';try{localStorage.setItem('neon-rush.language',next);}catch{}if(root.PureGameHost){location.reload();return;}const url=new URL(location.href);url.searchParams.set('lang',next);location.href=url.href;};document.querySelector('.top-actions').append(lang);
+  const lang=document.createElement('button');lang.id='rush-language-button';lang.type='button';lang.textContent=english?'中文':'EN';lang.setAttribute('aria-label',text('切换英文','Switch to Chinese'));lang.onclick=()=>{clearExtras();const next=english?'zh':'en';try{localStorage.setItem('neon-rush.language',next);}catch{}location.reload();};document.querySelector('.top-actions').append(lang);
   const dashboard=document.createElement('div');dashboard.id='rush-dashboard';dashboard.innerHTML='<canvas id="rush-map" width="160" height="110" aria-label="'+text('赛道小地图','Track minimap')+'"></canvas><div id="rush-countdown" hidden></div><div id="rush-feedback"></div><div id="rush-meters"><div class="rush-meter-label"><span>'+text('氮气储备','NITRO')+'</span><span id="rush-nitro-text"></span></div><div class="rush-meter-track"><i id="rush-nitro-fill"></i></div><div class="rush-meter-label rush-drift-label"><span>'+text('漂移蓄力','DRIFT CHARGE')+'</span><span id="rush-drift-text"></span></div><div class="rush-meter-track rush-drift-track"><i id="rush-drift-fill"></i></div></div>';
   $('scene').insertBefore(dashboard,$('overlay'));
   const touch=document.createElement('div');touch.id='rush-touch';

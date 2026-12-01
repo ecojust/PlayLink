@@ -20,6 +20,7 @@ test('Wi-Fi status and QR controls fit the final Chinese/English game UI',{timeo
   for(const language of ['zh','en']){
    context=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1});
    await context.addInitScript(({language,qr})=>{
+    localStorage.setItem('neon-rush.language',language);
     window.__wifiUiPlayers=[];window.__wifiUiInfo={language,url:'http://192.0.2.1:4321/?room=fixture',qr,wifiController:{state:'available',serviceName:language==='en'?'Neon Rush TV':'霓虹飞车',port:8765,serviceType:'_puretv._tcp',version:'1'}};
     window.PureGameHost={getInfo:()=>JSON.stringify(window.__wifiUiInfo),snapshot:()=>JSON.stringify({players:window.__wifiUiPlayers}),publish(){}};
    },{language,qr});

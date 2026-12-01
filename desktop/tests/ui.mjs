@@ -124,6 +124,14 @@ try {
   }, null, {gameCatalog:{...gameLibrary, games:gameLibrary.games
     .filter(game => game.id !== 'tachyon-sprint')
     .map(game => ({...game, previewPages:true, playUrl:'https://example.org/ignored'}))}});
+  await check('English manager launches the Chinese edition from Pages while the mirror is stale', async p => {
+    await p.locator('[name="locale"]').selectOption('en');
+    const pages = 'https://ecojust.github.io/PlayLink/games/';
+    await p.route(pages + 'tetris/tv.html*', route => route.fulfill({contentType:'text/html', body:'<canvas></canvas>'}));
+    await nav(p, 'games');
+    await p.locator('[data-play-game="tetris"]').click();
+    assert.equal(await p.locator('dialog.game-player[open] iframe').getAttribute('src'), pages + 'tetris/tv.html?lang=zh');
+  }, null, {gameCatalog:{...gameLibrary, gameLanguage:undefined}});
   const originalRally = gameLibrary.games.find(game => game.id === 'backroad-rally');
   await check('browser restores original game titles and credits from a stale mirror', async p => {
     await nav(p, 'games');

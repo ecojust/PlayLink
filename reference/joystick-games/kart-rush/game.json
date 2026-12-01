@@ -1,12 +1,12 @@
 {
   "androidGamepadSdk": true,
   "id": "kart-rush",
-  "name": "Kart Rush",
+  "name": "卡丁狂飙",
   "nameEn": "Kart Rush",
-  "nameZh": "\u5361\u4e01\u72c2\u98d9",
+  "nameZh": "卡丁狂飙",
   "packageName": "com.ecojust.joystick.kartrush",
-  "version": "0.1.3",
-  "versionCode": 4,
+  "version": "0.1.4",
+  "versionCode": 5,
   "actions": 4,
   "players": 1,
   "storageKeys": [

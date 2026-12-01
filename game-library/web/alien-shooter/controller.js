@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const english = new URL(location.href).searchParams.get('lang') === 'en';
+  const english = false;
   const words = {
   "controller": [
     "手机控制器",

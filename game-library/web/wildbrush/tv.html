@@ -3,31 +3,31 @@
   <head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig = { alias: null, gameKit: false };</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wildbrush</title>
+    <title>荒野之笔</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%2358d66b%27/%3E%3C/svg%3E" />
     <style>html,body{background:#0e1116;height:100%;margin:0;overflow:hidden}#app{position:fixed;inset:0}#app canvas{outline:none;width:100%;height:100%;display:block}#ui-root{pointer-events:none;z-index:10;position:fixed;inset:0}#boot-loading{z-index:100;color:#e9e4d8;letter-spacing:.3em;background:#0e1116;place-items:center;font:500 14px/1 system-ui,sans-serif;transition:opacity .8s;display:grid;position:fixed;inset:0}</style>
     <script type="application/json" id="orb-shop">{"items":[
-      {"id":"scarf-ember","name":"Ember Scarf","price":100,"emoji":"🔥","description":"Dyed Ember red, the colour of fire."},
-      {"id":"scarf-frost","name":"Frost Scarf","price":100,"emoji":"❄️","description":"Dyed Frost blue, the colour of ice."},
-      {"id":"scarf-spring","name":"Spring Scarf","price":100,"emoji":"🌼","description":"Dyed Spring yellow, the colour of bounce."},
-      {"id":"scarf-bloom","name":"Bloom Scarf","price":100,"emoji":"🌿","description":"Dyed Bloom green, the colour of growth."},
-      {"id":"scarf-rose","name":"Rose Scarf","price":100,"emoji":"🌹","description":"A soft rose pink."},
-      {"id":"scarf-midnight","name":"Midnight Scarf","price":100,"emoji":"🌙","description":"Night blue, banded in gold."},
-      {"id":"scarf-snow","name":"Snow Scarf","price":100,"emoji":"⛄","description":"Snow white, banded in ice blue."},
-      {"id":"scarf-gold","name":"Gold Scarf","price":200,"emoji":"✨","description":"Gold from end to end."},
-      {"id":"scarf-sunset","name":"Sunset Scarf","price":200,"emoji":"🌅","description":"Sunset orange, fading to violet at the tips."},
-      {"id":"scarf-prism","name":"Prism Scarf","price":300,"emoji":"🌈","description":"Shifts through every colour as you go."},
-      {"id":"scarf-aurora","name":"Aurora Scarf","price":300,"emoji":"🌌","description":"Ripples from green to violet, like the northern lights."},
-      {"id":"hood-crimson","name":"Crimson Hood","price":150,"emoji":"🍁","description":"Your hood and shoulder cape, dyed crimson."},
-      {"id":"hood-plum","name":"Plum Hood","price":150,"emoji":"🍇","description":"Your hood and shoulder cape, dyed plum."},
-      {"id":"hood-moss","name":"Moss Hood","price":150,"emoji":"🌲","description":"Your hood and shoulder cape, dyed moss green."},
-      {"id":"hood-sand","name":"Sand Hood","price":150,"emoji":"🏜️","description":"Your hood and shoulder cape, dyed sand."},
-      {"id":"hood-snow","name":"Snow Hood","price":150,"emoji":"🏔️","description":"Your hood and shoulder cape, dyed snow white."},
-      {"id":"hood-night","name":"Night Hood","price":150,"emoji":"🌑","description":"Your hood and shoulder cape, dyed night blue."},
-      {"id":"glider-night","name":"Starry Glider","price":250,"emoji":"🌠","description":"A night-blue canopy scattered with gold stars."},
-      {"id":"glider-prism","name":"Prism Glider","price":300,"emoji":"🎨","description":"A canopy striped in all four paints."},
-      {"id":"glider-leaf","name":"Leaf Glider","price":250,"emoji":"🍃","description":"Fresh greens, like a leaf on the wind."},
-      {"id":"glider-sunset","name":"Sunset Glider","price":250,"emoji":"🌇","description":"Warm stripes from gold to violet."}
+      {"id":"scarf-ember","name":"余烬围巾","price":100,"emoji":"🔥","description":"火焰般明亮的余烬红。"},
+      {"id":"scarf-frost","name":"霜色围巾","price":100,"emoji":"❄️","description":"寒冰般清澈的霜蓝色。"},
+      {"id":"scarf-spring","name":"迎春围巾","price":100,"emoji":"🌼","description":"像跃动的春光一样明黄。"},
+      {"id":"scarf-bloom","name":"新绿围巾","price":100,"emoji":"🌿","description":"草木生长般鲜活的绿色。"},
+      {"id":"scarf-rose","name":"玫瑰围巾","price":100,"emoji":"🌹","description":"柔和的玫瑰粉色。"},
+      {"id":"scarf-midnight","name":"午夜围巾","price":100,"emoji":"🌙","description":"深夜般的蓝色配上金色镶边。"},
+      {"id":"scarf-snow","name":"瑞雪围巾","price":100,"emoji":"⛄","description":"雪白的织物，冰蓝色的镶边。"},
+      {"id":"scarf-gold","name":"鎏金围巾","price":200,"emoji":"✨","description":"从头到尾都是金色。"},
+      {"id":"scarf-sunset","name":"暮光围巾","price":200,"emoji":"🌅","description":"温暖的夕照色，末端渐变为紫罗兰色。"},
+      {"id":"scarf-prism","name":"棱彩围巾","price":300,"emoji":"🌈","description":"随着你前行，不断变幻色彩。"},
+      {"id":"scarf-aurora","name":"极光围巾","price":300,"emoji":"🌌","description":"像北极光一样泛起翠绿到紫罗兰色的波纹。"},
+      {"id":"hood-crimson","name":"绯红兜帽","price":150,"emoji":"🍁","description":"兜帽与披肩染成了绯红色。"},
+      {"id":"hood-plum","name":"梅紫兜帽","price":150,"emoji":"🍇","description":"兜帽与披肩染成了梅紫色。"},
+      {"id":"hood-moss","name":"青苔兜帽","price":150,"emoji":"🌲","description":"兜帽与披肩染成了青苔绿。"},
+      {"id":"hood-sand","name":"沙色兜帽","price":150,"emoji":"🏜️","description":"兜帽与披肩染成了沙色。"},
+      {"id":"hood-snow","name":"雪白兜帽","price":150,"emoji":"🏔️","description":"兜帽与披肩染成了雪白色。"},
+      {"id":"hood-night","name":"夜色兜帽","price":150,"emoji":"🌑","description":"兜帽与披肩染成了深夜蓝。"},
+      {"id":"glider-night","name":"星夜滑翔翼","price":250,"emoji":"🌠","description":"深蓝色的翼面上点缀着金色星光。"},
+      {"id":"glider-prism","name":"棱彩滑翔翼","price":300,"emoji":"🎨","description":"翼面上排列着四种颜料的条纹。"},
+      {"id":"glider-leaf","name":"新叶滑翔翼","price":250,"emoji":"🍃","description":"清新的绿色，仿佛随风飘荡的新叶。"},
+      {"id":"glider-sunset","name":"暮光滑翔翼","price":250,"emoji":"🌇","description":"金色到紫罗兰色的温暖条纹。"}
     ]}</script>
     <script type="module" crossorigin src="./assets/index-C-zXCmzN.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DZqaxtqt.css">

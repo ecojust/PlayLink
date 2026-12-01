@@ -1,5 +1,5 @@
 diff --git a/index.html b/index.html
-index 153782c..c20a87a 100644
+index 153782c..f4e5cc2 100644
 --- a/index.html
 +++ b/index.html
 @@ -2 +2 @@
@@ -10,6 +10,49 @@ index 153782c..c20a87a 100644
 +    <title>荒野之笔</title>
 @@ -9 +8,0 @@
 -    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/","@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs","lil-gui":"https://cdn.jsdelivr.net/npm/lil-gui@0.21.0/dist/lil-gui.esm.js","simplex-noise":"https://cdn.jsdelivr.net/npm/simplex-noise@4.0.3/dist/esm/simplex-noise.js","postprocessing":"https://cdn.jsdelivr.net/npm/postprocessing@6.39.5/build/index.js","n8ao":"https://cdn.jsdelivr.net/npm/n8ao@2.0.1/dist/N8AO.js"}}</script>
+@@ -11,21 +10,21 @@
+-      {"id":"scarf-ember","name":"Ember Scarf","price":100,"emoji":"🔥","description":"Dyed Ember red, the colour of fire."},
+-      {"id":"scarf-frost","name":"Frost Scarf","price":100,"emoji":"❄️","description":"Dyed Frost blue, the colour of ice."},
+-      {"id":"scarf-spring","name":"Spring Scarf","price":100,"emoji":"🌼","description":"Dyed Spring yellow, the colour of bounce."},
+-      {"id":"scarf-bloom","name":"Bloom Scarf","price":100,"emoji":"🌿","description":"Dyed Bloom green, the colour of growth."},
+-      {"id":"scarf-rose","name":"Rose Scarf","price":100,"emoji":"🌹","description":"A soft rose pink."},
+-      {"id":"scarf-midnight","name":"Midnight Scarf","price":100,"emoji":"🌙","description":"Night blue, banded in gold."},
+-      {"id":"scarf-snow","name":"Snow Scarf","price":100,"emoji":"⛄","description":"Snow white, banded in ice blue."},
+-      {"id":"scarf-gold","name":"Gold Scarf","price":200,"emoji":"✨","description":"Gold from end to end."},
+-      {"id":"scarf-sunset","name":"Sunset Scarf","price":200,"emoji":"🌅","description":"Sunset orange, fading to violet at the tips."},
+-      {"id":"scarf-prism","name":"Prism Scarf","price":300,"emoji":"🌈","description":"Shifts through every colour as you go."},
+-      {"id":"scarf-aurora","name":"Aurora Scarf","price":300,"emoji":"🌌","description":"Ripples from green to violet, like the northern lights."},
+-      {"id":"hood-crimson","name":"Crimson Hood","price":150,"emoji":"🍁","description":"Your hood and shoulder cape, dyed crimson."},
+-      {"id":"hood-plum","name":"Plum Hood","price":150,"emoji":"🍇","description":"Your hood and shoulder cape, dyed plum."},
+-      {"id":"hood-moss","name":"Moss Hood","price":150,"emoji":"🌲","description":"Your hood and shoulder cape, dyed moss green."},
+-      {"id":"hood-sand","name":"Sand Hood","price":150,"emoji":"🏜️","description":"Your hood and shoulder cape, dyed sand."},
+-      {"id":"hood-snow","name":"Snow Hood","price":150,"emoji":"🏔️","description":"Your hood and shoulder cape, dyed snow white."},
+-      {"id":"hood-night","name":"Night Hood","price":150,"emoji":"🌑","description":"Your hood and shoulder cape, dyed night blue."},
+-      {"id":"glider-night","name":"Starry Glider","price":250,"emoji":"🌠","description":"A night-blue canopy scattered with gold stars."},
+-      {"id":"glider-prism","name":"Prism Glider","price":300,"emoji":"🎨","description":"A canopy striped in all four paints."},
+-      {"id":"glider-leaf","name":"Leaf Glider","price":250,"emoji":"🍃","description":"Fresh greens, like a leaf on the wind."},
+-      {"id":"glider-sunset","name":"Sunset Glider","price":250,"emoji":"🌇","description":"Warm stripes from gold to violet."}
++      {"id":"scarf-ember","name":"余烬围巾","price":100,"emoji":"🔥","description":"火焰般明亮的余烬红。"},
++      {"id":"scarf-frost","name":"霜色围巾","price":100,"emoji":"❄️","description":"寒冰般清澈的霜蓝色。"},
++      {"id":"scarf-spring","name":"迎春围巾","price":100,"emoji":"🌼","description":"像跃动的春光一样明黄。"},
++      {"id":"scarf-bloom","name":"新绿围巾","price":100,"emoji":"🌿","description":"草木生长般鲜活的绿色。"},
++      {"id":"scarf-rose","name":"玫瑰围巾","price":100,"emoji":"🌹","description":"柔和的玫瑰粉色。"},
++      {"id":"scarf-midnight","name":"午夜围巾","price":100,"emoji":"🌙","description":"深夜般的蓝色配上金色镶边。"},
++      {"id":"scarf-snow","name":"瑞雪围巾","price":100,"emoji":"⛄","description":"雪白的织物，冰蓝色的镶边。"},
++      {"id":"scarf-gold","name":"鎏金围巾","price":200,"emoji":"✨","description":"从头到尾都是金色。"},
++      {"id":"scarf-sunset","name":"暮光围巾","price":200,"emoji":"🌅","description":"温暖的夕照色，末端渐变为紫罗兰色。"},
++      {"id":"scarf-prism","name":"棱彩围巾","price":300,"emoji":"🌈","description":"随着你前行，不断变幻色彩。"},
++      {"id":"scarf-aurora","name":"极光围巾","price":300,"emoji":"🌌","description":"像北极光一样泛起翠绿到紫罗兰色的波纹。"},
++      {"id":"hood-crimson","name":"绯红兜帽","price":150,"emoji":"🍁","description":"兜帽与披肩染成了绯红色。"},
++      {"id":"hood-plum","name":"梅紫兜帽","price":150,"emoji":"🍇","description":"兜帽与披肩染成了梅紫色。"},
++      {"id":"hood-moss","name":"青苔兜帽","price":150,"emoji":"🌲","description":"兜帽与披肩染成了青苔绿。"},
++      {"id":"hood-sand","name":"沙色兜帽","price":150,"emoji":"🏜️","description":"兜帽与披肩染成了沙色。"},
++      {"id":"hood-snow","name":"雪白兜帽","price":150,"emoji":"🏔️","description":"兜帽与披肩染成了雪白色。"},
++      {"id":"hood-night","name":"夜色兜帽","price":150,"emoji":"🌑","description":"兜帽与披肩染成了深夜蓝。"},
++      {"id":"glider-night","name":"星夜滑翔翼","price":250,"emoji":"🌠","description":"深蓝色的翼面上点缀着金色星光。"},
++      {"id":"glider-prism","name":"棱彩滑翔翼","price":300,"emoji":"🎨","description":"翼面上排列着四种颜料的条纹。"},
++      {"id":"glider-leaf","name":"新叶滑翔翼","price":250,"emoji":"🍃","description":"清新的绿色，仿佛随风飘荡的新叶。"},
++      {"id":"glider-sunset","name":"暮光滑翔翼","price":250,"emoji":"🌇","description":"金色到紫罗兰色的温暖条纹。"}
 @@ -39 +38 @@
 -    <div id="boot-loading">LOADING</div>
 +    <div id="boot-loading">正在调色…</div>
@@ -1210,7 +1253,7 @@ index b852ee5..83b22f1 100644
 -      this.worker = spawnModuleWorker(new URL('./synth.worker.js', import.meta.url));
 +      this.worker = new Worker(new URL('./synth.worker.js', import.meta.url), { type: 'module' });
 diff --git a/src/boss/encounter.js b/src/boss/encounter.js
-index afd184f..0f834f0 100644
+index afd184f..a7b914e 100644
 --- a/src/boss/encounter.js
 +++ b/src/boss/encounter.js
 @@ -73,2 +73,2 @@ export class BossEncounter {
@@ -1221,12 +1264,24 @@ index afd184f..0f834f0 100644
 @@ -76 +76 @@ export class BossEncounter {
 -        if (phase === 3) this.ctx.ui.toast('Desperation', 'The ink is swallowing the arena — finish it!');
 +        if (phase === 3) this.ctx.ui.toast('殊死一搏', '墨潮正在吞没战场，赶快击败它！');
+@@ -433 +433 @@ export class BossEncounter {
+-        name: 'Greymaw',
++        name: '灰颚',
+@@ -465 +465 @@ export class BossEncounter {
+-          name: 'Greymaw',
++          name: '灰颚',
+@@ -702 +702 @@ export class BossEncounter {
+-      name: 'Greymaw',
++      name: '灰颚',
 @@ -706 +706 @@ export class BossEncounter {
 -      this.ctx.ui.toast('Greymaw has fallen', 'The colour returns to the north');
 +      this.ctx.ui.toast('灰颚已倒下', '色彩重返北方');
 @@ -814 +814 @@ export class BossEncounter {
 -        if (canOpen) this.ctx.ui.showPrompt('chest', 'Open', 'F');
 +        if (canOpen) this.ctx.ui.showPrompt('chest', '打开', 'F');
+@@ -977 +977 @@ export class BossEncounter {
+-        name: 'Greymaw',
++        name: '灰颚',
 diff --git a/src/boss/greymaw-tuning.js b/src/boss/greymaw-tuning.js
 index 5bfb5a1..af763af 100644
 --- a/src/boss/greymaw-tuning.js
@@ -1247,12 +1302,15 @@ index d512c7e..b331de8 100644
 +        `已夺回${PALETTE[crystal.color].name}之色`,
 +        left > 0 ? `防护正在削弱，还有 ${left} 种色彩未夺回` : '它的防护已经瓦解！',
 diff --git a/src/caverns/index.js b/src/caverns/index.js
-index 87f8f37..0de9b00 100644
+index 87f8f37..ea63739 100644
 --- a/src/caverns/index.js
 +++ b/src/caverns/index.js
 @@ -433 +433 @@ export async function create(ctx) {
 -    subtitle: 'Bring your own light',
 +    subtitle: '带上自己的光',
+@@ -488 +488 @@ export async function create(ctx) {
+-            name: 'The Gloomwarden',
++            name: '幽影守卫',
 @@ -535 +535 @@ export async function create(ctx) {
 -            ctx.ui.toast('The Glowcap Caverns awaken', 'A path of sunlight opens in the grotto');
 +            ctx.ui.toast('荧菇洞窟苏醒了', '洞穴里出现了一条洒满阳光的小路');
@@ -1283,18 +1341,30 @@ index 5f313c4..bae619c 100644
 -        this.ctx.ui.toast('The Painter’s Perch Awakens', 'A light rises from the summit. Something waits at the peak.');
 +        this.ctx.ui.toast('画师峰台苏醒', '山顶升起一道光。峰顶似乎有什么在等你。');
 diff --git a/src/content/trials.js b/src/content/trials.js
-index 16d7af0..dd0a45d 100644
+index 16d7af0..855d8c3 100644
 --- a/src/content/trials.js
 +++ b/src/content/trials.js
+@@ -41 +41 @@ export const TRIAL_DEFS = [
+-    name: 'Bloom',
++    name: '新生',
 @@ -44 +44 @@ export const TRIAL_DEFS = [
 -    line: 'Moss wakes on the old stone. The green remembers.',
 +    line: '苔藓在古石上复苏，绿意想起了往事。',
+@@ -49 +49 @@ export const TRIAL_DEFS = [
+-    name: 'Frost',
++    name: '寒霜',
 @@ -52 +52 @@ export const TRIAL_DEFS = [
 -    line: 'The lake sighs, and its blue runs deep once more.',
 +    line: '湖水轻叹，再一次泛起深蓝。',
+@@ -57 +57 @@ export const TRIAL_DEFS = [
+-    name: 'Spring',
++    name: '弹跃',
 @@ -60 +60 @@ export const TRIAL_DEFS = [
 -    line: 'Gold leaps from the tower like the first morning light.',
 +    line: '金光跃出高塔，宛如清晨第一缕阳光。',
+@@ -65 +65 @@ export const TRIAL_DEFS = [
+-    name: 'Ember',
++    name: '火焰',
 @@ -68 +68 @@ export const TRIAL_DEFS = [
 -    line: 'A warm glow kindles in the heart of the grove.',
 +    line: '暖光在树林深处点亮。',
@@ -1540,7 +1610,7 @@ index ce4b1b0..656ac49 100644
 -  if (bootLoading) bootLoading.textContent = 'FAILED TO START — see console';
 +  if (bootLoading) bootLoading.textContent = '启动失败，请重新加载页面';
 diff --git a/src/orb/wardrobe.js b/src/orb/wardrobe.js
-index 71afb7a..f5311ad 100644
+index 71afb7a..ede6d94 100644
 --- a/src/orb/wardrobe.js
 +++ b/src/orb/wardrobe.js
 @@ -18,3 +18,3 @@ export const SLOTS = [
@@ -1602,6 +1672,21 @@ index 71afb7a..f5311ad 100644
 +  { id: 'glider-prism', slot: 'glider', name: '棱彩', canopy: 'prism' },
 +  { id: 'glider-leaf', slot: 'glider', name: '叶绿', canopy: 'leaf' },
 +  { id: 'glider-sunset', slot: 'glider', name: '晚霞', canopy: 'sunset' },
+@@ -125,7 +125,7 @@ const NOTES = {
+-  sign_in: 'Sign in to Orb to buy it: it’s kept with your account.',
+-  no_credits: 'Not enough Orb credits for that one yet.',
+-  not_saved: 'This copy of the world isn’t saved on Orb, so it sells nothing.',
+-  not_on_orb: 'Open Wildbrush on Orb to get it.',
+-  looking: 'Orb is playing the world right now: try again in a moment.',
+-  busy: 'Orb is already asking about something else.',
+-  failed: 'Couldn’t reach Orb. Try again in a moment.',
++  sign_in: '登录 Orb 即可购买，外观会保存到你的账号。',
++  no_credits: '购买该外观所需的 Orb 点数不足。',
++  not_saved: '当前世界未保存到 Orb，不能购买外观。',
++  not_on_orb: '在 Orb 中打开《荒野之笔》即可获取。',
++  looking: 'Orb 正在载入世界，请稍后再试。',
++  busy: 'Orb 正在处理其他请求。',
++  failed: '暂时无法连接 Orb，请稍后再试。',
 diff --git a/src/render/index.js b/src/render/index.js
 index 90a2e38..153d1ca 100644
 --- a/src/render/index.js
@@ -1635,15 +1720,31 @@ index 90dd217..aeaf23b 100644
 -        ctx.ui.showPrompt('ink', full ? `${inkName} Ink is full` : `Gather ${inkName} Ink`, full ? undefined : 'F');
 +        ctx.ui.showPrompt('ink', full ? `${inkName}墨水已满` : `采集${inkName}墨水`, full ? undefined : 'F');
 diff --git a/src/sky/canopy.js b/src/sky/canopy.js
-index 06972a2..98c351c 100644
+index 06972a2..46861ba 100644
 --- a/src/sky/canopy.js
 +++ b/src/sky/canopy.js
-@@ -1015 +1015 @@ export class CanopyRealm extends Realm {
+@@ -99 +99 @@ const CANOPY_ISLE = {
+-  name: 'Canopy Isle',
++  name: '林冠岛',
+@@ -341 +341 @@ export class CanopyRealm extends Realm {
+-    super(ctx, 'canopy', 'Canopy Isle', 'Home of the oldest tree in the sky', [CANOPY_ISLE], 3, opts, 12);
++    super(ctx, 'canopy', '林冠岛', 'Home of the oldest tree in the sky', [CANOPY_ISLE], 3, opts, 12);
+@@ -628 +628 @@ export class CanopyRealm extends Realm {
+-          prompt: 'Sealed in the sleeping bloom',
++          prompt: '封印在沉睡的花苞中',
+@@ -1015,2 +1015,2 @@ export class CanopyRealm extends Realm {
 -          title: 'Crow’s Nest Cache',
+-          sub: 'The lookout’s paints — every colour of ink is full!',
 +          title: '鸦巢宝匣',
-@@ -1232 +1232 @@ export class CanopyRealm extends Realm {
++          sub: '瞭望台的颜料！所有颜色的墨水都已补满。',
+@@ -1232,2 +1232,2 @@ export class CanopyRealm extends Realm {
 -          title: 'The Lost Hue’s Hoard',
+-          sub: 'Warm little hearts, saved just for you!',
 +          title: '迷路色灵的宝藏',
++          sub: '为你留下的暖心礼物！',
+@@ -1236 +1236 @@ export class CanopyRealm extends Realm {
+-          prompt: 'A tiny light is missing from here…',
++          prompt: '这里少了一点微光……',
 @@ -1553 +1553 @@ export class CanopyRealm extends Realm {
 -    this.toast('The great tree awakens!', 'Its treetop bloom has opened — climb to the crown', 'green');
 +    this.toast('巨树苏醒了！', '树冠之花已开放，继续攀上树顶', 'green');
@@ -1660,12 +1761,23 @@ index 06972a2..98c351c 100644
 -          this.toast('The spring blossom', 'Paint it with Spring, then jump high to the next deck!', 'yellow');
 +          this.toast('弹跃花', '涂上弹跃之色，然后跳到上一层！', 'yellow');
 diff --git a/src/sky/cinder.js b/src/sky/cinder.js
-index cf981ca..b0b1dd6 100644
+index cf981ca..e901906 100644
 --- a/src/sky/cinder.js
 +++ b/src/sky/cinder.js
-@@ -823 +823 @@ export class CinderRealm extends Realm {
+@@ -117 +117 @@ const CINDER_ISLE = {
+-  name: 'Cinder Isle',
++  name: '余烬岛',
+@@ -239 +239 @@ export class CinderRealm extends Realm {
+-    super(ctx, 'cinder', 'Cinder Isle', 'Where the sky keeps its fire', [CINDER_ISLE], 2, opts, 3);
++    super(ctx, 'cinder', '余烬岛', 'Where the sky keeps its fire', [CINDER_ISLE], 2, opts, 3);
+@@ -823,2 +823,2 @@ export class CinderRealm extends Realm {
 -          title: 'Warm Hearts',
+-          sub: 'The isle’s fire mends you — hearts restored!',
 +          title: '暖心',
++          sub: '岛上的火焰治愈了你，生命值已恢复！',
+@@ -948 +948 @@ export class CinderRealm extends Realm {
+-            name: 'Magmite',
++            name: '熔岩灵',
 @@ -1036 +1036 @@ export class CinderRealm extends Realm {
 -        this.toast('The lava cools!', 'Obsidian crust — cross quickly before it melts again', 'blue');
 +        this.toast('熔岩冷却了！', '黑曜石硬壳已经形成，趁再次熔化前穿过去', 'blue');
@@ -1676,12 +1788,29 @@ index cf981ca..b0b1dd6 100644
 -              this.toast('Too hot!', 'Paint the lava with Frost to cool it into a crust', 'blue');
 +              this.toast('太热了！', '用寒霜冷却熔岩，使其结成硬壳', 'blue');
 diff --git a/src/sky/frostspire.js b/src/sky/frostspire.js
-index 1a717e4..2e73303 100644
+index 1a717e4..faddc76 100644
 --- a/src/sky/frostspire.js
 +++ b/src/sky/frostspire.js
-@@ -1198 +1198 @@ export class FrostspireRealm extends Realm {
+@@ -98 +98 @@ const FROSTSPIRE_ISLE = {
+-  name: 'Frostspire',
++  name: '霜尖峰',
+@@ -185 +185 @@ const FLOE_ISLE = {
+-  name: 'The Floe',
++  name: '浮冰洲',
+@@ -352 +352 @@ export class FrostspireRealm extends Realm {
+-      'Frostspire',
++      '霜尖峰',
+@@ -818 +818 @@ export class FrostspireRealm extends Realm {
+-          prompt: 'Frozen in the giant’s ice',
++          prompt: '封冻在巨人的冰层中',
+@@ -1198,2 +1198,2 @@ export class FrostspireRealm extends Realm {
 -          title: 'Frost Run Cache',
+-          sub: 'A gift for brave sliders — every colour of ink is full!',
 +          title: '霜道宝匣',
++          sub: '送给勇敢滑行者的礼物：所有颜色的墨水都已补满！',
+@@ -1264 +1264 @@ export class FrostspireRealm extends Realm {
+-            name: 'Frostmaw',
++            name: '霜颚',
 @@ -1380 +1380 @@ export class FrostspireRealm extends Realm {
 -    this.toast('The giant wakes!', 'Its gift is yours — open the chest in its hands', 'red');
 +    this.toast('巨人苏醒了！', '打开巨人手中的宝箱，收下它的礼物', 'red');
@@ -1788,12 +1917,17 @@ index 4a7297d..f9b4d85 100644
 -        ctx.ui.toast('Ember-warm Hearts', 'Your hearts are restored');
 +        ctx.ui.toast('暖焰之心', '生命已恢复');
 diff --git a/src/temples/cistern.js b/src/temples/cistern.js
-index 0dec735..d22ce2a 100644
+index 0dec735..cca3414 100644
 --- a/src/temples/cistern.js
 +++ b/src/temples/cistern.js
-@@ -47 +47 @@ const CISTERN_SPEC = {
+@@ -46,2 +46,2 @@ const CISTERN_SPEC = {
+-  name: 'The Frozen Cistern',
 -  subtitle: 'Still water remembers',
++  name: '冰封蓄水池',
 +  subtitle: '静水仍记得',
+@@ -1172 +1172 @@ export class CisternTemple extends Temple {
+-        name: 'Rimewarden',
++        name: '霜境守卫',
 @@ -1379 +1379 @@ export class CisternTemple extends Temple {
 -      this.ctx.ui.toast('The boss door stirs', 'Frost creeps from beneath it…', 'blue');
 +      this.ctx.ui.toast('首领之门开始震动', '寒霜从门底蔓延……', 'blue');
@@ -1801,12 +1935,17 @@ index 0dec735..d22ce2a 100644
 -        ctx.ui.toast('Swept away!', 'The current carried you back to the bank', 'blue');
 +        ctx.ui.toast('被水流冲走了！', '水流把你带回岸边', 'blue');
 diff --git a/src/temples/kiln.js b/src/temples/kiln.js
-index be6dbbe..ce1e8f5 100644
+index be6dbbe..436f098 100644
 --- a/src/temples/kiln.js
 +++ b/src/temples/kiln.js
-@@ -37 +37 @@ const KILN_SPEC = {
+@@ -36,2 +36,2 @@ const KILN_SPEC = {
+-  name: 'The Kiln',
 -  subtitle: 'Where Ember was first mixed',
++  name: '焰窑',
 +  subtitle: '最初调配火焰之色的地方',
+@@ -905 +905 @@ export class KilnTemple extends Temple {
+-        name: 'Kilnheart',
++        name: '窑心',
 @@ -948 +948 @@ export class KilnTemple extends Temple {
 -      this.ctx.ui.toast('The boss door stirs', 'Something vast breathes behind it…', 'red');
 +      this.ctx.ui.toast('首领之门开始震动', '门后传来沉重的呼吸声……', 'red');
@@ -1895,17 +2034,26 @@ index 807c648..ed32547 100644
 -    el('div', 'hn-head', this.root, 'Controls<small>H to hide</small>');
 +    el('div', 'hn-head', this.root, '操作<small>H 隐藏</small>');
 diff --git a/src/ui/flight-tips.js b/src/ui/flight-tips.js
-index 97b9021..f50b8c4 100644
+index 97b9021..4a124e1 100644
 --- a/src/ui/flight-tips.js
 +++ b/src/ui/flight-tips.js
 @@ -8 +8 @@ const FLIGHT_TIPS = [
 -    text: 'Fly where you look',
 +    text: '朝视角方向飞行',
+@@ -16 +16 @@ const FLIGHT_TIPS = [
+-    text: 'Rise',
++    text: '上升',
+@@ -27 +27 @@ const FLIGHT_TIPS = [
+-    text: 'Boost',
++    text: '加速',
 @@ -35 +35 @@ const FLIGHT_TIPS = [
 -    text: 'Hold to paint the land below',
 +    text: '按住为地面上色',
+@@ -43 +43 @@ const FLIGHT_TIPS = [
+-    text: 'Dismount',
++    text: '降落',
 diff --git a/src/ui/index.js b/src/ui/index.js
-index abe7684..b38b08a 100644
+index abe7684..57a1469 100644
 --- a/src/ui/index.js
 +++ b/src/ui/index.js
 @@ -135,0 +136 @@ export async function create(ctx) {
@@ -1915,6 +2063,11 @@ index abe7684..b38b08a 100644
 +          if (!ctx.input.usingGamepad) ctx.input.requestPointerLock();
 @@ -197,0 +199 @@ export async function create(ctx) {
 +  ctx.events.on('input:cancel', () => openPause());
+@@ -481,2 +483,2 @@ export async function create(ctx) {
+-      kiln: 'The Kiln',
+-      cistern: 'The Frozen Cistern',
++      kiln: '焰窑',
++      cistern: '冰封蓄水池',
 @@ -514,2 +516,2 @@ export async function create(ctx) {
 -            name: 'The Painted Aerie',
 -            subtitle: 'Isles of the First Painters',
@@ -2126,3 +2279,91 @@ index 0000000..bc988c7
 +  build: { target: 'es2022' },
 +  worker: { format: 'es' },
 +});
+diff --git a/src/audio/debug.js b/src/audio/debug.js
+index b256f2d..374391d 100644
+--- a/src/audio/debug.js
++++ b/src/audio/debug.js
+@@ -419 +419 @@ export function mountAudioTest(audio) {
+-  row = section('The Painted Aerie');
++  row = section('彩绘云巢');
+@@ -425 +425 @@ export function mountAudioTest(audio) {
+-      name: 'The Painted Aerie',
++      name: '彩绘云巢',
+diff --git a/src/boss/index.js b/src/boss/index.js
+index db273aa..3533b4a 100644
+--- a/src/boss/index.js
++++ b/src/boss/index.js
+@@ -61 +61 @@ export async function create(ctx) {
+-    name: 'Greymaw',
++    name: '灰颚',
+diff --git a/src/caverns/layout.js b/src/caverns/layout.js
+index 39c9703..f22d783 100644
+--- a/src/caverns/layout.js
++++ b/src/caverns/layout.js
+@@ -14 +14 @@ export const CHAMBERS = [
+-    name: 'Mossy Mouth',
++    name: '苔石洞口',
+@@ -24 +24 @@ export const CHAMBERS = [
+-    name: 'Glowcap Hollow',
++    name: '荧菇谷',
+@@ -34 +34 @@ export const CHAMBERS = [
+-    name: 'Crystal Gallery',
++    name: '水晶长廊',
+@@ -44 +44 @@ export const CHAMBERS = [
+-    name: 'Hidden Hollow',
++    name: '隐秘山谷',
+@@ -55 +55 @@ export const CHAMBERS = [
+-    name: 'Brazier Hall',
++    name: '火盆大厅',
+@@ -75 +75 @@ export const CHAMBERS = [
+-    name: 'Lantern Grotto',
++    name: '提灯洞',
+diff --git a/src/core/stubs.js b/src/core/stubs.js
+index 639c242..19001bc 100644
+--- a/src/core/stubs.js
++++ b/src/core/stubs.js
+@@ -274 +274 @@ function createCavernsStub() {
+-    name: 'Glowcap Caverns',
++    name: '荧菇洞窟',
+@@ -281 +281 @@ function createTemplesStub() {
+-    name: 'Paint Temples',
++    name: '绘彩神殿',
+@@ -288 +288 @@ function createSkyStub() {
+-    name: 'The Painted Aerie',
++    name: '彩绘云巢',
+@@ -299 +299 @@ function createBossStub(ctx) {
+-    name: 'Greymaw',
++    name: '灰颚',
+diff --git a/src/sky/aerie-layout.js b/src/sky/aerie-layout.js
+index 7f79f28..6f3f1a3 100644
+--- a/src/sky/aerie-layout.js
++++ b/src/sky/aerie-layout.js
+@@ -9 +9 @@ export const AERIE_ISLES = [
+-    name: 'The Aerie',
++    name: '云巢',
+@@ -150 +150 @@ export const AERIE_ISLES = [
+-    name: 'Stepstone Isle',
++    name: '踏石岛',
+@@ -204 +204 @@ export const AERIE_ISLES = [
+-    name: 'Cascade Isle',
++    name: '飞瀑岛',
+@@ -249 +249 @@ export const AERIE_ISLES = [
+-    name: 'Stormcrag',
++    name: '风暴崖',
+@@ -306 +306 @@ export const AERIE_ISLES = [
+-    name: 'Highwind Perch',
++    name: '高风栖所',
+diff --git a/src/temples/index.js b/src/temples/index.js
+index 93bf585..5aafc41 100644
+--- a/src/temples/index.js
++++ b/src/temples/index.js
+@@ -148 +148 @@ export async function create(ctx) {
+-    name: 'Paint Temples',
++    name: '绘彩神殿',
+diff --git a/src/ui/boss-hud.js b/src/ui/boss-hud.js
+index 5f84ca7..6938c49 100644
+--- a/src/ui/boss-hud.js
++++ b/src/ui/boss-hud.js
+@@ -34 +34 @@ export class BossHud {
+-  name = 'Greymaw';
++  name = '灰颚';

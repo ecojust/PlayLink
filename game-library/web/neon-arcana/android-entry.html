@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head><script src="../playlink-gamepad.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="NEON ARCANA — a neon block-placement puzzle in three.js: fill rows and columns of a glowing lattice with glyphs to rekindle the 22 Major Arcana and restore magic to the world.">
-    <title>NEON ARCANA</title>
+    <title>霓虹秘仪</title>
     <style>/* NEON ARCANA. Phone first: everything fits 360 px wide. */
 :root {
     --bg: #05030c;
@@ -311,10 +311,7 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -354,9 +351,6 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -419,7 +413,7 @@ PlayLinkChinese.install({
     "Pick up a glyph and drop it; or tap a glyph, then tap where it goes": "拖起符块再放下，也可以先点符块，再点要放置的位置",
     "1 2 3 / Tab": "1、2、3／Tab",
     "Esc / P": "Esc／P",
-    "NEON ARCANA needs JavaScript.": "NEON ARCANA需要启用 JavaScript。",
+    "NEON ARCANA needs JavaScript.": "霓虹秘仪需要启用 JavaScript。",
     "0 · The Fool": "0 · 愚者",
     ": it returns to the sky, the world grows brighter, and the next card brings a harder omen. Light you gather is never lost: a reading that ends keeps its embers for the next.": "，飞回夜空，世界就会亮一些。下一张牌会带来更难的预兆。这次占卜留下的余火，会带入下一次。",
     "A lantern in the dark. Call on the Hermit to place a single light anywhere.": "一盏灯划破黑暗。借助隐者的力量，点亮任意一个空格。",
@@ -461,7 +455,7 @@ PlayLinkChinese.install({
     "HARMONY": "行列和鸣",
     "Hope pours down like water. Call the Star to wash away every blight.": "希望如水倾泻。借助星星的力量，洗去所有腐蚀石。",
     "How to Play": "玩法说明",
-    "INPUT": "输入",
+    "INPUT": "操作方式",
     "Illusions and tides. Few glyphs are kind beneath the moon.": "幻影随潮汐升起。月光下的符块很难摆放。",
     "Joy, warmth, clarity. The world is nearly whole.": "欢悦、温暖、澄明。世界即将恢复完整。",
     "Judgement": "审判",
@@ -475,8 +469,8 @@ PlayLinkChinese.install({
     "Move it on the lattice": "在方阵上移动符块",
     "Music": "音乐",
     "NEON": "霓虹",
-    "NEON ARCANA": "NEON ARCANA",
-    "NEON ARCANA game view: the lattice and your hand of glyphs": "NEON ARCANA游戏画面，显示方阵和手中的符块",
+    "NEON ARCANA": "霓虹秘仪",
+    "NEON ARCANA game view: the lattice and your hand of glyphs": "霓虹秘仪游戏画面，显示方阵和手中的符块",
     "No glyph fits — call on the Arcana.": "手里的符块都放不下了！试试秘仪牌的能力。",
     "No glyph fits. Call on the Arcana —": "手里的符块都放不下了。可以借助秘仪牌的能力，",
     "Off": "关",
@@ -498,7 +492,7 @@ PlayLinkChinese.install({
     "Resonance ×1.5": "共鸣 ×1.5",
     "Resume": "继续游戏",
     "Rotate the chosen glyph a quarter turn.": "将选中的符块旋转 90°。",
-    "SELECT": "SELECT",
+    "SELECT": "选择键",
     "SEXTUPLE": "六线消除",
     "SIGIL": "符印",
     "STARFALL": "星陨",
@@ -764,7 +758,7 @@ PlayLinkChinese.install({
     </div>
 
     <div id="toasts"></div>
-    <noscript><p class="noscript">NEON ARCANA needs JavaScript.</p></noscript>
+    <noscript><p class="noscript">请启用 JavaScript 以运行《霓虹秘仪》。</p></noscript>
 
     <script>(()=>{(()=>{"use strict";if(window.A11Y)return;let i=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null,e=window.A11Y={reducedMotion:!!(i&&i.matches),announce(f){let y=r();y.textContent="",setTimeout(()=>{y.textContent=String(f)},30)}};if(i){let f=()=>{e.reducedMotion=i.matches,document.documentElement.classList.toggle("a11y-reduced-motion",i.matches)};f(),i.addEventListener&&i.addEventListener("change",f)}let t=`
 .a11y-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}

@@ -9,8 +9,7 @@ button:focus-visible{outline:3px solid #f3ae49;outline-offset:4px}
 .paper{position:fixed;top:50%;left:clamp(14px,5vw,80px);transform:translateY(-50%) rotate(-1deg);width:min(350px,calc(100vw - 28px));max-height:calc(100dvh - 26px);overflow:auto;padding:27px 29px 22px;border-radius:8px}
 .paper::before{content:"";position:absolute;inset:7px;border:1px dashed var(--thread);border-radius:5px;pointer-events:none}
 .eyebrow{font-size:12px;font-weight:750;letter-spacing:.22em;color:var(--red)}
-h1{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:clamp(33px,5vw,54px);line-height:1.04;margin:12px 0 4px;letter-spacing:-.045em}
-#subtitle{color:var(--red);font:italic 20px Georgia,serif;margin:7px 0 15px}
+h1{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:clamp(33px,5vw,54px);line-height:1.04;margin:12px 0 15px;letter-spacing:-.045em}
 #story{font-size:14px;line-height:1.65;margin:0 0 16px}
 #start{background:var(--red);border:1px dashed #e7b494;outline-offset:3px;border-radius:6px;color:#fff4df;padding:10px 17px;font-weight:750}
 #start:disabled{background:#725c47;cursor:default}
@@ -34,8 +33,7 @@ kbd{font:600 11px system-ui;color:var(--ink)}
 .directions button:first-child{grid-column:2}
 .directions button:nth-child(2){grid-column:1}
 @media(any-pointer:coarse){#touch{display:flex}#hint{bottom:109px}}
-@media(max-height:500px){.paper{padding:16px 20px}.keys{margin-top:9px;padding-top:8px}h1{margin-top:6px}#subtitle{margin-bottom:7px}#story{margin-bottom:9px}}
-html[lang=en] h1{font-size:clamp(29px,4.3vw,38px)}
+@media(max-height:500px){.paper{padding:16px 20px}.keys{margin-top:9px;padding-top:8px}h1{margin-top:6px}#story{margin-bottom:9px}}
 #pairing:not([hidden]){display:grid;grid-template-columns:1fr;gap:4px 9px;align-items:center}
 #pairing:not([hidden]):has(img){grid-template-columns:104px 1fr}
 #pairing img{width:104px;height:104px;grid-row:span 3;margin:0}

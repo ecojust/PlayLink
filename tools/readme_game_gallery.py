@@ -3,7 +3,7 @@ from html import escape
 import re
 
 
-WEB_GAME_BASE = 'https://apps.b14f.com/game-library/web/'
+WEB_GAME_BASE = 'https://ecojust.github.io/PlayLink/games/'
 
 
 def card_link(page, cover, title, alt):
@@ -36,7 +36,6 @@ def game_index(catalog, locale):
         cards[category] = []
 
     seen = set()
-    language = '?lang=en' if locale == 'en' else ''
     for game in catalog['games']:
         slug = game['id']
         if not re.fullmatch(r'[a-z0-9-]+', slug) or slug in seen:
@@ -45,7 +44,7 @@ def game_index(catalog, locale):
         if category not in cards:
             raise ValueError(f'{slug}: unknown web game category {category}')
         seen.add(slug)
-        page = game.get('playUrl', f'{WEB_GAME_BASE}{slug}/tv.html') + language
+        page = game.get('playUrl', f'{WEB_GAME_BASE}{slug}/tv.html')
         cover = f'game-library/web/{slug}/thumb.png'
         cards[category].append(card_link(page, cover, game[locale], ''))
 

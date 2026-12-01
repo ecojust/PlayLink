@@ -107,7 +107,7 @@
   function beep(type){if(!soundEnabled||!audio||audio.state!=='running')return;try{const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;const tones={pickup:660,delivery:880,delivered:880,collision:150,win:1040,refuel:440};osc.type='sine';osc.frequency.setValueAtTime(tones[type]||520,now);gain.gain.setValueAtTime(.04,now);gain.gain.exponentialRampToValueAtTime(.001,now+.14);osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.15);}catch(_){} }
   function updateWifiUi(){
     const panel=$('kit-wifi-help');if(!panel)return;
-    const clients=$('kit-wifi-clients'),en=info.language==='en',text=(zh,enText)=>en?enText:zh;
+    const clients=$('kit-wifi-clients');
     // Rendering reuses the input frame already sampled above. A second native
     // snapshot here would consume short button pulses before the game sees them.
     if(clients&&root.PlayLinkControllerAdapter){
@@ -115,20 +115,19 @@
       // The header already shows the active input. Keep device details in the
       // connection panel so a long identifier cannot cover the race.
       if(rush&&clients.parentElement!==rush)rush.appendChild(clients);
-      const language=rush?(document.documentElement.lang==='en'?'en':'zh'):(en?'en':'zh');
-      root.PlayLinkControllerAdapter.renderClients(clients,observedControllers,{language,showPhones:true});
+      root.PlayLinkControllerAdapter.renderClients(clients,observedControllers,{language:'zh',showPhones:true});
       panel.classList.toggle('has-controller-client',!clients.hidden);
       if(rush)rush.classList.toggle('has-controller-client',!clients.hidden);
     }
     const wifi=info.wifiController;
     panel.hidden=!wifi||!!$('rush-wifi-help');if(panel.hidden)return;
     const aside=panel.parentElement;aside.classList.toggle('controller-strip',aside.clientWidth>aside.clientHeight*3);
-    panel.querySelector('strong').textContent=text('PlayLink 手柄','PlayLink CONTROLLER');
+    panel.querySelector('strong').textContent='PlayLink 手柄';
     const connected=phoneConnected&&controllerKind==='wifi';
-    $('kit-wifi-status').textContent=connected?text('已连接 · START 开始或暂停','Connected · START: play/pause'):wifi.state==='available'?text('同网，按搜索键连接','Same Wi-Fi · press Search'):wifi.port>0?(wifi.state==='registering'?text('正在发布，可用地址直连','Publishing · direct IP ready'):text('发现不可用，请用地址直连','No discovery · use IP below')):text('服务未启动，请用扫码/遥控','Offline · use QR or remote');
+    $('kit-wifi-status').textContent=connected?'已连接 · START 开始或暂停':wifi.state==='available'?'同网，按搜索键连接':wifi.port>0?(wifi.state==='registering'?'正在发布，可用地址直连':'发现不可用，请用地址直连'):'服务未启动，请用扫码/遥控';
     const address=Array.isArray(info.addresses)?info.addresses[0]:'';
     $('kit-wifi-address').textContent=address&&wifi.port>0?String(address)+':'+wifi.port:'';
-    $('kit-wifi-keys').textContent=text('A/X → A · B/Y → B','A/X → A · B/Y → B');
+    $('kit-wifi-keys').textContent='A/X → A · B/Y → B';
   }
   function updateUi(){
     $('connection').textContent=phoneConnected?(controllerKind==='wifi'?'Wi-Fi 手柄已连接':'扫码手柄已连接'):disconnected?'手柄已断开 · 已暂停':'遥控器 / 键盘可直接游玩';

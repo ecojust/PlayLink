@@ -156,7 +156,7 @@
       "audio:": "音频：",
       "auto": "自动",
       "back": "返回",
-      "backroad rally": "乡间拉力赛",
+      "backroad rally": "乡野拉力",
       "best": "最佳",
       "best mono outlined": "最佳单曲",
       "black gold": "黑金",

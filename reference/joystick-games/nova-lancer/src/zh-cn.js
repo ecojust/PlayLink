@@ -1,5 +1,6 @@
 globalThis.PlayLinkChinese.install({
   strings: {
+    "SHADERS": "正在编译着色器",
     "NOVA LANCER": "新星枪骑兵",
     "SHIELD": "护盾",
     "BOOST": "加速",

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from package import REPOSITORY_RAW
+from player_assets import PLAYER_FILE, file_sha256, write_player_assets
 
 ROOT = Path(__file__).resolve().parents[2]
 BOTH_PLATFORMS = {
@@ -124,7 +125,15 @@ def prepare(game, output):
             if not re.search(r"<head(?:\s[^>]*)?>", html, re.I):
                 raise ValueError(f"{slug}: missing game page entry point")
             write_notices(archive, game, page, licenses)
+            player = Path(staging) / PLAYER_FILE
+            source = ROOT / 'game-library/web' / slug
+            receipt = source / 'playlink-licenses/source.json'
+            if page.startswith('reference/joystick-games/') or (receipt.is_file() and
+                    json.loads(receipt.read_bytes()).get('apk_sha256') == game['sha256']):
+                write_player_assets(player, source, game, archive)
         metadata = {key: game[key] for key in ("id", "en", "zh", "sha256")}
+        if player.exists():
+            metadata["player_sha256"] = file_sha256(player)
         metadata["version"] = match.group(1)
         metadata["platforms"] = ["macos", "windows"] if slug in BOTH_PLATFORMS else ["windows"]
         info = Path(staging) / "game.json"
@@ -140,6 +149,10 @@ def prepare(game, output):
             if previous.exists():
                 previous.replace(installed_licenses)
             raise
+        if player.exists():
+            player.replace(target / player.name)
+        else:
+            (target / player.name).unlink(missing_ok=True)
         apk.replace(target / apk.name)
         info.replace(target / info.name)
     print(f"{slug} {metadata['version']} {game['sha256']}", flush=True)

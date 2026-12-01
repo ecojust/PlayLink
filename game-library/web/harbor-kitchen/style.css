@@ -4,7 +4,7 @@ body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radia
 main{width:min(96vw,calc((100dvh - 115px)*1.6176),1200px);min-width:280px}
 header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
 header b{font-size:clamp(15px,2.6vw,22px)}
-small,.route{color:#f4b76a;font-size:.72em;letter-spacing:.16em;font-weight:750}
+.route{color:#f4b76a;font-size:.72em;letter-spacing:.16em;font-weight:750}
 button{cursor:pointer;border-radius:9px;border:1px solid #f7c987;background:#e8a953;color:#192a31;font:inherit;font-weight:750;padding:.58em 1em}
 button:focus-visible{outline:3px solid white;outline-offset:3px}
 #pause{color:#f4e6cc;background:#203943;border-color:#405c63;padding:.35em .7em}

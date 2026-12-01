@@ -27,7 +27,7 @@
 // The renderer creates its recovery card from the canvas's context-loss event.
 (() => {
   const copy = new Map([
-    ['CLAUDE OF TANKS', 'Claude of Tanks'],
+    ['CLAUDE OF TANKS', '克劳德坦克'],
     ['Restoring graphics', '正在恢复游戏画面'],
     ['Graphics device was reset', '图形设备已重置'],
     ['The browser briefly reclaimed graphics memory. The battle is paused while the renderer restores at a safer mobile quality.',

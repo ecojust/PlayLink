@@ -15,16 +15,16 @@
       "sha256": "09531fe72e6e531887f924a337e1a9ffb2cc5b4716c6b78251c339e261576a3d"
     },
     "tv.html": {
-      "bytes": 31303,
-      "sha256": "df538c73fb42d03e07c5784da60f7f6cc46d10b79d48de259e25f3fcbb515c40"
+      "bytes": 33086,
+      "sha256": "48de7b05d71035f6b6221c7242fac89421f18bbaf4f7cf531ef3cc6e79dfd26b"
     },
     "karts.js": {
       "bytes": 28240,
       "sha256": "d701b824f43926ee328c463568087714da8720d8ad57b5d905167bc15383d838"
     },
     "main.js": {
-      "bytes": 566487,
-      "sha256": "1ceada08adbf127fafa2218cc5e3f6b96397999bbd313a6d0b1b78cb0aa57544"
+      "bytes": 566456,
+      "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
     },
     "sound.js": {
       "bytes": 40979,

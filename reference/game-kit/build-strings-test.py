@@ -4,6 +4,7 @@ import argparse
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -32,17 +33,25 @@ def main():
                             'android:label="@string/app_name"/></manifest>')
         for index, name in enumerate(names):
             folder = root / str(index)
-            resources = folder / 'res/values'
-            resources.mkdir(parents=True)
-            tree = ET.Element('resources')
-            ET.SubElement(tree, 'string', {'name': 'app_name'}).text = build.android_string_literal(name)
-            ET.ElementTree(tree).write(resources / 'strings.xml', encoding='utf-8', xml_declaration=True)
+            resources = folder / 'res'
+            shutil.copytree(HERE / 'android/src/main/res', resources)
+            strings = resources / 'values/strings.xml'
+            tree = ET.parse(strings)
+            tree.find(".//string[@name='app_name']").text = build.android_string_literal(name)
+            tree.write(strings, encoding='utf-8', xml_declaration=True)
             compiled = folder / 'resources.zip'
             apk = folder / 'resources.apk'
             subprocess.run([str(tools / 'aapt2'), 'compile', '--dir', str(folder / 'res'),
                             '-o', str(compiled)], check=True)
             subprocess.run([str(tools / 'aapt2'), 'link', '-I', str(platform),
                             '--manifest', str(manifest), '-o', str(apk), str(compiled)], check=True)
+            # The original host supplied an English variant for every native
+            # message. A compiled app must fall back to these strings on en-US.
+            configs = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'configurations', str(apk)], text=True)
+            assert all(not row.strip().startswith('en') for row in configs.splitlines()), configs
+            native = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'resources', str(apk)], text=True)
+            for message in ('退出游戏？', '退出游戏', '继续游戏', '正在创建游戏房间…'):
+                assert f'() "{message}"' in native, message
             dump = subprocess.check_output([str(tools / 'aapt'), 'dump', 'badging', str(apk)], text=True)
             labels = [line for line in dump.splitlines() if line.startswith('application-label:')]
             assert len(labels) == 1 and labels[0].startswith("application-label:'") and labels[0].endswith("'")

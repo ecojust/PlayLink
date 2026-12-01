@@ -6,9 +6,7 @@
     var canvas = $("battlefield"), bridge = root.AlienShooterHost;
     var info = { language: "zh", url: "", qr: "" };
     try { if (bridge) info = Object.assign(info, JSON.parse(bridge.getInfo())); } catch (_) {}
-    if (!bridge) {
-      try { if (new URLSearchParams(root.location.search).get("lang") === "en") info.language = "en"; } catch (_) {}
-    }
+    info.language = "zh";
     var desktop = info.platform === "pc";
     var english = String(info.language).indexOf("en") === 0;
     var tr = function (zh, en) { return english ? en : zh; };

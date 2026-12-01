@@ -14,9 +14,9 @@ const output = resolve(process.env.QA_OUTPUT || join(tmpdir(), 'playlink-manager
 const pages = process.env.LOCAL_GAME_BASE;
 assert.ok(pages && /^http:\/\/127\.0\.0\.1:4873[1-4]$/.test(new URL(pages).origin), 'Set LOCAL_GAME_BASE to the active desktop game session');
 const games = [
-  {id:'openaero-dfw', name:'达拉斯飞行模拟', category:'flight', start:'#btnStartFlight'},
-  {id:'claude-of-tanks', name:'克劳德坦克', category:'action', start:'.cot-battle'},
-  {id:'starfall', name:'星落舰队', category:'strategy', start:'#launch', assets:['starfall.js']},
+  {id:'openaero-dfw', name:'OpenAero DFW', category:'flight', start:'#btnStartFlight'},
+  {id:'claude-of-tanks', name:'Claude of Tanks', category:'action', start:'.cot-battle'},
+  {id:'starfall', name:'Starfall', category:'strategy', start:'#launch', assets:['starfall.js']},
 ];
 const wait = (frame, check, arg) => frame.waitForFunction(check, arg, {polling:200, timeout:180000});
 const state = frame => frame.evaluate(() => window.JoystickGameQA.snapshot());

@@ -42,6 +42,13 @@ jobs:
             /tools/pc-games/
             /playlink-joystick/playlink-gamepad.js
             /reference/joystick-games/*/resource.json
+            /game-library/web/**/*.html
+            /game-library/web/**/*.js
+            /game-library/web/**/*.mjs
+            /game-library/web/**/*.css
+            /game-library/web/**/*.json
+            /game-library/web/**/*.svg
+            /game-library/web/**/*.webmanifest
       - uses: actions/setup-python@v5
         if: steps.select.outputs.build && runner.os == 'Windows'
         with:

@@ -2,7 +2,7 @@
 
 可下载游戏共用 `android-host.zip`。它包含 Game Kit 的编译产物、Android 清单及资源表。客户端写入所选游戏的网页文件、标题、图标和独立包名，再用管理器本机保存的密钥作 APK v2 签名。
 
-维护者可用仓库正式《霓虹飞车》APK 运行 `python3 desktop/scripts/prepare-android-game-host.py /path/to/neon-rush-0.1.6.apk` 复现该骨架。脚本核对正式目录的 SHA-256，保留宿主许可。[Game Kit 源码和构建](../../reference/game-kit/BUILD.md)
+维护者可将 Android SDK Build Tools 34.0.0 的 `aapt2` 加入 PATH，使用仓库正式《霓虹飞车》APK 运行 `python3 desktop/scripts/prepare-android-game-host.py /path/to/neon-rush-0.1.6.apk` 复现该骨架。脚本核对正式目录的 SHA-256，保留宿主许可，并让所有系统语言都使用默认的中文原生提示。[Game Kit 源码和构建](../../reference/game-kit/BUILD.md)
 
 ## 六款作者托管游戏的正式 APK 模板
 

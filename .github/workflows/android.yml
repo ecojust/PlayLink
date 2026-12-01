@@ -154,7 +154,7 @@ jobs:
           node reference/joystick-games/super-mario/tests/compatibility.mjs
           node reference/joystick-games/super-mario/tests/controller.mjs
           node reference/joystick-games/super-mario/tests/capture.mjs
-      - name: Verify Used Car Racing controls, 3D runtime and bilingual previews
+      - name: Verify Used Car Racing controls, 3D runtime and Chinese previews on both device locales
         env:
           USED_CAR_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-used-car-racing-previews
           GAME_RENDER_OUTPUT: ${{ runner.temp }}/playlink-used-car-rendering-checks

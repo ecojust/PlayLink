@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { LANG } from './i18n.js';
 
 export function canvas(w, h, draw) {
   const c = document.createElement('canvas');
@@ -166,6 +167,7 @@ export function checkerTexture() {
 }
 
 export function gantryTexture(text = '霓虹街区  ·  START / FINISH') {
+  if (LANG === 'zh') text = text.replace('START / FINISH', '起点 / 终点').replace('SECRET', '隐藏赛道').replace('FALLING DREAM', '坠梦');
   return tex(canvas(1024, 128, (g, w, h) => {
     g.fillStyle = '#07080c'; g.fillRect(0, 0, w, h);
     let size = 76;   // shrink long (English) names to fit the board

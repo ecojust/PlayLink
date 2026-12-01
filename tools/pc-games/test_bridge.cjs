@@ -109,6 +109,7 @@ test('static pages accept controller snapshots only from the embedding Manager',
   vm.runInNewContext(sdk, sandbox);
   vm.runInNewContext(readFileSync(join(__dirname, 'web-host.js'), 'utf8'), sandbox);
   vm.runInNewContext(code, sandbox);
+  assert.equal(sandbox.playLinkPCConfig.info.language, 'zh');
   const origin = 'tauri://localhost';
   const event = (source, origin, revision, players) => listeners.get('message')({
     source, origin, data: { type: 'puretv:controller-state', state: { revision, players } }

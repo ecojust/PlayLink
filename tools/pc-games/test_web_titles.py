@@ -3,50 +3,33 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from web_titles import restore_web_titles
+from stage_web_games import stage_localized_player
 
 
-class WebTitleTests(unittest.TestCase):
-    def test_staging_preserves_brand_in_translations_and_is_repeatable(self):
-        source = '''<html><head><title>泥地之冠</title></head><body>
-<script>PureTVChinese.install({
-  strings: {
-    "DIRT CROWN": "泥地之冠",
-    "Dirt Crown": "泥地之冠",
-    "Play Dirt Crown": "游玩泥地之冠",
-    "The mud trophy": "泥地之冠"
-  }
-});</script><p>Copyright 泥地之冠</p></body></html>'''
-        game = {'id': 'dirt-crown', 'zh': 'Dirt Crown', 'en': 'Dirt Crown'}
-        with TemporaryDirectory() as temp:
-            directory = Path(temp)
-            page = directory / 'tv.html'
-            android = directory / 'android-entry.html'
-            manifest = directory / 'game-config.json'
-            for path in (page, android):
-                path.write_text(source, encoding='utf-8')
-            manifest.write_text('{"name":"泥地之冠","nameEn":"Dirt Crown","id":"dirt-crown"}')
-            restore_web_titles(directory, game)
-            output = page.read_text()
-            self.assertIn('<title>Dirt Crown</title>', output)
-            self.assertNotIn('"Play Dirt Crown": "游玩泥地之冠"', output)
-            self.assertIn('"The mud trophy": "泥地之冠"', output)
-            self.assertIn('<p>Copyright 泥地之冠</p>', output)
-            self.assertEqual(android.read_text(), output)
-            self.assertEqual(json.loads(manifest.read_text())['name'], 'Dirt Crown')
-            first = {f: f.read_bytes() for f in directory.iterdir()}
-            restore_web_titles(directory, game)
-            self.assertEqual(first, {f: f.read_bytes() for f in directory.iterdir()})
+class LocalizedPlayerTests(unittest.TestCase):
+    def test_localized_assets_match_the_signed_base_and_target_platform(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'web'
+            receipt = source / 'playlink-licenses' / 'source.json'
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text(json.dumps({'apk_sha256': 'matching'}))
+            (source / 'tv.html').write_text('<title>泥地之冠</title>')
+            (source / 'android-entry.html').write_text('电视入口')
+            (source / 'controls.js').write_text('const start = "开始比赛";')
+            target = Path(tmp) / 'staging'
+            target.mkdir()
+            (target / 'tv.html').write_text('<title>Dirt Crown</title>')
+            (target / 'assets-index.json').write_text('["tv.html"]')
 
-    def test_titles_are_encoded_for_html_and_javascript(self):
-        game = {'id': 'example', 'zh': "Pilot's \"A & B\"", 'en': "Pilot's \"A & B\""}
-        with TemporaryDirectory() as temp:
-            page = Path(temp) / 'tv.html'
-            page.write_text('''<title>飞行员</title>
-<script>PureTVChinese.install({strings: {
-  "Pilot's \\"A & B\\"": "飞行员"
-}});</script>''')
-            restore_web_titles(page.parent, game)
-            html = page.read_text()
-            self.assertIn('<title>Pilot\'s "A &amp; B"</title>', html)
-            self.assertIn(json.dumps(game['zh']) + ': ' + json.dumps(game['zh']), html)
+            with self.assertRaisesRegex(ValueError, 'different signed APK'):
+                stage_localized_player(source, target, 'other')
+            with self.assertRaisesRegex(ValueError, 'Missing Chinese game entry'):
+                stage_localized_player(source / 'missing', target, 'matching')
+            self.assertIn('Dirt Crown', (target / 'tv.html').read_text())
+            stage_localized_player(source, target, 'matching')
+            self.assertIn('泥地之冠', (target / 'tv.html').read_text())
+            self.assertFalse((target / 'android-entry.html').exists())
+            self.assertEqual(json.loads((target / 'assets-index.json').read_text()), ['tv.html', 'controls.js'])
+            (target / 'android-entry.html').write_text('old')
+            stage_localized_player(source, target, 'matching')
+            self.assertEqual((target / 'android-entry.html').read_text(), '电视入口')

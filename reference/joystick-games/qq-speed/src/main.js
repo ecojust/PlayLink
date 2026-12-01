@@ -205,7 +205,7 @@ class Game {
   buildMenu() {
     const S = this.settings;
     const mapsEl = $('maps');
-    mapsEl.innerHTML = MAPS.map((m) => `<div class="map" data-id="${m.id}"><div class="nm">${m.name}</div><div class="en">${m.en}</div><div class="tg">${m.tag}</div></div>`).join('');
+    mapsEl.innerHTML = MAPS.map((m) => `<div class="map" data-id="${m.id}"><div class="nm">${m.name}</div><div class="tg">${m.tag}</div></div>`).join('');
     const opts = (el, list, key, label, sub) => {
       el.innerHTML = list.map((it, i) => `<div class="opt" data-i="${i}">${label(it)}${sub ? `<small>${sub(it)}</small>` : ''}</div>`).join('');
     };

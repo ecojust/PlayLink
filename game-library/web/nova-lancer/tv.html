@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NOVA LANCER</title>
+<title>新星枪骑兵</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tanuu5.github.io/nova-lancer/">
 <meta property="og:title" content="NOVA LANCER">
@@ -392,10 +392,7 @@
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -435,9 +432,6 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -494,7 +488,8 @@
 
 globalThis.PlayLinkChinese.install({
   strings: {
-    "NOVA LANCER": "NOVA LANCER",
+    "SHADERS": "正在编译着色器",
+    "NOVA LANCER": "新星枪骑兵",
     "SHIELD": "护盾",
     "BOOST": "加速",
     "ゴールドリング": "金环",

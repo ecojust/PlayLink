@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "gameLanguage": "zh-CN",
   "groups": [
     {
       "id": "racing",
@@ -50,8 +51,8 @@
     },
     {
       "path": "web/web-host.js",
-      "bytes": 3170,
-      "sha256": "d90feab40081c55b0fcdc67fd63a8305be9053f131b51f338afda3e6de31759e"
+      "bytes": 3039,
+      "sha256": "e1a0eeeaff4267385784052d52ebf7e824b6bd6809838079858cd421fe4641f8"
     }
   ],
   "games": [
@@ -90,8 +91,8 @@
         },
         {
           "path": "web/neon-rush/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/neon-rush/game-config.json",
@@ -105,8 +106,8 @@
         },
         {
           "path": "web/neon-rush/game.js",
-          "bytes": 521002,
-          "sha256": "4e64c1330c88f64ed4b5a090cf249fb8d2eb49d7b0bb35b999d51fdefba11268"
+          "bytes": 520743,
+          "sha256": "e6398239a1b073182ad8075f29a13531a8ff73dd2e7580bdfa9404902769b92e"
         },
         {
           "path": "web/neon-rush/playlink-controller.js",
@@ -165,8 +166,8 @@
         },
         {
           "path": "web/neon-rush/runtime.js",
-          "bytes": 17802,
-          "sha256": "93f2b4ad2501412771d95d5419ce79172677bd7e2f277a90e8aa26af9086d60e"
+          "bytes": 17417,
+          "sha256": "c4af58b99a0f291e62d20d94caa3d55754f2cb09f6ea804c3ab54877626c88ff"
         },
         {
           "path": "web/neon-rush/rush-theme.css",
@@ -210,8 +211,8 @@
         },
         {
           "path": "web/used-car-racing/android-entry.html",
-          "bytes": 6817,
-          "sha256": "93ef94a593c9d886c9320e7bcc49f65c6810bfbd3c642f589cd5e8ad412b35d8"
+          "bytes": 6795,
+          "sha256": "129d28c4bbeada6d2fd0e32a956bf0464a7829f62fed0055dc835a9a882793bd"
         },
         {
           "path": "web/used-car-racing/audio.js",
@@ -225,13 +226,13 @@
         },
         {
           "path": "web/used-car-racing/controller.html",
-          "bytes": 7109,
-          "sha256": "936e66795ff74c221f5e158ae2395376fa5164aa4139860c7c5b8aed914f4d73"
+          "bytes": 7103,
+          "sha256": "fee8d3a8dcdfdb394f0a36be7a919fde952aa03a75b9082553c92652b5734b7f"
         },
         {
           "path": "web/used-car-racing/controller.js",
-          "bytes": 36319,
-          "sha256": "c66b4d2a7b68c719cf4d8263608e8d63d024bc519e3ff8e4194ef056e553fd4f"
+          "bytes": 36301,
+          "sha256": "8656cc63d47d7b87a4b8b3ecd269c23bd0531742d7bab13312509cbbf84e37c2"
         },
         {
           "path": "web/used-car-racing/game-model.js",
@@ -240,8 +241,8 @@
         },
         {
           "path": "web/used-car-racing/game.js",
-          "bytes": 34753,
-          "sha256": "805ca16387392617e70d7210293a523272ad1685da992e310b6e183ddf680426"
+          "bytes": 34699,
+          "sha256": "ede4e2d684c97c40820b37c3274b9cd32b79afa46e1b0d1e9ffa88f64b6f4889"
         },
         {
           "path": "web/used-car-racing/materials.js",
@@ -285,8 +286,8 @@
         },
         {
           "path": "web/used-car-racing/secure-controller.js",
-          "bytes": 12317,
-          "sha256": "dd793c365e7f3831e76f4c0fcd85d6bb4396dc22b2b98a575ad83e9313bbf621"
+          "bytes": 12299,
+          "sha256": "7f4cdffd1480d1d17eeef80b37dcbd62320efa20f5578252b7ffecb7370dec27"
         },
         {
           "path": "web/used-car-racing/steering.js",
@@ -420,8 +421,8 @@
         },
         {
           "path": "web/used-car-racing/tv.html",
-          "bytes": 6568,
-          "sha256": "f362fad05e178c203d74feabe614180aa64e21f89fce448ee831bcde0ce7e4e3"
+          "bytes": 6546,
+          "sha256": "577633d38b6f1e191589c7bc33e56535d3c38b0d32f31cda561e963bc41e6655"
         },
         {
           "path": "web/used-car-racing/vehicle-models.js",
@@ -445,8 +446,8 @@
         },
         {
           "path": "web/backroad-rally/android-entry.html",
-          "bytes": 27624,
-          "sha256": "af053fcc3b6158728052202371e7d60a32474b6c7a803e642f420b2e8dba83d7"
+          "bytes": 27168,
+          "sha256": "998cda824a7cdb3ea8677a2c001a36a7ba871744e2bbd04cc65ce33e710ff765"
         },
         {
           "path": "web/backroad-rally/assets/audio-DUgMIb7R.js",
@@ -1870,8 +1871,8 @@
         },
         {
           "path": "web/backroad-rally/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/backroad-rally/data/camera.json",
@@ -2120,8 +2121,8 @@
         },
         {
           "path": "web/backroad-rally/game-config.json",
-          "bytes": 18974,
-          "sha256": "a8f3d088f5596ab85d315d6ebfaaf58c15037029968255c707739bdcd73dc36f"
+          "bytes": 18970,
+          "sha256": "dc437b2eb3b70ed11a18d1e95bc9c76b0e4941ce50c89822d2d23e64fa575154"
         },
         {
           "path": "web/backroad-rally/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -2170,8 +2171,8 @@
         },
         {
           "path": "web/backroad-rally/tv.html",
-          "bytes": 27775,
-          "sha256": "2d1a3cbf1dcd5e3bcb7e8ee2cc10d461eb6607ba03579740f3778fd18f1d39f2"
+          "bytes": 27319,
+          "sha256": "6e9134e36a336aeee90b691493ba305e3bd517c4f8bd1b708c68ee8368d8c4ce"
         }
       ]
     },
@@ -2190,8 +2191,8 @@
         },
         {
           "path": "web/ponpoko-kart/android-entry.html",
-          "bytes": 335,
-          "sha256": "368ff84430ac8ede7ab7e2b687d47a3f1daa9de3259f71dd3a30506b66409830"
+          "bytes": 329,
+          "sha256": "fdb30b444d8b581d7d4ea079d29d09e7c91a80f95c8d69161d44ea7d4c998d20"
         },
         {
           "path": "web/ponpoko-kart/controller.css",
@@ -2205,13 +2206,13 @@
         },
         {
           "path": "web/ponpoko-kart/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/ponpoko-kart/game-config.json",
-          "bytes": 405,
-          "sha256": "e1da63317ef404ca862f169c72292db2a0ccf811d0ef92c21764b959b95fb0d1"
+          "bytes": 399,
+          "sha256": "07d61d3eddf0c489c83313f049dfd02b039b7e186e21810844e127b2c7fb4dc3"
         },
         {
           "path": "web/ponpoko-kart/game.css",
@@ -2220,8 +2221,8 @@
         },
         {
           "path": "web/ponpoko-kart/game.js",
-          "bytes": 2230841,
-          "sha256": "dbb3e10f429e929df67a85980ff39c424439e23487d63a30cb607372f8a4d7c7"
+          "bytes": 2230853,
+          "sha256": "a3c8199889aab746c769fccd58395b25cd82d1f6e8ace67874af482c8207cf9a"
         },
         {
           "path": "web/ponpoko-kart/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -2305,8 +2306,8 @@
         },
         {
           "path": "web/ponpoko-kart/tv.html",
-          "bytes": 486,
-          "sha256": "de78e79297636ffbad02cc9e0c5aeddbff6214fe0516b36947966852584fa1e8"
+          "bytes": 480,
+          "sha256": "e4f536d1b52865265d46acabd0d360ccaedfd7bd77b46a9231a3cf2598e09411"
         }
       ]
     },
@@ -2330,8 +2331,8 @@
         },
         {
           "path": "web/night-racer/android-entry.html",
-          "bytes": 1249832,
-          "sha256": "7da71eae13358ec98ed2bf14cc543fc0d326503c241d2221fcc2f1f980de8ce5"
+          "bytes": 1250106,
+          "sha256": "96b06874575e4168b82bf9ed357d6d4e18af2864367b5a84aadbd344a36f2117"
         },
         {
           "path": "web/night-racer/controller.css",
@@ -2345,8 +2346,8 @@
         },
         {
           "path": "web/night-racer/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/night-racer/fonts/OFL.txt",
@@ -2370,8 +2371,8 @@
         },
         {
           "path": "web/night-racer/game-config.json",
-          "bytes": 1238,
-          "sha256": "c3d12571936740f1643d18bec94933fbc70a0847cbadd0821c17f336edc57d90"
+          "bytes": 1226,
+          "sha256": "c2f06470fd2c989fc5cc73fc8758db8b3533f3515c0e76f54dfe70bf9e7240b1"
         },
         {
           "path": "web/night-racer/models/canyon.glb",
@@ -2525,8 +2526,8 @@
         },
         {
           "path": "web/night-racer/tv.html",
-          "bytes": 1249983,
-          "sha256": "09a183e3c9bace8a4f08ba56e4d234cf79ee64fb3eb88fea2a6688f5ff9ae5c8"
+          "bytes": 1250257,
+          "sha256": "166d01625f21070784a2ac209adfbbca8cb43472326efeabf5454d3895bb7d51"
         }
       ]
     },
@@ -2545,8 +2546,8 @@
         },
         {
           "path": "web/penguintrack/android-entry.html",
-          "bytes": 120052,
-          "sha256": "bc8865b5541c6bb5768e756d5f21b4f091afce2d1830f804810bd3c8af453875"
+          "bytes": 119605,
+          "sha256": "ab8461b2c5490f62327e94970ec46c00cd1554d989ba284cc02d9571de300876"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -2560,8 +2561,8 @@
         },
         {
           "path": "web/penguintrack/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/penguintrack/css/ai.css",
@@ -2616,7 +2617,7 @@
         {
           "path": "web/penguintrack/game-config.json",
           "bytes": 728,
-          "sha256": "0b0f8f3ed16a5b7f6a989388656d3772c0464d491a9572893c0c0044e8aac136"
+          "sha256": "ff54998625a614254a9b011eb625e6d1714e961b8cb2eebb9cb4ec9b7f0ef761"
         },
         {
           "path": "web/penguintrack/js/ai/env.js",
@@ -3305,8 +3306,8 @@
         },
         {
           "path": "web/penguintrack/tv.html",
-          "bytes": 120203,
-          "sha256": "18dd3abd7693bc4c7e77e1dc2ed4dfadb07a62c2a13da431c22fd8a826b7ba4c"
+          "bytes": 119756,
+          "sha256": "d0e205c8ac326b4c1404b9313332b1fa016cc32707fe7aeade06d027e88319a3"
         },
         {
           "path": "web/penguintrack/vendor/THREE_LICENSE",
@@ -3385,8 +3386,8 @@
         },
         {
           "path": "web/last-track/android-entry.html",
-          "bytes": 43911,
-          "sha256": "c53662e35327fe8f8f9c673f05f34c56cfe1d67a57876985a9f1a08a93cc93b8"
+          "bytes": 43482,
+          "sha256": "ecc9c17b5112f104fc8187d8bb1a8d3f4d1212486f872e733953c66804c05b14"
         },
         {
           "path": "web/last-track/assets/icons/apple-touch-icon.png",
@@ -3495,13 +3496,13 @@
         },
         {
           "path": "web/last-track/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/last-track/game-config.json",
-          "bytes": 588,
-          "sha256": "d1ac39df1774030b0d3ce8bc8180e61240de62d1012abe81c1a0c25cc19caf64"
+          "bytes": 592,
+          "sha256": "a1033491439efd3ee56cb56002e8ee0ba087cbc9bb266a778b35a21eaed4dcc9"
         },
         {
           "path": "web/last-track/hud.css",
@@ -4180,8 +4181,8 @@
         },
         {
           "path": "web/last-track/tv.html",
-          "bytes": 44062,
-          "sha256": "34575a4f0e081f00faab38e82463b693efd3ad65c2423e2d147e4b456f726ede"
+          "bytes": 43633,
+          "sha256": "db01095ae28502286bc900852f55da131d0694d2fa4e19c158cdabefe3d007f4"
         },
         {
           "path": "web/last-track/vendor/three.module.js",
@@ -4210,8 +4211,8 @@
         },
         {
           "path": "web/dirt-crown/android-entry.html",
-          "bytes": 61123,
-          "sha256": "ca7120d6fd43448bb2ce52cc1e5f8f33f1fe05f758d46f9a6a33e2fcb9c4ecbb"
+          "bytes": 60704,
+          "sha256": "e31ee75aec0ff79cbc15e29c1685a8edc52d9a6315c97a97ded3322153a27a56"
         },
         {
           "path": "web/dirt-crown/asset-provenance.json",
@@ -4230,13 +4231,13 @@
         },
         {
           "path": "web/dirt-crown/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/dirt-crown/game-config.json",
-          "bytes": 531,
-          "sha256": "a60f4901e2716971edf8664dca59bd5d7ebede56c027dd3acab505ed5672a3fa"
+          "bytes": 535,
+          "sha256": "211547c5969fd223e02a5ef0bbc46e1612e92c814760bbcf2ae434a4cc026e66"
         },
         {
           "path": "web/dirt-crown/icons/favicon-32.png",
@@ -4480,8 +4481,8 @@
         },
         {
           "path": "web/dirt-crown/tv.html",
-          "bytes": 61274,
-          "sha256": "4d44dd7619b9f51e86cfb310f69f8ae9b6f2e8175bbbc341a0bc9d6d13187e8f"
+          "bytes": 60855,
+          "sha256": "63108c31a59a339a62a8a25f8115b95555b15cfae3dec679bf1562c271894006"
         },
         {
           "path": "web/dirt-crown/vendor/fonts/081450ba228c97ae5a.ttf",
@@ -4615,8 +4616,8 @@
         },
         {
           "path": "web/turbo-kart-rush/android-entry.html",
-          "bytes": 16160,
-          "sha256": "3b5c3d6cfc1f1956e554e5973a232b0b95c9fdc5ad55a5e626902d72a7bd09c0"
+          "bytes": 15726,
+          "sha256": "8f2b835421e22cde740d4d9a4c48a213d876027458fffbc81535863013d0f915"
         },
         {
           "path": "web/turbo-kart-rush/controller.css",
@@ -4630,13 +4631,13 @@
         },
         {
           "path": "web/turbo-kart-rush/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/turbo-kart-rush/game-config.json",
-          "bytes": 369,
-          "sha256": "42a3b510ccd96952b0aaae95c5d8f53813375aee000a5bec5107dc260d27e75b"
+          "bytes": 375,
+          "sha256": "f378c70b2eeac3c6e9fd835008d22a9e8d57cdce42463378f4f110bef86cbca3"
         },
         {
           "path": "web/turbo-kart-rush/game.css",
@@ -4700,8 +4701,8 @@
         },
         {
           "path": "web/turbo-kart-rush/tv.html",
-          "bytes": 16311,
-          "sha256": "87c23ec15f6d85b5a738e1abfcc3591497712ae346ababcff2934a0a5b650fc0"
+          "bytes": 15877,
+          "sha256": "95df8979165f34391a9b62382abe26dfd6fd1126816d457522f2794af81cadeb"
         }
       ]
     },
@@ -4730,8 +4731,8 @@
         },
         {
           "path": "web/kart-rush/android-entry.html",
-          "bytes": 31798,
-          "sha256": "d071d377545f8314e1911032fb587dab1024dc0f4674c0fc99665b0a197c45cc"
+          "bytes": 33132,
+          "sha256": "c1ccd078f2dc72668b4068672541919788991455e2591678a09af63461cc9ac5"
         },
         {
           "path": "web/kart-rush/asset-provenance.json",
@@ -4750,8 +4751,8 @@
         },
         {
           "path": "web/kart-rush/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/kart-rush/drivers.js",
@@ -4760,8 +4761,8 @@
         },
         {
           "path": "web/kart-rush/game-config.json",
-          "bytes": 735,
-          "sha256": "1551bb52f66114b206251858ca55ea356facf5d942b050bac83bf9bd9c0c93f3"
+          "bytes": 741,
+          "sha256": "02acc46bbf84bbde17467c0837c39bf61291629c1723d96bf07d92220e4238d8"
         },
         {
           "path": "web/kart-rush/icons/apple-touch-icon.png",
@@ -4780,8 +4781,8 @@
         },
         {
           "path": "web/kart-rush/main.js",
-          "bytes": 566487,
-          "sha256": "1ceada08adbf127fafa2218cc5e3f6b96397999bbd313a6d0b1b78cb0aa57544"
+          "bytes": 566456,
+          "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
         },
         {
           "path": "web/kart-rush/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -4880,8 +4881,8 @@
         },
         {
           "path": "web/kart-rush/tv.html",
-          "bytes": 31949,
-          "sha256": "572ab205b293eed999862f3a563e0e915ec4f89670d36c579c2b52c3888f6c3e"
+          "bytes": 33283,
+          "sha256": "0e49fd595e3bba4732c5614233e94b98659275a9bfe90ae11db0bed4894cbb8f"
         },
         {
           "path": "web/kart-rush/tv.js",
@@ -4930,8 +4931,8 @@
         },
         {
           "path": "web/kart-royale/android-entry.html",
-          "bytes": 20297,
-          "sha256": "4aa0c9d6253289be375ae8fa1424b132e1846e2ebd7ddfa35de46da5b02f8364"
+          "bytes": 19866,
+          "sha256": "f95315ff601722837b974fc393068c5832f48fe904572cb9ffcb0c6d32fc118c"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -4945,13 +4946,13 @@
         },
         {
           "path": "web/kart-royale/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/kart-royale/game-config.json",
-          "bytes": 495,
-          "sha256": "65bfb218c935f7d4f749d83910c453bcac5e0f2821cdedcc5463303f31041074"
+          "bytes": 499,
+          "sha256": "82d08063cad9e48d4ca574f91e926f2e0d36842a264d1d30ef66fa3925fc9e69"
         },
         {
           "path": "web/kart-royale/kart-royale.css",
@@ -5020,8 +5021,8 @@
         },
         {
           "path": "web/kart-royale/tv.html",
-          "bytes": 20448,
-          "sha256": "b1973d47d1224d69d6acaeb89be30fd7c47c0d8986748aca226d371f40c23eac"
+          "bytes": 20017,
+          "sha256": "da7c02eca09adac56bc34454704c4f6bd93b7eb3995438fbbc6eeda8faa6246c"
         }
       ]
     },
@@ -5040,8 +5041,8 @@
         },
         {
           "path": "web/qq-speed/android-entry.html",
-          "bytes": 740066,
-          "sha256": "2d14c9db4dffc729bff431bdf47d8340b2991fd42af69c7d97d8eb6ae8c215e3"
+          "bytes": 740033,
+          "sha256": "c539f35a80b7030a8f6aaecdc1c3107732e2c7ce25064275d235cb691f1999c8"
         },
         {
           "path": "web/qq-speed/controller.css",
@@ -5055,8 +5056,8 @@
         },
         {
           "path": "web/qq-speed/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/qq-speed/game-config.json",
@@ -5105,8 +5106,8 @@
         },
         {
           "path": "web/qq-speed/tv.html",
-          "bytes": 740217,
-          "sha256": "0b4892107481c141b43ac8accd484571d6f167f9e33f187c8fb1772acaab6835"
+          "bytes": 740184,
+          "sha256": "ab715d468b55f016e947de98faa8156b7e2dcf5481d7f480fad7160dfd1262d7"
         }
       ]
     },
@@ -5125,8 +5126,8 @@
         },
         {
           "path": "web/turbo-kart-rally/android-entry.html",
-          "bytes": 10858,
-          "sha256": "1127e97f4e2570a01255c57b2da9a64ac888bc409b18c5b0207d96f9c1b60f60"
+          "bytes": 10426,
+          "sha256": "5c67e79aab34e345769f07fe829e044716a402e5b4f6c990d551bab4f601f4ff"
         },
         {
           "path": "web/turbo-kart-rally/controller.css",
@@ -5140,13 +5141,13 @@
         },
         {
           "path": "web/turbo-kart-rally/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/turbo-kart-rally/game-config.json",
-          "bytes": 438,
-          "sha256": "88452d148f6e0ed2e33ed5b067bc7bb3c8ebfc1c433e241061eaa20b026ef453"
+          "bytes": 448,
+          "sha256": "3e8337fd8bc447b2427cce11469d9657f26b1c58f81e0b31c77ed0840120db24"
         },
         {
           "path": "web/turbo-kart-rally/game.css",
@@ -5210,8 +5211,8 @@
         },
         {
           "path": "web/turbo-kart-rally/tv.html",
-          "bytes": 11009,
-          "sha256": "4e21ac141b6922e5ed5fbb1c2b22c94620fd7170ee198f784a59b59b9663ff81"
+          "bytes": 10577,
+          "sha256": "29564fd6fb5cdbce8c3cad3777559d75d0fafabb0bba9eae1117c6a25c55e3b2"
         }
       ]
     },
@@ -5255,8 +5256,8 @@
         },
         {
           "path": "web/dolmus/android-entry.html",
-          "bytes": 114865,
-          "sha256": "30f262da1bfe07b2cdf601f5133cd11728fc81cc6b366559db27b474771f8b6a"
+          "bytes": 114741,
+          "sha256": "bfd910d224b890e0e260b784dae3b3307e36925911bb49d87dd2d719a3e63d6d"
         },
         {
           "path": "web/dolmus/assets/3d/dolmus-sofor.webp",
@@ -5425,18 +5426,18 @@
         },
         {
           "path": "web/dolmus/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/dolmus/game-config.json",
-          "bytes": 647,
-          "sha256": "0bf5d7a49a5a276012fd49af5e27b1a896fcaa1bf8b8e3bda14837b4119a19f6"
+          "bytes": 661,
+          "sha256": "bbb585a63930e7e464867213300527bf48d0c1ff94c80aed6464a36dc419164a"
         },
         {
           "path": "web/dolmus/game.js",
-          "bytes": 849278,
-          "sha256": "b9d46a63d93f9d68dac4f622c070397b939bc689e89bffa043793a0c234c72b5"
+          "bytes": 849235,
+          "sha256": "65d66b087420651be927be60c7c7dde1c9131954005fad361661a50be581b607"
         },
         {
           "path": "web/dolmus/playlink-licenses/apk-assets_LICENSE.txt",
@@ -5500,8 +5501,8 @@
         },
         {
           "path": "web/dolmus/tv.html",
-          "bytes": 115016,
-          "sha256": "6c9b30d584b6bc6f26ba059485a0c85d45cc2fbe86c448f3e878dcdf643083ad"
+          "bytes": 114892,
+          "sha256": "f2cb4eb89faced6e85ac14ced0a1ee6292476106f18faabcbc08efb011a764c8"
         }
       ]
     },
@@ -5513,7 +5514,7 @@
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/PlayLink/games/horizon-drive/tv.html",
-      "versionCode": 5,
+      "versionCode": 6,
       "kind": "project",
       "files": [
         {
@@ -5523,8 +5524,8 @@
         },
         {
           "path": "web/horizon-drive/android-entry.html",
-          "bytes": 664,
-          "sha256": "1284d41fbaaebf7a43e2539776e978c289f28f3774edcc7e3ded40140751a790"
+          "bytes": 704,
+          "sha256": "e32c8ed572d61501369dedb886e7375447f32aa6864aee61f148ef08e1c8579f"
         },
         {
           "path": "web/horizon-drive/controller-clients.js",
@@ -5543,8 +5544,8 @@
         },
         {
           "path": "web/horizon-drive/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/horizon-drive/engine-worklet.js",
@@ -5553,8 +5554,8 @@
         },
         {
           "path": "web/horizon-drive/game-config.json",
-          "bytes": 614,
-          "sha256": "00e999309cf433fba6d3db56ded781334b8015314e5686cc4fb3fdda86bffd2d"
+          "bytes": 645,
+          "sha256": "0b660365b5cb549be4013d2f9c30b58136245517830a6894e62008556dc843d9"
         },
         {
           "path": "web/horizon-drive/horizon-drive.css",
@@ -5563,8 +5564,8 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1503800,
-          "sha256": "b813bbef0b2cb6bdbefe36a148406e3db5857375fb9cabfadd451dbcdc4a2d83"
+          "bytes": 1503879,
+          "sha256": "d4d3135893b83ef462e16a03e1d1a7ec1fcf7ab40be47d4b8567452225c7376f"
         },
         {
           "path": "web/horizon-drive/input.js",
@@ -5588,13 +5589,18 @@
         },
         {
           "path": "web/horizon-drive/tv-controls.js",
-          "bytes": 12689,
-          "sha256": "8bfa2298dde3fe7716d6c6fdfc449eb1ef381bae056ce4af7476e08c92e02b78"
+          "bytes": 12637,
+          "sha256": "ac6d7f3e12b3f000c85242969dca531da66510e46da9cfc5cbe67dddb5a4c3ff"
         },
         {
           "path": "web/horizon-drive/tv.html",
-          "bytes": 801,
-          "sha256": "31c8ecd91d26502cc2281c338e427b649a5dc5cffc240b30f6f848afa9813dcd"
+          "bytes": 841,
+          "sha256": "45814284e3d73376c4bd9203f7d3924b71b8f86acb51f1fee3fac46949a585e4"
+        },
+        {
+          "path": "web/horizon-drive/zh-cn.js",
+          "bytes": 11883,
+          "sha256": "5c07b90836261e5815c65752421f5b6282f52c21bf9d88b26eb4a9bce2cc852c"
         }
       ]
     },
@@ -5606,7 +5612,7 @@
       "category": "racing",
       "upstream": "https://github.com/vuyp/horizon-drive",
       "playUrl": "https://ecojust.github.io/PlayLink/games/lujiazui-drive/tv.html",
-      "versionCode": 3,
+      "versionCode": 4,
       "kind": "project",
       "files": [
         {
@@ -5616,8 +5622,8 @@
         },
         {
           "path": "web/lujiazui-drive/android-entry.html",
-          "bytes": 743,
-          "sha256": "fda8c114dd90fa3cf469c81b43d23a54ac746cc8aa5516022735b1fbf5508081"
+          "bytes": 760,
+          "sha256": "8ee16056a2b73a512cadbcfcbffb1a04986e5369c4f231c8bab8e529e031e46b"
         },
         {
           "path": "web/lujiazui-drive/city-aurora.js",
@@ -5691,8 +5697,8 @@
         },
         {
           "path": "web/lujiazui-drive/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/lujiazui-drive/engine-worklet.js",
@@ -5702,7 +5708,7 @@
         {
           "path": "web/lujiazui-drive/game-config.json",
           "bytes": 620,
-          "sha256": "3a1db63dccee22824757f9ad75e2ec4dc2c7534f02619738a9b99214b6bc86a7"
+          "sha256": "239ef78bce2e5af37e3639c658b99f084b78f3d2fd3c730eaff5f5636d914fd1"
         },
         {
           "path": "web/lujiazui-drive/horizon-drive.css",
@@ -5711,8 +5717,8 @@
         },
         {
           "path": "web/lujiazui-drive/horizon-drive.js",
-          "bytes": 1503800,
-          "sha256": "b813bbef0b2cb6bdbefe36a148406e3db5857375fb9cabfadd451dbcdc4a2d83"
+          "bytes": 1503879,
+          "sha256": "d4d3135893b83ef462e16a03e1d1a7ec1fcf7ab40be47d4b8567452225c7376f"
         },
         {
           "path": "web/lujiazui-drive/input.js",
@@ -5736,8 +5742,8 @@
         },
         {
           "path": "web/lujiazui-drive/start.js",
-          "bytes": 1838,
-          "sha256": "8a2503f10a3337de239c103f6c8b181dd45f9d0ccbb996b7a100f25ada65ec7b"
+          "bytes": 1786,
+          "sha256": "b941819ee1c981ed90bda1b8e27ff7c9322cf2a8e7e5273c83580eeb791867e0"
         },
         {
           "path": "web/lujiazui-drive/thumb.png",
@@ -5751,13 +5757,18 @@
         },
         {
           "path": "web/lujiazui-drive/tv-controls.js",
-          "bytes": 12689,
-          "sha256": "8bfa2298dde3fe7716d6c6fdfc449eb1ef381bae056ce4af7476e08c92e02b78"
+          "bytes": 12637,
+          "sha256": "ac6d7f3e12b3f000c85242969dca531da66510e46da9cfc5cbe67dddb5a4c3ff"
         },
         {
           "path": "web/lujiazui-drive/tv.html",
-          "bytes": 880,
-          "sha256": "c5bb2ad3bc0247649b64a0397d15f5228b3b2922ea19a3d9cec63d923d1a0335"
+          "bytes": 897,
+          "sha256": "863f8e6be2f869bd56af4ab80356b5b73c5d07aa98a34d34f24ad6d4815a6332"
+        },
+        {
+          "path": "web/lujiazui-drive/zh-cn.js",
+          "bytes": 11883,
+          "sha256": "5c07b90836261e5815c65752421f5b6282f52c21bf9d88b26eb4a9bce2cc852c"
         }
       ]
     },
@@ -5769,7 +5780,7 @@
       "category": "racing",
       "upstream": "https://maad-maxxing.vercel.app/",
       "playUrl": "https://ecojust.github.io/PlayLink/games/maad-maxxing/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -5784,8 +5795,8 @@
         },
         {
           "path": "web/maad-maxxing/android-entry.html",
-          "bytes": 3384,
-          "sha256": "7b389eb9d5c447f309ebd3dc0811517a85df39f81b2fa6b11e157c83e0daad6a"
+          "bytes": 3422,
+          "sha256": "df1bc17e6cdb97eef3d7acdee597a5acbb02625feba816c4eccd04cb34b1e2a5"
         },
         {
           "path": "web/maad-maxxing/apple-touch-icon.png",
@@ -5869,8 +5880,8 @@
         },
         {
           "path": "web/maad-maxxing/assets/ui-D941p2do.js",
-          "bytes": 51909,
-          "sha256": "8d11f84adbbcc3483fdbdf7b01722d5a9fc0a55d7f0e2b516b6df82b72be5353"
+          "bytes": 52673,
+          "sha256": "5575bd06122855f8c7417f1f580f57967ddc834facea4e793569b8852949683d"
         },
         {
           "path": "web/maad-maxxing/assets/vehicles-CCMpVIum.js",
@@ -6544,8 +6555,8 @@
         },
         {
           "path": "web/maad-maxxing/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/maad-maxxing/favicon-32.png",
@@ -6559,8 +6570,8 @@
         },
         {
           "path": "web/maad-maxxing/game-config.json",
-          "bytes": 472,
-          "sha256": "fbe03bcab63a1f9850e9f39a762683080f2d9b7fc5834eebc35280310a065521"
+          "bytes": 500,
+          "sha256": "622435c29516cd2334f1125e7fd5c9b88834b6c56c91546f652065a2d57e5e8d"
         },
         {
           "path": "web/maad-maxxing/playlink-input.js",
@@ -6579,8 +6590,13 @@
         },
         {
           "path": "web/maad-maxxing/tv.html",
-          "bytes": 3528,
-          "sha256": "568bfbd3777d012eb6f304355e6e6c435e1b763d0837cfad5ca14b3d0f9f1187"
+          "bytes": 3566,
+          "sha256": "5706b409bb5ae55318557ef161544372533baa4f056c934742296b878967cba3"
+        },
+        {
+          "path": "web/maad-maxxing/zh-cn.js",
+          "bytes": 7893,
+          "sha256": "7e2b7790ec52153d3dc5d16c7a4b7ab9c780a9307f562e3fccf05acc7b1435ea"
         }
       ]
     },
@@ -6592,7 +6608,7 @@
       "category": "racing",
       "upstream": "https://starrynightrider.com/",
       "playUrl": "https://ecojust.github.io/PlayLink/games/starry-nightrider/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -6607,8 +6623,8 @@
         },
         {
           "path": "web/starry-nightrider/android-entry.html",
-          "bytes": 8549,
-          "sha256": "d962ebee188d4e9908039924925fe6022a9ba903267683dc57354880d7477756"
+          "bytes": 8582,
+          "sha256": "d01e3e0b52150c50ad3dae168fac5f3029ea40d1c1af835c1a976e56f908915a"
         },
         {
           "path": "web/starry-nightrider/assets/cafe-D3RBdeD2.js",
@@ -6677,8 +6693,8 @@
         },
         {
           "path": "web/starry-nightrider/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/starry-nightrider/controls.css",
@@ -6707,8 +6723,8 @@
         },
         {
           "path": "web/starry-nightrider/game-config.json",
-          "bytes": 681,
-          "sha256": "4f8ac079c97b8e3fbad4e961c118e3fe61d52b67bc74bac5487093ae5d09da64"
+          "bytes": 709,
+          "sha256": "a22dbc55ab262afa119d9b8726fb5932b42209f78bc6084633839791b1b53887"
         },
         {
           "path": "web/starry-nightrider/hails/bill.0.mp3",
@@ -7292,8 +7308,8 @@
         },
         {
           "path": "web/starry-nightrider/tv.html",
-          "bytes": 8689,
-          "sha256": "8f69cf3c5fc48f122637f22ebc779ebbe9f7fdd8f41af302cf44a96f6d736902"
+          "bytes": 8722,
+          "sha256": "bde0960b9f17c24517e9b9128efb6f095c84bf69932ee89fbc17d3ec7755daab"
         },
         {
           "path": "web/starry-nightrider/worlds/cafe-f.png",
@@ -7444,6 +7460,11 @@
           "path": "web/starry-nightrider/worlds/wheat.webp",
           "bytes": 819078,
           "sha256": "a1b8f43cee96a118f1aafea625c56f2329285980888d5b4018355c3c67034181"
+        },
+        {
+          "path": "web/starry-nightrider/zh-cn.js",
+          "bytes": 28575,
+          "sha256": "74e639ff5bdf7c0626581fb0586f117524a56294f4bbdd5592d0f80060f1316f"
         }
       ]
     },
@@ -7455,7 +7476,7 @@
       "category": "racing",
       "upstream": "https://github.com/satyam-fp/race",
       "playUrl": "https://ecojust.github.io/PlayLink/games/tachyon-sprint/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -7465,8 +7486,8 @@
         },
         {
           "path": "web/tachyon-sprint/android-entry.html",
-          "bytes": 522,
-          "sha256": "464b328a10e9be7e779feb1bf9d79f24dd450130dfaa3bd1cd5292d4bfe795bc"
+          "bytes": 534,
+          "sha256": "cdd348950f60730bb73f2ec363bdfc2b8829f2b87933c1ff955bdd25e8d2aab1"
         },
         {
           "path": "web/tachyon-sprint/controller.css",
@@ -7480,23 +7501,23 @@
         },
         {
           "path": "web/tachyon-sprint/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/tachyon-sprint/controls.js",
-          "bytes": 5492,
-          "sha256": "f99846067951e32cc7cb57c3d2bf697e2f45c0e1d9ff44f03c96e302ae97eca8"
+          "bytes": 5503,
+          "sha256": "7e428653b7395415f045e93417ffce4acf0abf974960a589860c0ca965a6123c"
         },
         {
           "path": "web/tachyon-sprint/game-config.json",
-          "bytes": 443,
-          "sha256": "e45ed507da8cb2a94cde9cd9bce14f132d9b865f2bc15edf346cb430e7a04d92"
+          "bytes": 474,
+          "sha256": "6dff889adc335d5a05225ce306cfccd4f7fd11f4590bb92d020e7730bbc9bf19"
         },
         {
           "path": "web/tachyon-sprint/load.js",
-          "bytes": 2399,
-          "sha256": "b1270779f47d4ded0d375d5268abcfec9aa80f03c848e8d5fc651afd69849134"
+          "bytes": 2541,
+          "sha256": "9976aa10523428331b671c010ff2236a9bf4d4a13278052034afa1cc3eb6df2d"
         },
         {
           "path": "web/tachyon-sprint/original/assets/bc/ground/Grass004_Color.49997d7e04.ktx2",
@@ -9035,8 +9056,13 @@
         },
         {
           "path": "web/tachyon-sprint/tv.html",
-          "bytes": 522,
-          "sha256": "464b328a10e9be7e779feb1bf9d79f24dd450130dfaa3bd1cd5292d4bfe795bc"
+          "bytes": 534,
+          "sha256": "cdd348950f60730bb73f2ec363bdfc2b8829f2b87933c1ff955bdd25e8d2aab1"
+        },
+        {
+          "path": "web/tachyon-sprint/zh-cn.js",
+          "bytes": 35996,
+          "sha256": "615ac851eb6540eea5068439093c41f9a75f22eea66a329a0f570de0f7496abf"
         }
       ]
     },
@@ -9105,8 +9131,8 @@
         },
         {
           "path": "web/alien-shooter/bootstrap.js",
-          "bytes": 2472,
-          "sha256": "a2e04fafa7a9a4b3fd4f8c2f19ab0920518f827fc44db61b2717d3c44475ea63"
+          "bytes": 2266,
+          "sha256": "30160f1d7a28450d7e172691c4d80873054a4143c4a0bd264c759f7826283213"
         },
         {
           "path": "web/alien-shooter/controller.css",
@@ -9120,8 +9146,8 @@
         },
         {
           "path": "web/alien-shooter/controller.js",
-          "bytes": 26795,
-          "sha256": "57e1b9cb30826e2c28aaee5ef004877c218b024a637ef4f710ea7296151d32ce"
+          "bytes": 26744,
+          "sha256": "5c160c02280c99c4c8837ae5b437a39143245da14bf531dd8bec5dc3672caa5b"
         },
         {
           "path": "web/alien-shooter/game-model.js",
@@ -9170,8 +9196,8 @@
         },
         {
           "path": "web/alien-shooter/runtime.js",
-          "bytes": 41603,
-          "sha256": "10020fc655d675506a809c2dd278f7b0ed015743ce4af13e6ea619d552ced3a0"
+          "bytes": 41487,
+          "sha256": "4f4da85da38aa1d8bf9cf28e82ddf6a7efafe571c9e4a44bb12ccec499495384"
         },
         {
           "path": "web/alien-shooter/three.min.js",
@@ -9220,8 +9246,8 @@
         },
         {
           "path": "web/cf-transport-ship/android-entry.html",
-          "bytes": 884515,
-          "sha256": "bd431a27cd247b28e44bb23fbe96f30c205b9cfb7ad8e8626f6b4a98a616126a"
+          "bytes": 884972,
+          "sha256": "babc632992fbec649224256697a75ddc9c9072004cc1dc96cab261475d46abef"
         },
         {
           "path": "web/cf-transport-ship/controller.css",
@@ -9235,8 +9261,8 @@
         },
         {
           "path": "web/cf-transport-ship/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/cf-transport-ship/game-config.json",
@@ -9285,8 +9311,8 @@
         },
         {
           "path": "web/cf-transport-ship/tv.html",
-          "bytes": 884666,
-          "sha256": "3f6351ccf70abad9e3f377fcf3b4a29ecd0776e324e083c9d8347875478289e5"
+          "bytes": 885123,
+          "sha256": "af301be62c9355361a6f13fc669806a1dcbadfb2e73e4e2f3fe4603470dba55a"
         }
       ]
     },
@@ -9305,8 +9331,8 @@
         },
         {
           "path": "web/clawd-pop/android-entry.html",
-          "bytes": 223401,
-          "sha256": "febc8c1c35e9d7cf294e053af625bba47d2a6794bbda9d0c67732378128986ae"
+          "bytes": 223192,
+          "sha256": "2c445c04e6331fa8313e425b747d7438c053bdb2fe2b4f97e4a0f1e334f1f41d"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9320,13 +9346,13 @@
         },
         {
           "path": "web/clawd-pop/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/clawd-pop/game-config.json",
-          "bytes": 412,
-          "sha256": "17cb6257c7f4d70496eb944fd82e8d7d380be88783374cce6444eb57f60c5823"
+          "bytes": 442,
+          "sha256": "cbc8ec567fd72f1e89d214f1a5817bcade8d5cacacc38ab8fbb3e3f068f6d9fa"
         },
         {
           "path": "web/clawd-pop/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -9380,8 +9406,8 @@
         },
         {
           "path": "web/clawd-pop/tv.html",
-          "bytes": 223552,
-          "sha256": "e598024727119153731a1d89be7c84dbd859198dbbd3c688f6cda44ec12aa789"
+          "bytes": 223343,
+          "sha256": "e4ae320bbe12908bf82e1288925b431ca29797fa56fb8dfbcae5149102cf9c44"
         },
         {
           "path": "web/clawd-pop/webgl.js",
@@ -9410,8 +9436,8 @@
         },
         {
           "path": "web/operation-ironhold/android-entry.html",
-          "bytes": 307919,
-          "sha256": "08a68512ad910afa487356a8c01971d15c72883a72b4686b72d9c6ae21ae99f3"
+          "bytes": 307571,
+          "sha256": "0e58cb28ded0eb50cc05c4edc169d675deffa84fa1cdbd1eed271d1572b3b382"
         },
         {
           "path": "web/operation-ironhold/controller.css",
@@ -9425,13 +9451,13 @@
         },
         {
           "path": "web/operation-ironhold/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/operation-ironhold/game-config.json",
-          "bytes": 407,
-          "sha256": "94aa9b036c57278495922ae2791016d562aaeeb3402cdae6ff09c9d7638a7534"
+          "bytes": 431,
+          "sha256": "ae77176d40232b89a93ac7c565436d3eaf4529b86d44c6327340d0d908afaae7"
         },
         {
           "path": "web/operation-ironhold/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -9490,8 +9516,8 @@
         },
         {
           "path": "web/operation-ironhold/tv.html",
-          "bytes": 308070,
-          "sha256": "f36ebf17fbc817d054ba9ba3f73dcd922ad773e9bc45a4114e60720f37f81281"
+          "bytes": 307722,
+          "sha256": "ddcf7bdeb5ae6c38f55c8776d76266efa213dca9596c10614889e9a9fa76b335"
         }
       ]
     },
@@ -9515,8 +9541,8 @@
         },
         {
           "path": "web/kindle/android-entry.html",
-          "bytes": 284946,
-          "sha256": "52858e901203a6d3f12b73c8ba8e29bcfc9ea31d355882b324ecbc7a7c4fefeb"
+          "bytes": 284521,
+          "sha256": "f118e3065a4157aedab388c4083e1875aa9b97d0bf5add2cea358c0b1a5a946a"
         },
         {
           "path": "web/kindle/controller.css",
@@ -9530,8 +9556,8 @@
         },
         {
           "path": "web/kindle/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/kindle/controls.js",
@@ -9540,8 +9566,8 @@
         },
         {
           "path": "web/kindle/game-config.json",
-          "bytes": 328,
-          "sha256": "92200ba0d1256637626ee72bc67d8a0e3dc4f2cd05b4c42e94a3bdd36806b21f"
+          "bytes": 337,
+          "sha256": "2a48dabd2c9274795bb0a57118caabe1a9b0cff32040fe874b8cc7661d46ef73"
         },
         {
           "path": "web/kindle/playlink-licenses/apk-assets_LICENSE.txt",
@@ -9595,8 +9621,8 @@
         },
         {
           "path": "web/kindle/tv.html",
-          "bytes": 285097,
-          "sha256": "d5821fa74f61ba641047c48a57e17b121670f7c515bc68a3a519f16148751acc"
+          "bytes": 284672,
+          "sha256": "31d5682075f9882ee34c33ad346a9959ee7e196d834f84b2348d37684d21d511"
         }
       ]
     },
@@ -9615,8 +9641,8 @@
         },
         {
           "path": "web/nerd-of-duty/android-entry.html",
-          "bytes": 23035,
-          "sha256": "83d56c14f5b42726b3af19f71fb28310a70802475130ac276a6371e32b6d42d7"
+          "bytes": 22592,
+          "sha256": "98721b81b60f45f8e612c1ce0b7056a53db4dc41c56178cbe95c261bf954b83b"
         },
         {
           "path": "web/nerd-of-duty/controller.css",
@@ -9630,13 +9656,13 @@
         },
         {
           "path": "web/nerd-of-duty/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/nerd-of-duty/game-config.json",
-          "bytes": 379,
-          "sha256": "0ec48fd6d1ab195f907d65817234945f42f1b8d62c180ee6a9d67e0f91020f8a"
+          "bytes": 382,
+          "sha256": "9ff5d6f8740dd1c30e21ecd6f425f3dab7adbadea30f62cd770c54cecb4d5be5"
         },
         {
           "path": "web/nerd-of-duty/nerd-of-duty.js",
@@ -9695,8 +9721,8 @@
         },
         {
           "path": "web/nerd-of-duty/tv.html",
-          "bytes": 23231,
-          "sha256": "c3b1a42aa016b272e0fa7b6a7a4e08dd4c1b06754686ae94ae7babe6995483a4"
+          "bytes": 22788,
+          "sha256": "327c673475655aa03918ed5f384a24fed92bfb2125e0351aa99ec87ec22aead2"
         },
         {
           "path": "web/nerd-of-duty/web-layout.css",
@@ -9720,8 +9746,8 @@
         },
         {
           "path": "web/gogh-strike/android-entry.html",
-          "bytes": 33967,
-          "sha256": "13cc9b89adbc2b8aa86c82c3af9c0ebb424e88c2af039ea943bb4a51bfdbfd12"
+          "bytes": 33519,
+          "sha256": "c014940bdbe68747b50cdb6a91f716ffc68ff203cdc13ef89120a5434d5b4cad"
         },
         {
           "path": "web/gogh-strike/assets/characters/cassatt-head.glb",
@@ -9975,13 +10001,13 @@
         },
         {
           "path": "web/gogh-strike/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/gogh-strike/game-config.json",
-          "bytes": 489,
-          "sha256": "eede523bffc3da3a93c8d600eab98067606538f10ecd973d5aac5fd5fed80909"
+          "bytes": 490,
+          "sha256": "54dc5b7fa500cec3c4ac1f9e37e6620eddeaeff59f7e9535fd35cb7698d68b51"
         },
         {
           "path": "web/gogh-strike/game.js",
@@ -10050,8 +10076,8 @@
         },
         {
           "path": "web/gogh-strike/tv.html",
-          "bytes": 34118,
-          "sha256": "a441b3978777c43b23a3386551f0e34b418a29e7cbb978fc3ddfa67339f2e003"
+          "bytes": 33670,
+          "sha256": "915b12d9479c6f98eff8d4a54cd8448c0ffc6d6c77c111c766065733d122f41f"
         }
       ]
     },
@@ -10071,7 +10097,7 @@
         {
           "path": "web/claude-of-tanks/android-entry.html",
           "bytes": 1165,
-          "sha256": "09211fea7ff0d6309a3a79a8bf6ff25635e555099d324bf241f72dcaa499b7d5"
+          "sha256": "af12ca1a8d23d813eb2de2d353d220fd37b2380abc5a98aac3266c6ea4f169aa"
         },
         {
           "path": "web/claude-of-tanks/audio/sfx/era_pop.ogg",
@@ -10645,8 +10671,8 @@
         },
         {
           "path": "web/claude-of-tanks/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/claude-of-tanks/field.webp",
@@ -10686,7 +10712,7 @@
         {
           "path": "web/claude-of-tanks/game-config.json",
           "bytes": 463,
-          "sha256": "5da05a7104c492a7e0e94b7ee950004ce103e7ad6e8a94b8978c15c0a972ce12"
+          "sha256": "7134e466b99fed19edb4f1e26cd5c5e967a18b70bb819934d67ba190cac10c74"
         },
         {
           "path": "web/claude-of-tanks/garage.css",
@@ -12576,17 +12602,17 @@
         {
           "path": "web/claude-of-tanks/tv.html",
           "bytes": 1353,
-          "sha256": "0eebbb324ef12763bfbfe2949c9c9c56b6a8c244e3a8623b9a4bf5948affe171"
+          "sha256": "c3344f9004f3f9264e25e619f7b6434b4e4be24fe3d870549270c223b0f9b9ab"
         },
         {
           "path": "web/claude-of-tanks/web-layout.js",
           "bytes": 3239,
-          "sha256": "510ebc77e8aeff59446e9e3e871ff8636a65f5551f2bc6143a4a54dc710d2ffe"
+          "sha256": "23ee4a5ca30f7ecdd461c70f5bb5acbfb9cf4cae2ac82e83852ebce9362aab83"
         },
         {
           "path": "web/claude-of-tanks/zh.js",
           "bytes": 11200,
-          "sha256": "9616df8b77939c6cf2ac4a5e2b0f5d086e8eb63cf39f5bb9380b9929227e8298"
+          "sha256": "a7b9ab9232cae42ab40cd332f4771af8306f462db600bf73921d7585dfc3825f"
         }
       ]
     },
@@ -12597,43 +12623,43 @@
       "author": "PlayLink",
       "category": "action",
       "playUrl": "https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
           "path": "web/harbor-kitchen/README.md",
-          "bytes": 1007,
-          "sha256": "d120edb143015c5fe36cdc8fa556f0eb631fda94f9926eab8150c0647582aa00"
+          "bytes": 1020,
+          "sha256": "f1c38ddfc19a80b621a654c8d1cb7c4797f1c0faa4f5a5c2cfa0a17d65a55491"
         },
         {
           "path": "web/harbor-kitchen/android-entry.html",
-          "bytes": 1049,
-          "sha256": "26733aec98dd9647688777e09a5485088e913368f9cb75a32e39258bf16fdfd1"
+          "bytes": 966,
+          "sha256": "0496694248a0ad6e2ce9b67cf51c62c530c934e69e0ce4402725e5d0c0c775d4"
         },
         {
           "path": "web/harbor-kitchen/art.js",
-          "bytes": 8771,
-          "sha256": "6cb1364e388f23e751627cdac330d9281c8ac18eafb8198ca3bd1d78fab06bff"
+          "bytes": 8383,
+          "sha256": "93f5caa241962511c9ce15f6460ffbdf8533a1a9f8cbcfe03df9fb1bdc027bdd"
         },
         {
           "path": "web/harbor-kitchen/game-config.json",
-          "bytes": 391,
-          "sha256": "0d6b38c4fb63845e09d10f5f73293f486204fdef3740e4cf9201d6736ea3f1a9"
+          "bytes": 394,
+          "sha256": "1fe79ece9e1a3f39d21891864c4627174c16429fe45b447a66d3805bc35500c5"
         },
         {
           "path": "web/harbor-kitchen/game.js",
-          "bytes": 5928,
-          "sha256": "d8d9e9db805910ae8c58af121dc7a2de5f5e1baee5bd1d4f0a9b223a5ae0ce82"
+          "bytes": 5047,
+          "sha256": "39e5c638aea92389840b7a29cb339475031ceab7d10ebb6d758428be83c59fc6"
         },
         {
           "path": "web/harbor-kitchen/model.js",
-          "bytes": 5351,
-          "sha256": "45f2c6e91999818cc7fcf121894f3aff957133b7b26cac3d7cb8e768036c3960"
+          "bytes": 5295,
+          "sha256": "cb2d0893590db9b933790578bb8e42d04225cfff567271a2dda942ae63c04f83"
         },
         {
           "path": "web/harbor-kitchen/style.css",
-          "bytes": 1542,
-          "sha256": "d39464490f7a5a5279bbbab72df1031824e0632b03d3f72100b2ae5c8224634a"
+          "bytes": 1536,
+          "sha256": "7a1fea0a95c60ea2318ed8ef3229ab41ab60609a293ad78d2f13f5c5cba17305"
         },
         {
           "path": "web/harbor-kitchen/thumb.png",
@@ -12642,8 +12668,8 @@
         },
         {
           "path": "web/harbor-kitchen/tv.html",
-          "bytes": 1049,
-          "sha256": "26733aec98dd9647688777e09a5485088e913368f9cb75a32e39258bf16fdfd1"
+          "bytes": 966,
+          "sha256": "0496694248a0ad6e2ce9b67cf51c62c530c934e69e0ce4402725e5d0c0c775d4"
         }
       ]
     },
@@ -12655,7 +12681,7 @@
       "category": "action",
       "upstream": "https://github.com/jbang2004/long-wind",
       "playUrl": "https://ecojust.github.io/PlayLink/games/long-wind/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -12680,8 +12706,8 @@
         },
         {
           "path": "web/long-wind/android-entry.html",
-          "bytes": 4392,
-          "sha256": "0ed2fabe76344d56e2e4a9d8d0d64be9e8318c5126e7633a5323ab6d0e7a5b86"
+          "bytes": 4348,
+          "sha256": "ef9abc96eee8ba14fd413738e04fd60e267f63f028f8288f3b09dceda53375a9"
         },
         {
           "path": "web/long-wind/assets/BufferGeometryUtils-BNbhwsen.js",
@@ -12920,8 +12946,8 @@
         },
         {
           "path": "web/long-wind/assets/full-C7zDI-jk.js",
-          "bytes": 18403,
-          "sha256": "98697dcd2950d92806faadb67b6607c1ec63c4dd2ed5e8dbaf4f5dc539f00bb9"
+          "bytes": 18321,
+          "sha256": "4ec0f1378408caa1a3cd01953f897220fa7897768575775442773ff0b81a93df"
         },
         {
           "path": "web/long-wind/assets/game-CpYwsUNZ.js",
@@ -12970,8 +12996,8 @@
         },
         {
           "path": "web/long-wind/assets/hud-DioxLCyf.js",
-          "bytes": 17533,
-          "sha256": "4f377c59c0f6ec625efe87cadcfaa66c16840a2ac9b7bd294dd830c5eedd50f5"
+          "bytes": 17524,
+          "sha256": "3e520fb2faf77f7f02e468d70e24d6846c321b6bef90bf2dfc13e3856db8c11f"
         },
         {
           "path": "web/long-wind/assets/humanoidBuild-DGsShZ1w.js",
@@ -13650,8 +13676,8 @@
         },
         {
           "path": "web/long-wind/assets/screens-CK7ADvq5.js",
-          "bytes": 5629,
-          "sha256": "7db4e167f3c4774dcf9ce274b631e7200bcce55022191cae4d21c4ea3d71cfb4"
+          "bytes": 5465,
+          "sha256": "eccc232faab4c82cf23ed104356c24c9ff9ad77b76d310d1ec1bec6ec1f2a8b0"
         },
         {
           "path": "web/long-wind/assets/sfx-CL7acFgX.js",
@@ -13840,8 +13866,8 @@
         },
         {
           "path": "web/long-wind/assets/touch-DM4QRWBU.js",
-          "bytes": 21622,
-          "sha256": "68194433ae9b072ffb742813dbd404e2a03161c730b71d6fd42099fe06c5ee16"
+          "bytes": 21620,
+          "sha256": "9f1051ad3a4f42c4bea828c23cc357613b536ba21e8c9cd0a45e5f17b3e10ee4"
         },
         {
           "path": "web/long-wind/assets/town-CBrSRp1t.js",
@@ -13945,8 +13971,8 @@
         },
         {
           "path": "web/long-wind/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/long-wind/fonts/cormorant-garamond-OFL.txt",
@@ -13990,8 +14016,8 @@
         },
         {
           "path": "web/long-wind/game-config.json",
-          "bytes": 570,
-          "sha256": "ac06d52f945b52bac5c098c4e948b88d5728e3e723df8ddce6c33a249bff6a1d"
+          "bytes": 557,
+          "sha256": "264b983a9809ecf0b572ccc2d25824bb95077cbdd173830eca454f818a486dfb"
         },
         {
           "path": "web/long-wind/host/controller-clients.js",
@@ -14020,8 +14046,80 @@
         },
         {
           "path": "web/long-wind/tv.html",
-          "bytes": 4546,
-          "sha256": "6128322a3faa86350cd8b9cd5ff1532edb9183e409449e86da0d7c0188c170fd"
+          "bytes": 4502,
+          "sha256": "3d329f21fb0f4d18025ea5a80b7a4c3438109253e16c065c572c7f66926598a6"
+        }
+      ]
+    },
+    {
+      "id": "micro-wilds",
+      "zh": "露境",
+      "en": "Underleaf",
+      "author": "PlayLink",
+      "category": "action",
+      "playUrl": "https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html",
+      "versionCode": 2,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/micro-wilds/README.md",
+          "bytes": 981,
+          "sha256": "db3bc02016cfaeebc673db3aed0f903c1b011ed6b40670090ef93eb90005fe0d"
+        },
+        {
+          "path": "web/micro-wilds/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/micro-wilds/android-entry.html",
+          "bytes": 1368,
+          "sha256": "51956cc105b1818f5b5c12414db222f20c3b8e89fcbe54deab5a935b6f8cbb79"
+        },
+        {
+          "path": "web/micro-wilds/game-config.json",
+          "bytes": 264,
+          "sha256": "e826297bc09d0829d12f065de178acf1ff38f67c761621b8fdd7fd76d94fe8d9"
+        },
+        {
+          "path": "web/micro-wilds/game.js",
+          "bytes": 13969,
+          "sha256": "7ac5cab15405ec00c792479f694a73893297bbd978cbf92daec6d723627bb0c5"
+        },
+        {
+          "path": "web/micro-wilds/rules.js",
+          "bytes": 1499,
+          "sha256": "ed7336d3e4020ed7102b3296175d6eefc1ae1aadb5bc1614aceaae9a22924a1c"
+        },
+        {
+          "path": "web/micro-wilds/scene.js",
+          "bytes": 12738,
+          "sha256": "0588a8705a8dc285eab35928251ea28ba3be2d3fbcb460f5eb23d70cb07372e6"
+        },
+        {
+          "path": "web/micro-wilds/style.css",
+          "bytes": 1715,
+          "sha256": "fb20d4f753ba1db962430f72b4ca1f334dbb391c1336e04b222aad8f754cf30d"
+        },
+        {
+          "path": "web/micro-wilds/thumb.png",
+          "bytes": 438261,
+          "sha256": "980e44f6dbed8413fab25fd1724aeaa025fc1db553b7b39d68c36c5441696b1b"
+        },
+        {
+          "path": "web/micro-wilds/tv.html",
+          "bytes": 1368,
+          "sha256": "51956cc105b1818f5b5c12414db222f20c3b8e89fcbe54deab5a935b6f8cbb79"
+        },
+        {
+          "path": "web/micro-wilds/vendor/three.core.js",
+          "bytes": 1458113,
+          "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+        },
+        {
+          "path": "web/micro-wilds/vendor/three.module.js",
+          "bytes": 662772,
+          "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
         }
       ]
     },
@@ -14033,13 +14131,13 @@
       "category": "action",
       "upstream": "https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA",
       "playUrl": "https://ecojust.github.io/PlayLink/games/saltline/tv.html",
-      "versionCode": 2,
+      "versionCode": 3,
       "kind": "project",
       "files": [
         {
           "path": "web/saltline/NOTICE.md",
-          "bytes": 2013,
-          "sha256": "9b2ad2eaab46f10a12d51c97a5645a82b667cfa57429cb583d3075e00e7d585f"
+          "bytes": 2079,
+          "sha256": "76c28ad543b7034570992f1e22a8b2d342a2d0f30dd3892450beda8ff2498b84"
         },
         {
           "path": "web/saltline/THREE-LICENSE.txt",
@@ -14048,8 +14146,8 @@
         },
         {
           "path": "web/saltline/android-entry.html",
-          "bytes": 738,
-          "sha256": "0f5501f8fefdfc1b5acde5639477e107f3cabae37b73d5ccf8a02342b22206e3"
+          "bytes": 774,
+          "sha256": "02a13d089d3373d786393927802bf250daf2aa1d2706d738528305abb31acc5f"
         },
         {
           "path": "web/saltline/controller.css",
@@ -14063,8 +14161,8 @@
         },
         {
           "path": "web/saltline/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/saltline/controls.js",
@@ -14118,8 +14216,8 @@
         },
         {
           "path": "web/saltline/game-config.json",
-          "bytes": 469,
-          "sha256": "df9fabed9abb402b15e419bd8ff71e8b987f0a1fa818ccca77122ada04eeb47b"
+          "bytes": 467,
+          "sha256": "b8ba2cd21119b13cf7b0e6562b79af03c01ea9a00097d054236a531999d354d6"
         },
         {
           "path": "web/saltline/saltline-controls.js",
@@ -14143,80 +14241,13 @@
         },
         {
           "path": "web/saltline/tv.html",
-          "bytes": 955,
-          "sha256": "bfc89bb055426bb925605ed8453a2fdc972348eea9460175d74b9ae156153fa1"
-        }
-      ]
-    },
-    {
-      "id": "micro-wilds",
-      "zh": "露境",
-      "en": "Underleaf",
-      "author": "PlayLink",
-      "category": "action",
-      "playUrl": "https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html",
-      "versionCode": 1,
-      "kind": "project",
-      "files": [
-        {
-          "path": "web/micro-wilds/README.md",
-          "bytes": 981,
-          "sha256": "db3bc02016cfaeebc673db3aed0f903c1b011ed6b40670090ef93eb90005fe0d"
+          "bytes": 991,
+          "sha256": "f6c43ca2c31c2641f72af96f340ffa7cbd342e3fd74590c05b54caa7a3b7213b"
         },
         {
-          "path": "web/micro-wilds/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
-        },
-        {
-          "path": "web/micro-wilds/android-entry.html",
-          "bytes": 1401,
-          "sha256": "f5a5c73562b48a3125bb782019d21253422d9474d5ce7995158b58b5e688e6dc"
-        },
-        {
-          "path": "web/micro-wilds/game-config.json",
-          "bytes": 264,
-          "sha256": "a6ba49e2b61c3508318888d1c6a296ca4870e026e19f1ebb32d3a91c6b0b3d75"
-        },
-        {
-          "path": "web/micro-wilds/game.js",
-          "bytes": 13846,
-          "sha256": "2af5914dc649af7bbb8ef338e43e2bf48f4191fbc5956aa367751d87fef89c2b"
-        },
-        {
-          "path": "web/micro-wilds/rules.js",
-          "bytes": 1499,
-          "sha256": "ed7336d3e4020ed7102b3296175d6eefc1ae1aadb5bc1614aceaae9a22924a1c"
-        },
-        {
-          "path": "web/micro-wilds/scene.js",
-          "bytes": 12738,
-          "sha256": "0588a8705a8dc285eab35928251ea28ba3be2d3fbcb460f5eb23d70cb07372e6"
-        },
-        {
-          "path": "web/micro-wilds/style.css",
-          "bytes": 1728,
-          "sha256": "1edb86ffe43ceee6e77d731c1b7626b607472d92516ee02c8a00568f585dfcd6"
-        },
-        {
-          "path": "web/micro-wilds/thumb.png",
-          "bytes": 438261,
-          "sha256": "980e44f6dbed8413fab25fd1724aeaa025fc1db553b7b39d68c36c5441696b1b"
-        },
-        {
-          "path": "web/micro-wilds/tv.html",
-          "bytes": 1401,
-          "sha256": "f5a5c73562b48a3125bb782019d21253422d9474d5ce7995158b58b5e688e6dc"
-        },
-        {
-          "path": "web/micro-wilds/vendor/three.core.js",
-          "bytes": 1458113,
-          "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
-        },
-        {
-          "path": "web/micro-wilds/vendor/three.module.js",
-          "bytes": 662772,
-          "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+          "path": "web/saltline/zh-cn.js",
+          "bytes": 16155,
+          "sha256": "b453d831e36eeedf3e47333e3d7419426758a3303a1f1b813f74fe94064cfe63"
         }
       ]
     },
@@ -14227,7 +14258,7 @@
       "author": "PlayLink",
       "category": "action",
       "playUrl": "https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -14237,8 +14268,8 @@
         },
         {
           "path": "web/thread-and-thimble/README.md",
-          "bytes": 1548,
-          "sha256": "31ce618f57deb87019be8c2585a88d05e2eccecb4aa05c3314895b119c5443e4"
+          "bytes": 1582,
+          "sha256": "922be48e57899a7548224188d3905d5762a03a5d1d284ee6f110212301851eb6"
         },
         {
           "path": "web/thread-and-thimble/THREE-LICENSE.txt",
@@ -14247,8 +14278,8 @@
         },
         {
           "path": "web/thread-and-thimble/android-entry.html",
-          "bytes": 1858,
-          "sha256": "6941744875ed4e2e5a26fe1e3c192b7edd54038748ee439195c54f2027a8327c"
+          "bytes": 1941,
+          "sha256": "a93ac81ce428ae4e00a347eb4908da22f5cb2259ac153d62c9295092f3a3be00"
         },
         {
           "path": "web/thread-and-thimble/cloth/fabric.js",
@@ -14278,17 +14309,17 @@
         {
           "path": "web/thread-and-thimble/game-config.json",
           "bytes": 349,
-          "sha256": "3d6d278fcf0b60cf077ff454646762b80495810a24610d323fbbd248763dc02a"
+          "sha256": "319d1e99e5361bd77766c60d467580150be1bbd5a840ad9157144ea896c473f1"
         },
         {
           "path": "web/thread-and-thimble/game.js",
-          "bytes": 10469,
-          "sha256": "800d1f4e8ebb4e07ee81cb5cdd50ba30b951cb4ef1c7d7e63a6bc27fdf5e648a"
+          "bytes": 8810,
+          "sha256": "c026f7b9366b6790835e1ba1cfbfa69f7fa6e9f3399b62f48276226c0e0c807f"
         },
         {
           "path": "web/thread-and-thimble/route.js",
-          "bytes": 2887,
-          "sha256": "1c06a43ebca6412ac1e822780ac07d2900d991d6c381f055e817fc13cc0fbdcf"
+          "bytes": 2846,
+          "sha256": "3a1c2727a8d24acef2a6edff2a1bbc030525799d9d8730d8eec3d705d6d76069"
         },
         {
           "path": "web/thread-and-thimble/scene.js",
@@ -14297,8 +14328,8 @@
         },
         {
           "path": "web/thread-and-thimble/style.css",
-          "bytes": 4029,
-          "sha256": "e2ada4b127e46b661e01a5dd35ac9fcaa31c354548c0c11f42c227d234f0f6cf"
+          "bytes": 3874,
+          "sha256": "a9d756ecb53a558c1e27b73fc8db4011c08748b503f19bae652aa194089b44f1"
         },
         {
           "path": "web/thread-and-thimble/thumb.png",
@@ -14307,8 +14338,8 @@
         },
         {
           "path": "web/thread-and-thimble/tv.html",
-          "bytes": 1858,
-          "sha256": "6941744875ed4e2e5a26fe1e3c192b7edd54038748ee439195c54f2027a8327c"
+          "bytes": 1941,
+          "sha256": "a93ac81ce428ae4e00a347eb4908da22f5cb2259ac153d62c9295092f3a3be00"
         },
         {
           "path": "web/thread-and-thimble/vendor/three.core.js",
@@ -14330,7 +14361,7 @@
       "category": "action",
       "upstream": "https://github.com/Leonxlnx/valle-morta",
       "playUrl": "https://ecojust.github.io/PlayLink/games/valle-morta/tv.html",
-      "versionCode": 2,
+      "versionCode": 3,
       "kind": "project",
       "files": [
         {
@@ -14345,8 +14376,8 @@
         },
         {
           "path": "web/valle-morta/README.md",
-          "bytes": 2086,
-          "sha256": "7eaab1ee35fc2f06c7496897ef05b45b95b0d236250d39772c7875f6fcfcf491"
+          "bytes": 2222,
+          "sha256": "a957524d92f533a6122ab3cfa5af9f0edb0361553c2fc8354130076556ace789"
         },
         {
           "path": "web/valle-morta/THREE-LICENSE.txt",
@@ -14360,8 +14391,8 @@
         },
         {
           "path": "web/valle-morta/android-entry.html",
-          "bytes": 1579,
-          "sha256": "579990f62d1e70ed13487818661ebab3946c78ab15f644b1f06f2ea6a0d5cf9b"
+          "bytes": 1618,
+          "sha256": "b7dc7d0fcb0818511f4578b13fe57a0f1a15e48f710ba9f263fc804b6e00dc34"
         },
         {
           "path": "web/valle-morta/assets/audio/CREDITS.md",
@@ -16050,13 +16081,13 @@
         },
         {
           "path": "web/valle-morta/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/valle-morta/game-config.json",
-          "bytes": 607,
-          "sha256": "542d8f22f48a7d13a9f851aef7aa75e81e3c859b866737e4d908ff46729890c4"
+          "bytes": 608,
+          "sha256": "495a349ea1123fec6cfaefe419a26be602bde196ff37d4f54f212eba5b0912cb"
         },
         {
           "path": "web/valle-morta/gamepad.js",
@@ -16105,13 +16136,18 @@
         },
         {
           "path": "web/valle-morta/tv.html",
-          "bytes": 1804,
-          "sha256": "7082c0eae9d192948fd7cd13e8d031548f57020c61dedc0afb66c47ce1ace8f6"
+          "bytes": 1843,
+          "sha256": "fb0dd75002fcda2229edbea4eafb7dcd6cbca3431c1bb91e4bed83bc9c8a1558"
         },
         {
           "path": "web/valle-morta/upstream-changes.txt",
           "bytes": 1024,
           "sha256": "3a3734ea595ed2e42ffd951d5e6d409404a4974817c74160ed7ebb2719256268"
+        },
+        {
+          "path": "web/valle-morta/zh-cn.js",
+          "bytes": 24341,
+          "sha256": "ce1aada763d4faa4c425541d800b444681e1e6806a7c7370727a928a0c5cfd4c"
         }
       ]
     },
@@ -16123,7 +16159,7 @@
       "category": "action",
       "upstream": "https://github.com/orbworlds/wildbrush",
       "playUrl": "https://ecojust.github.io/PlayLink/games/wildbrush/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -16133,8 +16169,8 @@
         },
         {
           "path": "web/wildbrush/android-entry.html",
-          "bytes": 4029,
-          "sha256": "a28cb4533626fa25915ec14c1ea90d9b7268871a2f3114d9934cc7b9eb101a86"
+          "bytes": 4063,
+          "sha256": "660695b8ceb8cf41f86629ba88862fc26fd39f91f5a240950d0779bc189655bd"
         },
         {
           "path": "web/wildbrush/assets/BufferGeometryUtils-D7QOFipL.js",
@@ -16148,13 +16184,13 @@
         },
         {
           "path": "web/wildbrush/assets/boss-CoOiZ-we.js",
-          "bytes": 192376,
-          "sha256": "7f7662455014debc971345b11dc2ef2aeb257b1e168b88e2828067a7d805a53f"
+          "bytes": 192371,
+          "sha256": "ad5f873d54d0769f018200a15be7a69de229933ac74915fd32e3ca6af78e1502"
         },
         {
           "path": "web/wildbrush/assets/caverns-DmpnhiFN.js",
-          "bytes": 95315,
-          "sha256": "0e0c728bdbfc67bed01df3f0d411b43313d3422f13a4cafc84cc9ad755320125"
+          "bytes": 95299,
+          "sha256": "6f993731cf58ff685582c190975090b7f8386d172261316c791b069f600b1a36"
         },
         {
           "path": "web/wildbrush/assets/character-CQiOpbRg.js",
@@ -16228,13 +16264,13 @@
         },
         {
           "path": "web/wildbrush/assets/content-Bz5FGI9s.js",
-          "bytes": 155256,
-          "sha256": "5fdf8279017110721a55864e6765b3b244aecece24743053ebf4659b49247920"
+          "bytes": 155259,
+          "sha256": "12eb5b160ec478bd093c623d75f95412125d19b1c362ac65047d8ec34ab458aa"
         },
         {
           "path": "web/wildbrush/assets/debug-CUTyt_TS.js",
-          "bytes": 14056,
-          "sha256": "d050aa767a69d10d0be07c2584b689d963ebff9203d570084a1bca483c1820bd"
+          "bytes": 14046,
+          "sha256": "f42982d2b3b7f29b499ffa1de700009fb7115fb855dd5a0e435d800ecbcfada4"
         },
         {
           "path": "web/wildbrush/assets/elements-CtrhzY2F.js",
@@ -16253,8 +16289,8 @@
         },
         {
           "path": "web/wildbrush/assets/index-C-zXCmzN.js",
-          "bytes": 5345774,
-          "sha256": "5f50ccbd2e1bd1f680eb09a2d93c4f274df68475097baad3c87943cffe96f4bc"
+          "bytes": 5345748,
+          "sha256": "133d60d4ad7ca683246a3e7331ad23e3b40b938c1aae799df0557b60baef6b13"
         },
         {
           "path": "web/wildbrush/assets/index-DZqaxtqt.css",
@@ -16343,8 +16379,8 @@
         },
         {
           "path": "web/wildbrush/assets/sky-DzWpSdUi.js",
-          "bytes": 208920,
-          "sha256": "f6b7ae93061741ef5e8c25ef0cbe37dc0a76eeb9b63345484fe1dec0158f1b0b"
+          "bytes": 208899,
+          "sha256": "8a815e7f0c2b8bb097c274dc42b0ee983756c5687a86e4cc7d8f8b3aa3ce1b10"
         },
         {
           "path": "web/wildbrush/assets/synth.worker-xh_x8Qrs.js",
@@ -16353,8 +16389,8 @@
         },
         {
           "path": "web/wildbrush/assets/temples-DxtpdPb5.js",
-          "bytes": 146787,
-          "sha256": "bb54c84cefa48dfe8a4634902a4422dce1ec6b1dbb5cd6f713ad6ae1ee889e64"
+          "bytes": 146780,
+          "sha256": "383d2fbd3ee537ca4c57cce7cf51e538af363996065738977d792f05f689360d"
         },
         {
           "path": "web/wildbrush/assets/terrain-DNKmrP6h.js",
@@ -16368,8 +16404,8 @@
         },
         {
           "path": "web/wildbrush/assets/ui-Bw2183QT.js",
-          "bytes": 152719,
-          "sha256": "e088795bf74997a7e88dc4d96563d52f1b88fb0bb640457e7857b45a714cbe23"
+          "bytes": 152720,
+          "sha256": "bdce2c76b8be05709f54fd2d623f72117b6490576ed31f36a6011ecae82f8df5"
         },
         {
           "path": "web/wildbrush/assets/vegetation-CyP0ZDv7.js",
@@ -16383,8 +16419,8 @@
         },
         {
           "path": "web/wildbrush/game-config.json",
-          "bytes": 657,
-          "sha256": "e743a38563caef0ffd9e66526202bd71403ef2c174dacbebcfbdd422dd4244c6"
+          "bytes": 660,
+          "sha256": "b05ed8b133e4a3667bfa7334f3fd013610d1a21d167ea47b1b6bc282efacb4fd"
         },
         {
           "path": "web/wildbrush/host/controller-clients.js",
@@ -16448,8 +16484,8 @@
         },
         {
           "path": "web/wildbrush/tv.html",
-          "bytes": 4130,
-          "sha256": "61e0b87598fa4171c209c1aee68732030d224c12f990d1c755e7a1ecaf53842c"
+          "bytes": 4164,
+          "sha256": "54cc377ee5eec48933b1dc3401db45abf41b4bc681d624a92a4c6659d02aaf7b"
         }
       ]
     },
@@ -16463,8 +16499,8 @@
       "files": [
         {
           "path": "web/openaero-dfw/CREDITS.md",
-          "bytes": 3710,
-          "sha256": "85a4396240cb9c5cd5583aaaa193c48d840bf0e8d7b70cef151b13c8ebb83bb6"
+          "bytes": 3800,
+          "sha256": "e80ac1f5fc7f97e0e9bac8b2d2a500080df732aa23326f2baa1c5592cd8b8818"
         },
         {
           "path": "web/openaero-dfw/airspace/dfw-classb-v1.json",
@@ -16473,8 +16509,8 @@
         },
         {
           "path": "web/openaero-dfw/android-entry.html",
-          "bytes": 48024,
-          "sha256": "36e8d72833c38379421a54df3459979a6d4ee91e8f285842238ef37762348806"
+          "bytes": 48051,
+          "sha256": "99bda6c3cd09eda23dd572aacdc64b8f253ab127ff69301a47e4a1d23c37f3f7"
         },
         {
           "path": "web/openaero-dfw/assets/BufferAttribute-CM2iXJnh.js",
@@ -16898,13 +16934,13 @@
         },
         {
           "path": "web/openaero-dfw/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/openaero-dfw/credits.html",
-          "bytes": 5541,
-          "sha256": "ba2fc0afed96d17716831294cc72c2bcb8b644ed38185ff140acd4a35e2a54f1"
+          "bytes": 5688,
+          "sha256": "2731772b1f5c5f1daa6b18f0155dad7fbb7441c2a13159c72123aec3a0fe78ba"
         },
         {
           "path": "web/openaero-dfw/draco/draco_decoder.wasm",
@@ -16918,13 +16954,13 @@
         },
         {
           "path": "web/openaero-dfw/game-config.json",
-          "bytes": 442,
-          "sha256": "0a833b122bd1a43c0bd836a168f18a84fd8a35a7d3f1fb2da66880637b91ae30"
+          "bytes": 451,
+          "sha256": "1d8b8de7e99a06002bdb63d55288edba3b6691511498d867e662a41a7a773c39"
         },
         {
           "path": "web/openaero-dfw/guide/index.html",
-          "bytes": 2561,
-          "sha256": "5246285dd90d17184fa0494ac7aeb0fd50088c0eeb825fdd9a7608950c596fa2"
+          "bytes": 2570,
+          "sha256": "638875208731b00dfbd18e1662a541fca4184a047fc3285f7db9482088d211bd"
         },
         {
           "path": "web/openaero-dfw/icons/apple-touch-icon.png",
@@ -17008,8 +17044,8 @@
         },
         {
           "path": "web/openaero-dfw/manifest.webmanifest",
-          "bytes": 765,
-          "sha256": "62c45cb95f4ba72f3a12b6443ba6f730b66d8c58406a5cafeca1a328c6e95085"
+          "bytes": 781,
+          "sha256": "e8ee563d1177c180c578100b588043bbb233baacdbde2350951521670890ad25"
         },
         {
           "path": "web/openaero-dfw/models/twinjet-v1.glb",
@@ -17078,8 +17114,8 @@
         },
         {
           "path": "web/openaero-dfw/tv.html",
-          "bytes": 48175,
-          "sha256": "480b44b438cbd9bade9f0f5b5ac0e8dd7f2ad2547be8da8c6e6ed33f4e215ca1"
+          "bytes": 48202,
+          "sha256": "f92da31002ba076605b9c8411354b4abd49c641cdae6b723a7677d55a2252dd9"
         }
       ]
     },
@@ -17098,8 +17134,8 @@
         },
         {
           "path": "web/nova-lancer/android-entry.html",
-          "bytes": 62700,
-          "sha256": "45dfe428c378abd6e77710378231464604d7e79dc290a2593e2fa7081543040b"
+          "bytes": 62293,
+          "sha256": "ca7e5e17532ea520c74dada7de179f3ee0ff02498e2eb7b4c59e3d374d1c61a3"
         },
         {
           "path": "web/nova-lancer/controller.css",
@@ -17113,13 +17149,13 @@
         },
         {
           "path": "web/nova-lancer/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/nova-lancer/game-config.json",
-          "bytes": 418,
-          "sha256": "a7df8181697e200b18cc0c19ab7fb932d1c58a90406ca22da2f3921e537ec7c5"
+          "bytes": 422,
+          "sha256": "230a10bdee561ee39486b9c3f11e19bb37eada9447c5bcea740d1acfaf3ef970"
         },
         {
           "path": "web/nova-lancer/nova-lancer.js",
@@ -17178,8 +17214,8 @@
         },
         {
           "path": "web/nova-lancer/tv.html",
-          "bytes": 62851,
-          "sha256": "896366fdd00c9d8bbcdd42230891899bbc09760270c2d32e132c7291971baf81"
+          "bytes": 62444,
+          "sha256": "144a80fc93b377e9f1ff733b21a1d300f4ce8c05ea1c0f3bc23dc7f60d92779d"
         }
       ]
     },
@@ -17193,8 +17229,8 @@
       "files": [
         {
           "path": "web/super-mario/android-entry.html",
-          "bytes": 4190,
-          "sha256": "ef58aea78600486a8c4f842fdb2a6f23622696660261a1d8a7c56af52ba78c64"
+          "bytes": 4198,
+          "sha256": "95675e6f4e65a10735be41b64dffa6a2e7e0510f5d08d3e51a4a74f067cf662f"
         },
         {
           "path": "web/super-mario/audio.js",
@@ -17203,8 +17239,8 @@
         },
         {
           "path": "web/super-mario/bootstrap.js",
-          "bytes": 1236,
-          "sha256": "3e7d7195e1c2ca3e0866b7566e8551f22001c7d7fff4b8f08ffce7191641d85b"
+          "bytes": 1049,
+          "sha256": "cb3c9230400fb308aee5aee35b686b3e285dc87cbc7321a7c58e8e13777a498a"
         },
         {
           "path": "web/super-mario/controller.css",
@@ -17213,13 +17249,13 @@
         },
         {
           "path": "web/super-mario/controller.html",
-          "bytes": 4434,
-          "sha256": "ea561dc0d170b74577b7019c2364a9918f1423f191a059086a5a965ed1300e7e"
+          "bytes": 4442,
+          "sha256": "df67cb94e48d7a5a861b5077347dcccfb61294b458fcd75de2b822d6b30a6caa"
         },
         {
           "path": "web/super-mario/controller.js",
-          "bytes": 24274,
-          "sha256": "e39b528a95fb432e8347110648fe71f7ca70243bc983111eebb953f6bba453d9"
+          "bytes": 21609,
+          "sha256": "e53db1fa71b8e2779a2702c0d0a0ef5a0a5eb9dd3bac9169315a7bbd30d3944d"
         },
         {
           "path": "web/super-mario/game-model.js",
@@ -17228,8 +17264,8 @@
         },
         {
           "path": "web/super-mario/game.js",
-          "bytes": 1081,
-          "sha256": "22a9866233e1e70d3fabaa6082239c6af85b05d38fd2ee8264408c24f01a90e5"
+          "bytes": 1082,
+          "sha256": "a5c086b012a4088b5fb6b36d90090345cad497dce4f114f7edf0a93e3b4042c8"
         },
         {
           "path": "web/super-mario/playlink-controller.js",
@@ -17258,8 +17294,8 @@
         },
         {
           "path": "web/super-mario/runtime.js",
-          "bytes": 17470,
-          "sha256": "7cff91ce6fe005e45a658d4be32346a7c4e3d41fb1f2b2ccb2b4d572c82232e3"
+          "bytes": 16276,
+          "sha256": "ff4b91597623256e6fefbe0db8908051d3ba89c68d0a3f8222a7f88131f7e865"
         },
         {
           "path": "web/super-mario/thumb.png",
@@ -17273,8 +17309,8 @@
         },
         {
           "path": "web/super-mario/tv.html",
-          "bytes": 3951,
-          "sha256": "0ec12ae737e5479b36d2746e676456d47481bad6da9cc7cde7f34751b925d76b"
+          "bytes": 3959,
+          "sha256": "429035038aba698e053870e46ef12585d6586e0b3284b3d5d1e7fb4de4fbdce0"
         }
       ]
     },
@@ -17288,8 +17324,8 @@
       "files": [
         {
           "path": "web/jackal/android-entry.html",
-          "bytes": 4183,
-          "sha256": "cdd898bc09769c27ea943b0a942faf47b9d438112f52149639dffeec452d7220"
+          "bytes": 4195,
+          "sha256": "bb70fe172c18473a670378d50baf5eb9cd5da68defe347d9d075906f56a00b2a"
         },
         {
           "path": "web/jackal/art/boss_patches.json",
@@ -19143,8 +19179,8 @@
         },
         {
           "path": "web/jackal/bootstrap.js",
-          "bytes": 1977,
-          "sha256": "42da33a50a2d7618d6699eda61f0af33a80821af6d19d9ef540be728eaeee2a2"
+          "bytes": 1709,
+          "sha256": "82f067c49c1ab53c348d2d4bba6fa4473f96fba5e010b461aeff9c33e322c2ed"
         },
         {
           "path": "web/jackal/controller.css",
@@ -19153,13 +19189,13 @@
         },
         {
           "path": "web/jackal/controller.html",
-          "bytes": 4291,
-          "sha256": "771b459f35493b4d4c757e217ecb0da966f4a0de077b21195920872142f59b2b"
+          "bytes": 4303,
+          "sha256": "1e059000dbf7e632da67a4fe94a6be105a8de3485fdbc8785b45410bf4a40094"
         },
         {
           "path": "web/jackal/controller.js",
-          "bytes": 20483,
-          "sha256": "c883bb889402f958ba7eca62063b26cebe25d897620426447d6e3c36add44981"
+          "bytes": 18577,
+          "sha256": "7a3418551f306077170b7156f058c44db598595c28a790b92f6b73f141bdd2cf"
         },
         {
           "path": "web/jackal/data/destruction.json",
@@ -19213,8 +19249,8 @@
         },
         {
           "path": "web/jackal/game.js",
-          "bytes": 859,
-          "sha256": "f4837be4ef9fb5c3c4c1edcc9ba19c4678beaeb42b37677740d8d6c76b415d78"
+          "bytes": 868,
+          "sha256": "ad7ba0bc306500ca415fccf79427c3210da22928ac65e0371c6f374d685d1a72"
         },
         {
           "path": "web/jackal/levels.js",
@@ -19278,8 +19314,8 @@
         },
         {
           "path": "web/jackal/runtime.js",
-          "bytes": 16803,
-          "sha256": "637ce4c2e0d02c97699bba9151ed751e04f43c206acdf4640fb63413bd59023a"
+          "bytes": 15634,
+          "sha256": "1d6f319f2d62156c05bea1ae2df51d423e39a855b58951d2cbec4d95ed91d2da"
         },
         {
           "path": "web/jackal/scene-update-paths.json",
@@ -19303,8 +19339,8 @@
         },
         {
           "path": "web/jackal/tv.html",
-          "bytes": 3939,
-          "sha256": "d9cd39282e92503eac936ac241389778c769a2cb95eae3fd9ed96efd4b2c6ca3"
+          "bytes": 3951,
+          "sha256": "48caa872d4286a5cd744f1ccc6ea69c41fd669993834755ffd4c434ad9400e69"
         }
       ]
     },
@@ -19318,8 +19354,8 @@
       "files": [
         {
           "path": "web/tank/android-entry.html",
-          "bytes": 4144,
-          "sha256": "32d9e1c409aeec99ec5e8773b33172c5fd34c1e58696c05d4998c9e43de0b259"
+          "bytes": 4146,
+          "sha256": "fb70df7e3fe48a6f8d44ee6843bccca3f01f79d0accffe08f131877723c6de96"
         },
         {
           "path": "web/tank/audio/bullet_hit_1.ogg",
@@ -19383,8 +19419,8 @@
         },
         {
           "path": "web/tank/bootstrap.js",
-          "bytes": 1188,
-          "sha256": "1e401179cef536455171e5e7618f4e1255ca380068646f5af30de3ce42d4345a"
+          "bytes": 1016,
+          "sha256": "5acf33898cf45516f1e13fbd4a19e2ede862e43bfaa70965cdc9a4c915fe5ffd"
         },
         {
           "path": "web/tank/controller.css",
@@ -19393,13 +19429,13 @@
         },
         {
           "path": "web/tank/controller.html",
-          "bytes": 4136,
-          "sha256": "c3feba7308670fbd5d7cb67dd4cf724f830c778c44a7a11e4ae3ca483efa9a79"
+          "bytes": 4138,
+          "sha256": "cf873ffba48256ffa4774c001f0e82023f9e7c001105d2871e7ebf943ff396bb"
         },
         {
           "path": "web/tank/controller.js",
-          "bytes": 20078,
-          "sha256": "11b682963f08986111f067350b69df378289f4491d3b3b7db4b035cfc064f034"
+          "bytes": 18228,
+          "sha256": "ab0af9540f66bd2b24e38c0ea41b8b82b9f709801e6740ab9a3e99856b38d87a"
         },
         {
           "path": "web/tank/game-model.js",
@@ -19408,8 +19444,8 @@
         },
         {
           "path": "web/tank/game.js",
-          "bytes": 401,
-          "sha256": "fbb96f6c4707fa1f646da8fcc5ac5abec4dcba7f436eea3dea02d125475c9ade"
+          "bytes": 398,
+          "sha256": "111e3249c6053c97bd8f93df7eafe0fcd2c24b7a8dbda2d577fc4245b59d36d2"
         },
         {
           "path": "web/tank/levels.js",
@@ -19423,8 +19459,8 @@
         },
         {
           "path": "web/tank/nes-renderer.js",
-          "bytes": 18469,
-          "sha256": "b95295284cc3504fdebd5ade2ab0d9739383ec89a909574efb462169d05136d1"
+          "bytes": 18556,
+          "sha256": "3dbeccaa1561aff7a8d1bea731ae0869d322b6ce19f619cf3799690fb50e1a03"
         },
         {
           "path": "web/tank/playlink-controller.js",
@@ -19463,8 +19499,8 @@
         },
         {
           "path": "web/tank/runtime.js",
-          "bytes": 16719,
-          "sha256": "c145a0aa7ba34f0db421277c167da7df9c71670ec9112254a52c8237412a41c6"
+          "bytes": 15659,
+          "sha256": "9721cb848b7023f1a3b3ff844c8aa74117e45e1280288af4505c32eb830847ba"
         },
         {
           "path": "web/tank/thumb.png",
@@ -19478,8 +19514,8 @@
         },
         {
           "path": "web/tank/tv.html",
-          "bytes": 3910,
-          "sha256": "18ee1e6e417af905c6a63db5c91241fdf7e6462afaeb9fc0a57a45ce4c0393b2"
+          "bytes": 3912,
+          "sha256": "5329f32b5387ee1ff94b0608c8e8fa4b4f6135c4b1ed3a9b6843bf2933f6919a"
         }
       ]
     },
@@ -19498,8 +19534,8 @@
         },
         {
           "path": "web/glup/android-entry.html",
-          "bytes": 1548523,
-          "sha256": "bbbdd2eba2f9dfe8ff8773331aa4e60c1c7e3223132cb3d5f04a9c60f3ee8308"
+          "bytes": 1548048,
+          "sha256": "536f6dba0785d76e8195a367493cf6377c027e55e5858893f1e5a1726f46e5e1"
         },
         {
           "path": "web/glup/controller.css",
@@ -19513,13 +19549,13 @@
         },
         {
           "path": "web/glup/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/glup/game-config.json",
-          "bytes": 369,
-          "sha256": "a09b9459c1c116d8f34133617f5cceac7defbd9a70daa5b6cf7bb983281a4817"
+          "bytes": 354,
+          "sha256": "7a12defb06580283ea82536977f9433ba04b1d6e8744b918fcd12ddcd20b5e8a"
         },
         {
           "path": "web/glup/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -19573,8 +19609,8 @@
         },
         {
           "path": "web/glup/tv.html",
-          "bytes": 1548674,
-          "sha256": "e2e9e4994a842dd212a332cb1218259d4ada0e3745e458408d551175084d4090"
+          "bytes": 1548199,
+          "sha256": "370c809237aeb47ffe60e61543e67a76c0433aa4cad62ed3d1931a768532e1f6"
         }
       ]
     },
@@ -19618,8 +19654,8 @@
         },
         {
           "path": "web/kaboom-arena/android-entry.html",
-          "bytes": 118669,
-          "sha256": "4f9602c24ffc56ad3ed4be89842b692b64b0964b861202f72bb4f3428029ea81"
+          "bytes": 118259,
+          "sha256": "cc21dff69e38e9f8153b0c5fddbfa377be0d1076cb962cea76b27ddc703786f4"
         },
         {
           "path": "web/kaboom-arena/arena.js",
@@ -19638,13 +19674,13 @@
         },
         {
           "path": "web/kaboom-arena/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/kaboom-arena/game-config.json",
-          "bytes": 552,
-          "sha256": "b2c2a5cfde94e8e6feb8d93ace284514ed3618db804fe8ce8dfd645b9bbd55ad"
+          "bytes": 555,
+          "sha256": "c928503040c5c8d874211d961728c7e08b249736ac11c3aed28fbb03ca0d8ee5"
         },
         {
           "path": "web/kaboom-arena/playlink-licenses/apk-assets_ACTIONCABLE_LICENSE.txt",
@@ -19773,8 +19809,8 @@
         },
         {
           "path": "web/kaboom-arena/tv.html",
-          "bytes": 118820,
-          "sha256": "a7d57ca14f3cd39dff10641214b6315c44563440e7ff540b99c3b0fd6b54084c"
+          "bytes": 118410,
+          "sha256": "85511c75b499784d2c1ae2c2f8c28bd1406ea44c02d7fd3180125eb3e0b2dba4"
         }
       ]
     },
@@ -19793,8 +19829,8 @@
         },
         {
           "path": "web/mechapede/android-entry.html",
-          "bytes": 20380,
-          "sha256": "4bad41ec6730f0fb5f13e0968e1c579da8299c6f4f17404b1599c22d1060f0a7"
+          "bytes": 19943,
+          "sha256": "55f32530fea912b9125424ceea6191af437cdb289bb216e6fe10304cb220803a"
         },
         {
           "path": "web/mechapede/controller.css",
@@ -19808,8 +19844,8 @@
         },
         {
           "path": "web/mechapede/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/mechapede/favicon.svg",
@@ -19818,8 +19854,8 @@
         },
         {
           "path": "web/mechapede/game-config.json",
-          "bytes": 490,
-          "sha256": "72281f6bad730961b9297d2ab2362d1f70cf991918c041a3bf86a102aa4d4dd0"
+          "bytes": 493,
+          "sha256": "9b15d9df1b899d480b733fe68ba5401fd84e8132e14a982a931e15d83ce38d38"
         },
         {
           "path": "web/mechapede/machine-interior.png",
@@ -19888,8 +19924,8 @@
         },
         {
           "path": "web/mechapede/tv.html",
-          "bytes": 20531,
-          "sha256": "46a1920c72773513c51c3bb191108769420c597e1cd9e50c81368e19e24160b3"
+          "bytes": 20094,
+          "sha256": "c7aad90204aba74824b97633c2cc401f0db6342987c2ad2d6ba47d69362863f4"
         }
       ]
     },
@@ -19933,8 +19969,8 @@
         },
         {
           "path": "web/marti/android-entry.html",
-          "bytes": 83533,
-          "sha256": "3da45f60a3d9b2f7c5310c469e7343a7fdb1c9d89eac3bcaec0f544cc6399fe5"
+          "bytes": 83580,
+          "sha256": "1ffeecb00e94281ea6fc8964fc7d62f9b8acfc0e45439dedc983778821622904"
         },
         {
           "path": "web/marti/assets/3d/marti.webp",
@@ -20033,18 +20069,18 @@
         },
         {
           "path": "web/marti/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/marti/game-config.json",
           "bytes": 634,
-          "sha256": "240ea25212200d9b1284773d9d854e5e9e5fee21a97cc2e2aa10cf4469acefac"
+          "sha256": "f509c49bdfb63dad556a211ba8f6a37e5a7a0610538efa083467b8f2aaca3139"
         },
         {
           "path": "web/marti/game.js",
-          "bytes": 893272,
-          "sha256": "7d71056419d77f81c36413c2d856a77f365a9b844fe565139edc361921e04d9b"
+          "bytes": 893438,
+          "sha256": "e4a773510d4be6656647cecf5ebf1e8f04e1c430a5120a2c4806b4e04b56f390"
         },
         {
           "path": "web/marti/playlink-licenses/apk-assets_LICENSE.txt",
@@ -20108,8 +20144,8 @@
         },
         {
           "path": "web/marti/tv.html",
-          "bytes": 83684,
-          "sha256": "ff98e91bb68c4f40f9facfc8c7bce879552ec9158887af3bb97680cab284401e"
+          "bytes": 83731,
+          "sha256": "f93a982467e85882bb6298d95c7a414437e923a78712a1e9817ecbedd4b79286"
         }
       ]
     },
@@ -20128,8 +20164,8 @@
         },
         {
           "path": "web/emberbrood/android-entry.html",
-          "bytes": 366450,
-          "sha256": "00e04114697bdbabce84f191d498d810452cc2c01bea799cd36b2198ba95be0d"
+          "bytes": 366232,
+          "sha256": "5435e5549358ddcf7651402ce069f81f28ab1d0e3da097597f6bfc85bb241e13"
         },
         {
           "path": "web/emberbrood/controller.css",
@@ -20143,13 +20179,13 @@
         },
         {
           "path": "web/emberbrood/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/emberbrood/game-config.json",
-          "bytes": 472,
-          "sha256": "83798af5ac645c15b00723da0eb96f4833aee297d09c86a13b35aaea051a4936"
+          "bytes": 476,
+          "sha256": "eb4f856fa7f1c5dbe15db4a6e05f6f93137ccdf085d8d212992823f80b301ab0"
         },
         {
           "path": "web/emberbrood/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -20203,8 +20239,8 @@
         },
         {
           "path": "web/emberbrood/tv.html",
-          "bytes": 366601,
-          "sha256": "0e06aa96bacc2c59a3113e606b6b9e64a07f3b0bcc3c9b484128781667db8380"
+          "bytes": 366383,
+          "sha256": "5e004cbbb5a40246672924b9b9ed5d0df6ba8d3b9b95623e20a580b0c395f1ad"
         }
       ]
     },
@@ -20223,8 +20259,8 @@
         },
         {
           "path": "web/lumenrift/android-entry.html",
-          "bytes": 1145,
-          "sha256": "15e608aeb2d9509d03e201fd52d4e72ba7e7d2c4dc0471b9f4257126a0a01112"
+          "bytes": 1151,
+          "sha256": "73afd394695318757be77c2fc7243b5e8586036e0649e4ae0c3d0c98123baf29"
         },
         {
           "path": "web/lumenrift/controller.css",
@@ -20238,13 +20274,13 @@
         },
         {
           "path": "web/lumenrift/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/lumenrift/game-config.json",
-          "bytes": 786,
-          "sha256": "44b26d76f8597584795acc421f3a3184ee56ab6bb8dd9ea26d59ad75fc83c0f8"
+          "bytes": 789,
+          "sha256": "158eb6ce233e12219ac54e28d6f6605ce2e57849f2ef48a41877e2efe113765e"
         },
         {
           "path": "web/lumenrift/lumenrift.css",
@@ -20253,8 +20289,8 @@
         },
         {
           "path": "web/lumenrift/lumenrift.js",
-          "bytes": 1758548,
-          "sha256": "e60efa51eebd3fcd5f2303fb27a574b0e71816eb9c377c14c4e86b471193666f"
+          "bytes": 1758767,
+          "sha256": "08056e22680a8cc87481dbb4dec63e6103e88c72e5aef3cfaa8c9f72910b13eb"
         },
         {
           "path": "web/lumenrift/playlink-licenses/apk-assets_NOTICE.txt",
@@ -20308,8 +20344,8 @@
         },
         {
           "path": "web/lumenrift/tv.html",
-          "bytes": 1296,
-          "sha256": "dbb1d9a0bd0f3f8380ac979e15a23646b5913038cce154a15525e454885c241c"
+          "bytes": 1302,
+          "sha256": "00a603a23c82042f57b9ca0a1574c848bef395c0d82856fe0aac604702bbc0b8"
         }
       ]
     },
@@ -20333,8 +20369,8 @@
         },
         {
           "path": "web/starfall/android-entry.html",
-          "bytes": 1524,
-          "sha256": "54367dcd647c1735cf534dc7068ee93c569e3c852f322b122a4a899dba122f9a"
+          "bytes": 1536,
+          "sha256": "784b6ee98ec6f638b3249a342617a5d7741e8a9983bc288ac8729ed4c871935d"
         },
         {
           "path": "web/starfall/audio/music/claimed-by-the-void.ogg",
@@ -20608,13 +20644,13 @@
         },
         {
           "path": "web/starfall/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/starfall/game-config.json",
-          "bytes": 423,
-          "sha256": "98dd7101e52e0f42d276403a97edcba129f02b318345b55e68b21a26302542f5"
+          "bytes": 427,
+          "sha256": "53ef4b31fe03a3b06f7917a27d1df6c098910f1f6e19540c94974f90d7fc9955"
         },
         {
           "path": "web/starfall/playlink-licenses/apk-assets_LICENSE.txt",
@@ -20678,8 +20714,8 @@
         },
         {
           "path": "web/starfall/starfall.js",
-          "bytes": 1354530,
-          "sha256": "4278dbdebe3755b55afbecd581f41633478e4a3f8aaed6564a908748a7c898ce"
+          "bytes": 1354632,
+          "sha256": "57154e4f961af336e8375e2e06b06ec978e03e0c2473822ddb363439cd5ebdb7"
         },
         {
           "path": "web/starfall/three-LICENSE.txt",
@@ -20698,8 +20734,8 @@
         },
         {
           "path": "web/starfall/tv.html",
-          "bytes": 1675,
-          "sha256": "1b71c14cd89de804e97a23e53bf6932cc81a5cad16867e5e05de2f4e551e763a"
+          "bytes": 1687,
+          "sha256": "1df040ce21e13dc7f2e3d45c4be107f3531daada1a48691d8653fb4c833a3590"
         }
       ]
     },
@@ -20711,7 +20747,7 @@
       "category": "strategy",
       "upstream": "https://dylanslife.com/games/emberwake/",
       "playUrl": "https://ecojust.github.io/PlayLink/games/emberwake/tv.html",
-      "versionCode": 4,
+      "versionCode": 5,
       "kind": "project",
       "files": [
         {
@@ -20721,8 +20757,8 @@
         },
         {
           "path": "web/emberwake/android-entry.html",
-          "bytes": 1031,
-          "sha256": "b87844fc0a8987fd1ff57dd60f4e79c1c5b90c314afb1a1b0b5ece16961532a1"
+          "bytes": 1202,
+          "sha256": "62485636a204f74a1034b7e967045c638ba5396716453b9c67cfe1738ad8d73e"
         },
         {
           "path": "web/emberwake/controller.css",
@@ -20736,13 +20772,13 @@
         },
         {
           "path": "web/emberwake/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/emberwake/game-config.json",
           "bytes": 454,
-          "sha256": "a9f71000f115de80d59910fc3fcdf19202dfe8df22b97f05b8107ffdd3b553b2"
+          "sha256": "11a25fadb17aa1b41cf2da84f6b01547b9f71c59d298e85c6189176636fcce3f"
         },
         {
           "path": "web/emberwake/host/input.js",
@@ -22526,8 +22562,8 @@
         },
         {
           "path": "web/emberwake/tv.html",
-          "bytes": 1386,
-          "sha256": "dbd0021a8307a445b65dd3872f7a7022dae47b097556939d8f15f83262376fff"
+          "bytes": 1557,
+          "sha256": "0227f1cd55515a86c90f48fafdc2cfbc19ba116fbc1551631c9b06aeeb691464"
         }
       ]
     },
@@ -22541,8 +22577,8 @@
       "files": [
         {
           "path": "web/tetris/android-entry.html",
-          "bytes": 4051,
-          "sha256": "2c56f7174dd50141456a79ae9b654432463a125007480ca700b57c3b123e92f5"
+          "bytes": 4068,
+          "sha256": "c4ac4a31e2b7d2507f2887449f37cc1833cc10ab896573c70f98fd8470c0cf3a"
         },
         {
           "path": "web/tetris/audio.js",
@@ -22551,8 +22587,8 @@
         },
         {
           "path": "web/tetris/bootstrap.js",
-          "bytes": 1192,
-          "sha256": "74d285c2476498933c83d76d4b7bc94fc0afbe686ba04f9c93711dcf6498ea21"
+          "bytes": 1018,
+          "sha256": "974c0ee9a0d9c2697c3801117d610f049e79a2eea4183e11c277195b2ae46fbf"
         },
         {
           "path": "web/tetris/controller.css",
@@ -22561,13 +22597,13 @@
         },
         {
           "path": "web/tetris/controller.html",
-          "bytes": 4206,
-          "sha256": "2e11e172e6cb6781e5994a871d9ef836b9adc952418c58c9453dec992af06baf"
+          "bytes": 4226,
+          "sha256": "3ed22d997dd9fc3e19df3abb0c24aa06da41c1c123ddeeffaecde38937ff21d7"
         },
         {
           "path": "web/tetris/controller.js",
-          "bytes": 20837,
-          "sha256": "dd49c2e4b6094333ad527df57b5528f8129aa4db6e31c4252a4adfdf734230d1"
+          "bytes": 18674,
+          "sha256": "c68af11bbb57cecc7256dd9b038a258d065936a5d022815ef67e9b68e71ee253"
         },
         {
           "path": "web/tetris/game-model.js",
@@ -22576,8 +22612,8 @@
         },
         {
           "path": "web/tetris/game.js",
-          "bytes": 715,
-          "sha256": "7b5c8e2964b03f1f458e7c3653a7caff64493b538fa3ee65bafd4434570194d7"
+          "bytes": 727,
+          "sha256": "11157e99254c8354dcea768c785dcf22adac212ff3decc7de2e7bb9f51f458b9"
         },
         {
           "path": "web/tetris/playlink-controller.js",
@@ -22601,13 +22637,13 @@
         },
         {
           "path": "web/tetris/renderer.js",
-          "bytes": 15578,
-          "sha256": "7adb4d8bec3732fd72b76649fdbee9d074c3135bcbf6b329148dab16721d3389"
+          "bytes": 15613,
+          "sha256": "2c4fcfb326ba02c1c787a92782dea5ad269d0e1c194820d55ea76a980c28b677"
         },
         {
           "path": "web/tetris/runtime.js",
-          "bytes": 16763,
-          "sha256": "65d028013f9ff189a61838212c1733766fc393043ac4a5d68cf89acd250f374a"
+          "bytes": 15720,
+          "sha256": "9f08749497ed7c351493bdfb24e5d643782026c2d03577c0a0c3cfd7448078c8"
         },
         {
           "path": "web/tetris/thumb.png",
@@ -22621,8 +22657,8 @@
         },
         {
           "path": "web/tetris/tv.html",
-          "bytes": 3807,
-          "sha256": "8efb3b240d24cdf5bd4790e70c1fd094e74eddea29314d2e04a2b8cf7b9bf4df"
+          "bytes": 3824,
+          "sha256": "0f3db06da5c17b3aaf84b8c546d2c1d571663213b62c5797b1ca6c3e2d29ca18"
         }
       ]
     },
@@ -22636,8 +22672,8 @@
       "files": [
         {
           "path": "web/jewel/android-entry.html",
-          "bytes": 4159,
-          "sha256": "e70e1d5687af0e169c9e308b84a7f4f2d02c514f02314150d0951dbf32191e69"
+          "bytes": 4156,
+          "sha256": "d23009443e26af41cb6c26cc068dde2e14c78ae85be2f8afad48ef408c0c1119"
         },
         {
           "path": "web/jewel/audio.js",
@@ -22646,8 +22682,8 @@
         },
         {
           "path": "web/jewel/bootstrap.js",
-          "bytes": 1190,
-          "sha256": "5fdd04b721d25e5621dfd302d0083162996ac6ebd747777c15e9085846176c45"
+          "bytes": 1017,
+          "sha256": "3480c075ad2a66c5038df6f855662ab193ddec81f8850ab943666ac811ba0de4"
         },
         {
           "path": "web/jewel/controller.css",
@@ -22657,12 +22693,12 @@
         {
           "path": "web/jewel/controller.html",
           "bytes": 4247,
-          "sha256": "052415a56b80d9640cb92bdc0111d98367bf72ce6f778be8038ae4e07fd566a4"
+          "sha256": "d6cae3663d50d09efe2541b6d7c4ab3e31b3a3b81a1ab94872032d95241ecc8b"
         },
         {
           "path": "web/jewel/controller.js",
-          "bytes": 20829,
-          "sha256": "343c9fe6130a90c89d18069bdb3802b16a31d4d80f1efbe1a18d418b445e1dfc"
+          "bytes": 18665,
+          "sha256": "e0e8502b5183a6bd29d2f96f19b203cb63561fbcf12e64fe3e8d3068e28ebf3a"
         },
         {
           "path": "web/jewel/game-model.js",
@@ -22671,8 +22707,8 @@
         },
         {
           "path": "web/jewel/game.js",
-          "bytes": 665,
-          "sha256": "d97677131a68815daa999ee14d8ca302cb4ce6fecfa6e6f3439f669889ce2dbb"
+          "bytes": 667,
+          "sha256": "95f9c804095cc4dd43afb6d2c11f187de973d696d3fbc65b0cc834d206f6e3b3"
         },
         {
           "path": "web/jewel/playlink-controller.js",
@@ -22696,13 +22732,13 @@
         },
         {
           "path": "web/jewel/renderer.js",
-          "bytes": 20135,
-          "sha256": "bf13c34f6fe7adfbb238000c2122cf0e233f8b9d2c1e6b644e65c7634172d4a4"
+          "bytes": 20239,
+          "sha256": "4c09a72b9f08a68ca0d9d90cfec12f33f1c46ad271e820c87e8f442ac15cd0e5"
         },
         {
           "path": "web/jewel/runtime.js",
-          "bytes": 17457,
-          "sha256": "71c7afd260f8bba7e2c8e09295db1a2321f1e111075625ba1312a4c877591ab1"
+          "bytes": 16396,
+          "sha256": "8ce00be06705291ba6478ace85588e5df018327d12b317650e7eed101f68dffd"
         },
         {
           "path": "web/jewel/thumb.png",
@@ -22716,8 +22752,8 @@
         },
         {
           "path": "web/jewel/tv.html",
-          "bytes": 3920,
-          "sha256": "98a255cba2da9954aef09e00cfacb44f9e90fd2b321ffb7b8c3dc21b21f42297"
+          "bytes": 3917,
+          "sha256": "8843703f971f32a25b8a093ecbb288a3cca1919a2033a709218c945d811aaade"
         }
       ]
     },
@@ -22736,8 +22772,8 @@
         },
         {
           "path": "web/alchemists-lattice/android-entry.html",
-          "bytes": 3121407,
-          "sha256": "1022225ed7af3999b1bef0548ce5f138543b7c459b9af168dc408d7478b9beca"
+          "bytes": 3121774,
+          "sha256": "1b07212a81f2cccbcee7b95ca094808a35f3676436a827f7ce93ea39bdda9f8a"
         },
         {
           "path": "web/alchemists-lattice/controller.css",
@@ -22751,13 +22787,13 @@
         },
         {
           "path": "web/alchemists-lattice/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/alchemists-lattice/game-config.json",
-          "bytes": 474,
-          "sha256": "b23ce052ef2b7f949be2a82d49ecaff2596694a86e3332d3facea2a84f147885"
+          "bytes": 467,
+          "sha256": "1cd5850d9b4ce01cb1b171e6cbfe7e498682a144cc841d18d679c8be62aab2ed"
         },
         {
           "path": "web/alchemists-lattice/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -22811,8 +22847,8 @@
         },
         {
           "path": "web/alchemists-lattice/tv.html",
-          "bytes": 3121558,
-          "sha256": "bd5fac6de9f980062a0bf72db00456e15596e3b27d4b164fb02790be285b16a9"
+          "bytes": 3121925,
+          "sha256": "69206ad276cfe6ca1d79c75f810cd118f41c15865faf2dc26b3437641a5485d0"
         }
       ]
     },
@@ -22831,8 +22867,8 @@
         },
         {
           "path": "web/story-thief/android-entry.html",
-          "bytes": 384734,
-          "sha256": "450ff4ac10d5dac10981a81dbe38094499378a7dcb04d3480b9a64fee6a5ac30"
+          "bytes": 384276,
+          "sha256": "ec4ec01a053eb5fc65842976acffb0af65c52cce380bc6e7f4592de54d31469b"
         },
         {
           "path": "web/story-thief/controller.css",
@@ -22846,13 +22882,13 @@
         },
         {
           "path": "web/story-thief/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/story-thief/game-config.json",
-          "bytes": 466,
-          "sha256": "9d00d92046b27334ed6219f724c32dc9d9da5e724d35adc78c9e66829019fb31"
+          "bytes": 464,
+          "sha256": "c65d16f48f06bf09f38ec83e5f7422169a2f0f890b1b990e402492a308ce51df"
         },
         {
           "path": "web/story-thief/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -22906,8 +22942,8 @@
         },
         {
           "path": "web/story-thief/tv.html",
-          "bytes": 384885,
-          "sha256": "e15a1bd02958a7d3c2f21411e0e181baf20f4a34ceca7682b8542df94484838a"
+          "bytes": 384427,
+          "sha256": "d49ce2ad593209ea12d34e36d38a12cb3b9682571e6a68edf280503548279716"
         }
       ]
     },
@@ -22926,8 +22962,8 @@
         },
         {
           "path": "web/bumble-basket/android-entry.html",
-          "bytes": 677306,
-          "sha256": "427950111499522158de43e98d91a8327b00e143bbbfc2054fef8554b77d3e05"
+          "bytes": 676886,
+          "sha256": "5956d225e981d52e2dd3f002633d9e10d4df9362f729fd9371d0d0ef923d7259"
         },
         {
           "path": "web/bumble-basket/controller.css",
@@ -22941,13 +22977,13 @@
         },
         {
           "path": "web/bumble-basket/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/bumble-basket/game-config.json",
-          "bytes": 390,
-          "sha256": "84e3471e974fbf3d012bd95fc79db3ce859c159dbe159044c2577d3eb7875a97"
+          "bytes": 389,
+          "sha256": "427be544fc1d3c24f749928a8a499b01906b4bf3f8177f8194cd3790d74f2f5f"
         },
         {
           "path": "web/bumble-basket/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -23001,8 +23037,8 @@
         },
         {
           "path": "web/bumble-basket/tv.html",
-          "bytes": 677457,
-          "sha256": "36def60470bc65b86504afe4fa2d5888284f14ec721f2558d4735afb80e2ff97"
+          "bytes": 677037,
+          "sha256": "5e56f9631492da6d1f364786ed03f997d643ab39f9ac8b46ce2a4cb42b0f85c2"
         }
       ]
     },
@@ -23021,8 +23057,8 @@
         },
         {
           "path": "web/starsling/android-entry.html",
-          "bytes": 598190,
-          "sha256": "44cff301b177b09ef3c9f61ff042b7191f5b15974a3c9f95a39a200133b3a688"
+          "bytes": 597878,
+          "sha256": "e8ccfdd23234bb58f9e59532b2fda45cd8114ab932bae41e56a2c84ddae07d39"
         },
         {
           "path": "web/starsling/controller.css",
@@ -23036,13 +23072,13 @@
         },
         {
           "path": "web/starsling/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/starsling/game-config.json",
-          "bytes": 414,
-          "sha256": "4eab0c13dd5b874e66516b04406fdc463b76f768acf176332ec86a0cb0db1580"
+          "bytes": 417,
+          "sha256": "c2c0d6df4e5c78902bb3206ac6eea94bf979def4944fe85b4ef3e02500d1985d"
         },
         {
           "path": "web/starsling/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -23096,8 +23132,8 @@
         },
         {
           "path": "web/starsling/tv.html",
-          "bytes": 598341,
-          "sha256": "0deac4e51e08c5ad362517896036ea77f6b95f97dee66427fc387d58bd1f4e46"
+          "bytes": 598029,
+          "sha256": "5b37d70f7201251a64ce1c30b363dabbba7a2166777cc1cf16271733a55476e3"
         }
       ]
     },
@@ -23116,8 +23152,8 @@
         },
         {
           "path": "web/solder-and-rain/android-entry.html",
-          "bytes": 956563,
-          "sha256": "7374eedb70ddb2faefa99c87f9a7acd716bfca326139305167fcd91e0a599a57"
+          "bytes": 957235,
+          "sha256": "6acaaf6f6e2d62c25553485be44774e71c68e32cb411b2cb015c89f109bdd245"
         },
         {
           "path": "web/solder-and-rain/controller.css",
@@ -23131,13 +23167,13 @@
         },
         {
           "path": "web/solder-and-rain/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/solder-and-rain/game-config.json",
-          "bytes": 420,
-          "sha256": "9d06ea988ebaf929d1fb6a7ee7b83fde4cf235d2d926fe0a21f277b4afa64afb"
+          "bytes": 422,
+          "sha256": "2fd421508316ed2aa4c7cc112a575b3fe3e07cd9911254a412d33bd05eb0aa0b"
         },
         {
           "path": "web/solder-and-rain/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -23191,8 +23227,8 @@
         },
         {
           "path": "web/solder-and-rain/tv.html",
-          "bytes": 956714,
-          "sha256": "381696972cccdd9cc0957875666eb8fe4581b42c555fa0fa5367d396ecc0c909"
+          "bytes": 957386,
+          "sha256": "691cd27e65e91d2f03625cdb3737c0536fb6b50a8fe76bc1ee32119abbf6ebdb"
         }
       ]
     },
@@ -23211,8 +23247,8 @@
         },
         {
           "path": "web/oathstones/android-entry.html",
-          "bytes": 766884,
-          "sha256": "e88ad30dc5213a4665fa19489364f77762fa02211788123f34c2548a85008600"
+          "bytes": 766940,
+          "sha256": "daf10f85d75ab6caa78a7fd8b001b9a0ab13a5f2f435a1e0e5ea31bb9ef35e64"
         },
         {
           "path": "web/oathstones/controller.css",
@@ -23226,13 +23262,13 @@
         },
         {
           "path": "web/oathstones/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/oathstones/game-config.json",
-          "bytes": 396,
-          "sha256": "ba485e843e989b3e9b8eaf05cf87d83b23fec33142cebc96bb52fd7077cb015b"
+          "bytes": 398,
+          "sha256": "4d9e6991071417b063167ff470ff39e173a4c87bbbb42607eec05a7d499964c4"
         },
         {
           "path": "web/oathstones/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -23286,8 +23322,8 @@
         },
         {
           "path": "web/oathstones/tv.html",
-          "bytes": 767035,
-          "sha256": "cbdd07db215f8beff48d35492a16d14e60a298db0b47c0d3baf06b40237f5474"
+          "bytes": 767091,
+          "sha256": "1b096f6735b39cd317c2996d75da97a97b35f5a2498c7c3fa35f1fef852c7713"
         }
       ]
     },
@@ -23306,8 +23342,8 @@
         },
         {
           "path": "web/neon-arcana/android-entry.html",
-          "bytes": 722896,
-          "sha256": "db23dae68bbe617b9ffe9c829db993ece61c270ce241673b0ad6f8d5c6b70c64"
+          "bytes": 722479,
+          "sha256": "5cbaa398924459b907131c6a505e5f1e6542bb0a3873e3397f5ff23acf39a5f1"
         },
         {
           "path": "web/neon-arcana/controller.css",
@@ -23321,13 +23357,13 @@
         },
         {
           "path": "web/neon-arcana/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/neon-arcana/game-config.json",
-          "bytes": 423,
-          "sha256": "8192b90f0b50125af07a632d895d9b5255e259e653d390a27561a7f1fb661621"
+          "bytes": 424,
+          "sha256": "66a0d382c24b627f40a222e2e890a51dc60719026f2d113fd74ab5f6822f27f0"
         },
         {
           "path": "web/neon-arcana/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -23381,8 +23417,8 @@
         },
         {
           "path": "web/neon-arcana/tv.html",
-          "bytes": 723047,
-          "sha256": "c1a1dbdf9d99ae3c9f9050cb4869d4c3e3e62479d5fa2fbe28b91ce4beddfe6a"
+          "bytes": 722630,
+          "sha256": "7a6eea969fe31eab3f41c5750849061db8fbab996b4476904025f4976262f347"
         }
       ]
     },
@@ -23401,8 +23437,8 @@
         },
         {
           "path": "web/atlas-of-ink/android-entry.html",
-          "bytes": 472145,
-          "sha256": "a7dfdc08257171ad0936eecced19a65b983bb5a9875cc23fd7de0d0a3695b25d"
+          "bytes": 471738,
+          "sha256": "71c88e62a9cf67c57d2badbde324ca6d00d4ce1ad95885d90cb9ba107af68462"
         },
         {
           "path": "web/atlas-of-ink/controller.css",
@@ -23416,13 +23452,13 @@
         },
         {
           "path": "web/atlas-of-ink/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/atlas-of-ink/game-config.json",
-          "bytes": 429,
-          "sha256": "574b3b52e73c272283747e2bc0a203e5472f9b8e5d05768f18dd50520e452c08"
+          "bytes": 432,
+          "sha256": "e661bd3d9154b7dc0a5ca2ccbc5d85f8e556d8276dd6f1626bc3c0de34596003"
         },
         {
           "path": "web/atlas-of-ink/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -23476,8 +23512,8 @@
         },
         {
           "path": "web/atlas-of-ink/tv.html",
-          "bytes": 472296,
-          "sha256": "9c236e84bbb7efcf0c018f6beebc8643e38c25989d4920f7b5743abecac0bf8c"
+          "bytes": 471889,
+          "sha256": "30cf729867388d9c6eb06dc59e0e0600e522fe4ace2de440c418f3c8d71a590e"
         }
       ]
     },
@@ -23496,8 +23532,8 @@
         },
         {
           "path": "web/starbase-spooky/android-entry.html",
-          "bytes": 201811,
-          "sha256": "e4d9f323d19032bc797e76ff559a4c3b2d668fdbe40df1868236e96596a6f063"
+          "bytes": 201446,
+          "sha256": "76b5022632dc40219447a1feb48e59df32974a3e7e60c674c1124dc1fad19a6f"
         },
         {
           "path": "web/starbase-spooky/art/bg/deck.webp",
@@ -24491,13 +24527,13 @@
         },
         {
           "path": "web/starbase-spooky/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/starbase-spooky/game-config.json",
           "bytes": 553,
-          "sha256": "d0adbca90177aa3f96681768666c451f1f8df3eebee8d8e6e07aa4e9075c4ddb"
+          "sha256": "b9acbae20265bf129d763dc639bb8605f84f642f6df7f0cc28f58712c51645ad"
         },
         {
           "path": "web/starbase-spooky/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -24551,8 +24587,8 @@
         },
         {
           "path": "web/starbase-spooky/tv.html",
-          "bytes": 201962,
-          "sha256": "79d9d409b8f2e9e50f4476a4c13ab0e43b7cd3b49777e0242500cc5629cff53c"
+          "bytes": 201597,
+          "sha256": "4627703e46e975ecc19d3ce290b5668c7c7c1d6cecc37c755bd9712afdc71186"
         }
       ]
     },
@@ -24571,8 +24607,8 @@
         },
         {
           "path": "web/sugarplum-drop/android-entry.html",
-          "bytes": 85763,
-          "sha256": "99dc15d802c1fc0c0181e17eec277b4c3fb5ccec5e6e7cb96bb79af42e75ac50"
+          "bytes": 85327,
+          "sha256": "6c9e6fe2935a4104db723bfc3e2348fb9733f8122b748fa85df308d2362aaa80"
         },
         {
           "path": "web/sugarplum-drop/controller.css",
@@ -24586,13 +24622,13 @@
         },
         {
           "path": "web/sugarplum-drop/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/sugarplum-drop/game-config.json",
-          "bytes": 444,
-          "sha256": "5b6de52ecfd794533324c5b66c8bee244e1082cc5d1390386534f4a8c0aa9541"
+          "bytes": 442,
+          "sha256": "5b6cc6c65ad0ca494f1d60d7e1f7ec0d8f4eefc63640ef5d8288c1a58669607d"
         },
         {
           "path": "web/sugarplum-drop/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -24641,8 +24677,8 @@
         },
         {
           "path": "web/sugarplum-drop/tv.html",
-          "bytes": 85914,
-          "sha256": "fdce08da1be4964cf708d52e17ac80921573fadb7332c17ce612ec23fa0b5528"
+          "bytes": 85478,
+          "sha256": "8b047411608c70757e51de27e3019712ebdb627a7258d5cdfd14b41f3588cb88"
         }
       ]
     },
@@ -24661,8 +24697,8 @@
         },
         {
           "path": "web/bloom-hop/android-entry.html",
-          "bytes": 225702,
-          "sha256": "ebac3d37eba6d7e825f301a70a149186ab55c31be424c06b57de7514acb4c9c9"
+          "bytes": 225486,
+          "sha256": "3bff64e2bd64bad5ccbbd131ce9a99167fa5cdd3a3e4a4cd398d1216358de065"
         },
         {
           "path": "web/bloom-hop/audio-bank.js",
@@ -24706,8 +24742,8 @@
         },
         {
           "path": "web/bloom-hop/controller.js",
-          "bytes": 9997,
-          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+          "bytes": 9478,
+          "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
         },
         {
           "path": "web/bloom-hop/dragonfly.png",
@@ -24766,8 +24802,8 @@
         },
         {
           "path": "web/bloom-hop/game-config.json",
-          "bytes": 375,
-          "sha256": "b63eedaa21238e42ee675aa21663ede5401e9de5a4bfb05122716f63905ce7f8"
+          "bytes": 378,
+          "sha256": "6f39d10baeba0ea4ebecf370b25d3e1ae429f3fd73ef4a79304028f7f7303cf3"
         },
         {
           "path": "web/bloom-hop/hint-worker.js",
@@ -24886,8 +24922,8 @@
         },
         {
           "path": "web/bloom-hop/tv.html",
-          "bytes": 225853,
-          "sha256": "42bb2f768084e3b8a6515d528d83a8f1ac6962f8f718093feb62e7c272ac7a1d"
+          "bytes": 225637,
+          "sha256": "0273929719bfb3e5de5d44ddb44954f4f93943490786eea51b0479b4e376874c"
         }
       ]
     }

@@ -1,4 +1,4 @@
-const english = new URLSearchParams(location.search).get('lang') === 'en';
+const english = false;
 document.documentElement.lang = english ? 'en' : 'zh-CN';
 document.title = english ? 'Lujiazui Drive' : '陆家嘴驾驶';
 

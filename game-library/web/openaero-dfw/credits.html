@@ -1,25 +1,25 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenAero DFW · 素材与授权</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem max(1rem,env(safe-area-inset-left));background:#020617;color:#e2e8f0}
+<title>达拉斯飞行模拟 · 素材与授权</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem max(1rem,env(safe-area-inset-left));background:#020617;color:#e2e8f0}
 a{color:#7dd3fc;overflow-wrap:anywhere}code{font-size:.9em;color:#cbd5e1;overflow-wrap:anywhere}h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.6rem;color:#7dd3fc}li{margin:.4rem 0}</style></head>
-<body><h1>OpenAero DFW: third-party credits</h1>
-<h2>JSBSim flight dynamics (<code>?fdm=jsbsim</code>)</h2>
-<ul><li><b>JSBSim</b> (<a href="https://github.com/JSBSim-Team/jsbsim" target="_blank" rel="noopener">https://github.com/JSBSim-Team/jsbsim</a>), © the JSBSim team, licensed under the <b>GNU Lesser General Public License v2.1</b> (<a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener">https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html</a>). The game loads it as a separate WebAssembly file (<code>assets/jsbsim_wasm-*.wasm</code>) only when <code>?fdm=jsbsim</code> is used. That file can be replaced with your own build of JSBSim. The JSBSim source is at the link above, and the exact build scripts are in the package below.</li>
-<li><b>@0x62/jsbsim-wasm</b> 1.2.4-beta.4 (<a href="https://github.com/0x62/jsbsim-wasm" target="_blank" rel="noopener">https://github.com/0x62/jsbsim-wasm</a>), © Benedict Lewis, MIT. It is the Emscripten build of JSBSim and its TypeScript SDK.</li>
-<li>The aircraft, engine and propeller files JSBSim flies (<code>jsbsim/</code>) were written for OpenAero DFW from the Cessna 172S POH, Roskam's <i>Airplane Flight Dynamics</i> (Part I, App. B), the Lycoming type certificate data and NACA TR-640. They are MIT, like the rest of the repository, and are not derived from the GPL aircraft that ship with JSBSim.</li></ul>
-<h2>Rapier physics (the ground vehicles)</h2>
-<ul><li><b>Rapier</b> (<code>@dimforge/rapier3d</code> 0.21.0, <a href="https://rapier.rs" target="_blank" rel="noopener">https://rapier.rs</a>, <a href="https://github.com/dimforge/rapier" target="_blank" rel="noopener">https://github.com/dimforge/rapier</a>), © Sébastien Crozet (Dimforge) and the Rapier contributors, licensed under the <b>Apache License 2.0</b> (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">https://www.apache.org/licenses/LICENSE-2.0</a>). The rigid-body engine that drives the tow tractor at KDFW. Loaded as a separate WebAssembly file (<code>assets/rapier_wasm3d_bg-*.wasm</code>) and its JavaScript bindings, unmodified, only after you start flying.</li></ul>
-<h2>Aircraft models</h2>
-<ul><li><b>Twin-jet</b> (<code>models/twinjet-v1.glb</code>, drawn for the 737-800): "jet airplane" by <b>weirdybeardyman</b>, <a href="https://opengameart.org/content/jet-airplane" target="_blank" rel="noopener">https://opengameart.org/content/jet-airplane</a>, <b>CC0 1.0</b> (public domain dedication). Changes: gear-down variant only; its external livery textures (not included in the source file) dropped for plain paint; objects renamed; scaled to the 737-800's 39.5 m length (its span is then 30.8 m; the real jet's is 35.8 m) and seated on the flight model's gear; meshopt-compressed (<code>scripts/models/blend-to-glb.py</code>, <code>scripts/build-models.mjs</code>). A generic airliner shape, not a Boeing replica, and no airline livery.</li>
-<li>Loaded with three.js's <code>GLTFLoader</code> and the <b>meshoptimizer</b> decoder (© Arseny Kapoulkine, MIT), bundled with the game.</li></ul>
-<h2>Imagery and elevation</h2>
-<ul><li>Satellite imagery © Esri, Maxar, Earthstar Geographics.</li>
-<li>Elevation: USGS 3DEP via AWS Terrain Tiles.</li>
-<li>Photorealistic 3D Tiles © Google (credited on screen while shown).</li></ul>
-<h2>Airspace</h2>
-<ul><li>DFW Class B shelves on the moving map (<code>airspace/dfw-classb-v1.json</code>, baked by <code>scripts/bake-airspace.mjs</code>): <b>FAA Aeronautical Information Services, Class Airspace</b> (<a href="https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Class_Airspace/FeatureServer/0" target="_blank" rel="noopener">https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Class_Airspace/FeatureServer/0</a>), a US Government work in the public domain. Simplified to 25 m. For reference, not for navigation.</li></ul>
-<h2>Sky</h2>
-<ul><li>Stars: the <b>Yale Bright Star Catalogue, 5th revised edition</b> (Hoffleit &amp; Warren, 1991), public domain, via the JSON conversion at <a href="https://github.com/brettonw/YaleBrightStarCatalog" target="_blank" rel="noopener">https://github.com/brettonw/YaleBrightStarCatalog</a> (<code>sky/stars-v1.bin</code>, baked by <code>scripts/bake-stars.mjs</code>).</li>
-<li>Moon position: the low-precision lunar series of <i>The Astronomical Almanac</i> (US Naval Observatory / HM Nautical Almanac Office), implemented in <code>src/sky.js</code>.</li></ul>
+<body><h1>达拉斯飞行模拟 · 素材与授权</h1>
+<h2>JSBSim 飞行动力学（<code>?fdm=jsbsim</code>）</h2>
+<ul><li><b>JSBSim</b> (<a href="https://github.com/JSBSim-Team/jsbsim" target="_blank" rel="noopener">https://github.com/JSBSim-Team/jsbsim</a>)，© JSBSim 团队，采用 <b>GNU 宽通用公共许可证 2.1</b> (<a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener">https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html</a>)。启用 <code>?fdm=jsbsim</code> 时，游戏会单独加载 WebAssembly 文件 <code>assets/jsbsim_wasm-*.wasm</code>。你可以用自行构建的 JSBSim 替换它。上方链接提供 JSBSim 源码，下列软件包提供对应版本的构建脚本。</li>
+<li><b>@0x62/jsbsim-wasm</b> 1.2.4-beta.4 (<a href="https://github.com/0x62/jsbsim-wasm" target="_blank" rel="noopener">https://github.com/0x62/jsbsim-wasm</a>)，© Benedict Lewis，采用 MIT 许可证。这个软件包包含使用 Emscripten 构建的 JSBSim 及其 TypeScript SDK。</li>
+<li><code>jsbsim/</code> 中的飞机、发动机和螺旋桨文件由 OpenAero DFW 项目编写，参考了塞斯纳 172S 飞行员操作手册、Roskam 所著 <i>Airplane Flight Dynamics</i> 第一部分附录 B、莱康明型号合格证数据以及 NACA TR-640。文件与本仓库同样采用 MIT 许可证，独立于 JSBSim 随附的 GPL 飞机模型。</li></ul>
+<h2>Rapier 地面车辆物理模拟</h2>
+<ul><li><b>Rapier</b>（<code>@dimforge/rapier3d</code> 0.21.0， <a href="https://rapier.rs" target="_blank" rel="noopener">https://rapier.rs</a> 和 <a href="https://github.com/dimforge/rapier" target="_blank" rel="noopener">https://github.com/dimforge/rapier</a> ），© Sébastien Crozet（Dimforge）与 Rapier 项目贡献者，采用 <b>Apache License 2.0</b> (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">https://www.apache.org/licenses/LICENSE-2.0</a>)。达拉斯／沃思堡机场的牵引车使用该刚体引擎。开始飞行后，游戏才加载独立的 WebAssembly 文件 <code>assets/rapier_wasm3d_bg-*.wasm</code> 和配套 JavaScript 绑定，二者均为原版。</li></ul>
+<h2>飞机模型</h2>
+<ul><li><b>双发客机</b>（<code>models/twinjet-v1.glb</code>，用于 737-800）使用 <b>weirdybeardyman</b> 的作品 “jet airplane” (<a href="https://opengameart.org/content/jet-airplane" target="_blank" rel="noopener">https://opengameart.org/content/jet-airplane</a>)，以 <b>CC0 1.0</b> 献给公有领域。移植时选用了放下起落架的版本，将源文件未附带的外部涂装贴图改为纯色，重命名了对象，并按 737-800 的 39.5 米机长缩放。缩放后模型翼展为 30.8 米，真机为 35.8 米。模型对齐了飞行模拟中的起落架，并使用 meshopt 压缩（<code>scripts/models/blend-to-glb.py</code> 和 <code>scripts/build-models.mjs</code>）。这是通用客机外形，未复刻波音机型，也未使用航空公司涂装。</li>
+<li>模型通过 three.js 的 <code>GLTFLoader</code> 和随游戏提供的 <b>meshoptimizer</b> 解码器（© Arseny Kapoulkine，MIT）加载。</li></ul>
+<h2>影像与高程</h2>
+<ul><li>卫星影像 © Esri、Maxar、Earthstar Geographics。</li>
+<li>高程来自 USGS 3DEP，由 AWS Terrain Tiles 提供。</li>
+<li>实景三维瓦片 © Google，显示时同步标注来源。</li></ul>
+<h2>空域</h2>
+<ul><li>动态地图上的达拉斯／沃思堡 B 类分层空域使用 <b>FAA Aeronautical Information Services, Class Airspace</b> (<a href="https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Class_Airspace/FeatureServer/0" target="_blank" rel="noopener">https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Class_Airspace/FeatureServer/0</a>)。该数据为美国政府的公有领域作品。地图由 <code>scripts/bake-airspace.mjs</code> 生成数据文件 <code>airspace/dfw-classb-v1.json</code>，按 25 米精度简化，仅供参考，请勿用于导航。</li></ul>
+<h2>星空</h2>
+<ul><li>恒星位置来自公有领域的 <b>耶鲁亮星星表第五次修订版</b>（Hoffleit 与 Warren，1991）。<code>scripts/bake-stars.mjs</code> 读取该星表的 JSON 版本，生成 <code>sky/stars-v1.bin</code>。星表转换项目见 <a href="https://github.com/brettonw/YaleBrightStarCatalog" target="_blank" rel="noopener">https://github.com/brettonw/YaleBrightStarCatalog</a> 。</li>
+<li><code>src/sky.js</code> 根据美国海军天文台与英国皇家航海历书局合编的 <i>The Astronomical Almanac</i>，用低精度月球级数计算月球位置。</li></ul>
 <h2>PlayLink 中文移植</h2>
 <ul><li>游戏源码 © 2026 Mutaaf Aziz，MIT。OpenAero DFW：<a href="https://github.com/mutaaf/openaero-dfw" target="_blank" rel="noopener">https://github.com/mutaaf/openaero-dfw</a> 。</li>
 <li>地形使用随包的 USGS 高程数据。联网卫星影像需主动开启，地图显示来源署名。</li>

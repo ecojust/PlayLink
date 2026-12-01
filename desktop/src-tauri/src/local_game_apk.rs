@@ -208,7 +208,7 @@ fn build(
     }
     let total = assets.iter().map(|a| a.metadata.len()).sum();
     progress(0, total)?;
-    let mut zip = android_game_host::archive(directory, HOST, id, (title, title), icon)
+    let mut zip = android_game_host::archive(directory, HOST, id, title, icon)
         .map_err(|e| e.to_string())?;
     let compressed = SimpleFileOptions::default()
         .compression_method(CompressionMethod::Deflated)
