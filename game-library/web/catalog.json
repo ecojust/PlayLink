@@ -2330,8 +2330,8 @@
         },
         {
           "path": "web/night-racer/android-entry.html",
-          "bytes": 1249820,
-          "sha256": "4ac53b51d11812ed1487f87ec00bb7c7eea001f3457ba4422f3b65465d2cbbe1"
+          "bytes": 1249819,
+          "sha256": "d3ed4901d390a06e7f65051cc85bb4ca684be5910d6e7de7b9a62b0b486159d6"
         },
         {
           "path": "web/night-racer/controller.css",
@@ -2525,8 +2525,8 @@
         },
         {
           "path": "web/night-racer/tv.html",
-          "bytes": 1249971,
-          "sha256": "dfa616d6827980baed068093086f76a36c72baef79443faa4b8720fcedebe969"
+          "bytes": 1249970,
+          "sha256": "8ce6c0bcd165d7d40d5666c35b8e6a2b6be6404542bc33dbc36dfc01138813b5"
         }
       ]
     },
@@ -9410,8 +9410,8 @@
         },
         {
           "path": "web/operation-ironhold/android-entry.html",
-          "bytes": 307982,
-          "sha256": "5b5124917466d0573aa2b0641086d24a9b76ca02e4f529157c6076770a6ff41c"
+          "bytes": 307935,
+          "sha256": "c2be7f6a00116c31bba2624dbafe2411cf4db01c13f4b60a86dd6bccab367376"
         },
         {
           "path": "web/operation-ironhold/controller.css",
@@ -9490,8 +9490,8 @@
         },
         {
           "path": "web/operation-ironhold/tv.html",
-          "bytes": 308133,
-          "sha256": "20e029ba238e0e59a564f64a14d5738c41cd63718bece2182a407f3181382af5"
+          "bytes": 308086,
+          "sha256": "4a7d0ce6d617406c5dc778b80bd8f196f99ad04f7418b97323835510343d7c09"
         }
       ]
     },

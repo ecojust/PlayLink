@@ -509,82 +509,82 @@ globalThis.PlayLinkChinese.install({
       <i class="ret thin vIn"></i><i class="ret thin vIn vInB"></i>
       <i class="center"></i>
     </div>
-    <div class="breath" id="breathTag">HOLD BREATH</div>
+    <div class="breath" id="breathTag">屏息</div>
   </div>
 
   <div id="mapWrap" class="panel">
-    <div class="lbl"><span>Tactical</span><span id="mapMode">SECTOR 7</span></div>
+    <div class="lbl"><span>战术地图</span><span id="mapMode">第七区</span></div>
     <canvas id="minimap" width="172" height="172"></canvas>
   </div>
 
   <div id="top">
     <div id="timer" class="mono">3:00</div>
-    <div id="objective"><b id="killCount">0</b> / 10 ELIMINATED</div>
+    <div id="objective"><b id="killCount">0</b> / 10 已击败</div>
   </div>
 
   <div id="feed"></div>
   <div id="comms"></div>
 
   <div id="vitals">
-    <div class="row"><span class="lbl">Vitals</span><span id="hpNum" class="mono">100</span></div>
+    <div class="row"><span class="lbl">生命</span><span id="hpNum" class="mono">100</span></div>
     <div class="bar"><span id="hpFill"></span></div>
-    <div class="sub row"><span class="lbl">Armor</span><span id="apNum" class="mono">50</span></div>
+    <div class="sub row"><span class="lbl">护甲</span><span id="apNum" class="mono">50</span></div>
     <div class="bar" style="height:8px"><span id="apFill"></span></div>
   </div>
 
   <div id="slots">
-    <div class="slot act" data-slot="0"><b>1</b><span>M4 CARBINE</span></div>
-    <div class="slot" data-slot="1"><b>2</b><span>KS-12 PUMP</span></div>
-    <div class="slot" data-slot="2"><b>3</b><span>P-9 SIDEARM</span></div>
-    <div class="slot" data-slot="3"><b>4</b><span>SR-7 LONGBOW</span></div>
+    <div class="slot act" data-slot="0"><b>1</b><span>M4 卡宾枪</span></div>
+    <div class="slot" data-slot="1"><b>2</b><span>KS-12 霰弹枪</span></div>
+    <div class="slot" data-slot="2"><b>3</b><span>P-9 手枪</span></div>
+    <div class="slot" data-slot="3"><b>4</b><span>SR-7 长弓</span></div>
   </div>
 
   <div id="ammo">
-    <div id="wname">M4 CARBINE</div>
-    <div id="wmode">FULL AUTO</div>
+    <div id="wname">M4 卡宾枪</div>
+    <div id="wmode">全自动</div>
     <div id="ammoRow"><span id="magNum" class="mono">30</span><span id="resNum" class="mono">/ 210</span></div>
     <div id="wicon"></div>
     <div id="reloadHint"></div>
   </div>
 </div>
 
-<div id="pause"><div class="t">PAUSED</div><div class="s">START / ENTER · 继续</div></div>
+<div id="pause"><div class="t">已暂停</div><div class="s">START／回车 · 继续</div></div>
 
 <div class="screen" id="startScreen">
-  <div class="slug tl">IRONHOLD // SECTOR 7</div>
-  <div class="slug br">10 HOSTILES · 03:00 ON THE CLOCK</div>
+  <div class="slug tl">IRONHOLD行动 · 第七区</div>
+  <div class="slug br">10 名敌人 · 限时 3 分钟</div>
   <div class="col">
-    <div class="eyebrow">CLASSIFIED // TASK FORCE IRONHOLD</div>
-    <div class="title">WAREHOUSE<br>DISTRICT<small>SECTOR 7 — HOSTILE</small></div>
+    <div class="eyebrow">机密 · IRONHOLD特遣队</div>
+    <div class="title">仓储<br>区<small>第七区 · 敌方控制</small></div>
     <div class="rule"></div>
     <div class="keys">
-      <div class="key"><kbd>手柄 ↑ ↓ / W S</kbd> <span>WALK · 前后移动</span></div>
-      <div class="key"><kbd>← → / MOUSE</kbd> <span>TURN · 转向</span></div>
-      <div class="key"><kbd>A / Z / LMB</kbd> <span>FIRE · 射击</span></div>
-      <div class="key"><kbd>B + ↑ ↓</kbd> <span>AIM · 瞄准俯仰</span></div>
-      <div class="key"><kbd>X / SPACE</kbd> <span>JUMP · 跳跃</span></div>
-      <div class="key"><kbd>Y / 1–4</kbd> <span>WEAPON · 切换装备</span></div>
+      <div class="key"><kbd>手柄 ↑ ↓ / W S</kbd> <span>前后移动</span></div>
+      <div class="key"><kbd>← → / MOUSE</kbd> <span>转向</span></div>
+      <div class="key"><kbd>A / Z / LMB</kbd> <span>射击</span></div>
+      <div class="key"><kbd>B + ↑ ↓</kbd> <span>调整瞄准高度</span></div>
+      <div class="key"><kbd>X / SPACE</kbd> <span>跳跃</span></div>
+      <div class="key"><kbd>Y / 1–4</kbd> <span>切换装备</span></div>
     </div>
-    <div class="cta">START / ENTER · 开始</div>
-    <div class="hint">ELIMINATE ALL 10 HOSTILES BEFORE THE CLOCK RUNS OUT</div>
+    <div class="cta">START／回车 · 开始</div>
+    <div class="hint">在倒计时结束前击败全部 10 名敌人。</div>
   </div>
 </div>
 
 <div class="screen hide" id="endScreen">
-  <div class="eyebrow" id="endTag">MISSION REPORT</div>
-  <div class="title" id="endTitle">MISSION FAILED</div>
-  <div id="endSub">SECTOR 7 — WAREHOUSE DISTRICT</div>
+  <div class="eyebrow" id="endTag">任务报告</div>
+  <div class="title" id="endTitle">任务失败</div>
+  <div id="endSub">第七区 · 仓储区</div>
   <div class="rule"></div>
   <div id="stats">
-    <div class="stat"><div class="v" id="sKills">0<span>/10</span></div><div class="k">ELIMINATIONS</div></div>
-    <div class="stat"><div class="v" id="sHeads">0</div><div class="k">HEADSHOTS</div></div>
-    <div class="stat"><div class="v" id="sAcc">0<span>%</span></div><div class="k">ACCURACY</div></div>
-    <div class="stat"><div class="v" id="sTime">0:00</div><div class="k">TIME SURVIVED</div></div>
+    <div class="stat"><div class="v" id="sKills">0<span>/10</span></div><div class="k">击败数</div></div>
+    <div class="stat"><div class="v" id="sHeads">0</div><div class="k">爆头数</div></div>
+    <div class="stat"><div class="v" id="sAcc">0<span>%</span></div><div class="k">命中率</div></div>
+    <div class="stat"><div class="v" id="sTime">0:00</div><div class="k">存活时间</div></div>
   </div>
-  <button class="btn" id="restartBtn">REDEPLOY</button>
+  <button class="btn" id="restartBtn">重新部署</button>
 </div>
 
-<div id="boot">LOADING ORDNANCE…</div>
+<div id="boot">正在加载装备…</div>
 <div id="err"></div>
 
 <script src="tv-input.js"></script>
