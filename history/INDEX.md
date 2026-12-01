@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-01-001](2026-12-01-001.md) | in_progress | 发布桌面客户端新版 | 正在准备 0.10.7。 |
 | [2026-11-30-012](2026-11-30-012.md) | completed | 游戏列表与手柄 SDK | 卡片下载置顶、立体手柄按键反馈及网页 SDK 已实现；219 项桌面 UI 回归通过。[PR #171](https://github.com/ecojust/pureTV/pull/171) |
 | [2026-11-30-011](2026-11-30-011.md) | completed | 发布桌面客户端新版 | [0.10.6 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.6) 已发布，五个文件重新下载并通过校验。[发布验收](../desktop/docs/release-0.10.6-evidence/) |
 | [2026-11-30-010](2026-11-30-010.md) | completed | Web 游戏原名与原作者 | 56 款 Web 游戏核对原名与署名，桌面卡片兼容旧目录。[PR #166](https://github.com/ecojust/pureTV/pull/166) |

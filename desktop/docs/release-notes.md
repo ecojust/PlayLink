@@ -1,16 +1,19 @@
-# pureTV Manager 0.10.6
+# pureTV Manager 0.10.7
 
 ## 简体中文
 
-- 在「游戏」页点击右上角的手柄图标，即可测试 USB、蓝牙或 pureTV Wi-Fi 手柄。按住按键时，对应按键会高亮，松开后复位。支持模拟输入的 USB 或蓝牙手柄还可查看扳机和摇杆读数。
-- 线上游戏卡片使用原作名称，并在标题下显示原作者。本地游戏可在 `game.json` 的 `author` 字段填写原作者，缺少署名时卡片会显示「未知作者」。
+- 「线上游戏」现在只显示游戏卡片。已下载的游戏排在当前分类的最前面，封面上的「已下载」标签使用荧光绿。
+- 在「游戏」页右上角打开手柄测试，每只已连接的手柄都有自己的 3D 模型。同时按住多个按键，它们会一起高亮，松开后各自复位。标准 USB 或蓝牙手柄的摇杆也会跟随移动。
+- 网页游戏开发者可以把单文件 `puretv-gamepad.js` 复制到游戏目录，通过同一个接口读取 pureTV Wi-Fi 手柄和浏览器标准手柄的输入。「果园贪吃蛇」和「五步冲线」都提供了可离线运行的接入示例。[SDK 接入说明](https://github.com/ecojust/pureTV/blob/desktop-v0.10.7/puretv-joystick/README.md)
 
 ## 繁體中文
 
-- 在「遊戲」頁點選右上角的手把圖示，即可測試 USB、藍牙或 pureTV Wi-Fi 手把。按住按鍵時，對應按鍵會亮起，放開後恢復。支援類比輸入的 USB 或藍牙手把也可查看扳機鍵與搖桿讀數。
-- 線上遊戲卡片使用原作名稱，並在標題下顯示原作者。本機遊戲可在 `game.json` 的 `author` 欄位填寫原作者，缺少署名時卡片會顯示「未知作者」。
+- 「線上遊戲」現在只顯示遊戲卡片。已下載的遊戲排在目前分類的最前面，封面上的「已下載」標籤使用螢光綠。
+- 在「遊戲」頁右上角開啟手把測試，每支已連線的手把都有自己的 3D 模型。同時按住多個按鍵，它們會一起亮起，放開後各自復位。標準 USB 或藍牙手把的搖桿也會跟著移動。
+- 網頁遊戲開發者可以將單一檔案 `puretv-gamepad.js` 複製到遊戲資料夾，透過同一個介面讀取 pureTV Wi-Fi 手把和瀏覽器標準手把的輸入。「果園貪吃蛇」和「五步衝線」都提供可離線執行的範例。[SDK 使用說明](https://github.com/ecojust/pureTV/blob/desktop-v0.10.7/puretv-joystick/README.md)
 
 ## English
 
-- Select the gamepad icon in the upper-right corner of **Games** to test a USB, Bluetooth or pureTV Wi-Fi controller. Buttons light up while held and clear on release. USB and Bluetooth controllers with analog inputs also show trigger pressure and stick positions.
-- Online game cards show each original title with its author underneath. For a local game, set the optional `author` field in `game.json` to credit its creator. Cards without a credit show **Unknown author**.
+- **Online games** now shows only game cards. Downloaded games appear first in the selected category, with a neon green **Downloaded** label on each cover.
+- Open the gamepad tester in the upper-right corner of **Games** to see a 3D model for each connected controller. Buttons light up together when held and clear individually on release. The sticks on the model also follow movement on standard USB and Bluetooth gamepads.
+- Web game developers can copy `puretv-gamepad.js` into a game folder and use one interface for pureTV Wi-Fi controllers and standard browser gamepads. The Snake and Button Race examples include an offline copy of the SDK. [SDK guide](https://github.com/ecojust/pureTV/blob/desktop-v0.10.7/puretv-joystick/README.md)
