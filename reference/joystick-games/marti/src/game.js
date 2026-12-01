@@ -67,6 +67,7 @@ const WATER_X = 170;
 // ---------- i18n ----------
 const I18N = {
   zh: {
+    gameLogo: '海鸥疾行',
     tagline: '飞越博斯普鲁斯海峡，寻找热腾腾的芝麻面包圈',
     how: ['<b>转向：</b>使用方向键或左摇杆', '<b>俯冲：</b>按住 A 下降，松开爬升', '<b>叼面包圈：</b>补充体力，累积连击，乘上顺风', '<b>避开：</b>桥梁、船桅和风筝。对手的鸟群会抢你的面包圈'],
     start: '开始', retry: '再玩一次', cont: '观看广告后继续', resume: '继续', menu: '主菜单', restart: '重新开始',
@@ -89,6 +90,7 @@ const I18N = {
     news: '更新', newsTitle: '更新内容', achTitle: '成就', otherGames: '更多游戏', newAch: '新成就', beatBest: '刷新了最高分！'
   },
   tr: {
+    gameLogo: 'Martı',
     tagline: 'Boğaz’ın üstünde, simit peşinde bir martı koşusu',
     how: [
       '<b>Yön:</b> yön tuşları veya sol analog çubuk',
@@ -127,6 +129,7 @@ const I18N = {
     aw1km: 'Martı: ilk 1 km', awChick: 'Martı: yavru büyüdü',
   },
   en: {
+    gameLogo: 'Martı',
     tagline: 'A seagull run over the Bosphorus, hunting simit',
     how: [
       '<b>Steer:</b> use the D-pad or left stick',
