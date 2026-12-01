@@ -82,11 +82,9 @@
 
 Open **Games → Online games** in pureTV Manager and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. In 0.10.3, **Local games** lets you register a title and cover for your web game, test controller input with `puretv-games`, and install the game on a TV from its card. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
 
-Horizon Drive supports keyboard, standard gamepads and pureTV phone or Wi-Fi controllers. The TV version starts at low graphics quality. Manager 0.10.3 fixes silent driving sounds and cockpit music in Horizon Drive on macOS. [Controls and TV verification (Chinese)](reference/docs/guide/horizon-drive/README.md)
+Games that support saves store progress on your device. Open the game in the same browser or app to load your save.
 
-Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 3.63 km circuit from Century Avenue past the Oriental Pearl Tower and back along the Huangpu River. [Play in English](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en) · [Route and controls (Chinese)](reference/docs/guide/lujiazui-drive/README.md)
-
-Open Emberwake in the game library and choose **Esc → Save** to save your progress. After death, play resumes from your checkpoint. [Play in English](https://ecojust.github.io/pureTV/games/emberwake/tv.html?lang=en) · [Controls (Chinese)](reference/docs/guide/emberwake/README.md)
+On a computer, you can use a USB or Bluetooth gamepad, or connect a pureTV Wi-Fi controller through pureTV Manager. If a TV game shows a pairing code, scan it with a phone on the same local network to use the phone as a controller.
 
 <!-- game-index:start -->
 
@@ -234,15 +232,9 @@ Open Emberwake in the game library and choose **Esc → Save** to save your prog
 
 <!-- game-index:end -->
 
-MAAD MAXXING requires a GPU and browser with WebGPU support. On Android TV, the system WebView must also support WebGPU. Starry Nightrider runs offline in single-player mode and stores your personal best on the device.
-
-长风 · Long Wind requires WebGL 2. The GitHub Pages version loads character models and motion capture from the author’s site. The Manager download and TV package use built-in procedural characters and support offline play.
-
-KINDLE requires WebGL 2. Its macOS 0.1.0 package passed native Apple Silicon and Rosetta testing. The game did not finish initializing on the Intel Mac test runner. The signed Android TV 0.1.1 build has only partial emulator verification.
-
 ### Game sources, authors and licenses
 
-Licenses apply to the source revision used by pureTV. The author column credits the creators of Super Mario Bros., Jackal, Battle City, Tetris and Magic Jewelry. The code licenses for these five entries cover the independent pureTV implementations by ecojust / 桔子桑. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
+Licenses apply to the source revision used by pureTV. For games independently implemented by ecojust / 桔子桑, the author column credits the original creators and the code license covers the pureTV implementation. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
 
 | Game | Original repository or release page | Author | Game code license |
 | --- | --- | --- | --- |

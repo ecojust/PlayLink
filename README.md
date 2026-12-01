@@ -82,11 +82,9 @@
 
 在 pureTV Manager 的「游戏 → 线上游戏」中点击封面即可游玩，支持离线的游戏会在首次打开时下载。用「部署到电视」可将目录中的游戏安装到已连接的电视。在 0.10.3 的「本地游戏」可登记自制网页游戏的名称和封面，通过 `puretv-games` MCP 测试手柄，再从卡片将游戏打包安装到电视。[开发者接入说明](desktop/docs/mcp.md) · [电脑游玩与电视部署](reference/docs/guide/README.md#从网页游戏准备电视-apk) · [游戏工程与独立安装包](reference/joystick-games/README.md)
 
-《Horizon Drive》支持键盘、标准手柄和 pureTV 手机 / Wi-Fi 手柄。电视默认使用低画质。0.10.3 修复了 macOS 管理器中《Horizon Drive》的驾驶音效和车内配乐无声的问题。[操作与电视验证](reference/docs/guide/horizon-drive/README.md)
+支持存档的游戏可将进度保存在本机，下次用同一浏览器或应用打开时即可读档。
 
-《陆家嘴驾驶》沿用《Horizon Drive》的车辆和操控。沿 3.63 公里的上海陆家嘴环线，从世纪大道驶过东方明珠，再沿黄浦江岸返回。[开始驾驶](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html) · [路线与操作](reference/docs/guide/lujiazui-drive/README.md)
-
-在游戏库打开《长夜薪火》即可游玩。按 **Esc → 存档** 保存进度，角色死亡后会自动从存档继续。[直接游玩](https://ecojust.github.io/pureTV/games/emberwake/tv.html) · [按键说明](reference/docs/guide/emberwake/README.md)
+在电脑上可以使用 USB 或蓝牙手柄，也可以通过 pureTV Manager 连接 pureTV Wi-Fi 手柄。电视游戏显示配对二维码时，用同一局域网内的手机扫码即可将手机当作手柄。
 
 <!-- game-index:start -->
 
@@ -234,15 +232,9 @@
 
 <!-- game-index:end -->
 
-《MAAD MAXXING》需要支持 WebGPU 的显卡和浏览器，电视还需支持 WebGPU 的 Android System WebView。《Starry Nightrider》为离线单人版，最高分保存在当前设备。
-
-《长风 · Long Wind》需要 WebGL 2。GitHub Pages 网页版从作者站点加载角色模型和动作捕捉动画。管理器下载版和电视包使用内置的程序化角色，可离线游玩。
-
-KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式下通过验证，Intel Mac 测试机未能完成初始化。Android TV 0.1.1 已签名，模拟器仅完成部分原生手柄验证。
-
 ### 游戏来源、作者与许可证
 
-许可证按 pureTV 收录的源码版本列出。《Super Mario Bros.》《Jackal》《Battle City》《Tetris》和《Magic Jewelry》的作者栏列出原作开发者，代码许可证适用于 ecojust / 桔子桑为 pureTV 编写的独立实现。游戏所用音乐、美术、字体和第三方库的授权见各游戏随附声明。
+许可证按 pureTV 收录的源码版本列出。对于由 ecojust / 桔子桑独立实现的已有作品，作者栏列出原作开发者，代码许可证适用于对应的 pureTV 实现。游戏所用音乐、美术、字体和第三方库的授权见各游戏随附声明。
 
 | 游戏 | 原仓库或发布页 | 作者 | 游戏代码许可证 |
 | --- | --- | --- | --- |
