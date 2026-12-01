@@ -2220,8 +2220,8 @@
         },
         {
           "path": "web/ponpoko-kart/game.js",
-          "bytes": 2230823,
-          "sha256": "32ee00782bbb61996cd1f23c14cff10ec01defaede6a4c648eded6d24de9fddf"
+          "bytes": 2229799,
+          "sha256": "302eab4da4485148f291032b3cbe66fca7cee1b255eb22f74dc67cdc59077fcd"
         },
         {
           "path": "web/ponpoko-kart/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
