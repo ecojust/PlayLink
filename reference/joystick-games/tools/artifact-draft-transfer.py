@@ -91,12 +91,18 @@ def source_registry(client, source):
     evidence = {'sourceCommit': source, 'path': path, 'bytes': size, 'sha256': hashlib.sha256(raw).hexdigest(), 'gitBlobSha': blob, 'apiPath': endpoint}
     return registry, evidence
 
+def matches_repository(repository):
+    # Historical Actions receipts use the previous name. Bind those to GitHub's immutable repository ID.
+    return (repository.get('full_name') == REPO or
+            (repository.get('full_name') == 'ecojust/pureTV' and repository.get('id') == 1429924837))
+
+
 def source_identity(run, artifact, jobs, request, now=None, registry_source=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     for number in (run['id'], run['run_attempt'], run['repository']['id'], run['head_repository']['id'], artifact['id']):
         positive(number)
     require(run['id'] == request['run'] and run['run_attempt'] == request['attempt'] and run['head_sha'] == request['source'], 'wrong_run_source_attempt')
-    require(run['repository']['full_name'] == REPO and run['head_repository']['full_name'] == REPO, 'wrong_repository')
+    require(matches_repository(run['repository']) and matches_repository(run['head_repository']), 'wrong_repository')
     require(run['repository']['id'] == run['head_repository']['id'], 'fork_repository')
     require(run['path'] in WORKFLOWS and run['event'] == 'workflow_dispatch', 'workflow_not_allowed')
     # The run may still be testing. Only the producing job/upload must be complete.

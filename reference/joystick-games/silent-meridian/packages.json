@@ -14,7 +14,7 @@
     "targetSdk": 29,
     "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
     "buildRunId": 45517718277,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517718277",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517718277",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -34,7 +34,7 @@
         "sourceCommit": "142111f95a7f6e25fb04edc9b09cf0d3695e49aa",
         "buildRunId": "44877723134",
         "nativeRuntimePassed": true,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/44877723134",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/44877723134",
         "qaRunId": 44878428322,
         "qaExportCommit": "7ce48cc7326782930a078633ab2f3b1457499422",
         "verification": "docs/releases/0.1.0/android.json"
@@ -48,18 +48,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45519045348,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/silent-meridian-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/silent-meridian-windows-verification.json",
     "files": [
       {
         "file": "silent-meridian-windows-x64-setup.exe",
         "bytes": 17086371,
         "sha256": "5cae9fa88133bab66d561f88fe99c2ab29b902dfcaaa98ac21845235f087b8b5",
         "assetId": 789480712,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/silent-meridian-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/silent-meridian-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/silent-meridian/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/silent-meridian/packages.json"
   },
   "macos": {
     "version": "0.1.1",
@@ -68,18 +68,18 @@
     "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
     "buildRunId": 45517684294,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/silent-meridian-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/silent-meridian-macos-verification.json",
     "files": [
       {
         "file": "silent-meridian-macos.dmg",
         "bytes": 18832260,
         "sha256": "6766f070f491e250d69c79df32efc843e583ff96f1a0fdd98e8b04b4a69b1bdf",
         "assetId": 789427090,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/silent-meridian-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/silent-meridian-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/silent-meridian/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/silent-meridian/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

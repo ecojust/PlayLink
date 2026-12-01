@@ -1,5 +1,5 @@
 (() => {
-  // ../shared/web/controller-clients.js
+  // ../../../workspace/PlayLink/reference/joystick-games/shared/web/controller-clients.js
   (function(root) {
     "use strict";
     var actions = ["a", "b", "start", "select"];
@@ -142,10 +142,11 @@
       container.hidden = rows.length === 0;
     }
     root.PlayLinkControllerAdapter = { create, renderClients };
+    root.PureTVControllerAdapter = root.PlayLinkControllerAdapter;
     if (typeof module !== "undefined" && module.exports) module.exports = root.PlayLinkControllerAdapter;
   })(typeof window !== "undefined" ? window : globalThis);
 
-  // ../shared/web/input.js
+  // ../../../workspace/PlayLink/reference/joystick-games/shared/web/input.js
   var BUTTONS = Object.freeze(["UP", "DOWN", "LEFT", "RIGHT", "START", "A", "B", "X", "Y"]);
   var empty = () => Object.fromEntries(BUTTONS.map((key) => [key, false]));
   var copy = (value) => JSON.parse(JSON.stringify(value));

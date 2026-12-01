@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520953824,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45520953824",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45520953824",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -34,7 +34,7 @@
         "sourceCommit": "c0f229230d92ab2d7458b9441cd1aa13a68ad535",
         "buildRunId": 45438957573,
         "nativeRuntimePassed": true,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/45438957573",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45438957573",
         "verification": "docs/releases/0.1.0/android.json"
       }
     ]
@@ -46,18 +46,18 @@
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520887500,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kaboom-arena-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kaboom-arena-windows-verification.json",
     "files": [
       {
         "file": "kaboom-arena-windows-x64-setup.exe",
         "bytes": 1347010,
         "sha256": "09d2d921d9b21f848e588f5defb8de509ade15e0f51eb1d19e9c5cd42f8a9db3",
         "assetId": 789495824,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kaboom-arena-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kaboom-arena-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/kaboom-arena/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/kaboom-arena/packages.json"
   },
   "macos": {
     "version": "0.1.1",
@@ -66,18 +66,18 @@
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520887613,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kaboom-arena-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kaboom-arena-macos-verification.json",
     "files": [
       {
         "file": "kaboom-arena-macos.dmg",
         "bytes": 2458426,
         "sha256": "b085ae0ee6df07bc6617c781af6aab37b3a47a10791aa8e52e7d0781f60d70ee",
         "assetId": 789486757,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kaboom-arena-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kaboom-arena-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/kaboom-arena/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/kaboom-arena/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

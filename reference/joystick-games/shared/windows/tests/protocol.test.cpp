@@ -3,8 +3,8 @@
 #include <iostream>
 #include <stdexcept>
 
-using puretv::ControllerProtocol;
-using puretv::Json;
+using playlink::ControllerProtocol;
+using playlink::Json;
 #define REQUIRE(condition) do { if (!(condition)) throw std::runtime_error(std::string(__FILE__) + ":" + std::to_string(__LINE__) + " " #condition); } while (false)
 
 static Json player(const ControllerProtocol& s) { return s.snapshot().at("players").at(0); }

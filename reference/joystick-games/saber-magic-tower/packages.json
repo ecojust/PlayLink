@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "6eeb8a33800811d8d5a2d9cc7bf0fe63dd9ccca8",
     "buildRunId": 45516560438,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45516560438",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45516560438",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -33,7 +33,7 @@
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
         "sourceCommit": "b74064b608b40d9de94cd902de634ffe2fc6bc16",
         "buildRunId": 44818910621,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/44818910621"
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/44818910621"
       },
       {
         "status": "verified",
@@ -49,7 +49,7 @@
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
         "sourceCommit": "51b66da764ede1513911802c922679fc23f93a91",
         "buildRunId": 44824074057,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/44824074057",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/44824074057",
         "nativeRuntimePassed": true,
         "qaRunId": 44824074057,
         "qaRunAttempt": 1,
@@ -68,14 +68,14 @@
     "sourceCommit": "056f922ec1bae4540b8af0afc21c4f0e44984f20",
     "buildRunId": 45517860155,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-macos-verification.json",
     "files": [
       {
         "file": "saber-magic-tower-macos.dmg",
         "bytes": 18866032,
         "sha256": "1e4b162627b9505a21e0789214167f9a178ea5116c1b73f3168dee2395a8ed08",
         "assetId": 789439021,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-macos.dmg",
         "storage": "github-release-asset"
       }
     ]
@@ -87,14 +87,14 @@
     "sourceCommit": "056f922ec1bae4540b8af0afc21c4f0e44984f20",
     "buildRunId": 45517860155,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-windows-verification.json",
     "files": [
       {
         "file": "saber-magic-tower-windows-x64-setup.exe",
         "bytes": 12860501,
         "sha256": "9c2f8a6fd04feffc19ab9002fa458a8e7ffa350d974c928c79e5269c4fe10f90",
         "assetId": 789437914,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ]

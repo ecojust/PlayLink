@@ -14,7 +14,7 @@
     "targetSdk": 29,
     "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
     "buildRunId": 45517718007,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517718007",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517718007",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -69,18 +69,18 @@
     "sourceCommit": "bdcfab17c174c1a6fa775ef23dc90bb4106a5d78",
     "buildRunId": 45517201911,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/night-racer-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/night-racer-macos-verification.json",
     "files": [
       {
         "file": "night-racer-macos.dmg",
         "bytes": 23111285,
         "sha256": "e88a0150ebc56b03068d1d891e9790980feca0188fe25db279b12dd406f131da",
         "assetId": 789412763,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/night-racer-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/night-racer-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/night-racer/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/night-racer/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,
@@ -92,17 +92,17 @@
     "sourceCommit": "bdcfab17c174c1a6fa775ef23dc90bb4106a5d78",
     "buildRunId": 45524251315,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/night-racer-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/night-racer-windows-verification.json",
     "files": [
       {
         "file": "night-racer-windows-x64-setup.exe",
         "bytes": 21859568,
         "sha256": "7aa257d9ee2c9994e9f39454d25d5845d4e2e109cb121c75bb52df9b80efdc8c",
         "assetId": 789409979,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/night-racer-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/night-racer-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/night-racer/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/night-racer/packages.json"
   }
 }

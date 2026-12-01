@@ -37,7 +37,7 @@ SIGNER_NAMES = {SELF, WORKFLOW, PIN_PATH, 'reference/joystick-games/tools/androi
 CONTENTS = {'AndroidManifest.xml', 'resources.arsc', 'classes.dex', 'assets/graphics.js'}
 SIGNATURES = {'META-INF/MANIFEST.MF', 'META-INF/PURETV.SF', 'META-INF/PURETV.RSA'}
 ORIGINAL = {
-    'repository': REPO, 'sourceSha': '4b6cf0b8cba288eae66bcae2ef2784acc279a695',
+    'repository': 'ecojust/pureTV', 'sourceSha': '4b6cf0b8cba288eae66bcae2ef2784acc279a695',
     'runId': 44625676430, 'runAttempt': 1, 'artifactId': 14579726223,
     'artifactName': 'joystick-android-signed', 'artifactBytes': 104996375,
     'artifactSha256': 'b6690049690175943c906ddd4277705c46c5e235770aa5c1ffbd6da1ab4c94fc',

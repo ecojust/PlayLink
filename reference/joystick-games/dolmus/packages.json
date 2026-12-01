@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "056f922ec1bae4540b8af0afc21c4f0e44984f20",
     "buildRunId": 45517835866,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517835866",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517835866",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -34,7 +34,7 @@
         "sourceCommit": "42b83ed4afd096ed09ac5186684c4f9f87894868",
         "buildRunId": 45437983950,
         "nativeRuntimePassed": true,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/45437983950",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45437983950",
         "verification": "docs/releases/0.1.0/android.json"
       }
     ]
@@ -46,18 +46,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45519045348,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dolmus-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dolmus-windows-verification.json",
     "files": [
       {
         "file": "dolmus-windows-x64-setup.exe",
         "bytes": 1817997,
         "sha256": "0d5e56deeec4b0b88488bdc67d1825dfea53445e90651fbb543d6703e361c1ac",
         "assetId": 789479372,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dolmus-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dolmus-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dolmus/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dolmus/packages.json"
   },
   "macos": {
     "version": "0.1.1",
@@ -66,18 +66,18 @@
     "sourceCommit": "c44a7537b6cf18cc371b9dc5743b814002b00498",
     "buildRunId": 45517438601,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dolmus-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dolmus-macos-verification.json",
     "files": [
       {
         "file": "dolmus-macos.dmg",
         "bytes": 3113229,
         "sha256": "8a7b6a57c13cded8fe0d7c2d1893de6637d491f7a574a12c6c8a97bdf073c229",
         "assetId": 789419622,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dolmus-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dolmus-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dolmus/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dolmus/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

@@ -81,7 +81,11 @@ def verify_apk_catalog():
         if game['gameDir'] != 'reference/joystick-games/' + game['id']:
             raise ValueError(f"Unexpected game directory: {game['gameDir']}")
         if game.get('android'):
-            check_android(game['id'], game['android'])
+            # The frozen client manifest records the repository URL at release time.
+            android = game['android'].copy()
+            if 'url' in android:
+                android['url'] = android['url'].replace('/ecojust/pureTV/', '/ecojust/PlayLink/', 1)
+            check_android(game['id'], android)
     desktop = [(game['id'], check_android(game['id'], game))
                for game in read_json('tools/pc-games/catalog.json')]
 

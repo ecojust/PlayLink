@@ -44,7 +44,7 @@ SOURCE_FILES = {
     'joystick-games/qa/android/install_confirmation.py': {'bytes': 13439, 'sha256': '22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4'},
     'joystick-games/qa/android/build-observer.py': {'bytes': 3661, 'sha256': '7010b023cfd691d7a2179c45e91a25639d97a1af31622886e90954a3e0b7e4df'},
     'joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java': {'bytes': 11264, 'sha256': 'c3c3389d80a713c86c294453fdf70ab65042fda1fe65b5fd44f68218a0492305'},
-    'playlink-joystick/joystick_sdk.py': {'bytes': 2188, 'sha256': 'c5e18886fce56edf6c653640f056e01fe588403378f174c48553a054c1f9b023'},
+    'puretv-joystick/joystick_sdk.py': {'bytes': 2188, 'sha256': 'c5e18886fce56edf6c653640f056e01fe588403378f174c48553a054c1f9b023'},
     'joystick-games/tools/android-build.py': {'bytes': 13049, 'sha256': 'be47887c8fa964e0a17c8fc3d8ba3195e5ae503af4bbd728afab24bd9453277b'},
     'joystick-games/tools/qa-plan.py': {'bytes': 7106, 'sha256': '8fa99646235d8d3369e6606b94b1facaafda934dcc1df3ad693233f9bcfe6e54'},
     PLAN_PATH: {'bytes': 12109, 'sha256': '8306e5b2ad54cf35eb2602db045711572e35a728478e668fc65a6fb962ad157f'},
@@ -83,7 +83,7 @@ def validate_qa_run(run):
     require((run['id'], run['run_attempt'], run.get('head_sha')) == (QA['run'], QA['attempt'], QA['source']), 'wrong_qa_identity')
     require(run.get('path') == QA_WORKFLOW and run.get('event') == 'workflow_dispatch', 'wrong_qa_workflow')
     repo, head = run.get('repository', {}), run.get('head_repository', {})
-    require(repo.get('full_name') == head.get('full_name') == origin.REPO and origin.positive(repo.get('id')) == origin.positive(head.get('id')), 'wrong_qa_repository')
+    require(origin.matches_repository(repo) and origin.matches_repository(head) and origin.positive(repo.get('id')) == origin.positive(head.get('id')), 'wrong_qa_repository')
     require(run.get('status') == 'completed' and run.get('conclusion') == 'success', 'qa_not_completed_successfully')
 
 
@@ -175,7 +175,7 @@ def validate_qa_export(reader):
     require(binding.get('status') == 'passed' and binding.get('qaSourceSha') == QA['source'] and str(binding.get('qaRunId')) == str(QA['run']), 'qa_input_binding_failed')
     require(binding.get('artifactSourceSha') == REQUEST['source'] and str(binding.get('artifactRunId')) == str(REQUEST['run']) and binding.get('artifactExportCommit') is None, 'qa_wrong_package_source')
     art = binding.get('artifactOrigin', {})
-    require(art.get('kind') == 'github-actions-signed-artifact' and art.get('repository') == origin.REPO and
+    require(art.get('kind') == 'github-actions-signed-artifact' and art.get('repository') in (origin.REPO, 'ecojust/pureTV') and
             type(art.get('artifactId')) is int and art['artifactId'] == REQUEST['artifact'] and
             type(art.get('artifactRunAttempt')) is int and art['artifactRunAttempt'] == 1 and
             str(art.get('artifactRunId')) == str(REQUEST['run']) and art.get('artifactSourceSha') == REQUEST['source'] and

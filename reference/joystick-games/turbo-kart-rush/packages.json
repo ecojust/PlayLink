@@ -14,7 +14,7 @@
     "targetSdk": 29,
     "sourceCommit": "c44a7537b6cf18cc371b9dc5743b814002b00498",
     "buildRunId": 45517465333,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517465333",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517465333",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -52,18 +52,18 @@
     "sourceCommit": "c44a7537b6cf18cc371b9dc5743b814002b00498",
     "buildRunId": 45517438601,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos-verification.json",
     "files": [
       {
         "file": "turbo-kart-rush-macos.dmg",
         "bytes": 3346813,
         "sha256": "d339e3a70a6aeaf847a34b51f47d1f9c5ce8d8bcfbf59ea2081346f45686f0a7",
         "assetId": 789417211,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/turbo-kart-rush/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/turbo-kart-rush/packages.json"
   },
   "windows": {
     "version": "0.1.4",
@@ -72,18 +72,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45519045348,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-windows-verification.json",
     "files": [
       {
         "file": "turbo-kart-rush-windows-x64-setup.exe",
         "bytes": 1209343,
         "sha256": "50f827eabe0101bbe31b0703a06328659f6e66db19b7298307b036b405e7ff30",
         "assetId": 789480652,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/turbo-kart-rush/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/turbo-kart-rush/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

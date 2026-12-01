@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "c44a7537b6cf18cc371b9dc5743b814002b00498",
     "buildRunId": 45517464251,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517464251",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517464251",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -33,7 +33,7 @@
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
         "sourceCommit": "b74064b608b40d9de94cd902de634ffe2fc6bc16",
         "buildRunId": 44818910621,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/44818910621"
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/44818910621"
       },
       {
         "status": "verified",
@@ -49,7 +49,7 @@
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
         "sourceCommit": "51b66da764ede1513911802c922679fc23f93a91",
         "buildRunId": 44824074057,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/44824074057",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/44824074057",
         "nativeRuntimePassed": true,
         "qaRunId": 44824074057,
         "qaRunAttempt": 1,
@@ -68,14 +68,14 @@
     "sourceCommit": "bc77c1ec350ea281d76f5e6f5f34271579723c6f",
     "buildRunId": 45523601025,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/operation-ironhold-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/operation-ironhold-macos-verification.json",
     "files": [
       {
         "file": "operation-ironhold-macos.dmg",
         "bytes": 19070435,
         "sha256": "b284632655f5609a5df6ad3dea735ef5bb2e6817050c71ec5851498036d0ae78",
         "assetId": 789539989,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/operation-ironhold-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/operation-ironhold-macos.dmg",
         "storage": "github-release-asset"
       }
     ]
@@ -87,14 +87,14 @@
     "sourceCommit": "bc77c1ec350ea281d76f5e6f5f34271579723c6f",
     "buildRunId": 45523601025,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/operation-ironhold-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/operation-ironhold-windows-verification.json",
     "files": [
       {
         "file": "operation-ironhold-windows-x64-setup.exe",
         "bytes": 13041995,
         "sha256": "972f878add392aca7816f048fa00aa7f55efecb6ecb2cc5343ee6b7ae5150103",
         "assetId": 789546480,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/operation-ironhold-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/operation-ironhold-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ]

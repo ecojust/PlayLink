@@ -2483,6 +2483,23 @@ try {
     await marketCard(p,latest).locator('[data-act="download-market"]').click();await result(p,'success');await acknowledge(p);
     assert.deepEqual((await marketRequests(p)).filter(value=>value.command==='download_market_item'),[{command:'download_market_item',id:latest.id,revision:'d'.repeat(64)}],'Fallback uses the refreshed revision and latest APK identifier');
   },withoutAdb(),{marketCatalog:versionedStore});
+  const brandedStore = marketCatalog();
+  for (const [index, folder, name] of [[0, 'media/putrtv-store', 'putrtv-store'], [2, 'launcher/puretv', 'pureTV']]) {
+    const item = brandedStore.items[index];
+    item.name = name;
+    item.fileName = name + '-' + item.version + '.apk';
+    item.id = folder + '/' + item.fileName;
+  }
+  await check('market search finds PlayLink products under their released APK names', async p => {
+    await openMarket(p);
+    await p.locator('[name="marketSearch"]').fill('PlayLink');
+    assert.equal(await p.locator('.market-card h2').innerText(), 'PlayLink 商城');
+    await p.locator('[data-market-category="launcher"]').click();
+    await p.locator('[name="marketSearch"]').fill('PlayLink');
+    assert.equal(await p.locator('.market-card h2').innerText(), 'PlayLink Launcher');
+    assert.equal(await p.locator('.market-file').innerText(), brandedStore.items[2].fileName);
+  }, withoutAdb(), {marketCatalog:brandedStore});
+
   const unsafeMarket=marketCatalog();unsafeMarket.items[0].name='<img src=x onerror="window.__xss=true">';
   unsafeMarket.items[0].provider='<img src=x onerror="window.__xss=true">作者 & "团队"';
   await check('market discovers categorized APKs without ADB and escapes repository metadata',async p=>{

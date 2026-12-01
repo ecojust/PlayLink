@@ -334,6 +334,7 @@
           container.hidden = rows.length === 0;
         }
         root.PlayLinkControllerAdapter = { create, renderClients };
+        root.PureTVControllerAdapter = root.PlayLinkControllerAdapter;
         if (typeof module !== "undefined" && module.exports) module.exports = root.PlayLinkControllerAdapter;
       })(typeof window !== "undefined" ? window : globalThis);
     }

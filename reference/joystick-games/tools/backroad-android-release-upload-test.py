@@ -58,7 +58,13 @@ class Fake:
     def __init__(self, body=None):
         self.body = body or archive_bytes()
         self.artifact_constant = {'name': m.ARTIFACT['name'], **m.record(self.body)}
-        self.release = load(FIX / 'release.json'); self.assets = copy.deepcopy(self.release['assets'])
+        self.release = load(FIX / 'release.json')
+        # GitHub returns canonical release URLs after a repository rename.
+        for response in [self.release, *self.release['assets']]:
+            for key in ('url', 'upload_url', 'browser_download_url'):
+                if key in response:
+                    response[key] = response[key].replace('/ecojust/pureTV/', '/' + m.origin.REPO + '/')
+        self.assets = copy.deepcopy(self.release['assets'])
         self.uploads, self.gets, self.downloads = [], [], 0
         self.fail_upload, self.change_release, self.change_artifact, self.change_ref = False, False, False, False
         self.qa = load(FIX / 'pending-qa-run.json'); self.qa.update(status='completed', conclusion='success')

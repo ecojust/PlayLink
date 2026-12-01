@@ -16,7 +16,7 @@ from launcher import cache_directory, fetch_game
 from package import REPOSITORY_RAW
 from prepare_standalone import ROOT, tracked_file, write_notices
 from web_projects import stage_web_projects, web_projects
-from web_titles import restore_web_titles
+from web_titles import restore_player_branding, restore_web_titles
 
 sys.path.insert(0, str(ROOT / 'tools'))
 
@@ -79,6 +79,7 @@ def write_player_assets(archive, game, directory, target):
                 assets = [item for item in json.loads(index.read_bytes()) if item != name]
                 index.write_text(json.dumps(assets, separators=(',', ':')) + '\n', encoding='utf-8')
     restore_web_titles(target, game)
+    restore_player_branding(target)
     write_player_cover(directory, target)
 
 

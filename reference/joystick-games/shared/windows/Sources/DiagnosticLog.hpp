@@ -3,7 +3,7 @@
 #include <fstream>
 #include <string>
 
-namespace puretv {
+namespace playlink {
 // Optional evidence only: errors and limits never alter the application flow.
 // The caller supplies JSON escaped fields, not environment or command-line data.
 class DiagnosticLog {

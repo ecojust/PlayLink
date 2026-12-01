@@ -13,7 +13,7 @@ import {adbInfoPage} from './adb-info';
 import {unavailableLayoutApps} from './layout-apps';
 import {validUnified,systemUnchanged} from './unified-layout';
 import {sameSubnet} from './subnet';
-import {groupMarketItems, isTvMarketItem, tvMarketCatalog, marketSeenEntries, newMarketGroups, marketCoverUrl, type MarketGroup, type MarketCategory} from './market';
+import {groupMarketItems, isTvMarketItem, tvMarketCatalog, marketSeenEntries, newMarketGroups, marketCoverUrl, marketDisplayName, type MarketGroup, type MarketCategory} from './market';
 import {validGeometry,validScene,sceneLabels,autoFrame,sceneNode,frameStyle} from './scene';
 import {version as appVersion} from '../package.json';
 import * as api from './bridge';
@@ -510,16 +510,17 @@ function marketSeenWarning(): string {
 function visibleMarketGroups(): MarketGroup[] {
   const {category: marketCategory, query: marketQuery} = apkMarketFilter;
   const needle = marketQuery.trim().toLocaleLowerCase();
-  const groups = marketGroups.filter(group => group.category === marketCategory && (!needle || group.versions.some(item => `${item.name} ${item.fileName} ${item.version || ''}`.toLocaleLowerCase().includes(needle))));
+  const groups = marketGroups.filter(group => group.category === marketCategory && (!needle || group.versions.some(item => `${marketDisplayName(item)} ${item.fileName} ${item.version || ''}`.toLocaleLowerCase().includes(needle))));
   return groups.filter(group => marketVisit?.newIds.has(group.id)).concat(groups.filter(group => !marketVisit?.newIds.has(group.id)));
 }
 function marketCard(group: MarketGroup): string {
   const item = group.versions.find(item => item.id === marketSelections.get(group.id)) || group.versions[0];
+  const displayName = marketDisplayName(item);
   const provider = item.provider?.trim() || t('未提供');
   const downloaded = marketDownloads.get(item.id)?.blobSha === item.blobSha;
   const cover = marketCoverUrl(item.coverUrl);
   const options = group.versions.map(version => `<option value="${esc(version.id)}"${version.id === item.id ? ' selected' : ''}>${esc(version.version ? `v${version.version}` : version.fileName)}</option>`).join('');
-  return ui`<article class="market-card" data-market-id="${esc(item.id)}"><div class="market-cover"><span class="market-cover-placeholder" aria-hidden="true">${icon(marketCategoryIcons[group.category])}</span>${cover ? `<img src="${esc(cover)}" alt="${esc(item.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="market-category">${t(marketCategoryLabels[group.category])}</span>${marketVisit?.newIds.has(group.id) ? `<span class="market-new" title="${esc(t('本次新增或更新'))}" aria-label="${esc(t('本次新增或更新'))}">${esc(t('新'))}</span>` : ''}</div><div class="market-card-body"><div class="market-card-heading"><h2 title="${esc(item.name)}">${esc(item.name)}</h2><span class="market-author-name" title="${esc(provider)}">${esc(provider)}</span></div><div class="market-meta"><label class="market-version"><span>版本</span><select data-market-version="${esc(group.id)}" aria-label="${esc(item.name)} · ${t('版本')}" title="最近 5 个版本"${disabled(busy)}>${options}</select></label><span class="market-size">${marketSize(item.bytes)}</span></div><div class="market-file-row"><p class="market-file" title="${esc(item.fileName)}">${esc(item.fileName)}</p>${downloaded ? `<span class="market-downloaded">${icon('check')}${t('已下载')}</span>` : ''}</div><div class="market-card-actions">${actionButton('download-market', icon('download') + t('下载到电脑'), ` data-id="${esc(item.id)}"${disabled(busy || (!api.desktop && !api.demo))}`, 'small')}${actionButton('install-market', downloaded && item.kind === 'launcher' ? t('安装到电视') : t('下载并安装'), ` data-id="${esc(item.id)}"${disabled(busy || !online())}`, 'small primary')}</div></div></article>`;
+  return ui`<article class="market-card" data-market-id="${esc(item.id)}"><div class="market-cover"><span class="market-cover-placeholder" aria-hidden="true">${icon(marketCategoryIcons[group.category])}</span>${cover ? `<img src="${esc(cover)}" alt="${esc(displayName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="market-category">${t(marketCategoryLabels[group.category])}</span>${marketVisit?.newIds.has(group.id) ? `<span class="market-new" title="${esc(t('本次新增或更新'))}" aria-label="${esc(t('本次新增或更新'))}">${esc(t('新'))}</span>` : ''}</div><div class="market-card-body"><div class="market-card-heading"><h2 title="${esc(displayName)}">${esc(displayName)}</h2><span class="market-author-name" title="${esc(provider)}">${esc(provider)}</span></div><div class="market-meta"><label class="market-version"><span>版本</span><select data-market-version="${esc(group.id)}" aria-label="${esc(displayName)} · ${t('版本')}" title="最近 5 个版本"${disabled(busy)}>${options}</select></label><span class="market-size">${marketSize(item.bytes)}</span></div><div class="market-file-row"><p class="market-file" title="${esc(item.fileName)}">${esc(item.fileName)}</p>${downloaded ? `<span class="market-downloaded">${icon('check')}${t('已下载')}</span>` : ''}</div><div class="market-card-actions">${actionButton('download-market', icon('download') + t('下载到电脑'), ` data-id="${esc(item.id)}"${disabled(busy || (!api.desktop && !api.demo))}`, 'small')}${actionButton('install-market', downloaded && item.kind === 'launcher' ? t('安装到电视') : t('下载并安装'), ` data-id="${esc(item.id)}"${disabled(busy || !online())}`, 'small primary')}</div></div></article>`;
 }
 function marketCards(): string {
   const groups = visibleMarketGroups();

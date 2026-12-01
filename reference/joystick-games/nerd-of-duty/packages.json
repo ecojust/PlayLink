@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "056f922ec1bae4540b8af0afc21c4f0e44984f20",
     "buildRunId": 45517836291,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517836291",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517836291",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -34,7 +34,7 @@
         "sourceCommit": "c0f229230d92ab2d7458b9441cd1aa13a68ad535",
         "buildRunId": 45438957573,
         "nativeRuntimePassed": true,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/45438957573",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45438957573",
         "verification": "docs/releases/0.1.0/android.json"
       }
     ]
@@ -46,18 +46,18 @@
     "sourceCommit": "bdcfab17c174c1a6fa775ef23dc90bb4106a5d78",
     "buildRunId": 45524251315,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-windows-verification.json",
     "files": [
       {
         "file": "nerd-of-duty-windows-x64-setup.exe",
         "bytes": 1433755,
         "sha256": "5229e9cf9af6da220c7855e5e35f6b43681ba529f536ff5093c6ac005b10cd82",
         "assetId": 789409387,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/nerd-of-duty/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/nerd-of-duty/packages.json"
   },
   "macos": {
     "version": "0.1.1",
@@ -66,18 +66,18 @@
     "sourceCommit": "bdcfab17c174c1a6fa775ef23dc90bb4106a5d78",
     "buildRunId": 45517201911,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-macos-verification.json",
     "files": [
       {
         "file": "nerd-of-duty-macos.dmg",
         "bytes": 2813734,
         "sha256": "0ed94798b6ea8d53856bc13bbee86c0c538752274957927e3c026a7643dd4a2e",
         "assetId": 789416873,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/nerd-of-duty/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/nerd-of-duty/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,
