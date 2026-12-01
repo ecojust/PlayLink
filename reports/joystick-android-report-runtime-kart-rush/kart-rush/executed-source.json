@@ -1,0 +1,166 @@
+{
+  "sourceSha": "cac8bbfefe8b7549dd1c8ef40aaa675fa7fbdcf6",
+  "runId": "46689267857",
+  "files": {
+    "reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reference/joystick-games/qa/android/test_runner.py": {
+      "bytes": 78255,
+      "sha256": "2343c609448810d774c81516909fffcdce6edfbe859965fa32201b1b330e0eec"
+    },
+    "reference/joystick-games/qa/android/test_qemu_stack.py": {
+      "bytes": 23931,
+      "sha256": "a072e11c33ede0ec27e1b2d19e34953102ff08587125574b8bcd42ed290c901d"
+    },
+    "reference/joystick-games/qa/android/test_qemu_stack_integration.py": {
+      "bytes": 8712,
+      "sha256": "1f00525801db49d088d18164f26beb746970211616bd84e98fc668d1d7bdaa39"
+    },
+    "reference/joystick-games/qa/android/test_install_confirmation.py": {
+      "bytes": 17321,
+      "sha256": "067ede33a39abe6dc00a8eb5160c0212976166684f66291d81c0cefdead2c166"
+    },
+    "reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reference/joystick-games/qa/android/test_qemu_permission.py": {
+      "bytes": 13554,
+      "sha256": "9fae8bc192a25e02cc51d9df7588589837a01b11a8ec7ea326b4573f13b7e724"
+    },
+    "reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reference/joystick-games/qa/android/test_environment_diagnostics.py": {
+      "bytes": 19182,
+      "sha256": "db90458172611b9bf25fc448424cd6317fbce85bbf23155e0c8f9eee63b292d3"
+    },
+    "reference/joystick-games/qa/android/test_emulator_supervisor.py": {
+      "bytes": 28551,
+      "sha256": "adad3d20ae08f32ceb44b8cbb04b5e877f38866bc0401329dcdb4aa5c95eb3a5"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/build.py": {
+      "bytes": 4878,
+      "sha256": "8236cf0e678a8b3f939376d73bed49af5ccefac095fb2b2eeec2aa3385c19a89"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/run.py": {
+      "bytes": 32860,
+      "sha256": "a46a1bc86a662fb9759ea6113bcea92a9fb6800881a908774ad86eb375e25fce"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/tests/test_driver.py": {
+      "bytes": 22833,
+      "sha256": "115c3ec83d69737297368b105807bdf14e0d71e7bee721996b5b39cd561fd9af"
+    },
+    "reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/tests/BoundedEventsTest.java": {
+      "bytes": 1508,
+      "sha256": "73a5e826a578a15d04fd3d93cc5b72a9424e086d4a88cfeb20f1b7c2b491eb6d"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/tests/HeaderBudgetTest.java": {
+      "bytes": 2127,
+      "sha256": "47d26acd4bd45b078fe1cb83263c62e6f5cc4b5322cf8caae6258a56971d8741"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/BoundedEvents.java": {
+      "bytes": 2022,
+      "sha256": "0c02671deec63ea8264aa62caa6eb7a0d310d853e9690b8f807eb06b146c765f"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/GraphicsObserver.java": {
+      "bytes": 11200,
+      "sha256": "d34bcebc2c4fffaccbf36a3edaa9ae9b1facb588f9644911225fdbd0aead66d1"
+    },
+    "playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    ".github/workflows/joystick-catalog-android.yml": {
+      "bytes": 21733,
+      "sha256": "ee94ec07d8fa6a75aee6749d03c2deed431e3c27a668a0fdbb56dfe2008b5603"
+    },
+    "reference/joystick-games/catalog-registry.json": {
+      "bytes": 15247,
+      "sha256": "ba36f5ac9f4968fbf8eb5f1598aeb46d7cf25fa10b139a7549144f6d9bb6525f"
+    },
+    "reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reference/joystick-games/kart-rush/qa-plan.json": {
+      "bytes": 4469,
+      "sha256": "283b3687535f0112e576b8584a62a7eccf37be2df2c3bc9420b6297fc64dd244"
+    },
+    "reference/joystick-games/tools/android-asset-tests.py": {
+      "bytes": 17819,
+      "sha256": "e55471d530577be8d98f68231d07e23424307994e222ebe67907f65d250f5dac"
+    },
+    "reference/joystick-games/tools/android-runtime-artifact-tests.py": {
+      "bytes": 15299,
+      "sha256": "fddedfa556d5b65c065e2a6f554f22b91fa52948080d09b994847eae916ff52c"
+    },
+    "reference/joystick-games/tools/android-qemu-stack.py": {
+      "bytes": 51405,
+      "sha256": "c2acd26eb58d8173b916e7896a1b6b990b076acffe14d07b1cf35a3c36ced509"
+    },
+    "reference/joystick-games/tools/android-runtime-copies.py": {
+      "bytes": 10373,
+      "sha256": "7ce0d4c1b3e52743d28ff4e86cbee334168f2dd9a2eca043922d1b80f99ac389"
+    },
+    "reference/joystick-games/tools/android-zxing.py": {
+      "bytes": 4798,
+      "sha256": "023f4785eacb5a80a9a77bc00d2505d61df473953ea4e270564db10116332c2d"
+    },
+    "reference/joystick-games/tools/android-environment-diagnostics.py": {
+      "bytes": 40003,
+      "sha256": "92d8b974280353a8768cf505d1b51e739f97df77d27d9720d7e7d0f2b0f3160e"
+    },
+    "reference/joystick-games/tools/android-catalog.py": {
+      "bytes": 3384,
+      "sha256": "452cd811b8574443da908539a961909a3e61ad8c500ad4790ef87a6c47aa158e"
+    },
+    "reference/joystick-games/tools/android-zxing-tests.py": {
+      "bytes": 6458,
+      "sha256": "98f9555b089b454a43852473fa3b6ee4da5277aa169e5271ccbd768e8f697187"
+    },
+    "reference/joystick-games/tools/android-runtime-artifact.py": {
+      "bytes": 9210,
+      "sha256": "ee5d128e3510ed59778e7e871978fc8a8345e6d7e5a8436c5bf531a0879543d5"
+    },
+    "reference/joystick-games/tools/android-runtime-tests.py": {
+      "bytes": 8401,
+      "sha256": "842690c071fe3a47519fd9389ed6c9066ba99041971c4dece7783259aae1d4fd"
+    },
+    "reference/joystick-games/tools/android-runtime-inputs.py": {
+      "bytes": 23328,
+      "sha256": "3d954eb28c574b979e64693e5da7dcb1450dc06050a3efe79a02220685dbd5e5"
+    },
+    "reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reference/joystick-games/tools/android-release.py": {
+      "bytes": 11286,
+      "sha256": "6ac0551ea0ea65bd139f8172877757e3c4bcce1da4195bec025a5e17a4128a04"
+    },
+    "reference/joystick-games/tools/android-tests.py": {
+      "bytes": 18128,
+      "sha256": "8bd28a16805757c4427d285d45c0f0d2966e2aab9d8dbf8a890c4faf8d0d01b1"
+    },
+    "reference/joystick-games/tools/android-emulator-supervisor.py": {
+      "bytes": 26595,
+      "sha256": "acd0b0604ef2d280a430c690548f8cb848d7872fe56e5f76665e98c9f7f23236"
+    },
+    "reference/joystick-games/tools/android-url-tests.py": {
+      "bytes": 4835,
+      "sha256": "b3b294d87d8d02d1c78cbe960cd2edf3532c4f9c6644aea59b587c59b79f2a76"
+    }
+  }
+}

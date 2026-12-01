@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "scope": "Real aapt2 compile/link and aapt decoded labels",
+  "executedSources": {
+    "build.py": {
+      "bytes": 19493,
+      "sha256": "a926a35517e492b4fbbeeaa7249fff67bbd8fd37e89fc8a2e8cffcb5128e4477"
+    },
+    "build-strings-test.py": {
+      "bytes": 4090,
+      "sha256": "9e2f9123cecc73909dfdb8f2f383c5380869f2ea7d9acbde2b36555f24fe109e"
+    }
+  },
+  "cases": [
+    {
+      "name": "STARBLAZER '86",
+      "decodedLabel": "STARBLAZER '86",
+      "badging": "application-label:'STARBLAZER '86'",
+      "status": "passed"
+    },
+    {
+      "name": "运输船 CF",
+      "decodedLabel": "运输船 CF",
+      "badging": "application-label:'运输船 CF'",
+      "status": "passed"
+    },
+    {
+      "name": "CF Transport Ship",
+      "decodedLabel": "CF Transport Ship",
+      "badging": "application-label:'CF Transport Ship'",
+      "status": "passed"
+    },
+    {
+      "name": "Say \"go\" & <play>",
+      "decodedLabel": "Say \"go\" & <play>",
+      "badging": "application-label:'Say \\\"go\\\" & <play>'",
+      "status": "passed"
+    },
+    {
+      "name": "Literal\\n\\u0041\\path",
+      "decodedLabel": "Literal\\n\\u0041\\path",
+      "badging": "application-label:'Literal\\\\n\\\\u0041\\\\path'",
+      "status": "passed"
+    },
+    {
+      "name": "@string/missing",
+      "decodedLabel": "@string/missing",
+      "badging": "application-label:'@string/missing'",
+      "status": "passed"
+    },
+    {
+      "name": "?attr/missing",
+      "decodedLabel": "?attr/missing",
+      "badging": "application-label:'?attr/missing'",
+      "status": "passed"
+    },
+    {
+      "name": "@null",
+      "decodedLabel": "@null",
+      "badging": "application-label:'@null'",
+      "status": "passed"
+    },
+    {
+      "name": "  Two  spaces  ",
+      "decodedLabel": "  Two  spaces  ",
+      "badging": "application-label:'  Two  spaces  '",
+      "status": "passed"
+    }
+  ]
+}

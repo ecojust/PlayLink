@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "runtimeResult": "success",
+  "sourceSha": "cac8bbfefe8b7549dd1c8ef40aaa675fa7fbdcf6",
+  "games": [
+    "kart-rush"
+  ],
+  "observations": [
+    {
+      "game": "kart-rush",
+      "mode": "normal",
+      "status": "passed",
+      "apkSha256": "85259cf3e559a5309789a16f8b21c799e3c9f7d9d75079dfa8fb8ca3ceadccc0",
+      "videoSha256": "6f0f825060d2d4bfbff7bf1199400aab977844933ddf957c685b7f7ae1eb89c2"
+    },
+    {
+      "game": "kart-rush",
+      "mode": "occupied",
+      "status": "passed",
+      "apkSha256": "85259cf3e559a5309789a16f8b21c799e3c9f7d9d75079dfa8fb8ca3ceadccc0",
+      "videoSha256": "8e58e32d2fb2e875e017661fd2efe793ad5cdb43b3a832dd18c5e8b440b7d0e1"
+    }
+  ],
+  "errors": []
+}

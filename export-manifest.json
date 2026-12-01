@@ -1,0 +1,1048 @@
+{
+  "sourceSha": "cac8bbfefe8b7549dd1c8ef40aaa675fa7fbdcf6",
+  "runId": "46689267857",
+  "runAttempt": "1",
+  "games": [
+    "kart-rush"
+  ],
+  "installPackagesValidated": true,
+  "buildResult": "success",
+  "signResult": "success",
+  "runtimeResult": "success",
+  "files": {
+    "artifact-source/.github/workflows/joystick-catalog-android.yml": {
+      "bytes": 21733,
+      "sha256": "ee94ec07d8fa6a75aee6749d03c2deed431e3c27a668a0fdbb56dfe2008b5603"
+    },
+    "artifact-source/.github/workflows/joystick-games-android.yml": {
+      "bytes": 13302,
+      "sha256": "a701e27551b1149c4b4af822554aaf60458ed3e78b1264bb0f5df03e3322005e"
+    },
+    "artifact-source/playlink-joystick/playlink-gamepad.js": {
+      "bytes": 17102,
+      "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d"
+    },
+    "artifact-source/reference/game-kit/android/src/main/AndroidManifest.xml": {
+      "bytes": 1212,
+      "sha256": "b92c3d649b7171e2f895cde3108538ad38dfc0dbeaee8d1cf2cb2e2f9e31d9b9"
+    },
+    "artifact-source/reference/game-kit/android/src/main/java/com/ecojust/gamekit/LanGameServer.java": {
+      "bytes": 29512,
+      "sha256": "cbdde5fd07a76de402b0e74cb5c8a6a1b2ffec3c18c16c51d1bf3cbae32aaad6"
+    },
+    "artifact-source/reference/game-kit/android/src/main/java/com/ecojust/gamekit/LocalGameUrl.java": {
+      "bytes": 2501,
+      "sha256": "398eceef5f75395d1e64c6b55ee0181719f35d07aae73761dfd566bda7eaf4bb"
+    },
+    "artifact-source/reference/game-kit/android/src/main/java/com/ecojust/gamekit/MainActivity.java": {
+      "bytes": 26477,
+      "sha256": "5c03d29f9b8075160e5fd409f302eb081b386fbe6133d118e500e1bf0744f1e0"
+    },
+    "artifact-source/reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerDiscovery.java": {
+      "bytes": 3622,
+      "sha256": "9321b8357282c23513f7353cf36d111b79451aaf3a3a7d1ec8ea0d5f2fcb05da"
+    },
+    "artifact-source/reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java": {
+      "bytes": 20636,
+      "sha256": "e3a7b4a2fd49fb329d8a8db8791f3eb096609568385e6c5d1ae750c7a210611b"
+    },
+    "artifact-source/reference/game-kit/android/src/main/res/drawable/banner.xml": {
+      "bytes": 322,
+      "sha256": "7b636795d3b97da3a6b1684e1ddbaa18f3018a3bb50596e522a76806e2fc5ab1"
+    },
+    "artifact-source/reference/game-kit/android/src/main/res/drawable/ic_game.xml": {
+      "bytes": 629,
+      "sha256": "901f258563e97c8ec937bbf3dd04aaa9d60aa7c5623eada4cfd372abe1e1df8e"
+    },
+    "artifact-source/reference/game-kit/android/src/main/res/raw/license.txt": {
+      "bytes": 1121,
+      "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+    },
+    "artifact-source/reference/game-kit/android/src/main/res/values/strings.xml": {
+      "bytes": 726,
+      "sha256": "972d6b85fae3d6239959d392a7486235151bbbaf7019c2e0f01293c2e6e41923"
+    },
+    "artifact-source/reference/game-kit/android/src/main/res/values/styles.xml": {
+      "bytes": 531,
+      "sha256": "3c84e89403aa731903bcf2c56a712f45db5c8a6dd94fffef313179d08360843e"
+    },
+    "artifact-source/reference/game-kit/build.py": {
+      "bytes": 19493,
+      "sha256": "a926a35517e492b4fbbeeaa7249fff67bbd8fd37e89fc8a2e8cffcb5128e4477"
+    },
+    "artifact-source/reference/game-kit/web/controller.css": {
+      "bytes": 3504,
+      "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+    },
+    "artifact-source/reference/game-kit/web/controller.html": {
+      "bytes": 1313,
+      "sha256": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e"
+    },
+    "artifact-source/reference/game-kit/web/controller.js": {
+      "bytes": 9478,
+      "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
+    },
+    "artifact-source/reference/joystick-games/catalog-registry.json": {
+      "bytes": 15247,
+      "sha256": "ba36f5ac9f4968fbf8eb5f1598aeb46d7cf25fa10b139a7549144f6d9bb6525f"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/LICENSE.txt": {
+      "bytes": 504,
+      "sha256": "b09f8d6867c7526d119423c20b7e092f9d0f680dadf8e0ecd54edd5debf490bf"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/NOTICE.md": {
+      "bytes": 1679,
+      "sha256": "ee8bc3cb3e41411bdf9f1968a7c93d3f88db497d34952c926cb880fcee6daf9e"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/build.mjs": {
+      "bytes": 3420,
+      "sha256": "1d596027d81147805085dbd53036aa24fa5fa5e4439dbdd0b64fc3c779812d56"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/THIRD-PARTY-NOTICES.txt": {
+      "bytes": 1679,
+      "sha256": "ee8bc3cb3e41411bdf9f1968a7c93d3f88db497d34952c926cb880fcee6daf9e"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/UPSTREAM-LICENSE.txt": {
+      "bytes": 504,
+      "sha256": "b09f8d6867c7526d119423c20b7e092f9d0f680dadf8e0ecd54edd5debf490bf"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/asset-provenance.json": {
+      "bytes": 2809,
+      "sha256": "0732e1aad8fc194a76248ebad06720253fbe6dc80a07385bc1dc74624f7a9dfe"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/drivers.js": {
+      "bytes": 133518,
+      "sha256": "40cf40e7e8c3375ee2d532ebd6c4f8bd96af2e5f281e2611f4a55a10f6d88247"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/icons/apple-touch-icon.png": {
+      "bytes": 28322,
+      "sha256": "1835be0194afa96351e8dca547c55b16ef434aff35f6dc9b101c9322b57c471e"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/icons/icon-192.png": {
+      "bytes": 30834,
+      "sha256": "09531fe72e6e531887f924a337e1a9ffb2cc5b4716c6b78251c339e261576a3d"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/karts.js": {
+      "bytes": 28240,
+      "sha256": "d701b824f43926ee328c463568087714da8720d8ad57b5d905167bc15383d838"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/main.js": {
+      "bytes": 566456,
+      "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/shared/web/controller-clients.js": {
+      "bytes": 7831,
+      "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/shared/web/input.js": {
+      "bytes": 13642,
+      "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/sound.js": {
+      "bytes": 40979,
+      "sha256": "b3dda525fb5d3da4da76ba709e2ef4d5198ec0c752b710fbf043b1716b78f4e7"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/style.css": {
+      "bytes": 69435,
+      "sha256": "fdaef89fd2966cd846581eb94cbe6f2c4dd0ffe443c878520b14a847cc2d44a2"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/tv-input.js": {
+      "bytes": 967,
+      "sha256": "ed3d741303663c9f1ee8ba98a7fb6574afc802bc252be3f7d28ea8e8b1f2764b"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/tv.css": {
+      "bytes": 2005,
+      "sha256": "06a8738f0b7ea5e2c9018329932c2d9b718ac0023658f6f435f6a8efb85a076a"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/tv.html": {
+      "bytes": 33086,
+      "sha256": "48de7b05d71035f6b6221c7242fac89421f18bbaf4f7cf531ef3cc6e79dfd26b"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/tv.js": {
+      "bytes": 6919,
+      "sha256": "3be0ec5450d4c40c4b2b352c03af9076ba189e91fe3bbc9672f8af35b63095ad"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/ui-icons.js": {
+      "bytes": 7958,
+      "sha256": "3b70da540f67d25553fcce18ab287a0f29455e1bc66da0be29f5b1609295e10e"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/vendor/CANNON-LICENSE.txt": {
+      "bytes": 1125,
+      "sha256": "4714d0272f50cb21fe46fe29333c7c600d3c85b5ebd2a80f4db07e8cfccbf5b2"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/vendor/THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/vendor/cannon-es.js": {
+      "bytes": 346256,
+      "sha256": "f0700cbd3a482954949b9d58c1b0f76dcc74767750297647a39d8c40dd63d37c"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/dist/vendor/three.module.js": {
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/game.json": {
+      "bytes": 906,
+      "sha256": "d89193c9ee53d893667c42dbb4bbce71ce73a3f816b0c8c622b63e7e03651333"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/package-lock.json": {
+      "bytes": 212,
+      "sha256": "e759d65829d4367079b0c9d8143594e6fe43af38839e5652885b266ec4a4a66b"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/package.json": {
+      "bytes": 253,
+      "sha256": "5110537e480b2e53df839e14cf5ebe78e53e32238102952fc4c3465775508dc1"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/qa-plan.json": {
+      "bytes": 4469,
+      "sha256": "283b3687535f0112e576b8584a62a7eccf37be2df2c3bc9420b6297fc64dd244"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/drivers.js": {
+      "bytes": 133518,
+      "sha256": "40cf40e7e8c3375ee2d532ebd6c4f8bd96af2e5f281e2611f4a55a10f6d88247"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/icons/apple-touch-icon.png": {
+      "bytes": 28322,
+      "sha256": "1835be0194afa96351e8dca547c55b16ef434aff35f6dc9b101c9322b57c471e"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/icons/icon-192.png": {
+      "bytes": 30834,
+      "sha256": "09531fe72e6e531887f924a337e1a9ffb2cc5b4716c6b78251c339e261576a3d"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/index.html": {
+      "bytes": 16983,
+      "sha256": "86d7efb2b5e55dd6a932cdc95ddb7684466a37f6067e9dc344e10c4fba030ea3"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/karts.js": {
+      "bytes": 28240,
+      "sha256": "d701b824f43926ee328c463568087714da8720d8ad57b5d905167bc15383d838"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/main.js": {
+      "bytes": 566456,
+      "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/sound.js": {
+      "bytes": 40979,
+      "sha256": "b3dda525fb5d3da4da76ba709e2ef4d5198ec0c752b710fbf043b1716b78f4e7"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/style.css": {
+      "bytes": 69435,
+      "sha256": "fdaef89fd2966cd846581eb94cbe6f2c4dd0ffe443c878520b14a847cc2d44a2"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/tv-input.js": {
+      "bytes": 967,
+      "sha256": "ed3d741303663c9f1ee8ba98a7fb6574afc802bc252be3f7d28ea8e8b1f2764b"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/tv.css": {
+      "bytes": 2005,
+      "sha256": "06a8738f0b7ea5e2c9018329932c2d9b718ac0023658f6f435f6a8efb85a076a"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/tv.js": {
+      "bytes": 6919,
+      "sha256": "3be0ec5450d4c40c4b2b352c03af9076ba189e91fe3bbc9672f8af35b63095ad"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/ui-icons.js": {
+      "bytes": 7958,
+      "sha256": "3b70da540f67d25553fcce18ab287a0f29455e1bc66da0be29f5b1609295e10e"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/vendor/CANNON-LICENSE.txt": {
+      "bytes": 1125,
+      "sha256": "4714d0272f50cb21fe46fe29333c7c600d3c85b5ebd2a80f4db07e8cfccbf5b2"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/vendor/THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/vendor/cannon-es.js": {
+      "bytes": 346256,
+      "sha256": "f0700cbd3a482954949b9d58c1b0f76dcc74767750297647a39d8c40dd63d37c"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/vendor/three.module.js": {
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/src/zh-cn.js": {
+      "bytes": 11810,
+      "sha256": "62264431cdc5180215f2494c2ee38a1bf3e8bb0b01311569d3cd3766b43fa026"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/thumb.png": {
+      "bytes": 195503,
+      "sha256": "5744eb08cce632ef4f6bb0ee0fd5d69728e538bc0ff9952a58a0709d4c812068"
+    },
+    "artifact-source/reference/joystick-games/kart-rush/upstream.json": {
+      "bytes": 2686,
+      "sha256": "4a761d52bf7eddf2cf4d8364d54af312819b0ac8323de02503938aa651f0dac2"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/README.md": {
+      "bytes": 3037,
+      "sha256": "b3f15307f611864eb9062f9b44376e315ef47319bc1885365d2f6c20315ef173"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/browser-qa.cjs": {
+      "bytes": 13805,
+      "sha256": "bd593f97fed45e6308a949fbad4a224477b27f3d18d2dc005fe65925205377ee"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/browser-terminal.cjs": {
+      "bytes": 2900,
+      "sha256": "d400421c66e38ef0e8b991fe70be1deb179f86ab185a0697fe05070528abb245"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/build.mjs": {
+      "bytes": 3289,
+      "sha256": "a9cc05e6111cdd943efad1ae9e2e887bb1fec24ad9b4fce5207c1f98aa39f7de"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/docs/verification.json": {
+      "bytes": 11940,
+      "sha256": "724afb00f2d7d8745792f0daee92127f2acb51aa8fee85c0504c7321782c9458"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/FXAA-BSD-3-Clause.txt": {
+      "bytes": 1686,
+      "sha256": "54e239ce73d16fb4209f7e1a56ae9f213758b48db17a4e25bab36ecfba72b5ea"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/crisp-game-lib-MIT.txt": {
+      "bytes": 1066,
+      "sha256": "52ca6d86736a899b1e235eea0b7ff064f7dff44133f1dc317169feca6ab8af0e"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/earcut-ISC.txt": {
+      "bytes": 738,
+      "sha256": "cd661c432ea8243974e6fde6fc433ebee3e96525ca8b66321b9d9971674ede60"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/es6-promise-polyfill-MIT.txt": {
+      "bytes": 1076,
+      "sha256": "3e51cd9d5f508dda1a608454178266a834b870daec8021644a7e167966b2a460"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/eventemitter3-MIT.txt": {
+      "bytes": 1082,
+      "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/ismobilejs-MIT.txt": {
+      "bytes": 1067,
+      "sha256": "57c43c929cbc20653cb0e62620a413a8bc456888c1874ebc25d08e0122cd953e"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/jsfx-MIT.txt": {
+      "bytes": 1078,
+      "sha256": "f03ca91a3e505e98f30dbf52ec71b26ef9db4da1978c6f940c88114139b65aad"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/mini-signals-MIT.txt": {
+      "bytes": 1086,
+      "sha256": "07f9a37334ffe0050d63659021cc62e8745709b40048d597f7750fe7afdda3af"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/mml-iterator-MIT.txt": {
+      "bytes": 1081,
+      "sha256": "3e5805420e631c74c504b7d7daaf62e9f4daea306d639dc889469753ed8ac256"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/object-assign-MIT.txt": {
+      "bytes": 1119,
+      "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/parse-uri-MIT.txt": {
+      "bytes": 1084,
+      "sha256": "7ace2e75c11a8479938862cc38c56701d2b82ac79dd52a150c763ff7a1a4d36b"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/pixi-MIT.txt": {
+      "bytes": 1092,
+      "sha256": "536a16e090f0b6c1454a7c0b47ee8414a39a2f1724a154f10ca1edc750a2dcfd"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/punycode-MIT.txt": {
+      "bytes": 1077,
+      "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/querystring-MIT.txt": {
+      "bytes": 1081,
+      "sha256": "cb72d9714ddc21e758d63f423be0caddf909d23ccbb10a2f5201a870818e4f57"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/resource-loader-MIT.txt": {
+      "bytes": 1077,
+      "sha256": "5d22ceec333fad4dfaefed6ab7238146292aa5b254e4c068b6ca76bcff352091"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/sounds-some-sounds-MIT.txt": {
+      "bytes": 1066,
+      "sha256": "52ca6d86736a899b1e235eea0b7ff064f7dff44133f1dc317169feca6ab8af0e"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/tonal-MIT.txt": {
+      "bytes": 1074,
+      "sha256": "0ff1a12a0f689d1a300dc75e1efce2f4154b3fc068ef2987adbb505ad2c52123"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/tslib-Apache-2.0.txt": {
+      "bytes": 9197,
+      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/tslib-CopyrightNotice.txt": {
+      "bytes": 834,
+      "sha256": "19246466cb51e46c12b22e43b4d2703ac981cb4295d061d6e20609bd5845510b"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/licenses/url-MIT.txt": {
+      "bytes": 1099,
+      "sha256": "97f780d3c79a42236f2b3435860f284c0ac6b958622f6bc9f1ac43fd49689b7b"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/patch-engine.mjs": {
+      "bytes": 2905,
+      "sha256": "95fdc9e98b59e7953f1c8a4e18bbd9ebd021f46845e02a623a96fcb01eeadc16"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/tv.css": {
+      "bytes": 3047,
+      "sha256": "f5f6b539cc97f703965e896efe978bc7888ff8e0f133b208457ca84247209377"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/tv.html": {
+      "bytes": 921,
+      "sha256": "c1b58baa6516fc89d14e91d1b0b37cacb5a6f74dc628671ff7d6ebf9d9da495a"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/tv.js": {
+      "bytes": 6668,
+      "sha256": "3058471b07ab400483efb0c55f49fb6045c1d4a779f1782c26551c49644e98d2"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/vendor/crisp-game-lib-1.4.0.js": {
+      "bytes": 116469,
+      "sha256": "435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/vendor/pixi-5.3.0.js": {
+      "bytes": 1538767,
+      "sha256": "4d9cfcad5d7698f4373b09905e8d852fb10c878bb77ea890d4aa64940b07735a"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/vendor/sounds-some-sounds-3.1.1.js": {
+      "bytes": 159783,
+      "sha256": "835c422789824b5d758da20399bc37d0039b62a5cadbd70b14d3235773d1d809"
+    },
+    "artifact-source/reference/joystick-games/shared/crisp/vendor-lock.json": {
+      "bytes": 1097,
+      "sha256": "9c23e7f9b55eccbbf5c3f8aad0077ddf3fa04e3bd18e55fff04a3809d351a41c"
+    },
+    "artifact-source/reference/joystick-games/shared/triptych/build.mjs": {
+      "bytes": 2344,
+      "sha256": "71bca03024c8afca8ad0a14d5065ff981c89f7ed609ec4bfc81146a1cdf0c237"
+    },
+    "artifact-source/reference/joystick-games/shared/triptych/tests/browser.mjs": {
+      "bytes": 8604,
+      "sha256": "34a6f9d535704d011cf69bb1fa43a90911abd4258cad8f3c41aae9ce59eb2e7f"
+    },
+    "artifact-source/reference/joystick-games/shared/triptych/tv.css": {
+      "bytes": 1294,
+      "sha256": "969a90ed4455e058d26e2f4cb06d59e6f658e0e247a2c9aaa2bd3b25e673b725"
+    },
+    "artifact-source/reference/joystick-games/shared/triptych/tv.js": {
+      "bytes": 2976,
+      "sha256": "3b07573ac7491a00e58e23e16133b33471b198917ae60fd1f9803bbf4488587e"
+    },
+    "artifact-source/reference/joystick-games/shared/web/controller-clients.js": {
+      "bytes": 7831,
+      "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef"
+    },
+    "artifact-source/reference/joystick-games/shared/web/input.js": {
+      "bytes": 13642,
+      "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286"
+    },
+    "artifact-source/reference/joystick-games/shared/web/input.test.mjs": {
+      "bytes": 5969,
+      "sha256": "188c91c455be5f7ee7482692de406a786e08216e57d9980ffa2fd3c0c6bb667d"
+    },
+    "artifact-source/reference/joystick-games/shared/web/localize-html.mjs": {
+      "bytes": 908,
+      "sha256": "1fffc71ec9e5cf7e2d7ba830f484845264461ec2e1307f03d075cd6eaf8d8c02"
+    },
+    "artifact-source/reference/joystick-games/shared/web/package.json": {
+      "bytes": 33,
+      "sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428"
+    },
+    "artifact-source/reference/joystick-games/shared/web/standard-gamepad.js": {
+      "bytes": 3465,
+      "sha256": "3ad8dac7945c5e8e691be81b734641bfc45f41dc3d7d3cc1297bdff7b79abf79"
+    },
+    "artifact-source/reference/joystick-games/shared/web/standard-gamepad.test.mjs": {
+      "bytes": 2293,
+      "sha256": "9dd0ede4ac97a2f0bee9c6a172016d51a5e01e47ffe2169ef9cd171b0498e142"
+    },
+    "artifact-source/reference/joystick-games/shared/web/zh-cn.js": {
+      "bytes": 4272,
+      "sha256": "789401274adbc2a0d69f652fc5fda03fbf67d4c89a33aec4b881237419b14ede"
+    },
+    "artifact-source/reference/joystick-games/shared/web/zh-cn.test.mjs": {
+      "bytes": 2576,
+      "sha256": "07bf43b0f3dd3802a8af859b11e1dfa79ffa618d1da2c9bfa60dc34d2ed6e609"
+    },
+    "artifact-source/reference/joystick-games/tools/android-asset-tests.py": {
+      "bytes": 17819,
+      "sha256": "e55471d530577be8d98f68231d07e23424307994e222ebe67907f65d250f5dac"
+    },
+    "artifact-source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "artifact-source/reference/joystick-games/tools/android-catalog.py": {
+      "bytes": 3384,
+      "sha256": "452cd811b8574443da908539a961909a3e61ad8c500ad4790ef87a6c47aa158e"
+    },
+    "artifact-source/reference/joystick-games/tools/android-emulator-supervisor.py": {
+      "bytes": 26595,
+      "sha256": "acd0b0604ef2d280a430c690548f8cb848d7872fe56e5f76665e98c9f7f23236"
+    },
+    "artifact-source/reference/joystick-games/tools/android-environment-diagnostics.py": {
+      "bytes": 40003,
+      "sha256": "92d8b974280353a8768cf505d1b51e739f97df77d27d9720d7e7d0f2b0f3160e"
+    },
+    "artifact-source/reference/joystick-games/tools/android-qemu-stack.py": {
+      "bytes": 51405,
+      "sha256": "c2acd26eb58d8173b916e7896a1b6b990b076acffe14d07b1cf35a3c36ced509"
+    },
+    "artifact-source/reference/joystick-games/tools/android-release.py": {
+      "bytes": 11286,
+      "sha256": "6ac0551ea0ea65bd139f8172877757e3c4bcce1da4195bec025a5e17a4128a04"
+    },
+    "artifact-source/reference/joystick-games/tools/android-runtime-artifact-tests.py": {
+      "bytes": 15299,
+      "sha256": "fddedfa556d5b65c065e2a6f554f22b91fa52948080d09b994847eae916ff52c"
+    },
+    "artifact-source/reference/joystick-games/tools/android-runtime-artifact.py": {
+      "bytes": 9210,
+      "sha256": "ee5d128e3510ed59778e7e871978fc8a8345e6d7e5a8436c5bf531a0879543d5"
+    },
+    "artifact-source/reference/joystick-games/tools/android-runtime-copies.py": {
+      "bytes": 10373,
+      "sha256": "7ce0d4c1b3e52743d28ff4e86cbee334168f2dd9a2eca043922d1b80f99ac389"
+    },
+    "artifact-source/reference/joystick-games/tools/android-runtime-inputs.py": {
+      "bytes": 23328,
+      "sha256": "3d954eb28c574b979e64693e5da7dcb1450dc06050a3efe79a02220685dbd5e5"
+    },
+    "artifact-source/reference/joystick-games/tools/android-runtime-tests.py": {
+      "bytes": 8401,
+      "sha256": "842690c071fe3a47519fd9389ed6c9066ba99041971c4dece7783259aae1d4fd"
+    },
+    "artifact-source/reference/joystick-games/tools/android-tests.py": {
+      "bytes": 18128,
+      "sha256": "8bd28a16805757c4427d285d45c0f0d2966e2aab9d8dbf8a890c4faf8d0d01b1"
+    },
+    "artifact-source/reference/joystick-games/tools/android-url-tests.py": {
+      "bytes": 4835,
+      "sha256": "b3b294d87d8d02d1c78cbe960cd2edf3532c4f9c6644aea59b587c59b79f2a76"
+    },
+    "artifact-source/reference/joystick-games/tools/android-zxing-tests.py": {
+      "bytes": 6458,
+      "sha256": "98f9555b089b454a43852473fa3b6ee4da5277aa169e5271ccbd768e8f697187"
+    },
+    "artifact-source/reference/joystick-games/tools/android-zxing.py": {
+      "bytes": 4798,
+      "sha256": "023f4785eacb5a80a9a77bc00d2505d61df473953ea4e270564db10116332c2d"
+    },
+    "artifact-source/reference/joystick-games/tools/asset-policy.py": {
+      "bytes": 3418,
+      "sha256": "c316afe71b1589c0cef6a38489a814d94a918a7e1b4132876e8a65ca8a3d8fa5"
+    },
+    "artifact-source/reference/joystick-games/tools/fixtures/audio/LICENSE.txt": {
+      "bytes": 1068,
+      "sha256": "882aac3d7c17cc4581b88665311949b58c99b196fa56ae9c21507df4fded8a51"
+    },
+    "artifact-source/reference/joystick-games/tools/fixtures/audio/backfire.m4a": {
+      "bytes": 3401,
+      "sha256": "fd9de2405618d3b65b670a73c224b4ff30a8f87466a6cbb828f31e329535f8a1"
+    },
+    "artifact-source/reference/joystick-games/tools/fixtures/audio/backfire.opus": {
+      "bytes": 1952,
+      "sha256": "11d554b0fdf5b7be22e7e4e1066c7315b4c77954739237ecca8c9760d12b43b5"
+    },
+    "artifact-source/reference/joystick-games/tools/fixtures/audio/provenance.json": {
+      "bytes": 1213,
+      "sha256": "6360ce51a9eb5cc13b2a0acf79b5e012a53555a09251fbf27bf218cda6d0e1c5"
+    },
+    "artifact-source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "artifact-source/tools/game-icon-crops.json": {
+      "bytes": 4088,
+      "sha256": "9c954c231f584efce3b15090042947ae5ca4072a714ae112640e995896e323dd"
+    },
+    "artifact-source/tools/game-icon-sources.json": {
+      "bytes": 2761,
+      "sha256": "00d76138917aaed0adf4c54150ebed523d0ee82d18be0d536fdbf51b63421674"
+    },
+    "artifact-source/tools/game_icons.py": {
+      "bytes": 5079,
+      "sha256": "ff40ba10f363c125fb719fb003901829c902a1e26004e292f93f6acf10b1afe7"
+    },
+    "artifact-source/tools/playlink-release-certificate-v2.sha256": {
+      "bytes": 65,
+      "sha256": "ec380e3fe6830d3f7c1988f6035296ab67fcb2ddd9e6183747d6d9f9322dc3f2"
+    },
+    "artifact-source/tools/resource_catalog.py": {
+      "bytes": 15569,
+      "sha256": "7f2ab8b8c9662f2947df186b1b03b158741290d49a93fb3d60264d3b7ac2d4a7"
+    },
+    "observers/kart-rush/observer-build.json": {
+      "bytes": 2232,
+      "sha256": "80cc59e8cd4ea4e840696ee116ce02afc56eaf115c625176f6b9190266633b3c"
+    },
+    "observers/kart-rush/observer-kart-rush.apk": {
+      "bytes": 16783,
+      "sha256": "552bbbfce65cf260e5747b2921a3d9773d9a66fcb03654c99d426b5022ce5b35"
+    },
+    "observers/kart-rush/observer-signing-receipt.json": {
+      "bytes": 2560,
+      "sha256": "83112a480cb4882dd4dca31a127b3e06f46b1655d0fcb81c2a1c1a0a86d2a693"
+    },
+    "packages/kart-rush/SHA256SUMS.txt": {
+      "bytes": 86,
+      "sha256": "27b81baa1eb41b08cdf1ed4f89e728a662d47ed8baea532bc899f517efa31aaa"
+    },
+    "packages/kart-rush/build-receipt.json": {
+      "bytes": 6997,
+      "sha256": "fc5179a3bc19ec6b09e2fd4a9a9166019e43f2d69ff640ac2dc81c80317653b5"
+    },
+    "packages/kart-rush/kart-rush-0.1.4.apk": {
+      "bytes": 1026477,
+      "sha256": "85259cf3e559a5309789a16f8b21c799e3c9f7d9d75079dfa8fb8ca3ceadccc0"
+    },
+    "packages/kart-rush/signing-receipt.json": {
+      "bytes": 32049,
+      "sha256": "487f8e39e00d9bfc43bd1ae31810ce70c480a000533d6994ca2fb96096849327"
+    },
+    "reports/joystick-android-report-build-kart-rush/android-contract-tests.log": {
+      "bytes": 3168,
+      "sha256": "8968db0c4f203415f60d9a5724849f0f0f918418c3f166e34808242cac089f7c"
+    },
+    "reports/joystick-android-report-build-kart-rush/android-url-tests.log": {
+      "bytes": 551,
+      "sha256": "68bfb9eb98637b8f28123035aa88f983bb64c67486edf90c8271ad5c4d19e066"
+    },
+    "reports/joystick-android-report-build-kart-rush/build.log": {
+      "bytes": 608,
+      "sha256": "f6df78056f201f53d6956c19dfaba22c9033ab72211e935e1183a332ae72b91e"
+    },
+    "reports/joystick-android-report-build-kart-rush/executed-string-resource-test.py": {
+      "bytes": 4090,
+      "sha256": "9e2f9123cecc73909dfdb8f2f383c5380869f2ea7d9acbde2b36555f24fe109e"
+    },
+    "reports/joystick-android-report-build-kart-rush/executed-zxing-download.py": {
+      "bytes": 4798,
+      "sha256": "023f4785eacb5a80a9a77bc00d2505d61df473953ea4e270564db10116332c2d"
+    },
+    "reports/joystick-android-report-build-kart-rush/executed-zxing-tests.py": {
+      "bytes": 6458,
+      "sha256": "98f9555b089b454a43852473fa3b6ee4da5277aa169e5271ccbd768e8f697187"
+    },
+    "reports/joystick-android-report-build-kart-rush/observer-build.log": {
+      "bytes": 194,
+      "sha256": "c7687890afe83a3742217751777477a81f45112296fc59516494bf1b13208673"
+    },
+    "reports/joystick-android-report-build-kart-rush/original-tests.log": {
+      "bytes": 2132,
+      "sha256": "3134246522ed74f585ff0d1ec2f1458dac6e01fe8c12b986d656a4d5cb3ebe09"
+    },
+    "reports/joystick-android-report-build-kart-rush/qa-contract-tests.log": {
+      "bytes": 12050,
+      "sha256": "690d71a489d0ff24ffc32b3be8ea8f7f444ba1c31bbb32dec97a00833d0b2acf"
+    },
+    "reports/joystick-android-report-build-kart-rush/string-resource-tests.json": {
+      "bytes": 1919,
+      "sha256": "5693208791814fabbc38b1a27610fd687b9b55f99c33c928d5c472fc4f6fa813"
+    },
+    "reports/joystick-android-report-build-kart-rush/unsigned/kart-rush/build-receipt.json": {
+      "bytes": 6997,
+      "sha256": "fc5179a3bc19ec6b09e2fd4a9a9166019e43f2d69ff640ac2dc81c80317653b5"
+    },
+    "reports/joystick-android-report-build-kart-rush/unsigned/kart-rush/payload-sha256.json": {
+      "bytes": 3492,
+      "sha256": "9eb3850db1f5ebf30f59a605ef7f804c0a0863815d6a7bf904f15a158fc5d8e7"
+    },
+    "reports/joystick-android-report-build-kart-rush/unsigned/kart-rush/source-context.json": {
+      "bytes": 139,
+      "sha256": "dc2b7775cfaa8c506a116155eab48d17aa4704d12033c4c30703e2d275c65882"
+    },
+    "reports/joystick-android-report-build-kart-rush/unsigned/kart-rush/source-inputs.json": {
+      "bytes": 23307,
+      "sha256": "432ddf38cf7afd15b18b069d58fe6c8c5dde6f50d236b7230ed60d6d33f15586"
+    },
+    "reports/joystick-android-report-build-kart-rush/web-build-check.log": {
+      "bytes": 98,
+      "sha256": "2133ad4de10fb4c75b4d6ce894a1a21953d91945a9cfbe9622d1976c3d91cd72"
+    },
+    "reports/joystick-android-report-build-kart-rush/zxing-download.json": {
+      "bytes": 617,
+      "sha256": "130968f301672bc80b63132f5ed7113e2492cc3ef7533df8ff14ae728779b7fe"
+    },
+    "reports/joystick-android-report-build-kart-rush/zxing-download.log": {
+      "bytes": 617,
+      "sha256": "130968f301672bc80b63132f5ed7113e2492cc3ef7533df8ff14ae728779b7fe"
+    },
+    "reports/joystick-android-report-build-kart-rush/zxing-tests.log": {
+      "bytes": 111,
+      "sha256": "c3030e758a54e1d8b6d7e2fd5113b0115a5965ed0647060860940b92e97d4709"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/emulator-version.txt": {
+      "bytes": 185,
+      "sha256": "3ff97565dc43f47ef8751d5e1f25224e7f12a6283ebd43cd574071a26064e6e1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/.github/workflows/joystick-catalog-android.yml": {
+      "bytes": 21733,
+      "sha256": "ee94ec07d8fa6a75aee6749d03c2deed431e3c27a668a0fdbb56dfe2008b5603"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/catalog-registry.json": {
+      "bytes": 15247,
+      "sha256": "ba36f5ac9f4968fbf8eb5f1598aeb46d7cf25fa10b139a7549144f6d9bb6525f"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/kart-rush/qa-plan.json": {
+      "bytes": 4469,
+      "sha256": "283b3687535f0112e576b8584a62a7eccf37be2df2c3bc9420b6297fc64dd244"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/graphics-observer/build.py": {
+      "bytes": 4878,
+      "sha256": "8236cf0e678a8b3f939376d73bed49af5ccefac095fb2b2eeec2aa3385c19a89"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/graphics-observer/run.py": {
+      "bytes": 32860,
+      "sha256": "a46a1bc86a662fb9759ea6113bcea92a9fb6800881a908774ad86eb375e25fce"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/BoundedEvents.java": {
+      "bytes": 2022,
+      "sha256": "0c02671deec63ea8264aa62caa6eb7a0d310d853e9690b8f807eb06b146c765f"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/GraphicsObserver.java": {
+      "bytes": 11200,
+      "sha256": "d34bcebc2c4fffaccbf36a3edaa9ae9b1facb588f9644911225fdbd0aead66d1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/BoundedEventsTest.java": {
+      "bytes": 1508,
+      "sha256": "73a5e826a578a15d04fd3d93cc5b72a9424e086d4a88cfeb20f1b7c2b491eb6d"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/HeaderBudgetTest.java": {
+      "bytes": 2127,
+      "sha256": "47d26acd4bd45b078fe1cb83263c62e6f5cc4b5322cf8caae6258a56971d8741"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/test_driver.py": {
+      "bytes": 22833,
+      "sha256": "115c3ec83d69737297368b105807bdf14e0d71e7bee721996b5b39cd561fd9af"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/test_emulator_supervisor.py": {
+      "bytes": 28551,
+      "sha256": "adad3d20ae08f32ceb44b8cbb04b5e877f38866bc0401329dcdb4aa5c95eb3a5"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/test_environment_diagnostics.py": {
+      "bytes": 19182,
+      "sha256": "db90458172611b9bf25fc448424cd6317fbce85bbf23155e0c8f9eee63b292d3"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/test_install_confirmation.py": {
+      "bytes": 17321,
+      "sha256": "067ede33a39abe6dc00a8eb5160c0212976166684f66291d81c0cefdead2c166"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/test_qemu_permission.py": {
+      "bytes": 13554,
+      "sha256": "9fae8bc192a25e02cc51d9df7588589837a01b11a8ec7ea326b4573f13b7e724"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/test_qemu_stack.py": {
+      "bytes": 23931,
+      "sha256": "a072e11c33ede0ec27e1b2d19e34953102ff08587125574b8bcd42ed290c901d"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/test_qemu_stack_integration.py": {
+      "bytes": 8712,
+      "sha256": "1f00525801db49d088d18164f26beb746970211616bd84e98fc668d1d7bdaa39"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/qa/android/test_runner.py": {
+      "bytes": 78255,
+      "sha256": "2343c609448810d774c81516909fffcdce6edfbe859965fa32201b1b330e0eec"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-asset-tests.py": {
+      "bytes": 17819,
+      "sha256": "e55471d530577be8d98f68231d07e23424307994e222ebe67907f65d250f5dac"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-catalog.py": {
+      "bytes": 3384,
+      "sha256": "452cd811b8574443da908539a961909a3e61ad8c500ad4790ef87a6c47aa158e"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-emulator-supervisor.py": {
+      "bytes": 26595,
+      "sha256": "acd0b0604ef2d280a430c690548f8cb848d7872fe56e5f76665e98c9f7f23236"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-environment-diagnostics.py": {
+      "bytes": 40003,
+      "sha256": "92d8b974280353a8768cf505d1b51e739f97df77d27d9720d7e7d0f2b0f3160e"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-qemu-stack.py": {
+      "bytes": 51405,
+      "sha256": "c2acd26eb58d8173b916e7896a1b6b990b076acffe14d07b1cf35a3c36ced509"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-release.py": {
+      "bytes": 11286,
+      "sha256": "6ac0551ea0ea65bd139f8172877757e3c4bcce1da4195bec025a5e17a4128a04"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-runtime-artifact-tests.py": {
+      "bytes": 15299,
+      "sha256": "fddedfa556d5b65c065e2a6f554f22b91fa52948080d09b994847eae916ff52c"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-runtime-artifact.py": {
+      "bytes": 9210,
+      "sha256": "ee5d128e3510ed59778e7e871978fc8a8345e6d7e5a8436c5bf531a0879543d5"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-runtime-copies.py": {
+      "bytes": 10373,
+      "sha256": "7ce0d4c1b3e52743d28ff4e86cbee334168f2dd9a2eca043922d1b80f99ac389"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-runtime-inputs.py": {
+      "bytes": 23328,
+      "sha256": "3d954eb28c574b979e64693e5da7dcb1450dc06050a3efe79a02220685dbd5e5"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-runtime-tests.py": {
+      "bytes": 8401,
+      "sha256": "842690c071fe3a47519fd9389ed6c9066ba99041971c4dece7783259aae1d4fd"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-tests.py": {
+      "bytes": 18128,
+      "sha256": "8bd28a16805757c4427d285d45c0f0d2966e2aab9d8dbf8a890c4faf8d0d01b1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-url-tests.py": {
+      "bytes": 4835,
+      "sha256": "b3b294d87d8d02d1c78cbe960cd2edf3532c4f9c6644aea59b587c59b79f2a76"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-zxing-tests.py": {
+      "bytes": 6458,
+      "sha256": "98f9555b089b454a43852473fa3b6ee4da5277aa169e5271ccbd768e8f697187"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/android-zxing.py": {
+      "bytes": 4798,
+      "sha256": "023f4785eacb5a80a9a77bc00d2505d61df473953ea4e270564db10116332c2d"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush/executed-source.json": {
+      "bytes": 7314,
+      "sha256": "f070e0c77e2d59931399ecd8cc595e338f044eaae8ded1590f388491088ca95d"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/adb-commands.jsonl": {
+      "bytes": 4863619,
+      "sha256": "17bbf5f89b3a97350c8ebd35534250271c41c2b962c1135db4dead5554f85299"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/connected.png": {
+      "bytes": 869948,
+      "sha256": "154e922b0996d49cf4b9435dc11b46aafedb95fda84e1e759a4efdee4fa9fbf0"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/controller-gameplay.mp4": {
+      "bytes": 6958259,
+      "sha256": "6f0f825060d2d4bfbff7bf1199400aab977844933ddf957c685b7f7ae1eb89c2"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/disconnected.png": {
+      "bytes": 354990,
+      "sha256": "155da5aa294c602dd99102d17b95be6522f5a2a97ffee2b981796a8f67c3d534"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/focus-restored-paused.png": {
+      "bytes": 363581,
+      "sha256": "25c6b831322514317eda63ea4867070cc3388fc26eeb346a5377752acaf69a04"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/instrumentation.log": {
+      "bytes": 189,
+      "sha256": "313c0502d19866b91ed78f629224441fc32c0a8b6d601d1b155db849cc080c79"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/join-before-connection.png": {
+      "bytes": 872465,
+      "sha256": "49ec0b27df87beb6b5a9bcb7d92648aa5a08b514010ab00f0198b85e3caeae70"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/paused.png": {
+      "bytes": 918604,
+      "sha256": "10ba0ce411c125b9ae9741493e5967794a976d2fa39ab0e83426a0b96249c0ea"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/playing.png": {
+      "bytes": 574127,
+      "sha256": "8a66d9f2a0158887c4ca49f70779d4c641e6024f21cffc2801d23b5ab9efd1f0"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/reconnected.png": {
+      "bytes": 355699,
+      "sha256": "8ede4efa04272eea7beb2ae355dcdcae8c6c4e2fef8641133614568fedb376b2"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/report.json": {
+      "bytes": 1346210,
+      "sha256": "555e4e8c8a416bfc361cb11c9587a599b569180a729515a8d63682b96e481a2a"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/screenrecord.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/second-rejected.png": {
+      "bytes": 915608,
+      "sha256": "84527f8de4655a4cdf9f9787b442b53a0c6a745d3ee1337fca1d38b8f73680ff"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/catalog-registry.json": {
+      "bytes": 15247,
+      "sha256": "ba36f5ac9f4968fbf8eb5f1598aeb46d7cf25fa10b139a7549144f6d9bb6525f"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/kart-rush/qa-plan.json": {
+      "bytes": 4469,
+      "sha256": "283b3687535f0112e576b8584a62a7eccf37be2df2c3bc9420b6297fc64dd244"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/wire.jsonl": {
+      "bytes": 307560,
+      "sha256": "2a89a78523fa26747a0ebfc82538f183f866ee383ef73cf1c8366fbad96d241a"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/adb-commands.jsonl": {
+      "bytes": 5589060,
+      "sha256": "06599cf76c7e28f6f9e54ff1520d8efd4d1af39f00af6898ed9688857204a714"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/connected.png": {
+      "bytes": 868528,
+      "sha256": "11d05f0f9f49091cd5f89c6edf77bd04b91996a6d9832594206b8d0445275f3a"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/controller-gameplay.mp4": {
+      "bytes": 6666221,
+      "sha256": "8e58e32d2fb2e875e017661fd2efe793ad5cdb43b3a832dd18c5e8b440b7d0e1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/disconnected.png": {
+      "bytes": 330851,
+      "sha256": "d42dfe1f6017995969947c4b4011eaaa52c6d643613b9a27e380b258d93661a5"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/focus-restored-paused.png": {
+      "bytes": 337943,
+      "sha256": "06e046ce7ce7929bf2f34a07a25b5c51b210e03334cd9c8a3bdcec6e3446e05f"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/instrumentation.log": {
+      "bytes": 189,
+      "sha256": "313c0502d19866b91ed78f629224441fc32c0a8b6d601d1b155db849cc080c79"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/join-before-connection.png": {
+      "bytes": 870850,
+      "sha256": "a58cc0a2605f7875cafd933d4624d3338cb5d928d05d4db6e86dc61870b23eb4"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/paused.png": {
+      "bytes": 899059,
+      "sha256": "1751450a74a776334fa9b18ea9a879077386fa857e29297f9c71b2f14243bcf5"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/playing.png": {
+      "bytes": 516327,
+      "sha256": "5e67aa2bbc047f303e741d5228dbf2d02593b447885454bab306322937112a3b"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/reconnected.png": {
+      "bytes": 327004,
+      "sha256": "8c472ad6111cb6cde352eb895374e9fd6250a50602af9e7c114fa1d214682f83"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/report.json": {
+      "bytes": 1337345,
+      "sha256": "99fae158496a040ea4d875c265cd8b65a4138b906e26bdc527c51638a7555e8a"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/screenrecord.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/second-rejected.png": {
+      "bytes": 886357,
+      "sha256": "a7204cf34efe306ffa0b8199c9ace7596a52ef6fdd2f961d71ef465022f30eec"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/catalog-registry.json": {
+      "bytes": 15247,
+      "sha256": "ba36f5ac9f4968fbf8eb5f1598aeb46d7cf25fa10b139a7549144f6d9bb6525f"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/kart-rush/qa-plan.json": {
+      "bytes": 4469,
+      "sha256": "283b3687535f0112e576b8584a62a7eccf37be2df2c3bc9420b6297fc64dd244"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-occupied/wire.jsonl": {
+      "bytes": 307570,
+      "sha256": "fc56ca1fd236cc017fb9935a22bbf53c59007f11d6a9a3c72bca578ff74a65a1"
+    },
+    "reports/joystick-android-report-runtime-kart-rush/kart-rush-outcomes.json": {
+      "bytes": 103,
+      "sha256": "909d8de1b50502772630084f54afc269d07b532126ae47e24b196aa8b4eaabd2"
+    },
+    "reports/joystick-android-report-selection/selection.json": {
+      "bytes": 63,
+      "sha256": "bb2fd7695b6c77ec5f29da9510aea80b7cc276311a7788c9976a40e10abf8ef9"
+    },
+    "reports/joystick-android-report-sign/sign.log": {
+      "bytes": 457,
+      "sha256": "076c08b137e305339ee25602d91944fd12b9a6ebe1dc9b73b029405fa5d11e02"
+    },
+    "runtime-verification.json": {
+      "bytes": 720,
+      "sha256": "0658fb012162b6f651f83aa77ebe68f981eb52f4183e30f940b6fafb27550aff"
+    }
+  },
+  "physicalTvTested": false,
+  "physicalEsp32Tested": false
+}
