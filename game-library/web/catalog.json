@@ -19189,8 +19189,8 @@
         },
         {
           "path": "web/jackal/controller.html",
-          "bytes": 4303,
-          "sha256": "1e059000dbf7e632da67a4fe94a6be105a8de3485fdbc8785b45410bf4a40094"
+          "bytes": 4304,
+          "sha256": "4b19f6b1d2c317df91599bc85dc839d71342d3c3d59c0e98d3c4709c23516ef1"
         },
         {
           "path": "web/jackal/controller.js",
@@ -22597,8 +22597,8 @@
         },
         {
           "path": "web/tetris/controller.html",
-          "bytes": 4226,
-          "sha256": "3ed22d997dd9fc3e19df3abb0c24aa06da41c1c123ddeeffaecde38937ff21d7"
+          "bytes": 4227,
+          "sha256": "600bb3758c5a982eb3c82d5b1a48709df37545dbc37830dc81c822e5ed97812e"
         },
         {
           "path": "web/tetris/controller.js",
@@ -22692,8 +22692,8 @@
         },
         {
           "path": "web/jewel/controller.html",
-          "bytes": 4247,
-          "sha256": "d6cae3663d50d09efe2541b6d7c4ab3e31b3a3b81a1ab94872032d95241ecc8b"
+          "bytes": 4248,
+          "sha256": "654f6bb31381071f99a1eee9da47a210e0bdfe6c024bee22ab81896031010649"
         },
         {
           "path": "web/jewel/controller.js",
