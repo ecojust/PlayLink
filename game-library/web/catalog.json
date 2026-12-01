@@ -7485,8 +7485,8 @@
         },
         {
           "path": "web/tachyon-sprint/controls.js",
-          "bytes": 18266,
-          "sha256": "f4eddedea5b40a4ccac424bbf41f555308ac68fc3bc2e39aed8a016cf7fbb347"
+          "bytes": 19388,
+          "sha256": "9e2699abace62ab0c4ddec6ffa59af09582cc2b906108354945700a338c0c42a"
         },
         {
           "path": "web/tachyon-sprint/game-config.json",

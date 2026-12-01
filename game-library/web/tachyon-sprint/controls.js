@@ -52,6 +52,10 @@
     'Not counted': '未计入', 'Not sent': '未提交', Counted: '已计入',
     '· best lap': '· 最快圈', 'Your lap': '你的圈速', 'not counted': '未计入',
     'on the grid': '发车位', 'on pole': '杆位',
+    Easy: '简单', Normal: '普通', Hard: '困难',
+    'of eight · your lap': '（共八位） · 你的圈速',
+    'The lap could not be read: you start fifth. Your rivals will find your pace during the first lap of the race.':
+      '无法读取本圈数据，你将从第五位发车。对手会在比赛第一圈适应你的速度。',
     'One hill circuit. Seven rivals. Or the clock.': '在山地赛道挑战七名对手，或单独挑战计时。',
     'The hill circuit · eight cars · a standing start': '山地赛道 · 八辆赛车 · 静止发车',
     'The hill circuit · alone · against your best': '山地赛道 · 单人驾驶 · 挑战个人纪录',
@@ -65,6 +69,11 @@
       '车辆侧滑时对单个车轮制动，防止车辆打转。',
   }));
 
+  const gridPlaces = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+  const lapReasons = {
+    'went past the track limits': '驶出了赛道',
+    'were put back on the road': '被重置到赛道',
+  };
   const menuPatterns = [
     [/^(\d+) drivers? in the world$/, '全球共有 $1 名车手'],
     [/^(\d+) drivers? in (.+)$/, '$2共有 $1 名车手'],
@@ -74,6 +83,8 @@
     [/^· started (\d+)(?:st|nd|rd|th)$/, '· 第 $1 位发车'],
     [/^\+(\d+(?:\.\d+)?) s penalty$/, '加罚 $1 秒'],
     [/^\+(\d+) lap$/, '落后 $1 圈'],
+    [/^The lap did not count(?:: you (went past the track limits|were put back on the road))?, so it gives no grid place and you start fifth\.$/,
+      (_, reason) => `本圈成绩无效${reason ? `（${lapReasons[reason]}）` : ''}，你将从第五位发车。`],
   ];
   function translateMenu() {
     const walker = document.createTreeWalker(menu, NodeFilter.SHOW_TEXT);
@@ -85,6 +96,12 @@
           !parent.closest('#result td:nth-child(3), #result td:nth-child(5), .board td[colspan], .board td:nth-child(4)')) continue;
       const label = node.data.trim();
       let translated = menuText.get(label) ?? raceText.get(label) ?? label;
+      if (parent?.matches('#grid-place') && gridPlaces.includes(label)) {
+        translated = `第 ${gridPlaces.indexOf(label) + 1} 位`;
+      }
+      if (parent?.matches('.place-big')) {
+        translated = label.replace(/^(\d+)(?:st|nd|rd|th)$/, '第 $1 名');
+      }
       for (const [pattern, replacement] of menuPatterns) {
         if (translated !== label) break;
         translated = label.replace(pattern, replacement);
