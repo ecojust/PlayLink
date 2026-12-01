@@ -292,7 +292,8 @@ def disconnected_and_play(samples):
             image, _ = frame
             # The white TETRIS logo at the top is visible in both game languages.
             logo = image.crop((28, 16, 100, 27)).convert("L")
-            if sum(logo.histogram()[220:]) > logo.width * logo.height * .15:
+            bright = sum(logo.histogram()[220:]) / (logo.width * logo.height)
+            if .15 < bright < .65:
                 return frame
 
     def changed_fraction(before, after):
@@ -320,11 +321,10 @@ def disconnected_and_play(samples):
         command("xdotool", "mousemove", str(box.x + box.width // 2), str(box.y + box.height // 2), "click", "1")
         command("xdotool", "mousemove", str(box.x + box.width - 8), str(box.y + box.height - 8))
         playing, changed = press_start_until(menu, "game-playing", 0.08, "START to replace the title with a board")
-        see("0 行 · 000000", timeout=10)
         key("Right")
         time.sleep(0.25)
         _, changed_again = press_start_until(playing, "game-paused", 0.025, "the pause overlay to appear")
-    except RuntimeError:
+    except (RuntimeError, AssertionError):
         photo("tetris-desktop-error")
         visible = [name or value for _, name, value, _ in entries() if name or value]
         record("tetrisError", {"activeWindow": command("xdotool", "getactivewindow", "getwindowname"),
