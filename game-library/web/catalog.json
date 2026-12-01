@@ -2220,8 +2220,8 @@
         },
         {
           "path": "web/ponpoko-kart/game.js",
-          "bytes": 2230753,
-          "sha256": "0a2ff83fc1554e174ca993df0708aa2d263bfcbb61606d0030dcad038cfc517a"
+          "bytes": 2230735,
+          "sha256": "e4a7f15e0be049f90216652b45347f7213fbe1035855d42b0fe6801020a20c36"
         },
         {
           "path": "web/ponpoko-kart/puretv-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -6627,8 +6627,8 @@
         },
         {
           "path": "web/starry-nightrider/assets/index-CQrjeIkV.js",
-          "bytes": 617505,
-          "sha256": "19ee98505c3ad9ea3e77042fe607fa9af6db529db1862540e65135f755eb90f0"
+          "bytes": 617520,
+          "sha256": "e9bf34c96de7528c0a9b918b75d0bf91e458100f5bcc45007af7097b896cd1f1"
         },
         {
           "path": "web/starry-nightrider/assets/index-DRUnmMVr.css",
@@ -7267,8 +7267,8 @@
         },
         {
           "path": "web/starry-nightrider/scoreboard.js",
-          "bytes": 1341,
-          "sha256": "fca210a940291fe00223f5aba74623f425f2fb9b9710b38a8800d38afe87b677"
+          "bytes": 1333,
+          "sha256": "f05112ec722ecadee4ccbf58c6aca122f182ceb7ab173fd2d79e454082343cf2"
         },
         {
           "path": "web/starry-nightrider/sky-s.webp",
@@ -16137,8 +16137,8 @@
         },
         {
           "path": "web/wildbrush/assets/ui-Bw2183QT.js",
-          "bytes": 152715,
-          "sha256": "131218b98d2b269cdb17f0eb2742822225d6d60ef6b9e3ad66eed362a2107543"
+          "bytes": 152721,
+          "sha256": "7607e0ed83897ee93ed2c6fccbab415b7d4a26fc526581a54c10a49713ddc6fd"
         },
         {
           "path": "web/wildbrush/assets/vegetation-CyP0ZDv7.js",
@@ -20022,8 +20022,8 @@
         },
         {
           "path": "web/lumenrift/lumenrift.js",
-          "bytes": 1758464,
-          "sha256": "e1c422a5284ccfdef54730764bc1f29d1fe78f51046a697eedee61b19f7d8880"
+          "bytes": 1758435,
+          "sha256": "0441a190ab0ac72f7b153c70a2d64f6f17ef3722d70a6e5719b5042e21ce4273"
         },
         {
           "path": "web/lumenrift/puretv-licenses/apk-assets_NOTICE.txt",
@@ -20447,8 +20447,8 @@
         },
         {
           "path": "web/starfall/starfall.js",
-          "bytes": 1354448,
-          "sha256": "05f20e4da81c5bce76ed4294eae9866554184b0685ddc780ff8617c8990eb3e1"
+          "bytes": 1354456,
+          "sha256": "59a236e38d5b75d3b17ea1ba55dd49903ac644a6ef341922b6d5bd5bd89fc6af"
         },
         {
           "path": "web/starfall/three-LICENSE.txt",

@@ -23,10 +23,10 @@ export function deviceScoreboard({ onAgain, onResume }) {
       }
       board.classList.remove('hidden');
       board.classList.toggle('finish', finished);
-      get('board-title').textContent = finished ? 'Ride complete' : 'Local score';
+      get('board-title').textContent = finished ? '骑行结束' : '本地成绩';
       get('board-score').textContent = score.toLocaleString();
-      get('board-msg').textContent = 'Best delivery on this device: ' + best.toLocaleString();
-      get('board-back').textContent = finished ? 'Continue riding' : 'Close';
+      get('board-msg').textContent = '本机最佳送达数：' + best.toLocaleString();
+      get('board-back').textContent = finished ? '继续骑行' : '关闭';
       get('board-back').focus();
     }
   };
