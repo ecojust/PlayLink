@@ -14,7 +14,7 @@ let resumeOnActive = false;
 let animationFrame;
 const blocked = new Set();
 const merged = createInputReducer();
-const english = new URLSearchParams(location.search).get('lang') === 'en';
+const english = false;
 const host = createController({
   side: 'left', top: '18%', width: 165, onSuspend: suspend, onResume: resume,
   onCancel(frame) {

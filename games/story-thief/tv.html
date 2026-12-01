@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <meta name="theme-color" content="#0d0b14">
     <meta name="description" content="The Story Thief of Greymantle — a point-and-click fairy-tale adventure. The stories of Brackenford are vanishing, and the light is on in the Warlock's tower.">
-    <title>The Story Thief of Greymantle</title>
+    <title>灰斗篷山的故事大盗</title>
 
     <style>/* The Story Thief of Greymantle — layout and storybook styling */
 
@@ -548,10 +548,7 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -591,9 +588,6 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -673,7 +667,7 @@ PlayLinkChinese.install({
     "*LOST: The Ballad of Brackenford, all nine verses. If found please return to the Miller, who is Very Upset.* *LOST: How to make pie crust. Reward. — Baker* *LOST: The name of that song. You know the one. — Tam*": "*LOST: Brackenford的Ballad,全部九首诗。如果找到的话，请回到米勒，他非常生气。*LOST:如何做馅饼地壳。奖励。——贝克*LOST:那首歌的名字。你知道。",
     "*On the longest night of the year, twelve winters ago, there came a knock at my door. When I opened it, there was nobody there — only a basket, and in the basket a baby wrapped in a blue-green shawl, with a note pinned to it that said only: ROWAN.*": "*十二个冬天以前，一年中最长的那一夜，有人敲响了我的门。开门时外面一个人也没有，只有一只篮子。篮里躺着一个婴儿，裹着蓝绿色的披肩，别在披肩上的纸条只写着一个名字：罗温。*",
     "*Papa has not told the rest of the lighthouse story since Mama. When I ask, he goes all quiet and looks out of the window. I think he does not know how it ends.* *So I am going to wait up for it. I am going to wait up for as long as it takes.*": "*爸爸自妈妈以来，没有讲灯塔的其余故事。当我问起，他就静静地往窗外看。我想他不知道结局。* 所以我要等它，我等多久就等多久。*",
-    "*Thank you for playing The Story Thief of Greymantle. Luckily, this is the kind of book you can turn back a page in.*": "*感谢游玩《The Story Thief of Greymantle》。幸好，这本书可以往回翻一页。*",
+    "*Thank you for playing The Story Thief of Greymantle. Luckily, this is the kind of book you can turn back a page in.*": "*感谢游玩《灰斗篷山的故事大盗》。幸好，这本书可以往回翻一页。*",
     "*The end.*": "*全剧终。*",
     "*They were sad, and then less sad, and then one morning they found that they were happy again — and that the light was brighter than it had ever been.*": "*他们伤心，然后减少悲伤，然后有一天早上他们发现他们再次快乐——光线比以前更亮。 *",
     "...Can she *do* that?": "她能做吗？",
@@ -965,7 +959,7 @@ PlayLinkChinese.install({
     "Jars of every herb in the forest, each labelled in a spidery hand: FEVERFEW. SELF-HEAL. HEARTSEASE. FORGET-ME-NOT. And one, empty, labelled MOONBELLS — FOR THE LONGEST NIGHT ONLY.": "森林里每根草药的茎，每个都用蜘蛛手贴上标签:FEVERFEW. SELF-HEAL. HeartSEASEE.FORGET-ME-NOT. 和一只空的，标记为Moonbels——只供最长的夜晚使用。",
     "Keep it, keep it. The soup doesn't want it back.": "收着吧，收着吧。这锅汤已经用不着它了。",
     "Keep your penny, dear. I've no use for money out here — the forest doesn't take it.": "留你一分钱，亲爱的 我在这里没有钱用——森林不收钱。",
-    "LEFT": "左侧",
+    "LEFT": "左",
     "Later he had a little girl. Elsie. She'd sit right there, where you're standing, and ask me for the one about the lighthouse. I never knew that one. She said her papa was making it up for her, a bit every night.": "后来他有了个小女儿，叫艾尔西。她会坐在你现在站的地方，央我讲灯塔的故事。我从没听过那个故事。她说那是爸爸专门编给她听的，每晚讲一点。",
     "Little Brass Key": "小铜钥匙",
     "Look": "观察",
@@ -1035,7 +1029,7 @@ PlayLinkChinese.install({
     "Pull the cork": "扯开软木板",
     "Put it back": "把它放回去，放回来",
     "Put the stopper back": "把停车器放回去",
-    "RIGHT": "对",
+    "RIGHT": "右",
     "Read the Book of Tales": "阅读《故事书》",
     "Red Button": "红纽扣",
     "Red toadstools with white spots, straight out of a story. In the stories you are never, ever supposed to eat them.": "红色的蛤蟆凳子，上面有白色斑点，直接从故事中出来，在故事中你永远，永远不应该吃它们。",
@@ -1051,7 +1045,7 @@ PlayLinkChinese.install({
     "Rowan climbed down the Brackenford well, where wishes go, and found one that nobody had ever come back for: a little brass key on a blue ribbon.": "罗文爬下布拉肯福德的井，在那里，愿望去，找到一个没有人回来过的地方: 一个蓝色丝带上的小铜钥匙。",
     "Rowan! Rowan, look. My doll's a princess, and she's locked in a tower by a — by a —": "罗文，你看，我的娃娃是公主 她被锁在塔上",
     "Rowan? Is that you, love? Come here. Come and look at this.": "罗温？是你吗，亲爱的？快过来。来看看这个。",
-    "START": "开始",
+    "START": "开始键",
     "Same as all the rest. Nobody's got any left. Three winters Gubbins has sat on this bridge and not heard one single story. Not one.": "和其余一样，没有人能留下任何东西，三个冬天古宾斯坐在这座桥上，没有听到一个故事，一个也没有。",
     "Satchel": "文件夹",
     "Save your tale": "保存故事进度",
@@ -1144,7 +1138,7 @@ PlayLinkChinese.install({
     "The Story Loom stands broken, its beam cracked in two, its threads hanging dead and grey.": "故事室的梁断裂成两段 线条被枯萎和灰白色所覆盖",
     "The Story Loom: a frame of dark carved wood as big as a house, strung with ten thousand threads of light. Every thread is a story — you can hear them, faintly, as they cross: a verse of a song, a line of a joke, *once upon a time* over and over. On the cloth at the bottom, half-woven, is a lighthouse.": "\"故事室\":一个像房子一样大，用一万线光刺穿的暗木框，每条线都是故事——微弱地，当他们交叉时，你都能听到:一首歌的诗句，一行笑话，*一次又一次*,在底部的布上，半成形，是一座灯塔。",
     "The Story Thief": "故事大盗",
-    "The Story Thief of Greymantle": "The Story Thief of Greymantle",
+    "The Story Thief of Greymantle": "灰斗篷山的故事大盗",
     "The Unfinished Tale": "未写完的故事",
     "The Whispering Pines": "华声松",
     "The Whispering Pines. Moonlight comes down between the trunks in long silver slices, and the trees whisper — tonight, if you listen very hard, it sounds almost as if they're trying to remember something.": "低语松林。细长的银色月光从树干间洒下，树木窃窃私语。今晚若你仔细听，几乎会觉得它们正努力地回想什么。",

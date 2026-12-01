@@ -9,12 +9,12 @@
   dependencies. Everything you see is generated at load: the planet is
   noise, the trees are code, the music is oscillators.
 -->
-<html lang="en">
+<html lang="zh-CN">
 <head><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
-<title>KINDLE</title>
+<title>星球点灯人</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304060b'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23ffab5e'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff3e0'/%3E%3C/svg%3E">
 <meta name="description" content="You are the last lamplighter of a very small world. Nine beacons have gone out. Walk all the way around and light them.">
 <style>
@@ -529,10 +529,7 @@ body {
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -572,9 +569,6 @@ body {
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -631,8 +625,8 @@ body {
 
 globalThis.PlayLinkChinese.install({
   strings: {
-    "KINDLE — a small world, and the dark": "KINDLE：小小世界里的长夜",
-    "KINDLE": "KINDLE",
+    "KINDLE — a small world, and the dark": "星球点灯人：小小世界里的长夜",
+    "KINDLE": "星球点灯人",
     "a small world, and the dark": "小小世界里的长夜",
     "striking flint": "正在敲击燧石",
     "You are the last lamplighter, and this world is small enough to walk\n      around. Nine beacons have gone out. Find them. The land remembers\n      what light is like, and it comes back where you leave some.": "你是最后一位点灯人。这个世界很小，徒步便可绕行一周。九座灯塔已经熄灭，去找到它们吧。大地还记得光的模样。你在哪里留下星火，哪里就会亮起来。",

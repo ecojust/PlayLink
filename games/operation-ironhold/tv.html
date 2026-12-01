@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Operation Ironhold</title>
+<title>铁垒行动</title>
 <link rel="icon" href="data:,">
 <style>
   :root{
@@ -281,10 +281,7 @@
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -324,9 +321,6 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -383,7 +377,7 @@
 
 globalThis.PlayLinkChinese.install({
   strings: {
-    "OPERATION IRONHOLD — Warehouse District": "IRONHOLD行动：仓储区",
+    "OPERATION IRONHOLD — Warehouse District": "铁垒行动：仓储区",
     "HOLD BREATH": "屏息",
     "Tactical": "战术地图",
     "SECTOR 7": "第七区",
@@ -396,9 +390,9 @@ globalThis.PlayLinkChinese.install({
     "SR-7 LONGBOW": "SR-7 长弓",
     "FULL AUTO": "全自动",
     "PAUSED": "已暂停",
-    "IRONHOLD // SECTOR 7": "IRONHOLD行动 · 第七区",
+    "IRONHOLD // SECTOR 7": "铁垒行动 · 第七区",
     "10 HOSTILES · 03:00 ON THE CLOCK": "10 名敌人 · 限时 3 分钟",
-    "CLASSIFIED // TASK FORCE IRONHOLD": "机密 · IRONHOLD特遣队",
+    "CLASSIFIED // TASK FORCE IRONHOLD": "机密 · 铁垒特遣队",
     "WAREHOUSE": "仓储",
     "DISTRICT": "区",
     "SECTOR 7 — HOSTILE": "第七区 · 敌方控制",
@@ -420,7 +414,7 @@ globalThis.PlayLinkChinese.install({
     "NO PARKING": "禁止停车",
     "KEEP CLEAR": "保持畅通",
     "DANGER — MOVING PLANT": "危险：机械运行中",
-    "IRONHOLD": "IRONHOLD",
+    "IRONHOLD": "铁垒",
     "LOGISTICS   ·   TERMINAL 7": "物流中心 · 七号站",
     "CSC SAFETY": "集装箱安全",
     "APPROVAL": "已核准",
@@ -482,6 +476,7 @@ globalThis.PlayLinkChinese.install({
     "JUMP · 跳跃": "跳跃",
     "WEAPON · 切换装备": "切换装备",
   },
+  patterns: [[/^⛔ .*Error creating WebGL context.*$/, "无法创建图形环境，请启用浏览器的硬件加速后重试。"]],
 });
 
 </script>

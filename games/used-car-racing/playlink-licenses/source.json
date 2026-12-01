@@ -9,6 +9,6 @@
   "web_bundle": {
     "path": "joystick-games/used-car-racing/src/main/assets/game.js",
     "sha256": "fd7bf1f86fcb8625f822c618ad17bef35cec59199b9ed81569d3c1083fffa224",
-    "published_sha256": "805ca16387392617e70d7210293a523272ad1685da992e310b6e183ddf680426"
+    "published_sha256": "ede4e2d684c97c40820b37c3274b9cd32b79afa46e1b0d1e9ffa88f64b6f4889"
   }
 }

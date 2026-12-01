@@ -9,6 +9,6 @@
   "web_bundle": {
     "path": "joystick-games/alien-shooter/src/main/assets/runtime.js",
     "sha256": "63b96efe22dfb37dae6eb9c02d8a7207cd585e4bd24e7b999ea8309b7e974cfc",
-    "published_sha256": "10020fc655d675506a809c2dd278f7b0ed015743ce4af13e6ea619d552ced3a0"
+    "published_sha256": "4f4da85da38aa1d8bf9cf28e82ddf6a7efafe571c9e4a44bb12ccec499495384"
   }
 }
