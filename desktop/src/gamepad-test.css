@@ -13,3 +13,73 @@ button[data-test-gamepad] { width: 40px; padding: 8px; flex: none; }
 .gamepad-test dd { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .gamepad-test [data-pressed="true"] { border-color: var(--green); background: var(--green); }
 .gamepad-test [data-pressed="true"] > * { color: var(--on-accent); }
+
+.gamepad-scene {
+  perspective: 700px;
+  max-width: 396px;
+  margin: 8px auto 0;
+  container-type: inline-size;
+  pointer-events: none;
+  user-select: none;
+}
+.gamepad-test-body:has([data-system-pads] > section, [data-wifi-pads] > section) > .gamepad-scene { display: none; }
+.gamepad-model {
+  position: relative;
+  aspect-ratio: 400 / 220;
+  transform-style: preserve-3d;
+  transform: rotateX(23deg);
+}
+.gamepad-model canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 5px #18272d30);
+}
+.gamepad-cap {
+  --depth: 5px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: 5.9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 1px solid #819199;
+  color: #f1f7f7;
+  background: linear-gradient(145deg, #495a63, #223038);
+  box-shadow: 0 var(--depth) 0 #142128, 0 6px 5px #0d1b2266, inset 0 1px 1px #c3d3d542;
+  transform: translate3d(calc(-50% + var(--stick-x, 0%)), calc(-50% + var(--stick-y, 0%)), var(--depth));
+  font: 700 clamp(8px, 2.6cqw, 11px)/1 system-ui, sans-serif;
+}
+.gamepad-cap.face { font-size: clamp(9px, 3.5cqw, 14px); }
+.gamepad-cap[data-control="A"] { color: #b4f2bc; }
+.gamepad-cap[data-control="B"] { color: #ffb0a9; }
+.gamepad-cap[data-control="X"] { color: #a4dcff; }
+.gamepad-cap[data-control="Y"] { color: #ffe49a; }
+.gamepad-cap.direction {
+  width: 5.4%;
+  border-radius: 26%;
+  font-size: clamp(9px, 3.3cqw, 13px);
+}
+.gamepad-cap.menu, .gamepad-cap.shoulder, .gamepad-cap.trigger {
+  width: 9%;
+  aspect-ratio: 2.5;
+  border-radius: 999px;
+}
+.gamepad-cap.shoulder { width: 16%; aspect-ratio: 4.2; }
+.gamepad-cap.trigger { width: 11%; aspect-ratio: 2.8; background: #34424b; }
+.gamepad-cap.stick {
+  --depth: 7px;
+  width: 10%;
+  border: 3px solid #23313a;
+  background: radial-gradient(circle at 64% 74%, #46545a, #28353d 64%, #596970 70%, #37464e 86%);
+  color: #c1ccd0;
+}
+.gamepad-cap.home { width: 5.5%; font-size: clamp(10px, 4cqw, 16px); }
+.gamepad-test .gamepad-cap[data-pressed="true"] {
+  --depth: 1px;
+  color: #103a2d;
+  background: #85ffbe;
+  border-color: #d9ffe9;
+  box-shadow: 0 0 0 2px #36dd93, 0 0 12px #42ffa299;
+}

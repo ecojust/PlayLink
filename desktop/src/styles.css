@@ -1995,10 +1995,6 @@ select { box-sizing:border-box; height:38px; min-height:38px; line-height:normal
 }
 .game-library-bar .application-tabs { margin: 0; }
 .web-game-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.original-game-sites {
-  display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 2px 12px;
-  margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 13px;
-}
 .web-game-tools label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 .web-game-tools select { min-height: 34px; padding: 5px 8px; border: 1px solid var(--input-border); border-radius: 6px; background: var(--surface); color: var(--text-strong); font: inherit; }
 .game-library-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -2049,7 +2045,8 @@ select { box-sizing:border-box; height:38px; min-height:38px; line-height:normal
 .web-game-card.with-deploy strong, .web-game-card.with-deploy .web-game-author, .web-game-card.with-deploy .web-game-unavailable { padding-inline-end:53px; }
 .web-game-downloaded {
   position:absolute; inset-inline-end:8px; bottom:8px; padding:3px 7px; border-radius:5px;
-  background:#172128ed; color:white; font-size:11px; font-weight:600; line-height:1.4; pointer-events:none;
+  background:#102119; color:#b6ff57; border:1px solid currentColor; box-shadow:0 0 7px #97ff4955;
+  font-size:12px; font-weight:750; line-height:1.4; pointer-events:none;
 }
 .web-game-unavailable { display:block; overflow-wrap:anywhere; padding:0 13px 12px; color:var(--muted); line-height:1.5; }
 button.web-game-deploy {

@@ -434,6 +434,10 @@ try {
     const badge = play.locator('[data-downloaded-game="tetris"]');
     const dialog = p.locator('dialog.game-player[open]');
     await play.waitFor();
+    const cardOrder = () => p.locator('[data-play-game]').evaluateAll(cards => cards.map(card => card.dataset.playGame));
+    const initial = await cardOrder();
+    const downloadedFirst = ['tetris', ...initial.filter(id => id !== 'tetris')];
+    assert.equal(await p.locator('[data-act="claudeArtifact"], [data-act="opus2k"], [data-act="soccar"]').count(), 0);
     assert.equal(await badge.count(), 0);
     await p.evaluate(() => window.__holdNextOperation('local_game_base'));
     await play.click();
@@ -467,6 +471,7 @@ try {
     assert.ok(await progress.isHidden());
     await closeGamePlayer(dialog);
     assert.equal(await badge.innerText(), '已下载');
+    assert.deepEqual(await cardOrder(), downloadedFirst);
     assert.equal(await p.locator('[data-downloaded-game]').count(), 1);
     const cover = await play.locator('.web-game-image').boundingBox();
     const mark = await badge.boundingBox();
@@ -477,6 +482,7 @@ try {
     await p.waitForFunction(() => window.__gameLibraryRequests.filter(r => r.command === 'game_library_catalog').length === 2);
     await p.locator('[data-refresh-games]:enabled').waitFor();
     assert.equal(await badge.innerText(), '已下载');
+    assert.deepEqual(await cardOrder(), downloadedFirst);
     await play.scrollIntoViewIfNeeded();
     const refreshed = await badge.boundingBox();
     await p.evaluate(() => window.__holdNextOperation('local_game_base'));

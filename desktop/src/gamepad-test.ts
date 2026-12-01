@@ -1,4 +1,5 @@
 import {t} from './i18n';
+import {createGamepadModel, standardButtons} from './gamepad-model';
 import './gamepad-test.css';
 
 type Reading = {label:string; value:number};
@@ -10,7 +11,6 @@ export type TestedGamepad = {
 };
 type StartControllers = (onState:(pads:TestedGamepad[]) => void, onStatus:(text:string) => void) => () => void;
 
-const standardButtons = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Back', 'Start', 'L3', 'R3', '↑', '↓', '←', '→', 'Home'];
 const standardAxes = ['LX', 'LY', 'RX', 'RY'];
 
 function readGamepad(pad:Gamepad):TestedGamepad {
@@ -50,10 +50,11 @@ function gamepadList(container:HTMLElement) {
     const section = document.createElement('section');
     const heading = document.createElement('h3');
     heading.textContent = pad.name;
-    section.append(heading);
+    const model = createGamepadModel(pad.buttons.map(button => button.label));
+    section.append(heading, model.scene);
     container.append(section);
     return {
-      section, layout,
+      section, layout, model,
       buttons:addReadings(section, t('按键'), pad.buttons, 'gamepad-button'),
       axes:addReadings(section, t('摇杆轴'), pad.axes, 'gamepad-axis')
     };
@@ -76,12 +77,14 @@ function gamepadList(container:HTMLElement) {
       pad.buttons.forEach((button, index) => {
         const {tile, value} = view.buttons[index];
         const pressed = String(button.pressed);
+        view.model.press(index, pressed);
         if (tile.dataset.pressed !== pressed) tile.dataset.pressed = pressed;
         const text = Math.round(button.value * 100) + '%';
         if (value.textContent !== text) value.textContent = text;
       });
       pad.axes.forEach((axis, index) => {
         const {value} = view.axes[index];
+        view.model.move(axis.label, axis.value);
         const text = axis.value.toFixed(2);
         if (value.textContent !== text) value.textContent = text;
       });
@@ -105,6 +108,7 @@ export class GamepadTest {
     dialog.showModal();
 
     const hint = dialog.querySelector<HTMLElement>('[data-gamepad-hint]')!;
+    hint.after(createGamepadModel().scene);
     const wifiStatus = dialog.querySelector<HTMLElement>('[data-wifi-status]')!;
     const showSystem = gamepadList(dialog.querySelector('[data-system-pads]')!);
     const showWifi = gamepadList(dialog.querySelector('[data-wifi-pads]')!);

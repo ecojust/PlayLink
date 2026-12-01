@@ -88,8 +88,6 @@
 
 在游戏库打开《长夜薪火》即可游玩。按 **Esc → 存档** 保存进度，角色死亡后会自动从存档继续。[直接游玩](https://ecojust.github.io/pureTV/games/emberwake/tv.html) · [按键说明](reference/docs/guide/emberwake/README.md)
 
-以下三款作品可在作者网站打开。[原版 Claude 作品（需登录）](https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA) · [Opus 5.5 NBA 2K](https://genex.games/opus-2k) · [Soccar（汽车足球）](https://soccar-one.vercel.app/)
-
 <!-- game-index:start -->
 **56 款游戏**
 
