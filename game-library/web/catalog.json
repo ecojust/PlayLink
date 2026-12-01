@@ -22987,8 +22987,8 @@
         },
         {
           "path": "web/solder-and-rain/android-entry.html",
-          "bytes": 956568,
-          "sha256": "d20eae2e88e5eccc56cbd3b846658b7f40c79c0bc965e91e761276b99b947260"
+          "bytes": 956565,
+          "sha256": "53a3cc0edfcfd399423108bfcd4a0803a379a73b7bdc6793ed326a9e6e835f6d"
         },
         {
           "path": "web/solder-and-rain/controller.css",
@@ -23062,8 +23062,8 @@
         },
         {
           "path": "web/solder-and-rain/tv.html",
-          "bytes": 956719,
-          "sha256": "0db4968bd27af5a2895fceb686b9237145d1380a11abb03d1b8913c78ff645d6"
+          "bytes": 956716,
+          "sha256": "5005e56ce24739f7e58d14202d43818ac768f400ec9b676052f0e6f8f4f5e7b0"
         }
       ]
     },

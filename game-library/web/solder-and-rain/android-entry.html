@@ -1181,17 +1181,17 @@ PlayLinkChinese.install({
     "· stiff": "僵硬的"
   },
   patterns: [
-    [/^Tap the (.*?) to lift it, then tap again to set it down in the PARTS area at the front of the mat\.$/, "敲打$1以抬起，然后再次敲击以将其放在垫前的PartS区。"],
-    [/^Plug the (.{0,240}?) cable back in: its plug matches the socket with the (.{0,240}?) ring and the letter (.*?)\.$/, (_, v1, v2, v3) => "将" + PlayLinkChinese.translate(v1) + "号电缆插回:它的插座与" + PlayLinkChinese.translate(v2) + "环和" + PlayLinkChinese.translate(v3) + "字母的插座匹配。"],
+    [/^Tap the (.*?) to lift it, then tap again to set it down in the PARTS area at the front of the mat\.$/, "点按$1取出，再点一次将它放到垫子前方的备件区。"],
+    [/^Plug the (.{0,240}?) cable back in: its plug matches the socket with the (.{0,240}?) ring and the letter (.*?)\.$/, (_, v1, v2, v3) => "将" + PlayLinkChinese.translate(v1) + "线缆插回去，插孔的色环为" + PlayLinkChinese.translate(v2) + "，字母为" + PlayLinkChinese.translate(v3) + "。"],
     [/^Set the (.{0,240}?) down in the PARTS area at the front of the mat\. You will need it again\.(.*?)$/, (_, v1, v2) => "把" + PlayLinkChinese.translate(v1) + "放在垫子前方的备件区。之后还会用到它。" + PlayLinkChinese.translate(v2)],
-    [/^Open Spares and take a (.*?): the label must match the one on the burnt part\.$/, (_, v1) => "打开零件，拿" + PlayLinkChinese.translate(v1) + "号 标签必须和烧焦部分的标签相符"],
-    [/^Put the (.*?) back where it came from \(a blue ghost shows the place\)\.$/, (_, v1) => "将" + PlayLinkChinese.translate(v1) + "号机车放回原处(蓝色鬼魂显示地点)."],
-    [/^Pull the (.{0,240}?) cable out of the (.{0,240}?) \(note its letter, (.*?)\) and let it lie\.$/, (_, v1, v2, v3) => "将" + PlayLinkChinese.translate(v1) + "号电缆从" + PlayLinkChinese.translate(v2) + "号电缆中拉出(注意其信，" + PlayLinkChinese.translate(v3) + "),让它躺下。"],
-    [/^Plug the (.{0,240}?) cable into the socket with the (.{0,240}?) ring and the letter (.*?)\.$/, (_, v1, v2, v3) => "将" + PlayLinkChinese.translate(v1) + "号电缆与" + PlayLinkChinese.translate(v2) + "环和" + PlayLinkChinese.translate(v3) + "号字母插入插座。"],
-    [/^Undo the (.{0,240}?)s on the (.*?): hold on a screw and slide across the rest\.$/, (_, v1, v2) => "解除" + PlayLinkChinese.translate(v2) + "型机车的" + PlayLinkChinese.translate(v1) + "型机车: 握住螺丝，滑过其余部分。"],
-    [/^Pick up the new (.{0,240}?) and fit it into the (.*?): follow the blue ghost\.$/, (_, v1, v2) => "捡起新" + PlayLinkChinese.translate(v1) + "号机车，装入" + PlayLinkChinese.translate(v2) + "号机车:跟随蓝鬼。"],
-    [/^Screw the (.*?) down again: hold the driver on each empty hole\.$/, (_, v1) => "重新把" + PlayLinkChinese.translate(v1) + "号车弄坏 将司机按在空洞上"],
-    [/^Resistance is high in the (.*?) stage\. Something is corroded\.$/, (_, v1) => PlayLinkChinese.translate(v1) + "级的抵抗力很高，有些东西被腐蚀了"],
+    [/^Open Spares and take a (.*?): the label must match the one on the burnt part\.$/, (_, v1) => "打开备件抽屉，取出" + PlayLinkChinese.translate(v1) + "，标签须与烧坏的零件一致。"],
+    [/^Put the (.*?) back where it came from \(a blue ghost shows the place\)\.$/, (_, v1) => "将" + PlayLinkChinese.translate(v1) + "放回原位（蓝色轮廓会标出位置）。"],
+    [/^Pull the (.{0,240}?) cable out of the (.{0,240}?) \(note its letter, (.*?)\) and let it lie\.$/, (_, v1, v2, v3) => "将" + PlayLinkChinese.translate(v1) + "线缆从" + PlayLinkChinese.translate(v2) + "中拔出，记下字母 " + PlayLinkChinese.translate(v3) + "，然后把线放下。"],
+    [/^Plug the (.{0,240}?) cable into the socket with the (.{0,240}?) ring and the letter (.*?)\.$/, (_, v1, v2, v3) => "将" + PlayLinkChinese.translate(v1) + "线缆插入色环为" + PlayLinkChinese.translate(v2) + "，字母为" + PlayLinkChinese.translate(v3) + "的插孔。"],
+    [/^Undo the (.{0,240}?)s on the (.*?): hold on a screw and slide across the rest\.$/, (_, v1, v2) => "拧下" + PlayLinkChinese.translate(v2) + "上的" + PlayLinkChinese.translate(v1) + "。按住一颗螺丝，再依次滑过其余螺丝。"],
+    [/^Pick up the new (.{0,240}?) and fit it into the (.*?): follow the blue ghost\.$/, (_, v1, v2) => "拿起新的" + PlayLinkChinese.translate(v1) + "，沿蓝色轮廓装入" + PlayLinkChinese.translate(v2) + "。"],
+    [/^Screw the (.*?) down again: hold the driver on each empty hole\.$/, (_, v1) => "重新固定" + PlayLinkChinese.translate(v1) + "：把螺丝刀按在各个空螺丝孔上。"],
+    [/^Resistance is high in the (.*?) stage\. Something is corroded\.$/, (_, v1) => PlayLinkChinese.translate(v1) + "级的电阻偏高，可能有元件腐蚀。"],
     [/^Fit the (.*?) into its place: follow the blue ghost outline\.$/, (_, v1) => "将" + PlayLinkChinese.translate(v1) + "号装配到其位置:遵循蓝色鬼座轮廓。"],
     [/^The (.*?) stage rattles\. Something isn't fastened down\.$/, (_, v1) => PlayLinkChinese.translate(v1) + "级的响尾蛇 东西没有被固定"],
     [/^(.{0,240}?) jobs · (.{0,240}?) stars · (.{0,240}?) governors pulled · (.{0,240}?)\/(.{0,240}?) clues · (.*?) cr$/, (_, v1, v2, v3, v4, v5, v6) => PlayLinkChinese.translate(v1) + " 工作 " + PlayLinkChinese.translate(v2) + " 星 " + PlayLinkChinese.translate(v3) + " 州长拉 " + PlayLinkChinese.translate(v4) + "/" + PlayLinkChinese.translate(v5) + " 线索 " + PlayLinkChinese.translate(v6) + " cr"],
@@ -1370,20 +1370,20 @@ PlayLinkChinese.install({
 
     <div id="howto" class="screen" hidden>
         <div class="sheet wide">
-            <h2>How to Play</h2>
-            <p>Customers bring broken machines. Open them, find what is wrong, fix it, put every screw back and run the <b>power test</b>. On the first two days a blue <b>NEXT</b> line and an arrow tell you the next step; <b>Hint</b> explains more, and Settings can keep the guide on or turn it off.</p>
+            <h2>玩法说明</h2>
+            <p>顾客会带来损坏的机器。拆开机器，找出并修复故障，装回所有螺丝，再进行<b>通电测试</b>。前两天，蓝色的<b>下一步</b>提示和箭头会引导你操作。点击<b>提示</b>可查看更多说明，也可以在设置中开关引导。</p>
             <table>
-                <tr><td>Drag bare bench</td><td>旋转视角（滚轮缩放、右键拖动平移、双指捏合缩放）</td></tr>
-                <tr><td>Hold on a screw</td><td>Turn it. Slide to the next one to keep going</td></tr>
-                <tr><td>Tap a part</td><td>Lift it out. It sticks to the cursor: tap again to put it down. Set things you take out in the painted <b>PARTS</b> area at the front of the mat; they go back in the reverse order</td></tr>
-                <tr><td>Tap a plug</td><td>拉出线缆，将它插入颜色与字母匹配的插孔</td></tr>
-                <tr><td>1 – 9</td><td>Choose a tool. Smart tools pick the right one for you</td></tr>
-                <tr><td>Q / E &nbsp; Z / X</td><td>Rotate and zoom the camera</td></tr>
-                <tr><td>T / H / R</td><td>Power test / hint / reverse the tool</td></tr>
-                <tr><td>P / Esc</td><td>Pause</td></tr>
+                <tr><td>拖动工作台空白处</td><td>旋转视角（滚轮缩放、右键拖动平移、双指捏合缩放）</td></tr>
+                <tr><td>按住螺丝</td><td>旋转螺丝，滑到下一颗继续</td></tr>
+                <tr><td>点按零件</td><td>取出零件后，零件会跟随指针，再点一次即可放下。请把拆下的零件放在垫子前方标有<b>备件区</b>的区域，并按拆卸的反顺序装回</td></tr>
+                <tr><td>点按插头</td><td>拉出线缆，将它插入颜色与字母匹配的插孔</td></tr>
+                <tr><td>1 – 9</td><td>选择工具。开启智能工具后，系统会自动选择合适的工具</td></tr>
+                <tr><td>Q / E &nbsp; Z / X</td><td>旋转和缩放视角</td></tr>
+                <tr><td>T / H / R</td><td>通电测试／提示／反转工具方向</td></tr>
+                <tr><td>P / Esc</td><td>暂停</td></tr>
             </table>
-            <p class="dim">Nothing comes out while it is screwed down, plugged in or <b>covered</b>. Burnt-out parts have to be replaced from the drawer; some failures are invisible until you check them with the meter. A tidy bench and a clean job earn more stars.</p>
-            <div class="sheet-foot"><button class="btn primary" data-close>Got it</button></div>
+            <p class="dim">零件若仍被螺丝固定、连着插头或被<b>盖住</b>，就无法取出。烧坏的零件需要用抽屉里的备件更换，有些故障只能用万用表测出。工作台越整洁、维修越利落，获得的星星就越多。</p>
+            <div class="sheet-foot"><button class="btn primary" data-close>知道了</button></div>
         </div>
     </div>
 
