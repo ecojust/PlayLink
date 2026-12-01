@@ -4731,8 +4731,8 @@
         },
         {
           "path": "web/kart-rush/android-entry.html",
-          "bytes": 31360,
-          "sha256": "9991d3f9d2ea5d74ee854fbe3d318bcb7614569598763c5f4e0444b3d709d824"
+          "bytes": 33132,
+          "sha256": "c1ccd078f2dc72668b4068672541919788991455e2591678a09af63461cc9ac5"
         },
         {
           "path": "web/kart-rush/asset-provenance.json",
@@ -4781,8 +4781,8 @@
         },
         {
           "path": "web/kart-rush/main.js",
-          "bytes": 566487,
-          "sha256": "1ceada08adbf127fafa2218cc5e3f6b96397999bbd313a6d0b1b78cb0aa57544"
+          "bytes": 566456,
+          "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
         },
         {
           "path": "web/kart-rush/playlink-licenses/apk-assets_THIRD-PARTY-NOTICES.txt",
@@ -4881,8 +4881,8 @@
         },
         {
           "path": "web/kart-rush/tv.html",
-          "bytes": 31511,
-          "sha256": "9179352044fdf803f7037fe4b243bba2e7574c7546434d301d6b719b9d3264d3"
+          "bytes": 33283,
+          "sha256": "0e49fd595e3bba4732c5614233e94b98659275a9bfe90ae11db0bed4894cbb8f"
         },
         {
           "path": "web/kart-rush/tv.js",
@@ -9246,8 +9246,8 @@
         },
         {
           "path": "web/cf-transport-ship/android-entry.html",
-          "bytes": 884933,
-          "sha256": "e1853be7d276cb7e47e7419716b9600d6dd3063f796b9c8eb17805996d8f8f39"
+          "bytes": 884972,
+          "sha256": "babc632992fbec649224256697a75ddc9c9072004cc1dc96cab261475d46abef"
         },
         {
           "path": "web/cf-transport-ship/controller.css",
@@ -9311,8 +9311,8 @@
         },
         {
           "path": "web/cf-transport-ship/tv.html",
-          "bytes": 885084,
-          "sha256": "48a3c86ffff9ad6b43f20c7e7f90e135cf6cadc883fe18aa9a41832032a7b943"
+          "bytes": 885123,
+          "sha256": "af301be62c9355361a6f13fc669806a1dcbadfb2e73e4e2f3fe4603470dba55a"
         }
       ]
     },
@@ -13995,6 +13995,78 @@
       ]
     },
     {
+      "id": "micro-wilds",
+      "zh": "露境",
+      "en": "Underleaf",
+      "author": "PlayLink",
+      "category": "action",
+      "playUrl": "https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html",
+      "versionCode": 2,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/micro-wilds/README.md",
+          "bytes": 981,
+          "sha256": "db3bc02016cfaeebc673db3aed0f903c1b011ed6b40670090ef93eb90005fe0d"
+        },
+        {
+          "path": "web/micro-wilds/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/micro-wilds/android-entry.html",
+          "bytes": 1368,
+          "sha256": "51956cc105b1818f5b5c12414db222f20c3b8e89fcbe54deab5a935b6f8cbb79"
+        },
+        {
+          "path": "web/micro-wilds/game-config.json",
+          "bytes": 264,
+          "sha256": "e826297bc09d0829d12f065de178acf1ff38f67c761621b8fdd7fd76d94fe8d9"
+        },
+        {
+          "path": "web/micro-wilds/game.js",
+          "bytes": 13969,
+          "sha256": "7ac5cab15405ec00c792479f694a73893297bbd978cbf92daec6d723627bb0c5"
+        },
+        {
+          "path": "web/micro-wilds/rules.js",
+          "bytes": 1499,
+          "sha256": "ed7336d3e4020ed7102b3296175d6eefc1ae1aadb5bc1614aceaae9a22924a1c"
+        },
+        {
+          "path": "web/micro-wilds/scene.js",
+          "bytes": 12738,
+          "sha256": "0588a8705a8dc285eab35928251ea28ba3be2d3fbcb460f5eb23d70cb07372e6"
+        },
+        {
+          "path": "web/micro-wilds/style.css",
+          "bytes": 1715,
+          "sha256": "fb20d4f753ba1db962430f72b4ca1f334dbb391c1336e04b222aad8f754cf30d"
+        },
+        {
+          "path": "web/micro-wilds/thumb.png",
+          "bytes": 438261,
+          "sha256": "980e44f6dbed8413fab25fd1724aeaa025fc1db553b7b39d68c36c5441696b1b"
+        },
+        {
+          "path": "web/micro-wilds/tv.html",
+          "bytes": 1368,
+          "sha256": "51956cc105b1818f5b5c12414db222f20c3b8e89fcbe54deab5a935b6f8cbb79"
+        },
+        {
+          "path": "web/micro-wilds/vendor/three.core.js",
+          "bytes": 1458113,
+          "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+        },
+        {
+          "path": "web/micro-wilds/vendor/three.module.js",
+          "bytes": 662772,
+          "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+        }
+      ]
+    },
+    {
       "id": "saltline",
       "zh": "Saltline",
       "en": "Saltline",
@@ -14119,78 +14191,6 @@
           "path": "web/saltline/zh-cn.js",
           "bytes": 16155,
           "sha256": "b453d831e36eeedf3e47333e3d7419426758a3303a1f1b813f74fe94064cfe63"
-        }
-      ]
-    },
-    {
-      "id": "micro-wilds",
-      "zh": "露境",
-      "en": "Underleaf",
-      "author": "PlayLink",
-      "category": "action",
-      "playUrl": "https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html",
-      "versionCode": 1,
-      "kind": "project",
-      "files": [
-        {
-          "path": "web/micro-wilds/README.md",
-          "bytes": 981,
-          "sha256": "db3bc02016cfaeebc673db3aed0f903c1b011ed6b40670090ef93eb90005fe0d"
-        },
-        {
-          "path": "web/micro-wilds/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
-        },
-        {
-          "path": "web/micro-wilds/android-entry.html",
-          "bytes": 1401,
-          "sha256": "f5a5c73562b48a3125bb782019d21253422d9474d5ce7995158b58b5e688e6dc"
-        },
-        {
-          "path": "web/micro-wilds/game-config.json",
-          "bytes": 264,
-          "sha256": "a6ba49e2b61c3508318888d1c6a296ca4870e026e19f1ebb32d3a91c6b0b3d75"
-        },
-        {
-          "path": "web/micro-wilds/game.js",
-          "bytes": 13846,
-          "sha256": "2af5914dc649af7bbb8ef338e43e2bf48f4191fbc5956aa367751d87fef89c2b"
-        },
-        {
-          "path": "web/micro-wilds/rules.js",
-          "bytes": 1499,
-          "sha256": "ed7336d3e4020ed7102b3296175d6eefc1ae1aadb5bc1614aceaae9a22924a1c"
-        },
-        {
-          "path": "web/micro-wilds/scene.js",
-          "bytes": 12738,
-          "sha256": "0588a8705a8dc285eab35928251ea28ba3be2d3fbcb460f5eb23d70cb07372e6"
-        },
-        {
-          "path": "web/micro-wilds/style.css",
-          "bytes": 1728,
-          "sha256": "1edb86ffe43ceee6e77d731c1b7626b607472d92516ee02c8a00568f585dfcd6"
-        },
-        {
-          "path": "web/micro-wilds/thumb.png",
-          "bytes": 438261,
-          "sha256": "980e44f6dbed8413fab25fd1724aeaa025fc1db553b7b39d68c36c5441696b1b"
-        },
-        {
-          "path": "web/micro-wilds/tv.html",
-          "bytes": 1401,
-          "sha256": "f5a5c73562b48a3125bb782019d21253422d9474d5ce7995158b58b5e688e6dc"
-        },
-        {
-          "path": "web/micro-wilds/vendor/three.core.js",
-          "bytes": 1458113,
-          "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
-        },
-        {
-          "path": "web/micro-wilds/vendor/three.module.js",
-          "bytes": 662772,
-          "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
         }
       ]
     },

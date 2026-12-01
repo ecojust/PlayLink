@@ -3,7 +3,7 @@ import {gait,height,insect,makeWorld,person,random,resource,shadow} from './scen
 const $=id=>document.getElementById(id);
 let rendered;
 try { rendered=makeWorld($('world')); }
-catch(error){ $('start').textContent='无法启动 WebGL 3D'; throw error; }
+catch(error){ $('start').textContent='无法启动三维画面，请检查浏览器是否支持 WebGL。'; throw error; }
 const {scene,camera,renderer,viewTarget}=rendered;
 const hero=person(),heroShadow=shadow(2.1,2.5);scene.add(hero,heroShadow);
 const keys=new Set(), pad=new Set(), native=new Set();
@@ -116,7 +116,7 @@ function show(next){
 function paintCraft(){
   const recipe=recipes[selected];
   $('panel').querySelector('h1').textContent='制作';
-  $('panel').querySelector('p').textContent='↑ ↓ 切换配方 · Enter / A 制作 · C / X 返回';
+  $('panel').querySelector('p').textContent='↑ ↓ 切换配方 · 回车 / A 制作 · C / X 返回';
   $('start').textContent=recipe?recipe.name+' · '+recipe.cost.map((n,i)=>n?goods[i]+' '+run.stock[i]+'/'+n:'').filter(Boolean).join('　'):'使用树脂药膏 · '+(run.items.salve||0)+' 份';
 }
 function action(key){
@@ -154,7 +154,9 @@ window.addEventListener('keydown',event=>{
 window.addEventListener('keyup',event=>keys.delete(event.code));
 window.addEventListener('blur',suspend);
 function paintRoom(){
-  $('connection').textContent=player?'1P · '+(player.transport==='phone'?'手机':'手柄'):'';
+  const inputName=player?.transport==='phone'?'手机手柄':player?.transport==='wifi'?'无线手柄':'游戏手柄';
+  const seat=player?'玩家 '+player.id+' · '+inputName:'';
+  $('connection').textContent=seat;
   const room=$('room');room.replaceChildren();
   if(mode==='play'||mode==='craft')return;
   const {qr,url,wifiController,addresses}=roomInfo||{};
@@ -165,9 +167,9 @@ function paintRoom(){
     room.append(img);
   }
   if(url)room.append('手机房间 '+url);
-  if(wifiController?.port)room.append(document.createElement('br'),'无线手柄 TCP '+(addresses?.[0]?addresses[0]+':':'')+wifiController.port);
+  if(wifiController?.port)room.append(document.createElement('br'),'无线手柄地址 '+(addresses?.[0]?addresses[0]+':':'')+wifiController.port);
 
-  if(player)room.append(document.createElement('br'),'1P · '+(player.controllerId||player.transport));
+  if(player)room.append(document.createElement('br'),seat);
 }
 const identity=info=>info&&[info.transport,info.id,info.controllerId].join(':');
 window.PlayLinkGamepad?.connect({
