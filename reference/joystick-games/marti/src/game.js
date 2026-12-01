@@ -292,7 +292,7 @@ const ACH_DEFS = [
 
 // ---------- settings and saves (arena.marti.*; old marti.* keys are read once and kept) ----------
 const KEY = { settings: 'arena.marti.settings', best: 'arena.marti.best', save: 'arena.marti.save' };
-const languageNames = { zh: '简体中文', en: 'English', tr: 'Türkçe' };
+const languageNames = { zh: '简体中文', en: '英语', tr: '土耳其语' };
 const nextLang = () => ({ zh: 'en', en: 'tr', tr: 'zh' })[LANG];
 const coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
 const SET = Object.assign({ master: 0.8, music: 0.6, sfx: 0.8, lang: 'zh', quality: coarse ? 'low' : 'high', musicOn: true, sfxOn: true },
@@ -312,7 +312,7 @@ if (!META.ach || typeof META.ach !== 'object') META.ach = {};
 if (!Object.prototype.hasOwnProperty.call(languageNames, SET.lang)) SET.lang = 'zh'; // a stored unknown language would break I18N[LANG]
 const saveSettings = () => LS.set(KEY.settings, SET);
 saveSettings();
-let LANG = Object.prototype.hasOwnProperty.call(languageNames, Q.get('lang')) ? Q.get('lang') : SET.lang;
+let LANG = 'zh';
 const tx = (k, v) => { let s = I18N[LANG][k] !== undefined ? I18N[LANG][k] : I18N.en[k]; if (v) for (const n in v) s = s.replace('{' + n + '}', v[n]); return s; };
 
 const MISSION_DEFS = {
@@ -2739,7 +2739,7 @@ function renderToggles() {
   $('#bMusic').classList.toggle('off', !AU.on.music);
   $('#bSfx').classList.toggle('off', !AU.on.sfx);
   $('#bMute').classList.toggle('off', SET.master === 0);
-  $('#bLang .code').textContent = nextLang().toUpperCase();
+  $('#bLang .code').textContent = languageNames[nextLang()];
   $('#bLangT').textContent = languageNames[nextLang()];
   const aria = { bPause: 'aPause', bMute: 'aMute', bMusic: 'aMusic', bSfx: 'aSound', bLang: 'aLang', bSet: 'aSet', bDive: 'aDive' };
   for (const id in aria) { const b = $('#' + id); if (b) { b.setAttribute('aria-label', tx(aria[id])); b.title = tx(aria[id]); } }
@@ -3053,8 +3053,8 @@ function beatBest() {
 function renderVersion() {
   const v = 'v' + VERSION.v + ' · ' + VERSION[LANG];
   $('#verTag').textContent = v;
-  $('#setVer').textContent = 'Martı ' + v;
-  $('#newsVer').textContent = 'Martı ' + v;
+  $('#setVer').textContent = (LANG === 'zh' ? '博斯普鲁斯海鸥 ' : 'Martı ') + v;
+  $('#newsVer').textContent = (LANG === 'zh' ? '博斯普鲁斯海鸥 ' : 'Martı ') + v;
 }
 function renderNews() {
   $('#newsList').innerHTML = NEWS[LANG].map((t) => '<li>' + t + '</li>').join('');
@@ -3160,7 +3160,7 @@ click('#bStart', () => { if (assetsReady) startRun(); });
 click('#bRetry', () => retryRun(arenaDailyAgain())); // a daily run retries as the same daily
 click('#bCont', continueRun);
 click('#bDaily', () => { if (assetsReady && window.Arena) startRun(Arena.daily()); });
-click('#bShare', () => { if (!lastRun || !window.Arena) return; Arena.share({ title: 'Martı · ' + tx('over'), url: 'https://furkiozknn.github.io/marti/',
+click('#bShare', () => { if (!lastRun || !window.Arena) return; Arena.share({ title: (LANG === 'zh' ? '博斯普鲁斯海鸥 · ' : 'Martı · ') + tx('over'), url: 'https://furkiozknn.github.io/marti/',
   lines: [tx('shareLine', { n: lastRun.score, d: fmtDist(lastRun.dist), k: lastRun.simit })].concat(S.arenaStreak ? [tx('dailyOver', { s: S.arenaStreak.streak, b: S.arenaStreak.best })] : []) }); });
 click('#bOther', () => { if (!window.Arena) return; const g = Arena.games.filter((x) => x !== 'marti'); window.open('https://furkiozknn.github.io/' + g[(Date.now() / 60000 | 0) % g.length] + '/', '_blank', 'noopener'); });
 click('#bResume', togglePause);

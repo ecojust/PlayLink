@@ -30,7 +30,7 @@ fn utf16(s: &str) -> Vec<u8> {
 }
 
 // The precompiled resource table starts with an unstyled UTF-8 string pool.
-fn replace_labels(table: &mut Vec<u8>, zh: &str, en: &str) -> Result<()> {
+fn replace_labels(table: &mut Vec<u8>, title: &str) -> Result<()> {
     fn read(data: &[u8], at: usize) -> u32 {
         u32::from_le_bytes(data[at..at + 4].try_into().unwrap())
     }
@@ -57,8 +57,8 @@ fn replace_labels(table: &mut Vec<u8>, zh: &str, en: &str) -> Result<()> {
             + content;
         put(table, field, strings.len());
         let label = match &table[content..nul] {
-            bytes if bytes == "电视游戏".as_bytes() => zh,
-            b"pureTV TV TV" => en,
+            bytes if bytes == "电视游戏".as_bytes() => title,
+            b"pureTV TV TV" => title,
             _ => {
                 strings.extend_from_slice(&table[offset..=nul]);
                 continue;
@@ -208,7 +208,7 @@ pub(crate) fn archive(
     directory: &Path,
     template: &[u8],
     id: &str,
-    labels: (&str, &str),
+    title: &str,
     icon: &[u8],
 ) -> Result<ZipWriter<fs::File>> {
     let mut skeleton = ZipArchive::new(Cursor::new(template))?;
@@ -232,7 +232,7 @@ pub(crate) fn archive(
             bytes[position..position + original.len()].copy_from_slice(&package);
         }
         if name == "resources.arsc" {
-            replace_labels(&mut bytes, labels.0, labels.1)?;
+            replace_labels(&mut bytes, title)?;
         } else if name.ends_with(".png") {
             bytes = icon.to_vec();
         }
@@ -257,12 +257,12 @@ pub(crate) fn build<'a>(
     root: &Path,
     id: &str,
     files: impl Iterator<Item = &'a str>,
-    labels: (&str, &str),
+    title: &str,
     output: impl Write,
     cancel: &AtomicBool,
 ) -> Result<()> {
     let icon = fs::read(root.join("web").join(id).join("thumb.png"))?;
-    let mut archive = archive(directory, HOST, id, labels, &icon)?;
+    let mut archive = archive(directory, HOST, id, title, &icon)?;
     let compressed = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
     let prefix = format!("web/{id}/");
     let mut index = Vec::new();

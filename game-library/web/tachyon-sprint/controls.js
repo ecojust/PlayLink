@@ -20,7 +20,7 @@
     const labels = screen === 'title' ? ['Race'] : screen === 'race' ? ['Race now', 'Start'] : [];
     if (!labels.length) return;
     const choice = Array.from(menu.querySelectorAll('.item:not(.off) .label'))
-      .find(label => labels.includes(label.textContent.trim()));
+      .find(label => labels.some(name => name === label.textContent.trim() || PlayLinkChinese.translate(name) === label.textContent.trim()));
     if (!choice) return;
     if (screen === 'race') launched = true;
     choice.closest('.item').click();
@@ -98,7 +98,7 @@
     card.id = 'tv-pairing';
     card.hidden = true;
     card.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:30;background:#15171c;padding:.45em;color:white;font:14px system-ui';
-    card.innerHTML = '<img alt="手机手柄 / Phone controller" width="96" height="96"><br><span></span>';
+    card.innerHTML = '<img alt="手机手柄" width="96" height="96"><br><span></span>';
     document.body.appendChild(card);
     new MutationObserver(updatePairing).observe(document.body, {attributes: true, attributeFilter: ['data-screen']});
     room(host.getInfo());
@@ -123,7 +123,7 @@
           window.raceAnyway();
         } else {
           document.getElementById('card-line').textContent =
-            '这台电视需要支持 WebGPU 的系统 WebView 才能运行。This TV needs a WebGPU-capable WebView to play.';
+            '这台电视需要支持 WebGPU 的系统 WebView 才能运行。';
         }
       }, {once: true});
     }

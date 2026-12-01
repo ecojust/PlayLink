@@ -343,7 +343,7 @@ public class MainActivity extends Activity {
                 .put("certificateName",tls == null ? "" : tls.displayName)
                 .put("secureError",secureError)
                 .put("addresses",new JSONArray(addresses)).put("error",error)
-                .put("language",getResources().getConfiguration().getLocales().get(0).getLanguage().equals("zh") ? "zh" : "en");
+                .put("language","zh");
             return result.toString();
         } catch (Exception impossible) { return "{}"; }
     }

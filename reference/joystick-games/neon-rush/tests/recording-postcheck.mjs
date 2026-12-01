@@ -10,7 +10,8 @@ export default async function ({ page, url }) {
   await mkdir(output,{recursive:true});
   const captures=[];
   for(const language of ['en','zh']){
-    await page.goto(url+'?lang='+language,{waitUntil:'networkidle'});
+    await page.goto(url,{waitUntil:'networkidle'});
+    if(await page.locator('html').getAttribute('lang')!==(language==='en'?'en':'zh-CN')) await page.locator('#rush-language-button').click();
     await page.waitForFunction(language=>document.documentElement.lang===(language==='en'?'en':'zh-CN')&&window.PlayLinkQA?.snapshot().renderer.drawCalls>0,language);
     await page.locator('#version').waitFor();
     await page.setViewportSize({width:1280,height:720});

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./style.css">
   <script src="../playlink-gamepad.js"></script>
   <script type="module" src="./game.js"></script>
-  <title>针脚小径 · Thread &amp; Thimble</title>
+  <title>针脚小径</title>
 </head>
 <body>
   <canvas id="world" aria-hidden="true"></canvas>
@@ -20,15 +20,14 @@
   <div id="hint" class="tag" aria-live="polite" hidden></div>
   <div id="touch" hidden>
     <div class="directions">
-      <button data-key="UP">↑</button><button data-key="LEFT">←</button>
-      <button data-key="DOWN">↓</button><button data-key="RIGHT">→</button>
+      <button data-key="UP" aria-label="向上移动">↑</button><button data-key="LEFT" aria-label="向左移动">←</button>
+      <button data-key="DOWN" aria-label="向下移动">↓</button><button data-key="RIGHT" aria-label="向右移动">→</button>
     </div>
-    <div class="actions"><button data-key="B" id="touch-use">借</button><button data-key="A" id="touch-jump">跳</button></div>
+    <div class="actions"><button data-key="B" id="touch-use" aria-label="借取或修补">借</button><button data-key="A" id="touch-jump" aria-label="跳跃">跳</button></div>
   </div>
   <main id="menu" class="paper">
     <div class="eyebrow" id="chapter">缝纫桌下</div>
     <h1 id="title">针脚小径</h1>
-    <p id="subtitle">Thread &amp; Thimble</p>
     <p id="story">雨夜掀开了屋顶的一角。天黑前，去缝纫桌上借回三件材料。</p>
     <button type="button" id="start" disabled>正在铺开拼布…</button>
     <ul class="keys" id="keys">

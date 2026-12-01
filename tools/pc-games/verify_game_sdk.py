@@ -1,23 +1,28 @@
-"""Check the shipped SDK and its loading order against the game download catalog."""
+"""Verify the Chinese game entries and shared SDK against the download catalog."""
 import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 
 
-class Scripts(HTMLParser):
+class GameEntry(HTMLParser):
     def __init__(self):
         super().__init__()
         self.sources = []
+        self.language = ''
 
     def handle_starttag(self, tag, attrs):
-        if tag == 'script':
+        if tag == 'html':
+            self.language = dict(attrs).get('lang', '')
+        elif tag == 'script':
             self.sources.append(dict(attrs).get('src'))
 
 
 def verify(root):
     library = root / 'game-library'
     catalog = json.loads((library / 'web/catalog.json').read_bytes())
+    if catalog.get('gameLanguage') != 'zh-CN':
+        raise ValueError('The game catalog must declare Simplified Chinese')
     sdk = 'web/playlink-gamepad.js'
     receipt = next(asset for asset in catalog['shared'] if asset['path'] == sdk)
 
@@ -36,12 +41,14 @@ def verify(root):
             path = f"web/{game['id']}/{name}"
             if game['kind'] == 'online' and name == 'android-entry.html' and path not in assets:
                 continue
-            parser = Scripts()
+            parser = GameEntry()
             parser.feed(checked_bytes(assets[path]).decode('utf-8-sig'))
+            if parser.language.lower() != 'zh-cn':
+                raise ValueError(f'{path} must declare Simplified Chinese')
             src = '../playlink-gamepad.js'
             if parser.sources[:1] != [src] or parser.sources.count(src) != 1:
                 raise ValueError(f'{path} must load the shared SDK once before the game scripts')
-    print(f"Verified the shared gamepad SDK for {len(catalog['games'])} games.")
+    print(f"Verified Chinese entries and the shared gamepad SDK for {len(catalog['games'])} games.")
 
 
 if __name__ == '__main__':

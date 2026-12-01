@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Turbo Kart Rush</title><link rel="stylesheet" href="game.css"><script>
+<html lang="zh-CN"><head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>涡轮卡丁车冲刺</title><link rel="stylesheet" href="game.css"><script>
 // Offline Simplified Chinese for ports whose upstream UI draws its own text.
 (() => {
   const ignored = 'script,style,noscript,template,textarea,[contenteditable="true"],[translate="no"]';
@@ -11,10 +11,7 @@
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -54,9 +51,6 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -119,8 +113,8 @@ globalThis.PlayLinkChinese.install({
     "Kart": "卡丁车",
     "RUSH": "冲刺",
     "Rush": "冲刺",
-    "Turbo Kart Rush": "Turbo Kart Rush",
-    "TURBO KART RUSH": "Turbo Kart Rush",
+    "Turbo Kart Rush": "涡轮卡丁车冲刺",
+    "TURBO KART RUSH": "涡轮卡丁车冲刺",
     "Kart Rush": "卡丁车冲刺",
     "ARCADE GRAND PRIX": "街机大奖赛",
     "GRAND PRIX": "大奖赛",

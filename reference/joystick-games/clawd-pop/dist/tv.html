@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZdaHALJBIPDT8yQu8EqRnTjAiJ0ht2dH/sS3Gltkbz4=' 'sha256-rv69ZPx0DLTAS67w8kO8YWwlMRtwO3UbSSmvr/NBXo0=' 'sha256-dGUM+x7cA8B8vZW72U14EXgiELrp1qsEXaahd+xezu8='; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; manifest-src blob:; worker-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rvuoSHIuJ/KHzCpju3orn1TVy4+wXkmxp0Dplx5wEd4=' 'sha256-rv69ZPx0DLTAS67w8kO8YWwlMRtwO3UbSSmvr/NBXo0=' 'sha256-dGUM+x7cA8B8vZW72U14EXgiELrp1qsEXaahd+xezu8='; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; manifest-src blob:; worker-src 'none'; base-uri 'none'; form-action 'none'">
     <!-- No scale limit here, so menus stay zoomable. `ui/TouchLayer.ts` adds
          `maximum-scale=1, user-scalable=no` only while the touch controls are
          on screen: Firefox on iOS zoomed mid-fight, and nothing in play could
@@ -4054,6 +4054,10 @@
 
 globalThis.PlayLinkChinese.install({
   strings: {
+    "WebGL unavailable": "无法启用 WebGL",
+    "This game needs a browser with WebGL2 enabled.": "请在支持 WebGL 2 的浏览器中开启图形加速后重试。",
+    "CLAWD": "爆裂",
+    "POP": "实验室",
     "Clawd Pop 3D": "爆裂实验室 3D",
     "Downloading game": "正在下载游戏",
     "Still downloading…": "仍在下载…",

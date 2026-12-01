@@ -541,7 +541,7 @@ export class UI {
 
     const root = h('div', 'pk-scr pk-chars');
     root.appendChild(h('div', 'pk-vignette'));
-    root.appendChild(this._topbar('选择车手', 'CHOOSE YOUR RACER', 0));
+    root.appendChild(this._topbar('选择车手', '参赛车手', 0));
 
     const panel = h('div', 'pk-chars__panel');
     const grid = h('div', 'pk-chars__grid');
@@ -667,7 +667,7 @@ export class UI {
     if (!n) return;
     const root = h('div', 'pk-scr pk-courses');
     root.appendChild(h('div', 'pk-vignette pk-vignette--course'));
-    root.appendChild(this._topbar('选择赛道', 'SELECT COURSE', 1));
+    root.appendChild(this._topbar('选择赛道', '比赛路线', 1));
 
     const col = h('div', 'pk-courses__col');
     const listEl = h('div', 'pk-courses__list');
@@ -1302,7 +1302,7 @@ export class UI {
   showResults({ rows = [], courseName = '', onRetry, onCourseSelect, onTitle } = {}) {
     const root = h('div', 'pk-scr pk-results');
     root.appendChild(h('div', 'pk-results__shade'));
-    root.appendChild(this._topbar('比赛结果', 'RACE RESULTS', null, courseName || null));
+    root.appendChild(this._topbar('比赛结果', '完赛成绩', null, courseName || null));
 
     const me = rows.find((r) => r.isPlayer);
     if (me) {

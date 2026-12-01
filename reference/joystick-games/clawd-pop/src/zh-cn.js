@@ -1,5 +1,9 @@
 globalThis.PlayLinkChinese.install({
   strings: {
+    "WebGL unavailable": "无法启用 WebGL",
+    "This game needs a browser with WebGL2 enabled.": "请在支持 WebGL 2 的浏览器中开启图形加速后重试。",
+    "CLAWD": "爆裂",
+    "POP": "实验室",
     "Clawd Pop 3D": "爆裂实验室 3D",
     "Downloading game": "正在下载游戏",
     "Still downloading…": "仍在下载…",

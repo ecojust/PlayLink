@@ -108,33 +108,33 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/neon-rush/tv.html?lang=en"><img src="game-library/web/neon-rush/thumb.png" width="180" alt=""><br>Neon Rush TV</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/used-car-racing/tv.html?lang=en"><img src="game-library/web/used-car-racing/thumb.png" width="180" alt=""><br>Used Car Racing TV</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/backroad-rally/tv.html?lang=en"><img src="game-library/web/backroad-rally/thumb.png" width="180" alt=""><br>backroad rally</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/ponpoko-kart/tv.html?lang=en"><img src="game-library/web/ponpoko-kart/thumb.png" width="180" alt=""><br>ぽんぽこカート</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/neon-rush/tv.html"><img src="game-library/web/neon-rush/thumb.png" width="180" alt=""><br>Neon Rush TV</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/used-car-racing/tv.html"><img src="game-library/web/used-car-racing/thumb.png" width="180" alt=""><br>Used Car Racing TV</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/backroad-rally/tv.html"><img src="game-library/web/backroad-rally/thumb.png" width="180" alt=""><br>backroad rally</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/ponpoko-kart/tv.html"><img src="game-library/web/ponpoko-kart/thumb.png" width="180" alt=""><br>ぽんぽこカート</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/night-racer/tv.html?lang=en"><img src="game-library/web/night-racer/thumb.png" width="180" alt=""><br>夜行赛车 Night Racer</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/penguintrack/tv.html?lang=en"><img src="game-library/web/penguintrack/thumb.png" width="180" alt=""><br>Penguintrack</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/last-track/tv.html?lang=en"><img src="game-library/web/last-track/thumb.png" width="180" alt=""><br>Last Track</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dirt-crown/tv.html?lang=en"><img src="game-library/web/dirt-crown/thumb.png" width="180" alt=""><br>Dirt Crown</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/night-racer/tv.html"><img src="game-library/web/night-racer/thumb.png" width="180" alt=""><br>夜行赛车 Night Racer</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/penguintrack/tv.html"><img src="game-library/web/penguintrack/thumb.png" width="180" alt=""><br>Penguintrack</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/last-track/tv.html"><img src="game-library/web/last-track/thumb.png" width="180" alt=""><br>Last Track</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/dirt-crown/tv.html"><img src="game-library/web/dirt-crown/thumb.png" width="180" alt=""><br>Dirt Crown</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rush/tv.html?lang=en"><img src="game-library/web/turbo-kart-rush/thumb.png" width="180" alt=""><br>Turbo Kart Rush</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kart-rush/tv.html?lang=en"><img src="game-library/web/kart-rush/thumb.png" width="180" alt=""><br>Kart Rush</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kart-royale/tv.html?lang=en"><img src="game-library/web/kart-royale/thumb.png" width="180" alt=""><br>Kart Royale</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/qq-speed/tv.html?lang=en"><img src="game-library/web/qq-speed/thumb.png" width="180" alt=""><br>QQ 飞车</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/turbo-kart-rush/tv.html"><img src="game-library/web/turbo-kart-rush/thumb.png" width="180" alt=""><br>Turbo Kart Rush</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/kart-rush/tv.html"><img src="game-library/web/kart-rush/thumb.png" width="180" alt=""><br>Kart Rush</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/kart-royale/tv.html"><img src="game-library/web/kart-royale/thumb.png" width="180" alt=""><br>Kart Royale</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/qq-speed/tv.html"><img src="game-library/web/qq-speed/thumb.png" width="180" alt=""><br>QQ 飞车</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html?lang=en"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html?lang=en"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>Dolmuş</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/horizon-drive/tv.html?lang=en"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/lujiazui-drive/tv.html?lang=en"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>Lujiazui Drive</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/turbo-kart-rally/tv.html"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/dolmus/tv.html"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>Dolmuş</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/horizon-drive/tv.html"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/lujiazui-drive/tv.html"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>Lujiazui Drive</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/tachyon-sprint/tv.html?lang=en"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>Tachyon Sprint</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starry-nightrider/tv.html"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/tachyon-sprint/tv.html"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>Tachyon Sprint</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
@@ -145,25 +145,25 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/alien-shooter/tv.html?lang=en"><img src="game-library/web/alien-shooter/thumb.png" width="180" alt=""><br>Alien Shooter TV</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/cf-transport-ship/tv.html?lang=en"><img src="game-library/web/cf-transport-ship/thumb.png" width="180" alt=""><br>运输船 · 穿越火线 3D</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/clawd-pop/tv.html?lang=en"><img src="game-library/web/clawd-pop/thumb.png" width="180" alt=""><br>Clawd Pop 3D</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/operation-ironhold/tv.html?lang=en"><img src="game-library/web/operation-ironhold/thumb.png" width="180" alt=""><br>Operation Ironhold</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/alien-shooter/tv.html"><img src="game-library/web/alien-shooter/thumb.png" width="180" alt=""><br>Alien Shooter TV</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/cf-transport-ship/tv.html"><img src="game-library/web/cf-transport-ship/thumb.png" width="180" alt=""><br>运输船 · 穿越火线 3D</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/clawd-pop/tv.html"><img src="game-library/web/clawd-pop/thumb.png" width="180" alt=""><br>Clawd Pop 3D</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/operation-ironhold/tv.html"><img src="game-library/web/operation-ironhold/thumb.png" width="180" alt=""><br>Operation Ironhold</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kindle/tv.html?lang=en"><img src="game-library/web/kindle/thumb.png" width="180" alt=""><br>KINDLE</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nerd-of-duty/tv.html?lang=en"><img src="game-library/web/nerd-of-duty/thumb.png" width="180" alt=""><br>NERD OF DUTY</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/gogh-strike/tv.html?lang=en"><img src="game-library/web/gogh-strike/thumb.png" width="180" alt=""><br>Gogh Strike</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/kindle/tv.html"><img src="game-library/web/kindle/thumb.png" width="180" alt=""><br>KINDLE</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/nerd-of-duty/tv.html"><img src="game-library/web/nerd-of-duty/thumb.png" width="180" alt=""><br>NERD OF DUTY</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/gogh-strike/tv.html"><img src="game-library/web/gogh-strike/thumb.png" width="180" alt=""><br>Gogh Strike</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html?lang=en"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>Thread &amp; Thimble</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/long-wind/tv.html"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>Thread &amp; Thimble</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
@@ -176,7 +176,7 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/openaero-dfw/tv.html?lang=en"><img src="game-library/web/openaero-dfw/thumb.png" width="180" alt=""><br>OpenAero DFW</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/openaero-dfw/tv.html"><img src="game-library/web/openaero-dfw/thumb.png" width="180" alt=""><br>OpenAero DFW</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
@@ -189,16 +189,16 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/nova-lancer/tv.html?lang=en"><img src="game-library/web/nova-lancer/thumb.png" width="180" alt=""><br>NOVA LANCER</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/super-mario/tv.html?lang=en"><img src="game-library/web/super-mario/thumb.png" width="180" alt=""><br>Super Mario Bros.</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/jackal/tv.html?lang=en"><img src="game-library/web/jackal/thumb.png" width="180" alt=""><br>Jackal</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/tank/tv.html?lang=en"><img src="game-library/web/tank/thumb.png" width="180" alt=""><br>Battle City</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/nova-lancer/tv.html"><img src="game-library/web/nova-lancer/thumb.png" width="180" alt=""><br>NOVA LANCER</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/super-mario/tv.html"><img src="game-library/web/super-mario/thumb.png" width="180" alt=""><br>Super Mario Bros.</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/jackal/tv.html"><img src="game-library/web/jackal/thumb.png" width="180" alt=""><br>Jackal</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/tank/tv.html"><img src="game-library/web/tank/thumb.png" width="180" alt=""><br>Battle City</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/glup/tv.html?lang=en"><img src="game-library/web/glup/thumb.png" width="180" alt=""><br>GLUP — Nila y el pez gato</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/kaboom-arena/tv.html?lang=en"><img src="game-library/web/kaboom-arena/thumb.png" width="180" alt=""><br>Kaboom Arena</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/mechapede/tv.html?lang=en"><img src="game-library/web/mechapede/thumb.png" width="180" alt=""><br>Mechapede</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/marti/tv.html?lang=en"><img src="game-library/web/marti/thumb.png" width="180" alt=""><br>Martı · Seagull Run</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/glup/tv.html"><img src="game-library/web/glup/thumb.png" width="180" alt=""><br>GLUP — Nila y el pez gato</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/kaboom-arena/tv.html"><img src="game-library/web/kaboom-arena/thumb.png" width="180" alt=""><br>Kaboom Arena</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/mechapede/tv.html"><img src="game-library/web/mechapede/thumb.png" width="180" alt=""><br>Mechapede</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/marti/tv.html"><img src="game-library/web/marti/thumb.png" width="180" alt=""><br>Martı · Seagull Run</a></td>
   </tr>
 </table>
 
@@ -208,10 +208,10 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/emberbrood/tv.html?lang=en"><img src="game-library/web/emberbrood/thumb.png" width="180" alt=""><br>Emberbrood</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/lumenrift/tv.html?lang=en"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>LUMENRIFT</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starfall/tv.html?lang=en"><img src="game-library/web/starfall/thumb.png" width="180" alt=""><br>Starfall</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/emberwake/tv.html?lang=en"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>Emberwake</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/emberbrood/tv.html"><img src="game-library/web/emberbrood/thumb.png" width="180" alt=""><br>Emberbrood</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/lumenrift/tv.html"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>LUMENRIFT</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starfall/tv.html"><img src="game-library/web/starfall/thumb.png" width="180" alt=""><br>Starfall</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/emberwake/tv.html"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>Emberwake</a></td>
   </tr>
 </table>
 
@@ -221,25 +221,25 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/tetris/tv.html?lang=en"><img src="game-library/web/tetris/thumb.png" width="180" alt=""><br>Tetris</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/jewel/tv.html?lang=en"><img src="game-library/web/jewel/thumb.png" width="180" alt=""><br>Magic Jewelry</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/alchemists-lattice/tv.html?lang=en"><img src="game-library/web/alchemists-lattice/thumb.png" width="180" alt=""><br>Alchemist&#x27;s Lattice</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/story-thief/tv.html?lang=en"><img src="game-library/web/story-thief/thumb.png" width="180" alt=""><br>The Story Thief of Greymantle</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/tetris/tv.html"><img src="game-library/web/tetris/thumb.png" width="180" alt=""><br>Tetris</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/jewel/tv.html"><img src="game-library/web/jewel/thumb.png" width="180" alt=""><br>Magic Jewelry</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/alchemists-lattice/tv.html"><img src="game-library/web/alchemists-lattice/thumb.png" width="180" alt=""><br>Alchemist&#x27;s Lattice</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/story-thief/tv.html"><img src="game-library/web/story-thief/thumb.png" width="180" alt=""><br>The Story Thief of Greymantle</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/bumble-basket/tv.html?lang=en"><img src="game-library/web/bumble-basket/thumb.png" width="180" alt=""><br>Bumble Basket</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starsling/tv.html?lang=en"><img src="game-library/web/starsling/thumb.png" width="180" alt=""><br>STARSLING</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/solder-and-rain/tv.html?lang=en"><img src="game-library/web/solder-and-rain/thumb.png" width="180" alt=""><br>Solder &amp; Rain</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/oathstones/tv.html?lang=en"><img src="game-library/web/oathstones/thumb.png" width="180" alt=""><br>Oathstones</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/bumble-basket/tv.html"><img src="game-library/web/bumble-basket/thumb.png" width="180" alt=""><br>Bumble Basket</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starsling/tv.html"><img src="game-library/web/starsling/thumb.png" width="180" alt=""><br>STARSLING</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/solder-and-rain/tv.html"><img src="game-library/web/solder-and-rain/thumb.png" width="180" alt=""><br>Solder &amp; Rain</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/oathstones/tv.html"><img src="game-library/web/oathstones/thumb.png" width="180" alt=""><br>Oathstones</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/neon-arcana/tv.html?lang=en"><img src="game-library/web/neon-arcana/thumb.png" width="180" alt=""><br>NEON ARCANA</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/atlas-of-ink/tv.html?lang=en"><img src="game-library/web/atlas-of-ink/thumb.png" width="180" alt=""><br>Atlas of Ink</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starbase-spooky/tv.html?lang=en"><img src="game-library/web/starbase-spooky/thumb.png" width="180" alt=""><br>Starbase Spooky</a></td>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/sugarplum-drop/tv.html?lang=en"><img src="game-library/web/sugarplum-drop/thumb.png" width="180" alt=""><br>Sugarplum Drop</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/neon-arcana/tv.html"><img src="game-library/web/neon-arcana/thumb.png" width="180" alt=""><br>NEON ARCANA</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/atlas-of-ink/tv.html"><img src="game-library/web/atlas-of-ink/thumb.png" width="180" alt=""><br>Atlas of Ink</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starbase-spooky/tv.html"><img src="game-library/web/starbase-spooky/thumb.png" width="180" alt=""><br>Starbase Spooky</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/sugarplum-drop/tv.html"><img src="game-library/web/sugarplum-drop/thumb.png" width="180" alt=""><br>Sugarplum Drop</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/bloom-hop/tv.html?lang=en"><img src="game-library/web/bloom-hop/thumb.png" width="180" alt=""><br>Bloom Hop</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/bloom-hop/tv.html"><img src="game-library/web/bloom-hop/thumb.png" width="180" alt=""><br>Bloom Hop</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>

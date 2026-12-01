@@ -185,6 +185,8 @@ try{
   await mkdir(capture,{recursive:true});
   for(const locale of ['zh-CN','en-US'])await check('Local certificate setup is readable in '+locale+' and captured from the actual page',async()=>{
    const f=await fixture({locale});await setup(f);const viewport=f.page.viewportSize();
+   assert.equal(await f.page.locator('html').getAttribute('lang'),'zh-CN');
+   assert.match(await f.page.locator('#tls-title').innerText(),/陀螺仪手柄/);
    // Use a taller real viewport for the published guide, so certificate details,
    // both platform instructions and the final action remain in one capture.
    await f.page.setViewportSize({width:844,height:1000});

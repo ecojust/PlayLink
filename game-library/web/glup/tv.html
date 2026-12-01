@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="zh-CN">
 <head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
 <meta charset="utf-8">
-<title>GLUP — Nila y el pez gato</title>
+<title>沼泽猫鱼</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#10141c">
 <meta name="description" content="GLUP: plataformas en pixel art. Nila recorre el pantano con Bigotes, un pez gato que sorbe caracoles, cajas y piedras y los escupe.">
@@ -177,10 +177,7 @@ body[data-playlink-playing="true"] #tv-controls { display:none; }
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -220,9 +217,6 @@ body[data-playlink-playing="true"] #tv-controls { display:none; }
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -19151,7 +19145,7 @@ const PlayLinkGLUP = (() => {
   function cancel() { Game.pause(); Input.release(); Sound.suspend(true); }
   const controller = TVInput.createController({ width: 192, onSuspend: cancel, onCancel: cancel });
   const help = document.createElement('aside'); help.id = 'tv-controls';
-  help.innerHTML = '<strong>GLUP · 沼泽猫鱼</strong><span>← → 移动 · ↑ 交谈 / 瞄准<br>↓ 蹲下 / 放下<br>A 跳跃 / 确认<br>B 吸入 / 蓄力后吐出<br>X 吹气（解锁后）<br>Y 声音 / 菜单返回<br>START 开始 / 暂停 / 继续</span>';
+  help.innerHTML = '<strong>沼泽猫鱼</strong><span>← → 移动 · ↑ 交谈 / 瞄准<br>↓ 蹲下 / 放下<br>A 跳跃 / 确认<br>B 吸入 / 蓄力后吐出<br>X 吹气（解锁后）<br>Y 声音 / 菜单返回<br>START 开始 / 暂停 / 继续</span>';
   document.body.append(help);
   function stage() { return Game.paused ? 'paused' : Game.state === 'play' ? 'playing' : Game.state === 'ending' ? 'ended' : 'menu'; }
   const snapshot = () => ({ game: 'glup', renderer: 'canvas2d', webglVersion: null, stage: stage(), paused: !!Game.paused, frames,

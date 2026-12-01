@@ -9,7 +9,7 @@
   function time(value){value=Math.max(0,Number(value)||0);var m=Math.floor(value/60),s=Math.floor(value%60),ms=Math.floor(value*1000)%1000;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s+'.'+('00'+ms).slice(-3);}
   function safeUnlock(){if(sound)sound.unlock().catch(function(){});}
   try{if(bridge)info=JSON.parse(bridge.getInfo());}catch(_){}
-  english=String(info.language).indexOf('en')===0;document.documentElement.lang=english?'en':'zh-CN';
+  english=document.documentElement.lang==='en';
   var desktop = info.platform === 'pc';
   var secondDriverHint = desktop
     ? tr('2P 按 W 加入，或连接第二个手柄。','Player 2 can press W to join or connect a second controller.')

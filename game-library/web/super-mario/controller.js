@@ -1,61 +1,10 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const english = new URLSearchParams(location.search).get('lang') === 'en';
-  document.title = english ? "Super Mario Bros. · Controller" : "Super Mario Bros. · 手机手柄";
-  document.querySelector(".brand strong").textContent = english ? "Super Mario Bros." : "Super Mario Bros.";
-  document.querySelector(".system-keys").setAttribute("aria-label", english ? "NES menu controls" : "游戏菜单按键");
-  const messages = english ? {
-    "controller": "PHONE CONTROLLER",
-    "status": "Game status",
-    "controls": "Game controls",
-    "yourPlayer": "YOUR PLAYER",
-    "score": "SCORE",
-    "move": "HOLD AND SLIDE LEFT / RIGHT",
-    "actionA": "JUMP",
-    "actionB": "RUN/FIRE",
-    "hint": "A: jump; hold for height · B: run / fireball",
-    "rotate": "Turn your phone sideways for a better grip",
-    "retry": "Reconnect",
-    "connecting": "Connecting",
-    "connected": "Connected",
-    "reconnecting": "Reconnecting",
-    "offline": "Disconnected",
-    "waiting": "Joining the room on your TV…",
-    "ready": "SELECT: one / two players · START: begin",
-    "playing": "Keep an eye on the TV. Only the current player moves.",
-    "paused": "Paused · SELECT toggles music. START resumes.",
-    "gameover": "Game over. Press START to return to the title.",
-    "victory": "Stage clear! Your next stage is on the TV.",
-    "lost": "Connection lost. Controls released — reconnecting…",
-    "full": "This room already has two players. Try again when a place is free.",
-    "invalid": "This room is unavailable. Scan the current QR code on your TV.",
-    "waitingPlayer": "Waiting for a place",
-    "playerOne": "Player 1",
-    "playerTwo": "Player 2",
-    "joining": "Connecting to your TV…",
-    "expired": "Room expired. Scan the new QR code on your TV.",
-    "fullscreen": "Full screen",
-    "leaveFullscreen": "Exit full screen",
-    "joystick": "Hold anywhere on the left and slide to move",
-    "actionALabel": "A: Jump; hold to control the jump",
-    "actionBLabel": "B: Hold to run; press to throw a fireball with Fire power",
-    "select": "MODE/♫",
-    "start": "Start / pause",
-    "selectLabel": "SELECT: choose players at the title, or toggle music while paused",
-    "startLabel": "START: begin or pause",
-    "connectionError": "Cannot reach the TV. Keep your phone and TV on the same local network.",
-    "stage": "STAGE",
-    "lives": "LIVES",
-    "turnReady": "READY TO PLAY",
-    "yourTurn": "YOUR TURN",
-    "waitTurn": "WAITING FOR THE OTHER PLAYER",
-    "turnOffline": "CONTROLS OFFLINE",
-    "turnGameOver": "RUN FINISHED",
-    "turnVictory": "GAME CLEARED",
-    "ending": "Game cleared. Press START to return to the title.",
-    "waitMessage": "Your progress is saved while the other player takes a turn."
-} : {
+  document.title = "超级马里奥兄弟 · 手机手柄";
+  document.querySelector(".brand strong").textContent = "超级马里奥兄弟";
+  document.querySelector(".system-keys").setAttribute("aria-label", "游戏菜单按键");
+  const messages = {
     "controller": "手机控制器",
     "status": "游戏状态",
     "controls": "游戏操作",
@@ -106,10 +55,10 @@
     "ending": "通关完成，按 START 返回标题画面。",
     "waitMessage": "当前由另一位玩家操作，你的关卡、生命和得分会保留。"
 };
-  messages.hint = english ? 'TOP: ' + messages.actionB + ' · BOTTOM: ' + messages.actionA : '右上：' + messages.actionB + ' · 右下：' + messages.actionA;
-  messages.actionALabel += english ? ' (bottom right half)' : '（右下半区）';
-  messages.actionBLabel += english ? ' (top right half)' : '（右上半区）';
-  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  messages.hint = '右上：' + messages.actionB + ' · 右下：' + messages.actionA;
+  messages.actionALabel += '（右下半区）';
+  messages.actionBLabel += '（右上半区）';
+  document.documentElement.lang = 'zh-CN';
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = messages[el.dataset.i18n]; });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', messages[el.dataset.i18nAria]); });
   $('joystick-zone').setAttribute('aria-label', messages.joystick);

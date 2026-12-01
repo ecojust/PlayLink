@@ -198,6 +198,8 @@ python3 -m http.server --directory /tmp/playlink-site 8080
 
 ## 开发与验证
 
+已上架游戏的菜单、提示和手柄页面使用简体中文。管理器可以独立选择界面语言。游戏目录用 `gameLanguage: "zh-CN"` 标记中文资源；镜像尚未同步时，当前管理器源码会使用随版本固定的游戏资源，浏览器预览使用 GitHub Pages 上的中文游戏。
+
 游戏库位于仓库根目录的 `game-library/web/`。直接收录的网页工程在自己的 `game-config.json` 中填写目录名 `id`、中英文名称 `name` 和 `nameEn`、现有分类 `category`，移植游戏还要填写上游仓库地址 `upstream`。发布包含新资源的项目版本时，递增 `versionCode`，以便管理器识别镜像上的旧版。目录中提供电脑入口 `tv.html`、电视入口 `android-entry.html` 和游玩截图 `thumb.png`。运行 `python3 tools/pc-games/update-library-catalog.py`（Python 3.11+）更新清单。同步整个 `web/` 到站点的 `/game-library/web/`，最后发布该目录下的 `catalog.json`。[游戏库](https://apps.b14f.com/game-library/web/)
 
 客户端内置一份已编译的 Android 宿主。生成的 APK 支持 Android 8.0 及以上，并使用本机应用数据目录下的 `game-apk-signing.pem` 签名。同一安装的管理器可更新以前生成的 APK。生成的包使用独立包名，可和原正式版并存。保留签名文件可在迁移管理器时继续为已有生成包签名。[骨架来源与维护方式](web-game-templates/README.md)

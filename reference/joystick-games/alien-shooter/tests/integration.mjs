@@ -43,7 +43,7 @@ async function neutral(page){await page.evaluate(()=>__players.forEach(p=>Object
 try{
   for(const language of (part==='all'||part==='layout'?['zh','en']:[])){
     const {context,page,errors}=await fixture(language,{legacy:language==='en'});
-    assert.equal(await page.locator('html').getAttribute('lang'),language==='en'?'en':'zh-CN');
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
     assert.equal(await page.evaluate(()=>AlienShooterTV.game.phase),'title');
     assert.ok(await page.locator('#room-panel').isVisible());
     await page.screenshot({path:output+'/alien-shooter-title'+(language==='en'?'.en':'')+'.png'});

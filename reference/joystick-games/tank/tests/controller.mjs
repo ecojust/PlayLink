@@ -279,10 +279,10 @@ try {
     assert.equal(await page.locator('#stage').textContent(), '03');
     assert.equal(await page.locator('#score').textContent(), '0840');
     assert.equal(await page.locator('#lives').textContent(), '2');
-    assert.equal(await page.locator('#a-caption').textContent(), 'FIRE');
-    assert.equal(await page.locator('#b-caption').textContent(), 'FIRE');
-    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-    assert.match(await page.locator('#message').textContent(), /Defend the base/);
+    assert.equal(await page.locator('#a-caption').textContent(), '开火');
+    assert.equal(await page.locator('#b-caption').textContent(), '开火');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    assert.match(await page.locator('#message').textContent(), /守护基地/);
     await page.evaluate(() => window.__sockets.at(-1).receive({ type: 'state', stage: '<img src=x onerror=alert(1)>', phase: 'unknown', players: [{ id: 1, score: '<svg onload=alert(1)>' }] }));
     assert.equal(await page.locator('#score').textContent(), '0840');
     assert.equal(await page.locator('#stage').textContent(), '03');

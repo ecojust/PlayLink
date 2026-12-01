@@ -33,7 +33,7 @@
     "A trophy is awarded. It is slightly on fire. Nobody mentions it.": "奖杯是颁给的，它有点着火，没人会提起它",
     "A vendor waves a fuse at you. 'Lucky! Only slightly cursed!'": "小贩朝你挥着一根引线：“幸运引线！只带一点点诅咒！”",
     "ABCDEFGHJKLMNPQRSTUVWXYZ": "亚伯达基尔·杰克勒姆普克特尔什图夫·克西兹",
-    "ARENA": "地区",
+    "ARENA": "竞技场",
     "Abilities": "技能",
     "Ability": "技能",
     "Ability Brawl": "能力拖拉",
@@ -344,7 +344,7 @@
     "Items": "拾取道具",
     "Join": "加入",
     "Join my Kaboom Arena room": "加入我的爆破竞技场房间",
-    "KABOOM": "嘉布",
+    "KABOOM": "爆破",
     "KABOOM!": "轰！",
     "KAPOW": "卡鲍",
     "KING OF THE HILL": "据点争夺",
@@ -839,6 +839,7 @@
     "⬇ Install app": "⬇ 安装应用",
   };
   const patterns = [
+    [/^White (\d+)$/, "白队 $1"],
     [/^Saved run: (.*?), fight (.*?)\/(.*?)(.*?)\. A new run replaces it\.$/, "已保存：$1，第 $2/$3 战$4。开始新挑战将覆盖本次进度。"],
     [/^Cleared (.*?)\/(.*?) · in co-op (.*?)\/(.*?) · endings (.*?)\/(.*?)$/, "通关 $1/$2 · 合作通关 $3/$4 · 结局 $5/$6"],
     [/^(.*?): (.*?) points on today's Kaboom Arena challenge\.$/, "$1在今天的爆破竞技场挑战中获得 $2 分。"],

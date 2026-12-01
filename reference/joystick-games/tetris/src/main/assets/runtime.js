@@ -11,10 +11,8 @@
     try {
       if (bridge) info = JSON.parse(bridge.getInfo());
     } catch (_) {}
-    const english = String(info.language).startsWith("en");
-    const tr = (zh, en) => (english ? en : zh);
-    document.documentElement.lang = english ? "en" : "zh-CN";
-    document.title = tr(config.chineseTitle, config.title);
+    document.documentElement.lang = "zh-CN";
+    document.title = config.chineseTitle;
     const labels = {
       "room-brand": [config.chineseTitle, config.title],
       "join-label": ["手机手柄", "PHONE CONTROLLERS"],
@@ -38,11 +36,11 @@
       ],
     };
     if (!$("game-loading").hasAttribute("data-failed"))
-      $("loading-title").textContent = tr("正在载入游戏…", "Loading game…");
+      $("loading-title").textContent = "正在载入游戏…";
     for (const [id, text] of Object.entries(labels))
-      if ($(id)) $(id).textContent = text[english ? 1 : 0];
+      if ($(id)) $(id).textContent = text[0];
     for (let id = 1; id <= 2; id++)
-      $("player-name-" + id).textContent = tr("玩家 " + id, "PLAYER " + id);
+      $("player-name-" + id).textContent = ("玩家 " + id);
     function updateRoom(value) {
       info = Object.assign({}, info, value);
       const ready = !!(info.qr && info.url);
@@ -55,10 +53,7 @@
         $("room-address").textContent = "";
         $("network-message").textContent =
           info.error ||
-          tr(
-            "连接局域网后重新打开游戏",
-            "Connect to a local network and reopen the game",
-          );
+          "连接局域网后重新打开游戏";
       }
     }
     updateRoom(info);
@@ -73,19 +68,19 @@
         ? addresses.map(value => value + ":" + wifi.port).join(" · ") : "";
       $("wifi-address").textContent = address;
       $("wifi-state").textContent = wifi.connected
-        ? tr("PlayLink 手柄已连接", "PlayLink controller connected")
-        : wifi.state === "available" ? tr("PlayLink 手柄待连接", "PlayLink controller ready")
-        : wifi.state === "registering" ? tr("正在发布手柄服务", "Publishing controller service")
-        : wifi.state === "stopped" ? tr("手柄服务已停止", "Controller service stopped")
-        : address ? tr("手柄自动发现不可用", "Controller discovery unavailable")
-        : tr("手柄服务不可用", "Controller service unavailable");
+        ? "PlayLink 手柄已连接"
+        : wifi.state === "available" ? "PlayLink 手柄待连接"
+        : wifi.state === "registering" ? "正在发布手柄服务"
+        : wifi.state === "stopped" ? "手柄服务已停止"
+        : address ? "手柄自动发现不可用"
+        : "手柄服务不可用";
       $("wifi-help").textContent = wifi.connected
-        ? tr("A/X：动作 A · B：动作 B · Y：SELECT", "A/X: action A · B: action B · Y: SELECT")
-        : wifi.state === "available" ? tr("同一网络，按手柄搜索键连接；START 开始／暂停", "Same network: press Search; START begins / pauses")
-        : wifi.state === "registering" ? tr("正在准备自动发现，请稍候", "Preparing discovery; please wait")
-        : wifi.state === "stopped" ? tr("重新打开游戏以启动手柄服务", "Reopen the game to start controller service")
-        : address ? tr("自动发现不可用，可按上方地址手动连接", "Discovery unavailable; connect to the address above")
-        : tr("连接局域网后重新打开游戏", "Connect to a local network and reopen the game");
+        ? "A/X：动作 A · B：动作 B · Y：SELECT"
+        : wifi.state === "available" ? "同一网络，按手柄搜索键连接；START 开始／暂停"
+        : wifi.state === "registering" ? "正在准备自动发现，请稍候"
+        : wifi.state === "stopped" ? "重新打开游戏以启动手柄服务"
+        : address ? "自动发现不可用，可按上方地址手动连接"
+        : "连接局域网后重新打开游戏";
     }
     updateWifi();
     function resize() {
@@ -143,7 +138,7 @@
       const banner = $("wifi-pause");
       if (banner) {
         banner.hidden = !controllerPaused;
-        banner.textContent = tr("输入已暂停 · 松开按键，再按 START 继续", "Input paused · Release buttons, then press START");
+        banner.textContent = "输入已暂停 · 松开按键，再按 START 继续";
       }
       return current;
     }
@@ -243,7 +238,7 @@
     function updateUi(current) {
       // Display the last native identities without consuming short button pulses.
       const clients = $("wifi-clients");
-      root.PlayLinkControllerAdapter.renderClients(clients, controllerInput.peek(), { language: english ? "en" : "zh", showPhones: true });
+      root.PlayLinkControllerAdapter.renderClients(clients, controllerInput.peek(), { language: "zh", showPhones: true });
       for (const id of [1, 2]) {
         const player = game && game.players.find((value) => value.id === id);
         const controller = current.find((value) => value.id === id);
@@ -252,15 +247,12 @@
         if (!card) continue;
         card.classList.toggle("connected", connected);
         $("player-status-" + id).textContent = !connected
-          ? tr("等待连接", "Waiting to connect")
+          ? "等待连接"
           : !player || !player.joined
-            ? tr(
-                "已连接 · 在标题选择人数",
-                "Connected · Choose players at title",
-              )
-            : tr("等级 ", "LEVEL ") +
+            ? "已连接 · 在标题选择人数"
+            : "等级 " +
               Math.max(0, player.level) +
-              " · " + player.cleared + tr(" 行 · ", " LINES · ") +
+              " · " + player.cleared + " 行 · " +
               String(Math.max(0, player.score)).padStart(6, "0");
       }
     }

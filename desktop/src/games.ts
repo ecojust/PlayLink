@@ -20,9 +20,9 @@ const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
 type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; previewPages?:boolean; releaseBase?:string; releaseShared?:Asset[]; controls?:{zh:string; en:string}};
-type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
+type Catalog = {version:number; gameLanguage?:string; groups:Group[]; shared:Asset[]; games:Game[]};
 
-declare const __PLAYLINK_BROWSER_GAMES__: Pick<Catalog, 'games' | 'groups'>;
+declare const __PLAYLINK_BROWSER_GAMES__: Pick<Catalog, 'games' | 'groups'> & {localizedIds:string[]};
 
 function hasWebPackage(game:Game):boolean {
   return game.files.some(file => file.path === `web/${game.id}/tv.html` && file.bytes > 0);
@@ -53,8 +53,10 @@ async function browserCatalog():Promise<Catalog> {
     if (response.ok) {
       const mirror:Catalog = await response.json();
       if (!validCatalog(mirror)) return mirror;
-      for (const game of mirror.games) delete game.previewPages;
       const published = __PLAYLINK_BROWSER_GAMES__;
+      for (const game of mirror.games) {
+        game.previewPages = mirror.gameLanguage !== 'zh-CN' && published.localizedIds.includes(game.id);
+      }
       for (const game of published.games) {
         if (retiredWebGames.includes(game.id)) continue;
         if (mirror.games.some(item => item.id === game.id)) continue;
@@ -98,7 +100,7 @@ type ActiveGame = ControllerConnection & {
 };
 function gameLanguage() { return locale() === 'en' ? 'en' : 'zh'; }
 function gameName(game:Game) { return gameLanguage() === 'en' ? game.en : game.zh; }
-function gameUrl(base:string, id:string) { return base + encodeURIComponent(id) + '/tv.html?lang=' + gameLanguage(); }
+function gameUrl(base:string, id:string) { return base + encodeURIComponent(id) + '/tv.html?lang=zh'; }
 const escape = (value:string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
 
 type GameLibraryView = {tools:string; content:string};

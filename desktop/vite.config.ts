@@ -15,7 +15,7 @@ const pagesGroups = catalog.groups.filter(group => pagesGames.some(game => game.
 
 export default defineConfig({
   clearScreen: false,
-  define: {__PLAYLINK_BROWSER_GAMES__: JSON.stringify({games: pagesGames, groups: pagesGroups})},
+  define: {__PLAYLINK_BROWSER_GAMES__: JSON.stringify({games: pagesGames, groups: pagesGroups, localizedIds: catalog.games.map(game => game.id)})},
   server: {
     port: 1420, strictPort: true,
     proxy: {

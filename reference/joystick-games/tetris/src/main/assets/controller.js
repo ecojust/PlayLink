@@ -1,50 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const english = new URLSearchParams(location.search).get('lang') === 'en';
-  const messages = english ? {
-    "controller": "PHONE CONTROLLER",
-    "status": "Game status",
-    "controls": "Game controls",
-    "yourPlayer": "YOUR PLAYER",
-    "level": "LEVEL",
-    "cleared": "LINES",
-    "score": "SCORE",
-    "move": "SLIDE LEFT / RIGHT · DOWN TO DROP",
-    "actionA": "CW ↻",
-    "actionB": "CCW ↺",
-    "hint": "Down: soft drop · A / B: rotate",
-    "rotate": "Turn your phone sideways for a better grip",
-    "retry": "Reconnect",
-    "connecting": "Connecting",
-    "connected": "Connected",
-    "reconnecting": "Reconnecting",
-    "offline": "Disconnected",
-    "waiting": "Joining the room on your TV…",
-    "ready": "Left/right: level · SELECT: players · START: begin",
-    "playing": "Fill complete rows. Keep an eye on the TV.",
-    "paused": "Paused · SELECT toggles music. START resumes.",
-    "gameover": "Round over. Press START to return to the title.",
-    "victory": "Well played! Press START to continue.",
-    "lost": "Connection lost. Controls released — reconnecting…",
-    "full": "This room already has two players. Try again when a place is free.",
-    "invalid": "This room is unavailable. Scan the current QR code on your TV.",
-    "waitingPlayer": "Waiting for a place",
-    "playerOne": "Player 1",
-    "playerTwo": "Player 2",
-    "joining": "Connecting to your TV…",
-    "expired": "Room expired. Scan the new QR code on your TV.",
-    "fullscreen": "Full screen",
-    "leaveFullscreen": "Exit full screen",
-    "joystick": "Hold anywhere on the left, slide sideways to move or down to soft drop",
-    "actionALabel": "A: Rotate clockwise",
-    "actionBLabel": "B: Rotate counterclockwise",
-    "select": "MODE/♫",
-    "start": "Start / pause",
-    "selectLabel": "SELECT: choose players at title, or toggle music during play",
-    "startLabel": "START: begin or pause",
-    "connectionError": "Cannot reach the TV. Keep your phone and TV on the same local network."
-} : {
+  const messages = {
     "controller": "手机控制器",
     "status": "游戏状态",
     "controls": "游戏操作",
@@ -87,10 +44,10 @@
     "startLabel": "START 开始或暂停",
     "connectionError": "暂时无法连接电视，请确认手机和电视处于同一局域网。"
 };
-  messages.hint = english ? 'TOP: ' + messages.actionB + ' · BOTTOM: ' + messages.actionA : '右上：' + messages.actionB + ' · 右下：' + messages.actionA;
-  messages.actionALabel += english ? ' (bottom right half)' : '（右下半区）';
-  messages.actionBLabel += english ? ' (top right half)' : '（右上半区）';
-  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  messages.hint = '右上：' + messages.actionB + ' · 右下：' + messages.actionA;
+  messages.actionALabel += '（右下半区）';
+  messages.actionBLabel += '（右上半区）';
+  document.documentElement.lang = 'zh-CN';
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = messages[el.dataset.i18n]; });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', messages[el.dataset.i18nAria]); });
   $('joystick-zone').setAttribute('aria-label', messages.joystick);

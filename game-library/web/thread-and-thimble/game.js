@@ -2,9 +2,6 @@ import { makeScene } from './scene.js';
 import { advance, atHome, nearby, newRun, supplies } from './route.js';
 
 let hostInfo = getHostInfo();
-const en = (new URLSearchParams(location.search).get('lang') || hostInfo.language) === 'en';
-const local = (zh, english) => en ? english : zh;
-document.documentElement.lang = en ? 'en' : 'zh-CN';
 const byId = id => document.getElementById(id);
 const canvas = byId('world');
 const menu = byId('menu');
@@ -15,25 +12,17 @@ const touch = byId('touch');
 const connection = byId('connection');
 const pairing = byId('pairing');
 const pauseButton = byId('pause');
-const title = local('针脚小径', 'Thread & Thimble');
-const story = local('雨夜掀开了屋顶的一角。天黑前，去缝纫桌上借回三件材料。', 'Last night’s rain pulled loose a corner of the roof. Borrow three supplies from the sewing table before dark.');
-const restart = local('再走一次', 'Play again');
-const useKey = local('E / B 或触屏', 'E / B or touch');
-const label = item => en ? item.en : item.zh;
+const title = '针脚小径';
+const story = '雨夜掀开了屋顶的一角。天黑前，去缝纫桌上借回三件材料。';
+const useKey = 'E / B 或触屏';
 
 const tags = supplies.map(item => {
   const tag = document.createElement('span');
   tag.className = 'supply';
-  tag.textContent = label(item);
+  tag.textContent = item.zh;
   byId('supplies').append(tag);
   return tag;
 });
-if (en) {
-  byId('keys').innerHTML = '<li><kbd>WASD / Arrows</kbd> Move</li><li><kbd>Space / A</kbd> Jump</li><li><kbd>E / B</kbd> Borrow &amp; mend</li><li><kbd>Esc / Start</kbd> Pause</li>';
-  byId('touch-use').textContent = 'Use';
-  byId('touch-jump').textContent = 'Jump';
-  pauseButton.setAttribute('aria-label', 'Pause');
-}
 
 function getHostInfo() {
   try { return JSON.parse(window.PureGameHost?.getInfo() || '{}'); }
@@ -61,11 +50,11 @@ function clearInput() {
 
 function refreshConnection() {
   const name = currentPad && {
-    phone: local('手机', 'Phone'),
-    wifi: local('Wi-Fi 手柄', 'Wi-Fi controller'),
-    gamepad: local('无线手柄', 'Gamepad'),
-  }[currentPad.transport] || (currentPad ? local('手柄', 'Controller') : '');
-  connection.textContent = currentPad && mode === 'playing' ? '1P · ' + name : '';
+    phone: '手机',
+    wifi: 'Wi-Fi 手柄',
+    gamepad: '无线手柄',
+  }[currentPad.transport] || (currentPad ? '手柄' : '');
+  connection.textContent = currentPad && mode === 'playing' ? '玩家一 · ' + name : '';
   const qr = hostInfo.qr;
   const url = hostInfo.url;
   const port = Math.max(0, hostInfo.wifiController?.port || 0);
@@ -75,12 +64,12 @@ function refreshConnection() {
   if (typeof qr === 'string' && qr) {
     const image = document.createElement('img');
     image.src = qr.startsWith('data:image/') ? qr : 'data:image/png;base64,' + qr;
-    image.alt = local('手机手柄二维码', 'Phone controller QR code');
+    image.alt = '手机手柄二维码';
     pairing.append(image);
   }
-  for (const line of [url && local('手机房间 ', 'Phone room ') + url,
-    port && local('无线手柄 TCP ', 'Controller TCP ') + (addresses[0] ? addresses[0] + ':' : '') + port,
-    currentPad && ['1P', name, currentPad.controllerId].filter(Boolean).join(' · ')]) {
+  for (const line of [url && '手机房间 ' + url,
+    port && '无线手柄 TCP ' + (addresses[0] ? addresses[0] + ':' : '') + port,
+    currentPad && ['玩家一', name, currentPad.controllerId].filter(Boolean).join(' · ')]) {
     if (!line) continue;
     const row = document.createElement('div');
     row.textContent = line;
@@ -103,13 +92,11 @@ function setMode(next) {
     document.activeElement?.blur();
     return;
   }
-  byId('chapter').textContent = next === 'won' ? local('屋顶修好了', 'Roof mended') : local('缝纫桌下', 'Under the sewing table');
-  byId('title').textContent = next === 'paused' ? local('歇一歇', 'Take a break') : title;
-  byId('subtitle').textContent = next === 'title' && !en ? 'Thread & Thimble' : '';
-  byId('subtitle').hidden = next !== 'title' || en;
-  byId('story').textContent = next === 'won' ? local('纽扣压住了边角，棉线缝牢了补丁。今晚可以安心听雨了。', 'The button holds the corner and the thread keeps the patch snug. Let it rain.') :
-    next === 'paused' ? local('借到的材料都还在背包里。', 'Your borrowed supplies are in your bag.') : story;
-  start.textContent = next === 'paused' ? local('继续探险', 'Continue') : next === 'won' ? restart : local('开始借物', 'Start borrowing');
+  byId('chapter').textContent = next === 'won' ? '屋顶修好了' : '缝纫桌下';
+  byId('title').textContent = next === 'paused' ? '歇一歇' : title;
+  byId('story').textContent = next === 'won' ? '纽扣压住了边角，棉线缝牢了补丁。今晚可以安心听雨了。' :
+    next === 'paused' ? '借到的材料都还在背包里。' : story;
+  start.textContent = next === 'paused' ? '继续探险' : next === 'won' ? '再走一次' : '开始借物';
   start.focus({ preventScroll: true });
 }
 
@@ -135,18 +122,18 @@ function use() {
 }
 
 function updateHud() {
-  const objective = player.found.size === supplies.length ? local('回到小屋 · 修补屋顶', 'Return home and mend the roof') :
-    local('借回屋顶材料', 'Borrow supplies for the roof') + ' · ' + player.found.size + '/3';
+  const objective = player.found.size === supplies.length ? '回到小屋 · 修补屋顶' :
+    `借回屋顶材料 · ${player.found.size}/3`;
   byId('mission').textContent = objective;
   tags.forEach((tag, i) => tag.toggleAttribute('data-found', player.found.has(supplies[i].id)));
 }
 
 function prompt() {
   const item = nearby(player);
-  let message = item ? local('借取', 'Borrow ') + label(item) + ' · ' + useKey : '';
+  let message = item ? '借取' + item.zh + ' · ' + useKey : '';
   if (!message && atHome(player)) message = player.found.size === supplies.length ?
-    local('修补屋顶', 'Mend the roof') + ' · ' + useKey :
-    local('沿拼布往右走，跳上纽扣和线轴。', 'Follow the quilt to the right and jump up the button and spools.');
+    `修补屋顶 · ${useKey}` :
+    '沿拼布往右走，跳上纽扣和线轴。';
   if (message === lastPrompt) return;
   lastPrompt = message;
   hint.hidden = !message;
@@ -279,6 +266,6 @@ try {
   requestAnimationFrame(frame);
 } catch (error) {
   console.error(error);
-  byId('story').textContent = local('无法加载布景。请启用 WebGL 2 后重新打开。', 'The scene could not load. Enable WebGL 2 and reopen the game.');
-  start.textContent = local('布景无法打开', 'Scene unavailable');
+  byId('story').textContent = '无法加载布景。请启用 WebGL 2 后重新打开。';
+  start.textContent = '布景无法打开';
 }

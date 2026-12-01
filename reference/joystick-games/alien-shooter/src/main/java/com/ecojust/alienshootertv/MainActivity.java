@@ -266,7 +266,7 @@ public class MainActivity extends Activity {
     }
 
     private String roomInfo(String url, List<String> addresses, String error) {
-        String language = getResources().getConfiguration().getLocales().get(0).getLanguage().equals("en") ? "en" : "zh";
+        String language = "zh";
         try {
             return new JSONObject().put("url",url).put("qr",url.isEmpty() ? "" : qrData(url))
                 .put("addresses",new JSONArray(addresses)).put("error",error)

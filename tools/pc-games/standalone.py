@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
 import host
+from player_assets import PLAYER_FILE, file_sha256
 
 
 def main(argv=None):
@@ -46,6 +47,8 @@ def main(argv=None):
                 damaged = archive.testzip()
                 if damaged is not None:
                     raise ValueError(f'Invalid APK checksum for {damaged}')
+            if 'player_sha256' in game and file_sha256(root / PLAYER_FILE) != game['player_sha256']:
+                raise ValueError('Bundled Chinese assets do not match this game’s catalog checksum')
             host.controller_scripts()
             print(json.dumps({'id': game['id'], 'version': game['version']}))
             return 0
@@ -60,6 +63,8 @@ def main(argv=None):
                   'Press Ctrl+C or close this window to quit.', flush=True)
         options = ['--apk', str(apk), '--game', game['id'], '--language', language,
                    '--controller-port', str(args.controller_port)]
+        if 'player_sha256' in game:
+            options.extend(['--player-sha256', game['player_sha256']])
         icon = root / 'game.ico'
         if sys.platform == 'win32' and icon.is_file():
             import ctypes

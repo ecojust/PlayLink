@@ -292,18 +292,18 @@ try{
     assert.deepEqual(errors,[]);await context.close();
   });
   for(const locale of ['zh-CN','en-US'])await check(locale+' full-screen zones, selection prevention, portrait layout and real captures',async()=>{
-    const f=await fixture({locale,sensor:'granted'});const english=locale==='en-US';assert.equal(await f.page.locator('html').getAttribute('lang'),english?'en':'zh-CN');assert.match(await f.page.locator('#a-caption').innerText(),english?/Throttle/:/油门/);
+    const f=await fixture({locale,sensor:'granted'});assert.equal(await f.page.locator('html').getAttribute('lang'),'zh-CN');assert.match(await f.page.locator('#a-caption').innerText(),/油门/);
     assert.deepEqual(await f.page.evaluate(()=>['contextmenu','selectstart','dragstart'].map(type=>document.querySelector('.brand').dispatchEvent(new Event(type,{bubbles:true,cancelable:true})))),[false,false,false]);
     assert.equal(await f.page.locator('body').evaluate(el=>getComputedStyle(el).userSelect),'none');assert.equal(await f.page.locator('body').evaluate(el=>getComputedStyle(el).touchAction),'none');
-    if(capture){await mkdir(capture,{recursive:true});await f.page.screenshot({path:capture+'/used-car-racing-controller'+(english?'.en':'')+'.png'});}
+    if(capture){await mkdir(capture,{recursive:true});await f.page.screenshot({path:capture+'/used-car-racing-controller'+(locale==='en-US'?'.en':'')+'.png'});}
     const cdp=await f.context.newCDPSession(f.page);await touch(cdp,'touchStart',[[1,180,245]]);await touch(cdp,'touchMove',[[1,260,245]]);await touch(cdp,'touchStart',[[1,260,245],[2,720,80]]);await expectInput(f.room,{a:true});
     publish(f.room,{...garage,phase:'race',players:[{...garage.players[0],speedKmh:126,gear:4,brakeForce:0,rank:2}]});await f.page.waitForFunction(()=>document.getElementById('speed').textContent==='126');
-    if(capture)await f.page.screenshot({path:capture+'/used-car-racing-controller-active'+(english?'.en':'')+'.png'});
+    if(capture)await f.page.screenshot({path:capture+'/used-car-racing-controller-active'+(locale==='en-US'?'.en':'')+'.png'});
     await f.page.waitForTimeout(650);assert.equal(await f.page.evaluate(()=>String(getSelection())), '');await touch(cdp,'touchEnd',[]);
     if(capture){
       await tapSetting(f,'steering-gyro');await f.page.waitForFunction(()=>document.getElementById('controller').dataset.steering==='gyro');await sensorFrame(f,0,-70);await sensorFrame(f,30,-70,90,8);
       await f.page.evaluate(()=>{window.__gyroCaptureTimer=setInterval(()=>{const event=new Event('deviceorientation');Object.defineProperties(event,{beta:{value:30},gamma:{value:-70},alpha:{value:0}});window.dispatchEvent(event);},35);});
-      await touch(cdp,'touchStart',[[2,720,80]]);await expectInput(f.room,{a:true});await f.page.screenshot({path:capture+'/used-car-racing-controller-gyro'+(english?'.en':'')+'.png'});
+      await touch(cdp,'touchStart',[[2,720,80]]);await expectInput(f.room,{a:true});await f.page.screenshot({path:capture+'/used-car-racing-controller-gyro'+(locale==='en-US'?'.en':'')+'.png'});
       await f.page.evaluate(()=>clearInterval(window.__gyroCaptureTimer));await touch(cdp,'touchEnd',[]);await tapSetting(f,'steering-stick');await expectInput(f.room,{x:0,a:false,b:false});
     }
     await f.page.setViewportSize({width:390,height:844});await expectInput(f.room,{x:0,a:false,b:false});

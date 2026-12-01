@@ -99,4 +99,5 @@ globalThis.PlayLinkChinese.install({
     "JUMP · 跳跃": "跳跃",
     "WEAPON · 切换装备": "切换装备",
   },
+  patterns: [[/^⛔ .*Error creating WebGL context.*$/, "无法创建图形环境，请启用浏览器的硬件加速后重试。"]],
 });

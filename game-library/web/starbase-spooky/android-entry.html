@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head><script src="../playlink-gamepad.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="Starbase Spooky: run a space station for five days, greet funny aliens, answer space questions, fix what breaks and solve the mystery of the station ghost. A 16-bit edutainment adventure for young players.">
-    <title>Starbase Spooky</title>
+    <title>幽灵空间站</title>
     <style>/* Starbase Spooky. Phone first: everything fits 360 px wide. The game picture is a 640x360 canvas scaled with
    nearest-neighbour; main.js sets --cx --cy --cw --ch (its box in CSS px), --bary and --stripy (the toolbar and the
    strip under it), and body.below when there is room for the dialogue under the picture instead of over it. */
@@ -303,10 +303,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -346,9 +343,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -406,6 +400,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 // Simplified Chinese strings for the offline game.
 PlayLinkChinese.install({
   strings: {
+    "🎒 Your": "🎒 你的",
     "(broken!)": "(断了! )",
     "(or 🤖) for a hint. 📋 shows today's jobs.": "提示 显示今天的工作",
     ", the Junior Station Keeper. Captain Ada is away, so you run Starbase Nine for five days!": "少尉守门员，阿达队长不在，你负责九号星基地五天",
@@ -564,7 +559,7 @@ PlayLinkChinese.install({
     "Humming on the radio": "哼哼着收音机",
     "I heard munching in the Engine Room. Let's check the power cables on the floor!": "我听到引擎室在擦屁股，我们检查地板上的电线！",
     "I'm sorry I ate your cookies, and your wires. I got lost, and I was so hungry... and I miss my mama.": "抱歉我吃了你的饼干和电线 我迷路了，我好饿...",
-    "INPUT": "输入",
+    "INPUT": "操作方式",
     "Ice and dust": "冰和尘",
     "In the air vents": "在通风口",
     "In the fridge": "在冰箱里，我看见了",
@@ -642,7 +637,7 @@ PlayLinkChinese.install({
     "PUT THE PLANETS IN ORDER": "将飞机装入命令中",
     "Pajamas": "睡衣",
     "Pause": "暂停",
-    "Pause (Esc)": "暂停( Esc)",
+    "Pause (Esc)": "暂停（Esc）",
     "Paused": "已暂停",
     "Pipes": "管道",
     "Planet mobile": "地球移动",
@@ -661,7 +656,7 @@ PlayLinkChinese.install({
     "Really? Thank you, thank you!": "是吗 谢谢 谢谢",
     "Resume": "继续游戏",
     "Rockets burn lots of fuel and push hot gas down very fast. That pushes the rocket up, up and away!": "火箭燃烧大量燃料，将热气推向下非常快，这把火箭推向上，上，下，下！",
-    "SELECT": "自我检查",
+    "SELECT": "选择键",
     "STATION MAP": "站点地图",
     "SUN": "太阳",
     "Saturn": "土星( 土星)",
@@ -681,8 +676,8 @@ PlayLinkChinese.install({
     "Sounds": "音效",
     "Space": "空格键",
     "Space / Enter": "空格／回车",
-    "Space Book": "空间图书",
-    "Space plants": "空间工厂",
+    "Space Book": "太空图鉴",
+    "Space plants": "太空植物",
     "Space socks": "太空袜",
     "Spaceships park right outside this window. Whoosh!": "太空船停在这窗外，哇！",
     "Spooky": "空间站",
@@ -691,8 +686,8 @@ PlayLinkChinese.install({
     "Star chart": "星图",
     "Star stickers": "星标",
     "Starbase": "幽灵",
-    "Starbase Spooky": "Starbase Spooky",
-    "Starbase Spooky game view": "星基Spooky游戏视图",
+    "Starbase Spooky": "幽灵空间站",
+    "Starbase Spooky game view": "幽灵空间站游戏画面",
     "Stars twinkle because the moving air around Earth bends their light. Out here in space, they don't twinkle at all!": "星星闪烁，因为地球周围的移动空气会弯曲光芒，在太空里，它们根本就闪烁不动！",
     "Station Keeper of the Year": "年度空间站管理员",
     "Station map": "站点地图",
@@ -702,10 +697,10 @@ PlayLinkChinese.install({
     "Table": "表格中包含的表格",
     "Take my Glow-o-Meter! It shows things that glow, even when your eyes cannot see them. Ghost hunting! Ha! Good luck!": "拿着我的GlowoMeter,它显示一些闪光的东西，即使你的眼睛看不到它们，猎鬼！",
     "Tap": "轻触",
-    "Tap a wire on the left, then the plug with the same colour on the right.": "左侧是一根线，右侧是同样颜色的插头。",
-    "Tap batteries so their numbers add up to the POWER number. Tap again to take one out.": "电池的号码是POWER的，再打一次就打掉一个",
-    "Tap the planets in order, starting with the one closest to the Sun.": "将行星按顺序拍下来，从离太阳最近的一颗开始。",
-    "Tap to walk and look": "拍拍看走走看",
+    "Tap a wire on the left, then the plug with the same colour on the right.": "先点左侧的电线，再点右侧相同颜色的插头。",
+    "Tap batteries so their numbers add up to the POWER number. Tap again to take one out.": "点选电池，让数字之和等于所需电量。再次点选可取出电池。",
+    "Tap the planets in order, starting with the one closest to the Sun.": "按行星距太阳由近及远的顺序依次点选。",
+    "Tap to walk and look": "轻点以移动或查看",
     "Telescope": "望远镜",
     "Thank you, Earth kid! Oh, and last night I saw something glowing float past my window. Spooky! Bye-bye!": "谢谢，地球小子，昨晚我看到有东西从窗户上闪过，史波基，再见！",
     "That night, Kit dreamed of a glowing nebula far away... and someone in it was calling a name.": "那天晚上，小杰梦见一个遥远的闪烁星云... 里面有人在叫名字",
@@ -1178,7 +1173,7 @@ PlayLinkChinese.install({
     </div>
 
     <div id="toasts"></div>
-    <noscript><p class="noscript">Starbase Spooky needs JavaScript.</p></noscript>
+    <noscript><p class="noscript">请启用 JavaScript 以运行《幽灵空间站》。</p></noscript>
     </main>
     <script>(()=>{(()=>{"use strict";if(window.A11Y)return;let t=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null,e=window.A11Y={reducedMotion:!!(t&&t.matches),announce(u){let f=r();f.textContent="",setTimeout(()=>{f.textContent=String(u)},30)}};if(t){let u=()=>{e.reducedMotion=t.matches,document.documentElement.classList.toggle("a11y-reduced-motion",t.matches)};u(),t.addEventListener&&t.addEventListener("change",u)}let o=`
 .a11y-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}

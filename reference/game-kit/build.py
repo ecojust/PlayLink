@@ -173,7 +173,10 @@ def metadata(game):
     require(re.fullmatch(r'com\.ecojust\.[a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*)*', data.get('packageName', '')), 'Invalid packageName')
     require(re.fullmatch(r'\d+\.\d+\.\d+', data.get('version', '')), 'Invalid version')
     require(type(data.get('versionCode')) is int and 1 <= data['versionCode'] <= 2_100_000_000, 'Invalid versionCode')
-    for key in ('name', 'nameEn'):
+    labels = ['name', 'nameEn']
+    if 'nameZh' in data:
+        labels.append('nameZh')
+    for key in labels:
         require(isinstance(data.get(key), str) and 0 < len(data[key]) <= 80 and not any(ord(c) < 32 for c in data[key]), 'Invalid ' + key)
     return data
 
@@ -285,7 +288,7 @@ def main(argv=None, *, limits=None, target_sdk=29, artwork_game=None):
         launcher_art = install_launcher_art(game, res, artwork_game)
         path = res / 'values/strings.xml'
         tree = ET.parse(path)
-        tree.find(".//string[@name='app_name']").text = android_string_literal(meta['name'])
+        tree.find(".//string[@name='app_name']").text = android_string_literal(meta.get('nameZh') or meta['name'])
         tree.write(path, encoding='utf-8', xml_declaration=True)
         asset_dir = work / 'assets'
         asset_dir.mkdir()

@@ -281,7 +281,7 @@ try {
     assert.equal(await page.evaluate(() => window.__sockets.length), 2);
     await context.close();
   });
-  await test('Player level/cleared/score, game-specific A/B semantics, English and safe text', async () => {
+  await test('Player level/cleared/score, game-specific A/B semantics, Chinese on an English host and safe text', async () => {
     const { context, page } = await fixture({ locale: 'en-US' }, 'en');
     if(kind==='jewel'){
       await page.evaluate(()=>window.__sockets.at(-1).receive({type:'state',phase:'playing',players:[{id:1,level:0,cleared:0,score:0}]}));
@@ -292,14 +292,13 @@ try {
     assert.equal(Number(await page.locator('#score').textContent()), 840);
     assert.equal(Number(await page.locator('#cleared').textContent()), 12);
     if (kind === 'jewel') {
-      assert.match(await page.locator('#a-caption').textContent(), /CYCLE/i);
-      assert.match(await page.locator('#b-caption').textContent(), /CYCLE/i);
+      assert.match(await page.locator('#a-caption').textContent(), /换序/);
+      assert.match(await page.locator('#b-caption').textContent(), /换序/);
     } else {
-      assert.match(await page.locator('#a-caption').textContent(), /CW/);
-      assert.match(await page.locator('#b-caption').textContent(), /CCW/);
+      assert.match(await page.locator('#a-caption').textContent(), /顺时针/);
+      assert.match(await page.locator('#b-caption').textContent(), /逆时针/);
     }
-    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-    assert.doesNotMatch(await page.locator('body').innerText(), /[\u3400-\u9fff]/);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
     await page.evaluate(() => window.__sockets.at(-1).receive({ type: 'state', phase: 'unknown', players: [{ id: 1, level: '<img src=x>', cleared: '<svg>', score: '<svg onload=alert(1)>' }] }));
     assert.equal(Number(await page.locator('#score').textContent()), 840);
     assert.equal(Number(await page.locator('#cleared').textContent()), 12);
@@ -616,14 +615,14 @@ export async function runCaptureTests({kind}) {
       const exitPending=(await gameState(tv,config)).players;await tv.waitForTimeout(150);
       assert.deepEqual((await gameState(tv,config)).players,exitPending,'Native exit confirmation freezes both fields');
       await tv.evaluate(api=>window[api].suspend(false),config.api);
-      if(language==='en-US')assert.doesNotMatch(await tv.locator('body').innerText(),/[\u3400-\u9fff]/,'English TV UI is fully translated');
+      assert.match(await tv.locator('body').innerText(),/[\u3400-\u9fff]/, 'Chinese interface on '+language+' host');
       for(const [width,height] of [[720,480],[960,540],[1280,720],[1920,1080]]){
         await resizePuzzle(tv,width,height);await visiblePixels(tv);
       }
       await resizePuzzle(tv,1280,720);
       await tv.screenshot({path:resolve(config.output,kind+'-tv-dual'+suffix+'.png'),animations:'disabled'});
       for(const phone of [phone1,phone2])await phone.page.evaluate(state=>window.__sockets.at(-1).receive({type:'state',...state}),await tv.evaluate(()=>window.__published));
-      if(language==='en-US')assert.doesNotMatch(await phone1.page.locator('body').innerText(),/[\u3400-\u9fff]/,'English controller is fully translated');
+      assert.match(await phone1.page.locator('body').innerText(),/[\u3400-\u9fff]/, 'Chinese interface on '+language+' host');
       assert.equal(await phone1.page.locator('#joystick').isHidden(),true);
       await phone1.page.screenshot({path:resolve(config.output,kind+'-controller'+suffix+'.png')});
       await dragControl(phone1.page,35,-20,91);
@@ -643,7 +642,7 @@ export async function runCaptureTests({kind}) {
     }
     for(const language of ['zh-CN','en-US'])await captureSoloPreview(browser,base,config,language);
   } finally {await browser.close();await new Promise(done=>server.close(done));}
-  console.log(`${scenarios} bilingual puzzle capture scenarios passed. Screenshots: ${config.output}`);
+  console.log(`${scenarios} puzzle capture scenarios passed across zh-CN and en-US hosts. Screenshots: ${config.output}`);
 }
 
 export async function runCompatibilityTests({kind}) {

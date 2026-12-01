@@ -274,7 +274,7 @@ def disconnected_and_play(samples):
     # Capture only its actual visible pixels, with the pointer kept off the board.
     click(button("Tetris"))
     canvas = wait("Tetris game canvas", lambda: next((n for r, name, _, n in entries()
-                  if r == "canvas" and name in ("Tetris", "TETRIS TV")), None), 75)
+                  if r == "canvas" and name in ("俄罗斯方块", "Tetris", "TETRIS TV")), None), 75)
     def board(filename):
         # Fullscreen and the iframe's first layout can complete after AT-SPI exposes the canvas.
         box = canvas.queryComponent().getExtents(at.DESKTOP_COORDS)
@@ -290,10 +290,11 @@ def disconnected_and_play(samples):
         frame = board("game-title")
         if frame:
             image, _ = frame
-            # The white TETRIS logo at the top is visible in both game languages.
-            logo = image.crop((28, 16, 100, 27)).convert("L")
+            # This area contains the taller Chinese title and the earlier bitmap logo.
+            # On the normalized canvas they cover about 19% and 11% respectively.
+            logo = image.crop((18, 15, 110, 35)).convert("L")
             bright = sum(logo.histogram()[220:]) / (logo.width * logo.height)
-            if .15 < bright < .65:
+            if .07 < bright < .38:
                 return frame
 
     def changed_fraction(before, after):

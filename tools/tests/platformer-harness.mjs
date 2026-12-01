@@ -12,6 +12,16 @@ const { chromium } = require('playwright');
 const { transform } = require('esbuild');
 const launchOptions = () => ({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
 
+async function assertInterfaceLanguage(page, kind, hostLocale) {
+  const body = await page.locator('body').innerText();
+  if (kind === 'super-mario' || hostLocale === 'zh-CN') {
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    assert.match(body, /[\u3400-\u9fff]/);
+  } else {
+    assert.doesNotMatch(body, /[\u3400-\u9fff]/);
+  }
+}
+
 export async function runControllerTests({ kind }) {
 const assets = pathToFileURL(gameConfig(kind).assets + '/');
 const server = http.createServer(async (request, response) => {
@@ -290,16 +300,15 @@ try {
     assert.equal(await page.evaluate(() => window.__sockets.length), 2);
     await context.close();
   });
-  await test('Own stage label/lives/score, correct A/B actions, English and safe text', async () => {
+  await test('Own stage label/lives/score, correct A/B actions, locale and safe text', async () => {
     const { context, page } = await fixture({ locale: 'en-US' }, 'en');
     await page.evaluate(() => window.__sockets.at(-1).receive({ type:'state',phase:'playing',activePlayer:1,stageLabel:'9-9',players:[{id:1,active:true,stageLabel:'1-2',lives:3,score:840},{id:2,stageLabel:'4-4',lives:9,score:9999}] }));
     assert.equal(await page.locator('#stage').textContent(), '1-2');
     assert.equal(Number(await page.locator('#score').textContent()),840);
     assert.equal(Number(await page.locator('#lives').textContent()),3);
-    assert.match(await page.locator('#a-caption').textContent(),/JUMP/);
-    assert.equal(await page.locator('#b-caption').textContent(),{'bomb-jack':'POWER','adventure-island':'THROW','super-mario':'RUN/FIRE'}[kind]);
-    assert.equal(await page.locator('html').getAttribute('lang'),'en');
-    assert.doesNotMatch(await page.locator('body').innerText(),/[\u3400-\u9fff]/);
+    assert.match(await page.locator('#a-caption').textContent(),kind === 'super-mario' ? /跳跃/ : /JUMP/);
+    assert.equal(await page.locator('#b-caption').textContent(),{'bomb-jack':'POWER','adventure-island':'THROW','super-mario':'跑/火球'}[kind]);
+    await assertInterfaceLanguage(page, kind, 'en-US');
     await page.evaluate(() => window.__sockets.at(-1).receive({type:'state',phase:'unknown',players:[{id:1,stageLabel:'<img src=x>',lives:'<svg>',score:'<svg onload=alert(1)>'}]}));
     assert.equal(Number(await page.locator('#score').textContent()),840);
     assert.equal(Number(await page.locator('#lives').textContent()),3);
@@ -307,8 +316,8 @@ try {
     assert.equal(await page.locator('#stage img').count(),0,'Untrusted stage strings are text, not HTML');
     await page.evaluate(()=>window.__sockets.at(-1).receive({type:'state',phase:'ending',activePlayer:1,players:[{id:1,active:true,lives:3,score:840,stageLabel:'8-4'}]}));
     assert.equal(await page.locator('#controller').getAttribute('data-turn'),'finished');
-    assert.match(await page.locator('#turn-status').innerText(),/GAME CLEARED/);
-    assert.match(await page.locator('#message').innerText(),/START.*title/i);
+    assert.match(await page.locator('#turn-status').innerText(),kind === 'super-mario' ? /通关完成/ : /GAME CLEARED/);
+    assert.match(await page.locator('#message').innerText(),kind === 'super-mario' ? /START.*标题/ : /START.*title/i);
     assert.equal(await page.locator('#button-a').isDisabled(),true);assert.equal(await page.locator('#button-b').isDisabled(),true);
     assert.equal(await page.locator('#button-start').isEnabled(),true);assert.equal(await page.locator('#joystick-zone').getAttribute('aria-disabled'),'true');
     await press(page,'button-start',208);await expectInput(page,{start:true,a:false,b:false});await release(page,'button-start',208);
@@ -317,11 +326,11 @@ try {
   await test('Turn handoff releases held inputs, waiting disables actions, and new turn starts neutral', async () => {
     const {context,page}=await fixture({locale:'en-US'}, 'en');
     const state=async activePlayer=>page.evaluate(activePlayer=>window.__sockets.at(-1).receive({type:'state',phase:'playing',activePlayer,players:[{id:1,active:activePlayer===1,lives:3,score:0,stageLabel:'1-1'},{id:2,active:activePlayer===2,lives:3,score:0,stageLabel:'1-1'}]}),activePlayer);
-    await state(1);assert.match(await page.locator('#turn-status').innerText(),/YOUR TURN/);
+    await state(1);assert.match(await page.locator('#turn-status').innerText(),kind === 'super-mario' ? /轮到你了/ : /YOUR TURN/);
     await dragStick(page,201,150,0);await press(page,'button-a',202);await press(page,'button-b',203);
     await expectInput(page,{x:1,a:true,b:true});
     await state(2);await expectInput(page,{x:0,y:0,a:false,b:false});await stickHidden(page);
-    assert.match(await page.locator('#turn-status').innerText(),/WAITING/);
+    assert.match(await page.locator('#turn-status').innerText(),kind === 'super-mario' ? /等待另一位玩家/ : /WAITING/);
     assert.equal(await page.locator('#button-a').isDisabled(),true);assert.equal(await page.locator('#button-b').isDisabled(),true);
     await dragStick(page,204,150,0);await page.keyboard.down('z');await page.keyboard.down('ArrowRight');
     await expectInput(page,{x:0,y:0,a:false,b:false});await stickHidden(page);
@@ -656,14 +665,14 @@ export async function runCaptureTests({kind}) {
       const suspended=(await gameState(tv,config)).players;await tv.waitForTimeout(150);
       assert.deepEqual((await gameState(tv,config)).players,suspended,'Native exit confirmation freezes gameplay');
       // The normal scene remains frozen for deterministic size checks/captures.
-      if(language==='en-US')assert.doesNotMatch(await tv.locator('body').innerText(),/[\u3400-\u9fff]/,'English TV UI is translated');
+      await assertInterfaceLanguage(tv, kind, language);
       for(const [width,height]of [[720,480],[960,540],[1280,720],[1920,1080]]){await resizeGame(tv,width,height);await visiblePixels(tv);}
       await resizeGame(tv,1280,720);
       await tv.screenshot({path:resolve(config.output,kind+'-tv'+suffix+'.png'),animations:'disabled'});
       // A natural enemy collision may have handed the turn over while testing
       // reconnects. Capture the actual active phone, not an assumed P1.
       const activePhone=phones[(await gameState(tv,config)).activePlayer-1];
-      if(language==='en-US')assert.doesNotMatch(await activePhone.page.locator('body').innerText(),/[\u3400-\u9fff]/,'English controller is translated');
+      await assertInterfaceLanguage(activePhone.page, kind, language);
       await activePhone.page.waitForFunction(()=>document.querySelector('#controller').dataset.turn==='active');
       assert.equal(await activePhone.page.locator('#joystick').isHidden(),true);
       await activePhone.page.screenshot({path:resolve(config.output,kind+'-controller'+suffix+'.png')});
@@ -697,7 +706,7 @@ export async function runCaptureTests({kind}) {
       scenarios++;console.log(`PASS ${kind} ${language}: real phones, alternating turns, movement/jump/B, pause/reconnect/exit, four TV sizes`);
     }
   } finally {await browser.close();await new Promise(done=>server.close(done));}
-  console.log(`${scenarios} bilingual platformer capture scenarios passed. Screenshots: ${config.output}`);
+  console.log(`${scenarios} platformer capture scenarios passed across zh-CN and en-US hosts. Screenshots: ${config.output}`);
 }
 
 export async function runCompatibilityTests({kind}) {
