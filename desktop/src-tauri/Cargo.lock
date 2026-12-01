@@ -2908,6 +2908,7 @@ name = "puretv-desktop"
 version = "0.10.7"
 dependencies = [
  "base64 0.22.1",
+ "brotli-decompressor",
  "getrandom 0.3.4",
  "image",
  "mdns-sd",

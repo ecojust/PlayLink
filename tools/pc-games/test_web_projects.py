@@ -65,6 +65,19 @@ class WebProjectTests(unittest.TestCase):
         for source in self.manifest.parent.iterdir():
             self.assertEqual((output / 'alpine' / source.name).read_bytes(), source.read_bytes())
 
+    def test_external_game_links_to_the_publisher_without_an_android_project(self):
+        url = 'https://publisher.example/play'
+        self.write_json(self.manifest, {**self.config, 'externalPlayUrl': url})
+        (self.manifest.parent / 'android-entry.html').unlink()
+        _, external = catalog.build(self.library)['games']
+        self.assertEqual(external['kind'], 'hosted')
+        self.assertEqual(external['externalPlayUrl'], url)
+        self.assertTrue(external['playUrl'].endswith('/alpine/tv.html'))
+        self.assertNotIn('apk', external)
+        files = {asset['path'] for asset in external['files']}
+        self.assertIn('web/alpine/thumb.png', files)
+        self.assertNotIn('web/alpine/tv.html', files)
+
     def test_every_card_requires_an_original_credit(self):
         self.write_json(catalog.TOOLS / 'game-credits.json', {'legacy': self.credits['legacy']})
         with self.assertRaisesRegex(ValueError, 'author or source: alpine'):
@@ -89,6 +102,23 @@ class WebProjectTests(unittest.TestCase):
         self.assertEqual(originals, [{**script, 'path': 'web/emberwake/original/' + script['path']}])
         self.assertFalse((folder / 'original').exists())
 
+    def test_public_race_streams_from_publisher_while_local_entry_uses_offline_assets(self):
+        folder = self.web / 'tachyon-sprint'
+        folder.mkdir()
+        html = '<html data-release="local"><script src="./load.js"></script></html>'
+        (folder / 'tv.html').write_text(html)
+        (folder / 'android-entry.html').write_text(html)
+        (folder / 'load.js').write_text('/* adapter */')
+        (folder / 'original').mkdir()
+        (folder / 'original/index.html').write_text('publisher entry')
+        output = self.root / 'pages'
+        web_projects.stage_web_projects(output, [{'id': folder.name}], public_pages=True)
+        staged = output / folder.name
+        self.assertEqual((staged / 'tv.html').read_text(), html.replace('"local"', '"upstream"'))
+        self.assertEqual((staged / 'index.html').read_bytes(), (staged / 'tv.html').read_bytes())
+        self.assertFalse((staged / 'original').exists())
+        self.assertEqual((folder / 'tv.html').read_text(), html)
+
     def test_public_emberwake_staging_verifies_files_before_publishing_both_entries(self):
         folder = self.web / 'emberwake'
         self.manifest.parent.rename(folder)
@@ -101,7 +131,7 @@ class WebProjectTests(unittest.TestCase):
                   'sha256': hashlib.sha256(body).hexdigest()}
         output = self.root / 'public'
         projects = [{'id': 'emberwake'}]
-        with patch.object(web_projects, 'emberwake_originals', return_value=[script]), \
+        with patch.object(web_projects, 'original_assets', return_value=[script]), \
                 patch.object(web_projects, 'urlopen') as fetch:
             fetch.return_value = io.BytesIO(b'x' * len(body))
             with self.assertRaisesRegex(ValueError, 'SHA-256'):

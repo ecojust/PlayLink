@@ -111,7 +111,17 @@ export async function installPlatformTools(onProgress: (progress: DownloadProgre
   const progress = new Channel<DownloadProgress>(onProgress);
   return invoke<Snapshot>('install_platform_tools', { acceptedLicense: true, onProgress: progress, ...(forceDownload?{forceDownload:true}:{}) });
 }
+const externalGameUrls = {
+  'frontline-warfare-deathmatch': 'https://www.spawn.co/@robot/frontline-warfare-deathmatch',
+} as const;
+
+export function externalGameResource(id:string, url:string):keyof typeof externalGameUrls | undefined {
+  const key = id as keyof typeof externalGameUrls;
+  return Object.hasOwn(externalGameUrls, key) && externalGameUrls[key] === url ? key : undefined;
+}
+
 const resourceUrls = {
+  ...externalGameUrls,
   catalog: 'https://github.com/ecojust/pureTV/tree/master/tv-apps',
   market: 'https://apps.b14f.com/launcher/',
   client: 'https://apps.b14f.com/client/',
