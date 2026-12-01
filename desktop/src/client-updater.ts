@@ -6,7 +6,6 @@ import type { ClientUpdateInfo, ClientUpdateProgress, ClientUpdateResult } from 
 const esc = (value: unknown): string => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const closeIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>';
 const updateIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7a9 9 0 0 0-15-2L2 8m0-6v6h6M4 17a9 9 0 0 0 15 2l3-3m0 6v-6h-6"/></svg>';
-const source = 'https://apps.b14f.com/client/';
 const platforms: Record<string, string> = { 'windows-x64': 'Windows x64', 'macos-arm64': 'macOS · Apple Silicon', 'macos-x64': 'macOS · Intel', 'linux-x64': 'Linux x64' };
 const formatBytes = (value: number): string => value >= 1048576 ? `${(value / 1048576).toFixed(1)} MiB` : `${Math.ceil(value / 1024)} KiB`;
 function diagnostic(value: string): string {
@@ -177,7 +176,7 @@ export class ClientUpdater {
       <div class="client-update-content" data-client-update-content>
         <p class="client-update-status" data-client-update-state="${state}" role="status">${this.checking || this.working ? '<span class="spinner" aria-hidden="true"></span>' : ''}${esc(status)}</p>
         ${this.error ? `<p class="client-update-error" role="alert">${esc(diagnostic(this.error))}</p>` : ''}
-        <dl class="client-update-details"><dt>当前版本</dt><dd>${esc(info?.currentVersion || appVersion)}</dd>${info?.latestVersion ? `<dt>${t('服务器版本')}</dt><dd>${esc(info.latestVersion)}</dd>` : ''}${platform ? `<dt>${t('适用系统')}</dt><dd>${esc(platforms[platform] || platform)}</dd>` : ''}${info?.bytes != null ? `<dt>${t('下载大小')}</dt><dd>${esc(formatBytes(info.bytes))}</dd>` : ''}${info?.fileName ? `<dt>${t('安装包')}</dt><dd>${esc(info.fileName)}</dd>` : ''}<dt>更新来源</dt><dd>${esc(info?.sourceUrl || source)}</dd>${info?.checkedAt ? `<dt>${t('检查时间')}</dt><dd>${esc(new Date(info.checkedAt).toLocaleString(locale()))}</dd>` : ''}</dl>
+        <dl class="client-update-details"><dt>当前版本</dt><dd>${esc(info?.currentVersion || appVersion)}</dd>${info?.latestVersion ? `<dt>${t('服务器版本')}</dt><dd>${esc(info.latestVersion)}</dd>` : ''}${platform ? `<dt>${t('适用系统')}</dt><dd>${esc(platforms[platform] || platform)}</dd>` : ''}${info?.bytes != null ? `<dt>${t('下载大小')}</dt><dd>${esc(formatBytes(info.bytes))}</dd>` : ''}${info?.fileName ? `<dt>${t('安装包')}</dt><dd>${esc(info.fileName)}</dd>` : ''}${info?.checkedAt ? `<dt>${t('检查时间')}</dt><dd>${esc(new Date(info.checkedAt).toLocaleString(locale()))}</dd>` : ''}</dl>
         ${this.working && progress ? `<div class="client-update-progress" data-client-update-stage="${progress.stage}">${progress.stage === 'downloading' && total > 0 ? `<progress data-client-update-meter aria-label="${t('客户端更新下载进度')}" max="${total}" value="${downloaded}"></progress><span>${esc(formatBytes(downloaded))} / ${esc(formatBytes(total))}</span>` : ''}</div>` : ''}
         ${installable ? `<p class="client-update-method">${esc(method)}</p><p class="hint">${esc(t('点击“下载并安装”后，校验通过会关闭 Manager、安装新版本并重新打开。系统可能要求确认授权。'))}</p>` : ''}
         ${locked && installable ? t('<p class="client-update-warning">请等待当前操作完成，再安装客户端更新。</p>') : ''}

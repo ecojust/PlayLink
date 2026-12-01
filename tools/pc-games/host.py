@@ -32,6 +32,18 @@ ALIASES = {
 }
 
 
+def controller_scripts():
+    directory = Path(__file__).resolve().parent
+    sdk = directory / "puretv-gamepad.js"
+    if not sdk.is_file():
+        # Source checkouts keep the SDK in its own project. Bundles place it next to host.py.
+        sdk = directory / "../../puretv-joystick/puretv-gamepad.js"
+    scripts = [sdk.read_bytes(), (directory / "pc-bridge.js").read_bytes()]
+    if not all(script.strip() for script in scripts):
+        raise ValueError("Empty controller script")
+    return b"\n".join(scripts)
+
+
 class Seat:
     """State for one physical controller and its independently cancellable session."""
 
@@ -468,13 +480,14 @@ def main(argv=None):
             if web.game_icon:
                 info['gameIcon'] = '/__puretv/game.ico'
             config = dict(
+                gameId=args.game,
                 info=info,
                 alias=ALIASES.get(args.game),
                 gameKit=args.game == "neon-rush",
             )
             web.bridge = (
                 "const pureTVPCConfig=" + json.dumps(config, ensure_ascii=True) + ";\n"
-            ).encode() + Path(__file__).with_name("pc-bridge.js").read_bytes()
+            ).encode() + controller_scripts()
             web.archive, web.html, web.room, web.stopped = (
                 archive,
                 entry.encode(),

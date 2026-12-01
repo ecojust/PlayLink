@@ -43,11 +43,11 @@ def build(output, root=Path(__file__).resolve().parents[2], revision=None):
     catalog.write_bytes((json.dumps(games, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     archive = output / 'pureTV-Games-portable.zip'
     files = [catalog, *(src / name for name in ('launcher.py', 'host.py', 'pc-bridge.js', 'requirements.txt'))]
-    files.append(root / 'LICENSE')
+    files.extend([root / 'puretv-joystick/puretv-gamepad.js', root / 'LICENSE'])
     with zipfile.ZipFile(archive, 'w') as package:
         for path in files:
             entry = zipfile.ZipInfo(path.name)
-            # These six small UTF-8 files produce the same ZIP on Windows, Mac and Linux.
+            # These small UTF-8 files produce the same ZIP on Windows, Mac and Linux.
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             package.writestr(entry, path.read_text(encoding='utf-8').encode('utf-8'))

@@ -46,7 +46,7 @@ class PortablePackageTests(unittest.TestCase):
         source = Path(__file__).resolve().parents[2]
         names = ('launcher.py', 'host.py', 'pc-bridge.js', 'requirements.txt', 'catalog.json')
         paths = [Path('tools/pc-games') / name for name in names]
-        paths.extend((Path('tools/readme-app-games.json'), Path('LICENSE')))
+        paths.extend((Path('tools/readme-app-games.json'), Path('LICENSE'), Path('puretv-joystick/puretv-gamepad.js')))
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             for path in paths:
@@ -61,7 +61,7 @@ class PortablePackageTests(unittest.TestCase):
             windows = package.build(root / 'windows', root, revision)
             self.assertEqual(unix, windows.read_bytes())
             with zipfile.ZipFile(windows) as bundle:
-                self.assertEqual(set(bundle.namelist()), {*names, 'LICENSE'})
+                self.assertEqual(set(bundle.namelist()), {*names, 'LICENSE', 'puretv-gamepad.js'})
                 self.assertTrue(all(entry.create_system == 3 for entry in bundle.infolist()))
                 catalog = windows.parent / 'portable-inputs' / 'catalog.json'
                 self.assertEqual(bundle.read('catalog.json'), catalog.read_bytes())

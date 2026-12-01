@@ -92,15 +92,15 @@ fn prepare_project(
     })?;
     let mut output = NamedTempFile::new_in(directory).map_err(|e| e.to_string())?;
     let files = game
-        .files
+        .shared_assets(&catalog.shared)
         .iter()
-        .map(|asset| asset.path.clone())
-        .collect::<Vec<_>>();
+        .chain(&game.files)
+        .map(|asset| asset.path.as_str());
     crate::android_game_host::build(
         directory,
         &root,
         id,
-        &files,
+        files,
         (&game.zh, &game.en),
         &mut output,
         cancel,

@@ -60,7 +60,7 @@ function menu() {
 function ridingPad(frame) {
   let physical;
   if (frame.transport === 'gamepad') {
-    physical = Array.from(navigator.getGamepads()).find(pad => pad?.connected && pad.mapping === 'standard');
+    physical = PureTVGamepad.getGamepads().find(pad => pad?.connected && pad.mapping === 'standard');
   }
   const b = frame.buttons;
   const values = physical ? Array.from(physical.buttons, button => button.value) : Array(16).fill(0);

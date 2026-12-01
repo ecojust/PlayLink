@@ -120,3 +120,102 @@ test('both importable example directories bundle the canonical SDK', () => {
     assert.equal(fs.readFileSync(copy, 'utf8'), code);
   }
 });
+
+function loadSaveApi(localStorage) {
+  const window = {localStorage};
+  vm.runInNewContext(code, {window});
+  return window.PureTVGamepad;
+}
+
+test('saves survive reopening independently of controller setup, game ID and slot', () => {
+  const data = new Map();
+  const storage = {
+    getItem: key => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+  };
+  const game = loadSaveApi(storage);
+  assert.equal(game.readSave('snake', 'slot:1'), null);
+  assert.equal(game.writeSave('snake', 'slot:1', {score: 20}), true);
+  assert.equal(game.writeSave('snake:slot', '1', 0), true);
+  assert.equal(game.writeSave('snake', 'slot:2', false), true);
+  const reopened = loadSaveApi(storage);
+  assert.equal(reopened.readSave('snake', 'slot:1').score, 20);
+  assert.equal(reopened.readSave('snake:slot', '1'), 0);
+  assert.equal(reopened.readSave('snake', 'slot:2'), false);
+  assert.equal(reopened.writeSave('snake', 'slot:1', {score: 50}), true);
+  assert.equal(game.readSave('snake', 'slot:1').score, 50);
+});
+
+test('failed saves preserve the previous value, and unavailable or corrupt saves can be handled', () => {
+  let stored = '1';
+  const game = loadSaveApi({
+    getItem: () => stored,
+    setItem() { throw Error('Quota exceeded'); },
+  });
+  const circular = {};
+  circular.self = circular;
+  assert.equal(game.writeSave('snake', 'auto', circular), false);
+  assert.equal(game.writeSave('snake', 'auto', undefined), false);
+  assert.equal(game.writeSave('snake', 'auto', 2), false);
+  assert.equal(game.readSave('snake', 'auto'), 1);
+  assert.equal(game.readSave('', 'auto'), null);
+  assert.equal(game.readSave('snake', undefined), null);
+  stored = '{';
+  assert.equal(game.readSave('snake', 'auto'), null);
+  const disabled = loadSaveApi(undefined);
+  assert.equal(disabled.writeSave('snake', 'auto', 2), false);
+  assert.equal(disabled.readSave('snake', 'auto'), null);
+});
+
+test('Android Game Kit shares consuming snapshots with legacy games and SDK subscribers', () => {
+  let players = [], frame, reads = 0;
+  const published = [], events = [], rosters = [];
+  const window = new EventTarget();
+  window.parent = window;
+  const document = Object.assign(new EventTarget(), {hidden: false});
+  const neutral = {id: 1, connected: true, cancelSeq: 0, x: .31, y: -.15, aimX: -.29, aimY: .9};
+  window.PureGameHost = {
+    getInfo: () => 'room', publish: text => published.push(text), exit: () => published.push('exit'),
+    snapshot() { reads++; return JSON.stringify({connections: players.filter(p => p.connected).length, players}); },
+  };
+  vm.runInNewContext(code, {window, document, location: {search: ''}, URLSearchParams, navigator: {},
+    requestAnimationFrame: callback => { frame = callback; return 1; }, cancelAnimationFrame: () => { frame = null; }});
+  const legacy = window.PureGameHost, read = () => JSON.parse(legacy.snapshot()).players[0];
+  assert.equal(reads, 0);
+  players = [{...neutral, a: true}];
+  const subscription = window.PureTVGamepad.connect({
+    onPlayers: rows => rosters.push(Array.from(rows, p => [p.id, p.transport])),
+    onInput: event => events.push([event.key, event.pressed]),
+  });
+  assert.deepEqual(events, []); // Already held when the SDK attached.
+  assert.deepEqual(rosters.at(-1), [[1, 'phone']]);
+  assert.equal(read().a, true);
+  players = [neutral]; frame();
+  players = [{...neutral, x: -.84, buttonX: true}];
+  const active = read(); // Original game samples before the SDK poll.
+  assert.deepEqual([active.x, active.y, active.aimX, active.aimY], [-.84, -.15, -.29, .9]);
+  assert.deepEqual(events, [['LEFT', true], ['X', true]]);
+  players = [neutral]; frame();
+  players = [{...neutral, start: true, select: true}]; frame();
+  players = [neutral]; frame();
+  const pulse = read(); // Subscriber sampled the whole tap between two game frames.
+  assert.equal(pulse.start, true); assert.equal(pulse.select, true);
+  assert.equal(pulse.buttons.START, true); assert.equal(read().buttons.START, false);
+  assert.deepEqual(events.slice(-4), [['LEFT', false], ['X', false], ['START', true], ['START', false]]);
+
+  const wifi = {...seat(1), x: 0, y: 0};
+  players = [wifi]; frame();
+  players = [{...wifi, x: 1, a: true, buttons: {RIGHT: true, X: true}}]; frame();
+  players = [wifi]; frame();
+  const moved = read();
+  assert.equal(moved.x, 1); assert.equal(moved.a, true); assert.equal(moved.buttons.X, true);
+  assert.equal(read().x, 0);
+  players = [{...wifi, b: true, buttons: {B: true}}]; frame();
+  players = [{...wifi, cancelSeq: 2}]; frame();
+  assert.equal(read().buttons.B, undefined);
+  players = []; frame();
+  assert.deepEqual(rosters.at(-1), []);
+  assert.equal(legacy.getInfo(), 'room'); legacy.publish('hi'); legacy.exit();
+  assert.deepEqual(published, ['hi', 'exit']);
+  subscription.close(); assert.equal(frame, null);
+});

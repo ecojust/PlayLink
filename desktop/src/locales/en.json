@@ -1017,7 +1017,6 @@
   "当前版本": "Current version",
   "仓库版本": "Repository version",
   "安装包": "Package",
-  "更新来源": "Update source",
   "检查时间": "Checked at",
   "客户端更新下载进度": "Client update download progress",
   "点击“下载并安装”后，校验通过会关闭 Manager、安装新版本并重新打开。系统可能要求确认授权。": "After you select Download and install, the verified package will close Manager, install the new version and reopen it. Your system may ask you to authorize the installation.",

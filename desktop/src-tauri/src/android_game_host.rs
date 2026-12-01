@@ -252,11 +252,11 @@ pub(crate) fn finish(
     sign(archive.finish()?, &key, &cert, output, cancel)
 }
 
-pub(crate) fn build(
+pub(crate) fn build<'a>(
     directory: &Path,
     root: &Path,
     id: &str,
-    files: &[String],
+    files: impl Iterator<Item = &'a str>,
     labels: (&str, &str),
     output: impl Write,
     cancel: &AtomicBool,
@@ -270,7 +270,13 @@ pub(crate) fn build(
         if cancel.load(Ordering::Acquire) {
             return Err("游戏 APK 操作已取消".into());
         }
-        let Some(name) = path.strip_prefix(&prefix) else {
+        // At the root of the Android WebView, ../puretv-gamepad.js resolves
+        // to /puretv-gamepad.js. Use the same verified bytes as the web entry.
+        let name = if path == "web/puretv-gamepad.js" {
+            "puretv-gamepad.js"
+        } else if let Some(name) = path.strip_prefix(&prefix) {
+            name
+        } else {
             continue;
         };
         if matches!(name, "tv.html" | "assets-index.json") {

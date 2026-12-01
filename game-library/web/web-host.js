@@ -28,6 +28,7 @@
 
   // These games reuse the pairing cards for the score and lives once a player joins.
   const game = document.documentElement.dataset.puretvGame;
+  pureTVPCConfig.gameId = game;
   if (['tank', 'super-mario', 'jackal', 'tetris', 'jewel'].includes(game)) {
     document.documentElement.setAttribute('data-player-scorecards', '');
     pureTVPCConfig.onPublish = state => {
@@ -54,30 +55,15 @@
     }, {once: true});
   }
 
-  function managerOrigin(origin) {
-    return ['tauri://localhost', 'http://tauri.localhost', 'https://tauri.localhost'].includes(origin) ||
-      /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/.test(origin);
-  }
-
   let parentOrigin;
-  pureTVPCConfig.subscribe = receive => {
-    if (!embedded) return () => {};
-    function onMessage(event) {
-      if (event.source !== parent || !managerOrigin(event.origin)) return;
-      const message = event.data;
-      if (message?.type !== 'puretv:controller-state' || !Array.isArray(message.state?.players)) return;
-      const { players, revision } = message.state;
-      if (!Number.isSafeInteger(revision) || players.length > 2 ||
-          players.some(player => ![1, 2].includes(player?.id) || !player.buttons)) return;
-      parentOrigin = event.origin;
+  pureTVPCConfig.subscribe = (receive, onActivity, onDisconnect) => PureTVGamepad.subscribeHost({
+    onState(state, origin) {
+      parentOrigin = origin;
       pureTVPCConfig.info.wifiController.state = 'available';
-      receive(message.state);
-    }
-    addEventListener('message', onMessage);
-    // Only a readiness signal is sent before the Manager's origin is known.
-    parent.postMessage({ type: 'puretv:game-ready' }, '*');
-    return () => removeEventListener('message', onMessage);
-  };
+      receive(state);
+    },
+    onActivity, onDisconnect,
+  });
   pureTVPCConfig.exit = () => {
     if (embedded) parent.postMessage({ type: 'puretv:game-exit' }, parentOrigin || '*');
     else location.assign(new URL('../../', location.href).href);

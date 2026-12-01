@@ -18,7 +18,7 @@ const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; releaseBase?:string; controls?:{zh:string; en:string}};
+type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; releaseBase?:string; releaseShared?:Asset[]; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
 function hasWebPackage(game:Game):boolean {
@@ -26,7 +26,7 @@ function hasWebPackage(game:Game):boolean {
 }
 
 function packageRevision(catalog:Catalog, game:Game):string {
-  return JSON.stringify([catalog.shared, game.files]);
+  return JSON.stringify([game.releaseShared ?? catalog.shared, game.files]);
 }
 
 function validCatalog(catalog:Catalog):boolean {

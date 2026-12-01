@@ -11,9 +11,7 @@ async function openTester(page) {
 }
 
 async function expectPressed(dialog, label, pressed) {
-  const tile = dialog.locator(`.gamepad-button[data-pressed="${pressed}"]`);
-  await tile.getByText(label, {exact:true}).waitFor();
-  const model = dialog.locator('section .gamepad-model');
+  const model = dialog.locator('.gamepad-model');
   await model.getByText(label, {exact:true}).and(model.locator(`[data-pressed="${pressed}"]`)).waitFor();
 }
 
@@ -37,7 +35,7 @@ export async function checkGamepadTest(check, withoutAdb) {
         axes:[0, 0, 0, 0],
       };
     });
-    await dialog.getByRole('heading', {name:/USB Dual Stick/}).waitFor();
+    await dialog.getByRole('status').filter({hasText:'已连接 · #2 · USB Dual Stick'}).waitFor();
     await expectPressed(dialog, 'A', false);
     await page.evaluate(() => {
       const pad = window.pads[1];
@@ -49,18 +47,30 @@ export async function checkGamepadTest(check, withoutAdb) {
     await expectPressed(dialog, 'A', true);
     await expectPressed(dialog, 'B', true);
     await expectPressed(dialog, 'LT', true);
-    assert.equal(await dialog.locator('section [data-control="L3"]').evaluate(el => el.style.getPropertyValue('--stick-x')), '-10%');
+    assert.equal(await dialog.locator('[data-control="L3"]').evaluate(el => el.style.getPropertyValue('--stick-x')), '-10%');
     assert.equal(await dialog.locator('.gamepad-scene:visible').count(), 1);
-    await dialog.locator('.gamepad-button dd').filter({hasText:/^75%$/}).waitFor();
-    await dialog.locator('.gamepad-axis dd').filter({hasText:/^-0\.50$/}).waitFor();
+    assert.equal(await dialog.locator('dl, .gamepad-button, .gamepad-axis').count(), 0);
+    assert.equal(await dialog.getByRole('button').count(), 1);
     await page.evaluate(() => { window.pads[1].buttons[0] = {pressed:false, touched:false, value:0}; });
     await expectPressed(dialog, 'A', false);
     await expectPressed(dialog, 'B', true);
-    await page.evaluate(() => { window.pads[1] = null; });
-    await dialog.getByRole('heading', {name:/USB Dual Stick/}).waitFor({state:'detached'});
+    // A second device updates the same model while the first holds B.
+    await page.evaluate(() => {
+      window.pads[0] = {index:0, id:'Bluetooth', connected:true, mapping:'standard',
+        buttons:[{pressed:true, value:1}], axes:[]};
+    });
+    await expectPressed(dialog, 'A', true);
+    await expectPressed(dialog, 'B', true);
+    await dialog.getByRole('status').filter({hasText:/Bluetooth.*USB Dual Stick/}).waitFor();
+    assert.equal(await dialog.locator('.gamepad-scene').count(), 1);
+    await page.evaluate(() => { window.pads = [null, null]; });
+    await dialog.getByRole('status').filter({hasText:'已连接 · #2 · USB Dual Stick'}).waitFor({state:'detached'});
     assert.equal(await dialog.locator('.gamepad-button').count(), 0);
     await hint.waitFor();
-    await dialog.locator('.gamepad-test-body > .gamepad-scene').waitFor();
+    await expectPressed(dialog, 'A', false);
+    await expectPressed(dialog, 'B', false);
+    assert.equal(await dialog.locator('[data-control="L3"]').evaluate(el => el.style.getPropertyValue('--stick-x')), '0%');
+    assert.equal(await dialog.locator('.gamepad-test-body > .gamepad-scene').count(), 1);
 
     await page.keyboard.press('Escape');
     await dialog.waitFor({state:'hidden'});
@@ -76,9 +86,9 @@ export async function checkGamepadTest(check, withoutAdb) {
     await trigger(page).press('Enter');
     await dialog.waitFor();
     await page.waitForFunction(previous => window.polls > previous, stoppedAt);
-    await dialog.getByRole('heading', {name:/Arcade stick/}).waitFor();
+    await dialog.getByRole('status').filter({hasText:'已连接 · #2 · Arcade stick'}).waitFor();
     await expectPressed(dialog, 'B0', true);
-    assert.equal(await dialog.locator('.gamepad-button').count(), 1);
+    assert.equal(await dialog.locator('.gamepad-button').count(), 0);
     await dialog.locator('[data-close-gamepad]').click();
     await dialog.waitFor({state:'hidden'});
     assert.ok(await trigger(page).evaluate(element => element === document.activeElement));
@@ -96,10 +106,10 @@ export async function checkGamepadTest(check, withoutAdb) {
       ]});
     }, {session,revision,pressed});
     await emit('1', 1, true);
-    await dialog.getByRole('heading', {name:/living-room/}).waitFor();
+    await dialog.getByRole('status').filter({hasText:'已连接 · Wi-Fi · P1 · living-room'}).waitFor();
     await expectPressed(dialog, 'A', true);
-    await dialog.locator('section [data-control="↑"][data-pressed="true"]').waitFor();
-    await dialog.locator('section [data-control="Start"][data-pressed="true"]').waitFor();
+    await dialog.locator('[data-control="↑"][data-pressed="true"]').waitFor();
+    await dialog.locator('[data-control="Start"][data-pressed="true"]').waitFor();
     await emit('1', 2, false);
     await expectPressed(dialog, 'A', false);
     await dialog.locator('[data-close-gamepad]').click();
@@ -107,7 +117,7 @@ export async function checkGamepadTest(check, withoutAdb) {
     await trigger(page).click();
     await page.waitForFunction(() => window.__gameCommands.some(call => call.command === 'game_controller_state' && call.session === '2'));
     await emit('1', 3, true);
-    assert.equal(await dialog.locator('.gamepad-button').count(), 0);
+    await expectPressed(dialog, 'A', false);
     await emit('2', 1, true);
     await expectPressed(dialog, 'A', true);
     await page.keyboard.press('Escape');

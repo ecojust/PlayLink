@@ -28,6 +28,16 @@ WEB_BUNDLES = {
 }
 
 
+SDK_TAG = '<script src="../puretv-gamepad.js"></script>'
+
+
+def stage_shared_assets(output):
+    source = Path(__file__).resolve().parent
+    shutil.copyfile(ROOT / 'puretv-joystick/puretv-gamepad.js', output / 'puretv-gamepad.js')
+    for name in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
+        shutil.copyfile(source / name, output / name)
+
+
 def write_player_cover(directory, target):
     from game_icons import save_banner
     save_banner(ROOT / directory, target / 'thumb.png', size=(480, 270))
@@ -47,7 +57,7 @@ def write_player_assets(archive, game, directory, target):
         source_file.write_text(json.dumps(source, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     entry = target / 'tv.html'
     config = json.dumps({'alias': ALIASES.get(slug), 'gameKit': slug == 'neon-rush'})
-    scripts = (f'<script>const pureTVPCConfig={config};</script>'
+    scripts = (f'{SDK_TAG}<script>const pureTVPCConfig={config};</script>'
                '<script src="../web-host.js"></script><script src="../pc-bridge.js"></script>')
     layout = Path(__file__).with_name('web-layouts') / f'{slug}.css'
     if layout.is_file():
@@ -111,8 +121,7 @@ def main():
         parser.error('Unknown game ID')
     revision = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
     args.output.mkdir(parents=True, exist_ok=True)
-    for asset in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
-        shutil.copyfile(source / asset, args.output / asset)
+    stage_shared_assets(args.output)
     for game in games:
         if not args.game or args.game == game['id']:
             stage(game, args.output, args.apk_cache, revision)

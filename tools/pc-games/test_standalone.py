@@ -114,6 +114,7 @@ class StandaloneTests(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(standalone.main(['--smoke-test']), 1)
         (self.root / 'pc-bridge.js').write_bytes(b'// controller')
+        (self.root / 'puretv-gamepad.js').write_bytes(b'// SDK')
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             self.assertEqual(standalone.main(['--smoke-test']), 0)

@@ -18,7 +18,7 @@ const controls = PureTVGamepad.connect({
 });
 ```
 
-在管理器或电视 APK 中打开本地游戏时，SDK 从 `puretvSocket` 接收输入。在管理器的游戏卡片内，SDK 也能接收宿主转发的玩家状态。电脑上的标准 USB／蓝牙手柄还可以直接通过浏览器 Gamepad API 使用，十字键和左摇杆都能控制方向。电视 APK 已通过原生宿主转发 USB／蓝牙手柄，SDK 会按一次输入处理。
+管理器的游戏卡片通过父窗口转发输入，导入的本地游戏通过 `puretvSocket` 接收输入。使用 Android Game Kit 宿主的游戏从原生房间接收 Wi-Fi 和扫码手机手柄输入；已有游戏也可以通过 `PureGameHost.snapshot()` 获取 SDK 保留的移动、瞄准双摇杆值和短按。电脑上的标准 USB／蓝牙手柄也由 SDK 读取，十字键和左摇杆都能控制方向。需要双摇杆、模拟扳机或扩展按钮的游戏可在每帧调用 `PureTVGamepad.getGamepads()` 获取原始设备数组，沿用自己的键位映射。使用 `puretvSocket` 的电视 APK 通过原生宿主转发 USB／蓝牙手柄。
 
 示例中的 `setMovingLeft`、`addPoints` 和 `showPlayers` 由游戏实现。仓库附带两个可以从管理器直接打开的游戏示例。[果园贪吃蛇](../desktop/docs/examples/snake/) · [五步冲线](../desktop/docs/examples/button-race/)
 
@@ -29,7 +29,25 @@ const controls = PureTVGamepad.connect({
 | `onStatus(status)` | 接收 `connecting`、`ready`、`error` 和 `closed`，显示输入服务状态。已连接的设备见 `onPlayers`。 |
 | `controls.close()` | 在同一网页切换或退出游戏时调用，会清理本次订阅。 |
 
-在仓库根目录运行 `node --test puretv-joystick/test-gamepad.cjs`，可检查 SDK 输入行为及示例中脚本的一致性。
+### 游戏存档
+
+游戏可以直接调用 SDK 读写本机存档。第一个参数使用游戏清单中的固定 ID，第二个参数是游戏自定的槽位名。两者均为非空字符串。使用相同的 ID 和槽位再次写入，即可更新进度。
+
+```js
+const gameId = "orchard-snake";
+const progress = PureTVGamepad.readSave(gameId, "checkpoint");
+if (progress !== null) resumeGame(progress);
+
+// 在游戏自己的存档点调用
+const saved = PureTVGamepad.writeSave(gameId, "checkpoint", {level: 3, score: 240});
+if (!saved) showSaveError();
+```
+
+`writeSave(gameId, slot, value)` 接受 JSON 数据。写入成功返回 `true`，参数无效、数据无法序列化或本地存储不可写时返回 `false`。`readSave(gameId, slot)` 返回解析后的数据；槽位为空、参数无效、存档损坏或本地存储不可读时返回 `null`。游戏自行选择存档时机，并负责识别和升级自己的数据格式。
+
+存档按游戏 ID 与槽位保存于当前浏览器或 WebView 的 `localStorage`，在同一来源重新打开游戏后可以继续读取。独立桌面播放器默认按游戏 ID 使用固定端口。端口被占用或手动改用其他端口时，浏览器将使用该端口对应的存储。恢复原端口即可继续读取原存档。清理站点或应用数据会删除存档。读写接口在加载 SDK 后即可使用，无需先连接手柄。
+
+在仓库根目录运行 `node --test puretv-joystick/test-gamepad.cjs`，可检查 SDK 输入、存档读写及示例中脚本的一致性。
 
 ## 用虚拟手柄测试游戏
 

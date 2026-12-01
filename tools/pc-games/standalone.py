@@ -46,8 +46,7 @@ def main(argv=None):
                 damaged = archive.testzip()
                 if damaged is not None:
                     raise ValueError(f'Invalid APK checksum for {damaged}')
-            if not Path(host.__file__).with_name('pc-bridge.js').read_bytes().strip():
-                raise ValueError('Empty controller bridge')
+            host.controller_scripts()
             print(json.dumps({'id': game['id'], 'version': game['version']}))
             return 0
 

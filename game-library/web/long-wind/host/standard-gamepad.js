@@ -58,8 +58,7 @@ export function createController(options = {}) {
     poll() {
       let pad = null;
       if (focused && !document.hidden) {
-        try { pad = readStandardPad(navigator.getGamepads?.()); }
-        catch { /* Some WebViews disable the Gamepad API. Native controllers still work. */ }
+        pad = readStandardPad(PureTVGamepad.getGamepads());
       }
       last = merge(host.poll(), pad);
       const active = last.transport === 'gamepad';

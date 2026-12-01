@@ -6,6 +6,7 @@
 // @match        https://dylanslife.com/games/emberwake/*
 // @inject-into  page
 // @sandbox      raw
+// @require      https://raw.githubusercontent.com/ecojust/pureTV/master/puretv-joystick/puretv-gamepad.js
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -423,12 +424,7 @@
     if (room?.connected || room?.cancelled) {
       return { down, source: room.source || (room.connected ? 'room' : ''), cancelled: room.cancelled };
     }
-    let pad;
-    try {
-      pad = Array.from(navigator.getGamepads?.() || []).find(p => p?.connected && p.mapping === 'standard');
-    } catch {
-      // Some embedded browsers only allow controllers through the native room.
-    }
+    const pad = window.PureTVGamepad.getGamepads().find(p => p?.connected && p.mapping === 'standard');
     if (pad) {
       padButtons.forEach((name, i) => { if (pad.buttons[i]?.pressed) down.add(name); });
       if (pad.axes[0] < -0.4) down.add('LEFT');

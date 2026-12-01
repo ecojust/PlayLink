@@ -8,7 +8,12 @@
     link.href = info.gameIcon;
     document.head.appendChild(link);
   }, { once: true });
-  const keys = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'START', 'A', 'B', 'X', 'Y'];
+  // These ports consume only the native snapshot. Other ports map raw sticks and buttons themselves.
+  const snapshotGames = ['neon-rush', 'used-car-racing', 'night-racer', 'kart-rush', 'qq-speed',
+    'alien-shooter', 'cf-transport-ship', 'clawd-pop', 'operation-ironhold', 'kindle', 'super-mario',
+    'jackal', 'tank', 'emberbrood', 'lumenrift', 'tetris', 'jewel', 'bumble-basket'];
+  const readSystem = snapshotGames.includes(pureTVPCConfig.gameId) ? PureTVGamepad.createSystemReader() : null;
+  const keys = PureTVGamepad.keys;
   const neutral = () => Object.fromEntries(keys.map(key => [key, false]));
   const seats = new Map();
   let revision = -1;
@@ -59,6 +64,14 @@
     info.wifiController.connected = state.players.some(player => player.connected);
   }
 
+  function mappedPlayer(player, buttons, cancelSeq) {
+    return {...player, buttons, inputActive: foreground, cancelSeq,
+      x: Number(buttons.RIGHT) - Number(buttons.LEFT),
+      y: Number(buttons.DOWN) - Number(buttons.UP), aimX: 0, aimY: 0,
+      a: buttons.A || ((!!alias || gameKit) && buttons.X),
+      b: buttons.B || (gameKit && buttons.Y), start: buttons.START, select: !gameKit && buttons.Y};
+  }
+
   function snapshot() {
     const players = [];
     for (const seat of seats.values()) {
@@ -68,15 +81,18 @@
           (!!seat.player.buttons[key] || seat.pending[key]);
       }
       seat.pending = neutral();
-      players.push({
-        ...seat.player, buttons, inputActive: foreground, cancelSeq: seat.epoch,
-        x: Number(buttons.RIGHT) - Number(buttons.LEFT),
-        y: Number(buttons.DOWN) - Number(buttons.UP),
-        aimX: 0, aimY: 0,
-        a: buttons.A || ((!!alias || gameKit) && buttons.X),
-        b: buttons.B || (gameKit && buttons.Y),
-        start: buttons.START, select: !gameKit && buttons.Y,
-      });
+      players.push(mappedPlayer(seat.player, buttons, seat.epoch));
+    }
+    if (readSystem) {
+      const taken = new Set(players.filter(p => p.connected).map(p => p.id));
+      for (const p of readSystem(taken, foreground)) {
+        // The legacy input contract recognizes nine-button controllers as the "wifi" family.
+        const local = mappedPlayer({...p, transport: 'wifi'}, p.buttons, 0);
+        const vacant = players.findIndex(player => player.id === p.id);
+        if (vacant < 0) players.push(local);
+        else players[vacant] = local;
+      }
+      players.sort((a, b) => a.id - b.id);
     }
     return JSON.stringify({
       revision, inputEnabled: foreground, connections: players.filter(player => player.connected).length,
@@ -102,23 +118,23 @@
 
   function openStream() {
     if (stream) return;
-    if (pureTVPCConfig.subscribe) {
-      stream = { close: pureTVPCConfig.subscribe(receive) };
-      return;
-    }
-    stream = new EventSource('/__puretv/events');
-    stream.onmessage = event => receive(JSON.parse(event.data));
-    stream.onerror = () => receive({
+    const disconnected = () => receive({
       revision,
       players: [...seats.values()].map(({ player }) => ({ ...player, connected: false, buttons: neutral() })),
     });
+    stream = pureTVPCConfig.subscribe
+      ? pureTVPCConfig.subscribe(receive, undefined, disconnected)
+      : PureTVGamepad.subscribeHost({ onState: receive, onDisconnect: disconnected, localEvents: true });
   }
 
   function focus(active) {
     if (active === foreground) return;
     foreground = active;
     info.wifiController.inputActive = foreground;
-    if (!active) seats.forEach(cancel);
+    if (!active) {
+      seats.forEach(cancel);
+      readSystem?.(new Set([...seats].filter(([, seat]) => seat.player.connected).map(([id]) => id)), false);
+    }
     window.PureGame?.focus?.(active);
   }
 
@@ -126,7 +142,7 @@
   info.wifiController.inputActive = foreground;
   openStream();
   addEventListener('pagehide', () => {
-    stream?.close();
+    stream?.();
     stream = null;
     focus(false);
   });
