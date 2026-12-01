@@ -99,10 +99,13 @@ try {
   await check('browser preview filters withdrawn games from an older mirror', async p => {
     await nav(p, 'games');
     await p.locator('[data-play-game="tetris"]').waitFor();
-    assert.equal(await p.locator('[data-play-game="saber-magic-tower"], [data-deploy-game="saber-magic-tower"]').count(), 0);
+    for (const id of ['saber-magic-tower', 'frontline-warfare-deathmatch']) {
+      assert.equal(await p.locator(`[data-play-game="${id}"], [data-deploy-game="${id}"]`).count(), 0);
+    }
   }, null, {gameCatalog:{...gameLibrary, games:[
     gameLibrary.games.find(game => game.id === 'tetris'),
-    {...gameLibrary.games.find(game => game.id === 'tetris'), id:'saber-magic-tower'}
+    {...gameLibrary.games.find(game => game.id === 'tetris'), id:'saber-magic-tower'},
+    {id:'frontline-warfare-deathmatch', zh:'Withdrawn', en:'Withdrawn', category:'action', kind:'hosted', files:[]}
   ]}});
   await check('browser preview fills missing official releases and prefers the mirror for existing games', async p => {
     const pages = 'https://ecojust.github.io/pureTV/games/';
@@ -111,15 +114,12 @@ try {
     const race = p.locator('[data-play-game="tachyon-sprint"]');
     await race.waitFor();
     assert.equal(await race.locator('img').getAttribute('src'), pages + 'tachyon-sprint/thumb.png');
-    const external = p.locator('[data-play-game="frontline-warfare-deathmatch"]');
-    assert.equal(await external.isEnabled(), true);
-    assert.equal(await external.locator('img').getAttribute('src'), pages + 'frontline-warfare-deathmatch/thumb.png');
     assert.equal(await p.locator('[data-play-game="long-wind"] img').getAttribute('src'), 'https://apps.b14f.com/game-library/web/long-wind/thumb.png');
     await race.click();
     const src = await p.locator('dialog.game-player[open] iframe').getAttribute('src');
     assert.equal(src, pages + 'tachyon-sprint/tv.html?lang=zh');
   }, null, {gameCatalog:{...gameLibrary, games:gameLibrary.games
-    .filter(game => !['tachyon-sprint', 'frontline-warfare-deathmatch'].includes(game.id))
+    .filter(game => game.id !== 'tachyon-sprint')
     .map(game => ({...game, previewPages:true, playUrl:'https://example.org/ignored'}))}});
   const originalRally = gameLibrary.games.find(game => game.id === 'backroad-rally');
   await check('browser restores original game titles and credits from a stale mirror', async p => {
@@ -207,31 +207,6 @@ try {
     await nav(p, 'apps');
     assert.equal(await p.locator('iframe').count(), 0);
   }, withoutAdb());
-  for (const desktopApp of [true, false]) {
-    await check(`Frontline external game opens the official page from ${desktopApp ? 'desktop' : 'browser'}`, async p => {
-      const id = 'frontline-warfare-deathmatch';
-      const url = 'https://www.spawn.co/@robot/frontline-warfare-deathmatch';
-      if (!desktopApp) await p.evaluate(() => {
-        window.open = (...args) => { window.__openedGame = args; return null; };
-      });
-      await nav(p, 'games');
-      const card = p.locator('.web-game-card').filter({has:p.locator(`[data-play-game="${id}"]`)});
-      for (const [locale, label] of [['zh-CN', '在浏览器中游玩'], ['en', 'Play in browser'], ['zh-TW', '在瀏覽器中遊玩']]) {
-        await p.locator('[name="locale"]').selectOption(locale);
-        await card.getByText(label, {exact:true}).waitFor();
-      }
-      assert.equal(await card.locator('[data-deploy-game], [data-downloaded-game]').count(), 0);
-      await card.getByRole('button', {name:'Frontline Warfare: Deathmatch'}).click();
-      assert.equal(await p.locator('.game-player[open]').count(), 0);
-      if (desktopApp) {
-        assert.deepEqual(await p.evaluate(() => window.__resources), [id]);
-        assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests), [{command:'game_library_catalog'}]);
-        assert.deepEqual(await p.evaluate(() => window.__gameCommands), []);
-      } else {
-        assert.deepEqual(await p.evaluate(() => window.__openedGame), [url, '_blank', 'noopener,noreferrer']);
-      }
-    }, desktopApp ? withoutAdb() : null);
-  }
   await check('device and game MCP panels copy their own configurations to the clipboard', async p => {
     await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin:url});
     async function checkCopy(label, key, flag, session) {
@@ -2271,7 +2246,7 @@ try {
       label:card.querySelector('[data-deploy-game]')?.textContent.trim(),
       controls:card.querySelectorAll('a, button, [tabindex="0"]').length
     })));
-    assert.deepEqual(cards, gameLibrary.games.map(({id,author,externalPlayUrl}) => ({play:id, deploy:externalPlayUrl ? undefined : id, author:author ? '原作者 · ' + author : '未知作者', label:externalPlayUrl ? undefined : '部署到电视', controls:externalPlayUrl ? 1 : 2})));
+    assert.deepEqual(cards, gameLibrary.games.map(({id,author}) => ({play:id, deploy:id, author:author ? '原作者 · ' + author : '未知作者', label:'部署到电视', controls:2})));
     const first = p.locator('.web-game-card').first();
     await first.locator('img[hidden]').waitFor({state:'attached'}); // The fixture returns no artwork.
     const artwork = await first.locator('.web-game-image').boundingBox();

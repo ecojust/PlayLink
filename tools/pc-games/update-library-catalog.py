@@ -29,12 +29,11 @@ def build(root):
     credits = read_json(TOOLS / 'game-credits.json')
     # These games use their original signed APK for TV deployment.
     prebuilt_apks = set(read_json(TOOLS / 'online-only.json'))
-    projects = web_projects(root / 'web')
+    projects = web_projects(root / 'web', catalog_ids=catalog)
     shared = [receipt(root, path) for path in sorted((root / 'web').iterdir()) if path.is_file() and path.name != 'catalog.json']
     groups = []
     games = []
     upstream_paths = set()
-    pages_only = set()
     for section in read_json(TOOLS.parent / 'readme-app-games.json'):
         category = section['id']
         groups.append({key: section[key] for key in ('id', 'zh', 'en')})
@@ -53,28 +52,18 @@ def build(root):
                 raise ValueError(f'Missing original game title, author or source: {ident}')
             entry = {'id': ident, 'zh': credit['title'], 'en': credit.get('titleEn', credit['title']),
                      'author': credit['author'], 'category': category}
-            for key in ('upstream', 'playUrl', 'versionCode', 'externalPlayUrl'):
+            for key in ('upstream', 'playUrl', 'versionCode'):
                 if key in game:
                     entry[key] = game[key]
             files = list((root / 'web' / ident).rglob('*'))
             if not (root / 'web' / ident / 'tv.html').is_file():
                 raise ValueError(f'Missing desktop entry: {ident}')
-            if game.get('externalPlayUrl'):
-                entry['kind'] = 'hosted'
-                # The local card needs its cover and metadata. Pages publishes the link and its notices.
-                directory = root / 'web' / ident
-                card_files = [directory / name for name in ('game-config.json', 'thumb.png')]
-                pages_only.update(path.relative_to(root).as_posix()
-                                  for path in files if path.is_file() and path not in card_files)
-                files = card_files
-            elif ident in prebuilt_apks:
-                entry['kind'] = 'online'
+            entry['kind'] = 'online' if ident in prebuilt_apks else 'project'
+            if entry['kind'] == 'online':
                 entry['apk'] = {'fileName': game['url'].rsplit('/', 1)[1],
                                 'bytes': game['bytes'], 'sha256': game['sha256']}
-            else:
-                entry['kind'] = 'project'
-                if not (root / 'web' / ident / 'android-entry.html').is_file():
-                    raise ValueError(f'Missing Android entry: {ident}')
+            elif not (root / 'web' / ident / 'android-entry.html').is_file():
+                raise ValueError(f'Missing Android entry: {ident}')
             if not (root / 'web' / ident / 'thumb.png').is_file():
                 raise ValueError(f'Missing cover: {ident}')
             entry['files'] = [receipt(root, path) for path in sorted(files) if path.is_file()]
@@ -93,7 +82,6 @@ def build(root):
                 if path.is_file() and path != root / 'web' / 'catalog.json'}
     if upstream_paths & expected:
         raise ValueError('Original files must be downloaded from the upstream site')
-    expected.difference_update(pages_only)
     expected.update(upstream_paths)
     indexed = {item['path'] for item in shared}
     indexed.update(item['path'] for game in games for item in game['files'])

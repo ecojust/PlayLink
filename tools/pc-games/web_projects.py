@@ -6,16 +6,22 @@ from pathlib import Path
 import re
 import shutil
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
 WEB = Path(__file__).resolve().parents[2] / 'game-library' / 'web'
 
 
-def web_projects(web=WEB):
+def web_projects(web=WEB, *, catalog_ids=()):
+    manifests = sorted(web.glob('*/game-config.json'))
+    retired_file = Path(__file__).resolve().parents[2] / 'desktop/src/retired-web-games.json'
+    retired = set(json.loads(retired_file.read_text(encoding='utf-8')))
+    blocked = retired.intersection(set(catalog_ids).union(p.parent.name for p in manifests))
+    if blocked:
+        raise ValueError(f'Remove retired games from the publication sources: {", ".join(sorted(blocked))}')
+
     projects = []
-    for manifest in sorted(web.glob('*/game-config.json')):
+    for manifest in manifests:
         config = json.loads(manifest.read_text(encoding='utf-8-sig'))
         if 'category' not in config:
             continue
@@ -28,11 +34,6 @@ def web_projects(web=WEB):
             project['versionCode'] = config['versionCode']
         if config.get('upstream'):
             project['upstream'] = config['upstream']
-        if 'externalPlayUrl' in config:
-            link = urlsplit(config['externalPlayUrl'])
-            if link.scheme != 'https' or not link.hostname or link.username or link.password:
-                raise ValueError(f'Invalid external game URL: {manifest}')
-            project['externalPlayUrl'] = config['externalPlayUrl']
         projects.append(project)
     return projects
 

@@ -90,9 +90,9 @@
 
 <!-- game-index:start -->
 
-**58 款游戏**
+**57 款游戏**
 
-[竞速与体育（19）](#controller-racing) · [动作、角色扮演与探索（13）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
+[竞速与体育（19）](#controller-racing) · [动作、角色扮演与探索（12）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -133,7 +133,7 @@
 
 <a id="controller-action"></a>
 
-### 动作、角色扮演与探索（13）
+### 动作、角色扮演与探索（12）
 
 <table>
   <tr>
@@ -149,16 +149,10 @@
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/frontline-warfare-deathmatch/tv.html"><img src="game-library/web/frontline-warfare-deathmatch/thumb.png" width="180" alt=""><br>Frontline Warfare: Deathmatch</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -270,6 +264,7 @@ KINDLE 需要 WebGL 2。macOS 0.1.0 在 Apple Silicon 原生和 Rosetta 模式�
 | 陆家嘴驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [陆家嘴地图与场景](game-library/web/lujiazui-drive/) | vuyp（引擎）、pureTV（场景）、OpenStreetMap 贡献者（地图） | [地图数据 ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [原游戏未声明](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [原作发布页](https://maad-maxxing.vercel.app/) | Andrew Blumson | [未声明](game-library/web/maad-maxxing/NOTICE.md) |
 | Starry Nightrider | [原作发布页](https://starrynightrider.com/) | @ebbyamir | [未声明](game-library/web/starry-nightrider/NOTICE.txt) |
+| Tachyon Sprint | [satyam-fp/race](https://github.com/satyam-fp/race) | satyam-fp | [未查到覆盖完整游戏的公开再分发许可证](game-library/web/tachyon-sprint/NOTICE.md) |
 | 孤胆枪手 TV | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | 运输船 · 穿越火线 3D | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [未声明](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
 | Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder / Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |

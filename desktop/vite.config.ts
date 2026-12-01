@@ -5,12 +5,11 @@ import catalog from '../game-library/web/catalog.json';
 // Include only the card and entry receipt needed when the preview mirror lags Pages.
 const pagesGames = catalog.games.filter(game =>
   game.playUrl === `https://ecojust.github.io/pureTV/games/${game.id}/tv.html` &&
-  (game.kind === 'project' || (game.kind === 'hosted' && 'externalPlayUrl' in game)))
+  game.kind === 'project')
   .map(({id, zh, en, category, kind, author, files, ...rest}) => ({
     id, zh, en, category, kind, author,
     files: files.filter(file => file.path === `web/${id}/tv.html`),
     versionCode: 'versionCode' in rest ? rest.versionCode : undefined,
-    externalPlayUrl: 'externalPlayUrl' in rest ? rest.externalPlayUrl : undefined,
   }));
 const pagesGroups = catalog.groups.filter(group => pagesGames.some(game => game.category === group.id));
 

@@ -126,8 +126,7 @@ def verify_web_gallery():
         slug = game['id']
         if not re.fullmatch(r'[a-z0-9-]+', slug):
             raise ValueError(f'Invalid web game ID: {slug}')
-        filenames = ('thumb.png',) if game.get('externalPlayUrl') else ('tv.html', 'thumb.png')
-        for filename in filenames:
+        for filename in ('tv.html', 'thumb.png'):
             relative = f'web/{slug}/{filename}'
             matches = [entry for entry in game['files'] if entry['path'] == relative]
             if len(matches) != 1:

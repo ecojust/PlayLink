@@ -90,9 +90,9 @@ Open Emberwake in the game library and choose **Esc → Save** to save your prog
 
 <!-- game-index:start -->
 
-**58 games**
+**57 games**
 
-[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (13)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
+[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -133,7 +133,7 @@ Open Emberwake in the game library and choose **Esc → Save** to save your prog
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (13)
+### Action, RPGs and exploration (12)
 
 <table>
   <tr>
@@ -149,16 +149,10 @@ Open Emberwake in the game library and choose **Esc → Save** to save your prog
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/frontline-warfare-deathmatch/tv.html?lang=en"><img src="game-library/web/frontline-warfare-deathmatch/thumb.png" width="180" alt=""><br>Frontline Warfare: Deathmatch</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -270,6 +264,7 @@ Licenses apply to the source revision used by pureTV. The author column credits 
 | Lujiazui Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [Lujiazui map and scene](game-library/web/lujiazui-drive/) | vuyp (engine), pureTV (scene), OpenStreetMap contributors (map) | [Map data ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [Original game undeclared](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [Original release](https://maad-maxxing.vercel.app/) | Andrew Blumson | [Undeclared](game-library/web/maad-maxxing/NOTICE.md) |
 | Starry Nightrider | [Original release](https://starrynightrider.com/) | @ebbyamir | [Undeclared](game-library/web/starry-nightrider/NOTICE.txt) |
+| Tachyon Sprint | [satyam-fp/race](https://github.com/satyam-fp/race) | satyam-fp | [No public redistribution license identified for the complete game](game-library/web/tachyon-sprint/NOTICE.md) |
 | Alien Shooter TV | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
 | 运输船 · 穿越火线 3D | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
 | Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder / Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
