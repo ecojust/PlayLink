@@ -30,6 +30,8 @@ def web_projects(web=WEB, *, catalog_ids=()):
         project = {'id': config['id'], 'zh': config['name'], 'en': config['nameEn'],
                    'category': config['category'],
                    'playUrl': f"https://ecojust.github.io/pureTV/games/{config['id']}/tv.html"}
+        if config.get('playUrl'):
+            project['playUrl'] = config['playUrl']
         if 'versionCode' in config:
             project['versionCode'] = config['versionCode']
         if config.get('upstream'):

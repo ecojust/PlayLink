@@ -14092,6 +14092,108 @@
       ]
     },
     {
+      "id": "thread-and-thimble",
+      "zh": "针脚小径",
+      "en": "Thread & Thimble",
+      "author": "PlayLink",
+      "category": "action",
+      "playUrl": "https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/thread-and-thimble/PATCH-LICENSE.txt",
+          "bytes": 1655,
+          "sha256": "766db5265472c2b543561b16ef986a69b2a8f4eae576c45c78250c8d123eb5df"
+        },
+        {
+          "path": "web/thread-and-thimble/README.md",
+          "bytes": 1548,
+          "sha256": "31ce618f57deb87019be8c2585a88d05e2eccecb4aa05c3314895b119c5443e4"
+        },
+        {
+          "path": "web/thread-and-thimble/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "web/thread-and-thimble/android-entry.html",
+          "bytes": 1856,
+          "sha256": "19fb96448a62fcaf30cf3b1fcf4361e23b4c0bf4ea91758507fe5dea65594424"
+        },
+        {
+          "path": "web/thread-and-thimble/cloth/fabric.js",
+          "bytes": 12366,
+          "sha256": "21fef80ba6f71da151d54901a7ad0e14b07097f212c4d4eb452aa2630a6fefed"
+        },
+        {
+          "path": "web/thread-and-thimble/cloth/noise.js",
+          "bytes": 1068,
+          "sha256": "8f85d12655db0b1c5cb6ef9d84cb65d782a9b463209b4199848395574786fb1b"
+        },
+        {
+          "path": "web/thread-and-thimble/cloth/post.js",
+          "bytes": 11458,
+          "sha256": "9a21c12d463a0d5c6b0168f731a034550fa88e514965558edd6d26990e5a455b"
+        },
+        {
+          "path": "web/thread-and-thimble/cloth/quilt.js",
+          "bytes": 14378,
+          "sha256": "b7f9211522b3ebafed1b04f5e023f4c3464d2a299ac386e10212376731a2d595"
+        },
+        {
+          "path": "web/thread-and-thimble/cloth/sew.js",
+          "bytes": 10980,
+          "sha256": "d6759891f87522a50e7e388ccc164071d5ec858334b7e59f7c25996edb817833"
+        },
+        {
+          "path": "web/thread-and-thimble/game-config.json",
+          "bytes": 433,
+          "sha256": "6ce31aeb64f3122e5aa97abbc9e7dcb65f4c3b2ed0f539486c77b4646bba6122"
+        },
+        {
+          "path": "web/thread-and-thimble/game.js",
+          "bytes": 10467,
+          "sha256": "6c35836b160bcae2f9994b1f3095ffdafc642bffaa333b2b844689ceeff1f8af"
+        },
+        {
+          "path": "web/thread-and-thimble/route.js",
+          "bytes": 2887,
+          "sha256": "1c06a43ebca6412ac1e822780ac07d2900d991d6c381f055e817fc13cc0fbdcf"
+        },
+        {
+          "path": "web/thread-and-thimble/scene.js",
+          "bytes": 15405,
+          "sha256": "f6aaca1db00ba0ac17b138cf7b62a14f5a455628eff1d8ed5310634fdf5eec8b"
+        },
+        {
+          "path": "web/thread-and-thimble/style.css",
+          "bytes": 4029,
+          "sha256": "e2ada4b127e46b661e01a5dd35ac9fcaa31c354548c0c11f42c227d234f0f6cf"
+        },
+        {
+          "path": "web/thread-and-thimble/thumb.png",
+          "bytes": 378968,
+          "sha256": "457649b97b717e3240c69fd7aab83fc7323bf108d44b593cd2f76e8147944585"
+        },
+        {
+          "path": "web/thread-and-thimble/tv.html",
+          "bytes": 1856,
+          "sha256": "19fb96448a62fcaf30cf3b1fcf4361e23b4c0bf4ea91758507fe5dea65594424"
+        },
+        {
+          "path": "web/thread-and-thimble/vendor/three.core.js",
+          "bytes": 1458113,
+          "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+        },
+        {
+          "path": "web/thread-and-thimble/vendor/three.module.js",
+          "bytes": 662772,
+          "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+        }
+      ]
+    },
+    {
       "id": "valle-morta",
       "zh": "Valle Morta",
       "en": "Valle Morta",
