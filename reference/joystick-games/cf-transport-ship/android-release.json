@@ -1,20 +1,20 @@
 {
   "id": "cf-transport-ship",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "platform": "Android TV",
-  "file": "cf-transport-ship-0.1.3.apk",
+  "file": "cf-transport-ship-0.1.4.apk",
   "package": {
     "packageName": "com.ecojust.joystickcf",
-    "versionCode": 4,
-    "versionName": "0.1.3",
+    "versionCode": 5,
+    "versionName": "0.1.4",
     "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
-    "bytes": 668745,
-    "sha256": "4ba2be529c899b6aed4e1303ce7d1fd48007c48075db540b8de5d09986ce7b65",
+    "bytes": 677009,
+    "sha256": "175de066d60dd6a65946003555121381259f06a4c296312b143cf3faa576c448",
     "minSdk": 26,
     "targetSdk": 29
   },
-  "artifactSourceSha": "c44a7537b6cf18cc371b9dc5743b814002b00498",
-  "artifactBuildRunId": "45517382636",
+  "artifactSourceSha": "ecc1710fba6be9e46f972200e18a38c764b555a6",
+  "artifactBuildRunId": "46689411630",
   "signedWithRepositoryReleaseCertificate": true,
   "payloadMatchesCurrentDist": true
 }
