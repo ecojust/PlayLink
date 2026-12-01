@@ -1,0 +1,17 @@
+{
+  "id": "harbor-kitchen",
+  "name": "码头晚班",
+  "nameEn": "Harbor Kitchen",
+  "category": "action",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "players": 2,
+  "actions": 3,
+  "actionA": "拿取 / 放下",
+  "actionAEn": "Pick up / Put down",
+  "actionB": "切料 / 洗碗",
+  "actionBEn": "Chop / Wash",
+  "actionX": "冲刺",
+  "actionXEn": "Dash",
+  "phoneControllerButtons": 9
+}
