@@ -33,7 +33,9 @@ try {
     },
   });
   renameSync(join(out, 'index.html'), join(out, 'tv.html'));
-  writeFileSync(join(out, 'tv.html'), await localizeHtml(readFileSync(join(out, 'tv.html'), 'utf8'), here));
+  const html = readFileSync(join(out, 'tv.html'), 'utf8')
+    .replace('<html lang="en">', '<html lang="zh-CN">').replace('<title>backroad rally</title>', '<title>乡道拉力赛</title>');
+  writeFileSync(join(out, 'tv.html'), await localizeHtml(html, here));
   const notices = [
     ['Backroad Rally (MIT)', join(here, 'LICENSE')],
     ['Three.js (MIT)', join(here, 'node_modules/three/LICENSE')],

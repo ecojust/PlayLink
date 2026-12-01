@@ -13,6 +13,7 @@ const output = outArg < 0 ? path.join(root, 'dist') : path.resolve(process.argv[
 const bridge = await build({ absWorkingDir: root, entryPoints: ['src/controller.js'], bundle: true,
   format: 'iife', target: 'es2020', write: false, minify: true });
 const adaptedHtml = read('src/upstream/index.html')
+  .replace('<html lang="en">', '<html lang="zh-CN">').replace('<title>Clawd Pop 3D</title>', '<title>猫爪射击 3D</title>')
   .replace('data-webgl="./assets/index-k-Lt3pSE.js" data-webgpu="./assets/webgpu-Dqd78nLy.js"', 'data-webgl="webgl.js" data-webgpu="webgpu.js"')
   .replace('if(e==="webgl"||l&&', 'if(!e||e==="auto"||e==="webgl"||l&&')
   .replace('o.type="module",o.src=t', 'o.src=t')
