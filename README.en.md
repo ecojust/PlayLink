@@ -84,7 +84,7 @@ Open **Games → Online games** in pureTV Manager and select a cover to play. Of
 
 Games that support saves store progress on your device. Open the game in the same browser or app to load your save.
 
-On a computer, you can use a USB or Bluetooth gamepad, or connect a pureTV Wi-Fi controller through pureTV Manager. If a TV game shows a pairing code, scan it with a phone on the same local network to use the phone as a controller.
+Game controllers connect through the pureTV Wi-Fi controller protocol. Custom controllers and software clients can use the same protocol to send button events over a TCP socket. [Controller protocol (Chinese)](puretv-joystick/README.md#游戏-app-接入-puretv-wi-fi-手柄)
 
 <!-- game-index:start -->
 
