@@ -4211,8 +4211,8 @@
         },
         {
           "path": "web/dirt-crown/android-entry.html",
-          "bytes": 60704,
-          "sha256": "e31ee75aec0ff79cbc15e29c1685a8edc52d9a6315c97a97ded3322153a27a56"
+          "bytes": 60786,
+          "sha256": "580f6d13d316f1f4a039e991f01e3b303b6c04298557e2440dc8e4cb64fe3e69"
         },
         {
           "path": "web/dirt-crown/asset-provenance.json",
@@ -4351,8 +4351,8 @@
         },
         {
           "path": "web/dirt-crown/js/ui/screens.js",
-          "bytes": 38878,
-          "sha256": "9a8d4f518e6f9263be849fed271b57eba77611ec6b882a883e67556067f1d568"
+          "bytes": 38954,
+          "sha256": "446c3e6077af44820be9d051101908bca0b3ac886e9b78ba375df1fe071d9876"
         },
         {
           "path": "web/dirt-crown/js/view/carmodel.js",
@@ -4481,8 +4481,8 @@
         },
         {
           "path": "web/dirt-crown/tv.html",
-          "bytes": 60855,
-          "sha256": "63108c31a59a339a62a8a25f8115b95555b15cfae3dec679bf1562c271894006"
+          "bytes": 60937,
+          "sha256": "353008881961d8e5483f4b408db9cda6f24eb93052ee1486e3f1dd015df103b8"
         },
         {
           "path": "web/dirt-crown/vendor/fonts/081450ba228c97ae5a.ttf",
