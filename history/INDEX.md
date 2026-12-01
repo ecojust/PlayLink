@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-01-003](2026-12-01-003.md) | in_progress | 新增 Frontline Warfare 与赛车，赛车直接开赛 | 已集成并验证目录、外站导航、赛车原件下载和比赛菜单。 |
 | [2026-12-01-002](2026-12-01-002.md) | completed | 精简手柄测试和更新面板，统一游戏手柄 SDK 并提供存档接口 | 56 款网页游戏、54 款项目 APK 和两款专用 Android 构建已验收。[PR #174](https://github.com/ecojust/pureTV/pull/174) |
 | [2026-12-01-001](2026-12-01-001.md) | completed | 发布桌面客户端新版 | [0.10.7 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.7) 已发布，五个安装包通过公开下载校验。[发布验收](../desktop/docs/release-0.10.7-evidence/) |
 | [2026-11-30-012](2026-11-30-012.md) | completed | 游戏列表与手柄 SDK | 卡片下载置顶、立体手柄按键反馈及网页 SDK 已实现；219 项桌面 UI 回归通过。[PR #171](https://github.com/ecojust/pureTV/pull/171) |

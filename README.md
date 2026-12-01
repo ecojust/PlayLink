@@ -89,13 +89,14 @@
 在游戏库打开《长夜薪火》即可游玩。按 **Esc → 存档** 保存进度，角色死亡后会自动从存档继续。[直接游玩](https://ecojust.github.io/pureTV/games/emberwake/tv.html) · [按键说明](reference/docs/guide/emberwake/README.md)
 
 <!-- game-index:start -->
-**56 款游戏**
 
-[竞速与体育（18）](#controller-racing) · [动作、角色扮演与探索（12）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
+**58 款游戏**
+
+[竞速与体育（19）](#controller-racing) · [动作、角色扮演与探索（13）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### 竞速与体育（18）
+### 竞速与体育（19）
 
 <table>
   <tr>
@@ -125,14 +126,14 @@
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/tachyon-sprint/tv.html"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>Tachyon Sprint</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
 <a id="controller-action"></a>
 
-### 动作、角色扮演与探索（12）
+### 动作、角色扮演与探索（13）
 
 <table>
   <tr>
@@ -148,10 +149,16 @@
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/frontline-warfare-deathmatch/tv.html"><img src="game-library/web/frontline-warfare-deathmatch/thumb.png" width="180" alt=""><br>Frontline Warfare: Deathmatch</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -230,6 +237,7 @@
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
+
 <!-- game-index:end -->
 
 《MAAD MAXXING》需要支持 WebGPU 的显卡和浏览器，电视还需支持 WebGPU 的 Android System WebView。《Starry Nightrider》为离线单人版，最高分保存在当前设备。

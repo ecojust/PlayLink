@@ -950,7 +950,7 @@ fn open_resource(resource: &str, app: tauri::AppHandle) -> Result<(), String> {
         "soccar" => "https://soccar-one.vercel.app/",
         "platformTools" => "https://developer.android.com/tools/releases/platform-tools",
         "platformToolsLicense" => "https://developer.android.com/studio/terms",
-        _ => return Err("不支持的资源".into()),
+        id => offline_game_library::external_game_url(id).ok_or("不支持的资源")?,
     };
     app.opener()
         .open_url(url, None::<&str>)

@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -27,11 +28,16 @@ def web_projects(web=WEB):
             project['versionCode'] = config['versionCode']
         if config.get('upstream'):
             project['upstream'] = config['upstream']
+        if 'externalPlayUrl' in config:
+            link = urlsplit(config['externalPlayUrl'])
+            if link.scheme != 'https' or not link.hostname or link.username or link.password:
+                raise ValueError(f'Invalid external game URL: {manifest}')
+            project['externalPlayUrl'] = config['externalPlayUrl']
         projects.append(project)
     return projects
 
 
-def emberwake_originals(manifest):
+def original_assets(manifest, *, include_entry=True):
     files = []
     seen = set()
     for item in json.loads(manifest.read_text(encoding='utf-8')):
@@ -39,14 +45,12 @@ def emberwake_originals(manifest):
         if (not all(re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]*', part) for part in name.split('/'))
                 or name.lower() in seen or item['bytes'] <= 0
                 or not re.fullmatch(r'[0-9a-f]{64}', item['sha256'])):
-            raise ValueError(f'Invalid Emberwake upstream receipt: {name}')
+            raise ValueError(f'Invalid upstream receipt in {manifest.name}: {name}')
         seen.add(name.lower())
-        # The author's unversioned landing page identifies the release. The local
-        # entries load that release directly, including after the landing page changes.
-        if name != 'index.html':
+        if include_entry or name != 'index.html':
             files.append(item)
     if 'index.html' not in seen:
-        raise ValueError('Missing Emberwake original entry')
+        raise ValueError(f'Missing original entry in {manifest.name}')
     return files
 
 
@@ -65,7 +69,7 @@ def stage_emberwake_page(output):
         shell = ''.join(line for line in shell.splitlines(keepends=True) if line.strip() != room)
         for name in ('tv.html', 'index.html'):
             (target / name).write_text(shell, encoding='utf-8')
-        originals = emberwake_originals(Path(__file__).with_name('emberwake-original.json'))
+        originals = original_assets(Path(__file__).with_name('emberwake-original.json'), include_entry=False)
 
         def download(item):
             name = item['path']
@@ -89,5 +93,16 @@ def stage_web_projects(output, projects, *, public_pages=False):
         if public_pages and game['id'] == 'emberwake':
             output.mkdir(parents=True, exist_ok=True)
             stage_emberwake_page(output)
+        elif public_pages and game['id'] == 'tachyon-sprint':
+            # Pages streams the original game from its publisher. Desktop and TV use verified local files.
+            target = output / game['id']
+            shutil.copytree(WEB / game['id'], target, ignore=shutil.ignore_patterns('original', 'android-entry.html'))
+            entry = target / 'tv.html'
+            html = entry.read_text(encoding='utf-8')
+            if html.count('data-release="local"') != 1:
+                raise ValueError('Missing Tachyon Sprint release selector')
+            html = html.replace('data-release="local"', 'data-release="upstream"')
+            for name in ('tv.html', 'index.html'):
+                (target / name).write_text(html, encoding='utf-8')
         else:
             shutil.copytree(WEB / game['id'], output / game['id'])

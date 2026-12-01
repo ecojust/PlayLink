@@ -7448,6 +7448,1599 @@
       ]
     },
     {
+      "id": "tachyon-sprint",
+      "zh": "Tachyon Sprint",
+      "en": "Tachyon Sprint",
+      "author": "Satyam Kumar (@_satyam_ai)",
+      "category": "racing",
+      "upstream": "https://github.com/satyam-fp/race",
+      "playUrl": "https://ecojust.github.io/pureTV/games/tachyon-sprint/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/tachyon-sprint/NOTICE.md",
+          "bytes": 1362,
+          "sha256": "b70dea0f30e56cf106aa1d9850d848cda292b9f65bb0a03d4ea0b0c92c37e63f"
+        },
+        {
+          "path": "web/tachyon-sprint/android-entry.html",
+          "bytes": 520,
+          "sha256": "710a58ddc9820fd7f94834fcf2f0a611dc0ba87b4a526e41cd749f1799df473f"
+        },
+        {
+          "path": "web/tachyon-sprint/controller.css",
+          "bytes": 3504,
+          "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+        },
+        {
+          "path": "web/tachyon-sprint/controller.html",
+          "bytes": 1309,
+          "sha256": "55f93df0d46ae8cac8879f111636659b3f716d9ab3823e4a0a819b317ec3f53d"
+        },
+        {
+          "path": "web/tachyon-sprint/controller.js",
+          "bytes": 9997,
+          "sha256": "1982537805fbdfd93eaeedb5c0daab12029bab8a787ffa993b5300a70f58269a"
+        },
+        {
+          "path": "web/tachyon-sprint/controls.js",
+          "bytes": 5490,
+          "sha256": "2ab9ad70679e1b6b43e433d3d78ea216af9ef7d1fb8d2d6c979064e47cff94aa"
+        },
+        {
+          "path": "web/tachyon-sprint/game-config.json",
+          "bytes": 443,
+          "sha256": "e45ed507da8cb2a94cde9cd9bce14f132d9b865f2bc15edf346cb430e7a04d92"
+        },
+        {
+          "path": "web/tachyon-sprint/load.js",
+          "bytes": 2399,
+          "sha256": "b1270779f47d4ded0d375d5268abcfec9aa80f03c848e8d5fc651afd69849134"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/Grass004_Color.49997d7e04.ktx2",
+          "bytes": 1310708,
+          "sha256": "49997d7e0475df776e9cf1789f164e5dd3f30e5d92bafe65e3e084962b72b310"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/Grass004_NormalGL.fb10090204.ktx2",
+          "bytes": 1232262,
+          "sha256": "fb100902042d8eb385b96cfc8f87e1cec909311a84fce78de7ac37f5d17d077a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/Grass005_Color.c53f9236a4.ktx2",
+          "bytes": 1257721,
+          "sha256": "c53f9236a48818617c2b8ca1656ce5fa627693e739800431759c8c0c7c995ecd"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/Grass005_NormalGL.2171387285.ktx2",
+          "bytes": 1228473,
+          "sha256": "2171387285ee1659f7e45bb54bdcfcc00b17f8c142dea9876f2536cae451e803"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/asphalt_04_diff.4ee38ff956.ktx2",
+          "bytes": 3725835,
+          "sha256": "4ee38ff956587ef05980cdb406c8fdb2bebaa4fc17714fdf1d5b48fd781156f6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/asphalt_04_nor_gl.85b50f0013.ktx2",
+          "bytes": 4906997,
+          "sha256": "85b50f0013e976476d0854afbbcf7dd159532c27383a56af3be07a39323258de"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/asphalt_track_diff.463cc4e0f0.ktx2",
+          "bytes": 3894958,
+          "sha256": "463cc4e0f09f93c1d1a5786e10dcabf4fb2eb6ae68f4d3115a206d4ba0adda99"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/asphalt_track_nor_gl.9607a5e2bb.ktx2",
+          "bytes": 4620286,
+          "sha256": "9607a5e2bb1f652966eb2981bc8cc5b1ac17dfab724172d80b4b7f20c9db2af2"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/brown_mud_dry_diff.3ad9e217ca.ktx2",
+          "bytes": 1228891,
+          "sha256": "3ad9e217cacc3d3fc170592bb09e340915768d4b514f89456953c23ba4e1bc59"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/brown_mud_dry_nor_gl.86ae64a3df.ktx2",
+          "bytes": 1229028,
+          "sha256": "86ae64a3dfc07eeda3d003e39adf8215958c581069daada318c638442829c819"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/brushed_concrete_diff.086cdcfe72.ktx2",
+          "bytes": 962231,
+          "sha256": "086cdcfe72ce7886ab814e50d4e25f000132edd26506a5c5320f3b7b4801cd55"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/brushed_concrete_nor_gl.c80e44b9ef.ktx2",
+          "bytes": 1168500,
+          "sha256": "c80e44b9ef4d8c5f65789db994e1fa48f3a0a5b1c95909f0d54f347a7fa3aef3"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/dry_river_pebbles_diff.7d3b67c4ba.ktx2",
+          "bytes": 311962,
+          "sha256": "7d3b67c4babd70fe3be94647b3906fc413f0330da76081beeb3f6cb12d14992f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/dry_river_pebbles_nor_gl.cc92bfe63e.ktx2",
+          "bytes": 317419,
+          "sha256": "cc92bfe63e7b021f64b5a7e88342408da4bdd83592df0351e9be3a88d0fec47c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/grass_ground_diff.9a7dfdcc11.ktx2",
+          "bytes": 280284,
+          "sha256": "9a7dfdcc11102c0e2a3b17d6c7a92e1e4c6220e71ada8ed40046181f1586aea3"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/grass_ground_nor_gl.9c2650061e.ktx2",
+          "bytes": 315434,
+          "sha256": "9c2650061ee7d68a70a9e059b498c2f57483bad23cf132e5c9506d91017359fa"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/gravel_floor_02_diff.2b7c46a2db.ktx2",
+          "bytes": 1165509,
+          "sha256": "2b7c46a2db9f8b1a822563108c71943733ec89ca76080032663f2b039f28847d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/gravel_floor_02_nor_gl.640c9c9433.ktx2",
+          "bytes": 1264530,
+          "sha256": "640c9c9433efd39dc17910e6a937c17523beefd21720fa3a6ca1ad332ccfb399"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/gravelly_sand_diff.0daeb34a6b.ktx2",
+          "bytes": 296312,
+          "sha256": "0daeb34a6b99dc2e9c0282e3d56a69c8c95632344a96ba1c8e1d930685b0884f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/ground/gravelly_sand_nor_gl.51a816d250.ktx2",
+          "bytes": 316300,
+          "sha256": "51a816d250516ddb24027b2cd2b450adff81cbc11157b6b6ff9c5766bc6ccf34"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/gtcar.55c08f4a4a.glb",
+          "bytes": 3138300,
+          "sha256": "55c08f4a4a54a001fc437ae2fb20c465e53316b16c43a18e5e9f95f26b4bcf64"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_black.82d70c616e.ktx2",
+          "bytes": 207285,
+          "sha256": "82d70c616ed52be96f2430f46229e6dcb79e96258bd1e96fddcaa178adba982e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_blue.7f6fd42661.ktx2",
+          "bytes": 212424,
+          "sha256": "7f6fd42661f8a129cde37b2a4f5da4737d55bf7a164f4247f1515441b30f8d7b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_green.f4753010e7.ktx2",
+          "bytes": 172030,
+          "sha256": "f4753010e73b70502b49930365324f0b36f7ed4d3ca410440ff97b89437178a5"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_pink.be1b32ff74.ktx2",
+          "bytes": 260711,
+          "sha256": "be1b32ff743e0642d17e436ff0f1a3a460a2772ec92579e2b1a4fb54afe39543"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_red.a665e1dcbf.ktx2",
+          "bytes": 513070,
+          "sha256": "a665e1dcbf94d58e87ec4221163a25ff54e026dc9b977f2d5b89872c367b4c91"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_teal.93e49d99d9.ktx2",
+          "bytes": 181494,
+          "sha256": "93e49d99d973821347e98451b8cfaa61f932dd05077625b32f0903dbed309067"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_white.80b221d0fb.ktx2",
+          "bytes": 168115,
+          "sha256": "80b221d0fb9d20e40700eb830506eef055b8444a845a5aedc0f51a5ba5afdefb"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/gt/livery_yellow.8b6826a09a.ktx2",
+          "bytes": 177637,
+          "sha256": "8b6826a09a2ebb66d24d2cefda65cfb27eeeeb4f305c10aae77f74840481b3d6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/barrel.44c1fd50fb.glb",
+          "bytes": 150252,
+          "sha256": "44c1fd50fb664274a8f4187610dbf1c4f055bea0b60af7d0c17aafda4cf7a99b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/barrier_concrete.a1a3aa3fd7.glb",
+          "bytes": 655452,
+          "sha256": "a1a3aa3fd787d5bce7dc595f46f77d43af9cf9b623d45771ee32a7e59dcb697b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/covered_car.e4d2618f58.glb",
+          "bytes": 661472,
+          "sha256": "e4d2618f58dcdcbfc1ed9bcb289127fe121e4192ac7414aca75aaaa5d0a03892"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/crate.fc4cec0aea.glb",
+          "bytes": 73364,
+          "sha256": "fc4cec0aea81f19a6143103e72c51382daca8987bb631869a51b4a01a9064958"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/extinguisher.48380a723d.glb",
+          "bytes": 146572,
+          "sha256": "48380a723d1c89a6216c80ec2ffc7449df5e1e42b71b47d99e58a0326c33b857"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/fern.8804619041.glb",
+          "bytes": 281068,
+          "sha256": "8804619041f045074675eeea0ad26b2b8105eb345df6a126d1d5317db075ce5d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/floodlight.d8096d6163.glb",
+          "bytes": 308972,
+          "sha256": "d8096d6163bd3f1f5cd0c70f86b4fa0fdf16d60fde824b07429b946fc0f920ed"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/generator.f5a2f15bce.glb",
+          "bytes": 735284,
+          "sha256": "f5a2f15bce0fab4e2bcb85c07722bdc7ae1777cd767e4bb9d89099dadf549f87"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/grass_a.3c703204c5.glb",
+          "bytes": 581928,
+          "sha256": "3c703204c52c37aabfd050cde51f0d2b364cf3ac54151dac958310140cef0e1f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/grass_b.f33db8a238.glb",
+          "bytes": 250020,
+          "sha256": "f33db8a238683719333ebb610022ebdda1111945fdc73aa8e387384caa598193"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/grass_c.e07be66093.glb",
+          "bytes": 228500,
+          "sha256": "e07be66093749cc9c4565e5f16e6a2b9301a0c9aa402121eae68c9d0b55e80bc"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/pole.0e05e8a64a.glb",
+          "bytes": 1344432,
+          "sha256": "0e05e8a64a0d8a038273e1eb041c478a388ce036ced950e1ddfa17e81838cbbb"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/rock_a.ade1e8a630.glb",
+          "bytes": 639824,
+          "sha256": "ade1e8a630f87776bf1e0b154cb994e264b0d40100b35fca91894f30cf1e8cbe"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/rock_b.39c849ffa8.glb",
+          "bytes": 80712,
+          "sha256": "39c849ffa89ac28f71a1693b1b2336cb166c2fce2012c398af521c67fb77d904"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/rock_c.b1dcfd3dcd.glb",
+          "bytes": 716736,
+          "sha256": "b1dcfd3dcd8ec0367bb9d7d4b8a4566764be26e3e0df01cfbb570e447066c28e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/rock_d.0d465aefbf.glb",
+          "bytes": 262220,
+          "sha256": "0d465aefbfc9614279154cca1cd06dc509586e0997dc2fa41a6ed91bd1e45312"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/shrub_a.4f773deae4.glb",
+          "bytes": 490424,
+          "sha256": "4f773deae4ccb059d5e1d738108969fb6545adf85774d87213dba1bd19e99fb5"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/shrub_b.954394499a.glb",
+          "bytes": 249964,
+          "sha256": "954394499a6d65f66a76b157fdffa0a5746f05d22f74202231fe884693cd098f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/shrub_c.ea18076eb8.glb",
+          "bytes": 524768,
+          "sha256": "ea18076eb8cb4254c4553665d009bfb315cc5a61fe3a7bf128ff613fe13f2c9b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/street_lamp.34cf39aa02.glb",
+          "bytes": 86936,
+          "sha256": "34cf39aa02150ca247a138936d918e798acbfa4287365121d81ac8fb926fb02f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/tyre.400c52e3df.glb",
+          "bytes": 546272,
+          "sha256": "400c52e3df60d015e140cdb0f4b02e83744caf46f66475389247b59850bffea4"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/utility_box.638ffbc60e.glb",
+          "bytes": 76036,
+          "sha256": "638ffbc60e1f19838e0fdb65d3b553bbb887e871ca48d8c451c42c445f133c26"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/weed_a.1faed3e76e.glb",
+          "bytes": 283168,
+          "sha256": "1faed3e76ebb0853fbbe2998e05c63de32e9ab43b137b5e894646a673f84729b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/haven/weed_b.1718b651f4.glb",
+          "bytes": 254492,
+          "sha256": "1718b651f4bb5d61827920fa755dff66406e9e768ffa6abc09db8769de292dc8"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/kit/garage_scene_people.ea1a72e021.glb",
+          "bytes": 16421208,
+          "sha256": "ea1a72e021069af5d48fbd2c72ac591d419e7abe9871376f22dd6c109292c29d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/list.1bdbd89fe6.bin",
+          "bytes": 1935,
+          "sha256": "1bdbd89fe6c14ca9b3fac2f94d5d9615a7873e8286de5c5562f407b2d353fe8d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/aero_12.6b66b2ab80.glb",
+          "bytes": 35660,
+          "sha256": "6b66b2ab8089601dd0c897aff522bd803afe98195e50aaea7c8de7a00d759966"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/aero_7.496fef69c7.glb",
+          "bytes": 35648,
+          "sha256": "496fef69c705e2b794779cb13aff7a041fa56889f7a36ea3d5d8f850323110a2"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/barn.bed1d6bbf6.glb",
+          "bytes": 139676,
+          "sha256": "bed1d6bbf681a19a8a6d6a848514a6c0ef47ad18348cd0074c1079d726b69ce0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/board_100.566a6a0b24.glb",
+          "bytes": 252020,
+          "sha256": "566a6a0b245c5ecd6daca3f91df46a50cdd19dd5b405a7ed051b5d5b54836a08"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/board_200.776e34a9d2.glb",
+          "bytes": 252836,
+          "sha256": "776e34a9d246172a06971b26321009c2f143475d416aaf74fcbdd20bd89d1fbe"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/board_300.5e7578ae75.glb",
+          "bytes": 252504,
+          "sha256": "5e7578ae75ad7f3fbf94b38f8eece80082a562a335f9a02bc65cd48445650d40"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/cones.4ceeef5c56.glb",
+          "bytes": 109128,
+          "sha256": "4ceeef5c56189b466d253a3134dc258d45d2aac98478ded208c1c107b9c9d61d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/crowd_cast.73defd8721.glb",
+          "bytes": 4024952,
+          "sha256": "73defd87216073845da98144a212d9c8f44ce7348f36044cb50ecc92399e3768"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/gantry.8f0cda43c9.glb",
+          "bytes": 1074968,
+          "sha256": "8f0cda43c9e8f1f95d1640f642c6e1fee55886131dc6c4891026e6330930e576"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/garage.5bb61b15a5.glb",
+          "bytes": 1744952,
+          "sha256": "5bb61b15a56061968c6e95417ee42453faa8c6593eae49a6a78a832c094ed856"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/hoarding_0.b540fc907e.glb",
+          "bytes": 171636,
+          "sha256": "b540fc907e41416414ea3c029ef40d1154678bd5ece87b3addf7032f34745905"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/hoarding_1.8b962eafd8.glb",
+          "bytes": 168428,
+          "sha256": "8b962eafd8296209eb8423b80d1d30b258e898b06cd9d0487045b5b16198dd40"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/hoarding_2.f60d71f2cf.glb",
+          "bytes": 181408,
+          "sha256": "f60d71f2cfbcc045c25e430b9a55c6845e20a429d3f880b383a7b88f02eb8ec6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/hoarding_3.81cdab85fc.glb",
+          "bytes": 164468,
+          "sha256": "81cdab85fc60ded55b6ab525170a0f81d2b3b37d8d5f90032b4d9cb94210e4ec"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/hoarding_4.b25e2b5496.glb",
+          "bytes": 167972,
+          "sha256": "b25e2b5496040a1d6e17c339092dc43fcd43ad76a60942fb06c911326c09fb50"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/hospitality.e38d86ba07.glb",
+          "bytes": 406892,
+          "sha256": "e38d86ba07eba99e3dc20ebaaf57d1913683761356c09ef47c955d0c5f6b1b14"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/house.536c7396ab.glb",
+          "bytes": 223240,
+          "sha256": "536c7396abc7dda301c99c274ddcc2cb68b6b30da72b829e2a95041b95e987a7"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/main_stand.a66f3e7059.glb",
+          "bytes": 2422032,
+          "sha256": "a66f3e7059e128953ef664685bb6931f249855f7598cb0a5af9963d23035373c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/marshal.f2c59bf529.glb",
+          "bytes": 422508,
+          "sha256": "f2c59bf529f66c1c1e3a516c6203f1eda3b75567c02cf345fa5324a6128e04cd"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/pit_building.8a88f9338b.glb",
+          "bytes": 1598136,
+          "sha256": "8a88f9338b61184a247cbdd758a1ac53539ff5d6ccab964e7df07af1d2a2d7e9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/pit_kit_0.012467c21c.glb",
+          "bytes": 381916,
+          "sha256": "012467c21c1ed4768b84c1eb000b35472306db6027beb2acf5ff2d2a06a0213e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/pit_kit_1.0194863587.glb",
+          "bytes": 319648,
+          "sha256": "01948635878c09b7ee0631fc4276e64e31010708732fd4982fbb47384ce6c027"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/pit_kit_2.cdf17e86ed.glb",
+          "bytes": 354328,
+          "sha256": "cdf17e86ed4af2bf6b631b31eae334ee4d9442c3cbb3d57e07764b125f56c678"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/pit_perch.b15bb75bdd.glb",
+          "bytes": 281156,
+          "sha256": "b15bb75bddce5cb88c9963514930d708d4bff89d2f9f6340f90113c3705dbb6d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/pit_upper.4868bead68.glb",
+          "bytes": 1103844,
+          "sha256": "4868bead6832a4aa8d8ce0d3f3eecdd8c1757563ff6e3b126dc0e0662ce8f9b3"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/pit_wall.1c05d28540.glb",
+          "bytes": 198788,
+          "sha256": "1c05d285406de35c88296b505d4a6aa85e0edc818300dd318f58eb370a24954f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/shed.f2e63a99a2.glb",
+          "bytes": 44820,
+          "sha256": "f2e63a99a2e25a584d0859266ae7fd68a050e63ec197dd2b31794efca6d22cb0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/stand.c73213843b.glb",
+          "bytes": 3147240,
+          "sha256": "c73213843b58e654cd306acb2426916a813d0d6fb4b117da51c8a52bc77cf0eb"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/props/timing_tower.b0942c6172.glb",
+          "bytes": 771140,
+          "sha256": "b0942c6172aa662276f54b367cf319e8dce55828cbc88f58cfd30783e9a1f8fd"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/smoke/flame_jet.4818226eac.ktx2",
+          "bytes": 227134,
+          "sha256": "4818226eac2dcc097fe2b1d9991efa00ff3d741f6415b12f0473e25a4b359b93"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/smoke/smoke_a.15b40d5f2f.ktx2",
+          "bytes": 2020073,
+          "sha256": "15b40d5f2feb43408bbd1827be724f03b010dafb3469a5e1d24264e4bd36c9b7"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/smoke/smoke_b.788071f8ae.ktx2",
+          "bytes": 1945544,
+          "sha256": "788071f8aec4f3189b92f0217bfd368853999a5b9e5c18b70df3792c63bdc283"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/trees/bark.0460b56d77.ktx2",
+          "bytes": 150441,
+          "sha256": "0460b56d779e37a78c960391866de7c7f581f2aacd42cdac590498d4e2f5e166"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/trees/far.4281d1330b.ktx2",
+          "bytes": 1865853,
+          "sha256": "4281d1330b0b8c6df6dc0e72344748a40ef31929468d0629776971b33e19c0ef"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/trees/far_n.5f37d659a6.ktx2",
+          "bytes": 1875656,
+          "sha256": "5f37d659a63ca6a3133e73b502f79daa1d4d5179ceba634a8e8cc5263a49a91a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/bc/trees/leaves.f053b162ce.ktx2",
+          "bytes": 1109946,
+          "sha256": "f053b162ce95aa5dce399fd11558456653794608be6e0e18b41f018522316afb"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/card/drive.628e64f5e5.mp4",
+          "bytes": 904690,
+          "sha256": "628e64f5e58a73dc08ed1c6eee910d682cc308f0db1472ed4764e2bc5c428669"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/card/drive.6b222e8d52.jpg",
+          "bytes": 26499,
+          "sha256": "6b222e8d524a0d10f47e5b1f1b5c5154871b0253372d0569ef78c663dc045ed9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/environment_maps/pisa_diffuse_rgb9e5_zstd.3094075b9d.ktx2",
+          "bytes": 23417,
+          "sha256": "3094075b9db292f17333b089aa9c2b2b1ac31aa6cceb6ced3f849f3aafcf09c2"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/environment_maps/pisa_specular_rgb9e5_zstd.b5eddbb378.ktx2",
+          "bytes": 6792052,
+          "sha256": "b5eddbb37839319b5604a7bd97c6916e9351f73d872138d91b0917169285e42d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/Grass004_Color.f8f3d437a6.jpg",
+          "bytes": 589798,
+          "sha256": "f8f3d437a67c06e2185f2e04dae1c40c3d1c267d8d941a2960d2ddf64964ea32"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/Grass004_NormalGL.1772722693.jpg",
+          "bytes": 932605,
+          "sha256": "17727226939e48c86b5cf311f223a58fdfbfed003f9f146b319cff503fb36407"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/Grass005_Color.4a57080938.jpg",
+          "bytes": 496795,
+          "sha256": "4a570809380275fdd4e99b0642dd09220e7905a5e173877f1a0d3de6c13d3477"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/Grass005_NormalGL.7321948f8c.jpg",
+          "bytes": 734742,
+          "sha256": "7321948f8c3af4475669c57bfec1152685e7ff2a4a1d4f176c6488d30893bae6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/asphalt_04_diff.1b57098027.jpg",
+          "bytes": 1466194,
+          "sha256": "1b570980279260d3a319e6bf18ed7449e6d15b579ff7c7ee43c19027e5550f90"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/asphalt_04_nor_gl.f00006c6bb.jpg",
+          "bytes": 1480803,
+          "sha256": "f00006c6bb370477101b4c17cd641ba4c4ed0c7bd0144ece5024bee3dbe1e4df"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/asphalt_track_diff.516259a8a7.jpg",
+          "bytes": 1076220,
+          "sha256": "516259a8a73539691e7454efe57d623c618b6596b65871d21bd5b73d989cb9b4"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/asphalt_track_nor_gl.82c06ee8c3.jpg",
+          "bytes": 879071,
+          "sha256": "82c06ee8c3f2ac3ef8215c51b8db20b466fc8701fa61469ab1ea804bbc8284a7"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/asphalt_track_rough.232b4d70b5.jpg",
+          "bytes": 356954,
+          "sha256": "232b4d70b5d624ffbc6ef3d545fe7b9124c641612b4773c52f69e2957ed08cca"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/brown_mud_dry_diff.e7780f6793.jpg",
+          "bytes": 602047,
+          "sha256": "e7780f67935fb7c950606beca1b616e00e3b39c5d0193fc180d4363db76f40d7"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/brown_mud_dry_nor_gl.e67562c3e6.jpg",
+          "bytes": 1138457,
+          "sha256": "e67562c3e6e47faa184e01462b7a8355950843709653837e08409d29d4626c8a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/brushed_concrete_diff.1d14559f65.jpg",
+          "bytes": 235062,
+          "sha256": "1d14559f65177f876b1bf60edf1d266628cfdf72c7335eb69f16a8b33a3eaaa3"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/brushed_concrete_nor_gl.1a78fb17ff.jpg",
+          "bytes": 172151,
+          "sha256": "1a78fb17ffd570731fc580e3a1ef8e16ca6f124c8e53e6d96dd3f4d0b0697a77"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/dry_river_pebbles_diff.466096eec3.jpg",
+          "bytes": 251759,
+          "sha256": "466096eec3657170a15ad5912ae40e9485bf82329ec169b8702c08ea0f601cab"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/dry_river_pebbles_nor_gl.8ab0081f60.jpg",
+          "bytes": 388196,
+          "sha256": "8ab0081f60090f9f21ba5b53f4b6d2bd918d595c23ba01c708f11cac51944313"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/grass_ground_diff.4803f7b386.jpg",
+          "bytes": 220961,
+          "sha256": "4803f7b386ed5169d061711f65174a794a4da1da52b681a1d9b478b3b66b4f49"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/grass_ground_nor_gl.094c51bb18.jpg",
+          "bytes": 477540,
+          "sha256": "094c51bb1862ec127d7bbe5ec1fe1c735b36cae870db8df7c64b3c23fb6ec211"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/gravel_floor_02_diff.305553531d.jpg",
+          "bytes": 466361,
+          "sha256": "305553531d19df2536f2871e3c8b6a0c04bc891c7d7cb185e30d12a3ddc852b4"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/gravel_floor_02_nor_gl.25aa1eb8a3.jpg",
+          "bytes": 642566,
+          "sha256": "25aa1eb8a3fac36aa970dc45ba9b5c2e37dfd991b411b849097e3475bdd541a0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/gravelly_sand_diff.ebe577d868.jpg",
+          "bytes": 331673,
+          "sha256": "ebe577d8689d44dc814149bf6babc8a31663df8ef0fa9dae5e1a323e779a9e68"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/ground/gravelly_sand_nor_gl.c791b5a5c4.jpg",
+          "bytes": 534408,
+          "sha256": "c791b5a5c4573af2bef7d0e105787efbb5a235c521c9dfddf02e16184dbe2adf"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/gtcar.dfc9163840.glb",
+          "bytes": 3129024,
+          "sha256": "dfc91638400f958713ca257c01e7031e42f1c5450ddf46507b75c3230e2ff108"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/gtcar_shadow.26b7fce4db.glb",
+          "bytes": 75656,
+          "sha256": "26b7fce4dbb0c0a287ea892d802c8b7f0c20b5956cad617e9b116e7f9bdb3f5f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_black.8eaf18fcac.jpg",
+          "bytes": 396457,
+          "sha256": "8eaf18fcac7fa48a76a5f310fb3f2fc37a97a9d3cce52aa83bbabde3e1026f28"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_blue.dc542a5435.jpg",
+          "bytes": 1234508,
+          "sha256": "dc542a5435382b1f21768b88565dc04d3b14cfa3b19d4fb2eeafe2a9d8e4eeaf"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_green.b6ec4dcea8.jpg",
+          "bytes": 331656,
+          "sha256": "b6ec4dcea861269f19f3df7ec3c6959dd8fdf506d970d0ceaca2c9a3c28a1a9c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_pink.ff3074db68.jpg",
+          "bytes": 416574,
+          "sha256": "ff3074db68168414f584d0b2884856cedd5696c4eb1e2499307d81d52c84b3f5"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_red.8f65dbcb54.jpg",
+          "bytes": 1069546,
+          "sha256": "8f65dbcb54ceb5113260147bea892d009239e4db4e98cc6d4cf0cd6afcb1d75e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_teal.239d99e15e.jpg",
+          "bytes": 353766,
+          "sha256": "239d99e15ebeb892d7936080de0d83c04ac787bad7efa43b74984a2f73a1927d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_white.1dcc4288e4.jpg",
+          "bytes": 316348,
+          "sha256": "1dcc4288e4c8d2e52e21ba9fe5ed69c9c0c2a91fdea3b3a57383b3b22e312939"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/gt/livery_yellow.5a8824bf47.jpg",
+          "bytes": 343019,
+          "sha256": "5a8824bf476120db6d963b3e053a3094d149dceaf98f1bccb1efe1341d05beda"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/barrel.f0cb2de5cf.glb",
+          "bytes": 38232,
+          "sha256": "f0cb2de5cf38aada692bf6d6c5b1613d1fda259c1520197defb0d95e7ddc759f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/barrier_concrete.69fde09daa.glb",
+          "bytes": 133472,
+          "sha256": "69fde09daa1a5cb7523d87520aa68f7f94ee50e9ec10529f21ac7c3145f99374"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/covered_car.1c28646783.glb",
+          "bytes": 185084,
+          "sha256": "1c286467839a7d8f3a2a3fee88d7f5b1d320e06dc3cd97541657d1b358e05a8f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/crate.0d9327a38f.glb",
+          "bytes": 87384,
+          "sha256": "0d9327a38fb6bd17410e3ed4aae061acf6ddb48c1284de64d6fb5df8024ef771"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/extinguisher.b7f1c1b127.glb",
+          "bytes": 39244,
+          "sha256": "b7f1c1b1270de881ac004eeee5bac96a2fe8e8353c8d1c25d03e54c78d13fb3e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/fern.c5955ee20f.glb",
+          "bytes": 115456,
+          "sha256": "c5955ee20fc41c75f5beb2a74ba406a9901115ea9b865842c48f4ac770ad87b5"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/floodlight.459ab8387e.glb",
+          "bytes": 258424,
+          "sha256": "459ab8387eae7d18a8c24c2b1b19f7addd1eb33783558fe48f77c5a0fefc111c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/generator.219d2f952b.glb",
+          "bytes": 207676,
+          "sha256": "219d2f952b4af719b62cfc54b3b169a2b90210ff61519269e98c8f9ced7a77e3"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/grass_a.e3511e851e.glb",
+          "bytes": 233576,
+          "sha256": "e3511e851e13283846abc0bae81797b766a619ac45f936ce58cc68cc62b157a7"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/grass_b.4e47205ba7.glb",
+          "bytes": 116712,
+          "sha256": "4e47205ba77ece4dfc7de82835f1851b436e3a523b58e5615f63b441774da6e1"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/grass_c.fd7168e25d.glb",
+          "bytes": 143540,
+          "sha256": "fd7168e25dd505fedb1a31a6adce2e2b54020f03b97bd51e5aacd23d9a2ea865"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/pole.340e18ecb0.glb",
+          "bytes": 306308,
+          "sha256": "340e18ecb0ade3514c89cc0bedfb7ebf31f4f846e9a15d087768adb37ee678e5"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/rock_a.c24101daf7.glb",
+          "bytes": 107108,
+          "sha256": "c24101daf7fe7e693a225b4db2722fc817afad597312a2818e6bbce1e74d3f31"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/rock_b.0f2a440ee6.glb",
+          "bytes": 105896,
+          "sha256": "0f2a440ee609c26adb20d7a3ccfd11aef2f168b96ae20393cc53746a808164e0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/rock_c.13ed7e9cf5.glb",
+          "bytes": 158212,
+          "sha256": "13ed7e9cf58013609854fd9a8006d5c75d9f6fd0ec0d5ba2fdfb4880e092cfa9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/rock_d.3b4244697d.glb",
+          "bytes": 128424,
+          "sha256": "3b4244697d3fb2e23e14c7f24e0d96138ea97b69d2edbd6db17a49909134449e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/shrub_a.cb3e8e48bd.glb",
+          "bytes": 173544,
+          "sha256": "cb3e8e48bd34ab38ebce23ad5baf83cc8324a92f3996f85df58e093644b95e2e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/shrub_b.80f0e0e9b6.glb",
+          "bytes": 190940,
+          "sha256": "80f0e0e9b61a5daa52d9d66f525f399fafdd3b5212aee762c11c350b39961552"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/shrub_c.a0a8f9782a.glb",
+          "bytes": 199588,
+          "sha256": "a0a8f9782ace538adf1de182b400202511ee06dc2339aed2be8a74f7943a468e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/street_lamp.7fe1dbee92.glb",
+          "bytes": 86000,
+          "sha256": "7fe1dbee92ae47f68d1de2bba4df3e6d369a9b242217ecb3488bfe510d85dcbb"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/tyre.750fd9b6bb.glb",
+          "bytes": 92684,
+          "sha256": "750fd9b6bb7d485a3bf3d6383135491e60de91a2743153e3b30b734055cd178a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/utility_box.260e96c89d.glb",
+          "bytes": 89352,
+          "sha256": "260e96c89de8f41949f6f98fdc9e02bcd816b301bcd1f44e0db441142c20e87a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/weed_a.47884327fa.glb",
+          "bytes": 320960,
+          "sha256": "47884327fa7c28c833b295542d34ab41fb8f90d137445967ba11253200e3a005"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/haven/weed_b.d451ab4a8f.glb",
+          "bytes": 177588,
+          "sha256": "d451ab4a8f2a5d02456eac7524520cf8115299feea270489ca84ecf1864e5d99"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/kit/garage_scene_people.e21157ff83.glb",
+          "bytes": 8861804,
+          "sha256": "e21157ff83337181697a11052963804e422d53b285f2d7b1b647de078ec228e5"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/livery/livery_blue.8b123f5ac3.jpg",
+          "bytes": 160523,
+          "sha256": "8b123f5ac38e00aa07e6e01e74dd3f941ffe2eccffdab187351345d1888ac47d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/livery/livery_red.a2c13151d0.jpg",
+          "bytes": 165399,
+          "sha256": "a2c13151d0f716c3a969e96d55c4af8b0fd288870bfe846f8a4eb548046a3454"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/probes.2388413585.jpg",
+          "bytes": 1086232,
+          "sha256": "2388413585ec12f5aabdd120f468e4c985f49ab5982586c13591496b9b89264b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/aero_12.5dc1e6e13e.glb",
+          "bytes": 38444,
+          "sha256": "5dc1e6e13e3abe40f235695b103f125eb8de41f7d8a65ba17d7499f893b4dd12"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/aero_7.7d2fef7eec.glb",
+          "bytes": 38432,
+          "sha256": "7d2fef7eec16777fa49164131d095d5df4571c0867e14e117e164b5308937c49"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/barn.3a48e25441.glb",
+          "bytes": 326684,
+          "sha256": "3a48e25441cdb395c3793c1604a44bf99ac54c37d54e2bce5c4535c345e56924"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/board_100.1f27656e24.glb",
+          "bytes": 60568,
+          "sha256": "1f27656e244a49252a56752441b6f3ce0a45087b9542c2db55a2d4a3cbe3df07"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/board_200.81df32a696.glb",
+          "bytes": 61520,
+          "sha256": "81df32a6960fa5b718ebc3940e8e87889f0283dd1fc0ec59a57b37f158df24ef"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/board_300.5a898b5e07.glb",
+          "bytes": 61444,
+          "sha256": "5a898b5e077a7319c3204ac39b0dfe77131af12da0cdbe920e13f116b6a13a3a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/cones.c77f2582d6.glb",
+          "bytes": 52996,
+          "sha256": "c77f2582d6d3f8dad3b65b47bcb5c2b2192a1e4400bfa38c692b5dcc64a50e13"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/crowd_cast.75665fd029.glb",
+          "bytes": 4195932,
+          "sha256": "75665fd02903c52f17f472d7455137fd4d3fb050f53aee153960d25aa0592f01"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_12.109c66a900.glb",
+          "bytes": 61464,
+          "sha256": "109c66a900fa3f233ad520e55bcf33e9abc888e3fd27dbd4afbbe81b2ebeab61"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_23.fd6038c68d.glb",
+          "bytes": 61440,
+          "sha256": "fd6038c68da6551d5bac6e3742b9242db6d52cdfb54f5ef4b8d3727ad198bd0a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_31.451a95f2e7.glb",
+          "bytes": 61460,
+          "sha256": "451a95f2e77f58637d9329f7c2b4e0a097de1362a6de50c8c4596eb073b4dbbf"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_4.b2c8639ed4.glb",
+          "bytes": 61444,
+          "sha256": "b2c8639ed4e45982948bc9becff18db227d5ea84bb424c4972dba6c823437715"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_55.6e312b6e03.glb",
+          "bytes": 60780,
+          "sha256": "6e312b6e033ce574ceb8eb15795f8b1a99dda99e6f6aedae187e7f4308b567c6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_61.dd6a531823.glb",
+          "bytes": 61452,
+          "sha256": "dd6a531823e17a8dc258633a1cdd2e8e184c7be0e47bc2381112b17ae0e0c175"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_7.fc928be406.glb",
+          "bytes": 61448,
+          "sha256": "fc928be4061fcd658e667a41e4eb20aee65d3782c9460af94997652a810b9a26"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/driver_90.bfccefb415.glb",
+          "bytes": 61468,
+          "sha256": "bfccefb4159e26d04f9f1b455197a587af1910d0b100dc3a0db4e7bf7640f602"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/gantry.e558146fef.glb",
+          "bytes": 455108,
+          "sha256": "e558146fef9ad141436934a9d8ea76b6bfd81dbfe3e1114764c8592fe129ef68"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/garage.e019e843f3.glb",
+          "bytes": 494128,
+          "sha256": "e019e843f3da31625bf96f3d685b09b6ea3d09405a13a5aa756670e4bbade59d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/hoarding_0.b93c6d51b6.glb",
+          "bytes": 115500,
+          "sha256": "b93c6d51b665439a898b5bed230586f27b1fd50c13a0d63356e8ef3a17302fa2"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/hoarding_1.37f8ef5455.glb",
+          "bytes": 112292,
+          "sha256": "37f8ef54559f01caa6c9b7125de8b1400e4c8500294efecdb04b019339fdd83e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/hoarding_2.389d1516af.glb",
+          "bytes": 125272,
+          "sha256": "389d1516af82d41deb5a93ff37925ae5f6a318101d076e4e4de1a00fa0ac026b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/hoarding_3.d60cc49f3a.glb",
+          "bytes": 108328,
+          "sha256": "d60cc49f3acfa486e046528d9f143974d2e6829fc8610777f9534835fab825ac"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/hoarding_4.9e18c6f66a.glb",
+          "bytes": 111836,
+          "sha256": "9e18c6f66a286308735a65bd3148fbcfb01a2a9251f02b3e49854ccd94e45f83"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/hospitality.c959b0527a.glb",
+          "bytes": 446012,
+          "sha256": "c959b0527a1c92fdc91fbff43b9a8282d06ca667545a4e76ecb7d841c1bdca93"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/house.4e6633f7e5.glb",
+          "bytes": 505388,
+          "sha256": "4e6633f7e530a0790f16db2aa8e472b04abf32680e102a34cd1dfbb8a2b5e4bd"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/main_stand.172bb44385.glb",
+          "bytes": 1323356,
+          "sha256": "172bb44385905f460de530db28695738d5f86230f8db2069a22a979cdd608b67"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/marshal.e769f0dbc7.glb",
+          "bytes": 161264,
+          "sha256": "e769f0dbc7202812f57b3a758cb0ffd8c1be7d7270f48b798abad914c454153d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/pit_building.964a437635.glb",
+          "bytes": 502592,
+          "sha256": "964a437635504b417318264fb72d76e728c2c7a8ec73d696638f093d38d97321"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/pit_kit_0.db429018ea.glb",
+          "bytes": 335248,
+          "sha256": "db429018ea6ae0cdd1490e7f1328dbb4606080f4a2330bb031574b83ead615eb"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/pit_kit_1.0b67b707b7.glb",
+          "bytes": 263516,
+          "sha256": "0b67b707b77a127fe1cb321dc19ee750f6e25590ff0c23fd36240a8ef832f1e6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/pit_kit_2.774073b54f.glb",
+          "bytes": 298200,
+          "sha256": "774073b54f3ef2d73e3bae63b98e9d6ec453862fec0d5935479653a288f36405"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/pit_perch.7c376aba3b.glb",
+          "bytes": 149876,
+          "sha256": "7c376aba3bd2ca26a61ffcc719e011efa485673b47d8c1ed97b4ef3208a71c14"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/pit_upper.7df3102b6b.glb",
+          "bytes": 304500,
+          "sha256": "7df3102b6ba45eded908ee137ee405889616ccd015b380002686be9ab1c75cd6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/pit_wall.9179e77959.glb",
+          "bytes": 108696,
+          "sha256": "9179e779594a68e72d60c42d52b9a510d3443df44f52619138733a599cdb77f6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/shed.6ea87d735c.glb",
+          "bytes": 82012,
+          "sha256": "6ea87d735cbae74c48c28b56a0c937ed8e8f3d411baa458701b633f8e64c93f6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/stand.bab547f849.glb",
+          "bytes": 2321784,
+          "sha256": "bab547f849b6c1b36590aed64dffb5083502b4b36a6cfcd8aca6c1b8f37b7232"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/props/timing_tower.4b562b7cc0.glb",
+          "bytes": 240828,
+          "sha256": "4b562b7cc09d806f8f2601111b4ff785da6f506935f4913e0e3db3005675d07e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/fern.4b33d56849.glb",
+          "bytes": 1680924,
+          "sha256": "4b33d56849f6e57d93b9c25a707f93aa6702ce2d65df7d68057e784232f3738f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/grass_tall.73e45d2a50.glb",
+          "bytes": 3183208,
+          "sha256": "73e45d2a50c2cfaedee8206b5603cb10b6d59be94b7d4c6501a4a929b7f781ab"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/rock_hero.0872442358.glb",
+          "bytes": 42024416,
+          "sha256": "0872442358c20bd628776293d76c8c7ff0122b447eed421273b3a8043b763144"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/rock_hero_lite.45787a8c42.glb",
+          "bytes": 658076,
+          "sha256": "45787a8c42c45ebbea71ed0acdc3dae397bb0022cfc8aa5fe26ad4365da6f9f2"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/tree_deciduous.65529d064c.glb",
+          "bytes": 45918916,
+          "sha256": "65529d064c403d50ddf8c84a8b073d187facf55da99a3dd9126a391eff040486"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/tree_deciduous_far.19ebc4b580.glb",
+          "bytes": 2021860,
+          "sha256": "19ebc4b580feb2acbdcd215eb9767ffcb60c42c5c398e4c8c7520855ac1dbc58"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/tree_deciduous_lite.9f8569cac1.glb",
+          "bytes": 3972484,
+          "sha256": "9f8569cac18f3a6b52269be5c15f1bc258031cf04465728d3d260a729138abc4"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/tree_pine_hero.109530143c.glb",
+          "bytes": 31262320,
+          "sha256": "109530143cc744931c019a5e11cf8b3a67029f852845b4ae861e37a653550ebf"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/tree_pine_hero_far.d032ddd362.glb",
+          "bytes": 2781976,
+          "sha256": "d032ddd362cc0976ad140dfe4127f81f1c49e98e5428b09e053df2c91d7e312e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/tree_pine_hero_lite.7b3730df10.glb",
+          "bytes": 3842148,
+          "sha256": "7b3730df10a0f494966845d07164872203f6513c1471d2bb18c784dec03e0c20"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/scenery/wildflower_orange.5f6dc9a74e.glb",
+          "bytes": 2707940,
+          "sha256": "5f6dc9a74ebca24a4d77400c5bf9bcf7f66c2e91b2ef0c6208d5beb5e3887ea5"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sky.77d7e80873.png",
+          "bytes": 2963587,
+          "sha256": "77d7e808732533580f1684621627fdd62ac0f2957439e977cc45f460aa137b32"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/smoke/flame_end.fdec351f6f.png",
+          "bytes": 86302,
+          "sha256": "fdec351f6fbcadb1b919981b13a1062cc1570c15a80860dca9c88d17a3c361b8"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/smoke/flame_jet.7b8ebffcf9.png",
+          "bytes": 488156,
+          "sha256": "7b8ebffcf9afb5925fcb9a988ffbd961fc091406a38269a2b9bd537977f3d9d2"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/smoke/flame_side.e7025adbc2.png",
+          "bytes": 54106,
+          "sha256": "e7025adbc20627cae9d344326c9917122fa775617da88a1c61d680438683ae47"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/smoke/half_a.92cf036a1e.png",
+          "bytes": 1594361,
+          "sha256": "92cf036a1e6f4b4480ea893a59337144e3b0c7cfb69a3b04b41b3b6e3b438db0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/smoke/half_b.4314095f3a.png",
+          "bytes": 1245276,
+          "sha256": "4314095f3a97d0148b9e498f2cf0310dcc20a3bd79cd86bf3a1cecb660ff7243"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/smoke/smoke_a.f137769978.png",
+          "bytes": 6004833,
+          "sha256": "f1377699780938de09563b1352fe2814df46bd5cce6b39fa4bdc156ea9df72d6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/smoke/smoke_b.50e8aafcf0.png",
+          "bytes": 4332962,
+          "sha256": "50e8aafcf0a2a95376d871a67b6fafa1f059b89253c4bdf03c0f9f35fd0344ef"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_2500.d3cea5d1d5.mp3",
+          "bytes": 71098,
+          "sha256": "d3cea5d1d524b72cf6cf80b31326eeaeb686166a314c38bff26d56563d939bee"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_3000.b4c75cbba7.wav",
+          "bytes": 511638,
+          "sha256": "b4c75cbba73d0839c80b86595c0f82d14d69ba7dea1fe7ed3f1e5f57dad98753"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_4500.6103d99775.mp3",
+          "bytes": 71098,
+          "sha256": "6103d997759513288f5479059223b75038bac0728a45a5a8297fcecb8b0af806"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_a_idle.21298c0c83.mp3",
+          "bytes": 129192,
+          "sha256": "21298c0c83364c14dbea9914a0c23e0a73b8b46bc2c838d7ceafc782ce97d276"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_a_load_high.02bac4166f.mp3",
+          "bytes": 129192,
+          "sha256": "02bac4166f1f5ff643171a35c018ec60fee3978f26cca18266e28870d9502d1e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_a_load_low.81a01d6f6e.mp3",
+          "bytes": 129192,
+          "sha256": "81a01d6f6ea7e2c342890696d6def3849f244cdad575c66ea86f24824c86a090"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_a_load_mid.d35e6f490d.mp3",
+          "bytes": 129192,
+          "sha256": "d35e6f490d3e6e582d4db6bea7b895cf7997ca9e4e6c62cf0aedff79d3d65163"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_a_over_high.129ad89f79.mp3",
+          "bytes": 129192,
+          "sha256": "129ad89f79b9bca4d4619bfd69a6b62bf05ee222e3bc9bb66af6e0e3e62acf9d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_a_over_low.70cd3f4379.mp3",
+          "bytes": 129192,
+          "sha256": "70cd3f4379eddfb402f85a9865956f2020c8ebec68126a13ebe4dfb1a8160bf0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_a_over_mid.f0c130fc54.mp3",
+          "bytes": 129192,
+          "sha256": "f0c130fc540a1ef33178253ab0ce6768160473c1bbccb7131fd079ea035aec66"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_b_idle.21852835d9.mp3",
+          "bytes": 129192,
+          "sha256": "21852835d9fb46396688b062c57487136f0518dd042dd19f05a09ed648533697"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_b_load_high.c3e6b35aa2.mp3",
+          "bytes": 129192,
+          "sha256": "c3e6b35aa2350ba839799ae1459b98309d79c69cff1ffffc723ae1f1b628c4a1"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_b_load_low.571765def3.mp3",
+          "bytes": 129192,
+          "sha256": "571765def31e8a2047c8dc3e27aff509caa44bf0f7fd332d401cbfeccb63b8f8"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_b_load_mid.52013d1b2a.mp3",
+          "bytes": 129192,
+          "sha256": "52013d1b2ab3b5301f703940ac2e96cdda56448b11957765c5da8093cbe0a2aa"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_b_over_high.df0c4265a1.mp3",
+          "bytes": 129192,
+          "sha256": "df0c4265a1c238d97ba4a544e39401945448925f762f4e11db47364bb6d8e3fc"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_b_over_low.8fd7cc073b.mp3",
+          "bytes": 129192,
+          "sha256": "8fd7cc073b13147dfd624091c909ab028c8959909187f910c92880b50bb95b3e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_b_over_mid.2f8b63c1a4.mp3",
+          "bytes": 129192,
+          "sha256": "2f8b63c1a44f0c67e4aeb7da72d4a71193829893478b305c14f1a164ab6dc35a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_c_idle.61b1741737.mp3",
+          "bytes": 129192,
+          "sha256": "61b17417378a4317497aa6ace18432c9e9e20798f3a4fe6f561a7a91aae87ae6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_c_load_high.a7bfda66bc.mp3",
+          "bytes": 129192,
+          "sha256": "a7bfda66bc497c61a7069f418d178799cbee56242a984ea8ee9d0ec7df329aae"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_c_load_low.9033807a84.mp3",
+          "bytes": 129192,
+          "sha256": "9033807a848d58c1e0f1435505b69a0a32d452eff290a0abc2641ec6d5d1d715"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_c_load_mid.151f1df44c.mp3",
+          "bytes": 129192,
+          "sha256": "151f1df44c76daa3897b49d8a323f3ef7e741fb52c80f945873953afc2d9bc9d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_c_over_high.92ca12c761.mp3",
+          "bytes": 129192,
+          "sha256": "92ca12c7611070955dce2838915f65412878e07169acf6a2f82d9a64cf308270"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_c_over_low.7813a0e203.mp3",
+          "bytes": 129192,
+          "sha256": "7813a0e203654f55b50e89aabdaaafc01ca4f78e514aa32d08695d8c4adcd369"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_c_over_mid.dd84999815.mp3",
+          "bytes": 129192,
+          "sha256": "dd84999815d8e7a52e6f11f5423792448db0e754805203bc9638aa0603aec976"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_high.3d534cc25b.mp3",
+          "bytes": 71098,
+          "sha256": "3d534cc25bb3a7ff69977a0685b6487acd183c013421e01ee2782474d5627523"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_idle.4395d35664.mp3",
+          "bytes": 71098,
+          "sha256": "4395d356646caeacd559f6aedadc5c8b43e8dd784e3788af30c01191a488f5fc"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_idle.ea5cc7dce4.wav",
+          "bytes": 308778,
+          "sha256": "ea5cc7dce497d3bfb2e119d61540d3ddbf05f9ed5d937f35896b97127fe3f669"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_1300.8ddd1889ff.mp3",
+          "bytes": 129192,
+          "sha256": "8ddd1889ff00c402c985f293f5f95a06ffb6823743e16e9226d5b1f7927a90be"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_2000.eb7316ce9e.mp3",
+          "bytes": 129192,
+          "sha256": "eb7316ce9e4c039830aa0c6b114fefeee927f6c5db2019bb69faa2ff1304c234"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_3000.0c1a493b00.mp3",
+          "bytes": 129192,
+          "sha256": "0c1a493b002ac66a1641537a3db28a9d7e9bbfc1a051b3380ffd8b2a6500b231"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_4500.9a535b283c.mp3",
+          "bytes": 129192,
+          "sha256": "9a535b283caf78661e61f52d6c1dd815ae7839a64df5c0daf4aaf5f88416e1b0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_6000.b3c8cb934b.mp3",
+          "bytes": 129192,
+          "sha256": "b3c8cb934b0b2d20ac4addcfa92e282aa7249ffc93c95273212f1695c0210df7"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_high_a.5ce8a6016b.mp3",
+          "bytes": 129192,
+          "sha256": "5ce8a6016b991b7d34f23db1b08ce06042a1f065072fbeeb7f1b13d5a1e5fa6c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_high_b.3e11e48466.mp3",
+          "bytes": 129192,
+          "sha256": "3e11e48466f51f93630bcbacd36f4a064b5be9c32518da9a6fa5fad45958452c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_high_c.a08ad743dc.mp3",
+          "bytes": 129192,
+          "sha256": "a08ad743dc105ee3dd8de81424d19a1111e50cf3e2c28712843dac9bc9276e2a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_low_a.c9173bd896.mp3",
+          "bytes": 129192,
+          "sha256": "c9173bd896937569660742eac8b886302da5c6195f97dd780401ff44eb60d422"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_low_b.49e720bd86.mp3",
+          "bytes": 129192,
+          "sha256": "49e720bd86dda76601dc728bcf034ebd9e7c42501236352a76dcf06bb633cf52"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_load_red.ac6d0ba70d.mp3",
+          "bytes": 129192,
+          "sha256": "ac6d0ba70d78091cabfe2ea3acc9043b25c8e9e4cc58e7c3a6b66d8d43b0ce24"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_1500.86c7c16972.mp3",
+          "bytes": 129192,
+          "sha256": "86c7c16972c7c541c2255311439324a186696aed056728a98080dab7c1af3ab2"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_2500.65e74ac317.mp3",
+          "bytes": 129192,
+          "sha256": "65e74ac317cf0d68b045055d009c981d8a5d109cfa4a81761f98292388637e90"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_4000.ae6626dd28.mp3",
+          "bytes": 129192,
+          "sha256": "ae6626dd284b3cae343485e0c659c3be9c766a971fb9db1e646244fd18cc92a6"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_5500.bac35acb7c.mp3",
+          "bytes": 129192,
+          "sha256": "bac35acb7c462f18ec0646e55a8199267a06b0f07f4337221d575c33289c9fd9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_6500.0d4b9a25a7.mp3",
+          "bytes": 129192,
+          "sha256": "0d4b9a25a7ee76b1e8266de9edc15c5a489f7c8701be5eb8dc96e16bc3007f83"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_high_a.b6bb6e1c4a.mp3",
+          "bytes": 129192,
+          "sha256": "b6bb6e1c4abc4a55a9bfcfff2ebb69e4523b75a914ceb0507d8fd71a3c5567ea"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_high_b.58d157f71d.mp3",
+          "bytes": 129192,
+          "sha256": "58d157f71d5cd17e6ffdfd5395d428c90e08e158723edf5b574afa5468edfc88"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_high_c.d6157a9bc9.mp3",
+          "bytes": 129192,
+          "sha256": "d6157a9bc95c5d40dc73d5b4fc46c466b039943b8fdd0acad65d6a0c7f4fcd9a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/engine_over_low.0351373f7f.mp3",
+          "bytes": 129192,
+          "sha256": "0351373f7f9409dde2c23567b6ec794780a8a8f42d7ac4e3439106547744bf10"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/gear_change.e7384cd3fc.mp3",
+          "bytes": 8820,
+          "sha256": "e7384cd3fc429bd8975ef50fb991137b46b9622c7555e8cdf074a0430334ae9e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/grass.011d4a93bd.mp3",
+          "bytes": 97009,
+          "sha256": "011d4a93bd9af90563c924f02ed9cb4dca3af4a618eeb0101347afdf6c252fe9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/gravel.7dcf091d66.mp3",
+          "bytes": 97009,
+          "sha256": "7dcf091d666bd748e2d2c3d928ec8ed6eba0dccd1d0ef2fafb7d682192daec9c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_car_heavy.51fedea649.mp3",
+          "bytes": 24702,
+          "sha256": "51fedea649cfcc3665fb31622ceaba3c37a06bba9c0d0d1e0f43992fe3305e2a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_car_tap.d9800bc48f.mp3",
+          "bytes": 12163,
+          "sha256": "d9800bc48f88d735ec4cc4c09f6d83d1e8c734795cfb3e0ec773a7694360f907"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_rail_heavy.3b3e4db6d2.mp3",
+          "bytes": 24702,
+          "sha256": "3b3e4db6d2b606b7855cc98bc40c8afae84bc8fe2c93685755dc3a1a189ffbd4"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_rail_tap.7f549aae90.mp3",
+          "bytes": 12163,
+          "sha256": "7f549aae901f04278554cece506dcb814d228fe619725926c59c8229ecea38ad"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_tyres_heavy.1106d1b960.mp3",
+          "bytes": 24702,
+          "sha256": "1106d1b960e7c53a76d5a25fd37dbc5307363adc0110a67ea4c23c5aa1182e5a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_tyres_tap.6810667971.mp3",
+          "bytes": 12163,
+          "sha256": "68106679711b9cdcdee8ddd7189490dae5123d1c5d4f2a96b7d06094b351d062"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_wall_heavy.89b682f295.mp3",
+          "bytes": 24702,
+          "sha256": "89b682f295bac3f455bfa40caced8ce2718d1bb07c70113ec3db647b6c47ebf9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/hit_wall_tap.a4bbb7c221.mp3",
+          "bytes": 12163,
+          "sha256": "a4bbb7c221e8fe8481593e58509236c26fca365883c10abe0aa93c716f06980d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/kerb.a0ff31f678.mp3",
+          "bytes": 97009,
+          "sha256": "a0ff31f6786085c2a405a47ccda4f6ee90a5a39c29b7364f26c237ee4c7da13c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/lap.76078db67a.mp3",
+          "bytes": 17179,
+          "sha256": "76078db67acbdbbc2ceb867067b83e8828504cae0deaad72c0c54b6214fde25a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/made.9954788307.json",
+          "bytes": 2852,
+          "sha256": "99547883071dd634b5c1764f099f1412422d8ff6fc384b3647845171a08a819c"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/menu_move.26b040ef9e.mp3",
+          "bytes": 8820,
+          "sha256": "26b040ef9e32f16edc01a9e46a4b15b2646c6a1e258c2ba9694a9534caf35ba8"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/menu_music.8d860388ed.mp3",
+          "bytes": 353218,
+          "sha256": "8d860388ed1b10f8216bf7ca599fb2fc009aa04697d62f4a7017093bcc335f88"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/road.c268bd75dc.mp3",
+          "bytes": 81547,
+          "sha256": "c268bd75dc1e53803c637ecbfb80c756ab42062509b83e7ab65f9692d8370e7f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/scrape_car.d22bed0b06.mp3",
+          "bytes": 65244,
+          "sha256": "d22bed0b0603196e29b96cc00a9c112d35c1e21ca11768f77b358eeea64620c7"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/scrape_rail.c74fff2145.mp3",
+          "bytes": 65244,
+          "sha256": "c74fff21451e94d4a17110330f6d999e9eb545fe9ff20dd1d16e3d6f12ef689d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/scrape_tyres.afa55da100.mp3",
+          "bytes": 65244,
+          "sha256": "afa55da100533922002b6c948b148c80f21941898b2490d8c74e04683b3a7657"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/scrape_wall.ed25608ca4.mp3",
+          "bytes": 65244,
+          "sha256": "ed25608ca438f2858df9667f3c2a41eaf60f86494e73fb9952a10fe796097698"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/sounds.56d6d9278f.json",
+          "bytes": 36335,
+          "sha256": "56d6d9278f959bf40fe5b8c2e9367e530e9c06e3fabe9fa185ab8e8704a1859f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/start_light.bc24cd661c.mp3",
+          "bytes": 8820,
+          "sha256": "bc24cd661c0d912279f87d685257b112995d6870ea5325b7485a5b8f8848f11e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/stones_1.eadad79b86.mp3",
+          "bytes": 12163,
+          "sha256": "eadad79b86af87851c0c42bc1ba4894348a0e6b04c240d552d911826d24548d0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/stones_2.c36208af08.mp3",
+          "bytes": 15089,
+          "sha256": "c36208af08eea7fcd5d52a2fd6b6847c16cff1021ea39ebaceb426c11f10216f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/tyre_howl.e3f864a432.mp3",
+          "bytes": 81127,
+          "sha256": "e3f864a432230b6c810f75cd08c8a28f8dc6a2d5ba0a81322e9aea056ce04c6a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/tyre_lock.a7b9981275.mp3",
+          "bytes": 81127,
+          "sha256": "a7b9981275be07a64c038099c1fca5119a77526492941ad91e172459a2644c9a"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/tyre_slide.ea037d3208.mp3",
+          "bytes": 81127,
+          "sha256": "ea037d3208b16adef20cd2a79f13d036e3450441ee01141642c85d1e4e88975e"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/tyre_spin.1800acffa1.mp3",
+          "bytes": 81127,
+          "sha256": "1800acffa1c2ab39d9ccc7a2161427d9fdc187052debd9d9359e8c2dc5577abd"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/tyres.9a4d43b02c.wav",
+          "bytes": 299958,
+          "sha256": "9a4d43b02c587cade8a4964c71423a9a67796d17d324cb243ea980570923e2af"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/tyres.ffef154909.mp3",
+          "bytes": 81547,
+          "sha256": "ffef15490945757dfc50caf7a22e0e0150efd95a7256c3e26c924a17b590f6e0"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/sound/wind.ddbb369233.mp3",
+          "bytes": 81547,
+          "sha256": "ddbb369233ef9b22334a21ef3f527deefdb21333d0f05f97753cc5d43bb232ae"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/study/hornbeam_a.787934a918.glb",
+          "bytes": 3677084,
+          "sha256": "787934a9185b615ef55c3bd94127900bf15d9dff5e9fcde745a0c17343420ae1"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/study/marshal.dceeebde46.glb",
+          "bytes": 1220000,
+          "sha256": "dceeebde46a7dca6677e6a4b1a4601d9f361ce76948c5ebec2c3174e80ec3e61"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/bark.31f90d0aff.jpg",
+          "bytes": 123625,
+          "sha256": "31f90d0afff0a29d8c0e081325e5e29cde3d61bcb7f451d4dd37c4f92b0b39a9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/far.d312b0e82b.png",
+          "bytes": 3811354,
+          "sha256": "d312b0e82b490e5b45eadcb1541b62884199a5d35b2cd974c716ad2cfe5c08a9"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/far_n.872880d063.png",
+          "bytes": 4008191,
+          "sha256": "872880d063080b93d4403e27fe309ed14607d031b54b53b752a780dd647b458b"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/leaves.29f9772f08.png",
+          "bytes": 2560912,
+          "sha256": "29f9772f08383c230b0587b8a5cc761da792e78bfd86c38a941533971d92ed6d"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/lime_a.a35538e620.glb",
+          "bytes": 2536080,
+          "sha256": "a35538e62082ac55e154a186abcf2560af18f03f0eb8704f621ab712ac5af69f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/lime_b.05d6e03261.glb",
+          "bytes": 2552944,
+          "sha256": "05d6e032619d38d62d7315f2bc460013a44646db196521d2d88532389d994e81"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/oak_a.19ab6d9faa.glb",
+          "bytes": 2535808,
+          "sha256": "19ab6d9faa1a81393a07e88a12e2653a99360d8791be59f72548d00f3195ed75"
+        },
+        {
+          "path": "web/tachyon-sprint/original/assets/trees/oak_b.a46e5fcde1.glb",
+          "bytes": 2530584,
+          "sha256": "a46e5fcde1d4cdaeeb6a390d57c9275c08bf0c9025cd851d8d1f009219a4ed0f"
+        },
+        {
+          "path": "web/tachyon-sprint/original/car.abd6f3671c.js",
+          "bytes": 114514,
+          "sha256": "abd6f3671cf914fe4185ec1c349da05efbc1cf99880b09b505f1fb8b89631c92"
+        },
+        {
+          "path": "web/tachyon-sprint/original/car_bg.967b3e79d8.wasm",
+          "bytes": 42324111,
+          "sha256": "967b3e79d801f957c9e6abb90e66f4d269358182484df9924af064190cd61707"
+        },
+        {
+          "path": "web/tachyon-sprint/original/config.js",
+          "bytes": 30029,
+          "sha256": "f4c2fac24c4eef4db357c768cc0078ded6e38ae084d24192910b65c59d5ddfec"
+        },
+        {
+          "path": "web/tachyon-sprint/original/game.2996074fdb.js",
+          "bytes": 151916,
+          "sha256": "2996074fdb59858f0740eeb187c7a7ac801434b3bd5e2b6dd8e6ae4b9d8798c3"
+        },
+        {
+          "path": "web/tachyon-sprint/original/index.html",
+          "bytes": 88145,
+          "sha256": "a7647cc07d249d1f9a95c632fccf67f0df35203d9079d34e1cf176a6d85051d1"
+        },
+        {
+          "path": "web/tachyon-sprint/original/sound.d595212dbc.js",
+          "bytes": 54732,
+          "sha256": "d595212dbc6c4dfb9a064bf058a7476b6b4bd660ef5dda03bb35e3fce6915a36"
+        },
+        {
+          "path": "web/tachyon-sprint/original/wait.236f35bda4.jpg",
+          "bytes": 42817,
+          "sha256": "236f35bda4fbf834c215d89cb949eabbf9eaa0afc41a390efc37e19531802fba"
+        },
+        {
+          "path": "web/tachyon-sprint/thumb.png",
+          "bytes": 181828,
+          "sha256": "4b3e974fa8e7053db14e1a34aa95b0af969b389e56478adbc589ca35046550f5"
+        },
+        {
+          "path": "web/tachyon-sprint/tv.html",
+          "bytes": 520,
+          "sha256": "710a58ddc9820fd7f94834fcf2f0a611dc0ba87b4a526e41cd749f1799df473f"
+        }
+      ]
+    },
+    {
       "id": "alien-shooter",
       "zh": "孤胆枪手 TV",
       "en": "Alien Shooter TV",
@@ -10994,6 +12587,29 @@
           "path": "web/claude-of-tanks/zh.js",
           "bytes": 11200,
           "sha256": "9616df8b77939c6cf2ac4a5e2b0f5d086e8eb63cf39f5bb9380b9929227e8298"
+        }
+      ]
+    },
+    {
+      "id": "frontline-warfare-deathmatch",
+      "zh": "Frontline Warfare: Deathmatch",
+      "en": "Frontline Warfare: Deathmatch",
+      "author": "@robot",
+      "category": "action",
+      "upstream": "https://www.spawn.co/@robot/frontline-warfare-deathmatch",
+      "playUrl": "https://ecojust.github.io/pureTV/games/frontline-warfare-deathmatch/tv.html",
+      "externalPlayUrl": "https://www.spawn.co/@robot/frontline-warfare-deathmatch",
+      "kind": "hosted",
+      "files": [
+        {
+          "path": "web/frontline-warfare-deathmatch/game-config.json",
+          "bytes": 310,
+          "sha256": "55cd56a6714813312743ac9daf96e916abd75000a355d250ff37bf24e1a7838a"
+        },
+        {
+          "path": "web/frontline-warfare-deathmatch/thumb.png",
+          "bytes": 295527,
+          "sha256": "3dd8ff10054bf365d7859f2a5814284eb27a4d0247ff1192a97ef75809396e3e"
         }
       ]
     },

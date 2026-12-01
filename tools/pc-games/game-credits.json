@@ -283,5 +283,15 @@
     "title": "Bloom Hop",
     "author": "zeveck",
     "source": "https://github.com/zeveck/bloom-hop/tree/9642dc350515038081948a10c95394b388618c76"
+  },
+  "frontline-warfare-deathmatch": {
+    "title": "Frontline Warfare: Deathmatch",
+    "author": "@robot",
+    "source": "https://www.spawn.co/@robot/frontline-warfare-deathmatch"
+  },
+  "tachyon-sprint": {
+    "title": "Tachyon Sprint",
+    "author": "Satyam Kumar (@_satyam_ai)",
+    "source": "https://github.com/satyam-fp/race/tree/48623f4acf86ca3a7e1747c94b9cb25733b4ca13/v2"
   }
 }

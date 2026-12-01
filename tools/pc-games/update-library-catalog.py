@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from web_projects import emberwake_originals, web_projects
+from web_projects import original_assets, web_projects
 
 
 TOOLS = Path(__file__).resolve().parent
@@ -34,6 +34,7 @@ def build(root):
     groups = []
     games = []
     upstream_paths = set()
+    pages_only = set()
     for section in read_json(TOOLS.parent / 'readme-app-games.json'):
         category = section['id']
         groups.append({key: section[key] for key in ('id', 'zh', 'en')})
@@ -52,24 +53,36 @@ def build(root):
                 raise ValueError(f'Missing original game title, author or source: {ident}')
             entry = {'id': ident, 'zh': credit['title'], 'en': credit.get('titleEn', credit['title']),
                      'author': credit['author'], 'category': category}
-            for key in ('upstream', 'playUrl', 'versionCode'):
+            for key in ('upstream', 'playUrl', 'versionCode', 'externalPlayUrl'):
                 if key in game:
                     entry[key] = game[key]
             files = list((root / 'web' / ident).rglob('*'))
             if not (root / 'web' / ident / 'tv.html').is_file():
                 raise ValueError(f'Missing desktop entry: {ident}')
-            entry['kind'] = 'online' if ident in prebuilt_apks else 'project'
-            if entry['kind'] == 'online':
+            if game.get('externalPlayUrl'):
+                entry['kind'] = 'hosted'
+                # The local card needs its cover and metadata. Pages publishes the link and its notices.
+                directory = root / 'web' / ident
+                card_files = [directory / name for name in ('game-config.json', 'thumb.png')]
+                pages_only.update(path.relative_to(root).as_posix()
+                                  for path in files if path.is_file() and path not in card_files)
+                files = card_files
+            elif ident in prebuilt_apks:
+                entry['kind'] = 'online'
                 entry['apk'] = {'fileName': game['url'].rsplit('/', 1)[1],
                                 'bytes': game['bytes'], 'sha256': game['sha256']}
-            elif not (root / 'web' / ident / 'android-entry.html').is_file():
-                raise ValueError(f'Missing Android entry: {ident}')
+            else:
+                entry['kind'] = 'project'
+                if not (root / 'web' / ident / 'android-entry.html').is_file():
+                    raise ValueError(f'Missing Android entry: {ident}')
             if not (root / 'web' / ident / 'thumb.png').is_file():
                 raise ValueError(f'Missing cover: {ident}')
             entry['files'] = [receipt(root, path) for path in sorted(files) if path.is_file()]
-            if ident == 'emberwake':
-                originals = [{**item, 'path': 'web/emberwake/original/' + item['path']}
-                             for item in emberwake_originals(TOOLS / 'emberwake-original.json')]
+            if ident in ('emberwake', 'tachyon-sprint'):
+                # Emberwake launches the versioned game directly. Tachyon Sprint needs its original shell.
+                manifest = TOOLS / f'{ident}-original.json'
+                originals = [{**item, 'path': f'web/{ident}/original/' + item['path']}
+                             for item in original_assets(manifest, include_entry=ident != 'emberwake')]
                 upstream_paths.update(item['path'] for item in originals)
                 entry['files'].extend(originals)
                 entry['files'].sort(key=lambda item: item['path'])
@@ -79,7 +92,8 @@ def build(root):
     expected = {path.relative_to(root).as_posix() for path in (root / 'web').rglob('*')
                 if path.is_file() and path != root / 'web' / 'catalog.json'}
     if upstream_paths & expected:
-        raise ValueError('Emberwake original files must be downloaded from the upstream site')
+        raise ValueError('Original files must be downloaded from the upstream site')
+    expected.difference_update(pages_only)
     expected.update(upstream_paths)
     indexed = {item['path'] for item in shared}
     indexed.update(item['path'] for game in games for item in game['files'])

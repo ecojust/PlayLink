@@ -89,13 +89,14 @@ Lujiazui Drive brings Horizon Drive’s cars and controls to Shanghai. Follow a 
 Open Emberwake in the game library and choose **Esc → Save** to save your progress. After death, play resumes from your checkpoint. [Play in English](https://ecojust.github.io/pureTV/games/emberwake/tv.html?lang=en) · [Controls (Chinese)](reference/docs/guide/emberwake/README.md)
 
 <!-- game-index:start -->
-**56 games**
 
-[Racing and sports (18)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
+**58 games**
+
+[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (13)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### Racing and sports (18)
+### Racing and sports (19)
 
 <table>
   <tr>
@@ -125,14 +126,14 @@ Open Emberwake in the game library and choose **Esc → Save** to save your prog
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/tachyon-sprint/tv.html?lang=en"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>Tachyon Sprint</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (12)
+### Action, RPGs and exploration (13)
 
 <table>
   <tr>
@@ -148,10 +149,16 @@ Open Emberwake in the game library and choose **Esc → Save** to save your prog
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/frontline-warfare-deathmatch/tv.html?lang=en"><img src="game-library/web/frontline-warfare-deathmatch/thumb.png" width="180" alt=""><br>Frontline Warfare: Deathmatch</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -230,6 +237,7 @@ Open Emberwake in the game library and choose **Esc → Save** to save your prog
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
+
 <!-- game-index:end -->
 
 MAAD MAXXING requires a GPU and browser with WebGPU support. On Android TV, the system WebView must also support WebGPU. Starry Nightrider runs offline in single-player mode and stores your personal best on the device.
