@@ -11,14 +11,14 @@ from pathlib import Path
 HOST=Path(__file__).resolve().parents[1]
 OBSERVATION=Path(__file__).with_name('navigation-observation.py')
 _spec=importlib.util.spec_from_file_location('navigation_observation',OBSERVATION);observation=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(observation)
-PAGE='''<!doctype html><meta charset="utf-8"><title>pureTV document bootstrap fixture</title>
+PAGE='''<!doctype html><meta charset="utf-8"><title>PlayLink document bootstrap fixture</title>
 <script>
 (() => {
  const phase=Number(sessionStorage.getItem('fixture.phase')||0);
  const records=JSON.parse(sessionStorage.getItem('fixture.records')||'[]');
  const expected=[{save:'native initial',removed:'old',other:null},{save:'chosen low 雪',removed:null,other:null},{save:null,removed:null,other:'query write'},{save:'after clear',removed:null,other:null}][phase];
  const current=Object.fromEntries(['save','removed','other'].map(k=>[k,localStorage.getItem('fixture.'+k)]));
- const record={phase,epoch:window.__puretvDocumentEpoch,url:location.href,firstScriptStorage:current,bridgeInitial:window.JoystickDesktop?.initialStorage()};
+ const record={phase,epoch:window.__playlinkDocumentEpoch,url:location.href,firstScriptStorage:current,bridgeInitial:window.JoystickDesktop?.initialStorage()};
  let error='';if(!expected||JSON.stringify(current)!==JSON.stringify(expected))error='Wrong storage before first game script: '+JSON.stringify(record);
  if(!Number.isSafeInteger(record.epoch)||record.epoch<=0||(records.length&&record.epoch<=records.at(-1).epoch))error='Non-increasing document epoch';
  if(['save','removed','other'].some(k=>record.bridgeInitial?.['fixture.'+k]!==current[k]))error='Initial bridge snapshot differs from first script';
@@ -42,7 +42,7 @@ def main():
  shutil.copyfile(args.app/'PureTVGame.exe',app/'PureTVGame.exe')
  for name in ['bridge.js','bootstrap.js','diagnostics.js']:
   original=args.app/'Web'/name;assert original.read_bytes()==(HOST/'Web'/name).read_bytes(),'Built host asset differs from executed source: '+name;shutil.copyfile(original,web/name)
- (web/'tv.html').write_text(PAGE,encoding='utf-8');(app/'game.json').write_text(json.dumps({'name':'pureTV document bootstrap fixture','version':'0.1.0','packageName':'com.ecojust.fixture.documentbootstrap','storageKeys':['fixture.save','fixture.removed','fixture.other']}),encoding='utf-8')
+ (web/'tv.html').write_text(PAGE,encoding='utf-8');(app/'game.json').write_text(json.dumps({'name':'PlayLink document bootstrap fixture','version':'0.1.0','packageName':'com.ecojust.fixture.documentbootstrap','storageKeys':['fixture.save','fixture.removed','fixture.other']}),encoding='utf-8')
  (profile/'preferences.json').write_text(json.dumps({'fixture.save':'native initial','fixture.removed':'old'}),encoding='utf-8')
  report={'status':'running','scope':'Actual production Windows EXE and actual WebView2; isolated fixture metadata/page, not game acceptance','sourceRun':os.environ.get('GITHUB_RUN_ID'),'sourceCommit':os.environ.get('GITHUB_SHA'),'binarySha256':digest(app/'PureTVGame.exe'),'inputs':{str(x.relative_to(HOST)):digest(x) for x in [Path(__file__),OBSERVATION,HOST/'Sources/main.cpp',HOST/'Sources/EntryURL.hpp',HOST/'Sources/DiagnosticLog.hpp',*[HOST/'Web'/n for n in ['bridge.js','bootstrap.js','diagnostics.js']]]}}
  process=None;started=time.monotonic();read_errors=[];read_error_count=0

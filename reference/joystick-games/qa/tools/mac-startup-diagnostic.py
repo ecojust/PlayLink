@@ -32,7 +32,7 @@ def patch_main(original, observer):
     assert original.count(anchor) == 1
     patched = original.replace(anchor, replacement)
     anchor = 'return {game:window.JoystickGameQA?.snapshot()||null,storage,document:'
-    replacement = "return {startupObservation:{records:window.__pureTVStartupObservation||[],readyState:document.readyState,userAgent:navigator.userAgent,scripts:Array.from(document.scripts).map(s=>({type:s.type,src:s.src})),gameQaType:typeof window.JoystickGameQA},game:window.JoystickGameQA?.snapshot()||null,storage,document:"
+    replacement = "return {startupObservation:{records:window.__playLinkStartupObservation||[],readyState:document.readyState,userAgent:navigator.userAgent,scripts:Array.from(document.scripts).map(s=>({type:s.type,src:s.src})),gameQaType:typeof window.JoystickGameQA},game:window.JoystickGameQA?.snapshot()||null,storage,document:"
     assert patched.count(anchor) == 1
     return patched.replace(anchor, replacement)
 

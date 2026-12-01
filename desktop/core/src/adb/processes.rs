@@ -267,7 +267,7 @@ mod tests {
     #[ignore = "subprocess fixture; only the parent cleanup test launches this"]
     fn process_fixture() {
         assert_eq!(
-            std::env::var("PURETV_CORE_PROCESS_FIXTURE").as_deref(),
+            std::env::var("PLAYLINK_CORE_PROCESS_FIXTURE").as_deref(),
             Ok("1")
         );
         thread::sleep(Duration::from_secs(60));
@@ -298,7 +298,7 @@ mod tests {
                     "adb::processes::tests::process_fixture",
                     "--nocapture",
                 ])
-                .env("PURETV_CORE_PROCESS_FIXTURE", "1")
+                .env("PLAYLINK_CORE_PROCESS_FIXTURE", "1")
                 .stdout(Stdio::null())
                 .stderr(Stdio::null());
             #[cfg(windows)]
@@ -321,7 +321,7 @@ mod tests {
             .as_nanos();
         let mut fixture = Fixture {
             directory: std::env::temp_dir().join(format!(
-                "puretv-process-cleanup-{}-{stamp}",
+                "playlink-process-cleanup-{}-{stamp}",
                 std::process::id()
             )),
             children: Vec::new(),

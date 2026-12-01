@@ -1,6 +1,6 @@
 # 静默子午线 · Silent Meridian
 
-[Android TV 0.1.1 · APK](silent-meridian-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/silent-meridian-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/silent-meridian-windows-x64-setup.exe)
+[Android TV 0.1.1 · APK](silent-meridian-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/silent-meridian-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/silent-meridian-windows-x64-setup.exe)
 
 历史安装包（Android 0.1.0） · [Android TV APK](silent-meridian-0.1.0.apk?raw=1) · [macOS DMG](macos/SilentMeridian-0.1.0-macos-universal.dmg?raw=1) · [Windows x64 安装程序](windows/SilentMeridian-0.1.0-windows-x64-setup.exe?raw=1) · [SHA-256](SHA256SUMS.txt)
 

@@ -536,7 +536,7 @@ def print_mark(name,value,x,y,z,height,group,m,font,align='LEFT',space=1.0):
     bpy.ops.object.convert(target='MESH')
 
 # Place top markings on the horizontal part of the lid.
-print_mark('Product makers mark','pureTV',-84,43.0,13.035,6.6,top_group,ink,boldfont)
+print_mark('Product makers mark','PlayLink',-84,43.0,13.035,6.6,top_group,ink,boldfont)
 print_mark('Series mark','M12   /   R4',89,43.0,13.045,6.1,top_group,ink,boldfont,'RIGHT',1.06)
 for i,h in enumerate((2.0,3.5,5.1)):
     stripe=cub('Signal mark',(-91.7+i*1.65,42.5,13.045),(1.02,h,.07),saffron)
@@ -730,7 +730,7 @@ for i,(x,y) in enumerate(board_mounts):
     assert world_ray(top,(x+1.6,y,pcb_top-.04),(0,0,1),.17)
     assert min(math.hypot(x-jx,y-jy) for jx,jy in joystick_centers)>13+3.05
 
-print_mark('PCB ID silkscreen','pureTV  /  DA-01',0,-30.15,pcb_top+.04,2.2,adapter_group,ink,boldfont,'CENTER')
+print_mark('PCB ID silkscreen','PlayLink  /  DA-01',0,-30.15,pcb_top+.04,2.2,adapter_group,ink,boldfont,'CENTER')
 print_mark('PCB interface silkscreen','J1    8P',0,-25.1,pcb_top+.04,1.5,adapter_group,ink,monofont,'CENTER')
 for side,(x,y) in enumerate(joystick_centers):
     print_mark('Stick ID silkscreen',('L','R')[side],x+11.3,y-9.8,pcb_top+.04,2.4,adapter_group,ink,boldfont,'CENTER')
@@ -1122,7 +1122,7 @@ for grp,newname in [(top_group,'03   Front housing & palm pads'),(base_group,'07
 
 scene.name='01  ·  Assembled'
 dest=Path(__file__).resolve().parent
-scene['Source']='ecojust/pureTV • reference/joystick-design • M12 Modular Grid'
+scene['Source']='ecojust/PlayLink • reference/joystick-design • M12 Modular Grid'
 scene['Shell width / length (mm)']=[round(base.dimensions.x,2),round(base.dimensions.y,2)]
 scene['Model scale']='1 BU = 1 mm'
 scene['M12 deck']='Integral with upper housing; 25 through bores, 2.6 mm clamp seats'
@@ -1226,9 +1226,9 @@ board_floor.location.z = 26.05 + z_bottom - .08
 scene['Dual-stick shaft pitch (mm)'] = AXIS_PITCH
 scene['Daughterboard dimensions (mm)'] = [82.0, 48.0, 1.6]
 readme=bpy.data.texts.new('阅读我  ·  M12-R4')
-readme.write(f"""pureTV M12-R4｜模块化 Wi-Fi 手柄
-基于 ecojust/pureTV 的 M12-Modular-Grid 模型与生成脚本改型。
-https://github.com/ecojust/pureTV/tree/master/reference/joystick-design
+readme.write(f"""PlayLink M12-R4｜模块化 Wi-Fi 手柄
+基于 ecojust/PlayLink 的 M12-Modular-Grid 模型与生成脚本改型。
+https://github.com/ecojust/PlayLink/tree/master/reference/joystick-design
 
 01 整机，02 分解，03 USB 与肩键，04 一体上盖背面，05 双摇杆共板。各场景均已有渲染相机。
 每 Blender 单位代表 1 mm。实物维护时，拆开底壳并断开相应按钮接线，从内侧松开按钮螺母，再将按钮从正面抽出；如摇杆子板妨碍工具操作，可先拆下子板。

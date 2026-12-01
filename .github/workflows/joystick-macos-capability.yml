@@ -35,7 +35,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os,re
-          assert os.environ['GITHUB_REPOSITORY']=='ecojust/pureTV'
+          assert os.environ['GITHUB_REPOSITORY']=='ecojust/PlayLink'
           assert re.fullmatch('[a-f0-9]{40}',os.environ['PROBE_SOURCE'])
           assert os.environ['PROBE_SOURCE']=='b15beb969bfc83595143aec4ddc4817220ba8119', 'This diagnostic binds the original failure QA source'
           PY
@@ -47,6 +47,7 @@ jobs:
             reference/joystick-games
             joystick-games
             puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/checkout@v4
         with:
@@ -66,10 +67,10 @@ jobs:
           python3 - <<'PY'
           import json,os,subprocess
           from pathlib import Path
-          def api(path):return json.loads(subprocess.check_output(['gh','api','repos/ecojust/pureTV/'+path]))
+          def api(path):return json.loads(subprocess.check_output(['gh','api','repos/ecojust/PlayLink/'+path]))
           source='a73a1976e7d38ff27b8e457b933519ea66eaa949';run=api('actions/runs/44150598155')
           assert run['head_sha']==source and run['run_attempt']==1 and run['path']=='.github/workflows/joystick-catalog-macos.yml'
-          assert run['repository']['full_name']==run['head_repository']['full_name']=='ecojust/pureTV'
+          assert run['repository']['full_name']==run['head_repository']['full_name']=='ecojust/PlayLink'
           jobs=api('actions/runs/44150598155/attempts/1/jobs?per_page=100')['jobs']
           selected=[job for job in jobs if job['name'].startswith('build (triptych-02,')];assert len(selected)==1
           job=selected[0];assert job['status']=='completed' and job['conclusion']=='success'
@@ -82,7 +83,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          repository: ecojust/pureTV
+          repository: ecojust/PlayLink
           run-id: 44150598155
           artifact-ids: 14357594539
           merge-multiple: true
@@ -228,9 +229,9 @@ jobs:
           manifest={'sourceCommit':os.environ['PROBE_SOURCE'],'workflowSourceCommit':os.environ['GITHUB_SHA'],'runId':int(os.environ['GITHUB_RUN_ID']),'runAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'reports':reports,'originalAppsOpened':False,'includesDiagnosticRebuiltHostObservations':True,'installationPackagesIncluded':False,'nativeGameplayVerified':False,'files':files}
           (out/'export-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
           def git(*args):subprocess.run(['git','-C',str(out),*args],check=True)
-          assert os.environ['GITHUB_REPOSITORY']=='ecojust/pureTV'
+          assert os.environ['GITHUB_REPOSITORY']=='ecojust/PlayLink'
           git('init','-b','export');git('config','user.name','github-actions[bot]');git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com');git('add','.');git('commit','-m','Preserve independent macOS graphics capability observations [skip ci]')
-          subprocess.run(['gh','auth','setup-git'],check=True);remote='https://github.com/ecojust/pureTV.git';git('remote','add','origin',remote)
+          subprocess.run(['gh','auth','setup-git'],check=True);remote='https://github.com/ecojust/PlayLink.git';git('remote','add','origin',remote)
           assert not subprocess.check_output(['git','ls-remote','--heads',remote,'refs/heads/'+branch],text=True).strip()
           git('push','--force-with-lease=refs/heads/'+branch+':','origin','HEAD:refs/heads/'+branch)
           PY

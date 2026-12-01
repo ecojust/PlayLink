@@ -1,10 +1,10 @@
-// Authors serve and control their own game frames. The guide stays in the pureTV page.
+// Authors serve and control their own game frames. The guide stays in the PlayLink page.
 (() => {
   const {src, title, titleEn} = document.body.dataset;
   const english = new URLSearchParams(location.search).get('lang') === 'en';
   if (english) {
     document.documentElement.lang = 'en';
-    document.title = titleEn + ' · pureTV';
+    document.title = titleEn + ' · PlayLink';
     for (const label of document.querySelectorAll('[data-en]')) label.textContent = label.dataset.en;
   }
 

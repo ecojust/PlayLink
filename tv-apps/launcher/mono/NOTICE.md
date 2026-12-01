@@ -1,6 +1,6 @@
 # 第三方声明
 
-Mono TV 基于 [pureTV Launcher](../puretv/)，沿用其原生 Java、遥控器导航、layout v5 协议及设置功能，并采用独立应用标识 `com.ecojust.monotv`、原创背景与图标。
+Mono TV 基于 [PlayLink Launcher](../puretv/)，沿用其原生 Java、遥控器导航、layout v5 协议及设置功能，并采用独立应用标识 `com.ecojust.monotv`、原创背景与图标。
 
 - Copyright (c) 2026 ecojust / 桔子桑，MIT License。
 - 上游 [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv)：Copyright (c) 2026 Gathin、mclhm8182，MIT License。

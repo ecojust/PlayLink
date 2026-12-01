@@ -29,7 +29,7 @@ def web_projects(web=WEB, *, catalog_ids=()):
             raise ValueError(f'Game ID must match the project directory: {manifest}')
         project = {'id': config['id'], 'zh': config['name'], 'en': config['nameEn'],
                    'category': config['category'],
-                   'playUrl': f"https://ecojust.github.io/pureTV/games/{config['id']}/tv.html"}
+                   'playUrl': f"https://ecojust.github.io/PlayLink/games/{config['id']}/tv.html"}
         if 'versionCode' in config:
             project['versionCode'] = config['versionCode']
         if config.get('upstream'):
@@ -75,7 +75,7 @@ def stage_emberwake_page(output):
         def download(item):
             name = item['path']
             request = Request('https://dylanslife.com/games/emberwake/' + name,
-                              headers={'User-Agent': 'pureTV-game-player', 'Accept-Encoding': 'identity'})
+                              headers={'User-Agent': 'PlayLink-game-player', 'Accept-Encoding': 'identity'})
             with urlopen(request, timeout=45) as response:
                 data = response.read(item['bytes'] + 1)
             if len(data) != item['bytes'] or hashlib.sha256(data).hexdigest() != item['sha256']:

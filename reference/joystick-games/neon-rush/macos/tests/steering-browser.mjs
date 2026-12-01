@@ -30,12 +30,12 @@ try{
   try{
    const bridge=await readFile(path.join(assets,'bridge.js'),'utf8');
    await context.addInitScript({content:bridge+'\nNeonDesktop.receive({language:"zh",wifiController:{state:"available",inputEnabled:true,port:63485,addresses:["127.0.0.1"]}},{revision:0,players:[]});'});
-   page=await context.newPage();page.on('pageerror',error=>report.errors.push(error.message));await page.goto(url);await page.waitForFunction(()=>window.PureTVQA?.snapshot().renderer.drawCalls>0,null,{timeout:30000});
-   await page.keyboard.press('Enter');await page.waitForFunction(()=>PureTVQA.snapshot().model.raceTime>=.9,null,{timeout:45000});
-   row.before=await page.evaluate(()=>PureTVQA.snapshot());assert.equal(row.before.model.trackId,'skyport');assert.ok(Array.isArray(row.before.renderer.cameraViewProjection),'Renderer must expose its actual read-only camera matrix');
+   page=await context.newPage();page.on('pageerror',error=>report.errors.push(error.message));await page.goto(url);await page.waitForFunction(()=>window.PlayLinkQA?.snapshot().renderer.drawCalls>0,null,{timeout:30000});
+   await page.keyboard.press('Enter');await page.waitForFunction(()=>PlayLinkQA.snapshot().model.raceTime>=.9,null,{timeout:45000});
+   row.before=await page.evaluate(()=>PlayLinkQA.snapshot());assert.equal(row.before.model.trackId,'skyport');assert.ok(Array.isArray(row.before.renderer.cameraViewProjection),'Renderer must expose its actual read-only camera matrix');
    await page.keyboard.down(key);
-   await page.waitForFunction(target=>PureTVQA.snapshot().model.raceTime>=target,row.before.model.raceTime+.65,{timeout:20000});
-   row.after=await page.evaluate(()=>PureTVQA.snapshot());await page.keyboard.up(key);await page.keyboard.press('p');await page.waitForFunction(()=>PureTVQA.snapshot().paused);
+   await page.waitForFunction(target=>PlayLinkQA.snapshot().model.raceTime>=target,row.before.model.raceTime+.65,{timeout:20000});
+   row.after=await page.evaluate(()=>PlayLinkQA.snapshot());await page.keyboard.up(key);await page.keyboard.press('p');await page.waitForFunction(()=>PlayLinkQA.snapshot().paused);
    await page.screenshot({path:path.join(output,input.toLowerCase()+'-paused.png')});
    const matrix=row.before.renderer.cameraViewProjection;
    row.screenDeltaX=project(matrix,row.after.model.player)-project(matrix,row.before.model.player);

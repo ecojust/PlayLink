@@ -1,4 +1,4 @@
-# pureTV 开发与协议文档
+# PlayLink 开发与协议文档
 
 本文面向启动器作者、管理器开发者和 MCP 集成开发者。安装、连接和日常操作见[使用说明](docs/guide/README.md)，APK 资源见[资源目录](../tv-apps/README.md)。下列构建命令从仓库根目录开始。
 
@@ -45,11 +45,11 @@ Manager **0.4.6** 起，下载市场 APK 时会读取该 APK 同目录的 `logo.
 
 ## 电视商城添加应用入口
 
-新版 pureTV 系列启动器提供 `com.ecojust.puretv.action.ADD_TO_HOME` Activity，供电视商城在**实际安装完成后**发起添加。调用方先解析当前 HOME 启动器，只向该包发送显式 Intent；字符串 extras 为 `packageName` 和可选 `logoSvg`。不发送整个布局，也不调用受 `android.permission.DUMP` 保护的布局 Provider。
+新版 PlayLink 系列启动器提供 `com.ecojust.puretv.action.ADD_TO_HOME` Activity，供电视商城在**实际安装完成后**发起添加。调用方先解析当前 HOME 启动器，只向该包发送显式 Intent；字符串 extras 为 `packageName` 和可选 `logoSvg`。不发送整个布局，也不调用受 `android.permission.DUMP` 保护的布局 Provider。
 
 启动器从本机包管理器重新读取应用名称，检查包已安装、启用且可启动，校验 SVG 静态子集。界面让用户确认应用并选择首页或应用页中不与已有可见块重叠的空位；确认时重新读取当前布局，保存后才返回结果。新增块默认白色文字，已有块、系统块和背景保持原值。取消、已添加、没有空位或布局无效均不能视作添加成功。
 
-旧启动器没有此入口，需要先更新；原厂桌面不可假定支持。商城最低 Android 4.4，当前 pureTV 系列启动器最低 Android 8，两者分别判断。完整 `layout.json` 的读取、编辑和 ADB 管理继续沿用下述 v5 协议。
+旧启动器没有此入口，需要先更新；原厂桌面不可假定支持。商城最低 Android 4.4，当前 PlayLink 系列启动器最低 Android 8，两者分别判断。完整 `layout.json` 的读取、编辑和 ADB 管理继续沿用下述 v5 协议。
 
 <a id="layoutjson-规范与画面对照"></a>
 
@@ -59,14 +59,14 @@ Manager **0.4.6** 起，下载市场 APK 时会读取该 APK 同目录的 `logo.
 
 `layout.json` 是连接电视启动器与电脑管理器显示的**协议文件**，不是管理器私有的草稿格式。启动器负责提供系统组件、可启动应用及当前配置，管理器按同一坐标和字段绘制画布；用户确认后，将修改后的协议写回启动器并读回核对。电视端与管理器共同验证字段，不能只改一端的 JSON 格式。
 
-PlayLink 支持 pureTV Launcher 自 **0.3.6 起使用的 layout.json v5**。布局由电视和管理器共同读取：顶层 `screen` 定义坐标基准，`home` 和 `apps` 各自包含 `users`、`system`、`background`、`navigation`。不要把屏幕物理分辨率与设计坐标混为一谈；例如基准为 1920×1080，x=960 表示设计画面的水平中点。不同电视分辨率等比缩放，比例不同则留边。
+PlayLink 支持 PlayLink Launcher 自 **0.3.6 起使用的 layout.json v5**。布局由电视和管理器共同读取：顶层 `screen` 定义坐标基准，`home` 和 `apps` 各自包含 `users`、`system`、`background`、`navigation`。不要把屏幕物理分辨率与设计坐标混为一谈；例如基准为 1920×1080，x=960 表示设计画面的水平中点。不同电视分辨率等比缩放，比例不同则留边。
 
 - **users**：可编辑的应用块，`action` 直接使用当前用户已安装、启用且可启动的非系统 APK 包名。可修改位置、尺寸、名称、文案、显示状态、SVG 图标、颜色与背景色。
 - **system**：启动器提供的时钟、日期、天气、桌面设置、收藏、输入源、网络、设置、页面入口等系统组件。可以选择和查看，不能拖动、框选排布或修改属性；导入、MCP 和电视接口同样保护这些组件。调整屏幕基准时仅按比例转换其坐标，不改变布局位置。
 - **background**：该页独立的背景颜色与可选图片，与组件属性分开。Home 与 Apps 可以使用不同图片。图片存储在 JSON 中，不引用电脑路径；hover 不改变图片的覆盖与居中方式。
 - **navigation**：方向键到达当前用户块最上／最下边缘时的切页规则。默认 Home `down: "apps"`，Apps `up: "home"`，恢复首页按下进入应用页的行为；省略某个方向则不切页。
 
-同一份 v5 协议可以支持不同视觉风格：[pureTV](../tv-apps/launcher/puretv/) 与 [Nova TV](../tv-apps/launcher/nova/) 均使用 `users` / `system`、独立颜色和页面背景。Nova TV 的完整示例见 [layout.example.json](../tv-apps/launcher/nova/layout.example.json)，需 Manager 0.3.7 或以上读写；其 provider 为 `content://com.ecojust.novatv.layout`，布局和数据与 pureTV 独立。
+同一份 v5 协议可以支持不同视觉风格：[PlayLink](../tv-apps/launcher/puretv/) 与 [Nova TV](../tv-apps/launcher/nova/) 均使用 `users` / `system`、独立颜色和页面背景。Nova TV 的完整示例见 [layout.example.json](../tv-apps/launcher/nova/layout.example.json)，需 Manager 0.3.7 或以上读写；其 provider 为 `content://com.ecojust.novatv.layout`，布局和数据与 PlayLink 独立。
 
 完整示例：[layout.example.json](../tv-apps/launcher/puretv/layout.example.json)。示例中的应用包名用于演示布局，实际使用前需要在电视安装对应应用，或改为电视上已安装的应用。`system` 必须使用当前启动器返回的完整内容，不要自行增删或修改。以下为用户块和页面属性的结构片段：
 

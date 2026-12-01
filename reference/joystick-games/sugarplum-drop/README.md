@@ -1,8 +1,8 @@
-# Sugarplum Drop · pureTV
+# Sugarplum Drop · PlayLink
 
-[Android TV 0.1.3 · APK](sugarplum-drop-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-windows-x64-setup.exe)
+[Android TV 0.1.3 · APK](sugarplum-drop-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](sugarplum-drop-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/sugarplum-drop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/sugarplum-drop-windows-x64-setup.exe)
+历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](sugarplum-drop-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/sugarplum-drop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/sugarplum-drop-windows-x64-setup.exe)
 
 [用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -14,7 +14,7 @@ Windows 需要 Windows 10 1903／Windows 11 x64 和 [Microsoft Edge WebView2 Run
 
 左右瞄准，A 投下糖果；相同糖果碰撞会合成更高级糖果。保留11级糖果、连锁、圆盘碰撞物理、红线溢出判定及本地存档。
 
-改编自 [Andrew Wooldridge / triptych 的 game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078)，固定上游提交 `a7051c34fe2e7550fd206e6272f758df171855b0`，MIT 许可。原始规则、Canvas 2D 渲染及程序音效保留；此目录不是原创 pureTV 游戏。
+改编自 [Andrew Wooldridge / triptych 的 game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078)，固定上游提交 `a7051c34fe2e7550fd206e6272f758df171855b0`，MIT 许可。原始规则、Canvas 2D 渲染及程序音效保留；此目录不是原创 PlayLink 游戏。
 
 方向左右：移动投放位置；A：投放；Y：暂停/菜单返回。 START 开始、暂停、明确继续；菜单上下选择、A 确认，设置左右调整。断线、失焦、取消输入清除所有按键并暂停真实模拟；重连不会继续游戏。九键保持独立，最低在线座位控制单人游戏。侧栏显示桥接协议提供的真实客户端ID，只有源提供有效信号时才显示信号。
 

@@ -83,7 +83,7 @@ try{
  },{tcpPort:ports.tcpPort});
  const page=await context.newPage();session={page,errors:[],consoleErrors:[],network:[]};
  page.on('pageerror',e=>session.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')session.consoleErrors.push(m.text());});page.on('requestfailed',r=>session.network.push({url:r.url(),error:r.failure()?.errorText}));page.on('response',r=>{if(r.status()>=400)session.network.push({url:r.url(),status:r.status()});});
- await page.goto(url,{waitUntil:'load'});await page.waitForFunction(()=>typeof PureTVQA?.snapshot==='function');
+ await page.goto(url,{waitUntil:'load'});await page.waitForFunction(()=>typeof PlayLinkQA?.snapshot==='function');
  peer=await connect(ports.tcpPort);
  await test('all nine keys acknowledge sync and first sync does not start',async()=>{
   for(const key of ['UP','DOWN','LEFT','RIGHT','START','A','B','X','Y'])await peer.send(key,false,'sync');

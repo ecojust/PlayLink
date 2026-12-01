@@ -10,12 +10,12 @@ const games = path.resolve(process.argv[2]);
 const site = 'http://localhost:1428';
 const manager = 'http://127.0.0.1:1429';
 const cases = [
-  {slug:'last-track', visible:'.lasttrack-controller-help', legacy:'.ptv-host-info, .ptv-phone, #puretv-controller-clients'},
+  {slug:'last-track', visible:'.lasttrack-controller-help', legacy:'.ptv-host-info, .ptv-phone, #playlink-controller-clients'},
   {slug:'tetris', visible:'#battlefield', legacy:'#wifi-controller, #wifi-clients, .qr-frame'},
   {slug:'neon-rush', visible:'#primary, #difficulty-controls, #move-help', legacy:'#qr-wrap, #kit-wifi-help, #rush-phone-button, #rush-wifi-help'},
-  {slug:'alien-shooter', visible:'#start-button, .control-diagram', legacy:'#room-qr, #puretv-panel, #room-players'},
+  {slug:'alien-shooter', visible:'#start-button, .control-diagram', legacy:'#room-qr, #playlink-panel, #room-players'},
   {slug:'used-car-racing', visible:'#vehicle-cards, #start', legacy:'#controller-dock, #room .room-top'},
-  {slug:'mechapede', visible:'#start-btn, #tv-help', legacy:'#puretv-controller-panel'},
+  {slug:'mechapede', visible:'#start-btn, #tv-help', legacy:':is(#playlink-controller-panel, #puretv-controller-panel)'},
 ];
 
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined,
@@ -29,7 +29,7 @@ try {
 
   for (const lang of ['zh','en']) {
     await page.goto(site + '/tetris/tv.html?lang=' + lang, {waitUntil:'commit'});
-    const notice = page.locator('#puretv-web-notice[role="status"]');
+    const notice = page.locator('#playlink-web-notice[role="status"]');
     await notice.waitFor();
     assert.equal(await notice.getAttribute('lang'), lang);
     assert.match(await notice.innerText(), lang === 'zh' ? /键盘/ : /keyboard/i);
@@ -50,7 +50,7 @@ try {
     for (const selector of visible.split(', ')) await frame.locator(selector).waitFor();
     await frame.locator(legacy).first().waitFor({state:'attached'});
     assert.equal(await frame.locator('link[href="../web-host.css"]').count(), 1, slug);
-    assert.equal(await frame.locator('#puretv-web-notice').count(), 0, slug);
+    assert.equal(await frame.locator('#playlink-web-notice').count(), 0, slug);
     if (slug === 'alien-shooter') {
       assert.doesNotMatch(await frame.locator('#menu-content').innerText(), /连接一部手机/);
       assert.doesNotMatch(await frame.locator('#battle-help').textContent(), /扫码/);
@@ -68,10 +68,10 @@ try {
         false, slug + ' displays a duplicate pairing panel');
       if (slug === 'tetris' && connected) {
         assert.ok(await frame.locator('#player-1').isHidden(), 'Pairing alone should not reveal a scorecard');
-        await frame.waitForFunction(() => window.PureTVQA?.snapshot().phase === 'title');
+        await frame.waitForFunction(() => (window.PlayLinkQA || window.PureTVQA)?.snapshot().phase === 'title');
         await frame.locator('#battlefield').click();
         await page.keyboard.press('Enter');
-        await frame.waitForFunction(() => PureTVQA.snapshot().phase === 'playing');
+        await frame.waitForFunction(() => (window.PlayLinkQA || window.PureTVQA).snapshot().phase === 'playing');
         const score = frame.locator('#player-status-1');
         await score.waitFor();
         await frame.waitForFunction(() => /\d+ 行 · \d{6}/.test(document.querySelector('#player-status-1').textContent));
@@ -81,14 +81,14 @@ try {
     if (slug === 'last-track') {
       const help = frame.locator('.lasttrack-controller-help');
       assert.match(await help.innerText(), /驾驶/);
-      assert.equal(await frame.locator('#puretv-controller-panel').getAttribute('aria-label'), '游戏操作说明');
+      assert.equal(await frame.locator(':is(#playlink-controller-panel, #puretv-controller-panel)').getAttribute('aria-label'), '游戏操作说明');
       for (const button of ['.btn-new', '.screen-cars footer .btn-primary', '.btn-nav-track',
         '.track-list .btn-primary', '.screen-settings .btn-next', '.screen-settings .btn-start']) {
         await frame.locator(button).first().click();
       }
       await frame.waitForFunction(() => JoystickGameQA.snapshot().stage === 'playing');
       await help.waitFor({state:'hidden'});
-      assert.ok(await frame.locator('#puretv-controller-panel').isHidden(), 'The race should reclaim the menu guide space');
+      assert.ok(await frame.locator(':is(#playlink-controller-panel, #puretv-controller-panel)').isHidden(), 'The race should reclaim the menu guide space');
     }
     console.log('PASS embedded ' + slug);
   }

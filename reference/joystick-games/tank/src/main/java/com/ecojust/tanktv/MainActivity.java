@@ -156,7 +156,7 @@ public class MainActivity extends Activity {
         switch (path) {
             case "/tv.html": return "text/html";
             case "/tv.css": return "text/css";
-            case "/puretv-controller.js":
+            case "/playlink-controller.js":
             case "/game.js":
             case "/bootstrap.js":
             case "/game-model.js":

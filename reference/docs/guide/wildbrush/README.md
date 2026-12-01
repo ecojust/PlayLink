@@ -2,7 +2,7 @@
 
 基于 [Orb 发布的 Wildbrush](https://orbworlds.com/orb/wildbrush)，保留岛屿、画笔玩法、棱镜试炼和绘画风格。标题、日志、设置、画笔术、主要教程及探索提示使用简体中文，部分地点和外观的补充文本仍沿用上游名称。作为独立网页运行时，游玩使用本地素材和音效，Orb 平台负责其账号外观及联机功能。
 
-| 操作 | 键鼠 | 标准手柄 | pureTV 九键手柄 |
+| 操作 | 键鼠 | 标准手柄 | PlayLink 九键手柄 |
 | --- | --- | --- | --- |
 | 开始 | 点击／Enter | A／START | A／START |
 | 移动和视角 | WASD、鼠标 | 左、右摇杆 | 方向键、Y + 方向键 |
@@ -12,7 +12,7 @@
 
 ## 构建
 
-在 [上游源码](https://github.com/orbworlds/wildbrush) 的 `37b03811bedab2b34a2925120d4d863a3444fc3b` 使用 `git apply --unidiff-zero` 应用 [pureTV 补丁](puretv.patch)。使用 Node 22.12+ 运行 `npm ci` 和 `npx --no-install vite build`。将 Vite 输出接到 pureTV 网页和 Android 宿主入口，保留游戏库目录中的署名与字体许可证。
+在 [上游源码](https://github.com/orbworlds/wildbrush) 的 `37b03811bedab2b34a2925120d4d863a3444fc3b` 使用 `git apply --unidiff-zero` 应用 [PlayLink 补丁](playlink.patch)。使用 Node 22.12+ 运行 `npm ci` 和 `npx --no-install vite build`。将 Vite 输出接到 PlayLink 网页和 Android 宿主入口，保留游戏库目录中的署名与字体许可证。
 
 ## 验证
 

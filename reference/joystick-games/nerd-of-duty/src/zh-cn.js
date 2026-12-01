@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "NERD OF DUTY — A Fintech NerdCon Game": "账本保卫战 · 金融科技大会游戏",
     "HOLD THE LEDGER": "守住账本",

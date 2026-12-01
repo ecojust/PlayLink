@@ -1,18 +1,18 @@
 # 极品二手车
 
 <!-- apk-resource:start -->
-[Android TV 0.1.9 · APK](used-car-racing-0.1.9.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/used-car-racing-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/used-car-racing-windows-x64-setup.exe)
+[Android TV 0.1.9 · APK](used-car-racing-0.1.9.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/used-car-racing-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/used-car-racing-windows-x64-setup.exe)
 <!-- apk-resource:end -->
 
-历史安装包（Android 0.1.8） · [Android 0.1.8 APK](used-car-racing-0.1.8.apk?raw=1) · [Windows x64](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/used-car-racing-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/used-car-racing-macos.dmg) · [图标与安装验证](docs/releases/0.1.8/android-icon-receipt.json) · [文件校验](SHA256SUMS.txt) · [0.1.7 实玩录像](docs/releases/0.1.7/gameplay.mp4?raw=1)
+历史安装包（Android 0.1.8） · [Android 0.1.8 APK](used-car-racing-0.1.8.apk?raw=1) · [Windows x64](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/used-car-racing-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/used-car-racing-macos.dmg) · [图标与安装验证](docs/releases/0.1.8/android-icon-receipt.json) · [文件校验](SHA256SUMS.txt) · [0.1.7 实玩录像](docs/releases/0.1.7/gameplay.mp4?raw=1)
 
 ## 历史 Android 版本 0.1.7 · 手机驾车时取消退出
 
 [下载签名 APK](used-car-racing-0.1.7.apk?raw=1) · [校验值](SHA256SUMS.txt) · [安装包与源码](resource.json)
 
-手机驾车时，在电视上取消退出对话框，游戏会等到读到手机的当前连接状态后继续比赛。主动暂停的比赛会保持暂停，使用 pureTV Wi-Fi 手柄时，重新按 START 可继续。
+手机驾车时，在电视上取消退出对话框，游戏会等到读到手机的当前连接状态后继续比赛。主动暂停的比赛会保持暂停，使用 PlayLink Wi-Fi 手柄时，重新按 START 可继续。
 
-原版手机网页已在 Android TV 上实际驾车。退出窗口内选择「继续游戏」后比赛继续，原先主动暂停的比赛则保持暂停，直到玩家再次按 START。[Android 手机与退出窗口实测](https://github.com/ecojust/pureTV/blob/964036b6e0526beaaa8650bc0f362e5b50c6cbb4/phone-dialog.json)
+原版手机网页已在 Android TV 上实际驾车。退出窗口内选择「继续游戏」后比赛继续，原先主动暂停的比赛则保持暂停，直到玩家再次按 START。[Android 手机与退出窗口实测](https://github.com/ecojust/PlayLink/blob/964036b6e0526beaaa8650bc0f362e5b50c6cbb4/phone-dialog.json)
 
 签名 APK 已在 Android TV 上从 0.1.6 覆盖安装。驾驶、暂停、重连和两个手柄席位共通过 9 项检查，107 条 SDK 消息都收到了同序号确认。[游戏截图](docs/releases/0.1.7/gameplay.png) · [玩法录像](docs/releases/0.1.7/gameplay.mp4?raw=1) · [验证记录](docs/releases/0.1.7/verification.json)
 
@@ -22,7 +22,7 @@
 [下载签名 APK](used-car-racing-0.1.6.apk?raw=1) · [校验值](SHA256SUMS.txt) · [安装包与源码](resource.json)
 <!-- previous-0.1.6-apk-resource:end -->
 
-可用键盘、pureTV Wi-Fi 手柄，或用同一局域网内的手机扫描电视房间二维码。连接标识区分玩家，连接与断开时保留游戏画布尺寸。[连接手柄指南](../../docs/guide/README.md#安装游戏与连接手柄)
+可用键盘、PlayLink Wi-Fi 手柄，或用同一局域网内的手机扫描电视房间二维码。连接标识区分玩家，连接与断开时保留游戏画布尺寸。[连接手柄指南](../../docs/guide/README.md#安装游戏与连接手柄)
 
 此签名 APK 已从 0.1.5 在 Android TV 模拟器完成覆盖安装。原版手柄 SDK 通过 9 项检查，实际发出的 106 条消息全部收到同序号确认。[游戏截图](docs/releases/0.1.6/gameplay.png) · [Android 玩法录像](docs/releases/0.1.6/gameplay.mp4?raw=1) · [验证记录与测试范围](docs/releases/0.1.6/verification.json)
 
@@ -170,7 +170,7 @@ cd tv-apps/launcher/puretv
 ./gradlew :used-car-racing:assembleRelease :used-car-racing:testDebugUnitTest :used-car-racing:lintDebug :used-car-racing:verifyReleaseSize
 ```
 
-浏览器检查使用 `desktop/` 的 npm 依赖，可通过 `CHROMIUM_PATH` 指定 Chromium。`USED_CAR_UI_CAPTURE_DIR` 指定真实页面截图输出目录。发布使用统一 pureTV v2 证书，历史 0.1.3 的独立发布标签为 `android-used-car-v0.1.3`，本轮发布进度以上方 20 款游戏验收记录为准。
+浏览器检查使用 `desktop/` 的 npm 依赖，可通过 `CHROMIUM_PATH` 指定 Chromium。`USED_CAR_UI_CAPTURE_DIR` 指定真实页面截图输出目录。发布使用统一 PlayLink v2 证书，历史 0.1.3 的独立发布标签为 `android-used-car-v0.1.3`，本轮发布进度以上方 20 款游戏验收记录为准。
 
 本地 HTTPS 集成检查还需要完整 JDK（`java` / `javac`）、NSS `certutil`（Linux 的 `libnss3-tools` 包）及真实私网 IPv4 地址。测试临时信任独立测试 CA，结束后移除，不跳过证书验证。既有 HTTPS CI 工作流另配置了 Android API 26 和 35 模拟器检查，用于验证真实 Keystore 密钥、TLS 握手、身份持久化及明确授权的重新配对；该工作流配置不代表本轮已经完成这些检查。
 
@@ -188,7 +188,7 @@ cd tv-apps/launcher/puretv
 ![转向与踏板操作](docs/controller-active.png)
 <!-- verified-previews:end -->
 
-## pureTV Wi-Fi 手柄
+## PlayLink Wi-Fi 手柄
 
 电视与手柄连接同一局域网，打开游戏后按手柄 GPIO 23 搜索键。界面显示真实地址、端口和发现状态；默认 TCP 端口为 **63485**，仅首次被占用时选备用端口，临时失焦期间保持已选端口；按 Home 或切换应用退出会关闭服务。同网只运行一个游戏接收服务时才能自动选中。
 
@@ -200,21 +200,21 @@ START 开始、暂停或继续。左右键转向；A / X 油门；B 按住刹车
 <details>
 <summary>历史 0.1.4 安装包与验收记录</summary>
 
-以下为旧版发布记录，其测试与画面不代表本次连接 ID 界面验收。[原提交中的完整说明](https://github.com/ecojust/pureTV/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/used-car-racing/README.md)。
+以下为旧版发布记录，其测试与画面不代表本次连接 ID 界面验收。[原提交中的完整说明](https://github.com/ecojust/PlayLink/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/used-car-racing/README.md)。
 
 [下载 APK](used-car-racing-0.1.4.apk?raw=1) · [校验值](docs/controller-status-baseline/0.1.4/SHA256SUMS.txt) · [签名及构建来源](docs/controller-status-baseline/0.1.4/resource.json) · [源码](src/) · [64×64 SVG 图标](logo.svg)
 
-APK 已使用原 pureTV 发布证书签名，已在 Android TV 模拟器完成 0.1.3 → 0.1.4 覆盖安装；未验证带存档升级及数据保留。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
+APK 已使用原 PlayLink 发布证书签名，已在 Android TV 模拟器完成 0.1.3 → 0.1.4 覆盖安装；未验证带存档升级及数据保留。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
 
-## 0.1.4 pureTV 手柄更新
+## 0.1.4 PlayLink 手柄更新
 
-历史版本 **0.1.4 / versionCode 5** 新增 pureTV Wi-Fi 手柄输入，默认 TCP 端口 **63485**，保留扫码手机手柄和电视遥控器。APK 已沿用原发布证书正式签名。原 SDK 完整浏览器检查已通过 9/9，原生检查、正式签名和覆盖安装均通过。实际 APK 的菜单、初始同步和 START 开赛三项通过；加速阶段遇到宿主 RenderThread 段错误，后续 Android 检查受模拟器环境阻塞，未宣称完整 Android 玩法验收通过。原始结果与限制见验证记录。
+历史版本 **0.1.4 / versionCode 5** 新增 PlayLink Wi-Fi 手柄输入，默认 TCP 端口 **63485**，保留扫码手机手柄和电视遥控器。APK 已沿用原发布证书正式签名。原 SDK 完整浏览器检查已通过 9/9，原生检查、正式签名和覆盖安装均通过。实际 APK 的菜单、初始同步和 START 开赛三项通过；加速阶段遇到宿主 RenderThread 段错误，后续 Android 检查受模拟器环境阻塞，未宣称完整 Android 玩法验收通过。原始结果与限制见验证记录。
 
 实际结果和限制见[当时 20 款游戏验收记录](../../docs/readme-controller-support/README.md)及[发布进度](../../docs/readme-controller-support/rollout.json)。下文保留的旧版 CI、录像和截图均为历史依据。
 
 该历史版本验收资源：[实际 Android APK 菜单截图](docs/releases/0.1.4/menu.png) · [浏览器游戏截图](docs/releases/0.1.4/gameplay.png) · [浏览器游玩录像](docs/releases/0.1.4/gameplay.mp4?raw=1) · [验证记录](docs/releases/0.1.4/verification.json)。菜单来自 Android TV 模拟器；游戏截图与录像来自实际打包页面在 Chromium 中的原 SDK 操作，使用合成原生桥接，不是 APK 或实体电视录像。具体来源、哈希和 Android 环境阻塞记录见验证记录及上方当时验收说明。
 
-历史版本为 **0.1.4 / versionCode 5**，包名 `com.ecojust.usedcartv`，适用于 Android 8.0 及以上电视。已沿用 0.1.2／0.1.3 的 pureTV v2 证书正式签名，并在 Android TV 模拟器完成 0.1.3 → 0.1.4 覆盖安装；未验证带存档升级及数据保留。可下载 APK 的实际版本、签名与验证结果以 [resource.json](docs/controller-status-baseline/0.1.4/resource.json) 为准。
+历史版本为 **0.1.4 / versionCode 5**，包名 `com.ecojust.usedcartv`，适用于 Android 8.0 及以上电视。已沿用 0.1.2／0.1.3 的 PlayLink v2 证书正式签名，并在 Android TV 模拟器完成 0.1.3 → 0.1.4 覆盖安装；未验证带存档升级及数据保留。可下载 APK 的实际版本、签名与验证结果以 [resource.json](docs/controller-status-baseline/0.1.4/resource.json) 为准。
 
 </details>
 <!-- controller-client-status-history:end -->

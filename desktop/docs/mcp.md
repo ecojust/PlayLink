@@ -65,9 +65,9 @@ PlayLink 0.10.8 可在电脑上打开自制网页游戏，读取名称和封面�
 
 ### 用 JavaScript SDK 接收手柄输入
 
-将 `puretv-gamepad.js` 复制到游戏的发布目录，与 `index.html` 一起打包。游戏订阅按键和席位变化即可。SDK 会读取管理器或本地游戏电视 APK 提供的 `puretvSocket`，处理连接、按键计数和松开事件。[下载 SDK](../../puretv-joystick/puretv-gamepad.js) · [完整接入说明](../../puretv-joystick/README.md#网页游戏-sdk)
+将 `playlink-gamepad.js` 复制到游戏的发布目录，与 `index.html` 一起打包。游戏订阅按键和席位变化即可。SDK 会读取管理器或本地游戏电视 APK 提供的 `puretvSocket`，处理连接、按键计数和松开事件。[下载 SDK](../../playlink-joystick/playlink-gamepad.js) · [完整接入说明](../../playlink-joystick/README.md#网页游戏-sdk)
 
-游戏可用固定的游戏 ID 和槽位保存 JSON 数据，例如 `PureTVGamepad.writeSave('button-race', 'progress', { steps: 3 })`。以后打开游戏时，调用 `PureTVGamepad.readSave('button-race', 'progress')` 即可读取。存档保存在当前设备和网页源，手柄未连接时也可使用。
+游戏可用固定的游戏 ID 和槽位保存 JSON 数据，例如 `PlayLinkGamepad.writeSave('button-race', 'progress', { steps: 3 })`。以后打开游戏时，调用 `PlayLinkGamepad.readSave('button-race', 'progress')` 即可读取。存档保存在当前设备和网页源，手柄未连接时也可使用。
 
 下面的页面显示已连接玩家，累计一号手柄按下 A 的次数。上面的两个游戏示例已包含同一份 SDK，可直接从管理器打开。
 
@@ -76,12 +76,12 @@ PlayLink 0.10.8 可在电脑上打开自制网页游戏，读取名称和封面�
 <meta charset="utf-8">
 <p id="players">等待手柄连接</p>
 <p>一号玩家按 A 的次数 <output id="score">0</output></p>
-<script src="./puretv-gamepad.js"></script>
+<script src="./playlink-gamepad.js"></script>
 <script>
   const score = document.getElementById("score");
   const players = document.getElementById("players");
   let presses = 0;
-  PureTVGamepad.connect({
+  PlayLinkGamepad.connect({
     onPlayers(seats) {
       players.textContent = seats.map(p => `P${p.id} · ${p.controllerId}`).join("，") || "等待手柄连接";
     },
@@ -104,7 +104,7 @@ get_gamepad_state {}
 test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
 ```
 
-确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 显示电脑端手柄服务收到的输入。再用游戏画面的计分、移动或进度确认游戏也响应了按键。接入 pureTV Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
+确认 `localGameId` 对应刚打开的游戏，并等到 `webSocketClients` 大于零，再运行按键测试。`afterPress` 和 `afterRelease` 显示电脑端手柄服务收到的输入。再用游戏画面的计分、移动或进度确认游戏也响应了按键。接入 PlayLink Wi-Fi 手柄后，也可以通过 `get_gamepad_state` 查看实际按键和计数。
 
 ### 在电视上运行自己的游戏
 
@@ -112,7 +112,7 @@ test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
 
 本地游戏 APK 需要 Android 8.0（API 26）或更高版本。电视从安装包中加载网页资源，请把通过 CDN 等外部地址引用的脚本、图像、字体等依赖放进发布目录，并在网页中改用相对 URL。打包时会跳过点文件、`node_modules` 和签名密钥等开发文件。若提示资源是符号链接，请将该资源的实际文件放入发布目录。
 
-电视端运行自己的手柄服务。SDK 会读取本次游戏的 `puretvSocket`，电视遥控器的方向键和确认键（A）、USB／蓝牙游戏手柄，以及同一局域网内的 pureTV Wi-Fi 手柄都能向它发送输入。运行上面的五步冲线示例时，可在电视上连续按五次确认键检验。MCP 的状态和模拟按键针对电脑中当前打开的游戏。
+电视端运行自己的手柄服务。SDK 会读取本次游戏的 `puretvSocket`，电视遥控器的方向键和确认键（A）、USB／蓝牙游戏手柄，以及同一局域网内的 PlayLink Wi-Fi 手柄都能向它发送输入。运行上面的五步冲线示例时，可在电视上连续按五次确认键检验。MCP 的状态和模拟按键针对电脑中当前打开的游戏。
 
 ## 设备管理工具
 
@@ -142,7 +142,7 @@ test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
 | `install_platform_tools` | `acceptedLicense: true`，可选 `forceDownload: true` | 下载、校验并配置 ADB；默认复用已校验缓存，强制模式重新下载；失败或取消保留当前配置，需先断开电视 |
 | `choose_apks` | 无 | 在管理器打开原生多选 APK 对话框，只返回路径，不安装 |
 | `choose_adb` | 无 | 在管理器打开原生可执行文件对话框，只返回路径，不配置 |
-| `open_resource` | `resource` | 打开 `catalog`、`market`、`client`、`repository`、`releases`、`platformTools` 或 `platformToolsLicense` 对应的固定网页。`catalog` 指向仓库的[电视应用和启动器](../../tv-apps/)，`market` 指向可浏览的[启动器目录](https://apps.b14f.com/launcher/)，`client` 指向[电脑端安装包目录](https://apps.b14f.com/client/)，`repository` 指向 [pureTV GitHub 仓库](https://github.com/ecojust/pureTV)，用于提交软件上架 PR |
+| `open_resource` | `resource` | 打开 `catalog`、`market`、`client`、`repository`、`releases`、`platformTools` 或 `platformToolsLicense` 对应的固定网页。`catalog` 指向仓库的[电视应用和启动器](../../tv-apps/)，`market` 指向可浏览的[启动器目录](https://apps.b14f.com/launcher/)，`client` 指向[电脑端安装包目录](https://apps.b14f.com/client/)，`repository` 指向 [PlayLink GitHub 仓库](https://github.com/ecojust/PlayLink)，用于提交软件上架 PR |
 
 已安装应用及启动器的 `apkSizeBytes` 返回主 APK 和分包合计字节数，不含私有数据与缓存；无法读取时为 `null`，重新扫描会刷新。
 

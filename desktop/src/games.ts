@@ -14,7 +14,7 @@ import gameCredits from '../../tools/pc-games/game-credits.json';
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
 const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
 const firstFrameVersions = new Map([['horizon-drive', 4], ['lujiazui-drive', 1]]);
-const pagesWeb = 'https://ecojust.github.io/pureTV/games/';
+const pagesWeb = 'https://ecojust.github.io/PlayLink/games/';
 const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
@@ -22,7 +22,7 @@ type Asset = {path:string; bytes:number; sha256:string};
 type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; previewPages?:boolean; releaseBase?:string; releaseShared?:Asset[]; controls?:{zh:string; en:string}};
 type Catalog = {version:number; groups:Group[]; shared:Asset[]; games:Game[]};
 
-declare const __PURETV_BROWSER_GAMES__: Pick<Catalog, 'games' | 'groups'>;
+declare const __PLAYLINK_BROWSER_GAMES__: Pick<Catalog, 'games' | 'groups'>;
 
 function hasWebPackage(game:Game):boolean {
   return game.files.some(file => file.path === `web/${game.id}/tv.html` && file.bytes > 0);
@@ -54,7 +54,7 @@ async function browserCatalog():Promise<Catalog> {
       const mirror:Catalog = await response.json();
       if (!validCatalog(mirror)) return mirror;
       for (const game of mirror.games) delete game.previewPages;
-      const published = __PURETV_BROWSER_GAMES__;
+      const published = __PLAYLINK_BROWSER_GAMES__;
       for (const game of published.games) {
         if (retiredWebGames.includes(game.id)) continue;
         if (mirror.games.some(item => item.id === game.id)) continue;

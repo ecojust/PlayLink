@@ -41,7 +41,7 @@ def checkout_inputs(scope='home-8'):
     """Populate scoped product sources and the matching published upgrade APKs."""
     patterns = [
         '/.github/workflows/controller*.yml', '/tools/', '/desktop/package*.json',
-        '/reference/docs/controller-client-status/rollout.json', '/puretv-joystick/*.py', '/puretv-joystick/*.html',
+        '/reference/docs/controller-client-status/rollout.json', '/playlink-joystick/*.py', '/playlink-joystick/*.html',
         '/reference/game-kit/*.py', '/reference/game-kit/android/', '/reference/game-kit/web/',
         '/reference/game-kit/legacy-controller-native/', '/reference/game-kit/legacy-controller-web/',
         '/reference/game-kit/qa/', '/tv-apps/launcher/puretv/*.gradle', '/tv-apps/launcher/puretv/gradlew',
@@ -204,7 +204,7 @@ def sign_observers(args, commit, key, temporary, pin):
         output = args.observer_output/slug; output.mkdir(parents=True, exist_ok=False)
         apk = output/('observer-'+slug+'.apk'); aligned = temporary/('observer-'+slug+'.apk')
         subprocess.run([str(args.build_tools/'zipalign'), '-f', '4', str(observer), str(aligned)], check=True)
-        subprocess.run([str(args.build_tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
+        subprocess.run([str(args.build_tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
         signed = info(apk, args.build_tools)
         assert signed['certificateSha256'] == pin and signed['packageName'] == receipt['packageName']
         with zipfile.ZipFile(observer) as unsigned_zip, zipfile.ZipFile(apk) as signed_zip:
@@ -218,16 +218,16 @@ def sign_observers(args, commit, key, temporary, pin):
 
 def sign(args):
     commit = source()
-    pin = (ROOT/'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    pin = (ROOT/'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     assert re.fullmatch(r'[a-f0-9]{64}', pin)
-    encoded = os.environ.get('PURETV_KEYSTORE_BASE64')
-    assert encoded and os.environ.get('PURETV_KEYSTORE_PASSWORD'), 'Existing release signing secrets required'
+    encoded = os.environ.get('PLAYLINK_KEYSTORE_BASE64')
+    assert encoded and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing release signing secrets required'
     assert {p.name for p in args.input.iterdir()} == set(scoped_games(SLUGS, args.scope))
     with tempfile.TemporaryDirectory(prefix='controller-sign-', dir=os.environ['RUNNER_TEMP']) as temp:
         temp = Path(temp)
         key = temp/'release.jks'
         key.write_bytes(base64.b64decode(''.join(encoded.split()), validate=True)); key.chmod(0o600)
-        cert = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'])
+        cert = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
         assert sha(cert) == pin, 'Configured certificate does not match existing releases'
         for slug in scoped_games(SLUGS, args.scope):
             src = args.input/slug
@@ -244,7 +244,7 @@ def sign(args):
             apk = output/(slug+'-'+metadata['versionName']+'.apk')
             aligned = temp/(slug+'.apk')
             subprocess.run([str(args.build_tools/'zipalign'), '-f', '4', str(unsigned), str(aligned)], check=True)
-            subprocess.run([str(args.build_tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
+            subprocess.run([str(args.build_tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
             signed = info(apk, args.build_tools)
             assert signed['certificateSha256'] == pin
             assert all(signed[k] == metadata[k] for k in ('packageName', 'versionCode', 'versionName'))
@@ -282,7 +282,7 @@ def export(args):
             assert receipt['signed'] is True and receipt['modelWrites'] is False and receipt['testArtifactOnly'] is True
             assert receipt['sourceSha']==commit and str(receipt['runId'])==os.environ['GITHUB_RUN_ID']
             assert info(observers/slug/receipt['apk'],args.build_tools)==receipt['apkIdentity']
-            assert receipt['apkIdentity']['certificateSha256']==(ROOT/'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+            assert receipt['apkIdentity']['certificateSha256']==(ROOT/'tools/playlink-release-certificate-v2.sha256').read_text().strip()
         shutil.copytree(observers,args.output/'observers')
     reports = args.input/'reports'
     if reports.exists():

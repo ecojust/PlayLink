@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "NOVA LANCER": "新星枪骑兵",
     "SHIELD": "护盾",

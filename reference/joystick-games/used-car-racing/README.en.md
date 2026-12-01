@@ -1,18 +1,18 @@
 # Used Car Racing TV
 
 <!-- apk-resource:start -->
-[Android TV 0.1.9 · APK](used-car-racing-0.1.9.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/used-car-racing-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/used-car-racing-windows-x64-setup.exe)
+[Android TV 0.1.9 · APK](used-car-racing-0.1.9.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/used-car-racing-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/used-car-racing-windows-x64-setup.exe)
 <!-- apk-resource:end -->
 
-Earlier downloads (Android 0.1.8) · [Android 0.1.8 APK](used-car-racing-0.1.8.apk?raw=1) · [Windows x64](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/used-car-racing-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/used-car-racing-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.1.8/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.1.7 gameplay video](docs/releases/0.1.7/gameplay.mp4?raw=1)
+Earlier downloads (Android 0.1.8) · [Android 0.1.8 APK](used-car-racing-0.1.8.apk?raw=1) · [Windows x64](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/used-car-racing-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/used-car-racing-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.1.8/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.1.7 gameplay video](docs/releases/0.1.7/gameplay.mp4?raw=1)
 
 ## Earlier Android release 0.1.7 · Returning to a phone-controlled race
 
 [Download the signed APK](used-car-racing-0.1.7.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Package and source](resource.json)
 
-Cancel the TV’s exit dialog to return to a race started with a phone. The game waits for the phone’s current room status before continuing. A race you paused manually stays paused. A pureTV Wi-Fi controller resumes with a fresh START press.
+Cancel the TV’s exit dialog to return to a race started with a phone. The game waits for the phone’s current room status before continuing. A race you paused manually stays paused. A PlayLink Wi-Fi controller resumes with a fresh START press.
 
-The original phone page drove the car on Android TV. Selecting **Keep playing** in the TV’s exit dialog continued the race, while a race that had been paused manually stayed paused until the next START. [Android phone and dialog test](https://github.com/ecojust/pureTV/blob/964036b6e0526beaaa8650bc0f362e5b50c6cbb4/phone-dialog.json)
+The original phone page drove the car on Android TV. Selecting **Keep playing** in the TV’s exit dialog continued the race, while a race that had been paused manually stayed paused until the next START. [Android phone and dialog test](https://github.com/ecojust/PlayLink/blob/964036b6e0526beaaa8650bc0f362e5b50c6cbb4/phone-dialog.json)
 
 The signed APK upgraded 0.1.6 in place on Android TV. Driving, pause, reconnect and two controller seats passed all 9 checks with 107 matching SDK acknowledgements. [Game screenshot](docs/releases/0.1.7/gameplay.png) · [Gameplay recording](docs/releases/0.1.7/gameplay.mp4?raw=1) · [Verification](docs/releases/0.1.7/verification.json)
 
@@ -22,7 +22,7 @@ The signed APK upgraded 0.1.6 in place on Android TV. Driving, pause, reconnect 
 [Download the signed APK](used-car-racing-0.1.6.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Package and source](resource.json)
 <!-- previous-0.1.6-apk-resource:end -->
 
-Connect a keyboard, pair a pureTV Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
+Connect a keyboard, pair a PlayLink Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
 
 The signed APK upgraded Android 0.1.5 in place on an Android TV emulator. The original controller SDK completed 9 checks and received matching acknowledgements for 106 messages. [Gameplay screenshot](docs/releases/0.1.6/gameplay.png) · [Android gameplay recording](docs/releases/0.1.6/gameplay.mp4?raw=1) · [Verification and limitations](docs/releases/0.1.6/verification.json)
 
@@ -170,7 +170,7 @@ cd tv-apps/launcher/puretv
 ./gradlew :used-car-racing:assembleRelease :used-car-racing:testDebugUnitTest :used-car-racing:lintDebug :used-car-racing:verifyReleaseSize
 ```
 
-Browser checks use npm dependencies from `desktop/`; `CHROMIUM_PATH` selects Chromium. `USED_CAR_UI_CAPTURE_DIR` selects the directory for captures of the actual pages. Releases use the shared pureTV v2 certificate; the historical 0.1.3 release tag is `android-used-car-v0.1.3`; this update follows the twenty-game rollout linked above.
+Browser checks use npm dependencies from `desktop/`; `CHROMIUM_PATH` selects Chromium. `USED_CAR_UI_CAPTURE_DIR` selects the directory for captures of the actual pages. Releases use the shared PlayLink v2 certificate; the historical 0.1.3 release tag is `android-used-car-v0.1.3`; this update follows the twenty-game rollout linked above.
 
 The local HTTPS integration check also needs a full JDK (`java` / `javac`), NSS `certutil` (the Linux `libnss3-tools` package), and a real private IPv4 address. It temporarily trusts an independent test CA, removes it afterward, and never skips certificate validation. The existing HTTPS CI workflow also configures Android API 26 and 35 emulator checks for actual Keystore keys, TLS handshakes, persistent identity, and explicitly enabled pairing reset. The workflow configuration is not evidence that these checks ran for this update.
 
@@ -188,7 +188,7 @@ Captured from the real game pages in Chromium with a simulated LAN room; these a
 ![Steering and pedal input](docs/controller-active.en.png)
 <!-- verified-previews:end -->
 
-## pureTV Wi-Fi controller
+## PlayLink Wi-Fi controller
 
 Put the TV and controller on the same LAN, open the game and press GPIO 23 Search. The panel shows the actual address, port and discovery state. TCP defaults to **63485**, falls back only if occupied at startup, and keeps the selected port across temporary focus loss. Home or switching apps exits and closes the service. Automatic selection requires exactly one game service on the network.
 
@@ -200,21 +200,21 @@ Disconnects, replaced sessions and changes of control source cancel old input an
 <details>
 <summary>Historical 0.1.4 download and acceptance record</summary>
 
-The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/pureTV/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/used-car-racing/README.en.md).
+The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/PlayLink/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/used-car-racing/README.en.md).
 
 [Download APK](used-car-racing-0.1.4.apk?raw=1) · [Checksums](docs/controller-status-baseline/0.1.4/SHA256SUMS.txt) · [Signing and build provenance](docs/controller-status-baseline/0.1.4/resource.json) · [Source code](src/) · [64×64 SVG icon](logo.svg)
 
-The APK is signed with the existing pureTV release certificate. An in-place installation from 0.1.3 to 0.1.4 succeeded in an Android TV emulator; upgrading an installation with existing saves and retaining its data were not tested. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
+The APK is signed with the existing PlayLink release certificate. An in-place installation from 0.1.3 to 0.1.4 succeeded in an Android TV emulator; upgrading an installation with existing saves and retaining its data were not tested. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
 
-## 0.1.4 pureTV controller update
+## 0.1.4 PlayLink controller update
 
-Historical version **0.1.4 / versionCode 5** adds pureTV Wi-Fi controller input on default TCP port **63485**, while retaining phone QR and TV remote controls. The APK is signed with the existing release certificate. The complete official-SDK browser checks passed 9/9; native checks, release signing and in-place installation also passed. The actual APK passed menu, initial synchronization and START checks. A host RenderThread segmentation fault during acceleration blocked the remaining Android checks; complete Android gameplay acceptance is not claimed. See the verification record for original results and limitations.
+Historical version **0.1.4 / versionCode 5** adds PlayLink Wi-Fi controller input on default TCP port **63485**, while retaining phone QR and TV remote controls. The APK is signed with the existing release certificate. The complete official-SDK browser checks passed 9/9; native checks, release signing and in-place installation also passed. The actual APK passed menu, initial synchronization and START checks. A host RenderThread segmentation fault during acceleration blocked the remaining Android checks; complete Android gameplay acceptance is not claimed. See the verification record for original results and limitations.
 
 See the [historical twenty-game acceptance record](../../docs/readme-controller-support/README.md) and [rollout status](../../docs/readme-controller-support/rollout.json) for actual results and limitations. Earlier CI reports, videos and screenshots below remain historical evidence.
 
 Acceptance resources for that historical version: [actual Android APK menu screenshot](docs/releases/0.1.4/menu.png) · [browser gameplay screenshot](docs/releases/0.1.4/gameplay.png) · [browser gameplay video](docs/releases/0.1.4/gameplay.mp4?raw=1) · [verification record](docs/releases/0.1.4/verification.json). The menu comes from an Android TV emulator. Gameplay images and video show the bundled page driven by the official SDK in Chromium with a synthetic native bridge; they are not APK or physical-TV recordings. Exact sources, hashes and the Android environment limitation are documented in the verification record and the acceptance guide above.
 
-Historical version **0.1.4 / versionCode 5**, package `com.ecojust.usedcartv`, requires Android 8.0 or newer TVs. It uses the existing pureTV v2 certificate. An in-place 0.1.3 → 0.1.4 installation succeeded in an Android TV emulator; upgrading with existing saves and retaining data were not tested. See [resource.json](docs/controller-status-baseline/0.1.4/resource.json) for the downloadable APK’s actual version, signature and verification results.
+Historical version **0.1.4 / versionCode 5**, package `com.ecojust.usedcartv`, requires Android 8.0 or newer TVs. It uses the existing PlayLink v2 certificate. An in-place 0.1.3 → 0.1.4 installation succeeded in an Android TV emulator; upgrading with existing saves and retaining data were not tested. See [resource.json](docs/controller-status-baseline/0.1.4/resource.json) for the downloadable APK’s actual version, signature and verification results.
 
 </details>
 <!-- controller-client-status-history:end -->

@@ -1,10 +1,10 @@
-# pureTV Wi-Fi 手柄接入（Android 0.1.2）
+# PlayLink Wi-Fi 手柄接入（Android 0.1.2）
 
-本版本遵循 [puretv-joystick 接入与测试说明](../../../../puretv-joystick/README.md)，对应 SDK 提交 `a5fd8b2a`。ESP32 实体手柄使用原生 TCP 输入服务；扫码手机继续使用原有 HTTP/WebSocket 房间。两者共用游戏输入取消与暂停逻辑。
+本版本遵循 [playlink-joystick 接入与测试说明](../../../../playlink-joystick/README.md)，对应 SDK 提交 `a5fd8b2a`。ESP32 实体手柄使用原生 TCP 输入服务；扫码手机继续使用原有 HTTP/WebSocket 房间。两者共用游戏输入取消与暂停逻辑。
 
 ## 连接与操作
 
-1. 在电视上打开霓虹飞车，让电视与 pureTV Wi-Fi 手柄连接同一个局域网。
+1. 在电视上打开霓虹飞车，让电视与 PlayLink Wi-Fi 手柄连接同一个局域网。
 2. 菜单右侧显示“同一网络，按搜索键连接…”后，按实体手柄的搜索键。搜索键由手柄固件处理，游戏不把它当按键消息。
 3. 当前固件只在发现一个服务时自动连接。同网有多个接收服务时，只保留目标电视游戏的接收服务。
 4. 连接后按 START 开始比赛；再次按 START 暂停或继续。
@@ -58,7 +58,7 @@ X/Y 是实体手柄的 A/B 别名，键盘仍沿用已有按键表。Wi-Fi 实�
 在电视运行此版本，电脑与电视处于同一局域网，执行：
 
 ```sh
-python3 puretv-joystick/bridge.py 电视IP --port 63485
+python3 playlink-joystick/bridge.py 电视IP --port 63485
 ```
 
 浏览器打开 `http://127.0.0.1:8767/`，点击“连接游戏”。如果游戏广播的实际端口不是 63485，请使用该端口。鼠标、触控或键盘可操作九个按键；约 500ms 触发长按。此网页使用原 SDK 直连指定地址，实体手柄的 mDNS 搜索需另行验证。

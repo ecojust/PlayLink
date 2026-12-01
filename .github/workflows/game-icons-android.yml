@@ -18,9 +18,9 @@ on:
         type: string
         default: ''
     secrets:
-      PURETV_KEYSTORE_BASE64:
+      PLAYLINK_KEYSTORE_BASE64:
         required: true
-      PURETV_KEYSTORE_PASSWORD:
+      PLAYLINK_KEYSTORE_PASSWORD:
         required: true
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
     env:
       SHARD: ${{ matrix.shard }}
       PYTHONUNBUFFERED: '1'
-      PURETV_DISPOSABLE_EMULATOR: '1'
+      PLAYLINK_DISPOSABLE_EMULATOR: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,8 +67,8 @@ jobs:
           bash tools/android-icon-probe/build.sh "$RUNNER_TEMP/probe"
       - name: Sign updates and compare their complete package contents
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD }}
         run: |
           python tools/android_game_icons.py prepare --sample-size "${{ inputs.pilot && 3 || 0 }}" --shard "$SHARD" --shards 8 --apktool "$RUNNER_TEMP/apktool.jar" \
             --tools "$ANDROID_HOME/build-tools/34.0.0" --originals "$RUNNER_TEMP/originals" \

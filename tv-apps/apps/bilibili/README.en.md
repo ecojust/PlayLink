@@ -8,7 +8,7 @@ A minimal, independent Bilibili client for Android TV with native remote-friendl
 
 [Download BiliTV 0.1.0 APK](bilibili-0.1.0.apk) · [Checksums](SHA256SUMS.txt) · [Validation record](docs/VALIDATION.md)
 
-Install the downloaded APK using pureTV's local APK installer or `adb install -r bilibili-0.1.0.apk`. Open **BiliTV** on the television to search, or choose **Sign in** to access favorites and history.
+Install the downloaded APK using PlayLink's local APK installer or `adb install -r bilibili-0.1.0.apk`. Open **BiliTV** on the television to search, or choose **Sign in** to access favorites and history.
 
 ![BiliTV search interface](../../../reference/docs/previews/en/app-bilibili.png)
 

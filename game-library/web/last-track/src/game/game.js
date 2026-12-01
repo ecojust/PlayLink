@@ -29,7 +29,7 @@ import { createHud } from '../ui/hud.js';
 import { createAnalytics } from '../analytics.js';
 import { attachAnalytics } from '../analyticsWiring.js';
 import { VERSION } from '../version.js';
-import { createPureTv } from '../puretv.js';
+import { createPlayLink } from '../playlink.js';
 import { createOverlays } from '../ui/overlays.js';
 import { h, fmtMoney } from '../ui/dom.js';
 import { createTitleScreen } from '../ui/screens/title.js';
@@ -456,11 +456,11 @@ export function createGame({ root, canvas, storage, onError = () => {}, quality 
     if (firstFrameResolve) { firstFrameResolve(); firstFrameResolve = null; }
   }
   let errCount = 0, streak = 0;
-  const puretv = createPureTv(game, root);
+  const playlink = createPlayLink(game, root);
   function frame(t) {
     if (disposed) return;
     rafId = requestAnimationFrame(frame);
-    try { puretv.frame(t); tick(t); streak = 0; } catch (e) {
+    try { playlink.frame(t); tick(t); streak = 0; } catch (e) {
       errCount++; streak++;
       if (errCount <= 20) reportError(e);
       if (streak >= 5) { streak = 0; try { if (inRaceState(flow.state)) flow.force('garage'); } catch (e2) { reportError(e2); } }
@@ -493,7 +493,7 @@ export function createGame({ root, canvas, storage, onError = () => {}, quality 
       cancelAnimationFrame(rafId);
       cleanups.forEach((c) => c());
       input.dispose(); touch.dispose();
-      puretv.destroy();
+      playlink.destroy();
       disposeRace(); disposeVictory(); hud.dispose(); sheet.dispose(); try { stage?.dispose(); } catch { /* ignore */ }
       audio?.dispose();
       try { host?.dispose(); } catch { /* ignore */ }

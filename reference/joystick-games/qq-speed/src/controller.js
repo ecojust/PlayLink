@@ -1,4 +1,4 @@
-// pureTV-specific integration; original vehicle/track physics remain upstream.
+// PlayLink-specific integration; original vehicle/track physics remain upstream.
 export const PAD_KEYS = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'START', 'A', 'B', 'X', 'Y'];
 export function drivingInput(pad = {}) {
   const b = pad.buttons || {}, p = pad.pressed || {};

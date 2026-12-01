@@ -1,6 +1,6 @@
 # Alchemist's Lattice
 
-Andrew Wooldridge’s original game, simulation, artwork and audio come from the [fixed upstream source](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-027). The pureTV adaptation adds offline packaging, remote focus, Wi-Fi controller input and suspension handling. Three.js r165 is bundled locally.
+Andrew Wooldridge’s original game, simulation, artwork and audio come from the [fixed upstream source](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-027). The PlayLink adaptation adds offline packaging, remote focus, Wi-Fi controller input and suspension handling. Three.js r165 is bundled locally.
 
 MIT License
 

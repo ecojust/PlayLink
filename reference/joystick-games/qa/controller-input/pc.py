@@ -79,7 +79,7 @@ def verify(browser, host_path, slug, archive, timeout, editable_text=None, gamep
                 client = MeasuredClient(int(port))
                 client.connect()
                 wait_for(page, f"{SNAPSHOT}?.controller?.connected === true", timeout)
-                identity = page.locator('[data-puretv-controller-id-text]').first
+                identity = page.locator('[data-playlink-controller-id-text]').first
                 assert identity.is_visible() and client.identity in identity.inner_text()
                 result['tcpIdentity'] = client.identity
             result['gameplay'] = verify_gameplay(page, slug, client, timeout)
@@ -92,7 +92,7 @@ def verify(browser, host_path, slug, archive, timeout, editable_text=None, gamep
         client = MeasuredClient(int(port))
         client.connect()
         wait_for(page, f"{SNAPSHOT}?.controller?.connected === true", timeout)
-        identity = page.locator('[data-puretv-controller-id-text]').first
+        identity = page.locator('[data-playlink-controller-id-text]').first
         assert client.identity in identity.inner_text() and identity.is_visible()
         for key, down, action in [('DOWN', True, 'down'), ('DOWN', False, 'tap')]:
             client.button(key, action, 0 if down else 100)

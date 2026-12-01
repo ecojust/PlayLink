@@ -311,7 +311,7 @@ const Title = (() => {
     // The sign drops in on its ropes once the letters are home.
     if (S.sign) drawSign(g, t, S.sign);
     if (t > INTRO && !(Touch.enabled && Touch.portrait)) {   // upright on a phone, the big button below says it
-      const msg = Input.mode === 'puretv' ? 'Pulsa A o START' : Touch.enabled ? 'Toca para empezar' : 'Pulsa Z o espacio', a = .55 + Math.sin(t / 14) * .45;
+      const msg = Input.mode === 'playlink' ? 'Pulsa A o START' : Touch.enabled ? 'Toca para empezar' : 'Pulsa Z o espacio', a = .55 + Math.sin(t / 14) * .45;
       const mw = ART.textWidth(msg) + 24, mx = Math.round((W - mw) / 2);
       g.fillStyle = 'rgba(16,12,24,.72)'; g.fillRect(mx, 157, mw, 13); g.fillRect(mx + 1, 156, mw - 2, 15);
       g.globalAlpha = .7 + a * .3; ART.text(g, msg, W / 2 + 4, 160, '#fff6d6', 'center', '#1b2430'); g.globalAlpha = 1;

@@ -39,13 +39,13 @@ export function mergeGamepadFrames(onCancel) {
 export function createController(options = {}) {
   const host = createHostController(options);
   const merge = mergeGamepadFrames(options.onCancel);
-  const panel = document.getElementById('puretv-controller-panel');
+  const panel = document.getElementById('playlink-controller-panel');
   const label = document.createElement('span');
   label.textContent = '1P 标准手柄已连接';
   label.hidden = true;
   panel.appendChild(label);
   const style = document.createElement('style');
-  style.textContent = '#puretv-controller-panel[data-standard-pad] :is(.ptv-phone,.ptv-status,.ptv-host-info){display:none}';
+  style.textContent = '#playlink-controller-panel[data-standard-pad] :is(.ptv-phone,.ptv-status,.ptv-host-info){display:none}';
   document.head.appendChild(style);
   let focused = true, last = host.peek();
   const blur = () => { focused = false; };
@@ -57,7 +57,7 @@ export function createController(options = {}) {
     poll() {
       let pad = null;
       if (focused && !document.hidden) {
-        pad = readStandardPad(PureTVGamepad.getGamepads());
+        pad = readStandardPad(PlayLinkGamepad.getGamepads());
       }
       last = merge(host.poll(), pad);
       const active = last.transport === 'gamepad';

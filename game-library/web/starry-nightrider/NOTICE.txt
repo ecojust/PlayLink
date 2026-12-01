@@ -3,7 +3,7 @@ Original game and assets by @ebbyamir · https://x.com/ebbyamir
 Official release: https://starrynightrider.com/
 Imported 2026-11-29 from the site's Vite release index-CQrjeIkV.js.
 No public original source repository or redistribution license was identified for
-the game or its assets. The pureTV license covers the pureTV integration.
+the game or its assets. The PlayLink license covers the PlayLink integration.
 The independent Chinese mirror credits the same author in its README.
 https://github.com/ByteRax/Starrynightrider
 Three.js r187 is distributed under the MIT license (THREE-LICENSE.txt).

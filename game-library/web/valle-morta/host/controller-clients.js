@@ -1,4 +1,4 @@
-/* Shared pureTV input adapter and cached controller identity display.
+/* Shared PlayLink input adapter and cached controller identity display.
  * TCP decoding and sync suppression stay native.
  * Call read once per simulation frame: native snapshots consume short presses.
  * UI/diagnostics must use peek(), never poll the bridge a second time. */
@@ -46,8 +46,8 @@
     var style = doc.createElement('style');
     style.id = 'ptv-client-style';
     style.textContent =
-      '[data-puretv-clients]{box-sizing:border-box;min-width:0}' +
-      '[data-puretv-clients][hidden]{display:none!important}' +
+      '[data-playlink-clients]{box-sizing:border-box;min-width:0}' +
+      '[data-playlink-clients][hidden]{display:none!important}' +
       '.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}' +
       '.ptv-client-card+.ptv-client-card{margin-top:6px}' +
       '.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}' +
@@ -97,15 +97,15 @@
     clientViews.set(container, signature);
     var doc = container.ownerDocument;
     installClientStyle(doc);
-    container.setAttribute('data-puretv-clients', '');
+    container.setAttribute('data-playlink-clients', '');
     container.setAttribute('role', 'status');
     container.setAttribute('aria-live', 'polite');
     container.setAttribute('aria-atomic', 'true');
-    container.setAttribute('aria-label', language === 'en' ? 'Connected pureTV controllers' : '已连接的 pureTV 手柄');
+    container.setAttribute('aria-label', language === 'en' ? 'Connected PlayLink controllers' : '已连接的 PlayLink 手柄');
     while (container.firstChild) container.removeChild(container.firstChild);
     rows.forEach(function (row) {
       var card = doc.createElement('div'); card.className = 'ptv-client-card';
-      card.setAttribute('data-puretv-controller-id', row.identity);
+      card.setAttribute('data-playlink-controller-id', row.identity);
       card.setAttribute('data-player-id', String(row.seat));
       card.appendChild(controllerIcon(doc));
       var body = doc.createElement('div'); body.className = 'ptv-client-body';
@@ -115,12 +115,12 @@
       state.textContent = language === 'en' ? 'Connected' : '已连接';
       heading.appendChild(seat); heading.appendChild(state); body.appendChild(heading);
       var identity = doc.createElement('span'); identity.className = 'ptv-client-id';
-      identity.setAttribute('data-puretv-controller-id-text', '');
+      identity.setAttribute('data-playlink-controller-id-text', '');
       identity.textContent = 'ID: ' + (row.identity || (language === 'en' ? 'not reported' : '未提供'));
       body.appendChild(identity); card.appendChild(body); container.appendChild(card);
     });
     container.hidden = rows.length === 0;
   }
-  root.PureTVControllerAdapter = { create: create, renderClients: renderClients };
-  if (typeof module !== 'undefined' && module.exports) module.exports = root.PureTVControllerAdapter;
+  root.PlayLinkControllerAdapter = { create: create, renderClients: renderClients };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.PlayLinkControllerAdapter;
 })(typeof window !== 'undefined' ? window : globalThis);

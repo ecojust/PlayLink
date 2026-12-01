@@ -39,7 +39,7 @@ def verify_source_hashes(root,source,values,frozen_inputs):
     return normalizations
 
 
-REPO='ecojust/pureTV'
+REPO='ecojust/PlayLink'
 WORKFLOW='.github/workflows/joystick-catalog-windows.yml'
 BUILD_STEP='Build frozen app and installation packages'
 GIT_FILE_LIMIT=100000000
@@ -248,7 +248,7 @@ def main():
     (out/'export-manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     def git(*argv):subprocess.run(['git','-C',str(out),*argv],check=True)
     git('init','-b','export');git('config','core.autocrlf','false');git('config','user.name','github-actions[bot]');git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com');git('add','.');git('commit','-m','Preserve original Windows build bytes and explicit QA status [skip ci]')
-    subprocess.run(['gh','auth','setup-git'],check=True);remote='https://github.com/ecojust/pureTV.git';git('remote','add','origin',remote)
+    subprocess.run(['gh','auth','setup-git'],check=True);remote='https://github.com/ecojust/PlayLink.git';git('remote','add','origin',remote)
     assert not subprocess.check_output(['git','ls-remote','--heads',remote,'refs/heads/'+branch],text=True).strip(),'Immutable export already exists'
     git('push','--force-with-lease=refs/heads/'+branch+':','origin','HEAD:refs/heads/'+branch)
 

@@ -4,7 +4,7 @@
 
 ## 下载
 
-[Android TV 0.1.1 · APK](kaboom-arena-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kaboom-arena-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kaboom-arena-windows-x64-setup.exe)
+[Android TV 0.1.1 · APK](kaboom-arena-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kaboom-arena-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kaboom-arena-windows-x64-setup.exe)
 
 历史安装包（Android 0.1.0） · [Android TV APK](kaboom-arena-0.1.0.apk?raw=1) · [Windows x64 安装版](windows/KaboomArena-0.1.0-windows-x64-setup.exe?raw=1) · [Windows x64 便携版](windows/KaboomArena-0.1.0-windows-x64.zip?raw=1) · [macOS 通用 DMG](macos/KaboomArena-0.1.0-macos-universal.dmg?raw=1) · [macOS 通用 ZIP](macos/KaboomArena-0.1.0-macos-universal.zip?raw=1)
 
@@ -12,7 +12,7 @@
 
 ## 操作
 
-| 动作 | pureTV 或标准手柄 | 键盘 |
+| 动作 | PlayLink 或标准手柄 | 键盘 |
 | --- | --- | --- |
 | 移动、浏览菜单 | 方向键 | 方向键或小键盘 8 / 2 / 4 / 6 |
 | 放炸弹、确认菜单 | A | 小键盘 1 |
@@ -21,7 +21,7 @@
 | 切换静音 | Y | 小键盘 9 |
 | 开始、暂停、继续 | START | P 或小键盘 5 |
 
-选择 **Local · 2–4 players** 进入同机对战。P1 使用 pureTV 手柄或小键盘。另一名玩家可按空格加入，用 WASD 移动、空格放炸弹、E 使用能力。其他 USB 手柄可按面键加入。至少两名玩家就位后，按 START 开始。选中填充电脑对手时，其余空位会加入机器人。[手柄连接指南](../../docs/guide/README.md#安装游戏与连接手柄)
+选择 **Local · 2–4 players** 进入同机对战。P1 使用 PlayLink 手柄或小键盘。另一名玩家可按空格加入，用 WASD 移动、空格放炸弹、E 使用能力。其他 USB 手柄可按面键加入。至少两名玩家就位后，按 START 开始。选中填充电脑对手时，其余空位会加入机器人。[手柄连接指南](../../docs/guide/README.md#安装游戏与连接手柄)
 
 ## 运行与验证
 

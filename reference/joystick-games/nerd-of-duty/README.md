@@ -4,7 +4,7 @@
 
 ## 下载
 
-[Android TV 0.1.1 · APK](nerd-of-duty-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-windows-x64-setup.exe)
+[Android TV 0.1.1 · APK](nerd-of-duty-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nerd-of-duty-windows-x64-setup.exe)
 
 历史安装包（Android 0.1.0） · [Android TV APK](nerd-of-duty-0.1.0.apk?raw=1) · [Windows x64 安装版](windows/NerdOfDuty-0.1.0-windows-x64-setup.exe?raw=1) · [Windows x64 便携版](windows/NerdOfDuty-0.1.0-windows-x64.zip?raw=1) · [macOS 通用 DMG](macos/NerdOfDuty-0.1.0-macos-universal.dmg?raw=1) · [macOS 通用 ZIP](macos/NerdOfDuty-0.1.0-macos-universal.zip?raw=1)
 
@@ -16,7 +16,7 @@ Android TV 模拟器使用 `-gpu lavapipe` 启动时，默认端口和端口占�
 
 ## 操作
 
-| 动作 | pureTV 九键手柄 | 标准双摇杆手柄 | 键鼠 |
+| 动作 | PlayLink 九键手柄 | 标准双摇杆手柄 | 键鼠 |
 | --- | --- | --- | --- |
 | 选择职业、出击 | 方向、A 或 START | 左摇杆或十字键、A 或 START | 点击职业卡，或方向键选择、Enter 出击 |
 | 移动 | 方向 | 左摇杆 | WASD |

@@ -19,7 +19,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "b7722b1c1ea393372e60c40a81577f242afa145c97220ee7fcbe4dc554a9d713",
       "apkBytes": 447980,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/neon-rush/docs/releases/0.1.2/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/neon-rush/docs/releases/0.1.2/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -39,7 +39,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "0c20482e944f5817c48c9f123b11b0a4e30da19c5677ccaa3deda9447c1bdf10",
       "apkBytes": 304486,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/twenty-four/docs/releases/0.2.1/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/twenty-four/docs/releases/0.2.1/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -59,7 +59,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "2a0b67fd33030ed835b3ca6c5cbbf0063887d332f9865e02660244930470b45f",
       "apkBytes": 304486,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/torch-bridge/docs/releases/0.2.1/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/torch-bridge/docs/releases/0.2.1/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -79,7 +79,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "4b593ea07b9b90733e0544e7a43e0bb9a7f6b5c66afae9c80d6bfc9a36b1eb26",
       "apkBytes": 304486,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tower-overlap/docs/releases/0.2.1/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tower-overlap/docs/releases/0.2.1/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -99,7 +99,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "f92714749b71c1941372630310014ed1f0df9c711a40dbbfb73c8122132b5273",
       "apkBytes": 308582,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/packing-sculptor/docs/releases/0.2.1/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/packing-sculptor/docs/releases/0.2.1/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -119,7 +119,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "410191c73492cc2208ceb77cbc379fe54f58d83aa9aa32d4677724efa7a0a252",
       "apkBytes": 320870,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/conveyor-window/docs/releases/0.2.1/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/conveyor-window/docs/releases/0.2.1/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -139,7 +139,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "9c6711c7f097456962aa3beb62d55a9ba9d0a5c0fe2b9778304cc4897c7d8cfc",
       "apkBytes": 308582,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/glass-fold/docs/releases/0.2.1/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/glass-fold/docs/releases/0.2.1/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -159,7 +159,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "2193a1c2e0177d8856ea29489a8fa78118bd978a790b301a50a4f2239e21ee88",
       "apkBytes": 308582,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tension-span/docs/releases/0.2.2/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tension-span/docs/releases/0.2.2/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -179,7 +179,7 @@
       "sourceCommit": "a657ce24fc4c0c5adb07a671adabb3ce604f68f8",
       "sha256": "19c51069f00571dee4bb8f1d0d5f2009c60b00d56a66e53b661fcda3c1ddeec0",
       "apkBytes": 308582,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/prism-relay/docs/releases/0.2.2/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/prism-relay/docs/releases/0.2.2/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -199,7 +199,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "dc18c95016769ac77f391c1721858c937914d1e6238f3281e79eb1db54db6e22",
       "apkBytes": 1771691,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/alien-shooter/docs/releases/0.1.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/alien-shooter/docs/releases/0.1.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -219,7 +219,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "7c7340342928905e6b8d8e0fe443376955b43d24437825536c249f54d18a2756",
       "apkBytes": 1748457,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/used-car-racing/docs/releases/0.1.4/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/used-car-racing/docs/releases/0.1.4/verification.json",
       "acceptanceMode": "browser_verified_android_environment_blocked",
       "androidControllerAcceptancePassed": false,
       "androidAcceptanceStatus": "environment_blocked_browser_verified"
@@ -239,7 +239,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "fa083d76620260b2cdf56759b02c55ede40a4689cee8b165a281ae4875d223da",
       "apkBytes": 284358,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/cozy-island/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/cozy-island/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -259,7 +259,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "52b2d0b5ca26c477c1648b30c0f882cda6f96afc615717cbf7051145d08fa255",
       "apkBytes": 276105,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/coast-kart/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/coast-kart/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -279,7 +279,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "ceffe45cc4bff4a63149a20acff9b3e1ab2e713a518e0e1f62a8e710bec7240c",
       "apkBytes": 103871,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/super-mario/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/super-mario/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -299,7 +299,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "8e576e2705890c509b5d9cbf986c02528f8fe807ec4789380fd589b0acdfca6e",
       "apkBytes": 99837,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/bomb-jack/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/bomb-jack/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -319,7 +319,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "4e3126d7a6cb95ca69944900c283c44d85b523a134ab9d0ee02742872b120754",
       "apkBytes": 99775,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/adventure-island/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/adventure-island/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -339,7 +339,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "484d4a4981379bd104799c35091c6326bff364701a145a146b2c3b5e49d40619",
       "apkBytes": 91583,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tetris/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tetris/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -359,7 +359,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "bde0736cc8c19a93dbdc6b352fef3e1e76253a3adbbd1f91240d65015ea57a17",
       "apkBytes": 95679,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/jewel/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/jewel/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -379,7 +379,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "f081fc7843bffe4d1d1b2b903d822960546a45e2d45be6e397afe9a55d081739",
       "apkBytes": 12542767,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/jackal/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/jackal/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -399,7 +399,7 @@
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
       "sha256": "c43671a903a641620e55d06d75e4b9bcd66c1980ada3be4b7bc881bf8f59ea30",
       "apkBytes": 276852,
-      "verification": "https://github.com/ecojust/pureTV/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tank/docs/releases/0.5.3/verification.json",
+      "verification": "https://github.com/ecojust/PlayLink/blob/54de762f1c5e72cfad11623dbfe16bc976cdcc51/resource/apps/tank/docs/releases/0.5.3/verification.json",
       "acceptanceMode": "complete_android_acceptance",
       "androidControllerAcceptancePassed": true,
       "androidAcceptanceStatus": "passed"
@@ -516,7 +516,7 @@
   "acceptanceSet": "acceptance-set.json",
   "publicationCommit": "54de762f1c5e72cfad11623dbfe16bc976cdcc51",
   "publicationRef": "refs/heads/master",
-  "publicDownloadVerification": "https://github.com/ecojust/pureTV/blob/37758ad57ebe5d2d4d97b739c61aae0fbb47201e/docs/readme-controller-support/public-download-verification.json",
+  "publicDownloadVerification": "https://github.com/ecojust/PlayLink/blob/37758ad57ebe5d2d4d97b739c61aae0fbb47201e/docs/readme-controller-support/public-download-verification.json",
   "publicDownloadFilesVerified": 186,
   "marketServerUploaded": false
 }

@@ -32,7 +32,7 @@ def fixture():
     artifact = {'id': 91, 'name': 'joystick-windows-packages-backroad-rally', 'expired': False, 'expires_at': '2099-01-01T00:00:00Z', 'size_in_bytes': len(BODY), 'digest': 'sha256:' + DIGEST, 'created_at': '2026-11-19T00:00:50Z', 'workflow_run': {'id': 71, 'head_sha': 'a'*40, 'head_branch': 'source/frozen', 'repository_id': 7, 'head_repository_id': 7}}
     job = {'id': 61, 'name': 'verify (backroad-rally)', 'run_id': 71, 'run_attempt': 2, 'head_sha': 'a'*40, 'status': 'completed', 'conclusion': 'success', 'started_at': '2026-11-19T00:00:00Z', 'completed_at': '2026-11-19T00:01:00Z', 'steps': [{'name': 'Run actions/upload-artifact@v4', 'number': 4, 'status': 'completed', 'conclusion': 'success', 'started_at': '2026-11-19T00:00:20Z', 'completed_at': '2026-11-19T00:00:40Z'}]}
     job['steps'].append({'name': 'Run actions/upload-artifact@v4', 'number': 5, 'status': 'completed', 'conclusion': 'success', 'started_at': '2026-11-19T00:00:40Z', 'completed_at': '2026-11-19T00:00:55Z'})
-    release = {'id': 81, 'draft': True, 'tag_name': 'racing-package-staging-71-attempt-2', 'target_commitish': 'a'*40, 'url': 'https://api.github.com/repos/ecojust/pureTV/releases/81', 'upload_url': 'https://uploads.github.com/repos/ecojust/pureTV/releases/81/assets{?name,label}'}
+    release = {'id': 81, 'draft': True, 'tag_name': 'racing-package-staging-71-attempt-2', 'target_commitish': 'a'*40, 'url': 'https://api.github.com/repos/ecojust/PlayLink/releases/81', 'upload_url': 'https://uploads.github.com/repos/ecojust/PlayLink/releases/81/assets{?name,label}'}
     return run, artifact, [job], release
 
 class Fake:
@@ -341,7 +341,7 @@ class NetworkBoundaryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(m.http.client,'HTTPSConnection',Connection):
             path=Path(d)/'source.zip';path.write_bytes(BODY)
             self.assertEqual(client.upload(81,'artifact-91.zip',path,len(BODY)),{'id':101})
-        self.assertEqual(calls,[('host','uploads.github.com',30),('POST','/repos/ecojust/pureTV/releases/81/assets?name=artifact-91.zip')])
+        self.assertEqual(calls,[('host','uploads.github.com',30),('POST','/repos/ecojust/PlayLink/releases/81/assets?name=artifact-91.zip')])
         self.assertEqual(b''.join(sent),BODY)
 
     def test_export_refuses_zip_and_adds_only_receipt_on_create_only_branch(self):

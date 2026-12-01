@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script src="../puretv-gamepad.js"></script><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Turbo Kart Rush</title><link rel="stylesheet" href="game.css"><script>
+<html lang="en"><head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Turbo Kart Rush</title><link rel="stylesheet" href="game.css"><script>
 // Offline Simplified Chinese for ports whose upstream UI draws its own text.
 (() => {
   const ignored = 'script,style,noscript,template,textarea,[contenteditable="true"],[translate="no"]';
@@ -108,10 +108,10 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "TURBO": "涡轮",
     "Turbo": "涡轮",

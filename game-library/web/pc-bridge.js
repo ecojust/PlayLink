@@ -1,7 +1,7 @@
 // Keep the native synchronous API while receiving independent controller sessions from the PC.
 (() => {
   'use strict';
-  const { info, alias, gameKit } = pureTVPCConfig;
+  const { info, alias, gameKit } = playLinkPCConfig;
   if (info.gameIcon) document.addEventListener('DOMContentLoaded', () => {
     const link = document.createElement('link');
     link.rel = 'icon';
@@ -12,8 +12,8 @@
   const snapshotGames = ['neon-rush', 'used-car-racing', 'night-racer', 'kart-rush', 'qq-speed',
     'alien-shooter', 'cf-transport-ship', 'clawd-pop', 'operation-ironhold', 'kindle', 'super-mario',
     'jackal', 'tank', 'emberbrood', 'lumenrift', 'tetris', 'jewel', 'bumble-basket'];
-  const readSystem = snapshotGames.includes(pureTVPCConfig.gameId) ? PureTVGamepad.createSystemReader() : null;
-  const keys = PureTVGamepad.keys;
+  const readSystem = snapshotGames.includes(playLinkPCConfig.gameId) ? PlayLinkGamepad.createSystemReader() : null;
+  const keys = PlayLinkGamepad.keys;
   const neutral = () => Object.fromEntries(keys.map(key => [key, false]));
   const seats = new Map();
   let revision = -1;
@@ -106,13 +106,13 @@
     publish(text) {
       if (typeof text !== 'string' || text.length > 65536) return;
       try { published = JSON.parse(text); } catch { return; }
-      pureTVPCConfig.onPublish?.(published);
+      playLinkPCConfig.onPublish?.(published);
     },
-    exit() { if (pureTVPCConfig.exit) pureTVPCConfig.exit(); else window.close(); },
+    exit() { if (playLinkPCConfig.exit) playLinkPCConfig.exit(); else window.close(); },
   });
   window.PureGameHost = host;
   if (alias) window[alias] = host;
-  window.PureTVPC = Object.freeze({
+  window.PureTVPC = window.PlayLinkPC = Object.freeze({
     published: () => published && JSON.parse(JSON.stringify(published))
   });
 
@@ -122,9 +122,9 @@
       revision,
       players: [...seats.values()].map(({ player }) => ({ ...player, connected: false, buttons: neutral() })),
     });
-    stream = pureTVPCConfig.subscribe
-      ? pureTVPCConfig.subscribe(receive, undefined, disconnected)
-      : PureTVGamepad.subscribeHost({ onState: receive, onDisconnect: disconnected, localEvents: true });
+    stream = playLinkPCConfig.subscribe
+      ? playLinkPCConfig.subscribe(receive, undefined, disconnected)
+      : PlayLinkGamepad.subscribeHost({ onState: receive, onDisconnect: disconnected, localEvents: true });
   }
 
   function focus(active) {

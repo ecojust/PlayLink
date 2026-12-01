@@ -185,7 +185,7 @@ def build(args):
     from game_icons import save_ico
     icon=out/'game.ico';save_ico(game,icon);rc=icon_resource(icon)
     deps=args.dependencies.resolve();lock=dependencies(deps)
-    work=out/'build';run('cmake','-S',SHARED,'-B',work,'-A','x64','-DPURETV_DEPS='+str(deps),'-DPURETV_GAME_ICON_RC='+rc.as_posix());run('cmake','--build',work,'--config','Release');run('ctest','--test-dir',work,'-C','Release','--output-on-failure')
+    work=out/'build';run('cmake','-S',SHARED,'-B',work,'-A','x64','-DPLAYLINK_DEPS='+str(deps),'-DPLAYLINK_GAME_ICON_RC='+rc.as_posix());run('cmake','--build',work,'--config','Release');run('ctest','--test-dir',work,'-C','Release','--output-on-failure')
     folder=out/(identity['executable']+'-'+meta['version']+'-windows-x64');folder.mkdir();shutil.copy2(work/'Release/PureTVGame.exe',folder/'PureTVGame.exe');shutil.copy2(game/'game.json',folder/'game.json');copy_web_assets(game/'dist',folder/'Web',meta,identity)
     shutil.copyfile(icon,folder/'game.ico')
     for p in (SHARED/'Web').iterdir():
@@ -196,7 +196,7 @@ def build(args):
     notices=folder/'Host-Licenses';notices.mkdir();shutil.copy2(deps/'json-LICENSE.MIT',notices/'nlohmann-json-MIT.txt')
     for p in (deps/'webview2').iterdir():
         if p.is_file() and re.search(r'license|notice',p.name,re.I):shutil.copy2(p,notices/p.name)
-    (folder/'README.txt').write_text(meta['name']+'\nWindows 10 1903+ / Windows 11 x64. Requires Microsoft Edge WebView2 Runtime.\nRun PureTVGame.exe. The Web folder and game.json must remain beside it.\nThe game uses the pureTV Wi-Fi controller on TCP 63485 and DNS-SD _puretv._tcp.\nAllow this application on your private network when Windows Firewall asks.\nRuntime download: https://developer.microsoft.com/microsoft-edge/webview2/\nUnsigned community build. See bundled upstream notices.\n',encoding='utf-8')
+    (folder/'README.txt').write_text(meta['name']+'\nWindows 10 1903+ / Windows 11 x64. Requires Microsoft Edge WebView2 Runtime.\nRun PureTVGame.exe. The Web folder and game.json must remain beside it.\nThe game uses the PlayLink Wi-Fi controller on TCP 63485 and DNS-SD _puretv._tcp.\nAllow this application on your private network when Windows Firewall asks.\nRuntime download: https://developer.microsoft.com/microsoft-edge/webview2/\nUnsigned community build. See bundled upstream notices.\n',encoding='utf-8')
     archive=out/(folder.name+'.zip')
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for p in sorted(folder.rglob('*')):

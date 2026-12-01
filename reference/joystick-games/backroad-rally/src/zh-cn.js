@@ -1,7 +1,7 @@
 // Player-facing labels for the offline game.
 (() => {
-  const zh = value => globalThis.PureTVChinese.translate(value);
-  globalThis.PureTVChinese.install({
+  const zh = value => globalThis.PlayLinkChinese.translate(value);
+  globalThis.PlayLinkChinese.install({
     strings: {
       "(auto)": "（自动）",
       "(bonus)": "（奖励）",

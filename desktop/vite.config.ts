@@ -4,7 +4,7 @@ import catalog from '../game-library/web/catalog.json';
 
 // Include only the card and entry receipt needed when the preview mirror lags Pages.
 const pagesGames = catalog.games.filter(game =>
-  game.playUrl === `https://ecojust.github.io/pureTV/games/${game.id}/tv.html` &&
+  game.playUrl === `https://ecojust.github.io/PlayLink/games/${game.id}/tv.html` &&
   game.kind === 'project')
   .map(({id, zh, en, category, kind, author, files, ...rest}) => ({
     id, zh, en, category, kind, author,
@@ -15,7 +15,7 @@ const pagesGroups = catalog.groups.filter(group => pagesGames.some(game => game.
 
 export default defineConfig({
   clearScreen: false,
-  define: {__PURETV_BROWSER_GAMES__: JSON.stringify({games: pagesGames, groups: pagesGroups})},
+  define: {__PLAYLINK_BROWSER_GAMES__: JSON.stringify({games: pagesGames, groups: pagesGroups})},
   server: {
     port: 1420, strictPort: true,
     proxy: {

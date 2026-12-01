@@ -1,7 +1,7 @@
 // Player-facing labels for the offline game.
 (() => {
-  const zh = value => globalThis.PureTVChinese.translate(value);
-  globalThis.PureTVChinese.install({
+  const zh = value => globalThis.PlayLinkChinese.translate(value);
+  globalThis.PlayLinkChinese.install({
     strings: {
       "\"Sidewinder\" Sal": "“响尾蛇”萨尔",
       "\"Sidewinder\" Sal! Fourteen broken bones and ZERO regrets!": "我是“响尾蛇”萨尔！断过十四根骨头，一次也没后悔过！",

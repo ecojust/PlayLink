@@ -1,5 +1,5 @@
 // Simplified Chinese strings for the offline game.
-PureTVChinese.install({
+PlayLinkChinese.install({
   strings: {
     ": both vanish for a big bonus. Merges in quick succession make a chain and score extra.": ": 两者都因为巨额奖金而消失。 快速的合并会形成链条并获得额外分数。",
     "A Christmas candy merge puzzle": "圣诞糖果合成游戏",
@@ -70,11 +70,11 @@ PureTVChinese.install({
     "unknown save version": "未知保存版本"
   },
   patterns: [
-    [/^Best: (.{0,240}?) · biggest treat: (.*?)$/, (_, v1, v2) => "最高分 " + PureTVChinese.translate(v1) + " · 最大糖果：" + PureTVChinese.translate(v2)],
-    [/^Christmas Miracle! \+(.*?)$/, (_, v1) => "圣诞奇迹！＋" + PureTVChinese.translate(v1)],
-    [/^Biggest treat: (.*?)$/, (_, v1) => "最大糖果：" + PureTVChinese.translate(v1)],
-    [/^New treat: (.*?)!$/, (_, v1) => "新糖果：" + PureTVChinese.translate(v1) + "！"],
-    [/^Chain ×(.*?)$/, (_, v1) => "连锁 ×" + PureTVChinese.translate(v1)],
-    [/^Best (.*?)$/, (_, v1) => "最高分 " + PureTVChinese.translate(v1)]
+    [/^Best: (.{0,240}?) · biggest treat: (.*?)$/, (_, v1, v2) => "最高分 " + PlayLinkChinese.translate(v1) + " · 最大糖果：" + PlayLinkChinese.translate(v2)],
+    [/^Christmas Miracle! \+(.*?)$/, (_, v1) => "圣诞奇迹！＋" + PlayLinkChinese.translate(v1)],
+    [/^Biggest treat: (.*?)$/, (_, v1) => "最大糖果：" + PlayLinkChinese.translate(v1)],
+    [/^New treat: (.*?)!$/, (_, v1) => "新糖果：" + PlayLinkChinese.translate(v1) + "！"],
+    [/^Chain ×(.*?)$/, (_, v1) => "连锁 ×" + PlayLinkChinese.translate(v1)],
+    [/^Best (.*?)$/, (_, v1) => "最高分 " + PlayLinkChinese.translate(v1)]
   ]
 });

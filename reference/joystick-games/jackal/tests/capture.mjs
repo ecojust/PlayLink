@@ -16,7 +16,7 @@ if (artwork) {
   catch { throw new Error('Jackal artwork is unavailable. Set JACKAL_ART_DIR to the local reference-art directory, or provide packaged assets/art/. This test does not download artwork.'); }
 }
 const qr = `data:image/svg+xml;base64,${(await readFile(new URL('fixtures/room-preview.svg', import.meta.url))).toString('base64')}`;
-const output = resolve(process.env[`${kind.toUpperCase()}_UI_CAPTURE_DIR`] || `/tmp/puretv-${kind}-previews`);
+const output = resolve(process.env[`${kind.toUpperCase()}_UI_CAPTURE_DIR`] || `/tmp/playlink-${kind}-previews`);
 await mkdir(output, { recursive: true });
 const types = {'.js':'application/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.png':'image/png','.svg':'image/svg+xml','.wav':'audio/wav','.mp3':'audio/mpeg','.ogg':'audio/ogg'};
 const server = http.createServer(async (request, response) => {

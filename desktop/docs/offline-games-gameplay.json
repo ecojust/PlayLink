@@ -5,9 +5,9 @@
     "ci": {
       "browser": "158.0.8127.36",
       "artifactSha256": "75f99456b725c074d0e2f60350820d69b281d4d8e8a56ed5af1383947c6217d1",
-      "build": "https://github.com/ecojust/pureTV/actions/runs/46115322667",
-      "run": "https://github.com/ecojust/pureTV/actions/runs/46115580251",
-      "receipt": "https://github.com/ecojust/pureTV/blob/50f6a75159c8c2b02dd0dc8fcb38029815ec4a84/tools/desktop-offline-qa/shard-receipts.json",
+      "build": "https://github.com/ecojust/PlayLink/actions/runs/46115322667",
+      "run": "https://github.com/ecojust/PlayLink/actions/runs/46115580251",
+      "receipt": "https://github.com/ecojust/PlayLink/blob/50f6a75159c8c2b02dd0dc8fcb38029815ec4a84/tools/desktop-offline-qa/shard-receipts.json",
       "offlineGamesPassed": 45,
       "description": "五个分片使用构建产物，编译客户端实际 Rust HTTP 与游戏资源读取代码。每款均从独立浏览器上下文启动，禁用 Service Worker，拦截外网并在浏览器层停用对外连接。原始测试也包含两款现为在线入口的游戏。"
     },

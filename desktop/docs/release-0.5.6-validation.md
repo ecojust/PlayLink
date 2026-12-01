@@ -1,16 +1,16 @@
 # pureTV Manager 0.5.6 发布验证
 
-**已发布并设为最新稳定版。** [下载0.5.6](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.6)，发布时间 `2026-11-08T06:43:00Z`。五份安装包及SHA256清单已从公开HTTPS地址完整下载，大小和哈希同时匹配Release API及清单；发布正文与冻结源码一致，旧0.5.5标签未修改。
+**已发布并设为最新稳定版。** [下载0.5.6](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.6)，发布时间 `2026-11-08T06:43:00Z`。五份安装包及SHA256清单已从公开HTTPS地址完整下载，大小和哈希同时匹配Release API及清单；发布正文与冻结源码一致，旧0.5.5标签未修改。
 
 ## 改动
 
 APK市场在应用名右侧直接显示 `manifest.json` 的 `provider` 名称，移除独立信息行和“作者”标签。应用名可以缩短，优先保留右侧短姓名；两边都过长时分别省略，悬停可查看完整内容。“已下载”移至文件信息行，避免挤占名称空间。
 
-来源读取、缓存及下载安装后端沿用0.5.5。源码固定在 [`a3b1ef17`](https://github.com/ecojust/pureTV/commit/a3b1ef17a08e574c5ad5e607f27dd5d1bc4d8166)，标签 `desktop-v0.5.6`。7份版本/锁文件精确更新，第三方依赖未变。
+来源读取、缓存及下载安装后端沿用0.5.5。源码固定在 [`a3b1ef17`](https://github.com/ecojust/PlayLink/commit/a3b1ef17a08e574c5ad5e607f27dd5d1bc4d8166)，标签 `desktop-v0.5.6`。7份版本/锁文件精确更新，第三方依赖未变。
 
 ## 验证结果
 
-[正式流程42455034353](https://github.com/ecojust/pureTV/actions/runs/42455034353) 四个平台及发布全部通过，首次运行完成，无失败重跑。
+[正式流程42455034353](https://github.com/ecojust/PlayLink/actions/runs/42455034353) 四个平台及发布全部通过，首次运行完成，无失败重跑。
 
 - 本机前端构建通过（TypeScript、744条文案、Vite）；市场回归31/31通过。补充约250px最小卡片检查后仅复跑修改场景，1/1通过。正式CI在最终冻结测试文件上执行完整UI171项与SVG7项，全部通过。
 - 晴空、海盐、石墨主题已实际渲染并目视检查。短姓名在长应用名旁完整显示；双长文本有界省略，下载状态不影响标题空间。原文、缺失/空白、转义、三语和版本切换检查保留。

@@ -1,6 +1,6 @@
 # 百款游戏完成记录与历史恢复入口
 
-此文档记录百款游戏计划的历史环境。复核该批交付时，使用清理前的提交 `7cba602` 及其[交付清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)。
+此文档记录百款游戏计划的历史环境。复核该批交付时，使用清理前的提交 `7cba602` 及其[交付清单](https://github.com/ecojust/PlayLink/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)。
 
 先读 [INDEX](INDEX.md)、当前任务记录、[交付队列](game-delivery-state.json)，然后核对 `master` 的 `reference/game-kit/progress.json` 与实际 Git 状态。队列是提示，不是验收证据；已发布记录以各游戏 `docs/verification.json` 和对应提交为准。
 

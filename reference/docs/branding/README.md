@@ -1,10 +1,10 @@
-# pureTV 生肖龙 Logo
+# PlayLink 生肖龙 Logo
 
 品牌图采用中国生肖龙：鹿角、长须、鳞片、盘曲身体和龙爪，以黑色与米白色雕刻线条呈现，搭配明黄色圆角底板。风格参考 [Open Office](https://github.com/ecojust/open-office) 的青牛图标和 [Open Media](https://github.com/ecojust/open-media) 的生肖鸡图标。
 
-`puretv-dragon-source.png` 是按用户要求通过图像生成工具绘制的透明 PNG 原稿，尺寸 1254 × 1254。SHA-256：`9cd0bdb7434e002c3baff60f5baefab93e2803c25ff40a93c7bb002810130a19`。
+`playlink-dragon-source.png` 是按用户要求通过图像生成工具绘制的透明 PNG 原稿，尺寸 1254 × 1254。SHA-256：`9cd0bdb7434e002c3baff60f5baefab93e2803c25ff40a93c7bb002810130a19`。
 
-`puretv-logo.png` 是用于 README 的 256 × 256 导出图，与 `desktop/public/puretv-logo.png` 内容相同。桌面 PNG、Windows ICO 和 macOS ICNS 均从同一原稿生成。
+`playlink-logo.png` 是用于 README 的 256 × 256 导出图，与 `desktop/public/playlink-logo.png` 内容相同。桌面 PNG、Windows ICO 和 macOS ICNS 均从同一原稿生成。
 
 在 `desktop/` 中运行：
 
@@ -12,7 +12,7 @@
 node scripts/generate-brand-icons.mjs
 ```
 
-该命令只转换图标尺寸和格式，并同步网页与 README 图标，不构建应用。pureTV Launcher 的 Android 图标也使用同一原稿；其他启动器和电视应用保留各自的品牌图。
+该命令只转换图标尺寸和格式，并同步网页与 README 图标，不构建应用。PlayLink Launcher 的 Android 图标也使用同一原稿；其他启动器和电视应用保留各自的品牌图。
 
 在仓库根目录重新生成 Android 图标：
 

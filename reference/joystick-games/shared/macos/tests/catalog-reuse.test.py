@@ -98,7 +98,7 @@ class CatalogReuse(unittest.TestCase):
             names = ['reference/joystick-games/shared/macos/Sources/main.swift', 'reference/joystick-games/shared/macos/tests/example.test.py',
                      'reference/joystick-games/shared/macos/tools/allow-local-network.py',
                      'reference/joystick-games/shared/web/input.js', 'reference/joystick-games/sample/src/main.js', 'reference/joystick-games/sample/dist/tv.html',
-                     'reference/joystick-games/sample/game.json', 'reference/joystick-games/sample/qa-plan.json', 'puretv-joystick/joystick_sdk.py',
+                     'reference/joystick-games/sample/game.json', 'reference/joystick-games/sample/qa-plan.json', 'playlink-joystick/joystick_sdk.py',
                      'reference/joystick-games/tools/qa-plan.py', 'reference/joystick-games/tools/macos-verify.py', 'reference/joystick-games/tools/macos-packages.py',
                      '.github/workflows/joystick-games-macos.yml', '.github/workflows/joystick-catalog-macos.yml']
             for name in names:
@@ -134,7 +134,7 @@ class CatalogReuse(unittest.TestCase):
                 self.assertTrue(verified['originalPackageBytesReused'])
                 self.assertEqual(len(verified['changedQaFiles']), 5)
             for name in ['reference/joystick-games/sample/src/main.js', 'reference/joystick-games/shared/macos/Sources/main.swift',
-                         'puretv-joystick/joystick_sdk.py', 'reference/joystick-games/sample/game.json',
+                         'playlink-joystick/joystick_sdk.py', 'reference/joystick-games/sample/game.json',
                          'reference/joystick-games/sample/dist/injected.js']:
                 changed = base / ('mutation-' + str(len(list(base.iterdir()))))
                 shutil.copytree(current, changed)

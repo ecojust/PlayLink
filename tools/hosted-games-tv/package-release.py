@@ -49,17 +49,17 @@ def verify_package(apk, game, tools, signed):
 def sign_all(source, release, tools, games):
     env = os.environ
     if (env.get('GITHUB_REPOSITORY'), env.get('GITHUB_REF'), env.get('GITHUB_EVENT_NAME')) != (
-            'ecojust/pureTV', 'refs/heads/master', 'workflow_dispatch'):
-        raise RuntimeError('Signing requires a manual run on ecojust/pureTV master')
-    pin = (ROOT / 'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+            'ecojust/PlayLink', 'refs/heads/master', 'workflow_dispatch'):
+        raise RuntimeError('Signing requires a manual run on ecojust/PlayLink master')
+    pin = (ROOT / 'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     with tempfile.TemporaryDirectory() as temp:
-        key = Path(temp) / 'puretv.jks'
-        key.write_bytes(base64.b64decode(env['PURETV_KEYSTORE_BASE64'].strip(), validate=True))
+        key = Path(temp) / 'playlink.jks'
+        key.write_bytes(base64.b64decode(env['PLAYLINK_KEYSTORE_BASE64'].strip(), validate=True))
         key.chmod(0o600)
         cert = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore',
-                                        key, '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'])
+                                        key, '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
         if hashlib.sha256(cert).hexdigest() != pin:
-            raise ValueError('Unexpected pureTV release key')
+            raise ValueError('Unexpected PlayLink release key')
         records = []
         for game in games:
             slug = game['id']
@@ -67,7 +67,7 @@ def sign_all(source, release, tools, games):
             original = verify_package(unsigned, game, tools, signed=False)
             apk = release / (slug + '-' + original['versionName'] + '.apk')
             subprocess.run([tools / 'apksigner', 'sign', '--ks', key, '--ks-key-alias', 'puretv',
-                            '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD',
+                            '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD',
                             '--v4-signing-enabled', 'false', '--out', apk, unsigned], check=True)
             record = verify_package(apk, game, tools, signed=True)
             if original['contents'] != record['contents']:

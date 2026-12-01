@@ -208,9 +208,9 @@ final class CctvWebPlayer {
         if (!selectedPage(web.getUrl())) { scheduleProbe(run); return; }
         if (++probes > MAX_PROBES) { fail(run, R.string.web_player_missing); return; }
         int callback = ++evaluation;
-        String script = "(function(){try{if(!window.__puretvCctvFocus||"
-                + "typeof window.__puretvCctvFocus.refresh!=='function'){\n" + focusScript
-                + "\n}return window.__puretvCctvFocus?window.__puretvCctvFocus.refresh():"
+        String script = "(function(){try{if(!window.__playlinkCctvFocus||"
+                + "typeof window.__playlinkCctvFocus.refresh!=='function'){\n" + focusScript
+                + "\n}return window.__playlinkCctvFocus?window.__playlinkCctvFocus.refresh():"
                 + "{found:false,playing:false};}catch(e){return {found:false,playing:false};}})()";
         try {
             web.evaluateJavascript(script, value -> {

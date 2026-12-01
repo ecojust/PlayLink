@@ -1,6 +1,6 @@
 # Controller client-status update delivery
 
-This document records the original twenty-game rollout. To build and test the eight games still on the homepage, use the [current controller release guide](README-controller-release.md). To reproduce the rollout below, use its [pre-migration checkout](https://github.com/ecojust/pureTV/tree/7cba602846e3efe6ddb499db2be258edc82ab5de).
+This document records the original twenty-game rollout. To build and test the eight games still on the homepage, use the [current controller release guide](README-controller-release.md). To reproduce the rollout below, use its [pre-migration checkout](https://github.com/ecojust/PlayLink/tree/7cba602846e3efe6ddb499db2be258edc82ab5de).
 
 This update covers the twenty Android games listed in `reference/docs/controller-client-status/rollout.json` and Neon Rush macOS 0.1.4. The Android scope is **controller client status acceptance**, separately from prior full gameplay acceptance. A current status screenshot/recording must never be described as a new full gameplay run. Used Car Racing retains its previous complete-Android-gameplay environment limitation.
 
@@ -19,7 +19,7 @@ python3 tools/controller-status-release.py requests \
   --zxing /workspace/scratch/game-polish-toolchain/core-3.5.3.jar
 ```
 
-The command creates unsigned builds, logs, exact request files and a request summary. It never commits, dispatches, signs, or publishes. Push only the generated `requests-tree/requests/` to a fresh `build-assets/game-kit-requests-...` branch, then dispatch `sign-game-kit.yml` once per Game Kit game with the fixed source SHA and request branch. The [original build guide](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/BUILD.md) documents the fixed-certificate signing and independent fetch verification for this rollout.
+The command creates unsigned builds, logs, exact request files and a request summary. It never commits, dispatches, signs, or publishes. Push only the generated `requests-tree/requests/` to a fresh `build-assets/game-kit-requests-...` branch, then dispatch `sign-game-kit.yml` once per Game Kit game with the fixed source SHA and request branch. The [original build guide](https://github.com/ecojust/PlayLink/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/BUILD.md) documents the fixed-certificate signing and independent fetch verification for this rollout.
 
 Neon Rush's macOS version/build constants are in `macos/build.py`. Its existing `neon-rush-macos.yml` creates the universal ZIP/DMG, checks the identical package on native architectures and runs native regressions. The package still uses an ad-hoc signature; Apple notarization and physical ESP32 testing are not implied.
 

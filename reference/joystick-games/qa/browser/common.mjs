@@ -8,7 +8,7 @@ import path from 'node:path';
 import { mkdir, readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { createFrameStream } from '../../../game-kit/qa/frame-stream.mjs';
 
-const require = createRequire(process.env.PURETV_PACKAGE || '/dev/shm/joystick-qa-deps/package.json');
+const require = createRequire(process.env.PLAYLINK_PACKAGE || '/dev/shm/joystick-qa-deps/package.json');
 export const { chromium } = require('playwright');
 const { PNG } = require('pngjs');
 export const BUTTONS = ['UP','DOWN','LEFT','RIGHT','START','A','B','X','Y'];
@@ -164,7 +164,7 @@ export async function layout(page) {
     const visible=e=>{if(!e)return false;const r=rect(e);return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';};
     return {viewport:{width:innerWidth,height:innerHeight},body:{scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight},
       canvas:[...document.querySelectorAll('canvas')].filter(visible).map(rect),
-      cards:[...document.querySelectorAll('[data-puretv-controller-id]')].filter(visible).map(e=>{const id=e.querySelector('[data-puretv-controller-id-text]');const range=document.createRange();if(id)range.selectNodeContents(id);return {id:e.getAttribute('data-puretv-controller-id'),seat:e.getAttribute('data-player-id'),rect:rect(e),text:id?.textContent,icon:visible(e.querySelector('svg')),textRects:id?[...range.getClientRects()].map(r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom})):[]};}),
+      cards:[...document.querySelectorAll('[data-playlink-controller-id]')].filter(visible).map(e=>{const id=e.querySelector('[data-playlink-controller-id-text]');const range=document.createRange();if(id)range.selectNodeContents(id);return {id:e.getAttribute('data-playlink-controller-id'),seat:e.getAttribute('data-player-id'),rect:rect(e),text:id?.textContent,icon:visible(e.querySelector('svg')),textRects:id?[...range.getClientRects()].map(r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom})):[]};}),
       focus:document.activeElement?.textContent?.slice(0,150),controls:[...document.querySelectorAll('button,[tabindex],input,select')].filter(visible).map(e=>({text:(e.textContent||e.getAttribute('aria-label')||e.id).trim().slice(0,150),rect:rect(e)}))};
   });
 }

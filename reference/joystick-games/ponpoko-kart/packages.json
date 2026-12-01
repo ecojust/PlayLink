@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
     "buildRunId": 45517718007,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517718007",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517718007",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -81,18 +81,18 @@
     "sourceCommit": "bdcfab17c174c1a6fa775ef23dc90bb4106a5d78",
     "buildRunId": 45517201911,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos-verification.json",
     "files": [
       {
         "file": "ponpoko-kart-macos.dmg",
         "bytes": 11463229,
         "sha256": "90f07a4e08b8dc2238d4600f8fa280acbeceaa3156c6fb569ff0457a64a21ea3",
         "assetId": 789411168,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/ponpoko-kart/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/ponpoko-kart/packages.json"
   },
   "windows": {
     "version": "0.1.8",
@@ -101,18 +101,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45519045348,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-verification.json",
     "files": [
       {
         "file": "ponpoko-kart-windows-x64-setup.exe",
         "bytes": 9504168,
         "sha256": "7d8ad5ae66f51b4eaf53d8228b0064382a7119cc4740dc8407989afbb17c9db8",
         "assetId": 789475888,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/ponpoko-kart/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/ponpoko-kart/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

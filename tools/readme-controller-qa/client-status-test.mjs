@@ -11,14 +11,14 @@ import {assertControllerClients,captureControllerStatus} from './client-status-c
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const output=path.resolve(process.argv[2]);await mkdir(output,{recursive:true});assert.equal((await readdir(output)).length,0);
-const sources=['tools/readme-controller-qa/client-status-test.mjs','tools/readme-controller-qa/client-status-dom.mjs','tools/readme-controller-qa/client-status-cases.mjs','tools/readme-controller-qa/run.mjs','tools/readme-controller-qa/android-observer/src/com/ecojust/controllerqa/Observer.java','reference/game-kit/web/puretv-controller.js'];
+const sources=['tools/readme-controller-qa/client-status-test.mjs','tools/readme-controller-qa/client-status-dom.mjs','tools/readme-controller-qa/client-status-cases.mjs','tools/readme-controller-qa/run.mjs','tools/readme-controller-qa/android-observer/src/com/ecojust/controllerqa/Observer.java','reference/game-kit/web/playlink-controller.js'];
 const hashes={};for(const name of sources){hashes[name]=sha256(await readFile(path.join(root,name)));await copyFile(path.join(root,name),path.join(output,'executed-'+path.basename(name)));}
 const results=[];const browser=await launch();const page=await browser.newPage({viewport:{width:960,height:540}});
 async function test(name,fn){await fn();results.push({name,status:'passed'});}
 async function fixture(id='virtual-status-1'){
  await page.setContent('<style>body{margin:16px}#clip{width:260px}#host{width:250px}</style><div id="clip"><div id="host"></div></div>');
- await page.addScriptTag({path:path.join(root,'reference/game-kit/web/puretv-controller.js')});
- await page.evaluate(id=>{window.snapshotCalls=0;window.PureGameHost={snapshot(){window.snapshotCalls++;throw Error('Observer must not consume input');}};window.PureTVControllerAdapter.renderClients(document.getElementById('host'),[{id:1,transport:'wifi',connected:true,controllerId:id}],{language:'en'});},id);
+ await page.addScriptTag({path:path.join(root,'reference/game-kit/web/playlink-controller.js')});
+ await page.evaluate(id=>{window.snapshotCalls=0;window.PureGameHost={snapshot(){window.snapshotCalls++;throw Error('Observer must not consume input');}};window.PlayLinkControllerAdapter.renderClients(document.getElementById('host'),[{id:1,transport:'wifi',connected:true,controllerId:id}],{language:'en'});},id);
  return [{controllerId:id,playerId:1}];
 }
 async function sample(){return {document:{width:960,height:540,controllerClients:await page.evaluate(controllerClientDom)}};}
@@ -40,7 +40,7 @@ try{
   const state=await sample();assert.throws(()=>assertControllerClients(state,wanted));
  });
  await test('attribute-only IDs with missing rendered text are rejected',async()=>{
-  const wanted=await fixture();await page.locator('[data-puretv-controller-id-text]').evaluate(node=>node.textContent='ID:');
+  const wanted=await fixture();await page.locator('[data-playlink-controller-id-text]').evaluate(node=>node.textContent='ID:');
   const state=await sample();assert.throws(()=>assertControllerClients(state,wanted),/full ID/);
  });
  await test('missing icons are rejected',async()=>{
@@ -56,7 +56,7 @@ try{
   const wanted=await fixture();await page.locator('[data-player-id]').evaluate(node=>node.parentNode.append(node.cloneNode(true)));const state=await sample();assert.throws(()=>assertControllerClients(state,wanted),/Exactly/);
  });
  await test('disconnected strips must actually disappear',async()=>{
-  await fixture();await page.evaluate(()=>window.PureTVControllerAdapter.renderClients(document.getElementById('host'),[],{language:'en'}));assertControllerClients(await sample(),[]);
+  await fixture();await page.evaluate(()=>window.PlayLinkControllerAdapter.renderClients(document.getElementById('host'),[],{language:'en'}));assertControllerClients(await sample(),[]);
  });
  await test('Android capture wrapper naturally settles and binds read-only DOM before and after the PNG',async()=>{
   const wanted=await fixture(),report={},events=[];

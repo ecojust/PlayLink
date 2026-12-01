@@ -141,7 +141,7 @@ final class LanCertificates {
     }
 
     static String displayName(PublicKey publicKey) throws GeneralSecurityException {
-        return "pureTV LAN " + hex(MessageDigest.getInstance("SHA-256").digest(publicKey.getEncoded())).substring(0, 12).toUpperCase(Locale.ROOT);
+        return "PlayLink LAN " + hex(MessageDigest.getInstance("SHA-256").digest(publicKey.getEncoded())).substring(0, 12).toUpperCase(Locale.ROOT);
     }
 
     static byte[] mobileConfig(X509Certificate authority) throws GeneralSecurityException {
@@ -153,7 +153,7 @@ final class LanCertificates {
             + "<plist version=\"1.0\"><dict>"
             + pair("PayloadType", "Configuration") + "<key>PayloadVersion</key><integer>1</integer>"
             + pair("PayloadIdentifier", identifier) + pair("PayloadUUID", uuid(identifier))
-            + pair("PayloadDisplayName", name) + pair("PayloadOrganization", "pureTV / ecojust")
+            + pair("PayloadDisplayName", name) + pair("PayloadOrganization", "PlayLink / ecojust")
             + pair("PayloadDescription", "Trust this TV's local HTTPS controller. Verify the SHA-256 fingerprint on your TV before installing. You may remove this profile when you stop using this TV.")
             + "<key>PayloadRemovalDisallowed</key><false/><key>PayloadContent</key><array><dict>"
             + pair("PayloadType", "com.apple.security.root") + "<key>PayloadVersion</key><integer>1</integer>"

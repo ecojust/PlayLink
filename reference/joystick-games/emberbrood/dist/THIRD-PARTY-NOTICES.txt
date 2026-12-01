@@ -1,6 +1,6 @@
 # Emberbrood third-party notice
 
-Original game by Andrew Wooldridge, MIT. Fixed source: https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038. Retains original simulation, procedural art, UI and synthesized audio. pureTV adaptation adds controller navigation, cancellation, true pause and offline packaging. Original LICENSE accompanies this game.
+Original game by Andrew Wooldridge, MIT. Fixed source: https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038. Retains original simulation, procedural art, UI and synthesized audio. PlayLink adaptation adds controller navigation, cancellation, true pause and offline packaging. Original LICENSE accompanies this game.
 
 MIT License
 

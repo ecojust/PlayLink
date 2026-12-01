@@ -20,6 +20,6 @@ fn main() {
             .filter(|value| valid(value))
             .unwrap_or_else(|| format!("desktop-v{}", env!("CARGO_PKG_VERSION")))
     };
-    println!("cargo:rustc-env=PURETV_GAME_REVISION={revision}");
+    println!("cargo:rustc-env=PLAYLINK_GAME_REVISION={revision}");
     tauri_build::build()
 }

@@ -1,6 +1,6 @@
 {
   "kind": "app",
-  "name": "putrtv商城",
+  "name": "PlayLink 商城",
   "author": "ecojust / 桔子桑",
   "description": "直接在电视上浏览、安装应用和检查更新",
   "license": "MIT",
@@ -19,7 +19,7 @@
   "cover": "thumb.png",
   "coverSource": "Real Android UI rendered by Robolectric with fixtures; not a physical TV capture",
   "sourceCommit": "1ffedf4c06f9686462500d9836d5b3b8398671cb",
-  "buildRun": "https://github.com/ecojust/pureTV/actions/runs/45428301269",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/45428301269",
   "releaseChannel": "preview",
   "verification": {
     "signatureVerified": true,

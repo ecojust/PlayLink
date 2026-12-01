@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 SHARED=ROOT/'reference/joystick-games/shared/macos'
-SDK=ROOT/'puretv-joystick/joystick_sdk.py'
+SDK=ROOT/'playlink-joystick/joystick_sdk.py'
 KEYS=['UP','DOWN','LEFT','RIGHT','START','A','B','X','Y']
 LEGACY_GAMES=['cf-transport-ship','qq-speed']
 plan_spec=importlib.util.spec_from_file_location('qa_plan',Path(__file__).with_name('qa-plan.py'));qa_plan=importlib.util.module_from_spec(plan_spec);plan_spec.loader.exec_module(qa_plan)

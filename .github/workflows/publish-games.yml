@@ -37,19 +37,19 @@ jobs:
     steps:
       - name: Check signing configuration without exposing secrets
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           python3 - <<'PY'
           import os
-          missing = [name for name in ('PURETV_KEYSTORE_BASE64', 'PURETV_KEYSTORE_PASSWORD') if not os.environ.get(name)]
-          for name in ('PURETV_KEYSTORE_BASE64', 'PURETV_KEYSTORE_PASSWORD'):
+          missing = [name for name in ('PLAYLINK_KEYSTORE_BASE64', 'PLAYLINK_KEYSTORE_PASSWORD') if not os.environ.get(name)]
+          for name in ('PLAYLINK_KEYSTORE_BASE64', 'PLAYLINK_KEYSTORE_PASSWORD'):
               print(name + ': ' + ('missing' if name in missing else 'configured'))
           assert not missing, 'Repository release signing secrets are required; no replacement key will be generated'
           PY
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/puretv-release-certificate-v2.sha256
+          sparse-checkout: tools/playlink-release-certificate-v2.sha256
           sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
         with:
@@ -57,20 +57,20 @@ jobs:
           java-version: '17'
       - name: Verify configured key matches the game release certificate
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           python3 - <<'PY'
           import base64, hashlib, os, subprocess
           from pathlib import Path
-          key = Path(os.environ['RUNNER_TEMP']) / 'puretv-signing-check.jks'
+          key = Path(os.environ['RUNNER_TEMP']) / 'playlink-signing-check.jks'
           try:
-              key.write_bytes(base64.b64decode(os.environ['PURETV_KEYSTORE_BASE64'], validate=True))
+              key.write_bytes(base64.b64decode(os.environ['PLAYLINK_KEYSTORE_BASE64'], validate=True))
               key.chmod(0o600)
-              result = subprocess.run(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'], capture_output=True)
+              result = subprocess.run(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'], capture_output=True)
               if result.returncode:
                   print('Keytool: ' + (result.stdout + result.stderr).decode(errors='replace')[:1000], flush=True)
-                  listing = subprocess.run(['keytool', '-list', '-v', '-J-Duser.language=en', '-keystore', str(key), '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'], capture_output=True, text=True)
+                  listing = subprocess.run(['keytool', '-list', '-v', '-J-Duser.language=en', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'], capture_output=True, text=True)
                   for line in (listing.stdout + listing.stderr).splitlines():
                       if any(label in line for label in ('Alias name:', 'Entry type:', 'SHA256:', 'error:')):
                           print(line, flush=True)
@@ -78,7 +78,7 @@ jobs:
               certificate = result.stdout
               fingerprint = hashlib.sha256(certificate).hexdigest()
               print('Configured certificate SHA-256: ' + fingerprint, flush=True)
-              assert fingerprint == Path('tools/puretv-release-certificate-v2.sha256').read_text().strip(), 'Configured key does not match the published certificate'
+              assert fingerprint == Path('tools/playlink-release-certificate-v2.sha256').read_text().strip(), 'Configured key does not match the published certificate'
               print('Release signing: configured; certificate matches the pinned game release certificate')
           finally:
               key.unlink(missing_ok=True)
@@ -100,7 +100,7 @@ jobs:
           import json, os, re, subprocess
           repository = os.environ['REPOSITORY']
           run_id, source_sha = os.environ['BUILD_RUN_ID'], os.environ['SOURCE_SHA']
-          assert repository == 'ecojust/pureTV', 'This publisher is restricted to ecojust/pureTV'
+          assert repository == 'ecojust/PlayLink', 'This publisher is restricted to ecojust/PlayLink'
           assert re.fullmatch(r'[1-9][0-9]*', run_id), 'Invalid build run ID'
           assert re.fullmatch(r'[0-9a-f]{40}', source_sha), 'An exact source SHA is required'
           def api(path):
@@ -130,22 +130,25 @@ jobs:
           java-version: '17'
       - name: Prepare and verify release signing key
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           python3 - <<'PY'
           import base64, hashlib, os, subprocess
           from pathlib import Path
-          encoded = os.environ.get('PURETV_KEYSTORE_BASE64')
-          assert encoded and os.environ.get('PURETV_KEYSTORE_PASSWORD'), 'Repository release signing secrets are required'
-          key = Path(os.environ['RUNNER_TEMP']) / 'puretv-game-release.jks'
+          encoded = os.environ.get('PLAYLINK_KEYSTORE_BASE64')
+          assert encoded and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Repository release signing secrets are required'
+          key = Path(os.environ['RUNNER_TEMP']) / 'playlink-game-release.jks'
           key.write_bytes(base64.b64decode(encoded, validate=True))
           key.chmod(0o600)
-          certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'])
-          expected = Path('tools/puretv-release-certificate-v2.sha256').read_text().strip()
+          certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
+          pin = Path('tools/playlink-release-certificate-v2.sha256')
+          if not pin.exists():  # Older staged source checkouts use the original filename.
+              pin = Path('tools/puretv-release-certificate-v2.sha256')
+          expected = pin.read_text().strip()
           assert hashlib.sha256(certificate).hexdigest() == expected, 'Release certificate does not match the pinned game release certificate'
           with open(os.environ['GITHUB_ENV'], 'a') as output:
-              output.write(f'PURETV_KEYSTORE_PATH={key}\n')
+              output.write(f'PLAYLINK_KEYSTORE_PATH={key}\n')
           PY
       - uses: android-actions/setup-android@v3
         with:
@@ -153,7 +156,7 @@ jobs:
       - name: Sign and prepare the selected game resources
         env:
           GH_TOKEN: ${{ github.token }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
           SOURCE_SHA: ${{ steps.source.outputs.source_sha }}
           STAGE_BRANCH: ${{ steps.source.outputs.stage_branch }}
           PACKAGE_SCOPE: ${{ inputs.package_scope }}
@@ -170,6 +173,8 @@ jobs:
           else
             exit 1
           fi
+          # A frozen source checkout can predate the signing environment rename.
+          export PURETV_KEYSTORE_PATH="$PLAYLINK_KEYSTORE_PATH" PURETV_KEYSTORE_PASSWORD="$PLAYLINK_KEYSTORE_PASSWORD"
           python tools/prepare-app-resources.py \
             --stage-branch "$STAGE_BRANCH" --source-sha "$SOURCE_SHA" \
             --build-tools "$ANDROID_HOME/build-tools/34.0.0" "${game_apps[@]}"
@@ -206,4 +211,4 @@ jobs:
           if-no-files-found: error
       - name: Remove temporary signing key
         if: always()
-        run: rm -f "$RUNNER_TEMP/puretv-game-release.jks"
+        run: rm -f "$RUNNER_TEMP/playlink-game-release.jks"

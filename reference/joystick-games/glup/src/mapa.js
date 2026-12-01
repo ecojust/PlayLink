@@ -666,7 +666,7 @@ const Mapa = (() => {
     const shut = wall && Save.locked(sel), playable = !far && !shut;
     // The tab on top that says how to go in.
     if (playable) {
-      const lab = Input.mode === 'puretv' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', w = ART.textWidth(lab) + 16, x = P.x + P.w - w - 8, y = P.y - 10, k = (t >> 4) % 2;
+      const lab = Input.mode === 'playlink' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', w = ART.textWidth(lab) + 16, x = P.x + P.w - w - 8, y = P.y - 10, k = (t >> 4) % 2;
       RR(g, x - 1, y - 1, w + 2, 12, OUT); RR(g, x, y, w, 11, '#4a6a2a'); RR(g, x, y, w, 1, '#7a9a4a'); RR(g, x, y + 1, 1, 10, '#6a8a3a');
       ART.text(g, lab, x + 5, y + 2, '#f4ffe0', 'left', '#1a2a10'); RR(g, x + w - 7 + k, y + 3, 1, 5, '#fff6d6'); RR(g, x + w - 6 + k, y + 4, 1, 3, '#fff6d6'); RR(g, x + w - 5 + k, y + 5, 1, 1, '#fff6d6');
     }
@@ -750,7 +750,7 @@ const Mapa = (() => {
   }
   // Taps: a place (on screen; the edge arrows step to the next one), or the plaque to go in.
   function hit(pt) {
-    const lb = Input.mode === 'puretv' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', tw = ART.textWidth(lb) + 16;
+    const lb = Input.mode === 'playlink' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', tw = ART.textWidth(lb) + 16;
     if (pt.y >= PANEL.y || (pt.y >= PANEL.y - 11 && pt.x >= PANEL.x + PANEL.w - tw - 9)) return 'panel';
     const wx = pt.x + cam.x; let best = -1, bd = 1e9;
     NODES.forEach((n, i) => { const nest = i === 8, dx = wx - n.x, dy = pt.y - (n.y - (nest ? 40 : 12)), d = Math.hypot(dx, dy * (nest ? .35 : 1)); if (d < (nest ? 34 : 22) && d < bd) { bd = d; best = i; } });

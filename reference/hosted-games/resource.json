@@ -1,6 +1,6 @@
 {
   "kind": "app",
-  "name": "pureTV 在线游戏",
+  "name": "PlayLink 在线游戏",
   "author": "ecojust",
   "description": "在电视上用中文指南、遥控器或局域网手柄游玩六款作者在线原作",
   "license": "MIT",
@@ -18,7 +18,7 @@
   "cover": "thumb.png",
   "coverSource": "Android TV API 36 emulator, launcher catalog with pairing code redacted",
   "sourceCommit": "f23e13df65206fa84bfa315356bfb57ee53d9606",
-  "buildRun": "https://github.com/ecojust/pureTV/actions/runs/46105928279",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/46105928279",
   "verification": {
     "signatureVerified": true,
     "sourceAssetsMatchApk": true,

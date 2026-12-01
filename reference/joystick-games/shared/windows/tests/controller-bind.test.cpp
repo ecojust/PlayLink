@@ -12,7 +12,7 @@ static void require(bool condition,const char* message){if(!condition)throw std:
 static void policy(){
  const auto run=[](const std::vector<int>& errors,const std::vector<std::uint16_t>& expected,bool success,bool fallback){
   std::vector<std::uint16_t> calls;
-  const auto result=puretv::bindControllerPort([&](std::uint16_t port){calls.push_back(port);require(calls.size()<=errors.size(),"Unexpected extra bind attempt");return errors[calls.size()-1];});
+  const auto result=playlink::bindControllerPort([&](std::uint16_t port){calls.push_back(port);require(calls.size()<=errors.size(),"Unexpected extra bind attempt");return errors[calls.size()-1];});
   require(calls==expected,"Wrong port order or retry count");require(result.succeeded==success&&result.fallbackAttempted==fallback,"Wrong bind result");
   require(result.defaultError==errors[0],"First error was not preserved");require(result.fallbackError==(fallback?errors[1]:0),"Fallback error was not preserved");
  };
@@ -56,7 +56,7 @@ static void nativeBoundSocket(bool listening,bool specific){
  // use SO_EXCLUSIVEADDRUSE. Keep the production-like wildcard cases and use
  // loopback as the specific interface to exercise the exact 10013 path.
  const auto interfaceAddress=specific?INADDR_LOOPBACK:INADDR_ANY;
- const auto result=puretv::bindControllerPort([&](std::uint16_t requested){attempts.push_back(requested);return server.bindPort(requested,interfaceAddress);},occupied);
+ const auto result=playlink::bindControllerPort([&](std::uint16_t requested){attempts.push_back(requested);return server.bindPort(requested,interfaceAddress);},occupied);
  const int expectedError=specific?WSAEACCES:WSAEADDRINUSE;
  std::cout<<"actual-windows-observation blocker=exclusive-wildcard accepting="<<!!accepting<<" candidate="<<(specific?"exclusive-loopback":"exclusive-wildcard")<<" preferred="<<occupied<<" firstError="<<result.defaultError<<" fallbackError="<<result.fallbackError<<" succeeded="<<result.succeeded<<" fallbackAttempted="<<result.fallbackAttempted<<" bindAttempts="<<attempts.size()<<std::endl;
  const auto chosen=result.succeeded?server.port():0;
@@ -78,7 +78,7 @@ static void nativeBoundSocket(bool listening,bool specific){
 }
 static void nativeOtherError(){
  int attempts=0;
-  const auto result=puretv::bindControllerPort([&](std::uint16_t port){++attempts;sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(port);const int status=bind(INVALID_SOCKET,reinterpret_cast<sockaddr*>(&address),sizeof(address));const int error=status==SOCKET_ERROR?WSAGetLastError():0;require(status==SOCKET_ERROR,"Invalid socket unexpectedly bound");return error;});
+  const auto result=playlink::bindControllerPort([&](std::uint16_t port){++attempts;sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(port);const int status=bind(INVALID_SOCKET,reinterpret_cast<sockaddr*>(&address),sizeof(address));const int error=status==SOCKET_ERROR?WSAGetLastError():0;require(status==SOCKET_ERROR,"Invalid socket unexpectedly bound");return error;});
  std::cout<<"actual-windows-observation invalid-socket firstError="<<result.defaultError<<" fallbackError="<<result.fallbackError<<" succeeded="<<result.succeeded<<" fallbackAttempted="<<result.fallbackAttempted<<" bindAttempts="<<attempts<<std::endl;
  require(attempts==1&&!result.succeeded&&!result.fallbackAttempted&&result.defaultError==WSAENOTSOCK,"Other actual bind error was retried or hidden");
  std::cout<<"actual-windows-case=invalid-socket firstError="<<result.defaultError<<" bindAttempts=1 fatal-preserved passed\n";

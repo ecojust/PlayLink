@@ -1,8 +1,8 @@
-# QQ 飞车 · pureTV 手柄版
+# QQ 飞车 · PlayLink 手柄版
 
-[Android TV 0.1.3 · APK](qq-speed-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/qq-speed-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/qq-speed-windows-x64-setup.exe)
+[Android TV 0.1.3 · APK](qq-speed-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](qq-speed-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/qq-speed-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/qq-speed-windows-x64-setup.exe)
+历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](qq-speed-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/qq-speed-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/qq-speed-windows-x64-setup.exe)
 
 [用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -25,7 +25,7 @@ Android 正式包来源见 [android-release.json](android-release.json)；Mac �
 
 预览为实际浏览器渲染、合成手柄输入夹具的原图，直接按字节复制；不是原生安装包或实体设备截图。[原图来源与目视记录](docs/preview-provenance.json)。
 
-## pureTV 手柄
+## PlayLink 手柄
 
 电视／Mac 和手柄连接同一局域网，使用 GPIO 23 搜索游戏。默认 TCP 端口 63485，通过 `_puretv._tcp` 发现。当前是单人驾驶，每个游戏同时接受一只手柄，第二只连接会被拒绝；侧边显示实际手柄 ID，未上报 RSSI 时不显示信号强度。
 

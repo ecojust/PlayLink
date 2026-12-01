@@ -1,16 +1,16 @@
 # 孤胆枪手 TV
 
 <!-- apk-resource:start -->
-[Android TV 0.1.7 · APK](alien-shooter-0.1.7.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alien-shooter-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alien-shooter-windows-x64-setup.exe)
+[Android TV 0.1.7 · APK](alien-shooter-0.1.7.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/alien-shooter-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/alien-shooter-windows-x64-setup.exe)
 <!-- apk-resource:end -->
 
-历史安装包（Android 0.1.6） · [Android 0.1.6 APK](alien-shooter-0.1.6.apk?raw=1) · [Windows x64](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/alien-shooter-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/alien-shooter-macos.dmg) · [图标与安装验证](docs/releases/0.1.6/android-icon-receipt.json) · [文件校验](SHA256SUMS.txt) · [0.1.5 实玩录像](docs/releases/0.1.5/gameplay.mp4?raw=1)
+历史安装包（Android 0.1.6） · [Android 0.1.6 APK](alien-shooter-0.1.6.apk?raw=1) · [Windows x64](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/alien-shooter-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/alien-shooter-macos.dmg) · [图标与安装验证](docs/releases/0.1.6/android-icon-receipt.json) · [文件校验](SHA256SUMS.txt) · [0.1.5 实玩录像](docs/releases/0.1.5/gameplay.mp4?raw=1)
 
 ## 历史 Android 版本 0.1.5 · 手柄与手机连接
 
 [下载签名 APK](alien-shooter-0.1.5.apk?raw=1) · [校验值](SHA256SUMS.txt) · [安装包与源码](resource.json)
 
-可用键盘、pureTV Wi-Fi 手柄，或用同一局域网内的手机扫描电视房间二维码。连接标识区分玩家，连接与断开时保留游戏画布尺寸。[连接手柄指南](../../docs/guide/README.md#安装游戏与连接手柄)
+可用键盘、PlayLink Wi-Fi 手柄，或用同一局域网内的手机扫描电视房间二维码。连接标识区分玩家，连接与断开时保留游戏画布尺寸。[连接手柄指南](../../docs/guide/README.md#安装游戏与连接手柄)
 
 此签名 APK 已从 0.1.4 在 Android TV 模拟器完成覆盖安装。原版手柄 SDK 通过 8 项检查，实际发出的 72 条消息全部收到同序号确认。[游戏截图](docs/releases/0.1.5/gameplay.png) · [Android 玩法录像](docs/releases/0.1.5/gameplay.mp4?raw=1) · [验证记录与测试范围](docs/releases/0.1.5/verification.json)
 
@@ -116,7 +116,7 @@ cd tv-apps/launcher/puretv
 
 地图、代码、角色、纹理与声音由本项目独立实现；参考范围、素材来源和边界见[制作说明](docs/reference.md)。应用代码与自制素材使用 [MIT](LICENSE)，随包附带 Three.js 的许可证。
 
-## pureTV Wi-Fi 手柄
+## PlayLink Wi-Fi 手柄
 
 电视与手柄连接同一局域网，打开游戏后按手柄 GPIO 23 搜索键。界面显示真实地址、端口和发现状态；默认 TCP 端口为 **63485**，仅首次被占用时选备用端口，临时失焦期间保持已选端口；按 Home 或切换应用退出会关闭服务。同网只运行一个游戏接收服务时才能自动选中。
 
@@ -128,15 +128,15 @@ START 开始、暂停或继续。方向键移动；A / X 持续射击并使用�
 <details>
 <summary>历史 0.1.3 安装包与验收记录</summary>
 
-以下为旧版发布记录，其测试与画面不代表本次连接 ID 界面验收。[原提交中的完整说明](https://github.com/ecojust/pureTV/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/alien-shooter/README.md)。
+以下为旧版发布记录，其测试与画面不代表本次连接 ID 界面验收。[原提交中的完整说明](https://github.com/ecojust/PlayLink/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/alien-shooter/README.md)。
 
 [下载 APK](alien-shooter-0.1.3.apk?raw=1) · [校验值](docs/controller-status-baseline/0.1.3/SHA256SUMS.txt) · [签名及构建来源](docs/controller-status-baseline/0.1.3/resource.json) · [源码](src/) · [64×64 SVG 图标](logo.svg)
 
-APK 已使用原 pureTV 发布证书签名，已在 Android TV 模拟器完成 0.1.2 → 0.1.3 覆盖安装；未验证带存档升级及数据保留。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
+APK 已使用原 PlayLink 发布证书签名，已在 Android TV 模拟器完成 0.1.2 → 0.1.3 覆盖安装；未验证带存档升级及数据保留。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
 
-## 0.1.3 pureTV 手柄更新
+## 0.1.3 PlayLink 手柄更新
 
-历史版本 **0.1.3 / versionCode 4** 新增 pureTV Wi-Fi 手柄输入，默认 TCP 端口 **63485**，保留扫码手机手柄和电视遥控器。APK 已沿用原发布证书正式签名。Android TV 模拟器中的实际 APK 手柄验收已通过 8/8，覆盖 START、实际玩法输入、暂停恢复、断线重连和同序号 ACK。
+历史版本 **0.1.3 / versionCode 4** 新增 PlayLink Wi-Fi 手柄输入，默认 TCP 端口 **63485**，保留扫码手机手柄和电视遥控器。APK 已沿用原发布证书正式签名。Android TV 模拟器中的实际 APK 手柄验收已通过 8/8，覆盖 START、实际玩法输入、暂停恢复、断线重连和同序号 ACK。
 
 实际结果和限制见[当时 20 款游戏验收记录](../../docs/readme-controller-support/README.md)及[发布进度](../../docs/readme-controller-support/rollout.json)。下文保留的旧版 CI、录像和截图均为历史依据。
 

@@ -6,8 +6,8 @@ parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_tru
 base=Path(__file__).resolve().parent
 games=base.parents[1]/'joystick-games'
 slugs='alien-shooter used-car-racing super-mario tetris jewel jackal tank'.split()
-source=(base/'puretv-controller.js').read_bytes()
-targets=[('Game Kit web',base.parent/'web/puretv-controller.js')]+[(slug,games/slug/'src/main/assets/puretv-controller.js') for slug in slugs]
+source=(base/'playlink-controller.js').read_bytes()
+targets=[('Game Kit web',base.parent/'web/playlink-controller.js')]+[(slug,games/slug/'src/main/assets/playlink-controller.js') for slug in slugs]
 for slug,target in targets:
  if args.check:
   assert target.read_bytes()==source,slug+' adapter differs from canonical source'

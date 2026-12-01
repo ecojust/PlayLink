@@ -1,8 +1,8 @@
 # ぽんぽこカート · Ponpoko Kart
 
-[Android TV 0.1.8 · APK](ponpoko-kart-0.1.8.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-x64-setup.exe)
+[Android TV 0.1.8 · APK](ponpoko-kart-0.1.8.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.7） · [Android TV 0.1.7 · APK](ponpoko-kart-0.1.7.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/ponpoko-kart-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/ponpoko-kart-windows-x64-setup.exe)
+历史安装包（Android 0.1.7） · [Android TV 0.1.7 · APK](ponpoko-kart-0.1.7.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/ponpoko-kart-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/ponpoko-kart-windows-x64-setup.exe)
 
 [用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -12,11 +12,11 @@
 
 [下载 Ponpoko Kart 0.1.5 签名 APK](ponpoko-kart-0.1.5.apk) · [SHA256 校验](SHA256SUMS.txt) · [原生验证及驾驶画面](docs/android-delivery/README.md)
 
-最低 Android 8.0（API 26），需要支持 WebGL 2 的系统 WebView。安装后连接 pureTV 手柄，用 START 进入选人，A 确认，↑ 加速。Android TV 14 / 720p 模拟器已完成两种端口的原 SDK 驾驶、暂停、焦点切换和重连。默认端口 63485 和占用回退端口 38447 各通过 49 项，分别收到了 922 和 841 个匹配的原始 SDK 回复。
+最低 Android 8.0（API 26），需要支持 WebGL 2 的系统 WebView。安装后连接 PlayLink 手柄，用 START 进入选人，A 确认，↑ 加速。Android TV 14 / 720p 模拟器已完成两种端口的原 SDK 驾驶、暂停、焦点切换和重连。默认端口 63485 和占用回退端口 38447 各通过 49 项，分别收到了 922 和 841 个匹配的原始 SDK 回复。
 
 默认端口加速截图可见赛车、赛道和 45 km/h。回退端口的早期加速截图只有 HUD，后续比赛截图已绘出赛车和村落。[默认端口驾驶](docs/android-delivery/normal-driving.png) · [回退端口比赛](docs/android-delivery/occupied-playing.png) · [回退端口早期截图](docs/android-delivery/occupied-hud-checkpoint.png)
 
-此前的 0.1.4 和 0.1.3 各在默认端口通过 49 项。0.1.3 的目标 SDK 为 29，部分系统会提示旧版本警告。[0.1.4 历史测试包](https://github.com/ecojust/pureTV/releases/download/joystick-racing-nine-test-20261120/ponpoko-kart-0.1.4.apk) · [0.1.3 原包](https://raw.githubusercontent.com/ecojust/pureTV/dbb43456edd22d2b5f349c43b1f9852ef330dd02/packages/ponpoko-kart/ponpoko-kart-0.1.3.apk)
+此前的 0.1.4 和 0.1.3 各在默认端口通过 49 项。0.1.3 的目标 SDK 为 29，部分系统会提示旧版本警告。[0.1.4 历史测试包](https://github.com/ecojust/PlayLink/releases/download/joystick-racing-nine-test-20261120/ponpoko-kart-0.1.4.apk) · [0.1.3 原包](https://raw.githubusercontent.com/ecojust/PlayLink/dbb43456edd22d2b5f349c43b1f9852ef330dd02/packages/ponpoko-kart/ponpoko-kart-0.1.3.apk)
 
 ## Android TV 适配
 
@@ -40,7 +40,7 @@
 
 0.1.1（versionCode 2）根据 WebGL 2 设备支持的颜色缓冲和多重采样格式选择渲染路径。支持 HDR 的设备保留泛光效果；其余设备以 RGBA8 绘制赛道、角色和水面倒影。八位车手的头像和九张道具图使用原版模型预先渲染，进入菜单时只需创建游戏画布。
 
-Android TV 0.1.1 已签名。API 36 / 1080p 模拟器的默认端口与占用回退均通过安装启动、连接、手柄 ID 显示、选人和选赛道。进入所选赛道时，两种模式的画面观察请求均超时。两份录像止于赛道选择，Android 驾驶和后续项目仍待验证。[原始运行](https://github.com/ecojust/pureTV/actions/runs/44680918757) · [逐项结果、原图及录像](docs/android-0.1.1/api36.json)
+Android TV 0.1.1 已签名。API 36 / 1080p 模拟器的默认端口与占用回退均通过安装启动、连接、手柄 ID 显示、选人和选赛道。进入所选赛道时，两种模式的画面观察请求均超时。两份录像止于赛道选择，Android 驾驶和后续项目仍待验证。[原始运行](https://github.com/ecojust/PlayLink/actions/runs/44680918757) · [逐项结果、原图及录像](docs/android-0.1.1/api36.json)
 
 同一份 0.1.1 APK 在 Android TV API 34 / 720p 模拟器上，两种端口都进入了起跑阵列。默认端口在观察跳过开场的 A 键时超时。占用回退端口通过了倒数、加速、跳跃左转、右转及操作帮助，原 SDK 收到 540 个匹配回复；暂停步骤发出的 START 已收到 SDK 回复，末次可读帧仍处于比赛。两个模式的系统日志都记录了图形缓冲区 fence 停滞，随后 Android 终止了游戏进程。暂停及后续步骤待验。[原生驾驶数据和两种端口的原报告](docs/android-0.1.1/api34.json) · [Android 原始日志、进程时间及按键回复](docs/android-0.1.1/api34-graphics-fence.json)
 
@@ -58,13 +58,13 @@ Android TV 0.1.1 已签名。API 36 / 1080p 模拟器的默认端口与占用回
 
 0.1.0 Universal：[DMG](macos/PonpokoKart-0.1.0-macos-universal.dmg) · [ZIP](macos/PonpokoKart-0.1.0-macos-universal.zip) · [SHA256 校验](macos/SHA256SUMS.txt) · [包来源与验证范围](packages.json)。DMG 内的应用可拖入 Applications；ZIP 解压后也可运行同一个应用。
 
-需要 **macOS 11 或更新版本及 WebGL 2**。包包含 arm64 / x86_64；Apple Silicon 原生、默认端口占用回退及 Rosetta 三种模式的原生游戏与 pureTV SDK 检查已通过。**Intel 原生运行仍未验证**，不能据 Universal 架构推断 Intel 可玩。应用采用 ad-hoc 签名，未经过 Apple 公证；未做实体手柄或用户设备测试。
+需要 **macOS 11 或更新版本及 WebGL 2**。包包含 arm64 / x86_64；Apple Silicon 原生、默认端口占用回退及 Rosetta 三种模式的原生游戏与 PlayLink SDK 检查已通过。**Intel 原生运行仍未验证**，不能据 Universal 架构推断 Intel 可玩。应用采用 ad-hoc 签名，未经过 Apple 公证；未做实体手柄或用户设备测试。
 
 Intel 原报告保留精确的渲染初始化异常、零游戏帧及终止时 `active=false`（前台为系统 UserNotificationCenter）；前台与玩法均未验证，不把独立图形探针观察解释为已证明失败原因。同批其他游戏的失败也保留。详见[原包审计与逐款复评](docs/macos-ci-44602407034/README.md)。
 
-pureTV 控制采用共享原生宿主：默认 TCP **63485**；如果端口被其他实例占用，显示实际回退端口。侧边卡片显示实际连接席位与 controller ID；传输协议没有提供 RSSI 时不编造信号强度。浏览器预览不提供局域网 TCP 服务，需对应的安装版。
+PlayLink 控制采用共享原生宿主：默认 TCP **63485**；如果端口被其他实例占用，显示实际回退端口。侧边卡片显示实际连接席位与 controller ID；传输协议没有提供 RSSI 时不编造信号强度。浏览器预览不提供局域网 TCP 服务，需对应的安装版。
 
-| pureTV 按键 | 比赛 | 菜单 |
+| PlayLink 按键 | 比赛 | 菜单 |
 | --- | --- | --- |
 | ↑ / ↓ | 加速 / 刹车与倒车 | 上 / 下 |
 | ← / → | 转向 | 左 / 右 |
@@ -93,7 +93,7 @@ npm run build:check
 
 ## 源码版 0.1.6 的连接与操作
 
-按 Enter 进入角色和赛道选择，用方向键选项、Enter 确认。↑ 给油，↓ 刹车，← / → 转向。 电脑也可以连接同一局域网的 pureTV 无线手柄，按手柄搜索键（GPIO 23）配对。Android TV 可用同一 Wi-Fi 下的手机扫描菜单连接卡中的二维码，打开虚拟手柄。比赛时连接卡缩小，断线后重新连接，再手动继续。
+按 Enter 进入角色和赛道选择，用方向键选项、Enter 确认。↑ 给油，↓ 刹车，← / → 转向。 电脑也可以连接同一局域网的 PlayLink 无线手柄，按手柄搜索键（GPIO 23）配对。Android TV 可用同一 Wi-Fi 下的手机扫描菜单连接卡中的二维码，打开虚拟手柄。比赛时连接卡缩小，断线后重新连接，再手动继续。
 
 ## 验证范围
 

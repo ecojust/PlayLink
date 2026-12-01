@@ -40,7 +40,7 @@ async function frozen(page,record) {
 async function layout(page) {
   return page.evaluate(()=> {
     const bounds = element => {const r=element.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom,scrollHeight:element.scrollHeight,clientHeight:element.clientHeight,scrollWidth:element.scrollWidth,clientWidth:element.clientWidth};};
-    return {viewport:{width:innerWidth,height:innerHeight},body:bounds(document.body),sidebar:bounds(document.getElementById('sidebar')),board:bounds(document.getElementById('game-board')),panel:bounds(document.getElementById('puretv-controller-panel')),text:[...document.querySelectorAll('#sidebar h1,#sidebar p,#menu button,.ptv-client-id')].filter(e=>!e.hidden&&e.getBoundingClientRect().height>0).map(e=>({text:e.textContent,bounds:bounds(e),fontSize:getComputedStyle(e).fontSize}))};
+    return {viewport:{width:innerWidth,height:innerHeight},body:bounds(document.body),sidebar:bounds(document.getElementById('sidebar')),board:bounds(document.getElementById('game-board')),panel:bounds(document.getElementById('playlink-controller-panel')),text:[...document.querySelectorAll('#sidebar h1,#sidebar p,#menu button,.ptv-client-id')].filter(e=>!e.hidden&&e.getBoundingClientRect().height>0).map(e=>({text:e.textContent,bounds:bounds(e),fontSize:getComputedStyle(e).fontSize}))};
   });
 }
 (async()=> {
@@ -56,7 +56,7 @@ async function layout(page) {
       await page.addInitScript(()=> {
         const keys=['UP','DOWN','LEFT','RIGHT','START','A','B','X','Y'];
         window.__qaTransport={connected:true,session:'browser-identity',cancelSeq:0,calls:0,buttons:Object.fromEntries(keys.map(k=>[k,false]))};
-        window.PureGameHost={getInfo:()=>JSON.stringify({wifiController:{state:'listening',serviceName:'pureTV 浏览器合成桥接测试',addresses:['192.0.2.15'],port:63485}}),snapshot:()=>{
+        window.PureGameHost={getInfo:()=>JSON.stringify({wifiController:{state:'listening',serviceName:'PlayLink 浏览器合成桥接测试',addresses:['192.0.2.15'],port:63485}}),snapshot:()=>{
           const t=window.__qaTransport;t.calls++;
           return JSON.stringify({inputActive:true,players:[{id:1,transport:'wifi',connected:t.connected,controllerId:'ESP32-CONTROLLER-0123456789-ABCDEF-0123456789',session:t.session,cancelSeq:t.cancelSeq,buttons:t.buttons}]});
         }};

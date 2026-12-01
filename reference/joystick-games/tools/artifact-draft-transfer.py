@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-REPO = 'ecojust/pureTV'
+REPO = 'ecojust/PlayLink'
 API = 'https://api.github.com'
 MAX_BYTES = 1_000_000_000
 MAX_JSON = 2_000_000
@@ -91,12 +91,18 @@ def source_registry(client, source):
     evidence = {'sourceCommit': source, 'path': path, 'bytes': size, 'sha256': hashlib.sha256(raw).hexdigest(), 'gitBlobSha': blob, 'apiPath': endpoint}
     return registry, evidence
 
+def matches_repository(repository):
+    # Historical Actions receipts use the previous name. Bind those to GitHub's immutable repository ID.
+    return (repository.get('full_name') == REPO or
+            (repository.get('full_name') == 'ecojust/pureTV' and repository.get('id') == 1429924837))
+
+
 def source_identity(run, artifact, jobs, request, now=None, registry_source=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     for number in (run['id'], run['run_attempt'], run['repository']['id'], run['head_repository']['id'], artifact['id']):
         positive(number)
     require(run['id'] == request['run'] and run['run_attempt'] == request['attempt'] and run['head_sha'] == request['source'], 'wrong_run_source_attempt')
-    require(run['repository']['full_name'] == REPO and run['head_repository']['full_name'] == REPO, 'wrong_repository')
+    require(matches_repository(run['repository']) and matches_repository(run['head_repository']), 'wrong_repository')
     require(run['repository']['id'] == run['head_repository']['id'], 'fork_repository')
     require(run['path'] in WORKFLOWS and run['event'] == 'workflow_dispatch', 'workflow_not_allowed')
     # The run may still be testing. Only the producing job/upload must be complete.
@@ -175,7 +181,7 @@ class GitHub:
         self.opener = urllib.request.build_opener(NoRedirect())
 
     def headers(self):
-        return {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'pureTV-artifact-draft-transfer'}
+        return {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'PlayLink-artifact-draft-transfer'}
 
     def get(self, path):
         require(path.startswith(f'/repos/{REPO}/') and not any(c in path for c in ('\n', '\r', '#')), 'invalid_api_path')
@@ -203,7 +209,7 @@ class GitHub:
         deadline = time.monotonic() + 900
         for _ in range(4):
             try:
-                response = self.opener.open(urllib.request.Request(url, headers=self.headers() if auth else {'User-Agent': 'pureTV-artifact-draft-transfer'}), timeout=30)
+                response = self.opener.open(urllib.request.Request(url, headers=self.headers() if auth else {'User-Agent': 'PlayLink-artifact-draft-transfer'}), timeout=30)
             except urllib.error.HTTPError as error:
                 if error.code not in (301, 302, 303, 307, 308):
                     raise

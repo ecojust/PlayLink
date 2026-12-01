@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 const here = dirname(fileURLToPath(import.meta.url));
 const source = join(here, 'src/upstream');
 const check = process.argv.includes('--check');
-const scratch = check ? mkdtempSync(join(tmpdir(), 'puretv-backroad-check-')) : null;
+const scratch = check ? mkdtempSync(join(tmpdir(), 'playlink-backroad-check-')) : null;
 const out = scratch || join(here, 'dist');
 const files = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]).sort();
 const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');

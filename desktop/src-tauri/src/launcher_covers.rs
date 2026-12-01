@@ -95,7 +95,7 @@ mod tests {
     use super::*;
     #[test]
     fn validates_images_and_scopes_persisted_covers() {
-        let directory = std::env::temp_dir().join(format!("puretv-covers-{}", std::process::id()));
+        let directory = std::env::temp_dir().join(format!("playlink-covers-{}", std::process::id()));
         fs::create_dir_all(&directory).unwrap();
         let path = directory.join("thumb.png");
         fs::write(&path, b"\x89PNG\r\n\x1a\nexample").unwrap();
@@ -195,7 +195,7 @@ mod home_background_tests {
 
     fn fixture(name: &str) -> std::path::PathBuf {
         let directory =
-            std::env::temp_dir().join(format!("puretv-home-cover-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("playlink-home-cover-{name}-{}", std::process::id()));
         fs::create_dir_all(&directory).unwrap();
         directory.join("launcher.apk")
     }

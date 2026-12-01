@@ -230,7 +230,7 @@ def main():
                 for path in [
                     PC / "host.py",
                     PC / "pc-bridge.js",
-                    ROOT / "puretv-joystick/joystick_sdk.py",
+                    ROOT / "playlink-joystick/joystick_sdk.py",
                 ]
             },
             "games": [],

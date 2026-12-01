@@ -120,11 +120,11 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
 // Simplified Chinese strings for the offline game.
-PureTVChinese.install({
+PlayLinkChinese.install({
   strings: {
     "A gold feather! Press E or tap it to leap far.": "一只金羽毛，按E键或按住它跳得远",
     "Back": "返回",
@@ -241,13 +241,13 @@ PureTVChinese.install({
     "turtle rhythm": "龟形节奏"
   },
   patterns: [
-    [/^(.{0,240}?) flies eaten · (.*?) moves$/, (_, v1, v2) => "吃掉 " + PureTVChinese.translate(v1) + " 只飞虫 · 移动 " + PureTVChinese.translate(v2) + " 步"],
+    [/^(.{0,240}?) flies eaten · (.*?) moves$/, (_, v1, v2) => "吃掉 " + PlayLinkChinese.translate(v1) + " 只飞虫 · 移动 " + PlayLinkChinese.translate(v2) + " 步"],
     [/^Gold flowers: (.*?) \/ 12$/, "金色花朵：$1 / 12"],
-    [/^Pond #(.*?) in Bloom!$/, (_, v1) => "第 " + PureTVChinese.translate(v1) + " 座池塘开花了！"],
-    [/^Wild Pond #(.*?)$/, (_, v1) => "野外池塘 #" + PureTVChinese.translate(v1)],
-    [/^Sounds: (.*?)$/, (_, v1) => "音效：" + PureTVChinese.translate(v1)],
-    [/^Music: (.*?)$/, (_, v1) => "音乐：" + PureTVChinese.translate(v1)],
-    [/^(\d+) · (.+)$/, (_, level, name) => level + ' · ' + PureTVChinese.translate(name)]
+    [/^Pond #(.*?) in Bloom!$/, (_, v1) => "第 " + PlayLinkChinese.translate(v1) + " 座池塘开花了！"],
+    [/^Wild Pond #(.*?)$/, (_, v1) => "野外池塘 #" + PlayLinkChinese.translate(v1)],
+    [/^Sounds: (.*?)$/, (_, v1) => "音效：" + PlayLinkChinese.translate(v1)],
+    [/^Music: (.*?)$/, (_, v1) => "音乐：" + PlayLinkChinese.translate(v1)],
+    [/^(\d+) · (.+)$/, (_, level, name) => level + ' · ' + PlayLinkChinese.translate(name)]
   ]
 });
 

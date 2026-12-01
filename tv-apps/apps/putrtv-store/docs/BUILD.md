@@ -1,4 +1,4 @@
-# putrtv商城 构建与签名
+# PlayLink 商城 构建与签名
 
 独立 Android TV 模块 `:putrtv-store` 的包名是 `com.ecojust.putrtvstore`，当前源码版本为 0.1.3（versionCode 4）。构建根目录为 `tv-apps/launcher/puretv`，使用已有 Gradle Wrapper、JDK 17、Android SDK 35 与 Build Tools 34.0.0。
 
@@ -23,13 +23,13 @@ Robolectric4.11.1的`ShadowActivity.getCurrentFocus()`读取手动设置的shado
 
 ## 定向CI
 
-[putrtv Store build](../../../../.github/workflows/putrtv-store.yml)在`feat/putrtv-store`／`master`相关push、相关PR及手动dispatch时运行，仅构建此模块，不创建GitHub Release或上传Gitee。
+[PlayLink Store build](../../../../.github/workflows/putrtv-store.yml)在`feat/putrtv-store`／`master`相关push、相关PR及手动dispatch时运行，仅构建此模块，不创建GitHub Release或上传Gitee。
 
 1. build任务完成debug／release构建、单元测试、lint、包大小／身份检查和原生截图。使用`--continue`收集完整诊断，但任何失败仍阻止签名。
 2. sign任务仅在可信分支且build成功后读取现有仓库发布密钥，核对固定证书并启用v1／v2／v3签名。PR不签名；build和sign均仅有仓库读取权限。
 3. export任务单独拥有`contents: write`，把有界诊断及成功签名的产物写入新的临时分支；不修改master，不覆盖已有导出分支，不导出密钥。失败流程只导出诊断，不声称生成正式APK。
 
-证书指纹来自 `tools/puretv-release-certificate-v2.sha256`，当前为：
+证书指纹来自 `tools/playlink-release-certificate-v2.sha256`，当前为：
 
 ```text
 eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23
@@ -46,8 +46,8 @@ eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23
 先核对实际流程结论和完整源码SHA，再下载签名产物：
 
 ```bash
-gh run view RUN_ID --repo ecojust/pureTV --json conclusion,headSha,url
-gh run download RUN_ID --repo ecojust/pureTV --name putrtv-store-release --dir /absolute/scratch/putrtv-store-release
+gh run view RUN_ID --repo ecojust/PlayLink --json conclusion,headSha,url
+gh run download RUN_ID --repo ecojust/PlayLink --name putrtv-store-release --dir /absolute/scratch/putrtv-store-release
 ```
 
 如果artifact下载不可用，使用可信流程创建的 `build-assets/putrtv-store-RUN_ID` 分支：
@@ -69,7 +69,7 @@ git archive origin/build-assets/putrtv-store-RUN_ID release-staging/putrtv-store
 
 十个`app/build.gradle`通过`sourceSets`纳入`tv-apps/launcher/shared/src/main/java`与`shared/src/test/java`，公共入口使用`com.ecojust.launcher.shared`包。各启动器仍使用Android8／API26以上及Robolectric4.14.1；这与商城自身的Android4.4／API19最低要求不同。共享确认页的原生测试按`ADD_TO_HOME_CAPTURE_DIR`输出`add-to-home.png`，与已有中英文主页／应用页的四张图一起作为构建必需产物。
 
-当前构建版本为pureTV0.5.2／code16、NovaTV0.5.1／code5，另外八款0.5.1／code4。签名仍使用上面的固定证书，所有版本均已高于历史证书切换点。十款的构建、测试、lint及截图全部通过后才集中签名；PR只构建验证，不读取签名凭据。成功产物位于`launcher-store-release`artifact，每款一个子目录，包含APK、`metadata.json`、`SHA256SUMS.txt`和`previews/`。
+当前构建版本为 PlayLink 0.5.2／code16、NovaTV0.5.1／code5，另外八款0.5.1／code4。签名仍使用上面的固定证书，所有版本均已高于历史证书切换点。十款的构建、测试、lint及截图全部通过后才集中签名；PR只构建验证，不读取签名凭据。成功产物位于`launcher-store-release`artifact，每款一个子目录，包含APK、`metadata.json`、`SHA256SUMS.txt`和`previews/`。
 
 Artifact下载失败时可取回`build-assets/launcher-store-RUN_ID`分支，其目录合同为：
 
@@ -84,6 +84,6 @@ release-staging/launcher-store/
   reports/
 ```
 
-`<slug>`为`puretv`、`nova`、`aster`、`sol`、`moss`、`forma`、`mono`、`drift`、`circuit`、`pixel`。pureTV文件名保留`pureTV`拼写，其余使用`NovaTV`等现有拼写。导出优先保留已验证的签名产物，总量最多100MB；诊断单文件最多4MB，超限跳过项记录在清单内。`metadata.json`记录`launcher`、`apk`、包身份／版本、固定证书、SHA256、`sourceSha`和`buildRun`，以及`signatureVerified:true`、`physicalTvTested:false`。每次导出新建分支，已有同名分支不会覆盖；只有诊断的失败流程不能作为可发布APK来源。
+`<slug>`为`puretv`、`nova`、`aster`、`sol`、`moss`、`forma`、`mono`、`drift`、`circuit`、`pixel`。PlayLink 启动器沿用已发布安装包的 `pureTV` 文件名前缀，其余使用`NovaTV`等现有拼写。导出优先保留已验证的签名产物，总量最多100MB；诊断单文件最多4MB，超限跳过项记录在清单内。`metadata.json`记录`launcher`、`apk`、包身份／版本、固定证书、SHA256、`sourceSha`和`buildRun`，以及`signatureVerified:true`、`physicalTvTested:false`。每次导出新建分支，已有同名分支不会覆盖；只有诊断的失败流程不能作为可发布APK来源。
 
 各款APK、源码归档、资源目录和预览仍须在核验后登记。源码归档必须同时包含对应启动器和`shared`目录；只打包单个启动器目录无法重建商城联动入口。

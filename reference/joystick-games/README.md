@@ -1,12 +1,12 @@
-# pureTV 手柄游戏
+# PlayLink 手柄游戏
 
 [按类型浏览当前网页游戏](../../README.md#games) · [上一批客户端版本与 SHA-256 校验值](../docs/releases/gameplay-icons-2026.11.21/clients.json) · [电视扫码和电脑游玩指南](../docs/guide/README.md#安装游戏与连接手柄)
 
-首次安装后，游戏默认使用简体中文。[本次桌面安装包](https://github.com/ecojust/pureTV/releases/tag/games-zh-cn-2026.11.25)
+首次安装后，游戏默认使用简体中文。[本次桌面安装包](https://github.com/ecojust/PlayLink/releases/tag/games-zh-cn-2026.11.25)
 
 各款游戏的签名 Android TV 安装包位于 `reference/joystick-games/<游戏 ID>/`。解压源码包后即可在游戏目录中找到 APK。Backroad Rally 使用 Git LFS；如果解压出的 APK 只有一百多字节，可从[游戏详情页](backroad-rally/)下载完整文件，或在安装了 Git LFS 的克隆中运行 `git lfs pull`。
 
-这里集中放置为 pureTV Wi-Fi 手柄适配的游戏、Android TV APK、macOS DMG 和 Windows x64 安装程序。首批两款来自 [riba2534/claude-opus-5-5-demo](https://github.com/riba2534/claude-opus-5-5-demo)，固定上游提交 `54adc1fb64155f9dd7c1c90ecae7b8185ac540b8`。
+这里集中放置为 PlayLink Wi-Fi 手柄适配的游戏、Android TV APK、macOS DMG 和 Windows x64 安装程序。首批两款来自 [riba2534/claude-opus-5-5-demo](https://github.com/riba2534/claude-opus-5-5-demo)，固定上游提交 `54adc1fb64155f9dd7c1c90ecae7b8185ac540b8`。
 
 - [运输船 CF](cf-transport-ship/)：保留运输船地图、机器人队伍对战、枪械和换装，增加九键移动、瞄准与射击。
 - [QQ 飞车](qq-speed/)：保留四张赛道、竞速与道具模式，以及漂移、氮气和小喷。
@@ -23,12 +23,12 @@
 
 | 候选编号 | 游戏 | 作者版本 |
 | --- | --- | --- |
-| 769 | [金库大盗](https://ecojust.github.io/pureTV/games/bandit/tv.html) | 《Bandit》的后续多人版《Vault Breakers》，金库模式至少需要两人。 |
-| 1457 | [鱼群环线](https://ecojust.github.io/pureTV/games/fish-loop/tv.html) | 在循环管道中为彩色鱼群分类。 |
-| 2286 | [黑色侦探：雨夜](https://ecojust.github.io/pureTV/games/noir-extreme/tv.html) | 由 NOIR CITY 托管，加载 NOIR EXTREME 的第一章餐馆。 |
-| 2980 | [飞天涂色巴士](https://ecojust.github.io/pureTV/games/struggle-bus/tv.html) | 驾驶会飞的校车，在旧金山上空喷绘彩虹。 |
-| 3266 | [暮海点灯人](https://ecojust.github.io/pureTV/games/vespertine/tv.html) | 在夜海中划船收集灯火，点亮海岸的信标。 |
-| 3570 | [大田都市科学高中专业探索](https://ecojust.github.io/pureTV/games/daejeon-campus/tv.html) | 在韩语视觉小说中参观学校，体验各专业小游戏。 |
+| 769 | [金库大盗](https://ecojust.github.io/PlayLink/games/bandit/tv.html) | 《Bandit》的后续多人版《Vault Breakers》，金库模式至少需要两人。 |
+| 1457 | [鱼群环线](https://ecojust.github.io/PlayLink/games/fish-loop/tv.html) | 在循环管道中为彩色鱼群分类。 |
+| 2286 | [黑色侦探：雨夜](https://ecojust.github.io/PlayLink/games/noir-extreme/tv.html) | 由 NOIR CITY 托管，加载 NOIR EXTREME 的第一章餐馆。 |
+| 2980 | [飞天涂色巴士](https://ecojust.github.io/PlayLink/games/struggle-bus/tv.html) | 驾驶会飞的校车，在旧金山上空喷绘彩虹。 |
+| 3266 | [暮海点灯人](https://ecojust.github.io/PlayLink/games/vespertine/tv.html) | 在夜海中划船收集灯火，点亮海岸的信标。 |
+| 3570 | [大田都市科学高中专业探索](https://ecojust.github.io/PlayLink/games/daejeon-campus/tv.html) | 在韩语视觉小说中参观学校，体验各专业小游戏。 |
 
 ## 清单移植的七款游戏
 
@@ -83,8 +83,8 @@ python3 tools/pc-games/host.py --game lumenrift --apk .local-games/lumenrift.zip
 
 | 游戏 | Android TV | macOS | Windows x64 |
 | --- | --- | --- | --- |
-| [运输船 CF](cf-transport-ship/) | [APK 0.1.3](cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe) |
-| [QQ 飞车](qq-speed/) | [APK 0.1.3](qq-speed/qq-speed-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/qq-speed-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/qq-speed-windows-x64-setup.exe) |
+| [运输船 CF](cf-transport-ship/) | [APK 0.1.3](cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/cf-transport-ship-windows-x64-setup.exe) |
+| [QQ 飞车](qq-speed/) | [APK 0.1.3](qq-speed/qq-speed-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/qq-speed-windows-x64-setup.exe) |
 
 Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包同时包含 Apple Silicon 与 Intel。两平台均需要 **WebGL2**，旧电视的系统 WebView／GPU 可能无法运行。Mac 包采用 ad-hoc 签名，尚未 Apple 公证。
 
@@ -105,37 +105,37 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 
 | 游戏 | Android TV | macOS | Windows x64 |
 | --- | --- | --- | --- |
-| [Backroad Rally](backroad-rally/) | [APK 0.1.9](backroad-rally/backroad-rally-0.1.9.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/backroad-rally-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/backroad-rally-windows-x64-setup.exe) |
-| [Ponpoko Kart](ponpoko-kart/) | [APK 0.1.8](ponpoko-kart/ponpoko-kart-0.1.8.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-x64-setup.exe) |
-| [Night Racer](night-racer/) | [APK 0.1.3](night-racer/night-racer-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/night-racer-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/night-racer-windows-x64-setup.exe) |
-| [Penguintrack](penguintrack/) | [APK 0.1.3](penguintrack/penguintrack-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/penguintrack-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/penguintrack-windows-x64-setup.exe) |
-| [Last Track](last-track/) | [APK 0.1.3](last-track/last-track-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/last-track-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/last-track-windows-x64-setup.exe) |
-| [Dirt Crown](dirt-crown/) | [APK 0.1.3](dirt-crown/dirt-crown-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dirt-crown-windows-x64-setup.exe) |
-| [Turbo Kart Rush](turbo-kart-rush/) | [APK 0.1.4](turbo-kart-rush/turbo-kart-rush-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-windows-x64-setup.exe) |
-| [Kart Rush](kart-rush/) | [APK 0.1.3](kart-rush/kart-rush-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe) |
-| [Kart Royale](kart-royale/) | [APK 0.1.8](kart-royale/kart-royale-0.1.8.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-royale-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-royale-windows-x64-setup.exe) |
+| [Backroad Rally](backroad-rally/) | [APK 0.1.9](backroad-rally/backroad-rally-0.1.9.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/backroad-rally-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/backroad-rally-windows-x64-setup.exe) |
+| [Ponpoko Kart](ponpoko-kart/) | [APK 0.1.8](ponpoko-kart/ponpoko-kart-0.1.8.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/ponpoko-kart-windows-x64-setup.exe) |
+| [Night Racer](night-racer/) | [APK 0.1.3](night-racer/night-racer-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/night-racer-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/night-racer-windows-x64-setup.exe) |
+| [Penguintrack](penguintrack/) | [APK 0.1.3](penguintrack/penguintrack-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/penguintrack-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/penguintrack-windows-x64-setup.exe) |
+| [Last Track](last-track/) | [APK 0.1.3](last-track/last-track-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-windows-x64-setup.exe) |
+| [Dirt Crown](dirt-crown/) | [APK 0.1.3](dirt-crown/dirt-crown-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-windows-x64-setup.exe) |
+| [Turbo Kart Rush](turbo-kart-rush/) | [APK 0.1.4](turbo-kart-rush/turbo-kart-rush-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rush-windows-x64-setup.exe) |
+| [Kart Rush](kart-rush/) | [APK 0.1.3](kart-rush/kart-rush-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe) |
+| [Kart Royale](kart-royale/) | [APK 0.1.8](kart-royale/kart-royale-0.1.8.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-royale-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-royale-windows-x64-setup.exe) |
 
 首发验收覆盖九款游戏当时的 Android TV、macOS 与 Windows 客户端。原批次共 45 个安装文件，均已从公开地址完整下载并核对 SHA-256。[首批 45 个文件的下载校验](../docs/racing-nine/download-verification-20261120.json) · [0.1.2 三个签名测试包](../docs/racing-nine/test-download-updates-20261120.json) · [首批测试包校验](../docs/racing-nine/test-downloads-20261120.json)
 
-首发 Android TV 安装包在模拟器上使用原版 pureTV TCP SDK 实测，各款均有默认端口和端口占用回退的游戏记录。Backroad Rally 0.1.2 在宿主 Mesa 软件图形配置上通过双端口芬兰赛段，旧版 GLES 翻译器存在画面异常。[Backroad 的适用范围](backroad-rally/docs/android-delivery/README.md) · [九款 Android TV 赛中画面总览](../docs/racing-nine/android-driving.jpg)
+首发 Android TV 安装包在模拟器上使用原版 PlayLink TCP SDK 实测，各款均有默认端口和端口占用回退的游戏记录。Backroad Rally 0.1.2 在宿主 Mesa 软件图形配置上通过双端口芬兰赛段，旧版 GLES 翻译器存在画面异常。[Backroad 的适用范围](backroad-rally/docs/android-delivery/README.md) · [九款 Android TV 赛中画面总览](../docs/racing-nine/android-driving.jpg)
 
 以上 Mac 赛车需要 macOS 11+ 与 WebGL2；Apple Silicon 原生、端口占用及 Rosetta 均有通过记录，**Intel 图形运行仍未验证**。Backroad Rally 的预发布 ZIP 已通过 Apple Silicon 原生存档重启复验；包采用 ad-hoc 签名，未经过 Apple 公证。Windows 需要 Windows 10 1903+ x64／Windows 11、WebView2 Runtime 和相应 WebGL 支持；未做 Authenticode 签名，原生检查覆盖 96 DPI，其他显示缩放和实体手柄未测试。各游戏目录列出原包哈希、实际测试范围和保留的失败记录。
 
 ### 九款赛车手柄操作
 
-把电视或电脑与 pureTV 手柄接到同一局域网，一次打开一款游戏。按手柄搜索键（GPIO 23），等画面出现手柄 ID 后即可操作。比赛时用 ←/→ 转向。断线或失焦后，重新连接并手动恢复比赛。
+把电视或电脑与 PlayLink 手柄接到同一局域网，一次打开一款游戏。按手柄搜索键（GPIO 23），等画面出现手柄 ID 后即可操作。比赛时用 ←/→ 转向。断线或失焦后，重新连接并手动恢复比赛。
 
 | 游戏 | 怎样开赛 | 油门、刹车和特殊操作 | Android TV 画面 |
 | --- | --- | --- | --- |
-| [Backroad Rally](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/backroad-rally/README.md#L31-L39) | 选 Quick Stage 进入车库，选 Choose Stage，再选 Start，用 A 确认。 | ↑ 油门，↓ 刹车，A 手刹，B 扶正车辆（有罚时）。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/1e2d4ba2812a5d719e04493bcf5a39ee00e5baf1/evidence/joystick-android-runtime-backroad-rally/backroad-rally-normal/accelerating.png) |
-| [Ponpoko Kart](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/ponpoko-kart/README.md#L55-L63) | START 选角色，A 确认后选赛道，START 开赛。A 可跳过片头。 | ↑ 加速，↓ 刹车／倒车。点 A 跳跃，按住 A 并转向漂移。B 用道具，↓＋B 向后投掷。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/47bfd89f8a322209807a1054cc5058e1e008bc97/reports/joystick-android-report-runtime-ponpoko-kart/ponpoko-kart-normal/driving-checkpoint.png) |
-| [Night Racer](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/night-racer/README.md#L27-L35) | 在标题页按 START 开赛，等倒数结束。 | ↑ 油门，↓ 刹车，A 漂移，B 氮气。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/night-racer/docs/android-delivery/original-export/evidence/joystick-android-runtime-night-racer/night-racer-normal/playing.png) |
-| [Penguintrack](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/penguintrack/README.md#L29-L36) | 选 Play 按 A 进入战役，再选首条赛道按 A 起跑。 | ↑ 或 A 加速，↓ 或 B 制动。X 回检查点，Y 换镜头。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/penguintrack/docs/android-delivery/original-export/evidence/joystick-android-runtime-penguintrack/penguintrack-normal/playing.png) |
-| [Last Track](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/last-track/README.md#L25-L33) | 选 New Game 和车辆，在车库选 TO THE TRACK。选赛道后，依次用 A 确认 NEXT: SETUP、START RACE。 | ↑ 油门，↓ 刹车，B 漂移。A 射击，X 换武器，Y 氮气。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/last-track/docs/android-delivery/race-normal.png) |
-| [Dirt Crown](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/dirt-crown/README.md#L27-L37) | 在标题页选 Free Race 按 A，选 Race 再按 A 开赛。 | 按住 ↑ 给油，↓ 刹车。按住 A 漂移，按住 B 用氮气。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/dirt-crown/docs/android-runtime-44608423645/original-export/evidence/joystick-android-runtime-dirt-crown/dirt-crown-normal/playing.png) |
-| [Turbo Kart Rush](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/turbo-kart-rush/README.md#L33-L41) | START 选车手，A 确认后选赛道，START 开赛。 | ↑ 加速，↓ 刹车／倒车。点 A 跳跃，按住 A 漂移。B 用道具，配合刹车或回看可向后投掷。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/dee5a42698422aaf0de64c3f1c312e6a102a67c3/reports/joystick-android-report-runtime-turbo-kart-rush/turbo-kart-rush-occupied/playing.png) |
-| [Kart Rush](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/kart-rush/README.md#L21-L33) | 首次按 A 进入姓名键盘，用方向键选字母、A 输入、Y 完成。按 START 开始单场比赛。 | ↑ 油门，↓ 刹车／倒车。持续转向自动漂移。A 用道具，B 反向投掷。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/kart-rush/docs/android-attempt-2/original/reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/playing.png) |
-| [Kart Royale](https://github.com/ecojust/pureTV/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/kart-royale/README.md#L28-L36) | 在标题页选 Start 按 A，进入车手选择后选 Start race，再按 A 起跑。 | ↑ 或 A 给油，↓ 制动，B 漂移，X 用道具。 | [赛中原图](https://raw.githubusercontent.com/ecojust/pureTV/f42bad392bf2444cfe4573653805d83f2f8a6a90/evidence/joystick-android-runtime-kart-royale/kart-royale-occupied/driving-checkpoint.png) |
+| [Backroad Rally](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/backroad-rally/README.md#L31-L39) | 选 Quick Stage 进入车库，选 Choose Stage，再选 Start，用 A 确认。 | ↑ 油门，↓ 刹车，A 手刹，B 扶正车辆（有罚时）。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/1e2d4ba2812a5d719e04493bcf5a39ee00e5baf1/evidence/joystick-android-runtime-backroad-rally/backroad-rally-normal/accelerating.png) |
+| [Ponpoko Kart](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/ponpoko-kart/README.md#L55-L63) | START 选角色，A 确认后选赛道，START 开赛。A 可跳过片头。 | ↑ 加速，↓ 刹车／倒车。点 A 跳跃，按住 A 并转向漂移。B 用道具，↓＋B 向后投掷。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/47bfd89f8a322209807a1054cc5058e1e008bc97/reports/joystick-android-report-runtime-ponpoko-kart/ponpoko-kart-normal/driving-checkpoint.png) |
+| [Night Racer](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/night-racer/README.md#L27-L35) | 在标题页按 START 开赛，等倒数结束。 | ↑ 油门，↓ 刹车，A 漂移，B 氮气。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/night-racer/docs/android-delivery/original-export/evidence/joystick-android-runtime-night-racer/night-racer-normal/playing.png) |
+| [Penguintrack](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/penguintrack/README.md#L29-L36) | 选 Play 按 A 进入战役，再选首条赛道按 A 起跑。 | ↑ 或 A 加速，↓ 或 B 制动。X 回检查点，Y 换镜头。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/penguintrack/docs/android-delivery/original-export/evidence/joystick-android-runtime-penguintrack/penguintrack-normal/playing.png) |
+| [Last Track](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/last-track/README.md#L25-L33) | 选 New Game 和车辆，在车库选 TO THE TRACK。选赛道后，依次用 A 确认 NEXT: SETUP、START RACE。 | ↑ 油门，↓ 刹车，B 漂移。A 射击，X 换武器，Y 氮气。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/last-track/docs/android-delivery/race-normal.png) |
+| [Dirt Crown](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/dirt-crown/README.md#L27-L37) | 在标题页选 Free Race 按 A，选 Race 再按 A 开赛。 | 按住 ↑ 给油，↓ 刹车。按住 A 漂移，按住 B 用氮气。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/dirt-crown/docs/android-runtime-44608423645/original-export/evidence/joystick-android-runtime-dirt-crown/dirt-crown-normal/playing.png) |
+| [Turbo Kart Rush](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/turbo-kart-rush/README.md#L33-L41) | START 选车手，A 确认后选赛道，START 开赛。 | ↑ 加速，↓ 刹车／倒车。点 A 跳跃，按住 A 漂移。B 用道具，配合刹车或回看可向后投掷。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/dee5a42698422aaf0de64c3f1c312e6a102a67c3/reports/joystick-android-report-runtime-turbo-kart-rush/turbo-kart-rush-occupied/playing.png) |
+| [Kart Rush](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/kart-rush/README.md#L21-L33) | 首次按 A 进入姓名键盘，用方向键选字母、A 输入、Y 完成。按 START 开始单场比赛。 | ↑ 油门，↓ 刹车／倒车。持续转向自动漂移。A 用道具，B 反向投掷。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/kart-rush/docs/android-attempt-2/original/reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/playing.png) |
+| [Kart Royale](https://github.com/ecojust/PlayLink/blob/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/kart-royale/README.md#L28-L36) | 在标题页选 Start 按 A，进入车手选择后选 Start race，再按 A 起跑。 | ↑ 或 A 给油，↓ 制动，B 漂移，X 用道具。 | [赛中原图](https://raw.githubusercontent.com/ecojust/PlayLink/f42bad392bf2444cfe4573653805d83f2f8a6a90/evidence/joystick-android-runtime-kart-royale/kart-royale-occupied/driving-checkpoint.png) |
 
 ### 其他游戏适配进度
 
@@ -149,9 +149,9 @@ Android 要求 **8.0 及以上**；Mac 要求 **macOS 11 及以上**，安装包
 
 | 游戏 | Android TV | macOS | Windows x64 |
 | --- | --- | --- | --- |
-| [Sugarplum Drop](sugarplum-drop/) | [APK 0.1.3](sugarplum-drop/sugarplum-drop-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-windows-x64-setup.exe) |
-| [Emberbrood · 余烬龙裔](emberbrood/) | [APK 0.1.4](emberbrood/emberbrood-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/emberbrood-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/emberbrood-windows-x64-setup.exe) |
-| [GLUP · 沼泽猫鱼](glup/) | [APK 0.1.3](glup/glup-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/glup-macos.dmg) | [安装 EXE](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/glup-windows-x64-setup.exe) |
+| [Sugarplum Drop](sugarplum-drop/) | [APK 0.1.3](sugarplum-drop/sugarplum-drop-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/sugarplum-drop-windows-x64-setup.exe) |
+| [Emberbrood · 余烬龙裔](emberbrood/) | [APK 0.1.4](emberbrood/emberbrood-0.1.4.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/emberbrood-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/emberbrood-windows-x64-setup.exe) |
+| [GLUP · 沼泽猫鱼](glup/) | [APK 0.1.3](glup/glup-0.1.3.apk?raw=1) | [DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/glup-macos.dmg) | [安装 EXE](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/glup-windows-x64-setup.exe) |
 
 Sugarplum Drop 的 Windows 0.1.0 [安装版](sugarplum-drop/SugarplumDrop-0.1.0-windows-x64-setup.exe) 和 [便携版](sugarplum-drop/SugarplumDrop-0.1.0-windows-x64.zip)，原生运行与安装／卸载已验证；它是共享宿主样本，不计入九款赛车。
 
@@ -159,7 +159,7 @@ Sugarplum Drop 的 Windows 0.1.0 [安装版](sugarplum-drop/SugarplumDrop-0.1.0-
 
 GLUP 的 Android 重验工作流整体被取消，但归档中两个运行模式的完整检查报告均通过；这一限制及独立复核记录保留在游戏目录中。其余未完成游戏不计入安装包数量。
 
-原批次的 9 个安装文件已随提交 [`e37ac19`](https://github.com/ecojust/pureTV/commit/e37ac19af4762461a0ce28e43f75780c1bb16d6c) 推送到 `master`。当时发布的 **413 份公开文件**完成全文下载与逐字节、大小及 SHA256 核对，见[公开下载核验](docs/submission-2026-11-19/public-verification.json)。
+原批次的 9 个安装文件已随提交 [`e37ac19`](https://github.com/ecojust/PlayLink/commit/e37ac19af4762461a0ce28e43f75780c1bb16d6c) 推送到 `master`。当时发布的 **413 份公开文件**完成全文下载与逐字节、大小及 SHA256 核对，见[公开下载核验](docs/submission-2026-11-19/public-verification.json)。
 
 ## 连接与操作
 
@@ -175,7 +175,7 @@ GLUP 的 Android 重验工作流整体被取消，但归档中两个运行模式
 
 - 各游戏 `src/` 保留上游玩法代码，`dist/tv.html` 为可复现的离线页面；不要将其他版本的素材或录像用于当前包验收。
 - `shared/web/` 负责九键输入与连接显示；每帧只消费一次原生快照，诊断只读缓存。
-- Android 复用现有 pureTV 原生 TCP／NSD 宿主，macOS 使用独立的共享桌面宿主；重建方法见 [Android 构建说明](shared/android/README.md) 与 [Mac 构建说明](shared/macos/README.md)。
+- Android 复用现有 PlayLink 原生 TCP／NSD 宿主，macOS 使用独立的共享桌面宿主；重建方法见 [Android 构建说明](shared/android/README.md) 与 [Mac 构建说明](shared/macos/README.md)。
 - `qa/` 放置正常输入验收工具；`docs/` 留存原报告、来源哈希及失败记录。
 
 上游 CF 没有声明许可证，QQ 的 `package.json` 声明 ISC，仓库没有单独 LICENSE。准确来源与第三方许可事实保留在各游戏 `NOTICE.md` 和[上游审计](docs/upstream-audit.json)，不将上游全部代码重新标为本仓库许可证。本目录为非官方适配，与游戏品牌方无隶属关系。
@@ -188,4 +188,4 @@ GLUP 的 Android 重验工作流整体被取消，但归档中两个运行模式
 
 浏览器还完成了 QQ 飞车的一整圈正常比赛结算；各类测试范围、原始失败记录与来源分别保存在 [QA 说明](docs/qa/README.md) 和 [构建来源](docs/source-scope.json)。这些结果不代替实体电视与 ESP32 联调。
 
-六个安装文件已随提交 [`97a87e3`](https://github.com/ecojust/pureTV/commit/97a87e3c2ce8afde3849a57a199bdce7410e818c) 推送到 `master`。安装包及说明等 50 份文件均通过公开完整下载和 SHA256 核对，见[下载核验记录](docs/publication-verification.json)。
+六个安装文件已随提交 [`97a87e3`](https://github.com/ecojust/PlayLink/commit/97a87e3c2ce8afde3849a57a199bdce7410e818c) 推送到 `master`。安装包及说明等 50 份文件均通过公开完整下载和 SHA256 核对，见[下载核验记录](docs/publication-verification.json)。

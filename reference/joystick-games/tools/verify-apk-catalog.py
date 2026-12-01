@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from readme_game_gallery import game_index
 
 GAMES = ROOT / 'reference/joystick-games'
-RAW = 'https://github.com/ecojust/pureTV/raw/refs/heads/master/'
-RAW_CONTENT = 'https://raw.githubusercontent.com/ecojust/pureTV/master/'
+RAW = 'https://github.com/ecojust/PlayLink/raw/refs/heads/master/'
+RAW_CONTENT = 'https://raw.githubusercontent.com/ecojust/PlayLink/master/'
 
 
 def read_json(path):
@@ -81,7 +81,11 @@ def verify_apk_catalog():
         if game['gameDir'] != 'reference/joystick-games/' + game['id']:
             raise ValueError(f"Unexpected game directory: {game['gameDir']}")
         if game.get('android'):
-            check_android(game['id'], game['android'])
+            # The frozen client manifest records the repository URL at release time.
+            android = game['android'].copy()
+            if 'url' in android:
+                android['url'] = android['url'].replace('/ecojust/pureTV/', '/ecojust/PlayLink/', 1)
+            check_android(game['id'], android)
     desktop = [(game['id'], check_android(game['id'], game))
                for game in read_json('tools/pc-games/catalog.json')]
 

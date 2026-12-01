@@ -3,7 +3,7 @@ import { createController } from './input.js';
 if (window.PureGameHost) {
   const controller = createController({ side: 'right', width: 170, top: '54px' });
   let cancellation = 0;
-  window.PureTVGameRoom = {
+  window.PlayLinkGameRoom = {
     read() {
       const frame = controller.poll();
       if (frame.cancelled) cancellation++;

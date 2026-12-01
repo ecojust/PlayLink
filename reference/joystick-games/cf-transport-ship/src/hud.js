@@ -333,7 +333,7 @@ const TEMPLATE = `
       <h1>运输船</h1>
       <div class="en">TRANSPORT SHIP</div>
       <p>联合国维和行动在监视非法军火出口时，发现一艘从俄罗斯驶往尼日利亚的可疑货轮。保卫者（Global Risk）奉命登船突击检查，却遭到潜伏者（Black List）伏击。<br>船头船尾两个船舱出生，中路 V 形斜放集装箱、两侧 L 形箱堆，左右各有一条只能从己方出生点进入的集装箱管道，管道顶上就是可以架枪的二楼。</p>
-      <div class="pad-help"><b>pureTV 手柄</b><br>↑↓ 前后 · ←→ 转向 · A 射击<br>X 换弹 · Y 跳跃 · B + 方向精细瞄准<br>B + X 切枪 · B + Y 开镜 / 重击<br>START 开始 / 暂停 · 菜单方向选择 / A 确认</div>
+      <div class="pad-help"><b>PlayLink 手柄</b><br>↑↓ 前后 · ←→ 转向 · A 射击<br>X 换弹 · Y 跳跃 · B + 方向精细瞄准<br>B + X 切枪 · B + Y 开镜 / 重击<br>START 开始 / 暂停 · 菜单方向选择 / A 确认</div>
       <div class="keys">
         <kbd>W A S D</kbd><span>移动　<kbd>Shift</kbd> 静步　<kbd>空格</kbd> 跳　<kbd>C</kbd> 蹲</span>
         <kbd>鼠标左键</kbd><span>开火　<kbd>右键</kbd> 狙击开镜 / 刀重击</span>

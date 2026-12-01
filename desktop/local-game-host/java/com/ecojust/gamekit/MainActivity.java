@@ -48,7 +48,7 @@ public final class MainActivity extends Activity implements InputManager.InputDe
         page = new GamePage(name -> getAssets().open("game/" + name));
         socket = new ControllerSocket(this::startPage, () -> main.post(this::showError));
         socket.start();
-        // Phone and ESP32 controllers use the existing pureTV TCP service on the LAN.
+        // Phone and ESP32 controllers use the existing PlayLink TCP service on the LAN.
         Thread startWifi = new Thread(() -> {
             try {
                 int port = wifi.start();
@@ -57,9 +57,9 @@ public final class MainActivity extends Activity implements InputManager.InputDe
                     else wifi.stop();
                 });
             } catch (IOException unavailable) {
-                android.util.Log.w("pureTV", "Wi-Fi gamepad service unavailable", unavailable);
+                android.util.Log.w("PlayLink", "Wi-Fi gamepad service unavailable", unavailable);
             }
-        }, "puretv-wifi-start");
+        }, "playlink-wifi-start");
         startWifi.start();
     }
 
@@ -129,7 +129,7 @@ public final class MainActivity extends Activity implements InputManager.InputDe
     };
     private void publish() {
         try { socket.publish(input.message(socket.session, wifi.gamepadSnapshot())); }
-        catch (JSONException invalid) { android.util.Log.e("pureTV", "Invalid controller state", invalid); }
+        catch (JSONException invalid) { android.util.Log.e("PlayLink", "Invalid controller state", invalid); }
     }
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int index = GameInput.keyIndex(event.getKeyCode());
@@ -168,7 +168,7 @@ public final class MainActivity extends Activity implements InputManager.InputDe
         ControllerSocket previous = socket;
         new Thread(() -> {
             try { previous.stop(500); } catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
-        }, "puretv-game-stop").start();
+        }, "playlink-game-stop").start();
         if (web != null) {
             setContentView(new View(this));
             web.destroy();

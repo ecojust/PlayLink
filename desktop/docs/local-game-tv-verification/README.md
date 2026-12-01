@@ -1,6 +1,6 @@
 # 本地游戏注册、卡片与电视部署验收
 
-在公开的 0.10.0 Linux 安装包中，游戏 MCP 会接受仅含 `index.html` 的文件夹，并用文件夹名作为游戏名。本次改动加入了注册校验、封面卡片和本地电视部署。[0.10.0 发布版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) · [新版游戏接入说明](../mcp.md)
+在公开的 0.10.0 Linux 安装包中，游戏 MCP 会接受仅含 `index.html` 的文件夹，并用文件夹名作为游戏名。本次改动加入了注册校验、封面卡片和本地电视部署。[0.10.0 发布版](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.0) · [新版游戏接入说明](../mcp.md)
 
 ## 游戏卡片
 
@@ -16,7 +16,7 @@
 
 ## 离线部署到 Android TV
 
-使用提交 `a32ee08d4` 构建的 Linux 客户端和 Android 16 TV 模拟器，两端均断开公网。先部署线上游戏 Neon Rush，点击「前往启动器」，随即返回「本地游戏」。分别点击《五步冲线》和《果园贪吃蛇》卡片上的「部署到电视」，两个游戏均安装到所选 Android 用户，并能从电视启动。两个 APK 均通过 v2 签名校验，包内的 `index.html`、`game.json` 和 `cover.png` 的 SHA-256 均与各自源文件一致。[客户端构建](https://github.com/ecojust/pureTV/actions/runs/46163705658) · [离线电视验收](https://github.com/ecojust/pureTV/actions/runs/46164906970) · [原始测量记录](final-tv-report.json)
+使用提交 `a32ee08d4` 构建的 Linux 客户端和 Android 16 TV 模拟器，两端均断开公网。先部署线上游戏 Neon Rush，点击「前往启动器」，随即返回「本地游戏」。分别点击《五步冲线》和《果园贪吃蛇》卡片上的「部署到电视」，两个游戏均安装到所选 Android 用户，并能从电视启动。两个 APK 均通过 v2 签名校验，包内的 `index.html`、`game.json` 和 `cover.png` 的 SHA-256 均与各自源文件一致。[客户端构建](https://github.com/ecojust/PlayLink/actions/runs/46163705658) · [离线电视验收](https://github.com/ecojust/PlayLink/actions/runs/46164906970) · [原始测量记录](final-tv-report.json)
 
 《果园贪吃蛇》通过游戏的 WebSocket 接收手柄输入。按 A 开始后，蛇头从 `(4, 6)` 走到 `(6, 6)` 并吃掉第一颗苹果。按方向上后，蛇头转到 `(7, 5)`，电视画面显示得分 1、方向向上和手柄已连接。
 

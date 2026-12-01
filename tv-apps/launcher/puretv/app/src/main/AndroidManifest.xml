@@ -40,7 +40,7 @@
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/banner"
         android:localeConfig="@xml/locales_config"
-        android:theme="@style/Theme.PureTV"
+        android:theme="@style/Theme.PlayLink"
         android:allowBackup="false">
 
         <provider android:name=".LauncherLayoutProvider" android:authorities="com.ecojust.puretv.layout" android:exported="true" android:permission="android.permission.DUMP" />

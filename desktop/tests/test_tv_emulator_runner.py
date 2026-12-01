@@ -22,10 +22,10 @@ spec.loader.exec_module(runner)
 
 # Actual Build Tools 35 aapt2 output, API23 job in GitHub run 42074502535.
 # The minSdkVersion field differs from the old aapt sdkVersion field.
-BADGING = """package: name='org.puretv.compatfixture' versionCode='1' versionName='1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+BADGING = """package: name='org.playlink.compatfixture' versionCode='1' versionName='1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
 minSdkVersion:'19'
 targetSdkVersion:'28'
-application: label='pureTV emulator test fixture' icon=''
+application: label='PlayLink emulator test fixture' icon=''
 application-debuggable
 feature-group: label=''
   uses-feature: name='android.hardware.faketouch'
@@ -40,7 +40,7 @@ densities:
 @unittest.skipUnless(platform.system() == "Linux", "The isolated emulator runner requires Linux")
 class RunnerControls(unittest.TestCase):
     def setUp(self):
-        self.directory = tempfile.TemporaryDirectory(prefix="puretv-runner-control-")
+        self.directory = tempfile.TemporaryDirectory(prefix="playlink-runner-control-")
         self.root = Path(self.directory.name)
         self.run = runner.Run(self.root, os.environ.copy())
 
@@ -149,7 +149,7 @@ class FakeBuildTools:
 
 class FixtureBadging(unittest.TestCase):
     def check_output(self, badging, valid=False):
-        with tempfile.TemporaryDirectory(prefix="puretv-fixture-badging-") as temp:
+        with tempfile.TemporaryDirectory(prefix="playlink-fixture-badging-") as temp:
             root = Path(temp)
             fake = FakeBuildTools(root, badging)
             if valid:

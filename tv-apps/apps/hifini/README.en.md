@@ -3,12 +3,12 @@
 <!-- apk-resource:start -->
 [Download APK](hifini-0.5.0.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Signing and build provenance](resource.json) · [Source code](src/) · [64×64 SVG icon](logo.svg)
 
-The APK in this directory is signed with the pureTV release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
+The APK in this directory is signed with the PlayLink release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
 <!-- apk-resource:end -->
 
 ## 0.5.0 and signature migration
 
-The current release is **0.5.0**, using the new pureTV release certificate shared by the project's own apps and launchers. Its certificate differs from the previously published APK, so Android cannot install it over the old version. Back up any data you can export before uninstalling the old app and installing 0.5.0. Uninstalling clears local settings, saved credentials, sessions and the private library, including downloaded songs. This project provides no automatic migration tool and does not guarantee that all local data can be exported.
+The current release is **0.5.0**, using the new PlayLink release certificate shared by the project's own apps and launchers. Its certificate differs from the previously published APK, so Android cannot install it over the old version. Back up any data you can export before uninstalling the old app and installing 0.5.0. Uninstalling clears local settings, saved credentials, sessions and the private library, including downloaded songs. This project provides no automatic migration tool and does not guarantee that all local data can be exported.
 
 Use the links above for the 0.5.0 APK, checksums and build provenance in `resource.json`.
 
@@ -66,7 +66,7 @@ cd tv-apps/launcher/puretv
 
 From the repository root, run `node --test tv-apps/apps/hifini/src/test/js/login-autofill.test.mjs` to verify the actual autofill script's form and origin checks (Node.js 22).
 
-Release outputs are under `tv-apps/apps/hifini/build/outputs/apk/release/`; catalog APKs are signed separately with the pureTV certificate. Set `HIFINI_UI_CAPTURE_DIR` to export native Chinese and English previews. Parser tests use a sanitized search excerpt supplied by the user and synthetic boundary fixtures; see their [provenance](src/test/resources/hifini/README.md).
+Release outputs are under `tv-apps/apps/hifini/build/outputs/apk/release/`; catalog APKs are signed separately with the PlayLink certificate. Set `HIFINI_UI_CAPTURE_DIR` to export native Chinese and English previews. Parser tests use a sanitized search excerpt supplied by the user and synthetic boundary fixtures; see their [provenance](src/test/resources/hifini/README.md).
 
 Production dependencies are jsoup for HTML parsing and ZXing Core for generating registration and audio URL QR codes locally; Android MediaPlayer handles audio. Release builds shrink code and resources and must remain below 5 MiB. Artwork has a 4 MiB memory cache and a 2 MiB per-download limit; queues are limited to 50 tracks. See [NOTICE.md](NOTICE.md) for licenses.
 

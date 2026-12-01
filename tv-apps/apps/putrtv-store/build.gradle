@@ -46,10 +46,10 @@ tasks.register('verifyReleaseSize') {
     dependsOn 'assembleRelease'
     doLast {
         def apks = fileTree("$buildDir/outputs/apk/release") { include '*.apk' }
-        if (apks.empty) throw new GradleException('No putrtv Store release APK found')
+        if (apks.empty) throw new GradleException('No PlayLink Store release APK found')
         apks.each { apk ->
-            if (apk.length() >= 10000000) throw new GradleException("putrtv Store APK must remain below 10 MB: ${apk.length()} bytes")
-            println "putrtv Store APK: ${apk.length()} bytes"
+            if (apk.length() >= 10000000) throw new GradleException("PlayLink Store APK must remain below 10 MB: ${apk.length()} bytes")
+            println "PlayLink Store APK: ${apk.length()} bytes"
         }
     }
 }

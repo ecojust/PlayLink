@@ -1,4 +1,4 @@
-const engine = window.__puretvCrisp;
+const engine = window.__playlinkCrisp;
 let stage = 'menu', frames = 0, selected = 0, difficultyIndex = 0, help = false;
 let reason = '', blockedA = true, lastGameHeld = false, inputFrame, pending = { held: false, pressed: false, released: false };
 const runtimeErrors = [];

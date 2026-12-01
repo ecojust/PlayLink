@@ -33,7 +33,7 @@ cli.add_argument(
     help="path to the Chromium executable",
 )
 args = cli.parse_args()
-sys.path.insert(0, str(GAME.parents[2] / "puretv-joystick"))
+sys.path.insert(0, str(GAME.parents[2] / "playlink-joystick"))
 from joystick_sdk import KEYS, JoystickClient
 
 lock = threading.Lock()

@@ -74,7 +74,7 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       PYTHONUNBUFFERED: '1'
-      PURETV_DISPOSABLE_EMULATOR: '1'
+      PLAYLINK_DISPOSABLE_EMULATOR: '1'
       RUNTIME_SELECTION: ${{ needs.plan.outputs.selection }}
     steps:
       - uses: actions/checkout@v4
@@ -132,7 +132,7 @@ jobs:
           npm install --no-audit --no-fund --package-lock=false playwright@1.64.1 pngjs@7.0.0
           npx playwright install --with-deps chromium
           node - <<'JS' >> "$GITHUB_ENV"
-          console.log('PURETV_PACKAGE='+process.cwd()+'/package.json');
+          console.log('PLAYLINK_PACKAGE='+process.cwd()+'/package.json');
           console.log('CHROMIUM_PATH='+require('playwright').chromium.executablePath());
           JS
       - name: Enable disposable emulator acceleration
@@ -187,7 +187,7 @@ jobs:
           env | grep -E '^(DISPLAY|LIBGL_ALWAYS_SOFTWARE|GALLIUM_DRIVER|VK_DRIVER_FILES|VK_ICD_FILENAMES)=' >> "$GITHUB_ENV"
       - name: Start read-only host diagnostics before emulator boot
         run: python3 tools/controller-runtime-diagnostics.py start --output "$RUNNER_TEMP/controller-host-diagnostics"
-      - name: Upgrade and operate actual release APKs with the original pureTV SDK
+      - name: Upgrade and operate actual release APKs with the original PlayLink SDK
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.apiLevel }}

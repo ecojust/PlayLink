@@ -81,9 +81,9 @@ def load_export(run_id, kind):
     assert kind in ('store', 'launcher')
     workflow = 'putrtv-store' if kind == 'store' else 'launcher-store-integration'
     branch_prefix = 'putrtv-store' if kind == 'store' else 'launcher-store'
-    status = json.loads(subprocess.check_output(['gh', 'api', 'repos/ecojust/pureTV/actions/runs/' + run_id]))
+    status = json.loads(subprocess.check_output(['gh', 'api', 'repos/ecojust/PlayLink/actions/runs/' + run_id]))
     assert status['status'] == 'completed' and status['conclusion'] == 'success', 'CI must fully succeed before publication'
-    assert status['repository']['full_name'] == 'ecojust/pureTV' and status['head_repository']['full_name'] == 'ecojust/pureTV'
+    assert status['repository']['full_name'] == 'ecojust/PlayLink' and status['head_repository']['full_name'] == 'ecojust/PlayLink'
     assert status['head_branch'] in ('master', 'feat/putrtv-store') and status['event'] in ('push', 'workflow_dispatch')
     assert status['path'] == '.github/workflows/' + workflow + '.yml', 'Unexpected workflow'
     sha = status['head_sha']; assert re.fullmatch(r'[0-9a-f]{40}', sha)
@@ -181,7 +181,7 @@ def publish(run_id, kind, tools):
         (folder / 'thumb.png').write_bytes(previews[home])
         if kind != 'store': (folder / 'apps.png').write_bytes(previews['apps-render.png'])
         write_english_previews(ROOT, category, slug, info['versionName'], sha, status['html_url'], previews[english], None if kind == 'store' else previews['apps-render.en.png'])
-        resource = dict(previous or {'kind':'app', 'name':'putrtv商城', 'author':'ecojust / 桔子桑', 'description':'直接在电视上浏览、安装应用和检查更新', 'license':'MIT'})
+        resource = dict(previous or {'kind':'app', 'name':'PlayLink 商城', 'author':'ecojust / 桔子桑', 'description':'直接在电视上浏览、安装应用和检查更新', 'license':'MIT'})
         resource.update(version=info['versionName'], packageName=package, versionCode=info['versionCode'], apk=apk_name,
                         apkBytes=info['bytes'], sha256=info['sha256'], certificateSha256=info['certificateSha256'],
                         supportsLayoutJson=kind != 'store', languages=['zh','en'], cover='thumb.png',
@@ -192,7 +192,7 @@ def publish(run_id, kind, tools):
         if kind != 'store':
             source_archive(sha, slug, folder / 'source.tar.gz')
             resource.update(sourceArchive='source.tar.gz', sourceArchiveSha256=digest(folder / 'source.tar.gz'),
-                            supportsAddToHome=True, upstreamRelease='https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/' + slug)
+                            supportsAddToHome=True, upstreamRelease='https://github.com/ecojust/PlayLink/tree/master/tv-apps/launcher/' + slug)
             names.extend(['source.tar.gz', 'apps.png', 'layout.example.json', 'layout.example.en.json'])
             if slug == 'puretv': resource['sourceTreeSha'] = launcher_source_tree(ROOT, sha)
         if (folder / 'logo.svg').exists(): names.append('logo.svg')

@@ -19,7 +19,7 @@
   "coverSource": "Real Chinese Android UI rendered by Robolectric native graphics with fixture content; not a physical TV capture",
   "license": "MIT",
   "sourceCommit": "592fc6f68b00cc074cdd50a810d56af71a569c70",
-  "buildRun": "https://github.com/ecojust/pureTV/actions/runs/42825506718",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/42825506718",
   "releaseChannel": "preview",
   "verification": {
     "signatureVerified": true,

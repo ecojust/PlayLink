@@ -19,7 +19,7 @@ from game_icons import save_banner, save_png, source_bytes, source_image
 from resource_catalog import apk_info, digest, expected_release_certificate
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = 'https://raw.githubusercontent.com/ecojust/pureTV/master/'
+RAW = 'https://raw.githubusercontent.com/ecojust/PlayLink/master/'
 
 
 def read(path):
@@ -36,7 +36,7 @@ def receipts(assets, games):
     for path in sorted(assets.glob('android-icons-*.json')):
         receipt = read(path)
         assert re.fullmatch(r'[0-9a-f]{40}', receipt['sourceSha']), path
-        assert re.fullmatch(r'https://github.com/ecojust/pureTV/actions/runs/[1-9][0-9]*', receipt['buildRun']), path
+        assert re.fullmatch(r'https://github.com/ecojust/(?:PlayLink|pureTV)/actions/runs/[1-9][0-9]*', receipt['buildRun']), path
         for row in receipt['games']:
             key = 'reference/joystick-games/' + row['id']
             if key in games:
@@ -72,7 +72,8 @@ def verify(inputs, tools, assets, evidence):
     current = read(directory / 'resource.json')
     old = baseline(current, before)
     assert current['sha256'] in (before['sha256'], after['sha256']), directory
-    assert row['originalUrl'] == inputs['apk'] and inputs['apkSha256'] == before['sha256'], directory
+    source_url = row['originalUrl'].replace('/ecojust/pureTV/', '/ecojust/PlayLink/', 1)
+    assert source_url == inputs['apk'] and inputs['apkSha256'] == before['sha256'], directory
     assert inputs['version'] == before['versionName'] == old['version'], directory
     assert inputs['versionCode'] == before['versionCode'] == old['versionCode'], directory
     assert inputs['packageName'] == before['packageName'] == after['packageName'] == old['packageName'], directory
@@ -228,7 +229,7 @@ def main():
         publish(directory, row, args.assets)
         originals = (game_apk(row).parent.as_posix(), 'joystick-games/' + row['id'], 'resource/apps/' + row['id'])
         locations = '|'.join(map(re.escape, originals))
-        match = re.fullmatch(r'https://raw\.githubusercontent\.com/ecojust/pureTV/([a-f0-9]{40})/(?:' + locations + r')/[^/]+\.apk', row['originalUrl'])
+        match = re.fullmatch(r'https://raw\.githubusercontent\.com/ecojust/(?:PlayLink|pureTV)/([a-f0-9]{40})/(?:' + locations + r')/[^/]+\.apk', row['originalUrl'])
         assert match, row['originalUrl']
         checksums(directory, match[1])
     print(f'Imported {len(results)} individually verified Android APKs.')

@@ -1,4 +1,4 @@
-/* PureTV: one locally baked atlas, one WebGL 1 batch, 960 x 540 logical pixels. */
+/* PlayLink: one locally baked atlas, one WebGL 1 batch, 960 x 540 logical pixels. */
 (function (global) {
   'use strict';
 

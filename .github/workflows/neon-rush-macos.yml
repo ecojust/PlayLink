@@ -16,7 +16,7 @@ on:
       - 'reference/game-kit/web/**'
       - 'reference/game-kit/qa/**'
       - 'reference/game-kit/build.py'
-      - 'puretv-joystick/**'
+      - 'playlink-joystick/**'
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
             tools/pc-games/qa
             reference/joystick-games/neon-rush
             reference/game-kit
-            puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/setup-python@v5
         with:
@@ -55,7 +55,7 @@ jobs:
           npx playwright install chromium
           node - <<'JS' >> "$GITHUB_ENV"
           const path = require('node:path');
-          console.log('PURETV_PACKAGE=' + path.join(process.cwd(), 'package.json'));
+          console.log('PLAYLINK_PACKAGE=' + path.join(process.cwd(), 'package.json'));
           console.log('CHROMIUM_PATH=' + require('playwright').chromium.executablePath());
           JS
       - name: Test game rules and verify the committed generated bundle
@@ -103,7 +103,7 @@ jobs:
           sparse-checkout: |
             reference/joystick-games/neon-rush
             reference/game-kit
-            puretv-joystick
+            playlink-joystick
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -191,7 +191,7 @@ jobs:
           --app "$RUNNER_TEMP/neon-rush-package/installed/Neon Rush.app"
           --output "$RUNNER_TEMP/neon-rush-qa/native-occupied-port"
           --occupy-default-port
-      - name: Drive the actual native app through the pureTV SDK and virtual controller
+      - name: Drive the actual native app through the PlayLink SDK and virtual controller
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/neon-rush-browser/node_modules/playwright/index.mjs
         run: >-

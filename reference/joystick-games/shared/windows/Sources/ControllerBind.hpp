@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-namespace puretv {
+namespace playlink {
 inline constexpr std::uint16_t DefaultControllerPort=63485;
 // Winsock error values, kept platform-independent for the policy tests.
 inline constexpr int BindAccessDenied=10013, BindAddressInUse=10048;

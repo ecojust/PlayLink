@@ -1,16 +1,16 @@
 # Alien Shooter TV
 
 <!-- apk-resource:start -->
-[Android TV 0.1.7 · APK](alien-shooter-0.1.7.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alien-shooter-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alien-shooter-windows-x64-setup.exe)
+[Android TV 0.1.7 · APK](alien-shooter-0.1.7.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/alien-shooter-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/alien-shooter-windows-x64-setup.exe)
 <!-- apk-resource:end -->
 
-Earlier downloads (Android 0.1.6) · [Android 0.1.6 APK](alien-shooter-0.1.6.apk?raw=1) · [Windows x64](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/alien-shooter-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/alien-shooter-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.1.6/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.1.5 gameplay video](docs/releases/0.1.5/gameplay.mp4?raw=1)
+Earlier downloads (Android 0.1.6) · [Android 0.1.6 APK](alien-shooter-0.1.6.apk?raw=1) · [Windows x64](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/alien-shooter-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/alien-shooter-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.1.6/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.1.5 gameplay video](docs/releases/0.1.5/gameplay.mp4?raw=1)
 
 ## Earlier Android release 0.1.5 · Controllers and phone pairing
 
 [Download the signed APK](alien-shooter-0.1.5.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Package and source](resource.json)
 
-Connect a keyboard, pair a pureTV Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
+Connect a keyboard, pair a PlayLink Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
 
 The signed APK upgraded Android 0.1.4 in place on an Android TV emulator. The original controller SDK completed 8 checks and received matching acknowledgements for 72 messages. [Gameplay screenshot](docs/releases/0.1.5/gameplay.png) · [Android gameplay recording](docs/releases/0.1.5/gameplay.mp4?raw=1) · [Verification and limitations](docs/releases/0.1.5/verification.json)
 
@@ -116,7 +116,7 @@ Browser tests use the desktop package’s Playwright dependency. `CHROMIUM_PATH`
 
 Maps, characters, textures, sound and rules are independently created. See [production notes](docs/reference.md) for scope and sources. Application code and original assets use the [MIT license](LICENSE); the bundled Three.js license is included separately.
 
-## pureTV Wi-Fi controller
+## PlayLink Wi-Fi controller
 
 Put the TV and controller on the same LAN, open the game and press GPIO 23 Search. The panel shows the actual address, port and discovery state. TCP defaults to **63485**, falls back only if occupied at startup, and keeps the selected port across temporary focus loss. Home or switching apps exits and closes the service. Automatic selection requires exactly one game service on the network.
 
@@ -128,15 +128,15 @@ Disconnects, replaced sessions and changes of control source cancel old input an
 <details>
 <summary>Historical 0.1.3 download and acceptance record</summary>
 
-The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/pureTV/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/alien-shooter/README.en.md).
+The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/PlayLink/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/alien-shooter/README.en.md).
 
 [Download APK](alien-shooter-0.1.3.apk?raw=1) · [Checksums](docs/controller-status-baseline/0.1.3/SHA256SUMS.txt) · [Signing and build provenance](docs/controller-status-baseline/0.1.3/resource.json) · [Source code](src/) · [64×64 SVG icon](logo.svg)
 
-The APK is signed with the existing pureTV release certificate. An in-place installation from 0.1.2 to 0.1.3 succeeded in an Android TV emulator; upgrading an installation with existing saves and retaining its data were not tested. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
+The APK is signed with the existing PlayLink release certificate. An in-place installation from 0.1.2 to 0.1.3 succeeded in an Android TV emulator; upgrading an installation with existing saves and retaining its data were not tested. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
 
-## 0.1.3 pureTV controller update
+## 0.1.3 PlayLink controller update
 
-Historical version **0.1.3 / versionCode 4** adds pureTV Wi-Fi controller input on default TCP port **63485**, while retaining phone QR and TV remote controls. The APK is signed with the existing release certificate. All 8/8 actual-APK controller acceptance checks passed in an Android TV emulator, including START, gameplay input, pause/resume, reconnect safety and same-sequence ACKs.
+Historical version **0.1.3 / versionCode 4** adds PlayLink Wi-Fi controller input on default TCP port **63485**, while retaining phone QR and TV remote controls. The APK is signed with the existing release certificate. All 8/8 actual-APK controller acceptance checks passed in an Android TV emulator, including START, gameplay input, pause/resume, reconnect safety and same-sequence ACKs.
 
 See the [historical twenty-game acceptance record](../../docs/readme-controller-support/README.md) and [rollout status](../../docs/readme-controller-support/rollout.json) for actual results and limitations. Earlier CI reports, videos and screenshots below remain historical evidence.
 

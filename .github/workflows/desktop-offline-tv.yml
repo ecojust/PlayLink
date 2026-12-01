@@ -90,7 +90,7 @@ jobs:
           packages=(xvfb openbox xdotool python3-pyatspi python3-pil tesseract-ocr tesseract-ocr-chi-sim
                     libatk-adaptor dbus-x11 xauth x11-utils imagemagick libgl1-mesa-dri fonts-noto-cjk
                     locales "$RUNNER_TEMP"/installer/*.deb)
-          sudo tee /etc/apt/apt.conf.d/99puretv-ci >/dev/null <<'APT'
+          sudo tee /etc/apt/apt.conf.d/99playlink-ci >/dev/null <<'APT'
           Acquire::Retries "1";
           Acquire::http::Timeout "20";
           Acquire::https::Timeout "20";
@@ -102,14 +102,14 @@ jobs:
           }
           if ! download_dependencies; then
             echo "::warning::Could not fetch Ubuntu package indexes or dependencies. Retrying with the Ubuntu Azure HTTPS mirror."
-            cat > "$RUNNER_TEMP/puretv-ubuntu.list" <<'SOURCES'
+            cat > "$RUNNER_TEMP/playlink-ubuntu.list" <<'SOURCES'
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble main restricted universe multiverse
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble-backports main restricted universe multiverse
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble-security main restricted universe multiverse
           SOURCES
-            sudo tee -a /etc/apt/apt.conf.d/99puretv-ci >/dev/null <<APT
-          Dir::Etc::sourcelist "$RUNNER_TEMP/puretv-ubuntu.list";
+            sudo tee -a /etc/apt/apt.conf.d/99playlink-ci >/dev/null <<APT
+          Dir::Etc::sourcelist "$RUNNER_TEMP/playlink-ubuntu.list";
           Dir::Etc::sourceparts "-";
           APT
             download_dependencies
@@ -139,9 +139,9 @@ jobs:
           # with loopback only, so it must reuse both the catalog and the two games.
           if dpkg --compare-versions "$VERSION" ge 0.8.3; then
             python3 tools/desktop-offline-qa/seed-game-cache.py game-library "$runtime/data/com.ecojust.puretv.manager"
-            export PURETV_QA_SHARED_HOST=1
+            export PLAYLINK_QA_SHARED_HOST=1
           elif dpkg --compare-versions "$VERSION" ge 0.8.2; then
-            env XDG_RUNTIME_DIR="$runtime" PURETV_QA_DOWNLOAD_GAMES=1 \
+            env XDG_RUNTIME_DIR="$runtime" PLAYLINK_QA_DOWNLOAD_GAMES=1 \
               LANG=zh_CN.UTF-8 LANGUAGE=zh_CN LC_MESSAGES=C.UTF-8 GDK_BACKEND=x11 GTK_MODULES=atk-bridge NO_AT_BRIDGE=0 \
               WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \
               xvfb-run -a -s "-screen 0 1500x980x24 -nolisten tcp" dbus-run-session -- \
@@ -149,13 +149,13 @@ jobs:
           fi
           sudo unshare --net -- bash -eu -c '
             ip link set lo up
-            exec sudo -u "$1" -- env PURETV_QA_SHARED_HOST="$9" PURETV_QA_LOCAL_GAMES="${10}" HOME="$2" ANDROID_AVD_HOME="$8" ANDROID_EMULATOR_HOME="$2/.android" ANDROID_HOME="$3" ANDROID_SDK_ROOT="$3" \
+            exec sudo -u "$1" -- env PLAYLINK_QA_SHARED_HOST="$9" PLAYLINK_QA_LOCAL_GAMES="${10}" HOME="$2" ANDROID_AVD_HOME="$8" ANDROID_EMULATOR_HOME="$2/.android" ANDROID_HOME="$3" ANDROID_SDK_ROOT="$3" \
               PATH="$3/platform-tools:$3/emulator:/usr/sbin:/usr/bin:/sbin:/bin" XDG_RUNTIME_DIR="$4" \
               LANG=zh_CN.UTF-8 LANGUAGE=zh_CN LC_MESSAGES=C.UTF-8 GDK_BACKEND=x11 GTK_MODULES=atk-bridge \
               NO_AT_BRIDGE=0 WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \
               xvfb-run -a -s "-screen 0 1500x980x24 -nolisten tcp" dbus-run-session -- \
               bash "$5/tools/desktop-offline-qa/session.sh" "$6" "$5" "$7"
-          ' -- "$(id -un)" "$HOME" "$ANDROID_HOME" "$runtime" "$GITHUB_WORKSPACE" "$exe" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/manager-avds" "${PURETV_QA_SHARED_HOST:-0}" "$TEST_LOCAL_GAMES"
+          ' -- "$(id -un)" "$HOME" "$ANDROID_HOME" "$runtime" "$GITHUB_WORKSPACE" "$exe" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/manager-avds" "${PLAYLINK_QA_SHARED_HOST:-0}" "$TEST_LOCAL_GAMES"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

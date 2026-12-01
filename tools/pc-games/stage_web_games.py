@@ -11,12 +11,12 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from host import ALIASES, APK_SDK_TAG, with_controller_scripts
+from host import ALIASES, APK_SDK_FILE_NAMES, APK_SDK_TAGS, with_controller_scripts
 from launcher import cache_directory, fetch_game
 from package import REPOSITORY_RAW
 from prepare_standalone import ROOT, tracked_file, write_notices
 from web_projects import stage_web_projects, web_projects
-from web_titles import restore_web_titles
+from web_titles import restore_player_branding, restore_web_titles
 
 sys.path.insert(0, str(ROOT / 'tools'))
 
@@ -28,12 +28,12 @@ WEB_BUNDLES = {
 }
 
 
-SDK_TAG = '<script src="../puretv-gamepad.js"></script>'
+SDK_TAG = '<script src="../playlink-gamepad.js"></script>'
 
 
 def stage_shared_assets(output):
     source = Path(__file__).resolve().parent
-    shutil.copyfile(ROOT / 'puretv-joystick/puretv-gamepad.js', output / 'puretv-gamepad.js')
+    shutil.copyfile(ROOT / 'playlink-joystick/playlink-gamepad.js', output / 'playlink-gamepad.js')
     for name in ('pc-bridge.js', 'web-host.js', 'web-host.css'):
         shutil.copyfile(source / name, output / name)
 
@@ -46,18 +46,18 @@ def write_player_cover(directory, target):
 def write_player_assets(archive, game, directory, target):
     """Write the PC entry and adapters alongside the unmodified signed game assets."""
     slug = game['id']
-    write_notices(archive, game, directory, target / 'puretv-licenses')
+    write_notices(archive, game, directory, target / 'playlink-licenses')
     if slug in WEB_BUNDLES:
         bundle_path = f'{directory}/{WEB_BUNDLES[slug]}'
         data = tracked_file(bundle_path)
         (target / Path(bundle_path).name).write_bytes(data)
-        source_file = target / 'puretv-licenses/source.json'
+        source_file = target / 'playlink-licenses/source.json'
         source = json.loads(source_file.read_text(encoding='utf-8'))
         source['web_bundle'] = {'path': bundle_path, 'sha256': hashlib.sha256(data).hexdigest()}
         source_file.write_text(json.dumps(source, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     entry = target / 'tv.html'
     config = json.dumps({'alias': ALIASES.get(slug), 'gameKit': slug == 'neon-rush'})
-    scripts = (f'{SDK_TAG}<script>const pureTVPCConfig={config};</script>'
+    scripts = (f'{SDK_TAG}<script>const playLinkPCConfig={config};</script>'
                '<script src="../web-host.js"></script><script src="../pc-bridge.js"></script>')
     layout = Path(__file__).with_name('web-layouts') / f'{slug}.css'
     if layout.is_file():
@@ -69,14 +69,17 @@ def write_player_assets(archive, game, directory, target):
         scripts += '<script src="web-layout.js"></script>'
     source = archive.read('assets/tv.html').decode('utf-8-sig')
     entry.write_text(with_controller_scripts(source, scripts), encoding='utf-8')
-    if APK_SDK_TAG in source and (target / 'puretv-gamepad.js').is_file():
-        # The generated game page uses the SDK at the library root.
-        (target / 'puretv-gamepad.js').unlink()
-        index = target / 'assets-index.json'
-        if index.exists():
-            assets = [name for name in json.loads(index.read_bytes()) if name != 'puretv-gamepad.js']
-            index.write_text(json.dumps(assets, separators=(',', ':')) + '\n', encoding='utf-8')
+    # Signed packages may carry either generation of the SDK. The staged page
+    # loads the shared copy at the library root.
+    for name, tag in zip(APK_SDK_FILE_NAMES, APK_SDK_TAGS):
+        if tag in source and (target / name).is_file():
+            (target / name).unlink()
+            index = target / 'assets-index.json'
+            if index.exists():
+                assets = [item for item in json.loads(index.read_bytes()) if item != name]
+                index.write_text(json.dumps(assets, separators=(',', ':')) + '\n', encoding='utf-8')
     restore_web_titles(target, game)
+    restore_player_branding(target)
     write_player_cover(directory, target)
 
 
@@ -86,7 +89,7 @@ def stage(game, output, cache, revision):
     prefix = REPOSITORY_RAW + directory + '/'
     if not re.fullmatch(r'[a-z0-9-]+', slug) or not game['url'].startswith(prefix):
         raise ValueError(f'Invalid catalog entry for {slug}')
-    pinned = game['url'].replace(REPOSITORY_RAW, f'https://github.com/ecojust/pureTV/raw/{revision}/', 1)
+    pinned = game['url'].replace(REPOSITORY_RAW, f'https://github.com/ecojust/PlayLink/raw/{revision}/', 1)
     pinned_game = {**game, 'url': pinned}
     apk = fetch_game(pinned_game, cache)
     with TemporaryDirectory(dir=output) as temporary:

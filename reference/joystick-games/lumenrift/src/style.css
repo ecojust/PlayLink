@@ -2118,8 +2118,8 @@ body.bright .call-btn:not(.wave) {
 
 /* Leave room for the connection details while a menu is open. */
 .screen { padding-right: min(195px, 27vw); }
-#puretv-controller-panel { max-width: min(172px, 25vw); }
-#puretv-controller-panel[data-playing=true] {
+#playlink-controller-panel { max-width: min(172px, 25vw); }
+#playlink-controller-panel[data-playing=true] {
   top: calc(var(--top-h) + 18px) !important;
   display: grid;
   justify-items: end;
@@ -2133,7 +2133,7 @@ body.bright .call-btn:not(.wave) {
 #ui { z-index: 2; }
 @media (max-width: 540px) {
   .screen { padding: 6px; padding-top: 95px; }
-  body #puretv-controller-panel:not([data-playing=true]) { max-height: 85px; }
+  body #playlink-controller-panel:not([data-playing=true]) { max-height: 85px; }
 }
 @media (orientation: landscape) and (max-height: 760px) {
   .screen .card:has(.realms) { width: min(750px, 100%); padding: 16px 20px; }

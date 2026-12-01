@@ -1,6 +1,6 @@
 # 球场对决
 
-此页记录已下架的 pureTV 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/pureTV/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/stadium-football)
+此页记录已下架的 PlayLink 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/PlayLink/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/stadium-football)
 
 原创三人制足球。蓝队由一位玩家控制，橙队由电脑控制。比赛计时 90 秒，射门得分后回到中圈。传球时切换到接球队员，无球时也可用同一按键切换球员。
 
@@ -19,4 +19,4 @@
 
 Chromium 在 960×540、1280×720、720×480 验证了键盘进球、暂停后计时冻结、模拟标准手柄继续／移动／切换球员、断开后暂停、重新继续和再赛。终场测试将计时器推进到结束边界。Android 入口在 Chromium 通过注入的宿主接口验证 START 和方向键。封面为 960×540 实际比赛画面。尚未进行实体电视、手机扫码、无线协议或实体手柄验证。
 
-Android 网页入口使用 Long Wind 的 pureTV 手柄房间组件。Chromium 用符合手机房间格式的快照验证了二维码面板、非默认手柄端口、加入、START 开局、断开暂停及重新显示二维码。
+Android 网页入口使用 Long Wind 的 PlayLink 手柄房间组件。Chromium 用符合手机房间格式的快照验证了二维码面板、非默认手柄端口、加入、START 开局、断开暂停及重新显示二维码。

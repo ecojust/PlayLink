@@ -62,7 +62,7 @@ public class LanTlsServerTest {
 
     @BeforeClass public static void independentTestCertificates() throws Exception {
         // These keys only exist in the temporary test directory. Issuance is independent of the app's certificate helper.
-        temporary = Files.createTempDirectory("puretv-lan-tls-test-");
+        temporary = Files.createTempDirectory("playlink-lan-tls-test-");
         keytool("-genkeypair", "-alias", "root", "-keystore", "root.p12", "-storetype", "PKCS12",
                 "-keyalg", "RSA", "-keysize", "2048", "-dname", "CN=PureTV Test CA", "-validity", "365",
                 "-ext", "bc:critical=ca:true,pathlen:0", "-ext", "ku:critical=keyCertSign,cRLSign");
@@ -108,7 +108,7 @@ public class LanTlsServerTest {
 
     @Before public void start() throws Exception {
         server = new LanGameServer(name -> new ByteArrayInputStream(("asset:" + name).getBytes(StandardCharsets.UTF_8)),
-                new LanGameServer.TlsConfig(serverContext, certificate, PROFILE, fingerprint, "PureTV Test CA"));
+                new LanGameServer.TlsConfig(serverContext, certificate, PROFILE, fingerprint, "PlayLink Test CA"));
         httpPort = server.start(); httpsPort = server.httpsPort();
         assertTrue(httpsPort > 0); assertNotEquals(httpPort, httpsPort);
     }
@@ -131,7 +131,7 @@ public class LanTlsServerTest {
             assertEquals(origin + "/ca.crt?room=" + server.roomToken(), json.getString("certificateUrl"));
             assertEquals(origin + "/ca.mobileconfig?room=" + server.roomToken(), json.getString("profileUrl"));
             assertEquals(fingerprint, json.getString("certificateSha256"));
-            assertEquals("PureTV Test CA", json.getString("certificateName"));
+            assertEquals("PlayLink Test CA", json.getString("certificateName"));
             assertFalse(info.headers.toLowerCase().contains("access-control-allow-origin"));
             Response ca = request(secure, "/ca.crt?room=" + server.roomToken(), "127.0.0.1:" + port);
             assertArrayEquals(certificate, ca.body);

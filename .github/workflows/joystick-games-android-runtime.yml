@@ -39,7 +39,7 @@ jobs:
       matrix:
         game: [cf-transport-ship, qq-speed]
     env:
-      PURETV_DISPOSABLE_EMULATOR: '1'
+      PLAYLINK_DISPOSABLE_EMULATOR: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +50,7 @@ jobs:
             reference/game-kit
             reference/docs/puzzle-nine/browser
             tools
-            puretv-joystick
+            playlink-joystick
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.ARTIFACT_EXPORT }}
@@ -133,7 +133,7 @@ jobs:
           paths=list(Path('reference/joystick-games/qa/android').rglob('*.py'))+list(Path('reference/joystick-games/qa/android').rglob('*.java'))
           paths+=list(Path('reference/joystick-games/qa/android/fixtures').glob('*.json'))
           paths+=list(Path('reference/joystick-games/tools').glob('android-runtime-*.py'))
-          paths += [Path('puretv-joystick/joystick_sdk.py'),Path('tools/resource_catalog.py'),Path('.github/workflows/joystick-games-android-runtime.yml')]
+          paths += [Path('playlink-joystick/joystick_sdk.py'),Path('tools/resource_catalog.py'),Path('.github/workflows/joystick-games-android-runtime.yml')]
           files={}
           for path in paths:
               target=out/'executed-source'/path;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)

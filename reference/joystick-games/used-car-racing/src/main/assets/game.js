@@ -41,11 +41,11 @@
         try { if (bridge) info = Object.assign({}, info, JSON.parse(bridge.getInfo())); } catch (_) {}
       }
       var wifi = info.wifiController || {}, address = (wifi.addresses || []).filter(function(v){return typeof v === 'string';}).join(' / ');
-      var node = document.getElementById('puretv-address');
+      var node = document.getElementById('playlink-address');
       if (!node) return;
       node.textContent = wifi.port > 0 && address ? address + ':' + wifi.port : tr('等待局域网地址', 'Waiting for LAN address');
-      document.getElementById('puretv-status').textContent = (wifi.state === 'unavailable' ? (wifi.port > 0 ? tr('自动发现暂不可用，可按地址直连', 'Discovery unavailable; connect by address') : tr('手柄服务暂不可用，请重新打开游戏', 'Controller service unavailable; reopen game')) : wifi.connected ? tr('已连接 · START 开始 / 暂停', 'Connected · START begin / pause') : wifi.state === 'available' ? tr('同一网络，按手柄搜索键连接', 'Same network: press controller Search') : tr('正在准备手柄服务', 'Preparing controller service'));
-      document.getElementById('puretv-help').textContent = tr('左右转向 · A/X 油门 · B 刹车 · Y 镜头/换挡', 'Steer · A/X throttle · B brake · Y camera/gear');
+      document.getElementById('playlink-status').textContent = (wifi.state === 'unavailable' ? (wifi.port > 0 ? tr('自动发现暂不可用，可按地址直连', 'Discovery unavailable; connect by address') : tr('手柄服务暂不可用，请重新打开游戏', 'Controller service unavailable; reopen game')) : wifi.connected ? tr('已连接 · START 开始 / 暂停', 'Connected · START begin / pause') : wifi.state === 'available' ? tr('同一网络，按手柄搜索键连接', 'Same network: press controller Search') : tr('正在准备手柄服务', 'Preparing controller service'));
+      document.getElementById('playlink-help').textContent = tr('左右转向 · A/X 油门 · B 刹车 · Y 镜头/换挡', 'Steer · A/X throttle · B brake · Y camera/gear');
     }
     function updateRoom(value){
     if(disposed)return;info=Object.assign({},info,value||{});updateWifi();
@@ -60,7 +60,7 @@
     if(secure){
       if($('room-secure-qr').src!==info.secureQr)$('room-secure-qr').src=info.secureQr;
       $('room-secure-qr').alt=tr('已信任证书的安全手柄二维码','Secure controller QR for phones that trust this TV');
-      set('room-secure-address',String(info.secureUrl).split('?')[0]);set('room-certificate-name',info.certificateName||'pureTV');
+      set('room-secure-address',String(info.secureUrl).split('?')[0]);set('room-certificate-name',info.certificateName||'PlayLink');
       var groups=fingerprint.toUpperCase().match(/.{4}/g),lines=[];for(var i=0;i<groups.length;i+=4)lines.push(groups.slice(i,i+4).join(' '));
       set('room-certificate-fingerprint',lines.join('\n'));
     }else{set('room-secure-address','');set('room-certificate-name','');set('room-certificate-fingerprint','');}
@@ -74,7 +74,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-players]'),function(button){button.classList.toggle('selected',Number(button.dataset.players)===game.playerCount);});set('ai-label','+ '+(game.totalCars-game.playerCount)+tr(' 名电脑车手',' AI'));$('app').dataset.players=String(game.playerCount);
   }
   function notice(zh,en){set('race-message',tr(zh,en));$('race-message').hidden=false;messageUntil=performance.now()+3300;}
-  root.PureTVQA = {snapshot: function () {
+  root.PlayLinkQA = {snapshot: function () {
       var players = game && game.players ? game.players.map(function(player) {
         var copy = {};
         ['id','x','y','z','yaw','angle','facing','speed','movingSpeed','lateral','s','u','v','steerAngle','driftTime','drifting','driftCharge','boost','item','heldItem','inventory','tool','netRaised','weapon','ammo','grenades','fireCooldown','previous','lap','rank','connected','joined','active','cancelSeq','telemetry'].forEach(function(key){if (player[key] !== undefined) copy[key] = player[key];});
@@ -85,7 +85,7 @@
       var camera = renderer && renderer.camera;
       return JSON.parse(JSON.stringify({phase:model.phase,paused:!!(suspended || !visible || model.phase === 'paused'),controllerPaused:!!(game && model.phase === 'paused'),controllers:controllerAdapter.peek(),info:info,model:model,players:players,camera:camera && camera.matrixWorldInverse ? {projection:camera.projectionMatrix.elements,view:camera.matrixWorldInverse.elements} : null}));
     }};
-    var controllerInputs = [], controllerAdapter = root.PureTVControllerAdapter.create({onCancel: function (event) { if (game && phoneSlots.indexOf(event.id) >= game.playerCount) return false; if (!game || ["race", "countdown", "paused"].indexOf(game.phase) < 0) return false;
+    var controllerInputs = [], controllerAdapter = root.PlayLinkControllerAdapter.create({onCancel: function (event) { if (game && phoneSlots.indexOf(event.id) >= game.playerCount) return false; if (!game || ["race", "countdown", "paused"].indexOf(game.phase) < 0) return false;
         pause("controller"); return true; }});
     function getInputs(){var raw=[];try{if(bridge)raw=JSON.parse(bridge.snapshot()).players||[];}catch(_){}raw=controllerAdapter.read(raw);controllerInputs=raw;var slots=[0,1].map(function(i){var entry=raw.filter(function(v){return v&&Number(v.id)===i+1;})[0],p=entry||{},connected=!!p.connected;return {id:i+1,available:!!entry,transport:p.transport,session:p.session,connected:connected,x:connected?Math.max(-1,Math.min(1,Number(p.x)||0)):0,y:connected?Math.max(-1,Math.min(1,Number(p.y)||0)):0,a:connected&&!!p.a,b:connected&&!!p.b,phoneStart:connected&&!!p.start,phoneSelect:connected&&!!p.select,hasStartSeq:typeof p.startSeq==='number',hasSelectSeq:typeof p.selectSeq==='number',startSeq:Number(p.startSeq)||0,selectSeq:Number(p.selectSeq)||0,selectMs:typeof p.selectMs==='number'?Math.max(0,p.selectMs):null,cancelSeq:Number(p.cancelSeq)||0};});
     // Fill logical driving seats from the phones present in the garage. A race
@@ -142,7 +142,7 @@
     return {steer:armed[i]?steering:0,throttle:armed[i]&&p.a?1:0,brake:armed[i]&&p.b?1:0,reverse:reverse[i],handbrake:false,cancelSeq:p.cancelSeq+localCancel*1000000};});}
   function driverPanels(){if(hudCount===game.playerCount)return;hudCount=game.playerCount;$('driver-huds').innerHTML=game.players.map(function(c,i){return '<section class="driver-hud p'+(i+1)+'" id="driver-'+i+'"><div class="speed-block"><div class="driver-label">'+(i+1)+'P · <span id="position-'+i+'">1 / 6</span> · <span id="lap-'+i+'">1 / 3</span></div><div class="speed-line"><strong class="speed" id="speed-'+i+'">0</strong><small class="speed-unit">KM/H</small><strong class="gear" id="gear-'+i+'">1</strong></div><div class="rpm-bar"><i id="rpm-fill-'+i+'"></i></div><div class="rpm-line"><span id="rpm-'+i+'">850 RPM</span><span>'+c.spec.redline+'</span></div><div class="driver-alert" id="driver-alert-'+i+'"></div></div><div class="telemetry"><div class="telemetry-title"><span>'+tr('踏板力','PEDAL FORCE')+'</span><span id="abs-'+i+'">ABS</span></div><div class="pedal-number"><span id="pedal-'+i+'">0</span><small id="pedal-unit-'+i+'">N</small></div><div class="pedal-bar"><i id="pedal-fill-'+i+'"></i></div><div class="telemetry-stats"><span id="heat-'+i+'">28°C</span><span id="grip-'+i+'">μ 0.90</span></div></div></section>';}).join('');}
   function minimap(){var ctx=$('minimap').getContext('2d'),track=game.track,b=track.bounds,w=b.maxX-b.minX,h=b.maxZ-b.minZ,scale=Math.min(212/w,132/h),ox=(240-w*scale)/2,oy=(160-h*scale)/2;ctx.clearRect(0,0,240,160);ctx.beginPath();track.points.forEach(function(p,i){var x=ox+(p.x-b.minX)*scale,y=oy+(p.z-b.minZ)*scale;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.lineWidth=5;ctx.strokeStyle='#05131bd9';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#a4b9bb';ctx.stroke();game.racers.forEach(function(c){ctx.fillStyle=c.human?(c.playerIndex===0?'#d4f95c':'#67d7ee'):'#697983';ctx.beginPath();ctx.arc(ox+(c.x-b.minX)*scale,oy+(c.z-b.minZ)*scale,c.human?4:2.2,0,Math.PI*2);ctx.fill();});}
-  function renderUi(now){if(!game)return;updateWifi(true);root.PureTVControllerAdapter.renderClients($('controller-clients'),controllerAdapter.peek(),{language:english?'en':'zh',showPhones:true});var phase=game.phase,garageOpen=phase==='garage';$('app').dataset.phase=phase;$('app').dataset.players=String(game.playerCount);$('garage').hidden=!garageOpen;$('room').hidden=!(garageOpen||phase==='paused');$('race-hud').hidden=garageOpen||phase==='results';$('pause-panel').hidden=phase!=='paused';$('results').hidden=phase!=='results';$('countdown').hidden=phase!=='countdown';if(phase==='countdown')set('countdown',Math.max(1,Math.ceil(game.countdown)));
+  function renderUi(now){if(!game)return;updateWifi(true);root.PlayLinkControllerAdapter.renderClients($('controller-clients'),controllerAdapter.peek(),{language:english?'en':'zh',showPhones:true});var phase=game.phase,garageOpen=phase==='garage';$('app').dataset.phase=phase;$('app').dataset.players=String(game.playerCount);$('garage').hidden=!garageOpen;$('room').hidden=!(garageOpen||phase==='paused');$('race-hud').hidden=garageOpen||phase==='results';$('pause-panel').hidden=phase!=='paused';$('results').hidden=phase!=='results';$('countdown').hidden=phase!=='countdown';if(phase==='countdown')set('countdown',Math.max(1,Math.ceil(game.countdown)));
     if(garageOpen)menu();set('session-label',garageOpen?tr('车况已揭晓','VEHICLE INSPECTION COMPLETE'):phase==='paused'?tr('赛道暂停','RACE PAUSED'):tr('六车竞速','SIX-CAR CHAMPIONSHIP'));
     latest.forEach(function(p,i){$('room-player-'+(i+1)).classList.toggle('connected',p.connected);set('room-status-'+(i+1),p.connected?tr('已连接 · 准备就绪','CONNECTED / READY'):keyUsers[i]?tr('遥控器 / 键盘','REMOTE / KEYBOARD'):tr('等待连接','WAITING TO JOIN'));});
     set('sound-button',tr('声音 ','SOUND ')+(muted?tr('关','OFF'):tr('开','ON')));set('race-track',trackName(game.track));set('race-time',time(game.raceTime));set('race-format',game.totalCars+tr(' 辆赛车 / ',' CARS / ')+game.laps+tr(' 圈',' LAPS'));

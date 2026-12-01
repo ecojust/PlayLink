@@ -3,12 +3,12 @@
 <!-- apk-resource:start -->
 [下载 APK](hifini-0.5.0.apk?raw=1) · [校验值](SHA256SUMS.txt) · [签名及构建来源](resource.json) · [源码](src/) · [64×64 SVG 图标](logo.svg)
 
-此目录内 APK 使用 pureTV 发布证书签名。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
+此目录内 APK 使用 PlayLink 发布证书签名。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
 <!-- apk-resource:end -->
 
 ## 0.5.0 与签名迁移
 
-当前版本为 **0.5.0**，与其他自研应用和启动器统一使用新的 pureTV 发布证书。新证书与此前目录 APK 的证书不同，Android 无法覆盖安装旧版。请先备份能够导出的数据，再卸载旧版并安装 0.5.0；卸载会清除本机设置、登录凭据、会话和私有曲库（包括已下载歌曲）。本项目不提供自动迁移工具，也不保证所有本机数据都可导出。
+当前版本为 **0.5.0**，与其他自研应用和启动器统一使用新的 PlayLink 发布证书。新证书与此前目录 APK 的证书不同，Android 无法覆盖安装旧版。请先备份能够导出的数据，再卸载旧版并安装 0.5.0；卸载会清除本机设置、登录凭据、会话和私有曲库（包括已下载歌曲）。本项目不提供自动迁移工具，也不保证所有本机数据都可导出。
 
 0.5.0 安装包、校验值和构建来源见上方下载链接与 `resource.json`。
 
@@ -66,7 +66,7 @@ cd tv-apps/launcher/puretv
 
 在仓库根目录运行 `node --test tv-apps/apps/hifini/src/test/js/login-autofill.test.mjs` 可验证实际自动填充脚本的表单及域名检查（Node.js 22）。
 
-Release 构建产物位于 `tv-apps/apps/hifini/build/outputs/apk/release/`，发布资源使用 pureTV 证书另行签名。设置 `HIFINI_UI_CAPTURE_DIR` 可从原生 UI 测试导出中英文截图。解析测试使用用户提供的脱敏搜索片段及合成边界样本，来源说明见 [测试样本说明](src/test/resources/hifini/README.md)。
+Release 构建产物位于 `tv-apps/apps/hifini/build/outputs/apk/release/`，发布资源使用 PlayLink 证书另行签名。设置 `HIFINI_UI_CAPTURE_DIR` 可从原生 UI 测试导出中英文截图。解析测试使用用户提供的脱敏搜索片段及合成边界样本，来源说明见 [测试样本说明](src/test/resources/hifini/README.md)。
 
 生产依赖为 jsoup（解析 HTML）与 ZXing Core（本机生成注册及音频地址二维码）；音频交给 Android MediaPlayer。Release 开启代码和资源压缩，大小上限 5 MiB。封面缓存上限 4 MiB，单次图片下载上限 2 MiB；歌曲列表最多 50 首。第三方许可见 [NOTICE.md](NOTICE.md)。
 

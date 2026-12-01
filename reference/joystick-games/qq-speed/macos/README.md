@@ -1,6 +1,6 @@
 # QQ 飞车 macOS
 
-[下载macOS 安装包（DMG）](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/qq-speed-macos.dmg)
+[下载macOS 安装包（DMG）](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/qq-speed-macos.dmg)
 
 ## 0.1.0 版安装包与验证记录
 
@@ -14,4 +14,4 @@
 
 本版原生验收通过 ARM 正常端口、ARM 端口占用和 Rosetta 的实际游戏操作、完整连接卡、START 暂停/继续、三轮焦点切换、断线重连、逐条 ACK 与正常退出。Intel CI 运行器实际出现 WebGL context loss，独立探针与应用错误相符；仅其原生连接/生命周期通过，不计为 Intel 图形玩法通过。没有实体 ESP32 手柄验收，也没有声称原生流程完成整场比赛；更广的玩法覆盖见游戏浏览器 QA。
 
-安装包来自提交 `8d6475980ce2312df8839a38dd724794eb59b83b` 的[原始构建任务](https://github.com/ecojust/pureTV/actions/runs/44115155028)，保持原 ZIP/DMG 字节。该游戏的验收脚本来自 `6da4d967d41fb0b365b563777d6ada9e8c079fe2`，实际记录见[工作流 44120745068](https://github.com/ecojust/pureTV/actions/runs/44120745068)及 [docs/verification](docs/verification/)。最终聚合只复制原包与各自证据，没有重新打包。
+安装包来自提交 `8d6475980ce2312df8839a38dd724794eb59b83b` 的[原始构建任务](https://github.com/ecojust/PlayLink/actions/runs/44115155028)，保持原 ZIP/DMG 字节。该游戏的验收脚本来自 `6da4d967d41fb0b365b563777d6ada9e8c079fe2`，实际记录见[工作流 44120745068](https://github.com/ecojust/PlayLink/actions/runs/44120745068)及 [docs/verification](docs/verification/)。最终聚合只复制原包与各自证据，没有重新打包。

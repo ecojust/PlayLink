@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "dff334ffde7501e1dbd6fcce9a4644ccdb70a865",
     "buildRunId": 45518136734,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45518136734",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45518136734",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -34,7 +34,7 @@
         "sourceCommit": "42b83ed4afd096ed09ac5186684c4f9f87894868",
         "buildRunId": 45437983950,
         "nativeRuntimePassed": true,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/45437983950",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45437983950",
         "verification": "docs/releases/0.1.0/android.json"
       }
     ]
@@ -46,18 +46,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45518584345,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/mechapede-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/mechapede-windows-verification.json",
     "files": [
       {
         "file": "mechapede-windows-x64-setup.exe",
         "bytes": 3236993,
         "sha256": "4827d87e89d550465a9d16125e626640ae15b91574d0dbce9c0396b19d4f5a68",
         "assetId": 789447988,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/mechapede-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/mechapede-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/mechapede/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/mechapede/packages.json"
   },
   "macos": {
     "version": "0.1.1",
@@ -66,18 +66,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45518584345,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/mechapede-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/mechapede-macos-verification.json",
     "files": [
       {
         "file": "mechapede-macos.dmg",
         "bytes": 5211528,
         "sha256": "77e37d23c6399607a609782291550630a84745c465ade16d09598060d553f95c",
         "assetId": 789450426,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/mechapede-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/mechapede-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/mechapede/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/mechapede/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the built macOS app using the unchanged pureTV Python joystick SDK.
+"""Exercise the built macOS app using the unchanged PlayLink Python joystick SDK.
 
 Requires macOS GUI, Python 3.9+, Node and dns-sd. The app is observed through its
 opt-in read-only diagnostic files. All driving is ordinary TCP controller input.
@@ -28,7 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
-SDK = REPO / 'puretv-joystick/joystick_sdk.py'
+SDK = REPO / 'playlink-joystick/joystick_sdk.py'
 KEYS = ('UP', 'DOWN', 'LEFT', 'RIGHT', 'START', 'A', 'B', 'X', 'Y')
 
 def now():
@@ -117,8 +117,8 @@ class NativeCheck:
             'physicalTvTested':False, 'physicalPhoneTested':False, 'physicalEsp32Tested':False,
             'nativeMacOSAppTested':True, 'officialVirtualWebPageTested':False,
             'tests':[], 'wire':[], 'observerErrors':[], 'observerConnectionEnds':[], 'snapshots':[], 'screenshots':[], 'controllerIdentityDisplay':[],
-            'sourceHashes':{str(p.relative_to(REPO)):digest(p) for p in [Path(__file__), HERE/'native-drive.mjs', HERE/'official-virtual-native.mjs', HERE/'allow-local-network.py', SDK, REPO/'puretv-joystick/bridge.py', REPO/'puretv-joystick/virtual.html',
-                HERE.parents[1]/'tests/automation.mjs', HERE.parents[1]/'source/model.mjs', HERE.parents[1]/'source/tracks.mjs', HERE.parent/'Sources/main.swift', REPO/'reference/game-kit/web/puretv-controller.js']}}
+            'sourceHashes':{str(p.relative_to(REPO)):digest(p) for p in [Path(__file__), HERE/'native-drive.mjs', HERE/'official-virtual-native.mjs', HERE/'allow-local-network.py', SDK, REPO/'playlink-joystick/bridge.py', REPO/'playlink-joystick/virtual.html',
+                HERE.parents[1]/'tests/automation.mjs', HERE.parents[1]/'source/model.mjs', HERE.parents[1]/'source/tracks.mjs', HERE.parent/'Sources/main.swift', REPO/'reference/game-kit/web/playlink-controller.js']}}
         self.app = self.client = self.proxy = self.driver = self.browse = self.resolve = self.bridge = self.permission_watcher = None
         self.port_blocker = None
         self.held = set()
@@ -537,7 +537,7 @@ class NativeCheck:
     def virtual_page(self):
         self.client.disconnect()
         self.until(lambda s:s['game']['connection']['disconnected'], 'SDK releases seat for official page')
-        self.bridge=self.log_process([sys.executable,str(REPO/'puretv-joystick/bridge.py'),'127.0.0.1','--port',str(self.proxy.port),'--web-port','0'],'official-bridge.txt')
+        self.bridge=self.log_process([sys.executable,str(REPO/'playlink-joystick/bridge.py'),'127.0.0.1','--port',str(self.proxy.port),'--web-port','0'],'official-bridge.txt')
         end=time.monotonic()+15
         url=None
         while time.monotonic()<end:
@@ -673,7 +673,7 @@ class NativeCheck:
                 log.close()
             shutil.copy2(__file__,self.out/'executed-verify-native.py')
             shutil.copy2(HERE.parent/'Sources/main.swift',self.out/'executed-main.swift')
-            shutil.copy2(REPO/'reference/game-kit/web/puretv-controller.js',self.out/'executed-puretv-controller.js')
+            shutil.copy2(REPO/'reference/game-kit/web/playlink-controller.js',self.out/'executed-playlink-controller.js')
             shutil.copy2(HERE/'native-drive.mjs',self.out/'executed-native-drive.mjs')
             shutil.copy2(HERE/'allow-local-network.py',self.out/'executed-allow-local-network.py')
             shutil.copy2(HERE/'official-virtual-native.mjs',self.out/'executed-official-virtual-native.mjs')

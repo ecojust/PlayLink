@@ -149,7 +149,7 @@ def compare_contents(original, updated, paths, artwork, manifest, table):
 def build(row, original, output, scratch, apktool, tools, key):
     game = ROOT / row['gameDir']
     before = apk_info(original, tools)
-    assert before['certificateSha256'] == (ROOT / 'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    assert before['certificateSha256'] == (ROOT / 'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     assert before['packageName'].startswith('com.ecojust.')
     assert before['sha256'] == row['apkSha256'], 'Published APK checksum mismatch: ' + row['id']
     assert before['packageName'] == row['packageName'], 'Published package mismatch: ' + row['id']
@@ -185,7 +185,7 @@ def build(row, original, output, scratch, apktool, tools, key):
     dest = output / (row['id'] + '-' + version + '.apk')
     command(tools / 'zipalign', '-p', '-f', '4', unsigned, aligned)
     command(tools / 'apksigner', 'sign', '--ks', key, '--ks-key-alias', 'puretv',
-            '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD',
+            '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD',
             '--v4-signing-enabled', 'false', '--out', dest, aligned)
     command(tools / 'zipalign', '-c', '-p', '4', dest)
     after = apk_info(dest, tools)
@@ -211,8 +211,8 @@ def dataset():
     for r in selected:
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', r['id'])
         assert r['gameDir'] == 'reference/joystick-games/' + r['id']
-        assert r['apk'].startswith(('https://raw.githubusercontent.com/ecojust/pureTV/',
-                                    'https://github.com/ecojust/pureTV/'))
+        assert r['apk'].startswith(('https://raw.githubusercontent.com/ecojust/PlayLink/',
+                                    'https://github.com/ecojust/PlayLink/'))
     return selected
 
 
@@ -227,11 +227,11 @@ def prepare(args):
     receipts = []
     with tempfile.TemporaryDirectory() as temp:
         key = Path(temp) / 'signing-key'
-        key.write_bytes(base64.b64decode(os.environ.pop('PURETV_KEYSTORE_BASE64'), validate=True))
+        key.write_bytes(base64.b64decode(os.environ.pop('PLAYLINK_KEYSTORE_BASE64'), validate=True))
         key.chmod(0o600)
         cert = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', key,
-                                       '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'])
-        assert hashlib.sha256(cert).hexdigest() == (ROOT / 'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+                                       '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
+        assert hashlib.sha256(cert).hexdigest() == (ROOT / 'tools/playlink-release-certificate-v2.sha256').read_text().strip()
         for row in rows:
             print('Updating Android launcher art for', row['id'], flush=True)
             src = args.originals / (row['id'] + '.apk')
@@ -242,7 +242,7 @@ def prepare(args):
             receipt['originalUrl'] = row['apk']
             receipts.append(receipt)
     args.report.write_text(json.dumps({'sourceSha': os.environ['GITHUB_SHA'],
-                                      'buildRun': 'https://github.com/ecojust/pureTV/actions/runs/' + os.environ['GITHUB_RUN_ID'],
+                                      'buildRun': 'https://github.com/ecojust/PlayLink/actions/runs/' + os.environ['GITHUB_RUN_ID'],
                                       'pilot': bool(args.sample_size), 'games': receipts}, indent=2) + '\n')
 
 
@@ -267,7 +267,7 @@ def adb_call(adb, *args, timeout=45):
                                         capture_output=True, text=True, timeout=8)
                 print('Window during install:', [line.strip() for line in window.stdout.splitlines()
                                                  if 'mCurrentFocus' in line or 'mFocusedApp' in line], flush=True)
-                ui_path = '/data/local/tmp/puretv-artwork-install-window.xml'
+                ui_path = '/data/local/tmp/playlink-artwork-install-window.xml'
                 subprocess.run([str(adb), 'shell', 'uiautomator', 'dump', ui_path],
                                capture_output=True, text=True, timeout=10)
                 ui = subprocess.run([str(adb), 'shell', 'cat', ui_path], capture_output=True, text=True, timeout=5)
@@ -310,7 +310,7 @@ def foreground(adb, package, component):
 def install_to_emulator(adb, apk, *, test_only=False):
     # Hand PackageManager a fully transferred local file. The instrumentation
     # probe also ships a v4 sidecar, which otherwise starts ADB's incremental loader.
-    remote = '/data/local/tmp/puretv-launcher-artwork-input.apk'
+    remote = '/data/local/tmp/playlink-launcher-artwork-input.apk'
     adb_call(adb, 'push', apk, remote, timeout=150)
     options = ['-r', '-t'] if test_only else ['-r']
     result = adb_call(adb, 'shell', 'pm', 'install', *options, remote, timeout=75)
@@ -366,12 +366,12 @@ def current_game_path(path, game_id):
 
 def replay(args):
     """Reuse completed device results only for byte-identical newly signed APKs."""
-    origin = f'repos/ecojust/pureTV/actions/runs/{args.prior_run}'
+    origin = f'repos/ecojust/PlayLink/actions/runs/{args.prior_run}'
     run = json.loads(command('gh', 'api', origin))
     old_bytes = args.original_report.read_bytes()
     old = json.loads(old_bytes)
     fresh = json.loads(args.report.read_text())
-    assert run['repository']['full_name'] == 'ecojust/pureTV' and run['status'] == 'completed'
+    assert run['repository']['full_name'] == 'ecojust/PlayLink' and run['status'] == 'completed'
     assert run['path'] == '.github/workflows/pc-games.yml' and run['head_sha'] == old['sourceSha']
     assert old['buildRun'] == run['html_url'] and old['pilot'] is fresh['pilot'] is False
     assert old['emulatorConfiguration']['status'] == 'configured' and old['emulatorConfiguration']['kernelQemu'] == '1'

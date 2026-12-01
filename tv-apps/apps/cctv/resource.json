@@ -19,7 +19,7 @@
   "coverSource": "Real Android idle UI rendered in Chinese by Robolectric native graphics with the bundled M3U catalog; not a physical TV capture",
   "license": "MIT",
   "sourceCommit": "5f3862dbb9db2f048223ec6aa3f93b987274a74b",
-  "buildRun": "https://github.com/ecojust/pureTV/actions/runs/40818281647",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/40818281647",
   "releaseChannel": "stable",
   "verification": {
     "signatureVerified": true,

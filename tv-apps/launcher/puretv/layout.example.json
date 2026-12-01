@@ -25,8 +25,8 @@
       },
       {
         "id": "user-1",
-        "name": "pureTV",
-        "text": "pureTV",
+        "name": "PlayLink",
+        "text": "PlayLink",
         "action": "com.ecojust.puretv",
         "frame": {
           "x": 344,
@@ -241,8 +241,8 @@
       },
       {
         "id": "user-1",
-        "name": "pureTV",
-        "text": "pureTV",
+        "name": "PlayLink",
+        "text": "PlayLink",
         "action": "com.ecojust.puretv",
         "frame": {
           "x": 344,

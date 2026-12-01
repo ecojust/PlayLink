@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "CAP · KART": "棒球帽卡丁车",
     "CROWN · KART": "皇冠卡丁车",

@@ -20,7 +20,7 @@ Android 启动器位于 `tv-apps/launcher/<ID>/`，影音和其他电视应用�
 
 管理器刷新目录时读取作者信息。缺少 manifest 或 provider 为空时，卡片显示「未提供」。
 
-第三方 APK 保留上游原始二进制、证书与许可证。自研应用使用固定的 pureTV 发布证书，旧证书安装包不能直接覆盖安装，更新前按各目录说明处理。密钥与密码不能进入 Git、源码归档或 Release。
+第三方 APK 保留上游原始二进制、证书与许可证。自研应用使用固定的 PlayLink 发布证书，旧证书安装包不能直接覆盖安装，更新前按各目录说明处理。密钥与密码不能进入 Git、源码归档或 Release。
 
 ```bash
 python tools/resource_catalog.py --build-tools "$ANDROID_HOME/build-tools/34.0.0"
@@ -39,7 +39,7 @@ python tools/update-tv-store-catalog.py --build-tools "$ANDROID_HOME/build-tools
 ## 更新 Android APK
 
 1. 提交源码后手动运行 Android build，设置 `stage_resources=true`。CI 构建、测试后把 APK、元数据和 TV 渲染图暂存到 `build-assets/resources-运行编号`。这不会创建 Release。
-2. 在本机设置 `PURETV_KEYSTORE_PATH` 和 `PURETV_KEYSTORE_PASSWORD`，使用既有 pureTV 发布密钥。
+2. 在本机设置 `PLAYLINK_KEYSTORE_PATH` 和 `PLAYLINK_KEYSTORE_PASSWORD`，使用既有 PlayLink 发布密钥。
 3. 更新启动器：
 
 ```bash

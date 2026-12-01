@@ -1,5 +1,5 @@
 // Simplified Chinese strings for the offline game.
-PureTVChinese.install({
+PlayLinkChinese.install({
   strings: {
     "Every journey begins with a single step off the edge. Place the glyphs; fill a line to wake the lattice.": "每趟旅程都始于迈向未知的第一步。放下符块，填满一行或一列，唤醒方阵。",
     "arcanum": "秘仪牌",
@@ -171,28 +171,28 @@ PureTVChinese.install({
     "✺ — clear a line through one for bonus light.": "✺：消除符印所在的行或列，即可获得额外光芒。"
   },
   patterns: [
-    [/^Embers kept: (.{0,240}?) of (.{0,240}?) light toward (.*?)\. The next reading begins there\.$/, (_, v1, v2, v3) => "留下的余火将带入下次占卜。重燃「" + PureTVChinese.translate(v3) + "」的进度为 " + v1 + "／" + v2 + " 光芒。"],
+    [/^Embers kept: (.{0,240}?) of (.{0,240}?) light toward (.*?)\. The next reading begins there\.$/, (_, v1, v2, v3) => "留下的余火将带入下次占卜。重燃「" + PlayLinkChinese.translate(v3) + "」的进度为 " + v1 + "／" + v2 + " 光芒。"],
     [/^(.*?) of 22 rekindled\. Tap a card to read it\.$/, "已重燃 $1 / 22 张牌。点击一张牌查看。"],
     [/^✦ (.*?) of 22 Arcana rekindled ✦$/, "✦ 已重燃 $1／22 张秘仪牌 ✦"],
-    [/^Rekindle (.{0,240}?) \((.{0,240}?)\) to awaken (.*?)\.$/, (_, v1, v2, v3) => "重燃「" + PureTVChinese.translate(v1) + "」（" + v2 + "）即可解锁" + PureTVChinese.translate(v3) + "。"],
-    [/^(.*?) would do nothing now\.$/, (_, v1) => "现在使用" + PureTVChinese.translate(v1) + "没有效果。"],
-    [/^Rekindle (.{0,240}?) to awaken (.*?)$/, (_, v1, v2) => "重燃「" + PureTVChinese.translate(v1) + "」即可解锁" + PureTVChinese.translate(v2)],
-    [/^Best free reading: (.*?)\.$/, (_, v1) => "自由占卜最高分：" + PureTVChinese.translate(v1) + "。"],
-    [/^The Void creeps in (.*?)$/, (_, v1) => "距虚空入侵还有 " + PureTVChinese.translate(v1) + " 步"],
-    [/^Power awakened: (.{0,240}?) — (.*?)$/, (_, v1, v2) => "力量已觉醒：" + PureTVChinese.translate(v1) + " — " + PureTVChinese.translate(v2)],
-    [/^New Reading: (.{0,240}?) · (.*?)$/, (_, v1, v2) => "新占卜：" + PureTVChinese.translate(v1) + " · " + PureTVChinese.translate(v2)],
+    [/^Rekindle (.{0,240}?) \((.{0,240}?)\) to awaken (.*?)\.$/, (_, v1, v2, v3) => "重燃「" + PlayLinkChinese.translate(v1) + "」（" + v2 + "）即可解锁" + PlayLinkChinese.translate(v3) + "。"],
+    [/^(.*?) would do nothing now\.$/, (_, v1) => "现在使用" + PlayLinkChinese.translate(v1) + "没有效果。"],
+    [/^Rekindle (.{0,240}?) to awaken (.*?)$/, (_, v1, v2) => "重燃「" + PlayLinkChinese.translate(v1) + "」即可解锁" + PlayLinkChinese.translate(v2)],
+    [/^Best free reading: (.*?)\.$/, (_, v1) => "自由占卜最高分：" + PlayLinkChinese.translate(v1) + "。"],
+    [/^The Void creeps in (.*?)$/, (_, v1) => "距虚空入侵还有 " + PlayLinkChinese.translate(v1) + " 步"],
+    [/^Power awakened: (.{0,240}?) — (.*?)$/, (_, v1, v2) => "力量已觉醒：" + PlayLinkChinese.translate(v1) + " — " + PlayLinkChinese.translate(v2)],
+    [/^New Reading: (.{0,240}?) · (.*?)$/, (_, v1, v2) => "新占卜：" + PlayLinkChinese.translate(v1) + " · " + PlayLinkChinese.translate(v2)],
     [/^(.{0,240}?) blight \((.*?) hits\)$/, (_, v1, v2) => v1 + " 块腐蚀石（需击中 " + v2 + " 次）"],
-    [/^(.{0,240}?) needs (\d+) sparks?\.$/, (_, v1, v2) => PureTVChinese.translate(v1) + "需要 " + v2 + " 点火花。"],
-    [/^Resonance ×(.*?)$/, (_, v1) => "共鸣 ×" + PureTVChinese.translate(v1)],
-    [/^RESONANCE ×(.*?)$/, (_, v1) => "共鸣 ×" + PureTVChinese.translate(v1)],
-    [/^(.{0,240}?) rekindled\.(.*?)$/, (_, v1, v2) => "「" + PureTVChinese.translate(v1) + "」已重燃。" + PureTVChinese.translate(v2)],
-    [/^(.*?) awakened\.$/, (_, v1) => PureTVChinese.translate(v1) + "已解锁。"],
+    [/^(.{0,240}?) needs (\d+) sparks?\.$/, (_, v1, v2) => PlayLinkChinese.translate(v1) + "需要 " + v2 + " 点火花。"],
+    [/^Resonance ×(.*?)$/, (_, v1) => "共鸣 ×" + PlayLinkChinese.translate(v1)],
+    [/^RESONANCE ×(.*?)$/, (_, v1) => "共鸣 ×" + PlayLinkChinese.translate(v1)],
+    [/^(.{0,240}?) rekindled\.(.*?)$/, (_, v1, v2) => "「" + PlayLinkChinese.translate(v1) + "」已重燃。" + PlayLinkChinese.translate(v2)],
+    [/^(.*?) awakened\.$/, (_, v1) => PlayLinkChinese.translate(v1) + "已解锁。"],
     [/^\+(.*?) ✦ SPARK$/, (_, v1) => "+" + v1 + " ✦ 火花"],
-    [/^Grants (.{0,240}?): (.*?)$/, (_, v1, v2) => "解锁" + PureTVChinese.translate(v1) + "：" + PureTVChinese.translate(v2)],
-    [/^Omens: (.*?)\.$/, (_, v1) => "预兆：" + PureTVChinese.translate(v1) + "。"],
-    [/^ARCANUM (.*?)$/, (_, v1) => "秘仪 " + PureTVChinese.translate(v1)],
+    [/^Grants (.{0,240}?): (.*?)$/, (_, v1, v2) => "解锁" + PlayLinkChinese.translate(v1) + "：" + PlayLinkChinese.translate(v2)],
+    [/^Omens: (.*?)\.$/, (_, v1) => "预兆：" + PlayLinkChinese.translate(v1) + "。"],
+    [/^ARCANUM (.*?)$/, (_, v1) => "秘仪 " + PlayLinkChinese.translate(v1)],
     [/^(\d+) sigils?$/, (_, v1) => v1 + " 枚符印"],
-    [/^(.*?) LINES$/, (_, v1) => "消除 " + PureTVChinese.translate(v1) + " 行"],
-    [/^OMEN (.*?)$/, (_, v1) => "预兆 " + PureTVChinese.translate(v1)]
+    [/^(.*?) LINES$/, (_, v1) => "消除 " + PlayLinkChinese.translate(v1) + " 行"],
+    [/^OMEN (.*?)$/, (_, v1) => "预兆 " + PlayLinkChinese.translate(v1)]
   ]
 });

@@ -205,4 +205,4 @@ button:focus-visible,input:focus-visible,.card:focus-visible { outline:3px solid
 .controller-mode #feed { top:200px; max-width:240px }
 .controller-mode #touch { display:none }
 @media(max-width:1000px) { .menuBox{gap:12px;padding:14px;grid-template-columns:.85fr 1.15fr} .title h1{font-size:38px} .title p{display:none} .opt{margin-bottom:9px} .menuBox .row3{grid-template-columns:1fr} .menuBox .row3 .opt{display:grid;grid-template-columns:70px 1fr;align-items:center} .menuBox .keys{line-height:1.5} }
-@media(max-width:680px) { .screen{right:0;padding:10px} .menuBox{grid-template-columns:1fr} #puretv-controller-panel{width:160px!important;opacity:.9} .title{padding-right:170px} }
+@media(max-width:680px) { .screen{right:0;padding:10px} .menuBox{grid-template-columns:1fr} #playlink-controller-panel{width:160px!important;opacity:.9} .title{padding-right:170px} }

@@ -4,11 +4,11 @@
     // The official desktop live page creates #player > video#h5player_player.
     // Keep that tree in place: moving its video breaks the website's own player.
     var VERSION = 1;
-    var KEY = '__puretvCctvFocus';
-    var PATH = 'data-puretv-cctv-path';
-    var ROOT = 'data-puretv-cctv-root';
-    var FILL = 'data-puretv-cctv-fill';
-    var HIDDEN = 'data-puretv-cctv-hidden';
+    var KEY = '__playlinkCctvFocus';
+    var PATH = 'data-playlink-cctv-path';
+    var ROOT = 'data-playlink-cctv-root';
+    var FILL = 'data-playlink-cctv-fill';
+    var HIDDEN = 'data-playlink-cctv-hidden';
     var MAX_DOCUMENTS = 8;
     var MAX_FRAMES = 16;
     var MAX_DEPTH = 4;
@@ -57,7 +57,7 @@
         if (documents.length >= MAX_DOCUMENTS || !doc.documentElement) return null;
         var record = { doc: doc, observer: null, style: null, marked: [], seen: generation };
         var style = doc.createElement('style');
-        style.setAttribute('data-puretv-cctv-style', '');
+        style.setAttribute('data-playlink-cctv-style', '');
         style.textContent = css;
         (doc.head || doc.documentElement).appendChild(style);
         record.style = style;

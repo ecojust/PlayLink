@@ -2,8 +2,8 @@
 // Give it a generated directory containing the shared controller and language sources.
 def referenceRoot = projectDir.parentFile.parentFile
 def repoRoot = referenceRoot.parentFile
-def controllerOutput = layout.buildDirectory.dir('generated/sources/puretv-controller')
-def prepareController = tasks.register('preparePuretvControllerSources', Sync) {
+def controllerOutput = layout.buildDirectory.dir('generated/sources/playlink-controller')
+def prepareController = tasks.register('preparePlayLinkControllerSources', Sync) {
     from(new File(referenceRoot, 'game-kit/android/src/main/java')) {
         include 'com/ecojust/gamekit/WifiControllerServer.java'
         include 'com/ecojust/gamekit/WifiControllerDiscovery.java'

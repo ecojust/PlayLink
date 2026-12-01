@@ -42,7 +42,7 @@ export function createDebug() {
     goto(state, params) { return need().flow.force(state, params); },
     stats() { return game ? game.getStats() : {}; },
   };
-  // pureTV exposes only copied JoystickGameQA observations. Keep this upstream helper
+  // PlayLink exposes only copied JoystickGameQA observations. Keep this upstream helper
   // private: do not publish mutable sim/save handles or fast-forward/skip commands.
   return {
     api, pushError,

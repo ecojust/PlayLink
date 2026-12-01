@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const sdk = readFileSync(join(__dirname, '../../puretv-joystick/puretv-gamepad.js'), 'utf8');
+const sdk = readFileSync(join(__dirname, '../../playlink-joystick/playlink-gamepad.js'), 'utf8');
 const code = readFileSync(join(__dirname, 'pc-bridge.js'), 'utf8');
 
 function desktop(family, gameId, pads = []) {
@@ -12,7 +12,7 @@ function desktop(family, gameId, pads = []) {
   let stream;
   const sandbox = {
     navigator: {getGamepads: () => pads},
-    pureTVPCConfig: {
+    playLinkPCConfig: {
       gameId, alias: family === 'legacy' ? 'TetrisHost' : null,
       gameKit: family === 'kit',
       info: { language: 'en', wifiController: {} }
@@ -96,8 +96,8 @@ test('static pages accept controller snapshots only from the embedding Manager',
   const parent = { postMessage: (data, origin) => messages.push([data.type, origin]) };
   const scorecards = new Map();
   const sandbox = {
-    parent, pureTVPCConfig: { alias: 'TetrisHost' }, URLSearchParams,
-    location: { pathname: '/pureTV/games/tetris/tv.html', search: '?lang=en' },
+    parent, playLinkPCConfig: { alias: 'TetrisHost' }, URLSearchParams,
+    location: { pathname: '/PlayLink/games/tetris/tv.html', search: '?lang=en' },
     document: { hidden: false, hasFocus: () => true, addEventListener() {},
       documentElement: { dataset: {}, setAttribute() {} },
       getElementById: id => ({toggleAttribute: (name, shown) => scorecards.set(id, shown)}),

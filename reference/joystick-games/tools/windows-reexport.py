@@ -3,7 +3,7 @@
 import argparse,datetime as dt,hashlib,importlib.util,json,os,re,shutil,stat,subprocess,sys,traceback,zipfile
 from pathlib import Path
 
-REPO='ecojust/pureTV'
+REPO='ecojust/PlayLink'
 WORKFLOW='.github/workflows/joystick-catalog-windows.yml'
 READER_WORKFLOW='.github/workflows/joystick-catalog-windows-reexport.yml'
 GIT_FILE_LIMIT=100000000
@@ -131,7 +131,7 @@ def fetch():
     write(provenance/'original-selection.json',selection);write(provenance/'original-downloads.json',downloads)
     write(out/'request.json',request)
     sparse='\n'.join('/'+name for name in sorted(paths))
-    with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('source_paths<<PURETV_ORIGINAL_SOURCE_PATHS\n'+sparse+'\nPURETV_ORIGINAL_SOURCE_PATHS\n')
+    with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('source_paths<<PLAYLINK_ORIGINAL_SOURCE_PATHS\n'+sparse+'\nPLAYLINK_ORIGINAL_SOURCE_PATHS\n')
 
 def git_inventory(root,source):
     data=subprocess.check_output(['git','-C',str(root),'ls-tree','-rz','--full-tree',source]);result={}
@@ -203,7 +203,7 @@ def verify_game(root,source,game,run,attempt,evidence,packages,source_scope):
         for shot in report['screenshots']:same((evidence/mode).joinpath(*safe_name(shot['path'])),shot)
         paths=exporter.verify_source_hashes(root,source,report['sourceHashes'],meta['inputFiles'])
         normalized=exporter.canonical_source_hashes(report['sourceHashes'])
-        expected_sources={prefix+'/tools/'+name for name in ['windows-verify.py','macos-verify.py','qa-plan.py','windows-display.py','windows-observation.py']}|{'puretv-joystick/joystick_sdk.py',f'{prefix}/{game}/qa-plan.json'}
+        expected_sources={prefix+'/tools/'+name for name in ['windows-verify.py','macos-verify.py','qa-plan.py','windows-display.py','windows-observation.py']}|{'playlink-joystick/joystick_sdk.py',f'{prefix}/{game}/qa-plan.json'}
         assert set(normalized)==expected_sources
         for name in normalized:same(evidence/mode/('executed-'+Path(name).name),meta['inputFiles'][name])
         modes[mode]={'originalStatus':report['status'],'originalReportSha256':digest(report_path),'originalTestsPassed':len(report['tests']),'sourcePathNormalizations':paths}

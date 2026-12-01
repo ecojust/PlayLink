@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "Clawd Pop 3D": "爆裂实验室 3D",
     "Downloading game": "正在下载游戏",

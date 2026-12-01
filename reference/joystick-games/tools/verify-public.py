@@ -37,13 +37,13 @@ def main():
         expected[name] = {'bytes': len(local), 'sha256': hashlib.sha256(local).hexdigest()}
 
     def download(name):
-        url = 'https://raw.githubusercontent.com/ecojust/pureTV/' + args.ref + '/' + quote(name)
+        url = 'https://raw.githubusercontent.com/ecojust/PlayLink/' + args.ref + '/' + quote(name)
         attempts = []
         for attempt in range(1, 4):
             try:
                 length = 0
                 digest = hashlib.sha256()
-                with urlopen(Request(url, headers={'User-Agent': 'pureTV-joystick-game-public-verification'}), timeout=60) as response:
+                with urlopen(Request(url, headers={'User-Agent': 'PlayLink-joystick-game-public-verification'}), timeout=60) as response:
                     assert response.status == 200
                     while block := response.read(1024 * 1024):
                         length += len(block)

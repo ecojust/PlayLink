@@ -12,7 +12,7 @@ from urllib.request import ProxyHandler, build_opener
 
 from playwright.sync_api import sync_playwright
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'puretv-joystick'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'playlink-joystick'))
 from joystick_sdk import JoystickClient
 
 
@@ -56,8 +56,8 @@ def exercise(command, browser_channel):
 
             with sync_playwright() as pw:
                 options = dict(channel=browser_channel) if browser_channel else {}
-                if os.environ.get('PURETV_CHROMIUM'):
-                    options = dict(executable_path=os.environ['PURETV_CHROMIUM'])
+                if os.environ.get('PLAYLINK_CHROMIUM'):
+                    options = dict(executable_path=os.environ['PLAYLINK_CHROMIUM'])
                 browser = pw.chromium.launch(**options)
                 page = browser.new_page(viewport={'width': 1280, 'height': 720})
                 page.goto(url, wait_until='domcontentloaded')

@@ -758,7 +758,7 @@ mod tests {
     fn directory() -> Directory {
         static NEXT_DIRECTORY_ID: AtomicU64 = AtomicU64::new(0);
         let id = NEXT_DIRECTORY_ID.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir().join(format!("puretv-tools-test-{}-{id}", nonce()));
+        let path = std::env::temp_dir().join(format!("playlink-tools-test-{}-{id}", nonce()));
         private_directory(&path).unwrap();
         Directory { path, keep: false }
     }
@@ -1212,7 +1212,7 @@ mod tests {
     fn mirror_download_and_adb_check() {
         let root = directory();
         let cancel = Arc::new(AtomicBool::new(false));
-        let mut manager = puretv_core::Manager::new(root.path.clone(), cancel.clone());
+        let mut manager = playlink_core::Manager::new(root.path.clone(), cancel.clone());
         let spec = manifest().unwrap();
         let mut archive = spec.archives.get(std::env::consts::OS).unwrap().clone();
         archive.url = archive.fallback_urls.remove(0);
@@ -1223,7 +1223,7 @@ mod tests {
             &cancel,
             |_| Ok(()),
             |path| {
-                manager.execute(puretv_core::Request::SetAdbPath {
+                manager.execute(playlink_core::Request::SetAdbPath {
                     path: path.to_string_lossy().into_owned(),
                 })
             },
@@ -1239,7 +1239,7 @@ mod tests {
     fn official_download_and_offline_reuse() {
         let root = directory();
         let cancel = Arc::new(AtomicBool::new(false));
-        let mut manager = puretv_core::Manager::new(root.path.clone(), cancel.clone());
+        let mut manager = playlink_core::Manager::new(root.path.clone(), cancel.clone());
         let state = install(
             &root.path,
             &cancel,
@@ -1251,7 +1251,7 @@ mod tests {
                 Ok(())
             },
             |path| {
-                manager.execute(puretv_core::Request::SetAdbPath {
+                manager.execute(playlink_core::Request::SetAdbPath {
                     path: path.to_string_lossy().into_owned(),
                 })
             },
@@ -1267,7 +1267,7 @@ mod tests {
             &cancel,
             |_| Ok(()),
             |path| {
-                manager.execute(puretv_core::Request::SetAdbPath {
+                manager.execute(playlink_core::Request::SetAdbPath {
                     path: path.to_string_lossy().into_owned(),
                 })
             },
@@ -1275,10 +1275,10 @@ mod tests {
         )
         .unwrap();
         assert_eq!(state.adb_path, reused.adb_path);
-        let mut reopened = puretv_core::Manager::new(root.path.clone(), cancel);
+        let mut reopened = playlink_core::Manager::new(root.path.clone(), cancel);
         assert_eq!(
             reopened
-                .execute(puretv_core::Request::GetState)
+                .execute(playlink_core::Request::GetState)
                 .unwrap()
                 .adb_path,
             state.adb_path

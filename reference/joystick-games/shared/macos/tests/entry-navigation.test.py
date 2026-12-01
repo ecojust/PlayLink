@@ -181,8 +181,8 @@ class ActualEntryNavigation(unittest.TestCase):
             source_files = {str(p.relative_to(ROOT)): {'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
                             for p in (SERVER, APP, Path(__file__).resolve())}
             evidence = None
-            if os.environ.get('PURETV_ASSET_TEST_EVIDENCE'):
-                evidence = Path(os.environ['PURETV_ASSET_TEST_EVIDENCE']).parent / 'entry-navigation-compile'
+            if os.environ.get('PLAYLINK_ASSET_TEST_EVIDENCE'):
+                evidence = Path(os.environ['PLAYLINK_ASSET_TEST_EVIDENCE']).parent / 'entry-navigation-compile'
                 evidence.mkdir(exist_ok=False)
                 for name in source_files:
                     data = (ROOT / name).read_bytes()

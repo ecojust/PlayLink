@@ -226,7 +226,7 @@ def render(original, game, rollout, language, filename):
         body, chunks = extract_old_release(body, game, language)
         body = update_body(body, game, language, chunks)
         previous = game['previousVersion']
-        original_url = f"https://github.com/ecojust/pureTV/blob/{rollout['baseCommit']}/resource/apps/{game['id']}/{filename}"
+        original_url = f"https://github.com/ecojust/PlayLink/blob/{rollout['baseCommit']}/resource/apps/{game['id']}/{filename}"
         if language == 'en':
             history = f'<details>\n<summary>Historical {previous} download and acceptance record</summary>\n\nThe following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source]({original_url}).'
         else:

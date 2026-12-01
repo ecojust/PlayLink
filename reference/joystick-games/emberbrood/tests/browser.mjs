@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-// Synthetic pureTV bridge acceptance. Only normal controller buttons drive gameplay.
+// Synthetic PlayLink bridge acceptance. Only normal controller buttons drive gameplay.
 import { chromium } from '/dev/shm/joystick-qa-deps/node_modules/playwright/index.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -41,7 +41,7 @@ try {
    window.__bridgeCalls = 0;
    window.PureGameHost = {
     snapshot() { window.__bridgeCalls++; return JSON.stringify({ inputActive: true, players: [window.__bridgeFixture] }); },
-    getInfo() { return JSON.stringify({ wifiController: { state:'ready', port:63485, serviceName:'pureTV browser fixture', addresses:['127.0.0.1'] } }); }
+    getInfo() { return JSON.stringify({ wifiController: { state:'ready', port:63485, serviceName:'PlayLink browser fixture', addresses:['127.0.0.1'] } }); }
    };
   });
   await page.goto(base + '/tv.html');
@@ -109,9 +109,9 @@ try {
   await page.evaluate(() => { __bridgeFixture.connected = true; __bridgeFixture.session = 'QA-SESSION-2'; });
   await page.waitForFunction(() => JoystickGameQA.snapshot().controller.source.includes('QA-SESSION-2')); assert.deepEqual((await snap()).gameplay,disconnected.gameplay);
   await press(['START']); assert.equal((await snap()).stage,'playing');
-  const identity = await page.locator('#puretv-controller-panel').innerText(); assert.ok(identity.includes('QA-TRIPTYCH-01'));
+  const identity = await page.locator('#playlink-controller-panel').innerText(); assert.ok(identity.includes('QA-TRIPTYCH-01'));
   const layout = await page.evaluate(() => {
-    const panel=document.querySelector('#puretv-controller-panel'), help=document.querySelector('#tv-controls');
+    const panel=document.querySelector('#playlink-controller-panel'), help=document.querySelector('#tv-controls');
     const rect = el => { const r=el.getBoundingClientRect(); return { x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom }; };
     return { panel:rect(panel), panelScrollHeight:panel.scrollHeight, panelClientHeight:panel.clientHeight,
       help:rect(help), documentScrollWidth:document.documentElement.scrollWidth, viewportWidth:innerWidth,

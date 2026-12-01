@@ -22,7 +22,7 @@ function install(){
   document.documentElement.lang=english?'en':'zh-CN';
   document.body.classList.toggle('rush-native',!!root.PureGameHost);
   document.querySelector('.brand-mark').textContent='NR';
-  document.querySelector('header .eyebrow').textContent=text('pureTV 赛车俱乐部','PURETV RACING CLUB');
+  document.querySelector('header .eyebrow').textContent=text('PlayLink 赛车俱乐部','PLAYLINK RACING CLUB');
   document.querySelector('footer > span').textContent=text('桔子桑 · 原创竞速','ecojust · Original racing');
   const phone=document.createElement('button');phone.id='rush-phone-button';phone.type='button';phone.hidden=!!root.PureGameHost;phone.textContent=text('连接手柄','Controllers');phone.setAttribute('aria-expanded','false');phone.onclick=()=>{const open=document.body.classList.toggle('rush-phone-open');phone.setAttribute('aria-expanded',String(open));};document.querySelector('.top-actions').prepend(phone);
   document.querySelector('.side-heading .eyebrow').textContent=text('扫码手柄','SCAN TO CONNECT');
@@ -93,14 +93,14 @@ function afterUI(state,ctx){
   if(english){
     $('connection').textContent=ctx.phoneConnected?(ctx.controllerKind==='wifi'?'Wi-Fi controller connected':'Phone controller connected'):ctx.disconnected?'Disconnected · Paused':'REMOTE / KEYBOARD';
     $('pause-button').textContent=ctx.paused?'Resume P':'Pause P';$('sound-button').textContent='Sound: '+(enabled?'On':'Off');
-    $('dialog-kicker').textContent=ctx.paused?'TAKE A BREATHER':ctx.phase==='won'?'RACE COMPLETE':ctx.phase==='lost'?'TIME IS UP':'PURETV RACING CLUB';
+    $('dialog-kicker').textContent=ctx.paused?'TAKE A BREATHER':ctx.phase==='won'?'RACE COMPLETE':ctx.phase==='lost'?'TIME IS UP':'PLAYLINK RACING CLUB';
     $('dialog-title').textContent=ctx.paused?'Paused':ctx.phase==='won'?'Across the line':ctx.phase==='lost'?'One more run?':'Neon Rush';
     if(ctx.paused)$('dialog-copy').textContent='Race time and driving are paused. Resume from here.';
     $('primary').textContent=ctx.paused?'RESUME · P':ctx.phase==='won'||ctx.phase==='lost'?'RACE AGAIN · ENTER':'START RACE · ENTER';
     $('dialog-help').textContent=ctx.paused?'Controller START or remote Play to resume':'Choose a circuit · B sound · ENTER / START race';
   }else{
     $('primary').textContent=ctx.paused?'继续比赛 · P':ctx.phase==='won'||ctx.phase==='lost'?'再跑一场 · ENTER':'开始竞速 · ENTER';
-    if(ctx.phase==='menu')$('dialog-kicker').textContent='pureTV 赛车俱乐部';
+    if(ctx.phase==='menu')$('dialog-kicker').textContent='PlayLink 赛车俱乐部';
   }
   if(renderFailure){$('primary').disabled=true;$('pause-button').disabled=true;$('dialog-title').textContent=text('此设备暂不支持 3D 竞速','3D racing is unavailable');$('dialog-copy').textContent=renderFailure;$('overlay').hidden=false;$('rush-feedback').textContent='';}
   drawMap(state);

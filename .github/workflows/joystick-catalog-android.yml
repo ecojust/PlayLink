@@ -45,7 +45,7 @@ jobs:
             reference/game-kit
             reference/docs/puzzle-nine/browser
             tools
-            puretv-joystick
+            playlink-joystick
       - id: select
         env:
           BATCH: ${{ inputs.batch }}
@@ -87,7 +87,7 @@ jobs:
             reference/game-kit
             reference/docs/puzzle-nine/browser
             tools
-            puretv-joystick
+            playlink-joystick
       - name: Install the gameplay artwork renderer
         run: python3 -m pip install Pillow==11.3.0
       - uses: actions/setup-java@v4
@@ -116,7 +116,7 @@ jobs:
       - name: Restore the pinned QR encoder cache
         uses: actions/cache@v4
         with:
-          path: ~/.cache/puretv/zxing-core-3.5.3.jar
+          path: ~/.cache/playlink/zxing-core-3.5.3.jar
           key: zxing-core-3.5.3-8d8064c1636fdaef7189dd9055c7d59950a8940a12f2293956446ec3c109fd82
       - name: Verify the Maven Central QR encoder
         run: |
@@ -124,7 +124,7 @@ jobs:
           cp reference/joystick-games/tools/android-zxing.py "$RUNNER_TEMP/executed-zxing-download.py"
           cp reference/joystick-games/tools/android-zxing-tests.py "$RUNNER_TEMP/executed-zxing-tests.py"
           python3 reference/joystick-games/tools/android-zxing-tests.py 2>&1 | tee "$RUNNER_TEMP/zxing-tests.log"
-          cache_file="$HOME/.cache/puretv/zxing-core-3.5.3.jar"
+          cache_file="$HOME/.cache/playlink/zxing-core-3.5.3.jar"
           verify=(python3 reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
           if [[ -f "$cache_file" ]] && "${verify[@]}" --archive "$cache_file" --receipt "$RUNNER_TEMP/zxing-cache.json"; then
             cp "$RUNNER_TEMP/zxing-cache.json" "$RUNNER_TEMP/zxing-download.json"
@@ -191,7 +191,7 @@ jobs:
             reference/game-kit
             reference/docs/puzzle-nine/browser
             tools
-            puretv-joystick
+            playlink-joystick
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -207,8 +207,8 @@ jobs:
       - name: Verify source bindings and sign with the pinned existing certificate
         env:
           GAMES: ${{ needs.select.outputs.games }}
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           python3 reference/joystick-games/tools/android-release.py sign --games "$GAMES" \
@@ -236,7 +236,7 @@ jobs:
       max-parallel: 2
       matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     env:
-      PURETV_DISPOSABLE_EMULATOR: '1'
+      PLAYLINK_DISPOSABLE_EMULATOR: '1'
       GAMES: ${{ needs.select.outputs.games }}
     steps:
       - uses: actions/checkout@v4
@@ -249,7 +249,7 @@ jobs:
             reference/game-kit
             reference/docs/puzzle-nine/browser
             tools
-            puretv-joystick
+            playlink-joystick
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -273,7 +273,7 @@ jobs:
             sudo apt-get -o Acquire::Retries=3 update
             sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends ffmpeg
           fi
-      - name: Operate the actual APK using the original pureTV TCP SDK
+      - name: Operate the actual APK using the original PlayLink TCP SDK
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -297,7 +297,7 @@ jobs:
           from pathlib import Path
           out=Path(os.environ['RUNNER_TEMP'])/'runtime'/os.environ['GAME'];out.mkdir(parents=True,exist_ok=True)
           paths=list(Path('reference/joystick-games/qa/android').rglob('*.py'))+list(Path('reference/joystick-games/qa/android').rglob('*.java'))
-          paths += [Path('puretv-joystick/joystick_sdk.py'),Path('.github/workflows/joystick-catalog-android.yml'),Path('reference/joystick-games/catalog-registry.json'),Path('reference/joystick-games/tools/qa-plan.py'),Path('reference/joystick-games')/os.environ['GAME']/'qa-plan.json']+list(Path('reference/joystick-games/tools').glob('android-*.py'))
+          paths += [Path('playlink-joystick/joystick_sdk.py'),Path('.github/workflows/joystick-catalog-android.yml'),Path('reference/joystick-games/catalog-registry.json'),Path('reference/joystick-games/tools/qa-plan.py'),Path('reference/joystick-games')/os.environ['GAME']/'qa-plan.json']+list(Path('reference/joystick-games/tools').glob('android-*.py'))
           files={}
           for path in paths:
               target=out/'executed-source'/path;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)
@@ -334,7 +334,7 @@ jobs:
             reference/game-kit
             reference/docs/puzzle-nine/browser
             tools
-            puretv-joystick
+            playlink-joystick
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

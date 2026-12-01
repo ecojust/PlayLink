@@ -41,7 +41,9 @@ jobs:
       shards: ${{ inputs.android_shards || '[0,1,2,3,4,5,6,7]' }}
       pilot: ${{ inputs.android_pilot || false }}
       verified_run: ${{ inputs.android_verified_run || '' }}
-    secrets: inherit
+    secrets:
+      PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+      PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
 
   macos-icons:
     if: inputs.target == 'icons-macos'
@@ -73,7 +75,7 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
-            /puretv-joystick/
+            /playlink-joystick/
             /tools/
             !/tools/*/
             /tools/pc-games/
@@ -92,23 +94,23 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python package.py --output dist
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m PyInstaller --clean --onefile --name pureTV-Games --add-data 'dist/portable-inputs/catalog.json:.' --add-data 'pc-bridge.js:.' --add-data '../../puretv-joystick/puretv-gamepad.js:.' --collect-all zeroconf --recursive-copy-metadata zeroconf launcher.py
+          python -m PyInstaller --clean --onefile --name PlayLink-Games --add-data 'dist/portable-inputs/catalog.json:.' --add-data 'pc-bridge.js:.' --add-data '../../playlink-joystick/playlink-gamepad.js:.' --collect-all zeroconf --recursive-copy-metadata zeroconf launcher.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $games = .\dist\pureTV-Games.exe --list
+          $games = .\dist\PlayLink-Games.exe --list
           if ($LASTEXITCODE -ne 0 -or $games.Count -eq 0) { throw 'The packaged catalog did not open' }
       - name: Start the Windows executable and play with keyboard and Wi-Fi protocol
-        run: python tools/pc-games/smoke.py --exe tools/pc-games/dist/pureTV-Games.exe --channel msedge
+        run: python tools/pc-games/smoke.py --exe tools/pc-games/dist/PlayLink-Games.exe --channel msedge
       - name: Record verified download checksums
         shell: pwsh
         run: |
-          Get-ChildItem tools/pc-games/dist/pureTV-Games* -File | ForEach-Object {
+          Get-ChildItem tools/pc-games/dist/PlayLink-Games* -File | ForEach-Object {
             $digest = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             Write-Output "$digest  $($_.Name)  $($_.Length)"
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: pureTV-Games-windows-x64
+          name: PlayLink-Games-windows-x64
           path: |
-            tools/pc-games/dist/pureTV-Games.exe
-            tools/pc-games/dist/pureTV-Games-portable.zip
+            tools/pc-games/dist/PlayLink-Games.exe
+            tools/pc-games/dist/PlayLink-Games-portable.zip
           if-no-files-found: error

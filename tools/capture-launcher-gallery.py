@@ -28,7 +28,7 @@ WIDTH, HEIGHT = 2400, 1004
 COPY = {
     'en': {
         'lang': 'en',
-        'title': 'pureTV · Launcher Collection',
+        'title': 'PlayLink · Launcher Collection',
         'subtitle': '8 independent TV launchers · layout v5',
         'footer': 'Native Android UI renders · Sample apps · Not photographs of a physical TV',
         'alt': 'native Home screenshot',
@@ -36,7 +36,7 @@ COPY = {
     },
     'zh': {
         'lang': 'zh-CN',
-        'title': 'pureTV · Launcher Collection',
+        'title': 'PlayLink · Launcher Collection',
         'subtitle': '8 款独立电视启动器 · layout v5',
         'footer': 'Android 原生界面渲染 · 使用测试应用 · 非电视实拍',
         'alt': '原生首页截图',
@@ -161,7 +161,7 @@ def main():
     except (OSError, ValueError) as error:
         parser.exit(1, str(error) + '\n')
     output = (args.output or root / COPY[args.locale]['output']).resolve()
-    with tempfile.TemporaryDirectory(prefix='puretv-launcher-gallery-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='playlink-launcher-gallery-') as temporary:
         target = (args.html_output or Path(temporary) / 'gallery.html').resolve()
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(gallery_html(records, args.locale), encoding='utf-8')

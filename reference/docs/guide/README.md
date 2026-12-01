@@ -6,7 +6,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 ## 安装与升级电脑管理器
 
-从 **PlayLink 0.10.8** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.10.8](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)
+从 **PlayLink 0.10.8** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.10.8](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8)
 
 | 电脑系统 | 安装方式 |
 | --- | --- |
@@ -14,7 +14,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 | macOS 11 及以上 | 按芯片选择 Apple Silicon ARM64 或 Intel x86_64 DMG。将 `PlayLink.app` 拖入「应用程序」，再从那里打开。管理器使用 ad-hoc 签名，尚未经过 Apple 公证。[首次打开与校验](../../../desktop/README.md#macos-安装与首次打开) |
 | Linux x64 | 下载 DEB。客户端自动安装更新时使用系统的 `pkexec` 和 `dpkg`。 |
 
-**从 pureTV Manager 0.10.7 或更早版本升级时，请先退出旧应用，手动安装一次 PlayLink。** 旧客户端按原产品名查找安装包。新版沿用原有配置和已下载的游戏。若配置过 MCP，请在 PlayLink 中重新复制命令路径。新管理器在启动后检查一次更新，也可点击左下角版本旁的「检查更新」。选择「下载并安装」后，它才下载、校验并交给更新助手安装、重启。应用内可更新的版本以服务器实际提供的对应平台文件为准。[客户端目录](https://apps.b14f.com/client/) · [分平台更新与旧版故障处理](../../../desktop/docs/client-updates.md)
+**从 PlayLink Manager 0.10.7 或更早版本升级时，请先退出旧应用，手动安装一次 PlayLink。** 旧客户端按原产品名查找安装包。新版沿用原有配置和已下载的游戏。若配置过 MCP，请在 PlayLink 中重新复制命令路径。新管理器在启动后检查一次更新，也可点击左下角版本旁的「检查更新」。选择「下载并安装」后，它才下载、校验并交给更新助手安装、重启。应用内可更新的版本以服务器实际提供的对应平台文件为准。[客户端目录](https://apps.b14f.com/client/) · [分平台更新与旧版故障处理](../../../desktop/docs/client-updates.md)
 
 0.8.1 内置完整游戏资源，较早版本更新器的单文件上限为 256 MiB。若提示文件过大，可直接从发布页下载对应平台的安装文件并覆盖安装。
 
@@ -68,7 +68,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 ![Manager 游戏库中，封面和名称用于游玩，电视图标位于标题右侧](../previews/manager-games-0.10.4.png)
 
-在项目首页点击游戏封面或名称，浏览器会直接打开该游戏。按画面提示使用键盘操作。[按类型选择游戏](../../../README.md#games) · [浏览全部网页游戏](https://ecojust.github.io/pureTV/)
+在项目首页点击游戏封面或名称，浏览器会直接打开该游戏。按画面提示使用键盘操作。[按类型选择游戏](../../../README.md#games) · [浏览全部网页游戏](https://ecojust.github.io/PlayLink/)
 
 #### 从网页游戏准备电视 APK
 
@@ -84,13 +84,13 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 在手柄游戏目录中找到游戏，下载对应的 macOS 或 Windows 安装包。macOS 打开 DMG，将游戏拖入“应用程序”。Windows 运行安装程序后，从开始菜单打开游戏。[按游戏选择安装包](../../joystick-games/README.md)
 
-37 个独立客户端的首发安装包都已内置游戏资源，可以离线启动。macOS 在独立窗口中运行，按 ⌘Q 退出。Windows 在默认浏览器中运行，关闭游戏控制台即可退出。部分 3D 游戏需要支持 WebGL 2 的图形环境。[当前客户端与 SHA-256 校验值](../releases/gameplay-icons-2026.11.21/clients.json) · [首批 37 个安装包的发布记录](https://github.com/ecojust/pureTV/releases/tag/standalone-games-2026.11.21)
+37 个独立客户端的首发安装包都已内置游戏资源，可以离线启动。macOS 在独立窗口中运行，按 ⌘Q 退出。Windows 在默认浏览器中运行，关闭游戏控制台即可退出。部分 3D 游戏需要支持 WebGL 2 的图形环境。[当前客户端与 SHA-256 校验值](../releases/gameplay-icons-2026.11.21/clients.json) · [首批 37 个安装包的发布记录](https://github.com/ecojust/PlayLink/releases/tag/standalone-games-2026.11.21)
 
 #### 使用多游戏启动器
 
-Windows x64 用户打开游戏启动器，用方向键选择游戏，按回车开始。启动器首次下载并校验游戏，在默认浏览器中打开。之后可从本机缓存启动。键盘操作按各游戏画面的提示，也可以连接同一局域网内的 PlayLink 无线手柄。游玩时请保持启动器运行。[下载 Windows 启动器](../../../tools/pc-games/packages/pureTV-Games.exe?raw=1)
+Windows x64 用户打开游戏启动器，用方向键选择游戏，按回车开始。启动器首次下载并校验游戏，在默认浏览器中打开。之后可从本机缓存启动。键盘操作按各游戏画面的提示，也可以连接同一局域网内的 PlayLink 无线手柄。游玩时请保持启动器运行。[下载 Windows 启动器](../../../tools/pc-games/packages/PlayLink-Games.exe?raw=1)
 
-macOS 和 Linux 用户可解压便携包，在解压目录用 Python 3.10 或更新版本运行下面的命令。若要直接打开某款游戏，可在启动命令后加游戏 ID，例如 `.venv/bin/python launcher.py tetris`。[下载便携启动器](../../../tools/pc-games/packages/pureTV-Games-portable.zip?raw=1)
+macOS 和 Linux 用户可解压便携包，在解压目录用 Python 3.10 或更新版本运行下面的命令。若要直接打开某款游戏，可在启动命令后加游戏 ID，例如 `.venv/bin/python launcher.py tetris`。[下载便携启动器](../../../tools/pc-games/packages/PlayLink-Games-portable.zip?raw=1)
 
 ```sh
 python3 -m venv .venv

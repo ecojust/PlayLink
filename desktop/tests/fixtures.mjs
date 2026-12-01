@@ -14,13 +14,13 @@ export function snapshot() {
       { packageName: 'com.vendor.disabled', label: '已停用示例', system: true, enabled: false, installed: true, protectedReason: null },
       { packageName: 'com.vendor.removed', label: '可恢复示例', system: true, enabled: false, installed: false, protectedReason: null },
       { apkSizeBytes: 12582912, packageName: 'com.ecojust.webtv', label: 'WebTV', system: false, enabled: true, installed: true, protectedReason: null },
-      { packageName: 'com.ecojust.puretv', label: 'pureTV', system: false, enabled: true, installed: true, protectedReason: null },
+      { packageName: 'com.ecojust.puretv', label: 'PlayLink', system: false, enabled: true, installed: true, protectedReason: null },
       { packageName: 'com.vendor.home', label: '原厂桌面', system: true, enabled: true, installed: true, protectedReason: '当前默认启动器' },
       { packageName: 'com.android.settings', label: '系统设置', system: true, enabled: true, installed: true, protectedReason: '关键系统组件' },
     ],
     launchers: [
       { packageName: 'com.vendor.home', component: 'com.vendor.home/.Main', label: '原厂桌面', isDefault: true },
-      { packageName: 'com.ecojust.puretv', component: 'com.ecojust.puretv/.MainActivity', label: 'pureTV', isDefault: false },
+      { packageName: 'com.ecojust.puretv', component: 'com.ecojust.puretv/.MainActivity', label: 'PlayLink', isDefault: false },
     ],
     defaultHome: 'com.vendor.home/.Main', originalHome: null, history: [], message: '',
   };
@@ -120,7 +120,7 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
     window.__marketCatalog=structuredClone(options.marketCatalog || defaultMarketCatalog);
     window.__marketRequests=[];window.__marketCatalogError=options.failMarketCatalog?'无法读取市场目录，请检查网络后重试':null;
     // This fixture models the desktop JSON file across page/application reloads.
-    const marketSeenStorage='puretv-test-market-seen-apps';
+    const marketSeenStorage='playlink-test-market-seen-apps';
     if(localStorage.getItem(marketSeenStorage)===null && options.marketSeenApps!==undefined)localStorage.setItem(marketSeenStorage,JSON.stringify(options.marketSeenApps));
     window.__marketSeenApps=JSON.parse(localStorage.getItem(marketSeenStorage) || 'null');
     window.__marketSeenRequests=[];window.__marketSeenWarning=options.marketSeenWarning || null;
@@ -262,7 +262,7 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
         }
         if(command==='get_launcher_covers')return structuredClone(covers);
         if(command==='choose_launcher_cover'){if(args.remove)delete covers[args.key];else covers[args.key]='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=';return structuredClone(covers);}
-        if(command==='choose_launcher_apks')return options.launcherApks || [{path:'/tmp/pureTV.apk',cover:options.thumbnail?'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=':null}];
+        if(command==='choose_launcher_apks')return options.launcherApks || [{path:'/tmp/PlayLink.apk',cover:options.thumbnail?'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZCksAAAAASUVORK5CYII=':null}];
         if (command === 'choose_launcher_json') return JSON.stringify({version:2,home:{columns:2,items:[{packageName:'com.ecojust.webtv',icon:'app'}]},apps:{columns:3,items:[]}});
         if (command === 'launcher_execute') {
           window.__launcherRequests.push(structuredClone(args.request));
@@ -416,7 +416,7 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
             if(args.revision && args.revision!==window.__marketCatalog.revision)throw new Error('市场目录已更新，请刷新后重试');
             if(options.failMarketDownload)throw new Error('下载校验失败，请重试');
             emit('verifying',item.bytes);
-            const download={item:structuredClone(item),path:'/tmp/puretv-market/'+item.fileName,...(item.kind==='launcher'?{homeBackgroundColor:'#223344'}:{})};
+            const download={item:structuredClone(item),path:'/tmp/playlink-market/'+item.fileName,...(item.kind==='launcher'?{homeBackgroundColor:'#223344'}:{})};
             if(command==='download_market_item')return {operation:'download',download,installed:false};
             if(!state.device)return {operation:'install',download,installed:false,error:'请先连接电视'};
             emit('installing',item.bytes);

@@ -2,16 +2,16 @@
   "game": "dirt-crown",
   "files": {
     "THIRD-PARTY-NOTICES.txt": {
-      "sha256": "270a19c83742bd83a43390f8f3a6ba7ffcf851f069c300b0d13da43cd15c771a",
-      "bytes": 1105
+      "sha256": "2a0619fe65471e59baffed53b982d9e06d1c25f6c102bc39845a5f6254768714",
+      "bytes": 1113
     },
     "UPSTREAM-LICENSE.txt": {
       "sha256": "817f65ae87dcd4fc4fa968827e9056e86682096925c62b34e6c10f10597b77db",
       "bytes": 1074
     },
     "asset-provenance.json": {
-      "sha256": "2ca484d7025b340089cf7c3aea5d4afb9fc1ae83eae534f4885819652ddf4ca7",
-      "bytes": 9193
+      "sha256": "56d6dc857bfc132a5d524e8b0f6359fb4f429d74601d75e999e59478438c7009",
+      "bytes": 9195
     },
     "icons/favicon-32.png": {
       "sha256": "a7e6172da400f47030851e43a8b317f3c653b937a7a760d4dad8c95e72243178",
@@ -38,8 +38,8 @@
       "bytes": 6352
     },
     "js/main.js": {
-      "sha256": "9ec393280f42f4211fb8214292fae0c90613eae4830966f4fe2d24b2ccf1a0a2",
-      "bytes": 30294
+      "sha256": "5eea03fa79ee84ac946e931868f079d39afdc1f2ac88a15dc9b0780b05029fa2",
+      "bytes": 30296
     },
     "js/rng.js": {
       "sha256": "5e3d62ad5cade3279fdb9879386179058fac15e04b6566725217cb1ef0c1290a",
@@ -86,12 +86,12 @@
       "bytes": 15656
     },
     "js/tv-input.js": {
-      "sha256": "747476cb28636761161fc1ca4729e68631ac584b75a1844df89da395145863bb",
-      "bytes": 864
+      "sha256": "ef56bc4668d39cea528515fa70332dff918f45f9867590e0ba9b2bac1a1893d2",
+      "bytes": 866
     },
     "js/tv.js": {
-      "sha256": "9684eda8831dbda3bd5ebc5933533edfbfe10c721c2baf4ea36a732cfc86e066",
-      "bytes": 8589
+      "sha256": "8d75462929212909134a6fa5127771f19e102dd1bb640a884ae14f512968bdb2",
+      "bytes": 8593
     },
     "js/ui/hud.js": {
       "sha256": "19b9dd34e5fce6482e99e8289ddce97411ff96ff60cffef91374d429e905bb97",
@@ -102,8 +102,8 @@
       "bytes": 16267
     },
     "js/ui/screens.js": {
-      "sha256": "453ac335dd93933e095aaf089f0a93afe9123c29c44abf5241e6ff2b2986822a",
-      "bytes": 38829
+      "sha256": "9a8d4f518e6f9263be849fed271b57eba77611ec6b882a883e67556067f1d568",
+      "bytes": 38878
     },
     "js/view/carmodel.js": {
       "sha256": "93495d1b093e38082e0b049a577151f91b0c7d0900f21408a9bc66535a2fdb9d",
@@ -142,24 +142,24 @@
       "bytes": 765
     },
     "shared/web/controller-clients.js": {
-      "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a",
-      "bytes": 7746
+      "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef",
+      "bytes": 7831
     },
     "shared/web/input.js": {
-      "sha256": "d33a301f082f0100db81c055b4773e2947cf4c166f76f68dfe06344d5a4660f6",
-      "bytes": 8423
+      "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286",
+      "bytes": 13642
     },
     "style.css": {
       "sha256": "607bdef7fb1125e5bbcd823b1175e73dd6a44bdb5d4ea6b9f364f88fe0fa21ca",
       "bytes": 29284
     },
     "tv.css": {
-      "sha256": "2020674121feec8f9613ec8f4019a4600226e92a20852aa71da97b3442292c39",
-      "bytes": 1603
+      "sha256": "dcc67638fbc84789a4244273eecf4607c4b43b77f44d4b54235ac588b023c251",
+      "bytes": 1804
     },
     "tv.html": {
-      "sha256": "d4f881bf9c302d85e9663e8a39541d9ebdf45dc1aee6686cfe688cb1325d1180",
-      "bytes": 6584
+      "sha256": "0145c63b65e5069ca5663ecaa86c6717190fd43c943a18e698a23a83dda7a2f2",
+      "bytes": 60648
     },
     "vendor/fonts/081450ba228c97ae5a.ttf": {
       "sha256": "ff0ad5d7496a911460625f9052ea50b05e289065be71a1cb21c71896585224d2",

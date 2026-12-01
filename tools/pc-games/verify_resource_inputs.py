@@ -13,7 +13,7 @@ import time
 
 from playwright.sync_api import sync_playwright
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "puretv-joystick"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "playlink-joystick"))
 from joystick_sdk import JoystickClient
 
 # The first phase reached by START is game-specific.
@@ -217,7 +217,7 @@ def main():
     )
     parser.add_argument("games", nargs="*", help="default: all supported games")
     parser.add_argument(
-        "--browser", type=Path, default=os.environ.get("PURETV_CHROMIUM")
+        "--browser", type=Path, default=os.environ.get("PLAYLINK_CHROMIUM")
     )
     parser.add_argument("--browser-arg", action="append", default=[])
     args = parser.parse_args()

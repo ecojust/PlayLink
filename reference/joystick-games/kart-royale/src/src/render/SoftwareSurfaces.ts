@@ -46,7 +46,7 @@ const vertexShader = /* glsl */ `
   }`;
 
 const fragmentShader = /* glsl */ `
-  #define PURETV_SOFTWARE_SURFACE
+  #define PLAYLINK_SOFTWARE_SURFACE
   uniform vec3 baseColor;
   uniform vec3 emission;
   uniform float emissionStrength;

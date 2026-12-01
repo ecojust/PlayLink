@@ -1,3 +1,4 @@
+import {t} from './i18n';
 import type {MarketCatalog, MarketItem, MarketKind, MarketSeenEntry} from './types';
 
 export type MarketCategory = 'media' | 'launcher';
@@ -28,6 +29,13 @@ export function isTvMarketItem(item: MarketItem): boolean {
 
 export function tvMarketCatalog(catalog:MarketCatalog): MarketCatalog {
   return {...catalog, items: catalog.items.filter(isTvMarketItem)};
+}
+
+export function marketDisplayName(item: MarketItem): string {
+  const folder = item.id.slice(0, item.id.lastIndexOf('/'));
+  if (folder === 'launcher/puretv' && item.name.toLowerCase() === 'puretv') return 'PlayLink Launcher';
+  if (folder === 'media/putrtv-store' && item.name.toLowerCase() === 'putrtv-store') return t('PlayLink 商城');
+  return item.name;
 }
 
 function groupId(item: MarketItem): string {

@@ -4,9 +4,9 @@
 
 ## 原始失败与范围
 
-[Desktop build #42028553723](https://github.com/ecojust/pureTV/actions/runs/42028553723) 的 Windows x64、macOS ARM64、macOS x64、Linux x64 均在原生测试 `app_logos::tests::shipped_apks_bind_persisted_logos_to_real_package_names` 失败，原因是外部图标不符合现有协议。步骤名称 `Test Platform Tools installer` 实际运行整个原生测试套件；本次失败不是 Platform Tools 下载问题。全日志未发现网络偶发错误，后续联网检查与打包尚未执行，不能把这次失败运行当成联网验证通过。
+[Desktop build #42028553723](https://github.com/ecojust/PlayLink/actions/runs/42028553723) 的 Windows x64、macOS ARM64、macOS x64、Linux x64 均在原生测试 `app_logos::tests::shipped_apks_bind_persisted_logos_to_real_package_names` 失败，原因是外部图标不符合现有协议。步骤名称 `Test Platform Tools installer` 实际运行整个原生测试套件；本次失败不是 Platform Tools 下载问题。全日志未发现网络偶发错误，后续联网检查与打包尚未执行，不能把这次失败运行当成联网验证通过。
 
-修复前的基线为 [`d14ce12c90754229e1b7b032e62ea6ddc22440e3`](https://github.com/ecojust/pureTV/tree/d14ce12c90754229e1b7b032e62ea6ddc22440e3)。115 个图标中，67 个尺寸或 viewBox 不符，43 个含不支持的元素、属性或超限内容；两类合计涉及 74 个图标。22 个使用渐变，另一个复杂图标 `dots-boxes` 使用虚线。
+修复前的基线为 [`d14ce12c90754229e1b7b032e62ea6ddc22440e3`](https://github.com/ecojust/PlayLink/tree/d14ce12c90754229e1b7b032e62ea6ddc22440e3)。115 个图标中，67 个尺寸或 viewBox 不符，43 个含不支持的元素、属性或超限内容；两类合计涉及 74 个图标。22 个使用渐变，另一个复杂图标 `dots-boxes` 使用虚线。
 
 只改动这 74 个目录的根 `logo.svg` 和各自 `SHA256SUMS.txt` 中的图标行，共 148 个资源路径。APK、`resource.json`、`icon.xml`、`src/main/assets`、游戏规则、历史 QA、录像、签名收据及冻结记录均未改变。所有 115 个 APK 的当前大小和 SHA256 仍与原有 `resource.json` 一致，所有校验清单的非图标条目逐行保持原样。
 

@@ -193,7 +193,7 @@ def baseline_release(slug, artifact_source, signed, build_tools):
 
 def configure_disposable_emulator(command, adb, serial, environment, receipt_path):
     # Never change verifier settings on a real device or without explicit CI opt-in.
-    assert environment.get('PURETV_DISPOSABLE_EMULATOR')=='1', 'Disposable emulator opt-in is required'
+    assert environment.get('PLAYLINK_DISPOSABLE_EMULATOR')=='1', 'Disposable emulator opt-in is required'
     assert re.fullmatch(r'emulator-[0-9]+',serial), 'Only an explicit emulator serial is accepted'
     assert adb[-2:]==['-s',serial], 'Every configuration command must target this emulator'
     qemu=command(adb+['shell','getprop','ro.kernel.qemu']).strip()
@@ -250,7 +250,7 @@ def main():
         directory=a.output/slug;directory.mkdir()
         case={'slug':slug,'status':'running',**acceptance};report['cases'].append(case)
         process=None;video=None;video_stream=None;ports=[];target=None;observer=None
-        remote_video="/sdcard/puretv-controller-"+slug+".mp4"
+        remote_video="/sdcard/playlink-controller-"+slug+".mp4"
         try:
             package=a.input/'packages'/slug
             signed=json.loads((package/'signing-receipt.json').read_text())

@@ -46,7 +46,7 @@
     requestAnimationFrame(sample);
   }
   requestAnimationFrame(sample);
-  Object.defineProperty(window, 'PureTVRenderMetrics', { configurable: false, writable: false,
+  Object.defineProperty(window, 'PlayLinkRenderMetrics', { configurable: false, writable: false,
     value: Object.freeze({ snapshot: () => ({ totals: { ...counters }, samples: records.map(x => ({ ...x })),
       note: 'Intervals between observer RAF callbacks on this browser; not render CPU time or device FPS. WebGL multi_draw counts API submissions, not its subdraws. Canvas paint commands are not GPU draw calls. OffscreenCanvas workers are not observed.' }) }) });
 })();
