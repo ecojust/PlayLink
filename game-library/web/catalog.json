@@ -14146,8 +14146,8 @@
         },
         {
           "path": "web/saltline/android-entry.html",
-          "bytes": 774,
-          "sha256": "02a13d089d3373d786393927802bf250daf2aa1d2706d738528305abb31acc5f"
+          "bytes": 770,
+          "sha256": "30f455c2dc8f21925114595dfd3d722568dc03e8fb0c835bea19c66685544824"
         },
         {
           "path": "web/saltline/controller.css",
@@ -14241,8 +14241,8 @@
         },
         {
           "path": "web/saltline/tv.html",
-          "bytes": 991,
-          "sha256": "f6c43ca2c31c2641f72af96f340ffa7cbd342e3fd74590c05b54caa7a3b7213b"
+          "bytes": 987,
+          "sha256": "5c9fd84838025895df1cd9947142dd25d970d27106e2046905aae226173744a5"
         },
         {
           "path": "web/saltline/zh-cn.js",
