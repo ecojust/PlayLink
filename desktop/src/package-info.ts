@@ -11,7 +11,7 @@ const localPurposes: Record<string, string> = {
   'com.android.tv.settings': 'Android TV 系统设置，管理电视网络、显示、应用及设备选项。',
   'com.android.providers.downloads': '系统下载管理服务，供浏览器和其他应用管理下载任务。',
   'com.android.providers.media': '系统媒体资料库，供其他应用查找设备中的音频、视频和图片。',
-  'com.ecojust.puretv': 'pureTV 电视桌面，提供应用入口与可编辑的首页布局。',
+  'com.ecojust.puretv': 'PlayLink 电视桌面，提供应用入口与可编辑的首页布局。',
   'com.ecojust.webtv': 'WebTV 电视直播播放器，用于播放直播频道与 M3U 播放列表。',
   'com.ecojust.usedcartv': '极品二手车赛车游戏，支持手机手柄与本地多人竞速。',
 };

@@ -241,7 +241,7 @@ const sections:CommandSection[] = [
         "commands": [
           "adb -s SERIAL shell content call --uri URI --user U --method status"
         ],
-        "compatibility": "需要启动器实现 pureTV 布局接口且设备允许访问。Android 提供 content 命令不代表任意启动器支持；调整当前布局还要求能确认已安装、已启用的当前 HOME。",
+        "compatibility": "需要启动器实现 PlayLink 布局接口且设备允许访问。Android 提供 content 命令不代表任意启动器支持；调整当前布局还要求能确认已安装、已启用的当前 HOME。",
         "kind": "read"
       },
       {

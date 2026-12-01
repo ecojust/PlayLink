@@ -116,3 +116,5 @@
 | [2026-12-01-platform-badges](2026-12-01-platform-badges.md) | completed | README三端、手柄与电视徽章 | 中英文首行补齐五枚支持徽章，保留下载量。 |
 
 | [2026-12-01-controller-icon](2026-12-01-controller-icon.md) | completed | Controller徽章手柄图标 | 中英文README同步使用手柄SVG图标。 |
+
+| [2026-12-01-playlink-branding](2026-12-01-playlink-branding.md) | completed | PlayLink显示品牌统一 | 当前README、指南、UI及生成器显示名统一，技术标识保留兼容。 |

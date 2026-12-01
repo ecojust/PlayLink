@@ -6,7 +6,7 @@
 [![Android TV](https://img.shields.io/badge/Android%20TV-supported-3DDC84?style=flat-square&logo=android)](reference/docs/guide/README.en.md)
 
 <div align="center">
-  <img src="reference/docs/branding/puretv-logo.png" width="112" alt="pureTV Chinese zodiac dragon logo">
+  <img src="reference/docs/branding/puretv-logo.png" width="112" alt="PlayLink Chinese zodiac dragon logo">
 </div>
 
 [简体中文](README.md) · **English** · [User guide](reference/docs/guide/README.en.md) · [Development and MCP](reference/docs/guide/development.en.md)
@@ -57,7 +57,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="tv-apps/launcher/nova/"><img src="reference/docs/previews/en/launcher-nova.png" width="180" alt=""><br>Nova TV</a></td>
-    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/puretv/"><img src="reference/docs/previews/en/launcher-puretv.png" width="180" alt=""><br>pureTV Launcher</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/puretv/"><img src="reference/docs/previews/en/launcher-puretv.png" width="180" alt=""><br>PlayLink Launcher</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -94,7 +94,7 @@ Open **Games → Online games** in PlayLink and select a cover to play. Offline-
 
 Games that support saves store progress on your device. Open the game in the same browser or app to load your save.
 
-Game controllers connect through the pureTV Wi-Fi controller protocol. Custom controllers and software clients can use the same protocol to send button events over a TCP socket. [Controller protocol (Chinese)](puretv-joystick/README.md#游戏-app-接入-puretv-wi-fi-手柄)
+Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom controllers and software clients can use the same protocol to send button events over a TCP socket. [Controller protocol (Chinese)](puretv-joystick/README.md#游戏-app-接入-puretv-wi-fi-手柄)
 
 <!-- game-index:start -->
 
@@ -244,7 +244,7 @@ Game controllers connect through the pureTV Wi-Fi controller protocol. Custom co
 
 ### Game sources, authors and licenses
 
-Licenses apply to the source revision used by pureTV. For games independently implemented by ecojust / 桔子桑, the author column credits the original creators and the code license covers the pureTV implementation. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
+Licenses apply to the source revision used by pureTV. For games independently implemented by ecojust / 桔子桑, the author column credits the original creators and the code license covers the PlayLink implementation. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
 
 | Game | Original repository or release page | Author | Game code license |
 | --- | --- | --- | --- |
@@ -263,7 +263,7 @@ Licenses apply to the source revision used by pureTV. For games independently im
 | Turbo Kart Rally | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/puretv-licenses/game-LICENSE) |
 | Dolmuş | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/puretv-licenses/game-LICENSE) |
 | Horizon Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [Undeclared](reference/docs/guide/horizon-drive/README.md) |
-| Lujiazui Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [Lujiazui map and scene](game-library/web/lujiazui-drive/) | vuyp (engine), pureTV (scene), OpenStreetMap contributors (map) | [Map data ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [Original game undeclared](reference/docs/guide/horizon-drive/README.md) |
+| Lujiazui Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [Lujiazui map and scene](game-library/web/lujiazui-drive/) | vuyp (engine), PlayLink (scene), OpenStreetMap contributors (map) | [Map data ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [Original game undeclared](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [Original release](https://maad-maxxing.vercel.app/) | Andrew Blumson | [Undeclared](game-library/web/maad-maxxing/NOTICE.md) |
 | Starry Nightrider | [Original release](https://starrynightrider.com/) | @ebbyamir | [Undeclared](game-library/web/starry-nightrider/NOTICE.txt) |
 | Tachyon Sprint | [satyam-fp/race](https://github.com/satyam-fp/race) | satyam-fp | [No public redistribution license identified for the complete game](game-library/web/tachyon-sprint/NOTICE.md) |

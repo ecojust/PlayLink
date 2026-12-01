@@ -1,4 +1,4 @@
-# Using pureTV
+# Using PlayLink
 
 [简体中文](README.md) · **English** · [Home](../../../README.en.md) · [Developer guide](development.en.md)
 
@@ -50,7 +50,7 @@ In Manager 0.10.0, **TV Apps** reads the media and launcher directories. Current
 
 ### Play on a computer
 
-On the **Games** page, select the gamepad icon in the upper-right corner to test the controls before launching a game. For USB or Bluetooth, connect the controller and press any button. For a pureTV Wi-Fi controller, join the same LAN as the computer and press the controller’s search button. The dialog always shows one 3D controller, with the names of connected controllers below it. Buttons on the model light up while held and clear on release. Online game cards show the original title and its author.
+On the **Games** page, select the gamepad icon in the upper-right corner to test the controls before launching a game. For USB or Bluetooth, connect the controller and press any button. For a PlayLink Wi-Fi controller, join the same LAN as the computer and press the controller’s search button. The dialog always shows one 3D controller, with the names of connected controllers below it. Buttons on the model light up while held and clear on release. Online game cards show the original title and its author.
 
 The online download instructions apply from version 0.10.0 onward. Version 0.9.0 opens remote pages for eight of these games.
 
@@ -64,7 +64,7 @@ Kart Rush and CF Transport Ship have separate downloads for desktop play and the
 
 Horizon Drive and Lujiazui Drive open in PlayLink’s current window mode. The toolbar hides when a fullscreen game is ready. Move the pointer to the top edge, tap the handle at the top center, or use the keyboard to focus the toolbar. Choose **Back to games** to return to the library. A window that was already fullscreen stays fullscreen when you leave the game.
 
-To use a pureTV Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open.
+To use a PlayLink Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open.
 
 Select a game’s cover or title on the project homepage to open it in your browser. Follow the in-game keyboard controls. [Choose a game by genre](../../../README.en.md#games) · [Browse all web games](https://ecojust.github.io/pureTV/)
 
@@ -76,7 +76,7 @@ Select a game’s cover or title on the project homepage to open it in your brow
 
 Local game APKs require Android 8.0 or later. The TV loads web assets from the installed package. Before deploying, copy dependencies hosted on CDNs or other servers into your game’s build folder and reference them with relative URLs.
 
-To check your local deployment using the Snake example above, open the game on the TV. Press OK on the remote to start, then use the directional pad to turn. The game can also receive input from a USB or Bluetooth gamepad, or a pureTV Wi-Fi controller on the same LAN. Deploy again after updating the game files.
+To check your local deployment using the Snake example above, open the game on the TV. Press OK on the remote to start, then use the directional pad to turn. The game can also receive input from a USB or Bluetooth gamepad, or a PlayLink Wi-Fi controller on the same LAN. Deploy again after updating the game files.
 
 #### Use a standalone installer
 
@@ -86,7 +86,7 @@ The original batch of 37 standalone installers includes the game assets for offl
 
 #### Use the multi-game player
 
-Open the Windows x64 player, choose a game with the arrow keys and press Enter. The player downloads the game on first launch, verifies it and opens it in your default browser. Subsequent launches use the local copy. Follow the game's own keyboard prompts, or use a pureTV Wi-Fi controller on the same LAN. Keep the player running while you play. [Download the Windows player](../../../tools/pc-games/packages/pureTV-Games.exe?raw=1)
+Open the Windows x64 player, choose a game with the arrow keys and press Enter. The player downloads the game on first launch, verifies it and opens it in your default browser. Subsequent launches use the local copy. Follow the game's own keyboard prompts, or use a PlayLink Wi-Fi controller on the same LAN. Keep the player running while you play. [Download the Windows player](../../../tools/pc-games/packages/pureTV-Games.exe?raw=1)
 
 On macOS or Linux, extract the portable ZIP, open a terminal in the extracted folder and run the following commands with Python 3.10 or later. Pass a game ID to start it directly, for example `.venv/bin/python launcher.py tetris`. [Download the portable player](../../../tools/pc-games/packages/pureTV-Games-portable.zip?raw=1)
 
@@ -102,7 +102,7 @@ Download the game’s signed Android TV APK from the controller game catalog and
 
 Open the game on the TV. Connect your phone to the same LAN and scan the QR code on the game's menu. The page on the phone becomes a virtual controller. Use its direction pad and action buttons while watching the TV. The connection display shows the occupied seat. Open the menu or pause screen to view connection details.
 
-### Connect a pureTV Wi-Fi controller
+### Connect a PlayLink Wi-Fi controller
 
 1. Choose a game in the controller game catalog, then check its controller support and button mappings for your platform. [Controller game catalog (Chinese)](../../joystick-games/README.md)
 2. Connect the controller and game device to the same reachable LAN. Open the game and press the controller's **GPIO 23 search button**. The firmware automatically connects when it finds exactly one valid service. If several games are open, close the other services or enter the game's IPv4 address and port on the controller's setup page.
@@ -116,4 +116,4 @@ The standalone macOS downloads for Backroad Rally, Alchemist’s Lattice, Bumble
 
 - TV launchers, media apps and tools live under `tv-apps/`. Each game has its own folder under `reference/joystick-games/` with its source code and APK. Historical TV releases use `android-v*` tags. Desktop manager versions use `desktop-v*`. The nine TV games covered by the 0.5.1 rules update retain their 0.5.0 certificate and support in-place upgrades from that version. [Resource catalog](../../../tv-apps/README.md) · [Game fidelity review (Chinese)](../game-releases/game-fidelity-0.5.1.md)
 - The third-party TV app catalog provides icons, covers, manifests and upstream information. [Third-party apps](../../fork/README.md) · [Oversized files and implementation notes](../../fork/OVERSIZED.md)
-- pureTV uses the MIT license. Some TV launcher code draws on Gathin23's cleanyourtv and retains the original authors' copyright and license notices. Third-party code, fonts and assets retain their respective licenses. [MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [Font OFL license](../../../tv-apps/launcher/puretv/FONT-LICENSE-OFL.txt)
+- PlayLink uses the MIT license. Some TV launcher code draws on Gathin23's cleanyourtv and retains the original authors' copyright and license notices. Third-party code, fonts and assets retain their respective licenses. [MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [Font OFL license](../../../tv-apps/launcher/puretv/FONT-LICENSE-OFL.txt)

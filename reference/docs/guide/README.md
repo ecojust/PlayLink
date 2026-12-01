@@ -1,4 +1,4 @@
-# pureTV 使用指南
+# PlayLink 使用指南
 
 **简体中文** · [English](README.en.md) · [返回首页](../../../README.md) · [开发指南](development.md)
 
@@ -50,7 +50,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 ### 在电脑上玩
 
-在「游戏」页右上角点击手柄图标，可在启动游戏前检查按键。连接 USB 或蓝牙手柄后按任意键。使用 pureTV Wi-Fi 手柄时，将它与电脑接入同一局域网，再按手柄的搜索键。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称。按住按键时，模型上的对应位置会高亮，松开后复位。线上游戏卡片在原名下显示原作者。
+在「游戏」页右上角点击手柄图标，可在启动游戏前检查按键。连接 USB 或蓝牙手柄后按任意键。使用 PlayLink Wi-Fi 手柄时，将它与电脑接入同一局域网，再按手柄的搜索键。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称。按住按键时，模型上的对应位置会高亮，松开后复位。线上游戏卡片在原名下显示原作者。
 
 线上游戏的下载方式自 0.10.0 起适用。旧版 0.9.0 会为其中八款游戏打开远程网页。
 
@@ -64,7 +64,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 《Horizon Drive》和《陆家嘴驾驶》启动时沿用管理器当前的窗口状态。全屏游戏就绪后，顶部工具栏自动收起。将鼠标移到窗口上沿、轻点顶部中央的短横条，或用键盘切换焦点到工具栏，即可选择「返回游戏列表」。如果打开游戏前窗口已经全屏，退出游戏后会保持全屏。
 
-使用管理器游玩支持 pureTV 无线手柄的游戏时，将手柄与电脑接入同一局域网，在游戏中按手柄的搜索键即可连接。
+使用管理器游玩支持 PlayLink 无线手柄的游戏时，将手柄与电脑接入同一局域网，在游戏中按手柄的搜索键即可连接。
 
 ![Manager 游戏库中，封面和名称用于游玩，电视图标位于标题右侧](../previews/manager-games-0.10.4.png)
 
@@ -78,7 +78,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 本地游戏 APK 需要 Android 8.0 或更高版本。电视从安装包中加载网页资源，部署前请将 CDN 等外部依赖放进游戏发布目录，并改用相对 URL。
 
-可以用上面的贪吃蛇示例检验本地游戏部署。打开电视上的游戏，按遥控器确认键开始，再用方向键转弯。游戏也可接收 USB／蓝牙游戏手柄或同一局域网内的 pureTV Wi-Fi 手柄输入。游戏文件更新后，从卡片重新部署。
+可以用上面的贪吃蛇示例检验本地游戏部署。打开电视上的游戏，按遥控器确认键开始，再用方向键转弯。游戏也可接收 USB／蓝牙游戏手柄或同一局域网内的 PlayLink Wi-Fi 手柄输入。游戏文件更新后，从卡片重新部署。
 
 #### 使用独立安装包
 
@@ -88,7 +88,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 #### 使用多游戏启动器
 
-Windows x64 用户打开游戏启动器，用方向键选择游戏，按回车开始。启动器首次下载并校验游戏，在默认浏览器中打开。之后可从本机缓存启动。键盘操作按各游戏画面的提示，也可以连接同一局域网内的 pureTV 无线手柄。游玩时请保持启动器运行。[下载 Windows 启动器](../../../tools/pc-games/packages/pureTV-Games.exe?raw=1)
+Windows x64 用户打开游戏启动器，用方向键选择游戏，按回车开始。启动器首次下载并校验游戏，在默认浏览器中打开。之后可从本机缓存启动。键盘操作按各游戏画面的提示，也可以连接同一局域网内的 PlayLink 无线手柄。游玩时请保持启动器运行。[下载 Windows 启动器](../../../tools/pc-games/packages/pureTV-Games.exe?raw=1)
 
 macOS 和 Linux 用户可解压便携包，在解压目录用 Python 3.10 或更新版本运行下面的命令。若要直接打开某款游戏，可在启动命令后加游戏 ID，例如 `.venv/bin/python launcher.py tetris`。[下载便携启动器](../../../tools/pc-games/packages/pureTV-Games-portable.zip?raw=1)
 
@@ -104,7 +104,7 @@ python3 -m venv .venv
 
 在电视上打开游戏，让手机接入同一局域网，扫描游戏菜单中的二维码。手机浏览器会打开虚拟手柄，在手机上按方向和动作键，看电视画面游玩。电视显示已连接的玩家席位，进入菜单或暂停时可以查看连接详情。
 
-### 连接 pureTV 无线手柄
+### 连接 PlayLink 无线手柄
 
 1. 在手柄游戏目录中选择游戏，查看该款在所用平台上的手柄支持情况和按键说明。[手柄游戏目录](../../joystick-games/README.md)
 2. 将手柄和运行游戏的电视或电脑接入同一个可互通的局域网，启动游戏。按手柄搜索键 **GPIO 23** 发现游戏。当前固件只会自动连接发现的唯一有效服务。若同时打开了其他游戏，先关闭其他服务，或在手柄配网页手动填写游戏主机的 IPv4 地址和实际端口。
@@ -118,4 +118,4 @@ Backroad Rally、炼金方阵、蜜蜂果篮、星际弹弓、雨夜维修铺、
 
 - 电视启动器、影音与工具应用位于 `tv-apps/`。游戏源码和 APK 按游戏存放在 `reference/joystick-games/`。历史电视端 `android-v*` 与电脑管理器 `desktop-v*` 各自编号。原九款电视游戏的 0.5.1 规则更新沿用 0.5.0 证书，可覆盖原版本。[完整资源目录](../../../tv-apps/README.md) · [0.5.1 规则与地图复核](../game-releases/game-fidelity-0.5.1.md)
 - 第三方电视应用另有分类目录，保留各应用的图标、封面、manifest 及上游资料。[第三方应用](../../fork/README.md) · [超限文件与复刻参考](../../fork/OVERSIZED.md)
-- pureTV 使用 MIT 许可。部分电视启动器代码参考 Gathin23 的 cleanyourtv，保留原作者的版权与许可声明。字体及其他第三方素材遵循各自许可证。[MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [字体 OFL 许可](../../../tv-apps/launcher/puretv/FONT-LICENSE-OFL.txt)
+- PlayLink 使用 MIT 许可。部分电视启动器代码参考 Gathin23 的 cleanyourtv，保留原作者的版权与许可声明。字体及其他第三方素材遵循各自许可证。[MIT](../../../LICENSE) · [NOTICE](../../../NOTICE.md) · [cleanyourtv](https://github.com/Gathin23/cleanyourtv) · [字体 OFL 许可](../../../tv-apps/launcher/puretv/FONT-LICENSE-OFL.txt)
