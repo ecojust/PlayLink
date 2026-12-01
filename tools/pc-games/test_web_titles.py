@@ -13,9 +13,9 @@ class LocalizedPlayerTests(unittest.TestCase):
             receipt = source / 'playlink-licenses' / 'source.json'
             receipt.parent.mkdir(parents=True)
             receipt.write_text(json.dumps({'apk_sha256': 'matching'}))
-            (source / 'tv.html').write_text('<title>泥地之冠</title>')
-            (source / 'android-entry.html').write_text('电视入口')
-            (source / 'controls.js').write_text('const start = "开始比赛";')
+            (source / 'tv.html').write_text('<title>泥地之冠</title>', encoding='utf-8')
+            (source / 'android-entry.html').write_text('电视入口', encoding='utf-8')
+            (source / 'controls.js').write_text('const start = "开始比赛";', encoding='utf-8')
             target = Path(tmp) / 'staging'
             target.mkdir()
             (target / 'tv.html').write_text('<title>Dirt Crown</title>')
@@ -25,11 +25,11 @@ class LocalizedPlayerTests(unittest.TestCase):
                 stage_localized_player(source, target, 'other')
             with self.assertRaisesRegex(ValueError, 'Missing Chinese game entry'):
                 stage_localized_player(source / 'missing', target, 'matching')
-            self.assertIn('Dirt Crown', (target / 'tv.html').read_text())
+            self.assertIn('Dirt Crown', (target / 'tv.html').read_text(encoding='utf-8'))
             stage_localized_player(source, target, 'matching')
-            self.assertIn('泥地之冠', (target / 'tv.html').read_text())
+            self.assertIn('泥地之冠', (target / 'tv.html').read_text(encoding='utf-8'))
             self.assertFalse((target / 'android-entry.html').exists())
             self.assertEqual(json.loads((target / 'assets-index.json').read_text()), ['tv.html', 'controls.js'])
             (target / 'android-entry.html').write_text('old')
             stage_localized_player(source, target, 'matching')
-            self.assertEqual((target / 'android-entry.html').read_text(), '电视入口')
+            self.assertEqual((target / 'android-entry.html').read_text(encoding='utf-8'), '电视入口')
