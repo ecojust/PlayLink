@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from launcher import cache_directory, fetch_game
 from player_assets import file_sha256, write_player_assets
 
 
@@ -55,11 +56,18 @@ def build(output, root=Path(__file__).resolve().parents[2], revision=None):
         apk = root / relative
         # Release workflows use sparse checkouts. Read the same signed bytes from Git
         # there so a full checkout and a sparse checkout produce identical ZIPs.
-        data = apk.read_bytes() if apk.is_file() else subprocess.check_output(
-            ['git', '-C', str(root), 'show', 'HEAD:' + relative.as_posix()])
+        if apk.is_file():
+            data = apk.read_bytes()
+        elif (root / '.git').exists():
+            data = subprocess.check_output(['git', '-C', str(root), 'show', 'HEAD:' + relative.as_posix()])
+        else:
+            data = fetch_game(game, cache_directory()).read_bytes()
         if data.startswith(b'version https://git-lfs.github.com/spec/v1\n'):
-            data = subprocess.check_output(['git', '-C', str(root), 'lfs', 'smudge', '--', relative.as_posix()],
-                                           input=data)
+            if (root / '.git').exists():
+                data = subprocess.check_output(['git', '-C', str(root), 'lfs', 'smudge', '--', relative.as_posix()],
+                                               input=data)
+            else:
+                data = fetch_game(game, cache_directory()).read_bytes()
         if len(data) != game['bytes'] or hashlib.sha256(data).hexdigest() != game['sha256']:
             raise ValueError(f'{slug}: repository APK does not match the desktop catalog')
         with zipfile.ZipFile(io.BytesIO(data)) as original:
