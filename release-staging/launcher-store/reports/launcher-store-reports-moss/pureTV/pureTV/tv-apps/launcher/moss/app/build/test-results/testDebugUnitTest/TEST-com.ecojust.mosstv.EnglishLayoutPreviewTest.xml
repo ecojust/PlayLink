@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.mosstv.EnglishLayoutPreviewTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T14:01:42" hostname="ip-10-0-133-166" time="7.437">
+  <properties/>
+  <testcase name="englishHomeUsesShippedTemplate" classname="com.ecojust.mosstv.EnglishLayoutPreviewTest" time="7.153"/>
+  <testcase name="englishAppsUseShippedTemplate" classname="com.ecojust.mosstv.EnglishLayoutPreviewTest" time="0.284"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

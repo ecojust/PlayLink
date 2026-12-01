@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.launcher.shared.AddToHomeActivityTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-01T14:01:48" hostname="ip-10-0-129-244" time="14.649">
+  <properties/>
+  <testcase name="fullHomeOffersExplicitAppsConfirmationWithoutRearranging" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="11.902"/>
+  <testcase name="missingSystemAndInvalidSvgAreRejectedBeforeAnyWrite" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.179"/>
+  <testcase name="staleSnapshotCannotOverwriteAConcurrentManagerWrite" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.247"/>
+  <testcase name="realDefaultLayoutHasFreeHomeSpaceOrAlreadyListsTheInstalledApp" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.596"/>
+  <testcase name="remoteFocusSelectionAndExplicitConfirmationAppendOneRealTile" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.355"/>
+  <testcase name="remoteCanChooseAppsAndHomeRemainsUnchanged" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.186"/>
+  <testcase name="protocolIsExportedButFullLayoutProviderRemainsShellProtected" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.073"/>
+  <testcase name="duplicateVisibleAndHiddenBlocksArePreservedWithDifferentReasons" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.171"/>
+  <testcase name="staleUninstalledBlockIsNeverDeletedOrReportedAsSuccess" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.222"/>
+  <testcase name="occupiedSelectionRequiresAnotherExplicitConfirmation" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.242"/>
+  <testcase name="malformedSavedLayoutIsNotReplacedWithDefaults" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.081"/>
+  <testcase name="latestIndependentEditsSurviveConfirmation" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.211"/>
+  <testcase name="cancelNeverWrites" classname="com.ecojust.launcher.shared.AddToHomeActivityTest" time="0.182"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

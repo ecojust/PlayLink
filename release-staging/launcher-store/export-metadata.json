@@ -1,0 +1,1211 @@
+{
+  "sourceSha": "ec620911ab77a8b5720f9c2856e212c4b29a517c",
+  "runId": "46662068218",
+  "runUrl": "https://github.com/ecojust/pureTV/actions/runs/46662068218",
+  "buildResult": "success",
+  "signResult": "success",
+  "reportDownload": "success",
+  "files": [
+    {
+      "path": "release/puretv/pureTV-0.5.2.apk",
+      "bytes": 860309,
+      "sha256": "ff5bc81fb4ea2cb7c9b3ad0d6f793c5bdd53f29590c9a98c30d30ac89c2f6f63"
+    },
+    {
+      "path": "release/puretv/metadata.json",
+      "bytes": 590,
+      "sha256": "37675ecbaa08bc48dcc73c4978cc65fb0c2ec75fcf7002ff91779353112160c7"
+    },
+    {
+      "path": "release/puretv/SHA256SUMS.txt",
+      "bytes": 83,
+      "sha256": "037913625024525ab64ac624d43f61a7436178de4c43aec468b0153222647a70"
+    },
+    {
+      "path": "release/puretv/previews/home-render.png",
+      "bytes": 65553,
+      "sha256": "ecd7d42cd70885eb45e30d7a692076ae76c37e50cb268d3c56ab21a91a7bf537"
+    },
+    {
+      "path": "release/puretv/previews/apps-render.png",
+      "bytes": 62874,
+      "sha256": "cfe84cacd2f17ab67b7c1110af7f79171edab111501b6a395729c2fcf9d2498e"
+    },
+    {
+      "path": "release/puretv/previews/home-render.en.png",
+      "bytes": 63149,
+      "sha256": "e95c9471f0cb5449b2481c723cd86f3430b9a5abf86af2f0dd53fbd6c18a986e"
+    },
+    {
+      "path": "release/puretv/previews/apps-render.en.png",
+      "bytes": 62809,
+      "sha256": "da338f014261253026201dbd5a2daa6e8c77fb6783930bf0abd8cf6a97b850e8"
+    },
+    {
+      "path": "release/puretv/previews/add-to-home.png",
+      "bytes": 41659,
+      "sha256": "dfd21f84892e8c6c5c17d8cba583e9d2ae1e5b0c6de3a54e37f35e4175c5863d"
+    },
+    {
+      "path": "release/nova/NovaTV-0.5.1.apk",
+      "bytes": 515830,
+      "sha256": "9ca14d41665bead9cff661bd79bbb1af44cf69ebadf83229006cde2e4d7997a2"
+    },
+    {
+      "path": "release/nova/metadata.json",
+      "bytes": 587,
+      "sha256": "b5b4d53f38e6ed74907f1c312e22e12035afa94fcd219c4e2159b5f3b468b51a"
+    },
+    {
+      "path": "release/nova/SHA256SUMS.txt",
+      "bytes": 83,
+      "sha256": "ab4024de4286dc8a39fce947cfe517c3bd7250c92cc74e8765a1590780854d8f"
+    },
+    {
+      "path": "release/nova/previews/home-render.png",
+      "bytes": 1453783,
+      "sha256": "c415045983e8ea8b43c19dfc06a0a21d2f5b0bd1f4f44f8af31e34390492fa43"
+    },
+    {
+      "path": "release/nova/previews/apps-render.png",
+      "bytes": 46174,
+      "sha256": "63925efdf273ea737c65585e6a0ca37b674084acee6857cbae5b418addbadedb"
+    },
+    {
+      "path": "release/nova/previews/home-render.en.png",
+      "bytes": 1455116,
+      "sha256": "82aa9a133618450c2692f892cbcb7b30838065f6ac8330bec303db423053feb9"
+    },
+    {
+      "path": "release/nova/previews/apps-render.en.png",
+      "bytes": 45230,
+      "sha256": "00e6b60d80dfcdd1d07471c7efd1307b74b3abea96dd9e11c3bb5aca61814dd2"
+    },
+    {
+      "path": "release/nova/previews/add-to-home.png",
+      "bytes": 38110,
+      "sha256": "a8493276f9a01640b64a40fc24cadffa77ad4e32b995d5014901e1f47bad05d6"
+    },
+    {
+      "path": "release/aster/AsterTV-0.5.1.apk",
+      "bytes": 458416,
+      "sha256": "b2206e720b57de48c4a884e1f47985d1a8cdd9bbf5d4c29e51ed7836f7a44312"
+    },
+    {
+      "path": "release/aster/metadata.json",
+      "bytes": 590,
+      "sha256": "02488c1242ce40b2d30f92d4f72fed30ce6028b3d09a1050afbd7eedf58093d4"
+    },
+    {
+      "path": "release/aster/SHA256SUMS.txt",
+      "bytes": 84,
+      "sha256": "8f55eddbed5c3585bf605fb52181423f4cb482028fdd688de826667afe0ec4c8"
+    },
+    {
+      "path": "release/aster/previews/home-render.png",
+      "bytes": 292793,
+      "sha256": "ccd19f6c27faabc2e88baf5a6b6be2b75f0ba53c5c868b245653f2e4b192526c"
+    },
+    {
+      "path": "release/aster/previews/apps-render.png",
+      "bytes": 60831,
+      "sha256": "4e23a94ca92361ecff60e8bf845beed12e26c8b1623a79d1074eb612f267d15f"
+    },
+    {
+      "path": "release/aster/previews/home-render.en.png",
+      "bytes": 293488,
+      "sha256": "3e59d498f9fb46ddd4f0a7955400323106672e70ef412fec480171be2029183c"
+    },
+    {
+      "path": "release/aster/previews/apps-render.en.png",
+      "bytes": 56188,
+      "sha256": "26c1be711942ca7ae5e275454ea2272aef90b19d0266a254c6b1c48cf8eebf32"
+    },
+    {
+      "path": "release/aster/previews/add-to-home.png",
+      "bytes": 39298,
+      "sha256": "f65c52b3ce8f9ac3f6f42cebeefd855c0128c6348affbdc5021472c282c41acb"
+    },
+    {
+      "path": "release/sol/SolTV-0.5.1.apk",
+      "bytes": 454390,
+      "sha256": "cfc6afe32a90dfddee5afc2d72d95e4c0f8e8c49cb4e7d4887fde030d098f5ec"
+    },
+    {
+      "path": "release/sol/metadata.json",
+      "bytes": 584,
+      "sha256": "8a60516b7f74b075ac513778875fcf5a7515610736a5b8a0c63f5fc1d6da7813"
+    },
+    {
+      "path": "release/sol/SHA256SUMS.txt",
+      "bytes": 82,
+      "sha256": "1cd8251fa6287a18e90d336d6113b292c71e4203569054543dfb7b1047d69e5b"
+    },
+    {
+      "path": "release/sol/previews/home-render.png",
+      "bytes": 105838,
+      "sha256": "f5c3a705fc7464f7e96a51089cef0033e5525f2e8e6c9780f3af97715716da91"
+    },
+    {
+      "path": "release/sol/previews/apps-render.png",
+      "bytes": 68704,
+      "sha256": "6b9a4ef67400d4ceda5656b58c9c29eb827b827748109121c2ae1037fc35612c"
+    },
+    {
+      "path": "release/sol/previews/home-render.en.png",
+      "bytes": 104655,
+      "sha256": "4861db57fbcae44ffeb44c9cade14efedf8e997f6864b63bf3be7d3ba9210295"
+    },
+    {
+      "path": "release/sol/previews/apps-render.en.png",
+      "bytes": 63944,
+      "sha256": "423a38d3667c1c9a0a837e1c212b4778e3698a4b1253549457d66ad1ef24e3b6"
+    },
+    {
+      "path": "release/sol/previews/add-to-home.png",
+      "bytes": 42269,
+      "sha256": "9149c0af530a88f8fdc91f0cf2f908af9b0f84c5d42155a50816b1eb4dd264f7"
+    },
+    {
+      "path": "release/moss/MossTV-0.5.1.apk",
+      "bytes": 503542,
+      "sha256": "36c66c1a7528ff4a5e082e0d6940ea4f517e1c7965c0de7156da6f5b67966379"
+    },
+    {
+      "path": "release/moss/metadata.json",
+      "bytes": 587,
+      "sha256": "1ff4832d3b77eaba0b3d35d98c274644c14715cb601fe111e17ed30e505b26eb"
+    },
+    {
+      "path": "release/moss/SHA256SUMS.txt",
+      "bytes": 83,
+      "sha256": "226a77d7ead218acc46414dfacb0677468fe8a60c3b51ee4267b3d4638bfc6c8"
+    },
+    {
+      "path": "release/moss/previews/home-render.png",
+      "bytes": 1817964,
+      "sha256": "9a7972be2c7cebdbc914165e2f16a436ab243b84bb172ac8444655bf15373fae"
+    },
+    {
+      "path": "release/moss/previews/apps-render.png",
+      "bytes": 63292,
+      "sha256": "a00b9214224fea50948f1672a640793085060c382016467162eca1bc765abb23"
+    },
+    {
+      "path": "release/moss/previews/home-render.en.png",
+      "bytes": 1821076,
+      "sha256": "c59649b3709b5db5abee4f1060dc489d541a2cab895a131f390279b1726b450a"
+    },
+    {
+      "path": "release/moss/previews/apps-render.en.png",
+      "bytes": 61188,
+      "sha256": "960d1923f7be5dd5e7d710eb3d5514e9a0d03cf2b9b43c2259f17fc9c6ed3a25"
+    },
+    {
+      "path": "release/moss/previews/add-to-home.png",
+      "bytes": 40694,
+      "sha256": "9f2b974e1d3e69ee1a9598c2dffecbd54d05d5711e7f6c15d5a04be01b0c2ccb"
+    },
+    {
+      "path": "release/forma/FormaTV-0.5.1.apk",
+      "bytes": 458486,
+      "sha256": "5903e2f8b9b57b91e4ecd91cf9911cf4efdd5d387ef16a6889ea5eb219b13254"
+    },
+    {
+      "path": "release/forma/metadata.json",
+      "bytes": 590,
+      "sha256": "22ff42d9e962ab18d69830a1d78c7b46f573d0c863f48799fbb4b9cabb888e91"
+    },
+    {
+      "path": "release/forma/SHA256SUMS.txt",
+      "bytes": 84,
+      "sha256": "e0b38bccba0edb12271677f958eb01a376307014d3cf4d3918ec378db0e9a154"
+    },
+    {
+      "path": "release/forma/previews/home-render.png",
+      "bytes": 119754,
+      "sha256": "2004f9236034c0762b59616b523b99ae2ef5070962f34766dba2062d616a2385"
+    },
+    {
+      "path": "release/forma/previews/apps-render.png",
+      "bytes": 70651,
+      "sha256": "d062dd25917a96c3580747947ca292b349987ebc3b2d9a74fd173e952bd586d9"
+    },
+    {
+      "path": "release/forma/previews/home-render.en.png",
+      "bytes": 113619,
+      "sha256": "e74af051d42bc22e0b5e0eb11a3cf4150e6d1ec919fde52a256fe91f0df43544"
+    },
+    {
+      "path": "release/forma/previews/apps-render.en.png",
+      "bytes": 64737,
+      "sha256": "747f40d7b85808c7854f471532b8ac05f039f2ad1ad50b6fd8f6a2239e501bf8"
+    },
+    {
+      "path": "release/forma/previews/add-to-home.png",
+      "bytes": 42147,
+      "sha256": "1ea6a3e213122cbc62321e070500863cdd56ae53e1967fa35732f20ea0da27da"
+    },
+    {
+      "path": "release/mono/MonoTV-0.5.1.apk",
+      "bytes": 458486,
+      "sha256": "3eb2a46ca14df0bf487e448c5c9669791255f1e7c48b35f56b2a14e5d8af0c79"
+    },
+    {
+      "path": "release/mono/metadata.json",
+      "bytes": 587,
+      "sha256": "fc58e08fac6ebfe15ef7e4abd315e897fb8428ce4e5516fffa1bafb64250db67"
+    },
+    {
+      "path": "release/mono/SHA256SUMS.txt",
+      "bytes": 83,
+      "sha256": "6c7de03acb69bba56c6e1ff257cd0e25283ee55a7e1e723d2a4b482be0624313"
+    },
+    {
+      "path": "release/mono/previews/home-render.png",
+      "bytes": 153110,
+      "sha256": "39ff6409abe8afdd75f2e7ec1a0b3fca6ea5153cbe48bac88e07b39a2a8d0f82"
+    },
+    {
+      "path": "release/mono/previews/apps-render.png",
+      "bytes": 60608,
+      "sha256": "a0cb73085559e4165d15f1387c91756f364ef88f319d097a62e4727d8baa97ae"
+    },
+    {
+      "path": "release/mono/previews/home-render.en.png",
+      "bytes": 154091,
+      "sha256": "8e756af38a2184cc1badf9ccb59903a1ddd66ddfaabc27cdd13037c07a378b3f"
+    },
+    {
+      "path": "release/mono/previews/apps-render.en.png",
+      "bytes": 62423,
+      "sha256": "7ea1322c20df0c48ac51325402e10de302d822d38fb99a5150a1f4dde6e18070"
+    },
+    {
+      "path": "release/mono/previews/add-to-home.png",
+      "bytes": 40739,
+      "sha256": "40c9d8e1acbcf4cb377ae1caa31d5bad70eeeeb62d6e5a0cd35d4f7935ebe6b1"
+    },
+    {
+      "path": "release/drift/DriftTV-0.5.1.apk",
+      "bytes": 491254,
+      "sha256": "0e9c481da3db3a2565ef364df069ac54aecf2472e59861695dc2311db29a556a"
+    },
+    {
+      "path": "release/drift/metadata.json",
+      "bytes": 590,
+      "sha256": "3c9fcf573439f7e60553330bed718445247064dca22f862202e6435bf22fe526"
+    },
+    {
+      "path": "release/drift/SHA256SUMS.txt",
+      "bytes": 84,
+      "sha256": "15918dd19a224b738bcb509042aae3f8ce154d920d77612180374fe82c544d74"
+    },
+    {
+      "path": "release/drift/previews/home-render.png",
+      "bytes": 1111322,
+      "sha256": "689e12993ee873b9e430117720aa8dbeeb7d1321322cc3ae01e9fdb05a472ddf"
+    },
+    {
+      "path": "release/drift/previews/apps-render.png",
+      "bytes": 69638,
+      "sha256": "7c289d32a2a5aa21612b9d82872f2a2a663419e16d2bec149271592baacf96a0"
+    },
+    {
+      "path": "release/drift/previews/home-render.en.png",
+      "bytes": 1112737,
+      "sha256": "1d825efc386613c024351d759fbf82f4c5f8938ac0ce2c19e52888d10e0b49a4"
+    },
+    {
+      "path": "release/drift/previews/apps-render.en.png",
+      "bytes": 63383,
+      "sha256": "4b652f8b6957986d5400d326025113d4c8187d1b85db9c4cb187c403657637f2"
+    },
+    {
+      "path": "release/drift/previews/add-to-home.png",
+      "bytes": 40722,
+      "sha256": "750d01f4bf9fea7aa3330a900f6ba4411be97660dbbf3d7844ee51bb7cb35ebc"
+    },
+    {
+      "path": "release/circuit/CircuitTV-0.5.1.apk",
+      "bytes": 454320,
+      "sha256": "547773f6bef5e1020c349efb127463ede1bd261781e7644dfb05a51384d96d8f"
+    },
+    {
+      "path": "release/circuit/metadata.json",
+      "bytes": 596,
+      "sha256": "81f5ffab697189a5f4919117eb8db5463633108e1d272b136b4e4b9ba9ab36c4"
+    },
+    {
+      "path": "release/circuit/SHA256SUMS.txt",
+      "bytes": 86,
+      "sha256": "5c789c950e779fd9690590552d2a9ae17ee04fc2be6feb342a811cc9183d1170"
+    },
+    {
+      "path": "release/circuit/previews/home-render.png",
+      "bytes": 313199,
+      "sha256": "7f379b2d9dbcc1feb53ab9b1490c6a4664c961f5db32a7265a7007622c53cc0b"
+    },
+    {
+      "path": "release/circuit/previews/apps-render.png",
+      "bytes": 57048,
+      "sha256": "5c26770fb20c3e9bb14b5958d93c0545280acc0cb5ef5a27f202530862653161"
+    },
+    {
+      "path": "release/circuit/previews/home-render.en.png",
+      "bytes": 308464,
+      "sha256": "5a48bbca15db41a718f9ea8f675f345b04546d2da2550036473d200ebcd9cb71"
+    },
+    {
+      "path": "release/circuit/previews/apps-render.en.png",
+      "bytes": 54049,
+      "sha256": "e189318a12bff93e39bc33e5db72e5ed0295ccfdc252ee577e136ce290be5a6d"
+    },
+    {
+      "path": "release/circuit/previews/add-to-home.png",
+      "bytes": 40239,
+      "sha256": "c4f7c6934a11eb10cbac568e3ecba9d5181f0e538650b6aa9315fbd8d3030cdd"
+    },
+    {
+      "path": "release/pixel/PixelTV-0.5.1.apk",
+      "bytes": 462582,
+      "sha256": "e23960d89e70ec77e0b5930d877b47086197b51133c9e09d5732edd6951a21fa"
+    },
+    {
+      "path": "release/pixel/metadata.json",
+      "bytes": 590,
+      "sha256": "abe33640a2b436157e4c8763f5b353c69c9b2b03472b0d56ef107702cfe190e8"
+    },
+    {
+      "path": "release/pixel/SHA256SUMS.txt",
+      "bytes": 84,
+      "sha256": "cf946b93cf85c5ccd18cce8eb3c222695e730b27f5a25e4f1b981c695b572dd7"
+    },
+    {
+      "path": "release/pixel/previews/home-render.png",
+      "bytes": 159180,
+      "sha256": "73c364a6c89ddbbdce8f62e93a5ab00a5606fdc38d04cd08122c2d73ac314a6e"
+    },
+    {
+      "path": "release/pixel/previews/apps-render.png",
+      "bytes": 47385,
+      "sha256": "d5a19b2ddf23381c70b697510eb351e8aab9bc6bbe40b10d66af3f3f5df3ed02"
+    },
+    {
+      "path": "release/pixel/previews/home-render.en.png",
+      "bytes": 157464,
+      "sha256": "dabae802ebdc69b84842b52327f46ee51fd682e8e63fd7ad1d47ea98d51b076f"
+    },
+    {
+      "path": "release/pixel/previews/apps-render.en.png",
+      "bytes": 46222,
+      "sha256": "da72a0e8d812c50deaa290f60dd05051cb90a20f1146f76104b7141d00fdaf6c"
+    },
+    {
+      "path": "release/pixel/previews/add-to-home.png",
+      "bytes": 40355,
+      "sha256": "c566deabe4e06ec99412a5c9fd77654abdd8ccc6f344bc66ca277bbb98bd3d2e"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/_temp/launcher-build.log",
+      "bytes": 6538,
+      "sha256": "205ba9cb2c7b0e81e5dd1f6df62d17b5c337419af61df82485b0f9adf6b481b3"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/_temp/launcher-previews/add-to-home.png",
+      "bytes": 39298,
+      "sha256": "f65c52b3ce8f9ac3f6f42cebeefd855c0128c6348affbdc5021472c282c41acb"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 56188,
+      "sha256": "26c1be711942ca7ae5e275454ea2272aef90b19d0266a254c6b1c48cf8eebf32"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/_temp/launcher-previews/apps-render.png",
+      "bytes": 60831,
+      "sha256": "4e23a94ca92361ecff60e8bf845beed12e26c8b1623a79d1074eb612f267d15f"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/_temp/launcher-previews/home-render.en.png",
+      "bytes": 293488,
+      "sha256": "3e59d498f9fb46ddd4f0a7955400323106672e70ef412fec480171be2029183c"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/_temp/launcher-previews/home-render.png",
+      "bytes": 292793,
+      "sha256": "ccd19f6c27faabc2e88baf5a6b6be2b75f0ba53c5c868b245653f2e4b192526c"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/reports/lint-results-debug.xml",
+      "bytes": 118701,
+      "sha256": "b574c97e068df08eea4aa87b4fb1b5d5e44e92cc7accd2bd4e12a20ea495af80"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.EnglishLayoutPreviewTest.xml",
+      "bytes": 618,
+      "sha256": "bfc4e1301859bcf6054c3da5cc2710245f0c04c9108b11bb4991c184174afed2"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.ExternalShortcutsTest.xml",
+      "bytes": 1350,
+      "sha256": "a3f288ecb5994a04b5221656a7ec842ce00f8070eef4919ee12047b6e761c208"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.LauncherLayoutTest.xml",
+      "bytes": 1797,
+      "sha256": "4ca1539a714f99ef6915a957934110e54bc2c70948b5c6f23e45dc55aa5f5cf1"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.LayoutLocaleTest.xml",
+      "bytes": 600,
+      "sha256": "0666401f56a0f0a386b46ef7310f40fe3755d726e5f586a18d901e420449314b"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.MinimalLayoutTest.xml",
+      "bytes": 750,
+      "sha256": "8af3767bf6813251a1b70475f265e585ed2c3e37abd5e7ec3f596e36cb0d1f1a"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.NavigationTest.xml",
+      "bytes": 1930,
+      "sha256": "e8a2469f68949ea49c5a86c6c93a9d1c93573f6e753d24324384d09ee354479f"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.SvgRenderingTest.xml",
+      "bytes": 875,
+      "sha256": "4e19461d6efd8946c5e0eb52ddb3622c9b2cc3ca17dd64347cd3640122c1be79"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.astertv.WallpaperDownloadTest.xml",
+      "bytes": 795,
+      "sha256": "7d9a673b608d23eea6afe556dee15cd87b4551b119b653f5830a14a754d338af"
+    },
+    {
+      "path": "reports/launcher-store-reports-aster/pureTV/pureTV/tv-apps/launcher/aster/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2247,
+      "sha256": "aec3b253f6fe88796a9718276630e10ae378b4d8ce84fa35c1fd794ce06f00d2"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/_temp/launcher-build.log",
+      "bytes": 6540,
+      "sha256": "141170d709141814ad205339c76b92bcc2a09d6676399e8bb3dbe1a4142deff5"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/_temp/launcher-previews/add-to-home.png",
+      "bytes": 40239,
+      "sha256": "c4f7c6934a11eb10cbac568e3ecba9d5181f0e538650b6aa9315fbd8d3030cdd"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 54049,
+      "sha256": "e189318a12bff93e39bc33e5db72e5ed0295ccfdc252ee577e136ce290be5a6d"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/_temp/launcher-previews/apps-render.png",
+      "bytes": 57048,
+      "sha256": "5c26770fb20c3e9bb14b5958d93c0545280acc0cb5ef5a27f202530862653161"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/_temp/launcher-previews/home-render.en.png",
+      "bytes": 308464,
+      "sha256": "5a48bbca15db41a718f9ea8f675f345b04546d2da2550036473d200ebcd9cb71"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/_temp/launcher-previews/home-render.png",
+      "bytes": 313199,
+      "sha256": "7f379b2d9dbcc1feb53ab9b1490c6a4664c961f5db32a7265a7007622c53cc0b"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/reports/lint-results-debug.xml",
+      "bytes": 118893,
+      "sha256": "1211f2915a69d6ac016e09e665fdd342e26f312dbcb85c8702e6f8e8ae972075"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.EnglishLayoutPreviewTest.xml",
+      "bytes": 625,
+      "sha256": "5bb484fac3bc9010dcf17bc374418fd55dad4e4679dbc34efac9ce7709c43202"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.ExternalShortcutsTest.xml",
+      "bytes": 1369,
+      "sha256": "a81ba5c612a24f0c7b49fa915b4ffc5a1f708cdbf4bd0656475171b9b27ac9ad"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.LauncherLayoutTest.xml",
+      "bytes": 1818,
+      "sha256": "28fddfcc35ee70efe587cffcc1f517ba42b27e42ea9d71cff18542843996626b"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.LayoutLocaleTest.xml",
+      "bytes": 606,
+      "sha256": "2541e21dba62a270aa8f4fbaf41891654f73d90116d1f99769227fe6fdc3d268"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.MinimalLayoutTest.xml",
+      "bytes": 758,
+      "sha256": "6d27f85e46c5a50b0c91394ec87f2571738301a1c7b3015e52f7d09f23d2da87"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.NavigationTest.xml",
+      "bytes": 1954,
+      "sha256": "e54c36f369f358ec16cbefa6507db8e5a21326832969211ccdc07bee51cf933e"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.SvgRenderingTest.xml",
+      "bytes": 885,
+      "sha256": "f927e0d794f82507bcdaeb183e9a23b191267a71f6a3be1008ec891c49b6fd61"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.circuittv.WallpaperDownloadTest.xml",
+      "bytes": 804,
+      "sha256": "42aa57838f4146c5f014320228c53c2c84498c52c663310c138e116b2cb0c062"
+    },
+    {
+      "path": "reports/launcher-store-reports-circuit/pureTV/pureTV/tv-apps/launcher/circuit/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2247,
+      "sha256": "be92d518f253dd91925ff60f1baeadf011f990fd55e62cbae6284f31a0947bc5"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/_temp/launcher-build.log",
+      "bytes": 6538,
+      "sha256": "76c2f42dee7c3ec2f6858a9ceb9d96fedcf7da8e31dec8b0c72de1f0c59e088c"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/_temp/launcher-previews/add-to-home.png",
+      "bytes": 40722,
+      "sha256": "750d01f4bf9fea7aa3330a900f6ba4411be97660dbbf3d7844ee51bb7cb35ebc"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 63383,
+      "sha256": "4b652f8b6957986d5400d326025113d4c8187d1b85db9c4cb187c403657637f2"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/_temp/launcher-previews/apps-render.png",
+      "bytes": 69638,
+      "sha256": "7c289d32a2a5aa21612b9d82872f2a2a663419e16d2bec149271592baacf96a0"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/_temp/launcher-previews/home-render.en.png",
+      "bytes": 1112737,
+      "sha256": "1d825efc386613c024351d759fbf82f4c5f8938ac0ce2c19e52888d10e0b49a4"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/_temp/launcher-previews/home-render.png",
+      "bytes": 1111322,
+      "sha256": "689e12993ee873b9e430117720aa8dbeeb7d1321322cc3ae01e9fdb05a472ddf"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/reports/lint-results-debug.xml",
+      "bytes": 118711,
+      "sha256": "8aad3736f8654248ea64d1ff7a29e4056d19a863ea707828117037a015b0e44f"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.EnglishLayoutPreviewTest.xml",
+      "bytes": 621,
+      "sha256": "6d2320277346796721d0adad944a89fd20d1bafbba5f83ec071b2b7a017a399e"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.ExternalShortcutsTest.xml",
+      "bytes": 1353,
+      "sha256": "df74fadcef2bb6767dd8bfe7ce03f9e69f2a03a878811f8e25b6d857a94e65b7"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.LauncherLayoutTest.xml",
+      "bytes": 1944,
+      "sha256": "466228a36be28f699fc111b926c4c698871745621cc23e34948d963aba49bb8c"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.LayoutLocaleTest.xml",
+      "bytes": 602,
+      "sha256": "a59afb9739062a9a38126a621a01211732203ff6fe0c3f343f0efec7c3c9b470"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.MinimalLayoutTest.xml",
+      "bytes": 752,
+      "sha256": "09be25d970bcce63decc51ca00348f3f015dc1abe748150173faab7bed2e3cbc"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.NavigationTest.xml",
+      "bytes": 1932,
+      "sha256": "0b24e35a7c4d7a7869d97b913c5f6df39447412dfd825ebc2c209bc06c9c75a6"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.SvgRenderingTest.xml",
+      "bytes": 877,
+      "sha256": "dcb6abac41f5469d3b22d8117266f8fc442c9c63af4ff78e56661d0c68fc41e5"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.drifttv.WallpaperDownloadTest.xml",
+      "bytes": 799,
+      "sha256": "15f568ac3f6eca098b31b9e4cbefd711d5a5e75462167c7fa44ff09ff6d87835"
+    },
+    {
+      "path": "reports/launcher-store-reports-drift/pureTV/pureTV/tv-apps/launcher/drift/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2251,
+      "sha256": "3c2b88229de35a1a0fde0eb4680e86487375f05ec5da9e2c1699bc0c98241cb5"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/_temp/launcher-build.log",
+      "bytes": 6538,
+      "sha256": "37152abbf01ae611fac75a5a084c598c6270a0863bc2033c77d107d9d0d8f715"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/_temp/launcher-previews/add-to-home.png",
+      "bytes": 42147,
+      "sha256": "1ea6a3e213122cbc62321e070500863cdd56ae53e1967fa35732f20ea0da27da"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 64737,
+      "sha256": "747f40d7b85808c7854f471532b8ac05f039f2ad1ad50b6fd8f6a2239e501bf8"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/_temp/launcher-previews/apps-render.png",
+      "bytes": 70651,
+      "sha256": "d062dd25917a96c3580747947ca292b349987ebc3b2d9a74fd173e952bd586d9"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/_temp/launcher-previews/home-render.en.png",
+      "bytes": 113619,
+      "sha256": "e74af051d42bc22e0b5e0eb11a3cf4150e6d1ec919fde52a256fe91f0df43544"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/_temp/launcher-previews/home-render.png",
+      "bytes": 119754,
+      "sha256": "2004f9236034c0762b59616b523b99ae2ef5070962f34766dba2062d616a2385"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/reports/lint-results-debug.xml",
+      "bytes": 117806,
+      "sha256": "f5341ac473d2021e3c5ee438c4e9f729e721b02341a16bb3a9830a6d56b0155b"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.EnglishLayoutPreviewTest.xml",
+      "bytes": 620,
+      "sha256": "cbd75117bfa2833f526495a399b7e9b2156c412bca3536b4dfff7d76a6e79a19"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.ExternalShortcutsTest.xml",
+      "bytes": 1354,
+      "sha256": "d0081f9685381c593b520b2c2cc4f37c3008ca514b72e63a53ecffbed59e1c89"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.LauncherLayoutTest.xml",
+      "bytes": 1944,
+      "sha256": "cfa74cb243152a4dff72744241607fb710eabee313f0a9f6ad5009ef931d467b"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.LayoutLocaleTest.xml",
+      "bytes": 601,
+      "sha256": "d10224fe3780d75044aa008e55e61d4c7840929234fb2a47b92f04559c489f32"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.MinimalLayoutTest.xml",
+      "bytes": 749,
+      "sha256": "a9ac6681ae4a965e1933dd65ae92554d247b5b1454fe24fa84c780a660c47c66"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.NavigationTest.xml",
+      "bytes": 1934,
+      "sha256": "aecea11951fa83de9f09b8dbb8c7a0b42f3c23f8a8dc4f3fc403dde283858a32"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.SvgRenderingTest.xml",
+      "bytes": 877,
+      "sha256": "d37fdffa37f858f79f30d75fbdc339f51b9be56e4df8198b02967f4a2b6f4848"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.formatv.WallpaperDownloadTest.xml",
+      "bytes": 797,
+      "sha256": "c19c232b8e6c6e485ef9f4e7c16802c03b68ec2a5819cb297228aeda6cf8419f"
+    },
+    {
+      "path": "reports/launcher-store-reports-forma/pureTV/pureTV/tv-apps/launcher/forma/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2251,
+      "sha256": "d9021f9c80542eafe8ef575d8d4c50fa26056bae295b73fd3772fc211dedf831"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/_temp/launcher-build.log",
+      "bytes": 6536,
+      "sha256": "280c55a19daf880cb993ca4ae2d30e2171a01ab84615dfd271d5efe4cf93fa7c"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/_temp/launcher-previews/add-to-home.png",
+      "bytes": 40739,
+      "sha256": "40c9d8e1acbcf4cb377ae1caa31d5bad70eeeeb62d6e5a0cd35d4f7935ebe6b1"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 62423,
+      "sha256": "7ea1322c20df0c48ac51325402e10de302d822d38fb99a5150a1f4dde6e18070"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/_temp/launcher-previews/apps-render.png",
+      "bytes": 60608,
+      "sha256": "a0cb73085559e4165d15f1387c91756f364ef88f319d097a62e4727d8baa97ae"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/_temp/launcher-previews/home-render.en.png",
+      "bytes": 154091,
+      "sha256": "8e756af38a2184cc1badf9ccb59903a1ddd66ddfaabc27cdd13037c07a378b3f"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/_temp/launcher-previews/home-render.png",
+      "bytes": 153110,
+      "sha256": "39ff6409abe8afdd75f2e7ec1a0b3fca6ea5153cbe48bac88e07b39a2a8d0f82"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/reports/lint-results-debug.xml",
+      "bytes": 117711,
+      "sha256": "8b3b7fdc9f48545aba7039746ef255a1453ac8c31447f01173c9ae44623bf665"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2249,
+      "sha256": "b378ec014e090aa671ca37d3caf5ccea4fe352fde69d70168fc00783a54e65c1"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.EnglishLayoutPreviewTest.xml",
+      "bytes": 614,
+      "sha256": "ca8ecdff572be8410e67028845b6ac896966aab3795670707dae0ffc0d2ba2db"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.ExternalShortcutsTest.xml",
+      "bytes": 1343,
+      "sha256": "a9ee74314ab864df0b428b4c3158a299ddb7ac08a04ddf1e811c743a9ccde080"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.LauncherLayoutTest.xml",
+      "bytes": 1930,
+      "sha256": "e68dfd79f0e2e43c8a54e7df45df2dddfcfe4e8f620453edad223fdf8529e009"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.LayoutLocaleTest.xml",
+      "bytes": 596,
+      "sha256": "8cd5c4db84f55bce3cc4ee67af57bfd6d9ab2acdc5bc9717d3c540936fcbfc0a"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.MinimalLayoutTest.xml",
+      "bytes": 746,
+      "sha256": "361b9048b657fd8160396d809e5c37a06ecd97b13fcf94e9642b0fcff99829c2"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.NavigationTest.xml",
+      "bytes": 1919,
+      "sha256": "bc6f11ababc04d1a8e203d6e47b1e35a2eca16bcbb8e729bc466b26bde77a223"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.SvgRenderingTest.xml",
+      "bytes": 870,
+      "sha256": "18085938e7d4437c3494619a390323d60e4bdd8f5c699c51150ea6589514ec8d"
+    },
+    {
+      "path": "reports/launcher-store-reports-mono/pureTV/pureTV/tv-apps/launcher/mono/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.monotv.WallpaperDownloadTest.xml",
+      "bytes": 790,
+      "sha256": "10bbb23c5e7d520393e3fa50ba6ef75ea2cf21ea2cb3599c6db1cfc5fbf21294"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/_temp/launcher-build.log",
+      "bytes": 6537,
+      "sha256": "54efc4fc69ee56c3e3e5d5611b5d638136dc7f97122f99e8648b499efaefff38"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/_temp/launcher-previews/add-to-home.png",
+      "bytes": 40694,
+      "sha256": "9f2b974e1d3e69ee1a9598c2dffecbd54d05d5711e7f6c15d5a04be01b0c2ccb"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 61188,
+      "sha256": "960d1923f7be5dd5e7d710eb3d5514e9a0d03cf2b9b43c2259f17fc9c6ed3a25"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/_temp/launcher-previews/apps-render.png",
+      "bytes": 63292,
+      "sha256": "a00b9214224fea50948f1672a640793085060c382016467162eca1bc765abb23"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/_temp/launcher-previews/home-render.en.png",
+      "bytes": 1821076,
+      "sha256": "c59649b3709b5db5abee4f1060dc489d541a2cab895a131f390279b1726b450a"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/_temp/launcher-previews/home-render.png",
+      "bytes": 1817964,
+      "sha256": "9a7972be2c7cebdbc914165e2f16a436ab243b84bb172ac8444655bf15373fae"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/reports/lint-results-debug.xml",
+      "bytes": 118615,
+      "sha256": "aa2bad686b9b79f5dfba6ca1ea3b2c59b7416260d6ba18d660701a7f86e133b4"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2250,
+      "sha256": "3a01b536f755ccc60ae97b0407b41f8a8bbdf97ec9df719c1c532cd341828cdf"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.EnglishLayoutPreviewTest.xml",
+      "bytes": 616,
+      "sha256": "654680a0256773a1a9848242e8b2e6126ce422139e7f45739c9f44216f01222f"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.ExternalShortcutsTest.xml",
+      "bytes": 1346,
+      "sha256": "d0067e0dede7f75139e6ec95191d9191f7f1fb144d1fcfdaf4c4603752f80af7"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.LauncherLayoutTest.xml",
+      "bytes": 1933,
+      "sha256": "1507223750078f618a11b68ad832598967116118ede32aa4415415b7e9ccffa1"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.LayoutLocaleTest.xml",
+      "bytes": 599,
+      "sha256": "a36eb9cb487c7b84e463579c7bf7cf322e51496f9aaa69c46079de2e57e118f6"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.MinimalLayoutTest.xml",
+      "bytes": 748,
+      "sha256": "ab6e426601b38fb188057010ff3e6560a4a099f96e7d8602d861b3197f174b11"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.NavigationTest.xml",
+      "bytes": 1921,
+      "sha256": "aae9cb832f002e6b24e2ce29b1767c862f96fafbc523647af663d2f088d13f62"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.SvgRenderingTest.xml",
+      "bytes": 871,
+      "sha256": "409ddd6fedbd9ea3dbf307ad9178d23fe412c3f53dda72a8328d72c95aacccd8"
+    },
+    {
+      "path": "reports/launcher-store-reports-moss/pureTV/pureTV/tv-apps/launcher/moss/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.mosstv.WallpaperDownloadTest.xml",
+      "bytes": 792,
+      "sha256": "809a83ed28e4d619aa3724c17b2407e4b051aea904b519f6762333af79fc0223"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/_temp/launcher-build.log",
+      "bytes": 6537,
+      "sha256": "9a506b6a9f45f00289d4b63da64cbfb8882992c6f3064d1340abf5701ee2dfcb"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/_temp/launcher-previews/add-to-home.png",
+      "bytes": 38110,
+      "sha256": "a8493276f9a01640b64a40fc24cadffa77ad4e32b995d5014901e1f47bad05d6"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 45230,
+      "sha256": "00e6b60d80dfcdd1d07471c7efd1307b74b3abea96dd9e11c3bb5aca61814dd2"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/_temp/launcher-previews/apps-render.png",
+      "bytes": 46174,
+      "sha256": "63925efdf273ea737c65585e6a0ca37b674084acee6857cbae5b418addbadedb"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/_temp/launcher-previews/home-render.en.png",
+      "bytes": 1455116,
+      "sha256": "82aa9a133618450c2692f892cbcb7b30838065f6ac8330bec303db423053feb9"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/_temp/launcher-previews/home-render.png",
+      "bytes": 1453783,
+      "sha256": "c415045983e8ea8b43c19dfc06a0a21d2f5b0bd1f4f44f8af31e34390492fa43"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/reports/lint-results-debug.xml",
+      "bytes": 117711,
+      "sha256": "141d9eacf0e270864e0c980c15389c3501487844d6531ed86bcbc0324eca3d9f"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2249,
+      "sha256": "db1b6adb82a1efac660004b92cbadaa3771e2ae377be03410151d61f2d48c44f"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.EnglishLayoutPreviewTest.xml",
+      "bytes": 615,
+      "sha256": "58e3fce2aad66cdd0f59c955d2027dbf4d35bd2ee0457e03c4d0870b98614011"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.ExternalShortcutsTest.xml",
+      "bytes": 1345,
+      "sha256": "e36bc7c2b35348242a8ac4305330bd37768a1b8e3d694da702a553d382dd929b"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.LauncherLayoutTest.xml",
+      "bytes": 1931,
+      "sha256": "3fbff484aebc037f68c6f07ffa72b7b2df4ad7a534baae615eb8d91c4cd52b78"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.LayoutLocaleTest.xml",
+      "bytes": 596,
+      "sha256": "db5d1b1609f1627bee50451b5cf9aa35482db04b42d5085981e4f4d60ef7a85f"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.MinimalLayoutTest.xml",
+      "bytes": 747,
+      "sha256": "8f10d6d78bfc4fdac1e8e78014e0717783acc9adea9e7c680392a88d3cccdd07"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.NavigationTest.xml",
+      "bytes": 1920,
+      "sha256": "2383fcdffd82077fc49d988e33acdfe68ed75dc8287190bf5ffed77c733cf25a"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.SvgRenderingTest.xml",
+      "bytes": 870,
+      "sha256": "49e0929e2ebab68384dd373f9985d08755abc5dd06b8bae4bdea77017d4319ac"
+    },
+    {
+      "path": "reports/launcher-store-reports-nova/pureTV/pureTV/tv-apps/launcher/nova/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.novatv.WallpaperDownloadTest.xml",
+      "bytes": 793,
+      "sha256": "74fb041ae53732d13abdf8a46942767f59874f2df59bc6f65f2ee21f6dab17f7"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/_temp/launcher-build.log",
+      "bytes": 6538,
+      "sha256": "3d7a0688f912ba58dd64900039641fd2eab75de5fc25cbaaabb15d56b2d69da8"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/_temp/launcher-previews/add-to-home.png",
+      "bytes": 40355,
+      "sha256": "c566deabe4e06ec99412a5c9fd77654abdd8ccc6f344bc66ca277bbb98bd3d2e"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 46222,
+      "sha256": "da72a0e8d812c50deaa290f60dd05051cb90a20f1146f76104b7141d00fdaf6c"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/_temp/launcher-previews/apps-render.png",
+      "bytes": 47385,
+      "sha256": "d5a19b2ddf23381c70b697510eb351e8aab9bc6bbe40b10d66af3f3f5df3ed02"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/_temp/launcher-previews/home-render.en.png",
+      "bytes": 157464,
+      "sha256": "dabae802ebdc69b84842b52327f46ee51fd682e8e63fd7ad1d47ea98d51b076f"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/_temp/launcher-previews/home-render.png",
+      "bytes": 159180,
+      "sha256": "73c364a6c89ddbbdce8f62e93a5ab00a5606fdc38d04cd08122c2d73ac314a6e"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/reports/lint-results-debug.xml",
+      "bytes": 117806,
+      "sha256": "1f55f77e90cb811d925e10625f073e0d2c4e72afe4707591ad5b3e261bf7e92a"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2249,
+      "sha256": "ea34ca17657c30920ebf85384cffc0e7fd4dcfafc3c7cf0fa75b83e5247c414b"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.EnglishLayoutPreviewTest.xml",
+      "bytes": 617,
+      "sha256": "baee160fcbeefe8c249dd25cd5f117ecb6954df399554af7e97e89c115e224b3"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.ExternalShortcutsTest.xml",
+      "bytes": 1352,
+      "sha256": "a5ef585f36b6a07fb00c02c4b27408107abd3c514da97f9c554393770ebb52cf"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.LauncherLayoutTest.xml",
+      "bytes": 1942,
+      "sha256": "042283d147bac1511f63b40a74156a53c712fdafd5fdcfcf0a9a66a5f1a50240"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.LayoutLocaleTest.xml",
+      "bytes": 600,
+      "sha256": "f9138c8fefcc7caef427276449dbc124b8567c9a2895104932af5562efecc50a"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.MinimalLayoutTest.xml",
+      "bytes": 750,
+      "sha256": "9db447a0f53e546ff6c739431cf5faeb96995198e7fb44074901a02ed8bc9b74"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.NavigationTest.xml",
+      "bytes": 1928,
+      "sha256": "704c027cc4db7c75c0f820e3a75f2741f954db33764ff876e72163b7dda8906b"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.SvgRenderingTest.xml",
+      "bytes": 875,
+      "sha256": "a0c1c6bc70e149538dedd1c6f87137cd65b64655dc387f844eab5bb2ddd809fc"
+    },
+    {
+      "path": "reports/launcher-store-reports-pixel/pureTV/pureTV/tv-apps/launcher/pixel/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.pixeltv.WallpaperDownloadTest.xml",
+      "bytes": 795,
+      "sha256": "44b4f743bee30587747073f64e483fd84545821b3386a6fc2280473948395c22"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/_temp/launcher-build.log",
+      "bytes": 5480,
+      "sha256": "987c7c413ae80347e37745fd43d4f07dcc310245e7d0aee4dc9e384cc4f52644"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/_temp/launcher-previews/add-to-home.png",
+      "bytes": 41659,
+      "sha256": "dfd21f84892e8c6c5c17d8cba583e9d2ae1e5b0c6de3a54e37f35e4175c5863d"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 62809,
+      "sha256": "da338f014261253026201dbd5a2daa6e8c77fb6783930bf0abd8cf6a97b850e8"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/_temp/launcher-previews/apps-render.png",
+      "bytes": 62874,
+      "sha256": "cfe84cacd2f17ab67b7c1110af7f79171edab111501b6a395729c2fcf9d2498e"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/_temp/launcher-previews/home-render.en.png",
+      "bytes": 63149,
+      "sha256": "e95c9471f0cb5449b2481c723cd86f3430b9a5abf86af2f0dd53fbd6c18a986e"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/_temp/launcher-previews/home-render.png",
+      "bytes": 65553,
+      "sha256": "ecd7d42cd70885eb45e30d7a692076ae76c37e50cb268d3c56ab21a91a7bf537"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/reports/lint-results-debug.xml",
+      "bytes": 114066,
+      "sha256": "add14fc6aa00bfbfb4dc4638137e1bceeedab3af53350a505cce78ee350a2e38"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2253,
+      "sha256": "77fa49214946e501c8aaa65c1fa8ec44f29484a252faf907ea3c28cffbf4d817"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.EnglishLayoutPreviewTest.xml",
+      "bytes": 616,
+      "sha256": "d5dec0c24f05c8708c4f3c7d2bb6a20a8fe7cb23c786edc1c857dc9c5fe2b161"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.ExternalShortcutsTest.xml",
+      "bytes": 1345,
+      "sha256": "933bb7ef41f3e869cde8f41c8fab615e6693c7e783c38d92e4e7f21200d20c3c"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.LauncherLayoutTest.xml",
+      "bytes": 1494,
+      "sha256": "dfb2a1c3cad5c914477f9321a7ea875c45159ca9b94cdaa669cd989916cb43f0"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.LayoutLocaleTest.xml",
+      "bytes": 598,
+      "sha256": "ae8846f5728dd1a8a143fd6d73fb1da7c514603111a22e138d3ee02848cf26b5"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.MinimalLayoutTest.xml",
+      "bytes": 740,
+      "sha256": "63ed1176208c7e11140301a17d824bf2a899d20e9a4a98b3dac964f299be41b6"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.NavigationTest.xml",
+      "bytes": 1765,
+      "sha256": "8e122b4e1314deb014c79b586f2436437f8336ea2889db8790710a4ea834ba33"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.SvgRenderingTest.xml",
+      "bytes": 708,
+      "sha256": "5b4f9f49d92b5b43e7124d89e71812d021d37c487868c44694046c23ba0d0eff"
+    },
+    {
+      "path": "reports/launcher-store-reports-puretv/pureTV/pureTV/tv-apps/launcher/puretv/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.puretv.WallpaperDownloadTest.xml",
+      "bytes": 792,
+      "sha256": "e30eab7df9d3df9fa5298b878a8dc7c2d9afea6b5dd656b581792fbff32d4340"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/_temp/launcher-build.log",
+      "bytes": 6536,
+      "sha256": "7c0f91a2b355e7a4c36d1a64f70599a984cc53391d3f97a7a04dd4b183423600"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/_temp/launcher-previews/add-to-home.png",
+      "bytes": 42269,
+      "sha256": "9149c0af530a88f8fdc91f0cf2f908af9b0f84c5d42155a50816b1eb4dd264f7"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/_temp/launcher-previews/apps-render.en.png",
+      "bytes": 63944,
+      "sha256": "423a38d3667c1c9a0a837e1c212b4778e3698a4b1253549457d66ad1ef24e3b6"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/_temp/launcher-previews/apps-render.png",
+      "bytes": 68704,
+      "sha256": "6b9a4ef67400d4ceda5656b58c9c29eb827b827748109121c2ae1037fc35612c"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/_temp/launcher-previews/home-render.en.png",
+      "bytes": 104655,
+      "sha256": "4861db57fbcae44ffeb44c9cade14efedf8e997f6864b63bf3be7d3ba9210295"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/_temp/launcher-previews/home-render.png",
+      "bytes": 105838,
+      "sha256": "f5c3a705fc7464f7e96a51089cef0033e5525f2e8e6c9780f3af97715716da91"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/reports/lint-results-debug.xml",
+      "bytes": 117616,
+      "sha256": "2ba73fd14564b619cfdff48311ad30cbd65dbe85460c59458fa5207ff5d75173"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.launcher.shared.AddToHomeActivityTest.xml",
+      "bytes": 2249,
+      "sha256": "a5489977253e9ac435fccaa8fd8ff10142a4ffcfd1177f70d62a56eca48b9d79"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.EnglishLayoutPreviewTest.xml",
+      "bytes": 611,
+      "sha256": "58e92edc09bca33cda3844755ae019ec3b6157f072fc2a78d64bb689ee4ce879"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.ExternalShortcutsTest.xml",
+      "bytes": 1335,
+      "sha256": "8d5f7d03c713353d8270ed3538792d3be4d38b042be8f76b634270d7cfb4611e"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.LauncherLayoutTest.xml",
+      "bytes": 1918,
+      "sha256": "753343280b472adfb348cf36b8a3a434242198786bd6b81eaf9b29a4f8eeb8c1"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.LayoutLocaleTest.xml",
+      "bytes": 594,
+      "sha256": "67f325ad00815489453baa289b6fc18426017c3a27546d8965750810fac77f74"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.MinimalLayoutTest.xml",
+      "bytes": 739,
+      "sha256": "00546be584f0c77ff77ff5bd23d9da8f4cdda006cbd67da6aab012da3173b319"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.NavigationTest.xml",
+      "bytes": 1904,
+      "sha256": "38d37934f3cf08b442e080ca422614797c0307c5e2d2e57d0d189d97e070c32f"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.SvgRenderingTest.xml",
+      "bytes": 865,
+      "sha256": "1a246129a80a2a525e290c979b27863f62f4ec807a17b4ae800c69c22fea5692"
+    },
+    {
+      "path": "reports/launcher-store-reports-sol/pureTV/pureTV/tv-apps/launcher/sol/app/build/test-results/testDebugUnitTest/TEST-com.ecojust.soltv.WallpaperDownloadTest.xml",
+      "bytes": 785,
+      "sha256": "dbcc15529ab7b7806b001eb0d4238e0972df0d35226f78182c05bfb7649a35a8"
+    }
+  ],
+  "skipped": []
+}

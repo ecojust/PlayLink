@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.mosstv.LauncherLayoutTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-01T14:01:55" hostname="ip-10-0-133-166" time="3.707">
+  <properties/>
+  <testcase name="systemCoordinatesReturnToCanonicalBasisAfterScreenRoundTrip" classname="com.ecojust.mosstv.LauncherLayoutTest" time="1.628"/>
+  <testcase name="providerAppliesAndResetsUserLayoutWithoutChangingSystem" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.308"/>
+  <testcase name="hundredApplicationsWithLongChineseLabelsRemainWithinProtocolBudget" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.259"/>
+  <testcase name="downAndUpPageSwitchesFollowNavigationJson" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.913"/>
+  <testcase name="userActionsRequireInstalledLaunchableNonSystemAppsAndSvgIsBounded" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.055"/>
+  <testcase name="providerIsShellProtectedAndReturnsV5" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.052"/>
+  <testcase name="defaultsExposeUniformUsersAndSystemAndEveryComponentHasAction" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.055"/>
+  <testcase name="previousV4UserLayoutMigratesWithoutMovingUserCards" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.026"/>
+  <testcase name="pageBackgroundsAreIndependentAndLegacyUserBlocksMigrate" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.066"/>
+  <testcase name="upgradesPreviousV5SystemAndPreservesCustomUsersAndBackground" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.126"/>
+  <testcase name="userPositionScreenAndSvgDriveRealViewsAndSystemCannotMove" classname="com.ecojust.mosstv.LauncherLayoutTest" time="0.217"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

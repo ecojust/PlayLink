@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.formatv.EnglishLayoutPreviewTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T14:01:13" hostname="ip-10-0-141-202" time="13.61">
+  <properties/>
+  <testcase name="englishHomeUsesShippedTemplate" classname="com.ecojust.formatv.EnglishLayoutPreviewTest" time="13.056"/>
+  <testcase name="englishAppsUseShippedTemplate" classname="com.ecojust.formatv.EnglishLayoutPreviewTest" time="0.554"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

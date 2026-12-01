@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.formatv.LayoutLocaleTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T14:01:40" hostname="ip-10-0-141-202" time="2.98">
+  <properties/>
+  <testcase name="localeRoundTripPreservesCustomLayoutAndCanonicalSystemBasis" classname="com.ecojust.formatv.LayoutLocaleTest" time="2.538"/>
+  <testcase name="englishDefaultsKeepHundredLongNamedAppsWithinV5Budget" classname="com.ecojust.formatv.LayoutLocaleTest" time="0.442"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
