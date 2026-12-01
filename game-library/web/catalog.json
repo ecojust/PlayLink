@@ -5564,8 +5564,8 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1503879,
-          "sha256": "d4d3135893b83ef462e16a03e1d1a7ec1fcf7ab40be47d4b8567452225c7376f"
+          "bytes": 1503823,
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
         },
         {
           "path": "web/horizon-drive/input.js",
@@ -5717,8 +5717,8 @@
         },
         {
           "path": "web/lujiazui-drive/horizon-drive.js",
-          "bytes": 1503879,
-          "sha256": "d4d3135893b83ef462e16a03e1d1a7ec1fcf7ab40be47d4b8567452225c7376f"
+          "bytes": 1503823,
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
         },
         {
           "path": "web/lujiazui-drive/input.js",
