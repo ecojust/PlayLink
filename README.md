@@ -6,7 +6,7 @@
 [![Android TV](https://img.shields.io/badge/Android%20TV-supported-3DDC84?style=flat-square&logo=android)](reference/docs/guide/README.md)
 
 <div align="center">
-  <img src="reference/docs/branding/puretv-logo.png" width="112" alt="pureTV 生肖龙 Logo">
+  <img src="reference/docs/branding/puretv-logo.png" width="112" alt="PlayLink 生肖龙 Logo">
 </div>
 
 **简体中文** · [English](README.en.md) · [使用说明](reference/docs/guide/README.md) · [开发与 MCP 文档](reference/docs/guide/development.md)
@@ -57,7 +57,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="tv-apps/launcher/nova/"><img src="tv-apps/launcher/nova/thumb.png" width="180" alt=""><br>Nova TV</a></td>
-    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/puretv/"><img src="tv-apps/launcher/puretv/thumb.png" width="180" alt=""><br>pureTV Launcher</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/puretv/"><img src="tv-apps/launcher/puretv/thumb.png" width="180" alt=""><br>PlayLink Launcher</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -94,7 +94,7 @@
 
 支持存档的游戏可将进度保存在本机，下次用同一浏览器或应用打开时即可读档。
 
-游戏手柄统一通过 pureTV Wi-Fi 手柄协议接入。自制手柄或软件客户端也可以按该协议通过 TCP Socket 发送按键。[手柄协议说明](puretv-joystick/README.md#游戏-app-接入-puretv-wi-fi-手柄)
+游戏手柄统一通过 PlayLink Wi-Fi 手柄协议接入。自制手柄或软件客户端也可以按该协议通过 TCP Socket 发送按键。[手柄协议说明](puretv-joystick/README.md#游戏-app-接入-puretv-wi-fi-手柄)
 
 <!-- game-index:start -->
 
@@ -244,7 +244,7 @@
 
 ### 游戏来源、作者与许可证
 
-许可证按 pureTV 收录的源码版本列出。对于由 ecojust / 桔子桑独立实现的已有作品，作者栏列出原作开发者，代码许可证适用于对应的 pureTV 实现。游戏所用音乐、美术、字体和第三方库的授权见各游戏随附声明。
+许可证按 PlayLink 收录的源码版本列出。对于由 ecojust / 桔子桑独立实现的已有作品，作者栏列出原作开发者，代码许可证适用于对应的 PlayLink 实现。游戏所用音乐、美术、字体和第三方库的授权见各游戏随附声明。
 
 | 游戏 | 原仓库或发布页 | 作者 | 游戏代码许可证 |
 | --- | --- | --- | --- |
@@ -263,7 +263,7 @@
 | Turbo Kart Rally | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/puretv-licenses/game-LICENSE) |
 | Dolmuş | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/puretv-licenses/game-LICENSE) |
 | Horizon Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [未声明](reference/docs/guide/horizon-drive/README.md) |
-| 陆家嘴驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [陆家嘴地图与场景](game-library/web/lujiazui-drive/) | vuyp（引擎）、pureTV（场景）、OpenStreetMap 贡献者（地图） | [地图数据 ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [原游戏未声明](reference/docs/guide/horizon-drive/README.md) |
+| 陆家嘴驾驶 | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [陆家嘴地图与场景](game-library/web/lujiazui-drive/) | vuyp（引擎）、PlayLink（场景）、OpenStreetMap 贡献者（地图） | [地图数据 ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [原游戏未声明](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [原作发布页](https://maad-maxxing.vercel.app/) | Andrew Blumson | [未声明](game-library/web/maad-maxxing/NOTICE.md) |
 | Starry Nightrider | [原作发布页](https://starrynightrider.com/) | @ebbyamir | [未声明](game-library/web/starry-nightrider/NOTICE.txt) |
 | Tachyon Sprint | [satyam-fp/race](https://github.com/satyam-fp/race) | satyam-fp | [未查到覆盖完整游戏的公开再分发许可证](game-library/web/tachyon-sprint/NOTICE.md) |

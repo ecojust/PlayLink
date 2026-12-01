@@ -61,7 +61,7 @@ def resource_card(key, info, prefix, locale, show_download=False):
         directory = prefix + key + '/'
         source = root / 'tv-apps' / key
     translated = ENGLISH[key] if locale == 'en' else info
-    name = translated['name']
+    name = translated['name'].replace('pureTV', 'PlayLink')
     cover = translated.get('cover')
     if cover and locale == 'zh':
         cover = directory + cover
@@ -81,12 +81,12 @@ def management_table(tool_apps, locale):
     version = json.loads((root / 'desktop/package.json').read_text())['version']
     release = f'https://github.com/ecojust/pureTV/releases/tag/desktop-v{version}'
     if locale == 'zh':
-        description = '在电脑上管理电视应用和启动器'
+        description = '网页应用接入手柄，电脑游玩与电视部署'
         platforms = 'Windows、macOS、Linux'
         guide = 'reference/docs/guide/README.md#安装与升级电脑管理器'
         download = '下载'
     else:
-        description = 'Manage TV apps and launchers from a computer'
+        description = 'Play web apps with controllers and deploy to TV'
         platforms = 'Windows, macOS, Linux'
         guide = 'reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager'
         download = 'Download'

@@ -117,4 +117,4 @@
 
 | [2026-12-01-controller-icon](2026-12-01-controller-icon.md) | completed | Controller徽章手柄图标 | 中英文README同步使用手柄SVG图标。 |
 
-| [2026-12-01-playlink-branding](2026-12-01-playlink-branding.md) | in_progress | PlayLink显示品牌统一 | 排查当前文档与界面。 |
+| [2026-12-01-playlink-branding](2026-12-01-playlink-branding.md) | completed | PlayLink显示品牌统一 | 当前README、指南、UI及生成器显示名统一，技术标识保留兼容。 |

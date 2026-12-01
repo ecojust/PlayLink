@@ -1,4 +1,4 @@
-# pureTV developer guide
+# PlayLink developer guide
 
 [简体中文](development.md) · **English** · [User guide](README.en.md) · [Home](../../../README.en.md)
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | [desktop/](../../../desktop/README.md) | PlayLink, the desktop TV manager, including its interface, ADB operations and Tauri host. |
 | [tv-apps/](../../../tv-apps/README.md) | Source, APKs and manifests for published TV launchers and applications. |
-| [reference/joystick-games/](../../joystick-games/README.md) | Games for the pureTV Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
+| [reference/joystick-games/](../../joystick-games/README.md) | Games for the PlayLink Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
 | [puretv-joystick/](../../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
 | [reference/](../../README.md) | The [Game Kit host](../../game-kit/README.md), launcher development guide, historical hosted-games app and [third-party APK archive](../../fork/). |
 | [tools/](../../../tools/) | Scripts for catalog maintenance, verification and releases. Third-party APK import and verification tools are in [tools/tvapp/](../../../tools/tvapp/). |
