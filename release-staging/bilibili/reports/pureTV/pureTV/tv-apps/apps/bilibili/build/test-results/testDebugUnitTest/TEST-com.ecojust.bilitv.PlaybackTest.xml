@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.bilitv.PlaybackTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-01T14:01:21" hostname="runnervm0j63q" time="13.679">
+  <properties/>
+  <testcase name="remoteSeekingAndLifecycleReleaseDecoderAndResumeOnlyLocalPosition" classname="com.ecojust.bilitv.PlaybackTest" time="3.051"/>
+  <testcase name="englishControlsFitCompactTvAndRetainKeyboardFocus" classname="com.ecojust.bilitv.PlaybackTest" time="6.466"/>
+  <testcase name="changedAccountCannotReceiveAnOldPlaybackHeartbeat" classname="com.ecojust.bilitv.PlaybackTest" time="0.418"/>
+  <testcase name="pausedActivityCannotStartLateResolvedMedia" classname="com.ecojust.bilitv.PlaybackTest" time="0.411"/>
+  <testcase name="bufferingNeverCreatesViewingHistory" classname="com.ecojust.bilitv.PlaybackTest" time="0.553"/>
+  <testcase name="completionReportsOnlyOnceAndClearsResumePosition" classname="com.ecojust.bilitv.PlaybackTest" time="0.343"/>
+  <testcase name="segmentedResumeMapsGlobalTimeAndNeverLeaksCredentialsToCdn" classname="com.ecojust.bilitv.PlaybackTest" time="0.051"/>
+  <testcase name="legacyAndroidCanCreateAndReleaseThePlayerShell" classname="com.ecojust.bilitv.PlaybackTest" time="2.38"/>
+  <system-out><![CDATA[Initial player controls: windowFocus=true, rootShown=true, root=640x360, focus=Button/shown=true
+Remote-woken player controls: windowFocus=true, rootShown=true, root=640x360, focus=Button/shown=true
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

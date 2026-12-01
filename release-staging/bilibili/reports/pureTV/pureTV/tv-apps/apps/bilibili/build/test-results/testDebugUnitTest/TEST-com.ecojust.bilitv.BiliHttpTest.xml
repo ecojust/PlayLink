@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.bilitv.BiliHttpTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-01T14:01:15" hostname="runnervm0j63q" time="0.629">
+  <properties/>
+  <testcase name="unsafeRedirectIsRejectedBeforeNextRequest" classname="com.ecojust.bilitv.BiliHttpTest" time="0.054"/>
+  <testcase name="logoutDiscardsInflightResponseAndItsCookies" classname="com.ecojust.bilitv.BiliHttpTest" time="0.065"/>
+  <testcase name="foreignAndCleartextEndpointsNeverReceiveCookies" classname="com.ecojust.bilitv.BiliHttpTest" time="0.062"/>
+  <testcase name="rateLimitAndExpiredSessionHaveDifferentKinds" classname="com.ecojust.bilitv.BiliHttpTest" time="0.103"/>
+  <testcase name="mutationIsNotReplayedOnRedirect" classname="com.ecojust.bilitv.BiliHttpTest" time="0.068"/>
+  <testcase name="wbiSignatureMatchesKnownCanonicalQuery" classname="com.ecojust.bilitv.BiliHttpTest" time="0.067"/>
+  <testcase name="explicitlyStaleTicketDoesNotStartARequest" classname="com.ecojust.bilitv.BiliHttpTest" time="0.032"/>
+  <testcase name="malformedAndOversizedResponsesDoNotBecomeEmptySuccesses" classname="com.ecojust.bilitv.BiliHttpTest" time="0.058"/>
+  <testcase name="formEscapesUntrustedCharactersWithoutLosingText" classname="com.ecojust.bilitv.BiliHttpTest" time="0.116"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
