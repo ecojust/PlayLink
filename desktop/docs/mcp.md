@@ -63,32 +63,37 @@ Windows 的 `command` 使用已安装的管理器 EXE 或便携 EXE，Linux 使�
 
 在当前源码中，MCP 显式传入的 `title` 和 `cover` 分别覆盖清单的对应字段。目录中若没有 `game.json`，可同时传这两项来登记。若已有清单但 JSON 损坏，请先修复文件。0.10.0 的登记参数只有 `directory` 和可选的 `title`。
 
-游戏页从启动 URL 读取 `puretvSocket`，连接本次游戏的 WebSocket。管理器在电脑上运行游戏时会提供这个地址，当前源码生成的本地游戏电视 APK 也提供同样的地址参数和消息格式。下面的页面可以保存成 `index.html`，用来检查按键、计数与断开。
+### 用 JavaScript SDK 接收手柄输入
+
+将 `puretv-gamepad.js` 复制到游戏的发布目录，与 `index.html` 一起打包。游戏订阅按键和席位变化即可。SDK 会读取管理器或本地游戏电视 APK 提供的 `puretvSocket`，处理连接、按键计数和松开事件。[下载 SDK](../../puretv-joystick/puretv-gamepad.js) · [完整接入说明](../../puretv-joystick/README.md#网页游戏-sdk)
+
+下面的页面显示已连接玩家，累计一号手柄按下 A 的次数。上面的两个游戏示例已包含同一份 SDK，可直接从管理器打开。
 
 ```html
 <!doctype html>
 <meta charset="utf-8">
-<pre id="status">请从 pureTV 的本地游戏页启动</pre>
+<p id="players">等待手柄连接</p>
+<p>一号玩家按 A 的次数 <output id="score">0</output></p>
+<script src="./puretv-gamepad.js"></script>
 <script>
-const status = document.getElementById("status");
-const url = new URLSearchParams(location.search).get("puretvSocket");
-if (url) {
-  const socket = new WebSocket(url);
-  socket.onmessage = ({data}) => {
-    const message = JSON.parse(data);
-    if (message.type !== "puretv:controller-state") return;
-    status.textContent = message.state.players.map(player => {
-      const held = Object.keys(player.buttons).filter(key => player.buttons[key]);
-      const input = player.connected ? held.join(" + ") || "已连接" : "已断开";
-      return "P" + player.id + "  " + input + "  A × " + player.buttonCounters.A;
-    }).join("\n") || "等待连接手柄";
-  };
-  socket.onclose = () => { status.textContent = "手柄服务已断开"; };
-}
+  const score = document.getElementById("score");
+  const players = document.getElementById("players");
+  let presses = 0;
+  PureTVGamepad.connect({
+    onPlayers(seats) {
+      players.textContent = seats.map(p => `P${p.id} · ${p.controllerId}`).join("，") || "等待手柄连接";
+    },
+    onInput({id, key, pressed, count}) {
+      if (id === 1 && key === "A" && pressed) {
+        presses += count;
+        score.textContent = String(presses);
+      }
+    }
+  });
 </script>
 ```
 
-方向和持续动作读取 `buttons`。单次动作可以比较同一玩家会话相邻的 `buttonCounters`，避免遗漏两帧之间的轻触。玩家断开或会话改变时清除本地按住状态并重置计数基线。支持 `UP`、`DOWN`、`LEFT`、`RIGHT`、`START`、`A`、`B`、`X`、`Y`。
+用以下 MCP 调用在管理器中打开并验证游戏。
 
 ```text
 register_local_game {"directory":"/absolute/path/to/dist"}
@@ -105,7 +110,7 @@ test_gamepad_button {"session":"<本次游戏的 session>","key":"A"}
 
 本地游戏 APK 需要 Android 8.0（API 26）或更高版本。电视从安装包中加载网页资源，请把通过 CDN 等外部地址引用的脚本、图像、字体等依赖放进发布目录，并在网页中改用相对 URL。打包时会跳过点文件、`node_modules` 和签名密钥等开发文件。若提示资源是符号链接，请将该资源的实际文件放入发布目录。
 
-电视端运行自己的手柄服务。网页照常读取 `puretvSocket`，电视遥控器的方向键和确认键（A）、USB／蓝牙游戏手柄，以及同一局域网内的 pureTV Wi-Fi 手柄都能向它发送输入。运行上面的五步冲线示例时，可在电视上连续按五次确认键检验。MCP 的状态和模拟按键针对电脑中当前打开的游戏。
+电视端运行自己的手柄服务。SDK 会读取本次游戏的 `puretvSocket`，电视遥控器的方向键和确认键（A）、USB／蓝牙游戏手柄，以及同一局域网内的 pureTV Wi-Fi 手柄都能向它发送输入。运行上面的五步冲线示例时，可在电视上连续按五次确认键检验。MCP 的状态和模拟按键针对电脑中当前打开的游戏。
 
 ## 设备管理工具
 

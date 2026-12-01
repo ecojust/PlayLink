@@ -1,6 +1,35 @@
 # pureTV 手柄接入与测试
 
-开发支持 pureTV Wi-Fi 手柄的游戏时，按本目录的协议实现游戏端，并用虚拟手柄验证九键输入。工具使用 Python 3.8+ 标准库。
+pureTV 中的网页游戏可以通过 JavaScript SDK 接收手柄输入。开发自己的 TCP 宿主时，可参考下面的协议，并用虚拟手柄验证九键输入。测试工具使用 Python 3.8+ 标准库。
+
+## 网页游戏 SDK
+
+将单文件 `puretv-gamepad.js` 放入游戏目录，在入口 HTML 中用 `<script src="./puretv-gamepad.js"></script>` 加载即可。SDK 无需安装依赖，游戏可以随本地资源一起打包到电视上。管理器负责向网页转发 Wi-Fi 手柄输入，SDK 将不同来源的输入映射到相同的九个按键。[下载 SDK](puretv-gamepad.js)
+
+```js
+const controls = PureTVGamepad.connect({
+  onInput({id, key, pressed, count}) {
+    if (key === "LEFT") setMovingLeft(id, pressed);
+    if (key === "A" && pressed) addPoints(id, count);
+  },
+  onPlayers(players) {
+    showPlayers(players.map(({id, controllerId}) => `P${id} · ${controllerId}`));
+  }
+});
+```
+
+在管理器或电视 APK 中打开本地游戏时，SDK 从 `puretvSocket` 接收输入。在管理器的游戏卡片内，SDK 也能接收宿主转发的玩家状态。电脑上的标准 USB／蓝牙手柄还可以直接通过浏览器 Gamepad API 使用，十字键和左摇杆都能控制方向。电视 APK 已通过原生宿主转发 USB／蓝牙手柄，SDK 会按一次输入处理。
+
+示例中的 `setMovingLeft`、`addPoints` 和 `showPlayers` 由游戏实现。仓库附带两个可以从管理器直接打开的游戏示例。[果园贪吃蛇](../desktop/docs/examples/snake/) · [五步冲线](../desktop/docs/examples/button-race/)
+
+| 接口 | 用法 |
+| --- | --- |
+| `onInput(event)` | `id` 是玩家席位，`controllerId` 是设备标识。`key` 为 `UP`、`DOWN`、`LEFT`、`RIGHT`、`START`、`A`、`B`、`X` 或 `Y`。移动等持续动作使用 `pressed` 更新每个玩家的按住状态。按下时 `count` 表示本次新增的按键次数，可以包含两次采样之间的多次短按。松开时 `pressed` 为 `false`，`count` 为 0。 |
+| `onPlayers(players)` | 已连接玩家的列表，每项含 `id`、`controllerId` 和 `transport`。列表为空表示当前没有手柄。 |
+| `onStatus(status)` | 接收 `connecting`、`ready`、`error` 和 `closed`，显示输入服务状态。已连接的设备见 `onPlayers`。 |
+| `controls.close()` | 在同一网页切换或退出游戏时调用，会清理本次订阅。 |
+
+在仓库根目录运行 `node --test puretv-joystick/test-gamepad.cjs`，可检查 SDK 输入行为及示例中脚本的一致性。
 
 ## 用虚拟手柄测试游戏
 

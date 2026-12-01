@@ -111,6 +111,11 @@ pub fn gamepad_protocol() -> Value {
         "urlParameter":"puretvSocket",
         "messageType":"puretv:controller-state",
         "buttons":GAMEPAD_BUTTONS,
+        "sdk": {
+            "url":"https://raw.githubusercontent.com/ecojust/pureTV/master/puretv-joystick/puretv-gamepad.js",
+            "setup":"Copy puretv-gamepad.js into the game directory. Load it before the game using <script src=\"./puretv-gamepad.js\"></script>.",
+            "example":"const controls = PureTVGamepad.connect({onInput({id, key, pressed, count}) { console.log(id, key, pressed, count); }});"
+        },
         "description":"Open the URL supplied in the game's puretvSocket query parameter. Receive JSON snapshots in message.state. For each connected player use id (1-based seat), buttons (held booleans), and buttonCounters (press counters). Clear held input when disconnected or the socket closes. A new player session resets the counters.",
         "example":"const ws = new WebSocket(new URLSearchParams(location.search).get('puretvSocket')); ws.onmessage = ({data}) => { const msg = JSON.parse(data); if (msg.type === 'puretv:controller-state') console.log(msg.state.players); };"
     })

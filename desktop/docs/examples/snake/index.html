@@ -52,6 +52,7 @@
     </aside>
   </div>
 </main>
+<script src="./puretv-gamepad.js"></script>
 <script>
   "use strict";
   const board = document.querySelector("#board");
@@ -187,46 +188,27 @@
   actionButton.addEventListener("click", primary);
   reset();
 
-  const keys = ["START", "A", "UP", "DOWN", "LEFT", "RIGHT"];
-  const socketUrl = new URLSearchParams(location.search).get("puretvSocket");
   function showConnection(label, active = false) {
     connection.textContent = label;
     connection.dataset.active = String(active);
   }
-  if (socketUrl) {
-    let previous = new Map();
-    let initialized = false;
-    try {
-      const ws = new WebSocket(socketUrl);
-      showConnection("正在连接");
-      ws.onmessage = ({data}) => {
-        let message;
-        try { message = JSON.parse(data); } catch { return; }
-        if (message?.type !== "puretv:controller-state" || !Array.isArray(message.state?.players)) return;
-        const current = new Map();
-        for (const player of message.state.players) {
-          if (!player.connected) continue;
-          const old = previous.get(player.id);
-          const sameSession = old && old.session === player.session;
-          for (const key of keys) {
-            const before = sameSession ? old.buttonCounters[key] : 0;
-            const pressed = player.buttonCounters[key] > before;
-            const heldDirection = key in directions && player.buttons[key] && !(sameSession && old.buttons[key]);
-            if (initialized && (pressed || heldDirection)) {
-              if (key in directions) turn(key);
-              else primary();
-            }
-          }
-          current.set(player.id, player);
-        }
-        previous = current;
-        initialized = true;
-        showConnection(current.size ? "手柄已连接" : "等待手柄", current.size > 0);
-      };
-      ws.onclose = () => { previous.clear(); showConnection("手柄已断开"); };
-      ws.onerror = () => showConnection("手柄连接失败");
-    } catch { showConnection("手柄连接失败"); }
-  }
+
+  PureTVGamepad.connect({
+    onInput({key, pressed}) {
+      if (!pressed) return;
+      if (key in directions) turn(key);
+      else if (key === "START" || key === "A") primary();
+    },
+    onPlayers(players) {
+      const active = players.length > 0;
+      showConnection(active ? "手柄已连接" : "键盘模式", active);
+    },
+    onStatus(status) {
+      if (status === "connecting") showConnection("正在连接");
+      if (status === "error") showConnection("手柄连接失败");
+      if (status === "closed") showConnection("手柄已断开");
+    }
+  });
 </script>
 </body>
 </html>
