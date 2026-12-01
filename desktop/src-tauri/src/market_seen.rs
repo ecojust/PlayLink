@@ -147,7 +147,7 @@ mod tests {
     impl Directory {
         fn new() -> Self {
             let path = std::env::temp_dir().join(format!(
-                "puretv-market-seen-{}-{}",
+                "playlink-market-seen-{}-{}",
                 std::process::id(),
                 NEXT_TEMP.fetch_add(1, Ordering::Relaxed)
             ));

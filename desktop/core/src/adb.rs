@@ -183,7 +183,8 @@ pub(crate) fn discover(configured: Option<&str>) -> Option<PathBuf> {
     }
     let exe = if cfg!(windows) { "adb.exe" } else { "adb" };
     let mut candidates = Vec::new();
-    if let Some(value) = std::env::var_os("PURETV_ADB") {
+    if let Some(value) = std::env::var_os("PLAYLINK_ADB").or_else(|| std::env::var_os("PURETV_ADB"))
+    {
         candidates.push(PathBuf::from(value));
     }
     if let Ok(current) = std::env::current_exe() {

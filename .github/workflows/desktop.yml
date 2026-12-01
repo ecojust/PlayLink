@@ -112,7 +112,7 @@ jobs:
         if: runner.os == 'Linux'
         timeout-minutes: 12
         run: |
-          sudo tee /etc/apt/apt.conf.d/99puretv-ci >/dev/null <<'APT'
+          sudo tee /etc/apt/apt.conf.d/99playlink-ci >/dev/null <<'APT'
           Acquire::Retries "1";
           Acquire::http::Timeout "20";
           Acquire::https::Timeout "20";
@@ -120,14 +120,14 @@ jobs:
           APT
           if ! sudo timeout --kill-after=10s 120s apt-get update; then
             echo "::warning::Runner package indexes unavailable; retrying official Ubuntu archive mirrors."
-            cat > "$RUNNER_TEMP/puretv-ubuntu.list" <<'SOURCES'
+            cat > "$RUNNER_TEMP/playlink-ubuntu.list" <<'SOURCES'
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu noble-backports main restricted universe multiverse
           deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
           SOURCES
-            sudo tee -a /etc/apt/apt.conf.d/99puretv-ci >/dev/null <<APT
-          Dir::Etc::sourcelist "$RUNNER_TEMP/puretv-ubuntu.list";
+            sudo tee -a /etc/apt/apt.conf.d/99playlink-ci >/dev/null <<APT
+          Dir::Etc::sourcelist "$RUNNER_TEMP/playlink-ubuntu.list";
           Dir::Etc::sourceparts "-";
           APT
             sudo timeout --kill-after=10s 120s apt-get update
@@ -161,16 +161,16 @@ jobs:
       - name: Test read-only TV compatibility probe
         run: python -m unittest discover -s tests -p 'test_probe_tv_compatibility.py' -v
       - name: Test ADB core
-        run: cargo test --locked --manifest-path core/Cargo.toml 2>&1 | tee "$RUNNER_TEMP/puretv-core-tests.log"
+        run: cargo test --locked --manifest-path core/Cargo.toml 2>&1 | tee "$RUNNER_TEMP/playlink-core-tests.log"
       - name: Test Platform Tools installer
-        run: cargo test --locked --manifest-path src-tauri/Cargo.toml 2>&1 | tee "$RUNNER_TEMP/puretv-native-tests.log"
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml 2>&1 | tee "$RUNNER_TEMP/playlink-native-tests.log"
       - name: Report native test failures
         if: failure()
         run: |
           python - <<'PYTHON'
           import os
           from pathlib import Path
-          for name in ['puretv-core-tests.log','puretv-native-tests.log']:
+          for name in ['playlink-core-tests.log','playlink-native-tests.log']:
               path=Path(os.environ['RUNNER_TEMP'])/name
               if path.exists():
                   message=path.read_text(errors='replace')[-14000:]

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from resource_catalog import catalog_directories, committed_game_dir, committed_tv_apps_dir, digest, verify_catalog
 
-REPOSITORY = 'ecojust/pureTV'
+REPOSITORY = 'ecojust/PlayLink'
 GAME_PACKAGES = {'com.ecojust.' + name + 'tv' for name in (
     'tank', 'jackal', 'jewel', 'tetris', 'bombjack', 'adventureisland',
     'supermario', 'coastkart', 'cozyisland')}
@@ -90,13 +90,13 @@ def main():
     entries = verify_catalog(root, args.build_tools)
     packages = [entry for entry in entries if entry['packageName'] in selected]
     assert len(packages) == len(selected) and {entry['packageName'] for entry in packages} == selected, 'Incomplete release package scope'
-    certificate = (root / 'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    certificate = (root / 'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     builds = {}
     files = []
     for entry in packages:
         assert entry['version'] == version and entry['certificateSha256'] == certificate
         assert re.fullmatch(r'[A-Za-z0-9._-]+\.apk', entry['apk'])
-        build_match = re.fullmatch(r'https://github.com/ecojust/pureTV/actions/runs/(\d+)', entry['buildRun'])
+        build_match = re.fullmatch(r'https://github.com/ecojust/PlayLink/actions/runs/(\d+)', entry['buildRun'])
         assert build_match and re.fullmatch(r'[a-f0-9]{40}', entry['sourceCommit'])
         run_id = build_match[1]
         if run_id not in builds:

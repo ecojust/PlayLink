@@ -13,6 +13,12 @@ import zlib
 from pathlib import Path
 
 
+def english_preview_name(kind, slug, *, apps_page=False):
+    name = 'playlink' if kind == 'launcher' and slug == 'puretv' else slug
+    suffix = '-apps' if apps_page else ''
+    return f'{kind}-{name}{suffix}.png'
+
+
 def validate_png(value):
     """Return complete PNG bytes and dimensions after checking chunks and pixels."""
     data = bytes(value) if isinstance(value, (bytes, bytearray)) else Path(value).read_bytes()
@@ -90,10 +96,11 @@ def write_english_previews(root, category, slug, version, source_sha, build_run,
     if not isinstance(version, str) or not version.strip() or not re.fullmatch(r'[0-9a-f]{40}', source_sha):
         raise ValueError('Preview version and exact source commit are required')
     build_run = str(build_run)
+    build_run = build_run.replace('https://github.com/ecojust/pureTV/', 'https://github.com/ecojust/PlayLink/', 1)
     if build_run.isdigit():
-        build_run = 'https://github.com/ecojust/pureTV/actions/runs/' + build_run
-    if not re.fullmatch(r'https://github\.com/ecojust/pureTV/actions/runs/\d+', build_run):
-        raise ValueError('Preview provenance requires a pureTV GitHub Actions run URL')
+        build_run = 'https://github.com/ecojust/PlayLink/actions/runs/' + build_run
+    if not re.fullmatch(r'https://github\.com/ecojust/PlayLink/actions/runs/\d+', build_run):
+        raise ValueError('Preview provenance requires a PlayLink GitHub Actions run URL')
     if apps_png is not None and category != 'launcher':
         raise ValueError('Only launcher previews have an apps-page capture')
     if renderer not in ('Robolectric native graphics', 'Chromium'):
@@ -103,9 +110,9 @@ def write_english_previews(root, category, slug, version, source_sha, build_run,
     if not isinstance(provenance, str) or not provenance.strip():
         raise ValueError('Preview provenance is required')
     prefix = 'launcher' if category == 'launcher' else 'app'
-    sources = [(f'{prefix}-{slug}.png', home_png)]
+    sources = [(english_preview_name(prefix, slug), home_png)]
     if apps_png is not None:
-        sources.append((f'launcher-{slug}-apps.png', apps_png))
+        sources.append((english_preview_name('launcher', slug, apps_page=True), apps_png))
     images = [(name, *validate_png(value)) for name, value in sources]
     destination = Path(root) / 'reference/docs/previews/en'
     manifest = destination / 'native-captures.json'

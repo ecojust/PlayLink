@@ -5,7 +5,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const require=createRequire(new URL('../../../../desktop/package.json',import.meta.url));
 const {chromium}=require('playwright');
-const assets=new URL('../src/main/assets/',import.meta.url),output=process.env.GAME_RENDER_OUTPUT||'/tmp/puretv-used-car-rendering';await mkdir(output,{recursive:true});
+const assets=new URL('../src/main/assets/',import.meta.url),output=process.env.GAME_RENDER_OUTPUT||'/tmp/playlink-used-car-rendering';await mkdir(output,{recursive:true});
 const html='<!doctype html><html><head><style>html,body{margin:0;background:#08121a;overflow:hidden}canvas{width:100vw;height:100vh}</style></head><body><canvas id="scene"></canvas><script src="three.min.js"></script><script src="materials.js"></script><script src="tracks.js"></script><script src="game-model.js"></script><script src="vehicle-models.js"></script><script src="renderer-3d.js"></script></body></html>';
 const server=http.createServer(async(req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1);if(!name){res.setHeader('Content-Type','text/html');res.end(html);return;}if(!/^(?:[a-z0-9.-]+\.js|textures\/[a-z0-9-]+\.(?:jpg|png))$/.test(name)){res.writeHead(404).end();return;}try{res.setHeader('Content-Type',name.endsWith('.jpg')?'image/jpeg':name.endsWith('.png')?'image/png':'text/javascript');res.end(await readFile(new URL(name,assets)));}catch{res.writeHead(404).end();}});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});

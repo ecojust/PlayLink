@@ -1,6 +1,6 @@
 # 陆家嘴驾驶 · Lujiazui Drive
 
-[开始驾驶](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html) · [低画质](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?q=low) · [English](https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en)
+[开始驾驶](https://ecojust.github.io/PlayLink/games/lujiazui-drive/tv.html) · [低画质](https://ecojust.github.io/PlayLink/games/lujiazui-drive/tv.html?q=low) · [English](https://ecojust.github.io/PlayLink/games/lujiazui-drive/tv.html?lang=en)
 
 ![从世纪大道驶向明珠环的游戏画面](driving.jpg)
 
@@ -8,7 +8,7 @@
 
 ## 驾驶
 
-| 操作 | 键盘 | 标准手柄 | pureTV / 手机手柄 |
+| 操作 | 键盘 | 标准手柄 | PlayLink / 手机手柄 |
 | --- | --- | --- | --- |
 | 油门 | W / ↑ | RT / ↑ | ↑ |
 | 刹车、停车后倒车 | S / ↓ | LT / ↓ | ↓ |

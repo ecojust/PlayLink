@@ -69,9 +69,9 @@ def launch_copy(executable, directory, identifier):
     data_path.parent.mkdir(parents=True, exist_ok=True)
     data_path.symlink_to(profile, target_is_directory=True)
     fake_adb=directory/"adb";marker=directory/"adb-stopped"
-    fake_adb.write_text('#!/bin/sh\nif [ "$1" = "kill-server" ]; then echo stopped > "$PURETV_EXIT_MARKER"; elif [ "$1" = "version" ]; then echo "Android Debug Bridge version 1.0.41"; else exit 1; fi\n')
+    fake_adb.write_text('#!/bin/sh\nif [ "$1" = "kill-server" ]; then echo stopped > "$PLAYLINK_EXIT_MARKER"; elif [ "$1" = "version" ]; then echo "Android Debug Bridge version 1.0.41"; else exit 1; fi\n')
     fake_adb.chmod(0o755)
-    environment={**os.environ,"PURETV_ADB":str(fake_adb),"PURETV_EXIT_MARKER":str(marker)}
+    environment={**os.environ,"PLAYLINK_ADB":str(fake_adb),"PLAYLINK_EXIT_MARKER":str(marker)}
     log = directory / "startup.log"
     process = None
     try:
@@ -130,7 +130,7 @@ def main():
     images = list((bundles / "dmg").glob("*.dmg"))
     assert len(images) == 1, f"Expected one DMG, got {images}"
     run("hdiutil", "verify", str(images[0]))
-    with tempfile.TemporaryDirectory(prefix="puretv-macos-check-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="playlink-macos-check-") as temporary:
         directory = Path(temporary)
         mount = directory / "mounted"
         mount.mkdir()

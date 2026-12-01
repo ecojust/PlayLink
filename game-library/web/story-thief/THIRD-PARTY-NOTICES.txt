@@ -1,6 +1,6 @@
 The Story Thief of Greymantle
 
-Original game, all ten painted rooms, sprites, dialogue, sound and rules by Andrew Wooldridge. The pureTV adaptation adds controller navigation and pause. Original source https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-044
+Original game, all ten painted rooms, sprites, dialogue, sound and rules by Andrew Wooldridge. The PlayLink adaptation adds controller navigation and pause. Original source https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-044
 
 MIT License
 

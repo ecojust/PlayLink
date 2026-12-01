@@ -6,7 +6,7 @@ SOURCE='8d6475980ce2312df8839a38dd724794eb59b83b'
 RUN=44115155028
 QQ_QA_SOURCE='6da4d967d41fb0b365b563777d6ada9e8c079fe2'
 QQ_QA_RUN=44120745068
-REPO='ecojust/pureTV'
+REPO='ecojust/PlayLink'
 GAMES=['cf-transport-ship','qq-speed']
 def api(path):return json.loads(subprocess.check_output(['gh','api','repos/'+REPO+'/actions/'+path]))
 def validate_run(run,jobs,artifacts):
@@ -44,7 +44,7 @@ def production_paths(root,game):
  for name in ['game.json','package.json','package-lock.json','build.mjs','LICENSE','NOTICE.md','UPSTREAM.md']:
   relative='joystick-games/'+game+'/'+name
   if source_path(root,relative).exists():paths.add(relative)
- paths.add('puretv-joystick/joystick_sdk.py')
+ paths.add('playlink-joystick/joystick_sdk.py')
  return paths
 def verify_source(meta,frozen,current):
  assert meta['sourceCommit']==SOURCE and meta['committedInputsVerified'] is True

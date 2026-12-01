@@ -22,7 +22,7 @@ mod ui_preferences;
 mod web_game_apk;
 mod web_game_template;
 
-use puretv_core::{LauncherRequest, Manager as TvManager, Request, Snapshot};
+use playlink_core::{LauncherRequest, Manager as TvManager, Request, Snapshot};
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::sync::{
@@ -274,7 +274,7 @@ struct ExpectedDevice {
 }
 
 impl ExpectedDevice {
-    fn matches(&self, device: Option<&puretv_core::Device>) -> bool {
+    fn matches(&self, device: Option<&playlink_core::Device>) -> bool {
         device.is_some_and(|d| {
             d.status == "device" && d.serial == self.serial && d.user_id == self.user_id
         })
@@ -287,7 +287,7 @@ fn deployment_requires_the_same_authorized_device_and_user() {
         serial: "tv-a".into(),
         user_id: 10,
     };
-    let mut device = puretv_core::Device {
+    let mut device = playlink_core::Device {
         serial: "tv-a".into(),
         user_id: 10,
         status: "device".into(),
@@ -353,8 +353,8 @@ async fn execute(
 }
 
 #[tauri::command]
-fn get_local_network() -> puretv_core::LocalNetwork {
-    puretv_core::read_local_network()
+fn get_local_network() -> playlink_core::LocalNetwork {
+    playlink_core::read_local_network()
 }
 
 #[tauri::command]
@@ -938,9 +938,9 @@ fn pick_adb(app: &tauri::AppHandle) -> Result<Option<String>, String> {
 #[tauri::command]
 fn open_resource(resource: &str, app: tauri::AppHandle) -> Result<(), String> {
     let url = match resource {
-        "repository" => "https://github.com/ecojust/pureTV",
-        "catalog" => "https://github.com/ecojust/pureTV/tree/master/tv-apps",
-        "releases" => "https://github.com/ecojust/pureTV/releases",
+        "repository" => "https://github.com/ecojust/PlayLink",
+        "catalog" => "https://github.com/ecojust/PlayLink/tree/master/tv-apps",
+        "releases" => "https://github.com/ecojust/PlayLink/releases",
         "market" => "https://apps.b14f.com/launcher/",
         "client" => client_updates::SOURCE_URL,
         "forum" => forum::SOURCE_URL,
@@ -1436,7 +1436,7 @@ fn start_game_controllers(
 ) -> Result<game_controllers::Info, String> {
     let mut active = controllers.0.lock().map_err(|_| "手柄服务不可用")?;
     drop(active.take());
-    let addresses = puretv_core::read_local_network()
+    let addresses = playlink_core::read_local_network()
         .addresses
         .into_iter()
         .map(|address| address.ip)
@@ -1710,7 +1710,7 @@ mod client_update_shutdown_tests {
             let mut random = [0u8; 16];
             getrandom::fill(&mut random).unwrap();
             let profile = Profile(std::env::temp_dir().join(format!(
-                "puretv-update-adb-{}-{random:02x?}",
+                "playlink-update-adb-{}-{random:02x?}",
                 std::process::id()
             )));
             fs::create_dir(&profile.0).unwrap();
@@ -1804,7 +1804,7 @@ mod market_integration_tests {
     #[test]
     fn successful_dispatch_does_not_mask_an_install_rejection_or_cancellation() {
         let mut snapshot = Snapshot::default();
-        snapshot.install_results.push(puretv_core::InstallResult {
+        snapshot.install_results.push(playlink_core::InstallResult {
             path: "/cache/tv.apk".into(),
             success: false,
             message: "INSTALL_FAILED_VERSION_DOWNGRADE".into(),

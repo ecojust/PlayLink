@@ -982,7 +982,7 @@ mod tests {
     }
     fn temp() -> TestDirectory {
         let path = std::env::temp_dir().join(format!(
-            "puretv-http-market-{}-{}",
+            "playlink-http-market-{}-{}",
             std::process::id(),
             NEXT_TEMP.fetch_add(1, Ordering::Relaxed)
         ));
@@ -1602,7 +1602,7 @@ mod tests {
         assert!(validate_catalog(result.clone()).is_some());
         assert!(!result.stale);
         assert!(!result.items.is_empty());
-        if let Ok(path) = std::env::var("PURETV_MARKET_CATALOG_OUTPUT") {
+        if let Ok(path) = std::env::var("PLAYLINK_MARKET_CATALOG_OUTPUT") {
             fs::write(path, serde_json::to_vec_pretty(&result).unwrap()).unwrap();
         }
         let mut samples: Vec<_> = ["app", "launcher"]

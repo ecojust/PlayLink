@@ -11,7 +11,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 const require=createRequire(new URL('../../../../desktop/package.json',import.meta.url));
 const {chromium}=require('playwright');
-const options={assets:fileURLToPath(new URL('../src/main/assets/',import.meta.url)),output:'/tmp/puretv-alien-shooter-animation',label:'current',record:false,tests:true};
+const options={assets:fileURLToPath(new URL('../src/main/assets/',import.meta.url)),output:'/tmp/playlink-alien-shooter-animation',label:'current',record:false,tests:true};
 for(let i=2;i<process.argv.length;i++){
   const key=process.argv[i].replace(/^--/,'');
   if(key==='record'){options.record=true;continue;}

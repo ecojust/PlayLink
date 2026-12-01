@@ -18,7 +18,7 @@ python3 desktop/scripts/pack-game-templates.py \
 
 生成器复用正式签名包验收工具，核查证书、包名、唯一游戏配置、中文标题、电视启动入口和签发记录，再逐字节核对重组结果。桌面 Rust 回归验证全部在线游戏都能用提交的模板生成正确的安装包。[宿主源码及构建说明](../../reference/hosted-games/README.md) · [正式发布工作流](../../.github/workflows/hosted-games-tv.yml)
 
-0.7.0 的模板包含 1,550,626 字节共用数据。六份原 APK、签发记录和哈希清单取自固定提交。[原始签名包与收据](https://github.com/ecojust/pureTV/tree/ec8ae301945dd4eb3046d9b94f2a6671cac14571) · [签发工作流](https://github.com/ecojust/pureTV/actions/runs/46111689982)
+0.7.0 的模板包含 1,550,626 字节共用数据。六份原 APK、签发记录和哈希清单取自固定提交。[原始签名包与收据](https://github.com/ecojust/PlayLink/tree/ec8ae301945dd4eb3046d9b94f2a6671cac14571) · [签发工作流](https://github.com/ecojust/PlayLink/actions/runs/46111689982)
 
 ## 用户本地网页游戏的电视宿主
 
@@ -30,7 +30,7 @@ python3 desktop/scripts/pack-game-templates.py \
 
 ```sh
 python3 desktop/scripts/prepare-local-android-host.py \
-  --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" --cache "$HOME/.cache/puretv-local-host"
+  --sdk "$ANDROID_HOME" --jdk "$JAVA_HOME" --cache "$HOME/.cache/playlink-local-host"
 ```
 
 [电视宿主源码](../local-game-host/java/com/ecojust/gamekit/) · [Game Kit 局域网传输源码](../../reference/game-kit/android/src/main/java/com/ecojust/gamekit/)

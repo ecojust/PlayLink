@@ -1,4 +1,4 @@
-"""Run the single game shipped inside a pureTV desktop client."""
+"""Run the single game shipped inside a PlayLink desktop client."""
 import argparse
 import hashlib
 import json
@@ -81,7 +81,7 @@ def main(argv=None):
             options.extend(['--http-port', str(args.http_port)])
         return host.main(options)
     except (OSError, ValueError, KeyError, BadZipFile) as error:
-        print(f'pureTV: {error}', file=sys.stderr)
+        print(f'PlayLink: {error}', file=sys.stderr)
         return 1
 
 

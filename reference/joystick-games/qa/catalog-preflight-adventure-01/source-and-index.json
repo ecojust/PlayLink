@@ -650,7 +650,7 @@
             "bytes": 9669,
             "sha256": "74a175fd098fe8d9530904da90dda8b26d68aa9e263d316d17d4e2f62e5d3a08"
           },
-          "tools/puretv-release-certificate-v2.sha256": {
+          "tools/playlink-release-certificate-v2.sha256": {
             "bytes": 65,
             "sha256": "ec380e3fe6830d3f7c1988f6035296ab67fcb2ddd9e6183747d6d9f9322dc3f2"
           },
@@ -2300,7 +2300,7 @@
             "bytes": 5101,
             "sha256": "d225d849e547737e428d6c0ed83031a1d817237a4cdcfd78d4e942e0fbcdd582"
           },
-          "puretv-joystick/joystick_sdk.py": {
+          "playlink-joystick/joystick_sdk.py": {
             "bytes": 2188,
             "sha256": "c5e18886fce56edf6c653640f056e01fe588403378f174c48553a054c1f9b023"
           }
@@ -2331,7 +2331,7 @@
           ]
         ],
         "browserLaunch": "Chromium --disable-gpu; pure Canvas2D cases run sequentially, separately from shared WebGL lock with parent approval. No physical/GPU performance inference.",
-        "visualReview": "Reviewed final original pixel-art game/map/pause at both sizes. Original 320x180 art scales by integer multiples, with clear separate right controller/help column; A/B/X/START hints match pureTV. DOM text bounds, scroll extents and full long controller ID passed at both sizes.",
+        "visualReview": "Reviewed final original pixel-art game/map/pause at both sizes. Original 320x180 art scales by integer multiples, with clear separate right controller/help column; A/B/X/START hints match PlayLink. DOM text bounds, scroll extents and full long controller ID passed at both sizes.",
         "physicalTvTested": false,
         "physicalPhoneTested": false,
         "nativeAndroidTested": false,
@@ -2983,7 +2983,7 @@
             "bytes": 9669,
             "sha256": "74a175fd098fe8d9530904da90dda8b26d68aa9e263d316d17d4e2f62e5d3a08"
           },
-          "tools/puretv-release-certificate-v2.sha256": {
+          "tools/playlink-release-certificate-v2.sha256": {
             "bytes": 65,
             "sha256": "ec380e3fe6830d3f7c1988f6035296ab67fcb2ddd9e6183747d6d9f9322dc3f2"
           },
@@ -4529,7 +4529,7 @@
             "bytes": 5101,
             "sha256": "d225d849e547737e428d6c0ed83031a1d817237a4cdcfd78d4e942e0fbcdd582"
           },
-          "puretv-joystick/joystick_sdk.py": {
+          "playlink-joystick/joystick_sdk.py": {
             "bytes": 2188,
             "sha256": "c5e18886fce56edf6c653640f056e01fe588403378f174c48553a054c1f9b023"
           }

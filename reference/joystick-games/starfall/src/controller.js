@@ -1,4 +1,4 @@
-import {createController} from 'puretv-input-bridge';
+import {createController} from 'playlink-input-bridge';
 
 export function createTV(game) {
   let stage = 'loading';

@@ -13,7 +13,7 @@
   "targetSdk": 35,
   "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
   "buildRunId": 45520954103,
-  "workflow": "https://github.com/ecojust/pureTV/actions/runs/45520954103",
+  "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45520954103",
   "payloadMatchesCurrentDist": true,
   "signatureVerified": true,
   "status": "verified"

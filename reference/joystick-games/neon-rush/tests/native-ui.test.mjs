@@ -51,7 +51,7 @@ test('actual bundle honors the synthetic native bridge, address, panel and langu
     finally { item.wallSeconds = (performance.now() - started) / 1000; t.diagnostic(JSON.stringify(item)); }
   }
   async function ready() {
-    await page.waitForFunction(() => typeof window.PureTVQA?.snapshot === 'function' && !!document.getElementById('rush-language-button'), null, {timeout:20000});
+    await page.waitForFunction(() => typeof window.PlayLinkQA?.snapshot === 'function' && !!document.getElementById('rush-language-button'), null, {timeout:20000});
     await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
     await page.waitForFunction(() => { const q=document.getElementById('qr'); return !q.hidden && q.complete && q.naturalWidth>0; });
   }
@@ -158,14 +158,14 @@ test('actual bundle honors the synthetic native bridge, address, panel and langu
       const results=[];for(const viewport of viewports)results.push(await layout('menu','en',viewport));return results;
     });
     await check('ordinary start hides the panel and P pause restores it without advancing the race',async()=>{
-      await tap(page,'Enter');await page.waitForFunction(()=>PureTVQA.snapshot().phase==='playing'&&!PureTVQA.snapshot().paused);
+      await tap(page,'Enter');await page.waitForFunction(()=>PlayLinkQA.snapshot().phase==='playing'&&!PlayLinkQA.snapshot().paused);
       await panel(false);await capture('en-playing-1280x720');
-      await tap(page,'p');await page.waitForFunction(()=>PureTVQA.snapshot().paused);await panel(true);
+      await tap(page,'p');await page.waitForFunction(()=>PlayLinkQA.snapshot().paused);await panel(true);
       const before=await snapshot(page);await delay(250);const after=await snapshot(page);
       assert.equal(after.tick,before.tick);assert.deepEqual(after.model,before.model,'Pause freezes the actual model');
       const results=[];for(const viewport of viewports)results.push(await layout('paused','en',viewport));
-      await tap(page,'p');await page.waitForFunction(()=>!PureTVQA.snapshot().paused);await panel(false);
-      await tap(page,'p');await page.waitForFunction(()=>PureTVQA.snapshot().paused);await panel(true);
+      await tap(page,'p');await page.waitForFunction(()=>!PlayLinkQA.snapshot().paused);await panel(false);
+      await tap(page,'p');await page.waitForFunction(()=>PlayLinkQA.snapshot().paused);await panel(true);
       return {pausedTick:before.tick,layouts:results};
     });
     await check('clicking language reloads the exact native URL and persists Chinese over native English',async()=>{

@@ -10,7 +10,7 @@ const bundle = await build({
   absWorkingDir: root, entryPoints: ['src/tv-input.js'], bundle: true,
   format: 'iife', target: 'es2020', write: false,
 });
-const notices = await Promise.all(['NOTICE.md', 'LICENSE', 'node_modules/three/LICENSE', 'src/licenses/pureTV.txt'].map(read));
+const notices = await Promise.all(['NOTICE.md', 'LICENSE', 'node_modules/three/LICENSE', 'src/licenses/PlayLink.txt'].map(read));
 const files = new Map([
   ['tv.html', Buffer.from(await localizeHtml((await read('src/index.html')).toString(), root))],
   ['three.min.js', await read('node_modules/three/build/three.min.js')],

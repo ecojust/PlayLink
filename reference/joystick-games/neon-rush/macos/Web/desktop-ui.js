@@ -22,7 +22,7 @@
       button.hidden = false;
       button.onclick = () => {
         panelRequested = !document.body.classList.contains('rush-phone-open');
-        if (panelRequested && root.PureTVQA?.snapshot().phase === 'playing') root.PureGame?.suspend(true);
+        if (panelRequested && root.PlayLinkQA?.snapshot().phase === 'playing') root.PureGame?.suspend(true);
         document.body.classList.toggle('rush-phone-open', panelRequested);
         button.setAttribute('aria-expanded', String(panelRequested));
       };
@@ -34,10 +34,10 @@
     document.body.classList.toggle('rush-phone-open', panelRequested);
     $('rush-phone-button').textContent = text('手柄与操作', 'Controllers');
     $('rush-phone-button').setAttribute('aria-expanded', String(panelRequested));
-    document.querySelector('.side-heading .eyebrow').textContent = text('pureTV 手柄', 'PURETV CONTROLLER');
+    document.querySelector('.side-heading .eyebrow').textContent = text('PlayLink 手柄', 'PLAYLINK CONTROLLER');
     $('room-status').textContent = background && wifi.port ? text('已暂停', 'PAUSED') : ctx.phoneConnected ? text('已连接', 'CONNECTED') : wifi.state === 'available' ? text('就绪', 'READY') : text('离线', 'OFFLINE');
     $('rush-wifi-help').hidden = false;
-    $('rush-wifi-help').querySelector('strong').textContent = text('连接 pureTV 手柄', 'CONNECT YOUR CONTROLLER');
+    $('rush-wifi-help').querySelector('strong').textContent = text('连接 PlayLink 手柄', 'CONNECT YOUR CONTROLLER');
     const addresses = Array.isArray(wifi.addresses) ? wifi.addresses.filter(v => typeof v === 'string') : [];
     const endpoints = addresses.map(address => address + (wifi.port ? ':' + wifi.port : ''));
     $('room-address').textContent = endpoints.length ? endpoints.join(' · ') : wifi.port ? text('监听端口 ', 'Listening on port ') + wifi.port : text('正在准备本机地址…', 'Preparing local address…');
@@ -58,7 +58,7 @@
     $('b-help').textContent = text('手柄 B / Y · B / Ctrl：氮气', 'Pad B / Y · B / Ctrl: nitro');
     document.querySelector('.small-help').textContent = text('START / Enter 开始 · P 暂停 · R 重开\n⌃⌘F 全屏 · 断线自动暂停', 'START / Enter: race · P: pause · R: restart\n⌃⌘F: full screen · disconnect pauses');
     $('dialog-help').textContent = ctx.paused ? text('手柄 START / P 继续比赛', 'Controller START / P resumes the race') : text('左右选择赛道 · B 切换声音 · START / Enter 开始', 'Choose a circuit · B: sound · START / Enter: race');
-    if (!ctx.phoneConnected) $('connection').textContent = ctx.disconnected ? text('手柄断开 · 已暂停', 'Disconnected · Paused') : text('键盘 / pureTV 手柄', 'KEYBOARD / PURETV CONTROLLER');
+    if (!ctx.phoneConnected) $('connection').textContent = ctx.disconnected ? text('手柄断开 · 已暂停', 'Disconnected · Paused') : text('键盘 / PlayLink 手柄', 'KEYBOARD / PLAYLINK CONTROLLER');
     if (document.body.classList.contains('rush-webgl-error')) {
       const message = text('无法建立 3D 画面。请重新打开游戏，并确认 macOS 支持硬件加速。', 'The 3D view could not start. Reopen the game and check macOS graphics acceleration.');
       $('dialog-copy').textContent = message;

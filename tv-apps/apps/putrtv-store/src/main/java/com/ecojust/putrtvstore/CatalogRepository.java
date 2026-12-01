@@ -154,7 +154,15 @@ public class CatalogRepository {
             Object artwork = item.opt("logoSvg");
             String logo = artwork instanceof String ? (String) artwork : "";
             if (!logo.isEmpty() && !safeLogo(logo)) logo = "";
-            StoreEntry entry = new StoreEntry(path, name, "", "", "", category, "", "", path, cover, logo, digest, "", "",
+            // The market derives names from released APK filenames, including bundled and cached catalogs.
+            String nameEn = "";
+            if (path.startsWith("launcher/puretv/") && "puretv".equalsIgnoreCase(name)) {
+                name = "PlayLink Launcher";
+            } else if (path.startsWith("media/putrtv-store/") && "putrtv-store".equalsIgnoreCase(name)) {
+                name = "PlayLink 商城";
+                nameEn = "PlayLink Store";
+            }
+            StoreEntry entry = new StoreEntry(path, name, nameEn, "", "", category, "", "", path, cover, logo, digest, "", "",
                     0, bytes, 0, etag, date, provider, version);
             if (item.has("packageName")) {
                 String pkg = string(item, "packageName", 255, false);

@@ -3,7 +3,7 @@ import socket
 import unittest
 from unittest.mock import patch
 
-from host import APK_SDK_TAG, addresses, GamePage, LoopbackHTTPServer, with_controller_scripts
+from host import APK_SDK_TAGS, addresses, GamePage, LoopbackHTTPServer, with_controller_scripts
 
 
 class NetworkStartupTests(unittest.TestCase):
@@ -22,8 +22,8 @@ class NetworkStartupTests(unittest.TestCase):
 
 class GameEntryTests(unittest.TestCase):
     def test_signed_apks_with_and_without_the_sdk_share_one_host_script(self):
-        scripts = '<script src="../puretv-gamepad.js"></script><script src="../pc-bridge.js"></script>'
+        scripts = '<script src="../playlink-gamepad.js"></script><script src="../pc-bridge.js"></script>'
         body = '<script>game.start()</script></head>'
-        for old_sdk in ('', APK_SDK_TAG):
+        for old_sdk in ('', *APK_SDK_TAGS):
             html = '<head>' + old_sdk + body
             self.assertEqual(with_controller_scripts(html, scripts), '<head>' + scripts + body)

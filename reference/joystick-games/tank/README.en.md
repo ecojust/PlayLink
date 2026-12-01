@@ -1,16 +1,16 @@
 # Tank TV
 
 <!-- apk-resource:start -->
-[Android TV 0.5.8 · APK](tank-0.5.8.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/tank-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/tank-windows-x64-setup.exe)
+[Android TV 0.5.8 · APK](tank-0.5.8.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/tank-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/tank-windows-x64-setup.exe)
 <!-- apk-resource:end -->
 
-Earlier downloads (Android 0.5.7) · [Android 0.5.7 APK](tank-0.5.7.apk?raw=1) · [Windows x64](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/tank-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/tank-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.5.7/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.5.6 gameplay video](docs/releases/0.5.6/gameplay.mp4?raw=1)
+Earlier downloads (Android 0.5.7) · [Android 0.5.7 APK](tank-0.5.7.apk?raw=1) · [Windows x64](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/tank-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/tank-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.5.7/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.5.6 gameplay video](docs/releases/0.5.6/gameplay.mp4?raw=1)
 
 ## Earlier Android release 0.5.6 · Controllers and phone pairing
 
 [Download the signed APK](tank-0.5.6.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Package and source](resource.json)
 
-On 720 × 480 TVs, the QR code and both player seats fit inside the screen. Connect a keyboard, pair a pureTV Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
+On 720 × 480 TVs, the QR code and both player seats fit inside the screen. Connect a keyboard, pair a PlayLink Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
 
 The signed APK completed an in-place upgrade on an Android TV emulator, following the previously verified 0.5.4 to 0.5.5 upgrade. The original controller SDK completed 9 checks and received matching acknowledgements for 102 messages. [Gameplay screenshot](docs/releases/0.5.6/gameplay.png) · [Android gameplay recording](docs/releases/0.5.6/gameplay.mp4?raw=1) · [Verification and limitations](docs/releases/0.5.6/verification.json)
 
@@ -41,7 +41,7 @@ Requires Android 8.0 or later; package `com.ecojust.tanktv`. New installations d
 <!-- visual-release:start -->
 ## Historical: 0.5.2 visual update and verification
 
-The following preserves the **0.5.2** visual changes, source and verification records. These historical results do not verify the current pureTV controller update. That release retained the pureTV certificate used by 0.5.0/0.5.1. See the [0.5.2 visual update record](../../docs/game-releases/game-visuals-0.5.2.md) for its per-game changes, verification scope and physical-device test status.
+The following preserves the **0.5.2** visual changes, source and verification records. These historical results do not verify the current PlayLink controller update. That release retained the PlayLink certificate used by 0.5.0/0.5.1. See the [0.5.2 visual update record](../../docs/game-releases/game-visuals-0.5.2.md) for its per-game changes, verification scope and physical-device test status.
 
 That visual update reviewed the visual reference to the 1985 FC/NES Battle City and retained the existing pixel battlefield. The Tank renderer was not changed.
 
@@ -59,7 +59,7 @@ The historical 0.5.1 release used the same signing certificate as 0.5.0 and supp
 
 ## Installation and signing
 
-Historical version 0.5.3 retained the shared pureTV certificate used by 0.5.0/0.5.1/0.5.2. An in-place `adb install -r` update from 0.5.2 succeeded on an Android TV emulator. This check did not seed existing saves and does not verify retention of saves or other user data. Installations of 0.4.x and earlier signed with the old certificate cannot be updated in place: back up exportable data before uninstalling. Uninstalling clears local saves and records; the project has no automatic cross-certificate migration.
+Historical version 0.5.3 retained the shared PlayLink certificate used by 0.5.0/0.5.1/0.5.2. An in-place `adb install -r` update from 0.5.2 succeeded on an Android TV emulator. This check did not seed existing saves and does not verify retention of saves or other user data. Installations of 0.4.x and earlier signed with the old certificate cannot be updated in place: back up exportable data before uninstalling. Uninstalling clears local saves and records; the project has no automatic cross-certificate migration.
 
 ## Floating joystick and compatibility
 
@@ -98,7 +98,7 @@ The stick stays hidden until you hold and drag on the left, appearing at the ini
 
 ## Local connections
 
-The TV app runs an HTTP and WebSocket room server on a port assigned at startup. The QR code contains the current TV address, port and random room token. Use the code currently shown by the app after each launch. Controller input is not sent to a pureTV cloud service.
+The TV app runs an HTTP and WebSocket room server on a port assigned at startup. The QR code contains the current TV address, port and random room token. Use the code currently shown by the app after each launch. Controller input is not sent to a PlayLink cloud service.
 
 Up to two players can connect at once. Temporary disconnections clear held controls; a returning phone attempts to resume its previous player slot. Switching the phone to the background or locking its screen also releases the joystick and buttons. Pressing Home closes the room. Confirming exit closes the server, disconnects every controller, destroys the game page and terminates this app’s process. Reopening creates a new room.
 
@@ -121,7 +121,7 @@ cd tv-apps/launcher/puretv
 ./gradlew :tank:assembleDebug :tank:testDebugUnitTest :tank:lintDebug :tank:verifyReleaseSize
 ```
 
-APKs are generated under `reference/joystick-games/tank/build/outputs/apk/`. Release builds enable code and resource shrinking and enforce a 5 MiB size limit. Published resource APKs are signed with the pureTV release certificate. Android tests cover the room server and lifecycle, Node tests cover game rules, and browser tests cover phone input.
+APKs are generated under `reference/joystick-games/tank/build/outputs/apk/`. Release builds enable code and resource shrinking and enforce a 5 MiB size limit. Published resource APKs are signed with the PlayLink release certificate. Android tests cover the room server and lifecycle, Node tests cover game rules, and browser tests cover phone input.
 
 Set `TANK_UI_CAPTURE_DIR` and run `tests/capture.mjs` to export Chinese and English game previews. These capture the actual bundled page in Chromium using test data for the native room bridge; they are not measurements of physical TV performance or phone network latency. The historical 0.5.2 build is documented above. See this round’s acceptance record for the new package status, and [resource.json](resource.json) for its source commit, APK checksum and build method, and [resource maintenance](../../docs/resource-maintenance.md) for catalog maintenance.
 
@@ -129,7 +129,7 @@ Set `TANK_UI_CAPTURE_DIR` and run `tests/capture.mjs` to export Chinese and Engl
 
 The independently written application code is MIT licensed. Upstream reference images and short audio cues, their supplied license records, and attribution to the original Namco game are documented in the [artwork and audio notes](docs/reference-art-audio.md). The project does not claim authorship of the original designs or extend its code license to all third-party content.
 
-## pureTV Wi-Fi controller
+## PlayLink Wi-Fi controller
 
 Connect the TV and controller to the same LAN, open the game, then press the controller Search key (GPIO 23). The TV shows its actual TCP address and discovery state. Default port: **63485**; a fallback is chosen only if that port is already occupied. The port stays fixed while the app runs. With multiple game services on the network, close the others before searching.
 
@@ -141,15 +141,15 @@ Disconnecting or switching controller sources pauses gameplay. Release held keys
 <details>
 <summary>Historical 0.5.3 download and acceptance record</summary>
 
-The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/pureTV/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/tank/README.en.md).
+The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/PlayLink/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/tank/README.en.md).
 
 [Download APK](tank-0.5.3.apk?raw=1) · [Checksums](docs/controller-status-baseline/0.5.3/SHA256SUMS.txt) · [Signing and build provenance](docs/controller-status-baseline/0.5.3/resource.json) · [Source code](src/) · [64×64 SVG icon](logo.svg)
 
-This APK is signed with the existing pureTV release certificate and has passed an in-place update from the previous version. See the controller update for that historical version’s Android controller acceptance results. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
+This APK is signed with the existing PlayLink release certificate and has passed an in-place update from the previous version. See the controller update for that historical version’s Android controller acceptance results. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
 
-## 0.5.3 pureTV controller update
+## 0.5.3 PlayLink controller update
 
-Version **0.5.3 / versionCode 10** adds pureTV Wi-Fi controller input on default TCP port **63485**, while retaining phone QR and TV remote controls. The signed APK passed all 9/9 controller checks on an Android TV emulator and an in-place `adb install -r` update from the previous version. Upgrading with pre-existing saves and retaining user data were not tested.
+Version **0.5.3 / versionCode 10** adds PlayLink Wi-Fi controller input on default TCP port **63485**, while retaining phone QR and TV remote controls. The signed APK passed all 9/9 controller checks on an Android TV emulator and an in-place `adb install -r` update from the previous version. Upgrading with pre-existing saves and retaining user data were not tested.
 
 See the [historical twenty-game acceptance record](../../docs/readme-controller-support/README.md) and [rollout status](../../docs/readme-controller-support/rollout.json) for actual results and limitations. Earlier CI reports, videos and screenshots below remain historical evidence.
 

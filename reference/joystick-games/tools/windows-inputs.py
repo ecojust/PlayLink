@@ -152,7 +152,7 @@ def declared_package_outputs(scope,game):
                     tags.add(f'joystick-{game.name}-windows-v{version}')
                 assert tag in tags,'Remote release tag differs from game/version'
                 assert len(parts)==1,'Remote package name must be a basename'
-                assert item.get('url')=='https://github.com/ecojust/pureTV/releases/download/'+tag+'/'+name,'Remote package URL differs from exact release identity'
+                assert item.get('url')=='https://github.com/ecojust/PlayLink/releases/download/'+tag+'/'+name,'Remote package URL differs from exact release identity'
                 assert all(type(value) is int and 0<value<2**63 for value in (descriptor.get('releaseId'),item.get('assetId'))),'Invalid remote release/asset ID'
                 target=game/name
                 assert not target.exists() and not is_link(target),'Remote package declaration conflicts with a local node'
@@ -219,7 +219,7 @@ def select(game,root=ROOT):
             source=json.loads(overrides.read_text(encoding='utf-8')).get(game.relative_to(root).as_posix())
             if source:scope.add(root/source,'host-build')
     for name in TOOLS:scope.add(root/'reference/joystick-games/tools'/name,'qa' if name not in ('windows-build.py','windows-inputs.py') else 'host-build')
-    for name in (WORKFLOW,'reference/joystick-games/catalog-registry.json','puretv-joystick/joystick_sdk.py'):scope.add(root/name,'qa')
+    for name in (WORKFLOW,'reference/joystick-games/catalog-registry.json','playlink-joystick/joystick_sdk.py'):scope.add(root/name,'qa')
     shared=root/'reference/joystick-games/shared';assert (shared/'web').is_dir(),'Required shared/web missing'
     for directory in sorted(shared.iterdir()):
         if directory.name in PLATFORMS or directory.name=='docs':continue

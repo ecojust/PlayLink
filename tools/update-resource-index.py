@@ -3,6 +3,7 @@
 import json,re
 from html import escape
 from pathlib import Path
+from resource_previews import english_preview_name
 from resource_catalog import catalog_directories, catalog_identity
 from readme_game_gallery import card_link, card_table, game_index
 root=Path(__file__).resolve().parents[1]
@@ -49,7 +50,7 @@ def validate_english():
             value=translated[field]
             assert isinstance(value,str) and value.strip(),f'{key}: missing English {field}'
             assert not re.search(r'[\u3400-\u9fff]',value),f'{key}: untranslated English {field}'
-        expected=f'reference/docs/previews/en/{info["kind"]}-{Path(key).name}.png'
+        expected = 'reference/docs/previews/en/' + english_preview_name(info['kind'], Path(key).name)
         assert translated['cover']==expected,f'{key}: use its dedicated English preview'
         assert (root/expected).is_file(),f'{key}: missing English preview {expected}'
 
@@ -61,7 +62,7 @@ def resource_card(key, info, prefix, locale, show_download=False):
         directory = prefix + key + '/'
         source = root / 'tv-apps' / key
     translated = ENGLISH[key] if locale == 'en' else info
-    name = translated['name'].replace('pureTV', 'PlayLink')
+    name = translated['name']
     cover = translated.get('cover')
     if cover and locale == 'zh':
         cover = directory + cover
@@ -79,7 +80,7 @@ def resource_card(key, info, prefix, locale, show_download=False):
 
 def management_table(tool_apps, locale):
     version = json.loads((root / 'desktop/package.json').read_text())['version']
-    release = f'https://github.com/ecojust/pureTV/releases/tag/desktop-v{version}'
+    release = f'https://github.com/ecojust/PlayLink/releases/tag/desktop-v{version}'
     if locale == 'zh':
         description = '网页应用接入手柄，电脑游玩与电视部署'
         platforms = 'Windows、macOS、Linux'

@@ -15,13 +15,13 @@ args=parser.parse_args()
 assert re.fullmatch(r'build-assets/resources-\d+',args.stage_branch)
 assert re.fullmatch(r'[0-9a-f]{40}',args.source_sha)
 root=Path(__file__).resolve().parents[1]
-auth=os.environ.get('PURETV_GITHUB_HEADER')
+auth=os.environ.get('PLAYLINK_GITHUB_HEADER')
 def git(*arguments):return subprocess.check_output(['git','-C',str(root)]+(['-c','http.extraHeader='+auth] if auth else [])+list(arguments))
 run_id=args.stage_branch.rsplit('-',1)[1]
-status=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+['repos/ecojust/pureTV/actions/runs/'+run_id]))
+status=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+['repos/ecojust/PlayLink/actions/runs/'+run_id]))
 assert status['status']=='completed' and status['conclusion']=='success' and status['head_sha']==args.source_sha
-assert status['repository']['full_name']=='ecojust/pureTV' and status['head_repository']['full_name']=='ecojust/pureTV'
-workflow=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+[f'repos/ecojust/pureTV/actions/workflows/{status["workflow_id"]}']))
+assert status['repository']['full_name']=='ecojust/PlayLink' and status['head_repository']['full_name']=='ecojust/PlayLink'
+workflow=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+[f'repos/ecojust/PlayLink/actions/workflows/{status["workflow_id"]}']))
 assert workflow['path']=='.github/workflows/android.yml', 'Unexpected source build workflow'
 stage_ref='refs/remotes/origin/'+args.stage_branch
 git('fetch','origin','refs/heads/'+args.stage_branch+':'+stage_ref)
@@ -36,7 +36,7 @@ source_tv_apps = committed_tv_apps_dir(root, args.source_sha)
 gradle=git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/app/build.gradle').decode()
 assert metadata['versionName']==re.search(r"versionName '([^']+)'",gradle)[1]
 assert metadata['versionCode']==int(re.search(r'versionCode (\d+)',gradle)[1])
-with tempfile.TemporaryDirectory(prefix='puretv-resource-') as temporary:
+with tempfile.TemporaryDirectory(prefix='playlink-resource-') as temporary:
     temporary=Path(temporary)
     unsigned=temporary/'input.apk';unsigned.write_bytes(git('show',stage_ref+':release-staging/'+metadata['releaseName']))
     assert digest(unsigned)==metadata['sha256'] and unsigned.stat().st_size==metadata['bytes']
@@ -46,11 +46,11 @@ with tempfile.TemporaryDirectory(prefix='puretv-resource-') as temporary:
     assert bool(metadata['requiresSigning'])==(input_info['certificateSha256'] is None)
     signed=temporary/metadata['releaseName']
     if metadata['requiresSigning']:
-        key=os.environ.get('PURETV_KEYSTORE_PATH')
-        assert key and os.environ.get('PURETV_KEYSTORE_PASSWORD'),'Set PURETV_KEYSTORE_PATH and PURETV_KEYSTORE_PASSWORD locally before signing'
+        key=os.environ.get('PLAYLINK_KEYSTORE_PATH')
+        assert key and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'),'Set PLAYLINK_KEYSTORE_PATH and PLAYLINK_KEYSTORE_PASSWORD locally before signing'
         aligned=temporary/'aligned.apk'
         subprocess.run([str(args.build_tools/'zipalign'),'-f','4',str(unsigned),str(aligned)],check=True)
-        subprocess.run([str(args.build_tools/'apksigner'),'sign','--v4-signing-enabled','false','--ks',key,'--ks-key-alias','puretv','--ks-pass','env:PURETV_KEYSTORE_PASSWORD','--key-pass','env:PURETV_KEYSTORE_PASSWORD','--out',str(signed),str(aligned)],check=True)
+        subprocess.run([str(args.build_tools/'apksigner'),'sign','--v4-signing-enabled','false','--ks',key,'--ks-key-alias','puretv','--ks-pass','env:PLAYLINK_KEYSTORE_PASSWORD','--key-pass','env:PLAYLINK_KEYSTORE_PASSWORD','--out',str(signed),str(aligned)],check=True)
     else:shutil.copyfile(unsigned,signed)
     info=apk_info(signed,args.build_tools)
     assert info['packageName']==metadata['packageName'] and info['versionName']==metadata['versionName'] and info['versionCode']==metadata['versionCode']
@@ -86,11 +86,11 @@ with tempfile.TemporaryDirectory(prefix='puretv-resource-') as temporary:
     for name in ['LICENSE','NOTICE.md']:(folder/name).write_bytes(git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/'+name))
     for previous in folder.glob('pureTV-*.apk'):
         if previous.name!=signed.name:previous.unlink()
-    resource={'kind':'launcher','name':'pureTV Launcher','author':'ecojust / 桔子桑','version':info['versionName'],'packageName':info['packageName'],'versionCode':info['versionCode'],'apk':signed.name,'apkBytes':info['bytes'],'sha256':info['sha256'],'certificateSha256':info['certificateSha256'],'supportsLayoutJson':True,'layoutJsonVersion':json.loads(git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/app/src/main/assets/layout.json'))['version'],'languages':['zh','en'],'cover':'thumb.png','coverSource':'Actual launcher UI rendered by Robolectric; not a physical TV capture','license':'MIT; see NOTICE for upstream credits','description':'支持 layout.json 画布编辑的 Android TV 启动器','upstream':'https://github.com/ecojust/pureTV','upstreamRelease':'https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/puretv','sourceArchive':'source.tar.gz','sourceArchiveSha256':digest(folder/'source.tar.gz'),'sourceCommit':args.source_sha,'sourceTreeSha':source_tree,'buildRun':'https://github.com/ecojust/pureTV/actions/runs/'+args.stage_branch.rsplit('-',1)[1]}
+    resource={'kind':'launcher','name':'PlayLink Launcher','author':'ecojust / 桔子桑','version':info['versionName'],'packageName':info['packageName'],'versionCode':info['versionCode'],'apk':signed.name,'apkBytes':info['bytes'],'sha256':info['sha256'],'certificateSha256':info['certificateSha256'],'supportsLayoutJson':True,'layoutJsonVersion':json.loads(git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/app/src/main/assets/layout.json'))['version'],'languages':['zh','en'],'cover':'thumb.png','coverSource':'Actual launcher UI rendered by Robolectric; not a physical TV capture','license':'MIT; see NOTICE for upstream credits','description':'支持 layout.json 画布编辑的 Android TV 启动器','upstream':'https://github.com/ecojust/PlayLink','upstreamRelease':'https://github.com/ecojust/PlayLink/tree/master/tv-apps/launcher/puretv','sourceArchive':'source.tar.gz','sourceArchiveSha256':digest(folder/'source.tar.gz'),'sourceCommit':args.source_sha,'sourceTreeSha':source_tree,'buildRun':'https://github.com/ecojust/PlayLink/actions/runs/'+args.stage_branch.rsplit('-',1)[1]}
     (folder/'resource.json').write_text(json.dumps(resource,ensure_ascii=False,indent=2)+'\n')
     (folder/'SHA256SUMS.txt').write_text(''.join(f'{digest(folder/name)}  {name}\n' for name in [signed.name,'source.tar.gz','thumb.png','apps.png','layout.example.json','layout.example.en.json']))
     readme=git('show',args.source_sha+':'+source_tv_apps+'/launcher/puretv/README.md').decode()
-    readme=re.sub(r'(# pureTV Launcher )\d+\.\d+\.\d+',lambda match:match[1]+info['versionName'],readme)
+    readme=re.sub(r'(# PlayLink Launcher )\d+\.\d+\.\d+',lambda match:match[1]+info['versionName'],readme)
     readme=re.sub(r'pureTV-\d+\.\d+\.\d+\.apk',signed.name,readme)
     (folder/'README.md').write_text(readme)
     if not args.skip_index:subprocess.run(['python',str(root/'tools/update-resource-index.py')],cwd=root,check=True)

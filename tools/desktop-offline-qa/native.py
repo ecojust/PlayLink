@@ -20,7 +20,7 @@ out, manager_pid, metadata = sys.argv[1:]
 out = Path(out)
 game = json.loads(Path(metadata).read_text())
 title, package = game["name"], game["packageName"]
-shared_host = os.environ.get("PURETV_QA_SHARED_HOST") == "1"
+shared_host = os.environ.get("PLAYLINK_QA_SHARED_HOST") == "1"
 if shared_host:
     package = "com.puretv.g" + hashlib.sha256(b"neon-rush").hexdigest()[:10]
 endpoint = "127.0.0.1:15555"
@@ -32,7 +32,7 @@ def record(key, value):
     report[key] = value
     (out / "native.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     # One JSON entry per step also preserves partial results in the CI log.
-    print("PURETV_OFFLINE_TV " + json.dumps({key: value}, ensure_ascii=False), flush=True)
+    print("PLAYLINK_OFFLINE_TV " + json.dumps({key: value}, ensure_ascii=False), flush=True)
 
 
 def command(*args, timeout=25):
@@ -543,12 +543,12 @@ def deploy_local(sample, example):
 
 
 if __name__ == "__main__":
-    if os.environ.get("PURETV_QA_DOWNLOAD_GAMES") == "1":
+    if os.environ.get("PLAYLINK_QA_DOWNLOAD_GAMES") == "1":
         download_selected_games()
         sys.exit(0)
     record("offlineHost", host_isolation())
     samples = {}
-    if os.environ.get("PURETV_QA_LOCAL_GAMES") == "true":
+    if os.environ.get("PLAYLINK_QA_LOCAL_GAMES") == "true":
         session = Path(os.environ["XDG_DATA_HOME"]) / "com.ecojust.puretv.manager/game-mcp-session.json"
         wait("game MCP session", session.is_file, 45)
         example_dir = Path(__file__).resolve().parents[2] / "desktop/docs/examples"

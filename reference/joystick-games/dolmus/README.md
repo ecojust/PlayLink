@@ -4,11 +4,11 @@
 
 ![伊斯坦布尔街头的实际驾驶画面](thumb.png)
 
-[Android 模拟器实玩录像（18 秒）](docs/releases/0.1.0/android-gameplay.mp4)展示了手柄通过 pureTV SDK 发车、加速和转向的过程。[完整录屏与输入记录](https://github.com/ecojust/pureTV/tree/4d31b03f1f598c8e022c8623f61680cb345697c9/artifact/dolmus-normal)
+[Android 模拟器实玩录像（18 秒）](docs/releases/0.1.0/android-gameplay.mp4)展示了手柄通过 PlayLink SDK 发车、加速和转向的过程。[完整录屏与输入记录](https://github.com/ecojust/PlayLink/tree/4d31b03f1f598c8e022c8623f61680cb345697c9/artifact/dolmus-normal)
 
 ## 下载
 
-[Android TV 0.1.1 · APK](dolmus-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dolmus-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dolmus-windows-x64-setup.exe)
+[Android TV 0.1.1 · APK](dolmus-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dolmus-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dolmus-windows-x64-setup.exe)
 
 历史安装包（Android 0.1.0） · [Android TV APK](dolmus-0.1.0.apk?raw=1) · [Windows x64 安装版](windows/Dolmus-0.1.0-windows-x64-setup.exe?raw=1) · [Windows x64 便携版](windows/Dolmus-0.1.0-windows-x64.zip?raw=1) · [macOS 通用 DMG](macos/Dolmus-0.1.0-macos-universal.dmg?raw=1) · [macOS 通用 ZIP](macos/Dolmus-0.1.0-macos-universal.zip?raw=1)
 
@@ -28,7 +28,7 @@ macOS 已在 Apple Silicon 原生和 Rosetta 两种模式下通过实玩。安�
 | Y | 切换小地图朝向 | |
 | START | 暂停或继续 | 标题画面快速出车，其他菜单确认主操作 |
 
-首个教学班次使用经典线路。从第二个班次起，可以在发车前用方向键和 A 选择三个站点，或直接确认经典线路。支持 pureTV Wi-Fi 手柄、房间内的手机手柄、标准 USB / 蓝牙游戏手柄和键盘。键盘方向键对应方向，Z/X/C/V 依次对应 A/B/X/Y，P 对应 START。游戏失去焦点或活动手柄断开时会暂停。在三端应用的标题菜单按 B 可请求退出。
+首个教学班次使用经典线路。从第二个班次起，可以在发车前用方向键和 A 选择三个站点，或直接确认经典线路。支持 PlayLink Wi-Fi 手柄、房间内的手机手柄、标准 USB / 蓝牙游戏手柄和键盘。键盘方向键对应方向，Z/X/C/V 依次对应 A/B/X/Y，P 对应 START。游戏失去焦点或活动手柄断开时会暂停。在三端应用的标题菜单按 B 可请求退出。
 
 ## 本地构建
 

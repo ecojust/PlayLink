@@ -1,8 +1,8 @@
 # 墨绘地图集 · Atlas of Ink
 
-[Android TV 0.1.4 · APK](atlas-of-ink-0.1.4.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/atlas-of-ink-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/atlas-of-ink-windows-x64-setup.exe)
+[Android TV 0.1.4 · APK](atlas-of-ink-0.1.4.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/atlas-of-ink-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/atlas-of-ink-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.3） · [Android TV 0.1.3 · APK](atlas-of-ink-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/atlas-of-ink-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/atlas-of-ink-windows-x64-setup.exe)
+历史安装包（Android 0.1.3） · [Android TV 0.1.3 · APK](atlas-of-ink-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/atlas-of-ink-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/atlas-of-ink-windows-x64-setup.exe)
 
 [用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -22,8 +22,8 @@
 | 平台 | 安装文件 |
 | --- | --- |
 | Android TV | [APK](atlas-of-ink-0.1.1.apk?raw=1) |
-| macOS | [DMG](https://github.com/ecojust/pureTV/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-macos-universal.dmg) · [ZIP](https://github.com/ecojust/pureTV/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-macos-universal.zip) |
-| Windows x64 | [安装版 EXE](https://github.com/ecojust/pureTV/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-windows-x64-setup.exe) · [便携 ZIP](https://github.com/ecojust/pureTV/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-windows-x64.zip) |
+| macOS | [DMG](https://github.com/ecojust/PlayLink/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-macos-universal.dmg) · [ZIP](https://github.com/ecojust/PlayLink/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-macos-universal.zip) |
+| Windows x64 | [安装版 EXE](https://github.com/ecojust/PlayLink/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-windows-x64-setup.exe) · [便携 ZIP](https://github.com/ecojust/PlayLink/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-windows-x64.zip) |
 
 Android TV 和 Windows x64 均已通过默认端口和端口占用两种手柄实玩测试。macOS 通用版已通过 Apple Silicon 原生、Apple Silicon 端口占用、Rosetta 2 及 Intel 原生四项实玩验收。 macOS 包采用 ad-hoc 签名，尚未经过 Apple 公证。实体电视和 ESP32 实物手柄仍待验证。
 

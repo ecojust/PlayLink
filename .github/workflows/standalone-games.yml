@@ -40,7 +40,7 @@ jobs:
             /tools/game_icons.py
             /tools/macos_game_icons.py
             /tools/pc-games/
-            /puretv-joystick/puretv-gamepad.js
+            /playlink-joystick/playlink-gamepad.js
             /reference/joystick-games/*/resource.json
       - uses: actions/setup-python@v5
         if: steps.select.outputs.build && runner.os == 'Windows'

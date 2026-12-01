@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><script src="../puretv-gamepad.js"></script><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+  <head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
     <meta charset="utf-8" />
     <!-- viewport-fit=cover so env(safe-area-inset-*) reports real values on
          notched phones. maximum-scale/user-scalable are kept for the engines
@@ -162,10 +162,10 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "TURBO": "涡轮",
     "Turbo": "涡轮",

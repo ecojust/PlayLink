@@ -112,10 +112,10 @@ pub fn gamepad_protocol() -> Value {
         "messageType":"puretv:controller-state",
         "buttons":GAMEPAD_BUTTONS,
         "sdk": {
-            "url":"https://raw.githubusercontent.com/ecojust/pureTV/master/puretv-joystick/puretv-gamepad.js",
-            "setup":"Copy puretv-gamepad.js into the game directory. Load it before the game using <script src=\"./puretv-gamepad.js\"></script>.",
+            "url":"https://raw.githubusercontent.com/ecojust/PlayLink/master/playlink-joystick/playlink-gamepad.js",
+            "setup":"Copy playlink-gamepad.js into the game directory. Load it before the game using <script src=\"./playlink-gamepad.js\"></script>.",
             "saves":"writeSave(gameId, slot, value) stores JSON and returns true on success. readSave(gameId, slot) returns saved data or null. Use stable game and slot IDs on the same origin.",
-            "example":"const controls = PureTVGamepad.connect({onInput({id, key, pressed, count}) { console.log(id, key, pressed, count); }});"
+            "example":"const controls = PlayLinkGamepad.connect({onInput({id, key, pressed, count}) { console.log(id, key, pressed, count); }});"
         },
         "description":"Open the URL supplied in the game's puretvSocket query parameter. Receive JSON snapshots in message.state. For each connected player use id (1-based seat), buttons (held booleans), and buttonCounters (press counters). Clear held input when disconnected or the socket closes. A new player session resets the counters.",
         "example":"const ws = new WebSocket(new URLSearchParams(location.search).get('puretvSocket')); ws.onmessage = ({data}) => { const msg = JSON.parse(data); if (msg.type === 'puretv:controller-state') console.log(msg.state.players); };"
@@ -225,8 +225,8 @@ fn valid_arguments(tool: &Value, arguments: &Value) -> bool {
 pub fn launcher_request(
     name: &str,
     args: Value,
-) -> Result<Option<puretv_core::LauncherRequest>, String> {
-    use puretv_core::LauncherRequest;
+) -> Result<Option<playlink_core::LauncherRequest>, String> {
+    use playlink_core::LauncherRequest;
     Ok(match name {
         "get_launcher_layout" => Some(LauncherRequest::GetLayout),
         "get_launcher_backgrounds" => Some(LauncherRequest::GetBackgrounds),
@@ -246,7 +246,7 @@ pub fn launcher_request(
     })
 }
 
-pub fn core_request(name: &str, mut args: Value) -> Result<puretv_core::Request, String> {
+pub fn core_request(name: &str, mut args: Value) -> Result<playlink_core::Request, String> {
     let action = match name {
         "get_state" => "getState",
         "refresh_system_info" => "refreshSystemInfo",
@@ -898,7 +898,7 @@ mod tests {
     #[test]
     fn transport_authentication_origin_and_parallel_cancel() {
         let directory = std::env::temp_dir().join(format!(
-            "puretv-mcp-{}-{}",
+            "playlink-mcp-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

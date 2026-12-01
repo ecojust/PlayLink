@@ -131,7 +131,7 @@ def capture(adb, apk, package, output, failed_command, *, seconds=MAX_SECONDS, e
               'scope': 'Post-timeout installation UI observations; not a successful installation or game test',
               'maximumWallSeconds': seconds, 'uiActionsSent': False, 'settingsChanged': False,
               'installRetried': False, 'originalFailurePreserved': True, 'commands': []}
-    remote_xml = '/sdcard/puretv-install-diagnostic-' + str(time.monotonic_ns()) + '.xml'
+    remote_xml = '/sdcard/playlink-install-diagnostic-' + str(time.monotonic_ns()) + '.xml'
     report['temporaryUiDumpPath'] = remote_xml
     commands = [
         ('foreground.txt', ['shell', 'dumpsys', 'activity', 'activities'], 1024 * 1024, 8),

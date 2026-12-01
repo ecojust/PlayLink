@@ -83,10 +83,10 @@ def download_baseline(target, directory):
     suffix, expected = BASELINES[target]
     name = f"pureTV-Manager-{BASELINE_VERSION}-{suffix}"
     path = directory / name
-    url = f"https://github.com/ecojust/pureTV/releases/download/desktop-v{BASELINE_VERSION}/{name}"
+    url = f"https://github.com/ecojust/PlayLink/releases/download/desktop-v{BASELINE_VERSION}/{name}"
     for attempt in range(3):
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": "pureTV-updater-CI"})
+            request = urllib.request.Request(url, headers={"User-Agent": "PlayLink-updater-CI"})
             with urllib.request.urlopen(request, timeout=45) as response, path.open("wb") as output:
                 size = 0
                 while chunk := response.read(65536):
@@ -208,7 +208,7 @@ def rpc(session, method, params):
 def manager_version(session):
     try:
         return rpc(session, "initialize", {"protocolVersion": "2024-11-05", "capabilities": {},
-                   "clientInfo": {"name": "pureTV updater CI", "version": "1"}})["serverInfo"]["version"]
+                   "clientInfo": {"name": "PlayLink updater CI", "version": "1"}})["serverInfo"]["version"]
     except (urllib.error.URLError, http.client.RemoteDisconnected, ConnectionResetError):
         return None
 
@@ -226,11 +226,11 @@ def close_manager(session):
 
 def native_prepare(desktop, package, old_executable, helper_executable, data_dir, directory):
     output = directory / "prepared-update.json"
-    environment = {**os.environ, "PURETV_TEST_UPDATE_PACKAGE": str(package),
-                   "PURETV_TEST_UPDATE_EXECUTABLE": str(old_executable),
-                   "PURETV_TEST_UPDATE_HELPER": str(helper_executable),
-                   "PURETV_TEST_UPDATE_DATA_DIR": str(data_dir),
-                   "PURETV_TEST_UPDATE_PLAN_OUTPUT": str(output)}
+    environment = {**os.environ, "PLAYLINK_TEST_UPDATE_PACKAGE": str(package),
+                   "PLAYLINK_TEST_UPDATE_EXECUTABLE": str(old_executable),
+                   "PLAYLINK_TEST_UPDATE_HELPER": str(helper_executable),
+                   "PLAYLINK_TEST_UPDATE_DATA_DIR": str(data_dir),
+                   "PLAYLINK_TEST_UPDATE_PLAN_OUTPUT": str(output)}
     log = run(["cargo", "test", "--locked", "--manifest-path", desktop / "src-tauri/Cargo.toml",
                TEST_NAME, "--", "--exact", "--ignored", "--nocapture"], timeout=600, env=environment)
     assert re.search(r"test result: ok\. 1 passed; 0 failed", log), "Native updater test did not execute"
@@ -393,7 +393,7 @@ def main():
     executable = release / ("puretv-desktop.exe" if host == "win32" else "puretv-desktop")
     if host != "darwin":
         assert executable.is_file()
-    with tempfile.TemporaryDirectory(prefix="puretv-update-ci-", dir=os.environ["RUNNER_TEMP"]) as temporary:
+    with tempfile.TemporaryDirectory(prefix="playlink-update-ci-", dir=os.environ["RUNNER_TEMP"]) as temporary:
         directory = Path(temporary).resolve()
         if host == "darwin":
             # A DMG-only build need not retain its intermediate .app. Extract

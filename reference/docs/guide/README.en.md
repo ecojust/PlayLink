@@ -6,7 +6,7 @@ PlayLink runs on your computer and manages Android TV and Google TV devices over
 
 ## Install or upgrade the desktop manager
 
-Download **PlayLink 0.10.8** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.10.8](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)
+Download **PlayLink 0.10.8** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.10.8](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8)
 
 | Platform | Installation |
 | --- | --- |
@@ -14,7 +14,7 @@ Download **PlayLink 0.10.8** for your computer. The release lists file sizes and
 | macOS 11 or later | Choose the Apple Silicon ARM64 or Intel x86_64 DMG. Drag `PlayLink.app` to Applications and open it there. The manager uses an ad-hoc signature and has no Apple notarization. [First launch and file verification (Chinese)](../../../desktop/README.md#macos-安装与首次打开) |
 | Linux x64 | Download the DEB. The in-app updater uses the system's `pkexec` and `dpkg`. |
 
-**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The old updater looks for packages under the previous product name. PlayLink keeps your settings and downloaded games. If you use MCP, copy the new command path from PlayLink. PlayLink checks once after startup or when you choose **Check for updates** next to the version in the sidebar. **Download and install** downloads and verifies the selected package before handing it to the installer and restarting the manager. In-app availability depends on which packages the update server provides for your platform. [Client directory](https://apps.b14f.com/client/) · [Update behavior and troubleshooting](../../../desktop/docs/client-updates.md#update-behavior-english)
+**To upgrade from PlayLink Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The old updater looks for packages under the previous product name. PlayLink keeps your settings and downloaded games. If you use MCP, copy the new command path from PlayLink. PlayLink checks once after startup or when you choose **Check for updates** next to the version in the sidebar. **Download and install** downloads and verifies the selected package before handing it to the installer and restarting the manager. In-app availability depends on which packages the update server provides for your platform. [Client directory](https://apps.b14f.com/client/) · [Update behavior and troubleshooting](../../../desktop/docs/client-updates.md#update-behavior-english)
 
 Version 0.8.1 includes the offline game library. Earlier updaters have a 256 MiB file limit. If the updater rejects the file size, download the installer for your platform directly from the release and install it over your current copy.
 
@@ -66,7 +66,7 @@ Horizon Drive and Lujiazui Drive open in PlayLink’s current window mode. The t
 
 To use a PlayLink Wi-Fi controller with a compatible game in the manager, connect it to the same LAN as the computer and press its search button while the game is open.
 
-Select a game’s cover or title on the project homepage to open it in your browser. Follow the in-game keyboard controls. [Choose a game by genre](../../../README.en.md#games) · [Browse all web games](https://ecojust.github.io/pureTV/)
+Select a game’s cover or title on the project homepage to open it in your browser. Follow the in-game keyboard controls. [Choose a game by genre](../../../README.en.md#games) · [Browse all web games](https://ecojust.github.io/PlayLink/)
 
 #### Prepare a TV APK from a web game
 
@@ -82,13 +82,13 @@ To check your local deployment using the Snake example above, open the game on t
 
 Find your game in the controller game catalog and download its macOS or Windows installer. On macOS, open the DMG and drag the game to Applications. On Windows, run the installer and open the game from the Start menu. [Browse installers by game (Chinese)](../../joystick-games/README.md)
 
-The original batch of 37 standalone installers includes the game assets for offline play. The macOS games open in their own windows and quit with Command-Q. The Windows games open in your default browser and quit when you close the game's console. Some 3D games require WebGL 2. [Current downloads and SHA-256 checksums](../releases/gameplay-icons-2026.11.21/clients.json) · [Original 37-installer release](https://github.com/ecojust/pureTV/releases/tag/standalone-games-2026.11.21)
+The original batch of 37 standalone installers includes the game assets for offline play. The macOS games open in their own windows and quit with Command-Q. The Windows games open in your default browser and quit when you close the game's console. Some 3D games require WebGL 2. [Current downloads and SHA-256 checksums](../releases/gameplay-icons-2026.11.21/clients.json) · [Original 37-installer release](https://github.com/ecojust/PlayLink/releases/tag/standalone-games-2026.11.21)
 
 #### Use the multi-game player
 
-Open the Windows x64 player, choose a game with the arrow keys and press Enter. The player downloads the game on first launch, verifies it and opens it in your default browser. Subsequent launches use the local copy. Follow the game's own keyboard prompts, or use a PlayLink Wi-Fi controller on the same LAN. Keep the player running while you play. [Download the Windows player](../../../tools/pc-games/packages/pureTV-Games.exe?raw=1)
+Open the Windows x64 player, choose a game with the arrow keys and press Enter. The player downloads the game on first launch, verifies it and opens it in your default browser. Subsequent launches use the local copy. Follow the game's own keyboard prompts, or use a PlayLink Wi-Fi controller on the same LAN. Keep the player running while you play. [Download the Windows player](../../../tools/pc-games/packages/PlayLink-Games.exe?raw=1)
 
-On macOS or Linux, extract the portable ZIP, open a terminal in the extracted folder and run the following commands with Python 3.10 or later. Pass a game ID to start it directly, for example `.venv/bin/python launcher.py tetris`. [Download the portable player](../../../tools/pc-games/packages/pureTV-Games-portable.zip?raw=1)
+On macOS or Linux, extract the portable ZIP, open a terminal in the extracted folder and run the following commands with Python 3.10 or later. Pass a game ID to start it directly, for example `.venv/bin/python launcher.py tetris`. [Download the portable player](../../../tools/pc-games/packages/PlayLink-Games-portable.zip?raw=1)
 
 ```sh
 python3 -m venv .venv

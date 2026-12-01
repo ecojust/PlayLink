@@ -4,7 +4,7 @@
  import { createPerfHud, debugModeRequested } from './ui/perfHud.js';
  import { createAudio } from './audio/audio.js';
  import { createInput } from './game/input.js';
-+import { attachPureTV } from './puretv-input.js';
++import { attachPlayLink } from './playlink-input.js';
  import { loadEquipment as loadSelectedEquipment } from './game/equipment.js';
  import {
    CONSUMABLE_RULES, cooldownRemaining, resetConsumableCooldowns,
@@ -12,14 +12,14 @@
    isGamePaused: () => game.phase === 'battle' && !game.result && !killcam.isActive(),
  });
  garage.attachSettingsControl(settings.gear);
-+const updatePureTV = attachPureTV({ game, input, settings, renderer, boot, battleLoad });
++const updatePlayLink = attachPlayLink({ game, input, settings, renderer, boot, battleLoad });
  let mobileSoundMuted = false;
  const touchControls = createTouchControls({
    input, bus,
 @@ -4232,6 +4234,7 @@
    if (graphicsContextLost) return;
 
-+  updatePureTV(dtR);
++  updatePlayLink(dtR);
    if (battleLoadRenderingCovered) return;
 
    // Sniper-zoom de-fog: at high zoom the exp2 fog + ACES crush distant

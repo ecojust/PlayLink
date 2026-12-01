@@ -2,7 +2,7 @@
 """Sign a successful Nova CI artifact and publish verifiable APK/source/preview metadata.
 
 Use: python tools/prepare-nova-resource.py RUN_ID SOURCE_SHA --build-tools DIR --keystore FILE
-Set PURETV_KEYSTORE_PASSWORD in the environment; the key alias is puretv.
+Set PLAYLINK_KEYSTORE_PASSWORD in the environment; the key alias is puretv.
 The unsigned artifact is fetched from build-assets/nova-RUN_ID.
 """
 import argparse,hashlib,io,json,os,re,subprocess,tarfile,tempfile
@@ -17,14 +17,14 @@ parser.add_argument('--keystore',type=Path,required=True)
 args=parser.parse_args()
 assert args.run_id.isdigit() and re.fullmatch(r'[0-9a-f]{40}',args.source_sha)
 root=Path(__file__).resolve().parents[1]
-auth=os.environ.get('PURETV_GITHUB_HEADER')
+auth=os.environ.get('PLAYLINK_GITHUB_HEADER')
 def git(*argv):
     prefix=['git','-C',str(root)]+(['-c','http.extraHeader='+auth] if auth else [])
     return subprocess.check_output(prefix+list(argv))
-status=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+[f'repos/ecojust/pureTV/actions/runs/{args.run_id}']))
+status=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+[f'repos/ecojust/PlayLink/actions/runs/{args.run_id}']))
 assert status['status']=='completed' and status['conclusion']=='success' and status['head_sha']==args.source_sha
-assert status['repository']['full_name']=='ecojust/pureTV' and status['head_repository']['full_name']=='ecojust/pureTV'
-workflow=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+[f'repos/ecojust/pureTV/actions/workflows/{status["workflow_id"]}']))
+assert status['repository']['full_name']=='ecojust/PlayLink' and status['head_repository']['full_name']=='ecojust/PlayLink'
+workflow=json.loads(subprocess.check_output(['gh','api']+(['-H',auth] if auth else [])+[f'repos/ecojust/PlayLink/actions/workflows/{status["workflow_id"]}']))
 assert workflow['path']=='.github/workflows/nova.yml', 'Unexpected source build workflow'
 branch='build-assets/nova-'+args.run_id;stage_ref='refs/remotes/origin/'+branch;git('fetch','origin','refs/heads/'+branch+':'+stage_ref)
 assert git('rev-parse',stage_ref+'^').decode().strip()==args.source_sha, 'Staged artifacts must descend directly from the source build'
@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory(prefix='nova-sign-') as temporary:
     assert 0<unsigned_info['bytes']<5*1024*1024
     aligned=temporary/'aligned.apk'
     subprocess.run([str(args.build_tools/'zipalign'),'-f','4',str(unsigned),str(aligned)],check=True)
-    subprocess.run([str(args.build_tools/'apksigner'),'sign','--v4-signing-enabled','false','--ks',str(args.keystore),'--ks-key-alias','puretv','--ks-pass','env:PURETV_KEYSTORE_PASSWORD','--key-pass','env:PURETV_KEYSTORE_PASSWORD','--out',str(apk),str(aligned)],check=True)
+    subprocess.run([str(args.build_tools/'apksigner'),'sign','--v4-signing-enabled','false','--ks',str(args.keystore),'--ks-key-alias','puretv','--ks-pass','env:PLAYLINK_KEYSTORE_PASSWORD','--key-pass','env:PLAYLINK_KEYSTORE_PASSWORD','--out',str(apk),str(aligned)],check=True)
 actual=apk_info(apk,args.build_tools)
 assert actual['packageName']==info['packageName'] and actual['versionCode']==code and actual['versionName']==version
 assert actual['certificateSha256']==expected_release_certificate(root,actual)
@@ -61,7 +61,7 @@ with tarfile.open(fileobj=io.BytesIO(archive)) as source,tarfile.open(folder/'so
     for member in source:
         if member.name.endswith(('.apk','source.tar.gz','resource.json','SHA256SUMS.txt','thumb.png','apps.png')):continue
         target.addfile(member,source.extractfile(member) if member.isfile() else None)
-metadata={'kind':'launcher','name':'Nova TV','author':'ecojust / 桔子桑','version':version,'packageName':actual['packageName'],'versionCode':code,'apk':apk.name,'apkBytes':actual['bytes'],'sha256':actual['sha256'],'certificateSha256':actual['certificateSha256'],'supportsLayoutJson':True,'layoutJsonVersion':5,'languages':['zh','en'],'cover':'thumb.png','coverSource':'Actual Nova TV Android UI rendered by Robolectric with test apps; not a physical TV capture','license':'MIT; see NOTICE.md for upstream credits','description':'Apple TV 风格的深色桌面，支持 layout.json v5 自定义布局','upstream':'https://github.com/ecojust/pureTV','upstreamRelease':'https://github.com/ecojust/pureTV/tree/master/tv-apps/launcher/nova','sourceArchive':'source.tar.gz','sourceArchiveSha256':digest(folder/'source.tar.gz'),'sourceCommit':args.source_sha,'buildRun':status['html_url']}
+metadata={'kind':'launcher','name':'Nova TV','author':'ecojust / 桔子桑','version':version,'packageName':actual['packageName'],'versionCode':code,'apk':apk.name,'apkBytes':actual['bytes'],'sha256':actual['sha256'],'certificateSha256':actual['certificateSha256'],'supportsLayoutJson':True,'layoutJsonVersion':5,'languages':['zh','en'],'cover':'thumb.png','coverSource':'Actual Nova TV Android UI rendered by Robolectric with test apps; not a physical TV capture','license':'MIT; see NOTICE.md for upstream credits','description':'Apple TV 风格的深色桌面，支持 layout.json v5 自定义布局','upstream':'https://github.com/ecojust/PlayLink','upstreamRelease':'https://github.com/ecojust/PlayLink/tree/master/tv-apps/launcher/nova','sourceArchive':'source.tar.gz','sourceArchiveSha256':digest(folder/'source.tar.gz'),'sourceCommit':args.source_sha,'buildRun':status['html_url']}
 (folder/'resource.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
 (folder/'SHA256SUMS.txt').write_text(''.join(f'{digest(folder/name)}  {name}\n' for name in [apk.name,'source.tar.gz','thumb.png','apps.png','layout.example.json','layout.example.en.json']))
 for old in folder.glob('NovaTV-*.apk'):

@@ -39,7 +39,7 @@ def extract(output):
     if digest != metadata['sha256'] or apk.stat().st_size != metadata['apkBytes']:
         raise ValueError('Catalog APK checksum or size mismatch')
     output = output.absolute()
-    if output.is_symlink() or (output.exists() and not (output/'.puretv-jackal-artwork').is_file()):
+    if output.is_symlink() or (output.exists() and not (output/'.playlink-jackal-artwork').is_file()):
         raise ValueError('Output must be new or an artwork directory created by this tool')
     output.parent.mkdir(parents=True, exist_ok=True)
     required = required_paths()
@@ -77,7 +77,7 @@ def extract(output):
                 destination.write_bytes(data)
             for relative in ('provenance.json', 'scene-updates-provenance.json', 'preview-asset-provenance.json'):
                 (staged/relative).write_bytes(read(relative))
-        (staged/'.puretv-jackal-artwork').write_text(digest+'\n')
+        (staged/'.playlink-jackal-artwork').write_text(digest+'\n')
         if output.exists():
             shutil.rmtree(output)
         staged.rename(output)

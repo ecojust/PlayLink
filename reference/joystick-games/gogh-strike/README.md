@@ -6,7 +6,7 @@
 
 ## 下载
 
-[Android TV 0.1.1 · APK](gogh-strike-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/gogh-strike-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/gogh-strike-windows-x64-setup.exe)
+[Android TV 0.1.1 · APK](gogh-strike-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/gogh-strike-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/gogh-strike-windows-x64-setup.exe)
 
 历史安装包（Android 0.1.0） · [Android TV APK](gogh-strike-0.1.0.apk?raw=1) · [Windows x64 安装版](windows/GoghStrike-0.1.0-windows-x64-setup.exe?raw=1) · [Windows x64 便携版](windows/GoghStrike-0.1.0-windows-x64.zip?raw=1) · [macOS 通用 DMG](macos/GoghStrike-0.1.0-macos-universal.dmg?raw=1) · [macOS 通用 ZIP](macos/GoghStrike-0.1.0-macos-universal.zip?raw=1)
 
@@ -29,7 +29,7 @@ macOS 已在 Apple Silicon 原生和 Rosetta 两种模式下通过实玩。安�
 | 喷绘、舞蹈、近身涂色 | 按住 B 加 Y、X、A | T、J；近身也可用 X 加 Z |
 | 暂停、设置或角色预览中的选择 | 方向键移动焦点，A 确定，B 返回 | 方向键、Z、X，或 Tab、Enter、Esc |
 
-匹配 Android TV 手机手柄、pureTV Wi-Fi 手柄以及浏览器标准映射的 USB / 蓝牙手柄。纯键盘也可用小键盘 8、2、4、6 控制方向，5、1、3、7、9 对应 START、A、B、X、Y。单人游戏中断开手柄、切到后台或窗口失焦都会暂停。再次按 START 可继续。
+匹配 Android TV 手机手柄、PlayLink Wi-Fi 手柄以及浏览器标准映射的 USB / 蓝牙手柄。纯键盘也可用小键盘 8、2、4、6 控制方向，5、1、3、7、9 对应 START、A、B、X、Y。单人游戏中断开手柄、切到后台或窗口失焦都会暂停。再次按 START 可继续。
 
 ## 构建与游玩
 

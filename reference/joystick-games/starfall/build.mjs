@@ -9,7 +9,7 @@ import {localize} from './src/localize.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const source=JSON.parse(readFileSync(join(root,'upstream.json'),'utf8'));
-const temp=mkdtempSync(join(tmpdir(),'puretv-starfall-'));
+const temp=mkdtempSync(join(tmpdir(),'playlink-starfall-'));
 const dist=join(temp,'dist');
 function files(dir) {
   return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]).sort();
@@ -32,7 +32,7 @@ try {
   await build({
     entryPoints:[join(upstream,'src/main.ts')],outfile:join(dist,'starfall.js'),bundle:true,minify:true,
     logOverride:{'commonjs-variable-in-esm':'silent'},target:'es2020',format:'iife',legalComments:'eof',nodePaths:[join(root,'node_modules')],
-    alias:{'puretv-input-bridge':join(root,'../shared/web/input.js'),'puretv-starfall-controller':join(root,'src/controller.js'),'puretv-starfall-device':join(root,'src/device.js')},
+    alias:{'playlink-input-bridge':join(root,'../shared/web/input.js'),'playlink-starfall-controller':join(root,'src/controller.js'),'playlink-starfall-device':join(root,'src/device.js')},
     define:{'import.meta.env.BASE_URL':'"./"','import.meta.env.DEV':'false','import.meta.env':'{"BASE_URL":"./","DEV":false}'},
     plugins:[{name:'starfall-offline',setup(b){
       b.onLoad({filter:/\.ts$/},({path})=>{
@@ -40,7 +40,7 @@ try {
         const file=relative(upstream,path);
         let code=readFileSync(path,'utf8');
         if(file==='src/main.ts'){
-          code="import {createTV} from 'puretv-starfall-controller';\n"+code;
+          code="import {createTV} from 'playlink-starfall-controller';\n"+code;
           code=replace(code,'const game = new Game();','const game = new Game();\nconst tv = createTV(game);');
           code=replace(code,'this.accumulator += dtRaw;','if (tv.playing) this.accumulator += dtRaw;');
           code=replace(code,'this.controls.update(dtRaw);','if (tv.playing) this.controls.update(dtRaw);');
@@ -54,7 +54,7 @@ try {
         } else if(file==='src/world/backdrop.ts'){
           code=replace(code,'cube: 512, detailOct: 0','cube: 96, detailOct: 0');
         } else if(file==='src/render/renderer.ts'){
-          code="import {chooseDeviceQuality} from 'puretv-starfall-device';\n"+code;
+          code="import {chooseDeviceQuality} from 'playlink-starfall-device';\n"+code;
           code=replace(code,'this.renderer.setPixelRatio(quality.pixelRatio);','chooseDeviceQuality(this.renderer.getContext(), quality);\n    this.renderer.setPixelRatio(quality.pixelRatio);');
         }
         return {contents:localize(file,code),loader:'ts',resolveDir:dirname(path)};

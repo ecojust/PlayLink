@@ -28,7 +28,7 @@ import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/** ESP32 pureTV v1: newline-delimited UTF-8 JSON over TCP, not a WebSocket. */
+/** ESP32 PlayLink v1: newline-delimited UTF-8 JSON over TCP, not a WebSocket. */
 public final class WifiControllerServer implements AutoCloseable {
     public static final int DEFAULT_PORT = 63485;
     private static final int MAX_LINE_BYTES = 1024;
@@ -90,12 +90,12 @@ public final class WifiControllerServer implements AutoCloseable {
         listener = created;
         running = true;
         workers = new ThreadPoolExecutor(0, MAX_CLIENTS, 15, TimeUnit.SECONDS,
-                new SynchronousQueue<>(), task -> daemon(task, "puretv-wifi-client"),
+                new SynchronousQueue<>(), task -> daemon(task, "playlink-wifi-client"),
                 new ThreadPoolExecutor.AbortPolicy());
-        watchdog = Executors.newSingleThreadScheduledExecutor(task -> daemon(task, "puretv-wifi-watchdog"));
+        watchdog = Executors.newSingleThreadScheduledExecutor(task -> daemon(task, "playlink-wifi-watchdog"));
         watchdog.scheduleWithFixedDelay(this::closeSlowWriters, 250, 250, TimeUnit.MILLISECONDS);
         ServerSocket current = created;
-        acceptor = daemon(() -> acceptLoop(current), "puretv-wifi-listen");
+        acceptor = daemon(() -> acceptLoop(current), "playlink-wifi-listen");
         acceptor.start();
         return created.getLocalPort();
     }

@@ -1,8 +1,8 @@
-# Quiverspire · pureTV
+# Quiverspire · PlayLink
 
 原作的停步自动射箭动作Roguelite：移动时闪避，停下才向敌人射箭；保留10个章节、每章12个房间、Boss、三选一祝福、天赋与永久进度。四向移动；菜单方向键导航、A确认；START开始/暂停/继续，Y返回，X切换音效。每张升级卡和天赋按钮均可遥控聚焦。
 
-改编自 Andrew Wooldridge / triptych 的 game-046，固定上游提交 `a7051c34fe2e7550fd206e6272f758df171855b0`。保留原模拟、Three.js 0.165.0渲染、程序素材和音效，不是原创pureTV游戏；MIT及Three完整许可见NOTICE.md和LICENSE。运行资产完全本地化，网络字体换成系统字体；源码保存在src，构建输出是扁平dist/tv.html。
+改编自 Andrew Wooldridge / triptych 的 game-046，固定上游提交 `a7051c34fe2e7550fd206e6272f758df171855b0`。保留原模拟、Three.js 0.165.0渲染、程序素材和音效，不是原创PlayLink游戏；MIT及Three完整许可见NOTICE.md和LICENSE。运行资产完全本地化，网络字体换成系统字体；源码保存在src，构建输出是扁平dist/tv.html。
 
 ```sh
 npm ci

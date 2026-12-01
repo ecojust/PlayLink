@@ -2890,7 +2890,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "puretv-core"
+name = "playlink-core"
 version = "0.10.8"
 dependencies = [
  "base64 0.22.1",
@@ -2914,7 +2914,7 @@ dependencies = [
  "mdns-sd",
  "openssl",
  "percent-encoding",
- "puretv-core",
+ "playlink-core",
  "reqwest",
  "serde",
  "serde_json",

@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-REPOSITORY = 'ecojust/pureTV'
+REPOSITORY = 'ecojust/PlayLink'
 WORKFLOW_PATH = '.github/workflows/sign-game-kit.yml'
 MAX_APK_BYTES = 10_000_000
 
@@ -192,11 +192,11 @@ def main():
     parser.add_argument('--build-tools', required=True, type=Path)
     args = parser.parse_args()
     coordinates(args.source_sha, args.workflow_sha, args.slug, args.run_id)
-    require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Exporter is restricted to ecojust/pureTV')
+    require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Exporter is restricted to ecojust/PlayLink')
     require(os.environ.get('GITHUB_RUN_ID') == args.run_id and os.environ.get('GITHUB_SHA') == args.workflow_sha, 'Export arguments do not match this workflow run')
     trusted_root = Path(__file__).resolve().parents[2]
     require(command(['git', 'rev-parse', 'HEAD'], cwd=trusted_root).decode().strip() == args.workflow_sha, 'Exporter checkout is not the workflow SHA')
-    certificate = (trusted_root / 'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    certificate = (trusted_root / 'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     verified = verify_artifact(source=args.source, source_sha=args.source_sha, workflow_sha=args.workflow_sha,
         slug=args.slug, run_id=args.run_id, artifact=args.artifact, build_tools=args.build_tools, expected_cert=certificate)
     result = create_export_branch(GitHubApi(os.environ.get('GH_TOKEN')), verified)

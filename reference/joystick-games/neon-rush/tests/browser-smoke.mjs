@@ -83,7 +83,7 @@ try {
     const s=await snapshot(page);assert.equal(s.phase,'menu');assert.equal(await page.locator('[data-level]').count(),3);
     assert.equal(s.renderer.renderer,'three-webgl');assert.ok(s.renderer.drawCalls>0,'Actual draw submissions');
     report.environment.webgl=await page.evaluate(()=>{const gl=document.querySelector('#game').getContext('webgl2');const info=gl.getExtension('WEBGL_debug_renderer_info');return {version:gl.getParameter(gl.VERSION),renderer:gl.getParameter(info?info.UNMASKED_RENDERER_WEBGL:gl.RENDERER),vendor:gl.getParameter(info?info.UNMASKED_VENDOR_WEBGL:gl.VENDOR)};});
-    const cloned=await page.evaluate(()=>{const a=PureTVQA.snapshot();a.model.player.x=999999;return PureTVQA.snapshot().model.player.x!==999999;});assert.ok(cloned);
+    const cloned=await page.evaluate(()=>{const a=PlayLinkQA.snapshot();a.model.player.x=999999;return PlayLinkQA.snapshot().model.player.x!==999999;});assert.ok(cloned);
     await screenshot(page,'01-menu');return s;
   });
   await test('menus fit desktop and compact TV viewports', async () => {
@@ -139,7 +139,7 @@ try {
       }finally{await releaseAll(page,[...held]);await Promise.all(pendingCaptures);}
       race.wallSeconds=(performance.now()-started)/1000;race.final=await snapshot(page);assert.equal(race.captureError,undefined,'Gameplay screenshots captured while driver remained active');
       await screenshot(page,'race-'+level+'-final');
-      const samples=(await page.evaluate(()=>PureTVRenderMetrics.snapshot())).samples;
+      const samples=(await page.evaluate(()=>PlayLinkRenderMetrics.snapshot())).samples;
       race.performance={rafIntervalMs:summarize(samples.map(x=>x.rafIntervalMs)),drawCalls:summarize(samples.map(x=>x.webglDrawCalls)),note:'Instrumented Chromium/SwiftShader; not device frame rate'};
       assert.equal(race.final.phase,'won','Finish by driving through checkpoints, not by timeout');
       assert.equal(race.final.model.player.completedLaps,2);assert.equal(race.final.model.player.finished,true);

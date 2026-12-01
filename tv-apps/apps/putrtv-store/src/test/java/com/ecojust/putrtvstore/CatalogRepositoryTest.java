@@ -58,6 +58,15 @@ public class CatalogRepositoryTest {
         invalid(feed(one, one));
         invalid(feed(one.put("id", "media/Sample.apk")));
     }
+    @Test public void releasedMarketFilenamesUseCurrentDisplayNames() throws Exception {
+        String launcher = "launcher/puretv/pureTV-0.5.2.apk";
+        String store = "media/putrtv-store/putrtv-store-0.1.3.apk";
+        StoreCatalog catalog = parse(feed(row(launcher).put("name", "pureTV"), row(store).put("name", "putrtv-store")));
+        assertEquals(launcher, catalog.entries.get(0).apkPath);
+        assertEquals("PlayLink Launcher", catalog.entries.get(0).displayName(false));
+        assertEquals("PlayLink 商城", catalog.entries.get(1).displayName(false));
+        assertEquals("PlayLink Store", catalog.entries.get(1).displayName(true));
+    }
     @Test public void rejectsInvalidValidatorsSizesPathsAndCrossFolderCovers() throws Exception {
         invalid(feed(row(PATH).put("etag", "").put("lastModified", "")));
         invalid(feed(row(PATH).put("etag", "W/\"123\"")));

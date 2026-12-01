@@ -53,7 +53,7 @@ export function createInputReducer() {
 // The room code is only visible while pairing on the TV's title screen.
 function pairingCard() {
   const card = document.createElement('aside');
-  card.id = 'puretv-controller-panel';
+  card.id = 'playlink-controller-panel';
   card.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:30;pointer-events:none;' +
     'padding:6px;background:#141b20;color:white;font:13px/1.4 system-ui';
   const qr = document.createElement('img');

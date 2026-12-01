@@ -100,7 +100,7 @@ export class UI {
     hud(G, ctl) {
         const arc = Math.min(G.arc, 21);
         const after = G.won;
-        const name = G.won ? 'Afterglow' : `${G.mode === 'endless' ? '预兆 ' : ''}${ARCANA[arc].numeral} · ${globalThis.PureTVChinese.translate(ARCANA[arc].name)}`;
+        const name = G.won ? 'Afterglow' : `${G.mode === 'endless' ? '预兆 ' : ''}${ARCANA[arc].numeral} · ${globalThis.PlayLinkChinese.translate(ARCANA[arc].name)}`;
         this.set('hud-arc-name', name);
         this.set('hud-light', `${fmt(G.light)} / ${fmt(G.goal)}`);
         const w = `${Math.min(100, (G.light / G.goal) * 100).toFixed(1)}%`;
@@ -136,7 +136,7 @@ export class UI {
             b.disabled = !usable && ctl.target !== p;
             const P = POWERS[p];
             b.querySelector('.cost').textContent = owned ? `✦${P.cost}` : ARCANA[P.from].numeral;
-            b.title = owned ? `${globalThis.PureTVChinese.translate(P.name)}（✦${P.cost}）：${globalThis.PureTVChinese.translate(P.text)}` : `Rekindle ${ARCANA[P.from].name} to awaken ${P.name}`;
+            b.title = owned ? `${globalThis.PlayLinkChinese.translate(P.name)}（✦${P.cost}）：${globalThis.PlayLinkChinese.translate(P.text)}` : `Rekindle ${ARCANA[P.from].name} to awaken ${P.name}`;
             b.setAttribute('aria-label', b.title);
         }
         $('stuck').hidden = !G.stuck || G.over;
@@ -229,7 +229,7 @@ export class UI {
         const grid = $('deck-grid');
         this.deckCards = ARCANA.map((a, i) => {
             const b = document.createElement('button');
-            b.setAttribute('aria-label', `${a.numeral} ${globalThis.PureTVChinese.translate(a.name)}`);
+            b.setAttribute('aria-label', `${a.numeral} ${globalThis.PlayLinkChinese.translate(a.name)}`);
             b.setAttribute('aria-pressed', 'false');
             const cv = document.createElement('canvas');
             cv.width = 120; cv.height = 200;
@@ -257,7 +257,7 @@ export class UI {
     }
     deckDetail(i) {
         const a = ARCANA[i];
-        const translate = globalThis.PureTVChinese.translate;
+        const translate = globalThis.PlayLinkChinese.translate;
         const lit = this.deckRestored?.has(i);
         this.deckCards.forEach((d, k) => d.b.setAttribute('aria-pressed', String(k === i)));
         const P = a.power ? POWERS[a.power] : null;

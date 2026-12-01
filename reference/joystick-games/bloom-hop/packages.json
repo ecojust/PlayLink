@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
     "buildRunId": 45517718359,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517718359",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517718359",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -34,7 +34,7 @@
         "sourceCommit": "42b83ed4afd096ed09ac5186684c4f9f87894868",
         "buildRunId": 45437983252,
         "nativeRuntimePassed": true,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/45437983252",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45437983252",
         "verification": "docs/releases/0.1.0/android.json"
       }
     ]
@@ -46,18 +46,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45519045348,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bloom-hop-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bloom-hop-windows-verification.json",
     "files": [
       {
         "file": "bloom-hop-windows-x64-setup.exe",
         "bytes": 7980555,
         "sha256": "3dc3ee84a5ef89a91153448be23bdf4af61dde541c8b32a9e7150f38d05146e4",
         "assetId": 789464302,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bloom-hop-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bloom-hop-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bloom-hop/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bloom-hop/packages.json"
   },
   "macos": {
     "version": "0.1.1",
@@ -66,18 +66,18 @@
     "sourceCommit": "bbc86c14ddc5ad8082ec04e840b985784422c36f",
     "buildRunId": 45517684294,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bloom-hop-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bloom-hop-macos-verification.json",
     "files": [
       {
         "file": "bloom-hop-macos.dmg",
         "bytes": 9753837,
         "sha256": "6f7d1b6bc38ebaa634f7fe90a076a7b5aca139dfa5b0575132a3a740ff6d45db",
         "assetId": 789426275,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bloom-hop-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bloom-hop-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bloom-hop/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bloom-hop/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

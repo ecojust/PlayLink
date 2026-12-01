@@ -40,7 +40,7 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             reference/joystick-games
-            puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/checkout@v4
         with:
@@ -50,6 +50,7 @@ jobs:
             reference/joystick-games
             joystick-games
             puretv-joystick
+            playlink-joystick
             .github/workflows
       - name: Validate original build jobs, artifacts and QA regressions
         id: plan
@@ -80,7 +81,7 @@ jobs:
           if not artifact_games.is_dir():artifact_games=Path('artifact-source/joystick-games')
           assert registry_path.read_bytes()==(artifact_games/'catalog-registry.json').read_bytes(), 'Registry must match original packages'
           selected=provenance['batches'];games=provenance['games'];renderers={};test_scripts={};coverage_policies={}
-          paths=[Path('reference/joystick-games/shared/macos/tools/allow-local-network.py'),registry_path,Path('.github/workflows/joystick-catalog-macos-runtime.yml'),Path('reference/joystick-games/tools/qa-plan.py'),Path('puretv-joystick/joystick_sdk.py'),*sorted(Path('reference/joystick-games/tools').glob('macos-*.py'))]
+          paths=[Path('reference/joystick-games/shared/macos/tools/allow-local-network.py'),registry_path,Path('.github/workflows/joystick-catalog-macos-runtime.yml'),Path('reference/joystick-games/tools/qa-plan.py'),Path('playlink-joystick/joystick_sdk.py'),*sorted(Path('reference/joystick-games/tools').glob('macos-*.py'))]
           paths.append(Path('reference/joystick-games/shared/macos/tools/webgl-probe.swift'))
           paths += [Path('reference/joystick-games/shared/macos/Sources/LocalAssetServer.swift'),Path('reference/joystick-games/shared/macos/tests/local-assets.test.py')]
           paths += [path for path in sorted(Path('reference/joystick-games/tools/fixtures/audio').glob('*')) if path.is_file()]
@@ -130,7 +131,7 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             reference/joystick-games
-            puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/checkout@v4
         with:
@@ -140,6 +141,7 @@ jobs:
             reference/joystick-games
             joystick-games
             puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/setup-python@v5
         with:
@@ -147,7 +149,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          repository: ecojust/pureTV
+          repository: ecojust/PlayLink
           run-id: ${{ inputs.source_run }}
           artifact-ids: ${{ matrix.packageArtifactId }}
           merge-multiple: true
@@ -189,7 +191,7 @@ jobs:
             target=out/'executed-source'/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
             asset_inputs[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
           (out/'local-assets-source-inputs.json').write_text(json.dumps({'qaSourceCommit':qa_source,'artifactSourceCommit':source,'runnerArchitecture':expected_arch,'files':asset_inputs},indent=2)+'\n')
-          os.environ['PURETV_ASSET_TEST_EVIDENCE']=str(out/'local-assets-compile')
+          os.environ['PLAYLINK_ASSET_TEST_EVIDENCE']=str(out/'local-assets-compile')
           report['localAssetHttp']=execute(['python3','reference/joystick-games/shared/macos/tests/local-assets.test.py'],out/'local-assets.log')
           save()
           if arm:
@@ -255,7 +257,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          repository: ecojust/pureTV
+          repository: ecojust/PlayLink
           run-id: ${{ inputs.source_run }}
           artifact-ids: ${{ needs.plan.outputs.build_artifact_ids }}
           path: ${{ runner.temp }}/export/build-evidence
@@ -266,7 +268,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          repository: ecojust/pureTV
+          repository: ecojust/PlayLink
           run-id: ${{ inputs.source_run }}
           artifact-ids: ${{ needs.plan.outputs.package_artifact_ids }}
           path: ${{ runner.temp }}/export/packages
@@ -394,9 +396,9 @@ jobs:
           manifest={'sourceCommit':os.environ['ARTIFACT_SOURCE_COMMIT'],'qaSourceCommit':os.environ['GITHUB_SHA'],'artifactRunId':int(os.environ['ARTIFACT_SOURCE_RUN']),'artifactRunAttempt':int(os.environ['ARTIFACT_SOURCE_ATTEMPT']),'runId':int(os.environ['GITHUB_RUN_ID']),'runAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'installPackagesValidated':False,'installationPackagesIncluded':False,'games':plan['games'],'files':files}
           (out/'export-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
           def git(*args):subprocess.run(['git','-C',str(out),*args],check=True)
-          assert os.environ['GITHUB_REPOSITORY']=='ecojust/pureTV'
+          assert os.environ['GITHUB_REPOSITORY']=='ecojust/PlayLink'
           git('init','-b','export');git('config','user.name','github-actions[bot]');git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com');git('add','.');git('commit','-m','Preserve original failed catalog Mac runtime evidence [skip ci]')
-          subprocess.run(['gh','auth','setup-git'],check=True);remote='https://github.com/ecojust/pureTV.git';git('remote','add','origin',remote)
+          subprocess.run(['gh','auth','setup-git'],check=True);remote='https://github.com/ecojust/PlayLink.git';git('remote','add','origin',remote)
           assert not subprocess.check_output(['git','ls-remote','--heads',remote,'refs/heads/'+branch],text=True).strip()
           git('push','--force-with-lease=refs/heads/'+branch+':','origin','HEAD:refs/heads/'+branch)
           PY

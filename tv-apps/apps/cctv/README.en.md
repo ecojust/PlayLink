@@ -3,18 +3,18 @@
 <!-- apk-resource:start -->
 [Download APK](cctv-0.5.0.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Signing and build provenance](resource.json) · [Source code](src/) · [64×64 SVG icon](logo.svg)
 
-The APK in this directory is signed with the pureTV release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
+The APK in this directory is signed with the PlayLink release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
 <!-- apk-resource:end -->
 
 ## 0.5.0 and signature migration
 
-The current release is **0.5.0**, using the new pureTV release certificate shared by the project's own apps and launchers. Its certificate differs from the previously published APK, so Android cannot install it over the old version. Back up any data you can export before uninstalling the old app and installing 0.5.0. Uninstalling clears local favorites, channel selection, website caches and app settings. This project provides no automatic migration tool and does not guarantee that all local data can be exported.
+The current release is **0.5.0**, using the new PlayLink release certificate shared by the project's own apps and launchers. Its certificate differs from the previously published APK, so Android cannot install it over the old version. Back up any data you can export before uninstalling the old app and installing 0.5.0. Uninstalling clears local favorites, channel selection, website caches and app settings. This project provides no automatic migration tool and does not guarantee that all local data can be exported.
 
 Use the links above for the 0.5.0 APK, checksums and build provenance in `resource.json`.
 
 [English](README.en.md) · [中文](README.md)
 
-An independent CCTV channel player from the pureTV project, designed for Android TV / Google TV remotes. Package: `com.ecojust.cctvlive`; version: `0.5.0`; Android 8.0 or later. The application shell follows the system language and supports Chinese and English. The playback area retains the CCTV website's own content and messages. This is a third-party client, not an official CCTV application.
+An independent CCTV channel player from the PlayLink project, designed for Android TV / Google TV remotes. Package: `com.ecojust.cctvlive`; version: `0.5.0`; Android 8.0 or later. The application shell follows the system language and supports Chinese and English. The playback area retains the CCTV website's own content and messages. This is a third-party client, not an official CCTV application.
 
 ## Interface and remote controls
 
@@ -70,6 +70,6 @@ cd ../../launcher/puretv
 ./gradlew :cctv:verifyReleaseSize
 ```
 
-Build outputs are under `tv-apps/apps/cctv/build/outputs/apk/`. Release builds shrink code and resources and must remain below 5 MiB. Catalog APKs are signed separately with the pureTV release certificate.
+Build outputs are under `tv-apps/apps/cctv/build/outputs/apk/`. Release builds shrink code and resources and must remain below 5 MiB. Catalog APKs are signed separately with the PlayLink release certificate.
 
 Set `CCTV_UI_CAPTURE_DIR` while running `:cctv:testDebugUnitTest` to export `cctv-live.png` and `cctv-live.en.png` native previews. For a catalog update, use the Android CI staging workflow followed by `tools/prepare-app-resources.py --app cctv`; see the [resource maintenance guide](../../../reference/docs/resource-maintenance.md).

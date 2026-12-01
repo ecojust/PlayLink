@@ -117,8 +117,8 @@
     },
     {
       "id": "apps/putrtv-store",
-      "name": "putrtv商城",
-      "nameEn": "putrtv Store",
+      "name": "PlayLink 商城",
+      "nameEn": "PlayLink Store",
       "description": "直接在电视上浏览、安装应用和检查更新",
       "descriptionEn": "Browse, install and check TV app updates directly on your television",
       "category": "tools",

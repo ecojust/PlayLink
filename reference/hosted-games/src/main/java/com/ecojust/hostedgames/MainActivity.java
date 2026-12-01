@@ -125,7 +125,7 @@ public final class MainActivity extends Activity {
         game = null;
         LinearLayout library = panel(24);
         root.addView(library);
-        library.addView(label("pureTV 在线游戏", 28, FOREGROUND));
+        library.addView(label("PlayLink 在线游戏", 28, FOREGROUND));
         LinearLayout columns = new LinearLayout(this);
         library.addView(columns, new LinearLayout.LayoutParams(-1, 0, 1f));
         ScrollView list = new ScrollView(this);

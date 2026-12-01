@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import assert from 'node:assert/strict';
 
-const stage = await mkdtemp(join(tmpdir(), 'puretv-port-'));
+const stage = await mkdtemp(join(tmpdir(), 'playlink-port-'));
 async function files(root, dir = '') {
   const paths = [];
   for (const entry of await readdir(join(root, dir), { withFileTypes: true })) {
@@ -18,7 +18,7 @@ try {
   await build({ entryPoints: ['src/game.js'], outfile: join(stage, 'game.js'), bundle: true,
     target: 'es2020', minify: true, legalComments: 'inline' });
   for (const name of ['LICENSE','CREDITS.md','NOTICE.md']) await cp(name, join(stage, name + '.txt'));
-  await cp('src/PureTV-LICENSE.txt', join(stage, 'PureTV-LICENSE.txt'));
+  await cp('src/PlayLink-LICENSE.txt', join(stage, 'PlayLink-LICENSE.txt'));
   await cp('docs/assets.md', join(stage, 'ASSETS.txt'));
   await cp('node_modules/three/LICENSE', join(stage, 'THREE-LICENSE.txt'));
   await cp('src/tv.html', join(stage, 'tv.html'));

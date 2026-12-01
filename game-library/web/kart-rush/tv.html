@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script src="../puretv-gamepad.js"></script><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+<head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
@@ -125,10 +125,10 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "Loading…": "正在加载…",
     "Turbo": "涡轮",

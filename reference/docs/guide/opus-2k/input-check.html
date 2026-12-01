@@ -124,7 +124,7 @@
       wifi[1].buttons.UP = true;
       const wifiGame = poll(true, true);
       check(
-        'two pureTV pads independent',
+        'two PlayLink pads independent',
         wifiGame.players[0].x === 1 &&
           wifiGame.players[0].z === 0 &&
           wifiGame.players[1].z === -1 &&

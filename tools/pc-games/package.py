@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-REPOSITORY_RAW = 'https://github.com/ecojust/pureTV/raw/refs/heads/master/'
+REPOSITORY_RAW = 'https://github.com/ecojust/PlayLink/raw/refs/heads/master/'
 
 
 def build(output, root=Path(__file__).resolve().parents[2], revision=None):
@@ -41,9 +41,9 @@ def build(output, root=Path(__file__).resolve().parents[2], revision=None):
     catalog = output / 'portable-inputs' / 'catalog.json'
     catalog.parent.mkdir(exist_ok=True)
     catalog.write_bytes((json.dumps(games, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
-    archive = output / 'pureTV-Games-portable.zip'
+    archive = output / 'PlayLink-Games-portable.zip'
     files = [catalog, *(src / name for name in ('launcher.py', 'host.py', 'pc-bridge.js', 'requirements.txt'))]
-    files.extend([root / 'puretv-joystick/puretv-gamepad.js', root / 'LICENSE'])
+    files.extend([root / 'playlink-joystick/playlink-gamepad.js', root / 'LICENSE'])
     with zipfile.ZipFile(archive, 'w') as package:
         for path in files:
             entry = zipfile.ZipInfo(path.name)

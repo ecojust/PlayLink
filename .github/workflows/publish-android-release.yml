@@ -31,7 +31,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re
-          assert os.environ['REPOSITORY'] == 'ecojust/pureTV', 'This publisher is restricted to ecojust/pureTV'
+          assert os.environ['REPOSITORY'] == 'ecojust/PlayLink', 'This publisher is restricted to ecojust/PlayLink'
           source_sha, release_tag = os.environ['SOURCE_SHA'], os.environ['RELEASE_TAG']
           assert re.fullmatch(r'[0-9a-f]{40}', source_sha), 'An exact source SHA is required'
           assert re.fullmatch(r'android-v[0-9]+\.[0-9]+\.[0-9]+', release_tag), 'Expected an Android collection tag'

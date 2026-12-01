@@ -15,10 +15,10 @@ from unittest.mock import Mock, patch
 ROOT = Path(__file__).resolve().parents[4]
 spec = importlib.util.spec_from_file_location('integration_stack', ROOT / 'reference/joystick-games/tools/android-qemu-stack.py')
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-GDB = Path(os.environ.get('PURETV_QEMU_TEST_GDB', '/usr/bin/gdb'))
+GDB = Path(os.environ.get('PLAYLINK_QEMU_TEST_GDB', '/usr/bin/gdb'))
 ENVIRONMENT = {'PATH':'/usr/bin:/bin','LANG':'C','LC_ALL':'C','DEBUGINFOD_URLS':''}
-if os.environ.get('PURETV_QEMU_TEST_GDB_LIBRARY_PATH'):
-    ENVIRONMENT['LD_LIBRARY_PATH'] = os.environ['PURETV_QEMU_TEST_GDB_LIBRARY_PATH']
+if os.environ.get('PLAYLINK_QEMU_TEST_GDB_LIBRARY_PATH'):
+    ENVIRONMENT['LD_LIBRARY_PATH'] = os.environ['PLAYLINK_QEMU_TEST_GDB_LIBRARY_PATH']
 
 
 class IntegrationBoundaries(unittest.TestCase):

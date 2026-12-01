@@ -151,7 +151,7 @@ def validation_self_tests():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--root', default='/workspace/pureTV-publish')
+    ap.add_argument('--root', default='/workspace/PlayLink-publish')
     ap.add_argument('--through', type=int)
     ap.add_argument('--output')
     ap.add_argument('--supersedes',help='Prior report to preserve and identify as superseded; never rewritten')

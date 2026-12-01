@@ -178,7 +178,7 @@ def main():
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(archive.read("assets/" + name))
         jars = compile_room(work, args)
-        sdk_file = source(work, Path("puretv-joystick/joystick_sdk.py"))
+        sdk_file = source(work, Path("playlink-joystick/joystick_sdk.py"))
         spec = importlib.util.spec_from_file_location("joystick_sdk", sdk_file)
         sdk = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(sdk)

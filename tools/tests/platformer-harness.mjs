@@ -376,7 +376,7 @@ function gameConfig(kind) {
   const env=kind.toUpperCase().replace(/-/g,'_');
   return {kind,name,api:name+'TV',bridge:name+'Host',
     assets:resolve(process.env[env+'_TEST_ASSETS']||fileURLToPath(new URL('../../reference/joystick-games/'+kind+'/src/main/assets/',import.meta.url))),
-    output:resolve(process.env[env+'_UI_CAPTURE_DIR']||'/tmp/puretv-'+kind+'-previews')};
+    output:resolve(process.env[env+'_UI_CAPTURE_DIR']||'/tmp/playlink-'+kind+'-previews')};
 }
 
 async function assetServer(assets) {

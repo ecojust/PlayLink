@@ -1,6 +1,6 @@
 # 第三方声明
 
-Moss TV 基于 [Nova TV](../nova/) / [pureTV Launcher](../puretv/) 的原生 Java、遥控器导航和 layout v5 协议实现，使用独立应用标识 `com.ecojust.mosstv`、原创图标、背景和排版。
+Moss TV 基于 [Nova TV](../nova/) / [PlayLink Launcher](../puretv/) 的原生 Java、遥控器导航和 layout v5 协议实现，使用独立应用标识 `com.ecojust.mosstv`、原创图标、背景和排版。
 
 - Copyright (c) 2026 ecojust / 桔子桑，MIT License。
 - 上游 Gathin23/cleanyourtv：Copyright (c) 2026 Gathin、mclhm8182，MIT License。

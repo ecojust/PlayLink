@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 const here = dirname(fileURLToPath(import.meta.url)), source = join(here, 'src/upstream');
-const check = process.argv.includes('--check'), scratch = check ? mkdtempSync(join(tmpdir(), 'puretv-lasttrack-check-')) : null;
+const check = process.argv.includes('--check'), scratch = check ? mkdtempSync(join(tmpdir(), 'playlink-lasttrack-check-')) : null;
 const out = scratch || join(here, 'dist');
 const files = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]).sort();
 const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -24,7 +24,7 @@ try {
     const after = before.replace(/from (['"])three\1/g, `from '${localThree.startsWith('.') ? localThree : './' + localThree}'`);
     if (after !== before) writeFileSync(file, after);
   }
-  const shared = join(out, 'src/puretv-shared'); mkdirSync(shared, { recursive: true });
+  const shared = join(out, 'src/playlink-shared'); mkdirSync(shared, { recursive: true });
   for (const name of ['input.js', 'controller-clients.js']) cpSync(join(here, '../shared/web', name), join(shared, name));
   writeFileSync(join(out, 'THIRD-PARTY-NOTICES.txt'), `Last Track — Alexander Uspenskiy\n${readFileSync(join(here, 'LICENSE'), 'utf8')}\n\nThree.js r170 — Copyright 2010-2024 Three.js Authors\n${readFileSync(join(here, 'node_modules/three/LICENSE'), 'utf8')}`);
   const manifest = Object.fromEntries(files(out).map(p => [relative(out, p).replaceAll('\\', '/'), sha(p)]));

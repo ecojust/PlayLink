@@ -108,7 +108,7 @@ def validate_binding(binding, source):
     require(binding.get('qaSourceSha') == source and binding.get('qaRunId') == os.environ.get('GITHUB_RUN_ID'), 'Wrong QA input binding')
     require(binding.get('artifactSourceSha') == ORIGINAL['sourceSha'] and binding.get('artifactRunId') == str(ORIGINAL['runId']), 'Wrong original package source/run')
     origin = binding.get('artifactOrigin', {})
-    for key, value in {'kind': 'github-actions-signed-artifact', 'repository': 'ecojust/pureTV',
+    for key, value in {'kind': 'github-actions-signed-artifact', 'repository': 'ecojust/PlayLink',
                        'artifactId': ORIGINAL['artifactId'], 'artifactRunId': str(ORIGINAL['runId']),
                        'artifactRunAttempt': 1, 'artifactSourceSha': ORIGINAL['sourceSha'],
                        'zip': {'bytes': ORIGINAL['artifactBytes'], 'sha256': ORIGINAL['artifactSha256']}}.items():
@@ -345,7 +345,7 @@ class Diagnosis:
         self.report.update(sourceCommit=source, originalInputVerification=binding,
                            originalObserver={'verified': True, 'installed': False, 'started': False, **OLD_OBSERVER},
                            graphicsObserver=receipt)
-        names = [Path(__file__), HERE.parent / 'run.py', ROOT / 'puretv-joystick/joystick_sdk.py',
+        names = [Path(__file__), HERE.parent / 'run.py', ROOT / 'playlink-joystick/joystick_sdk.py',
                  ROOT / 'reference/joystick-games/tools/qa-plan.py', ROOT / signer.SELF]
         names += [HERE.parent / name for name in ('install_failure.py', 'install_confirmation.py')]
         names += [ROOT / name for name in signer.SIGNER_NAMES]
@@ -375,7 +375,7 @@ class Diagnosis:
 
     def setup(self):
         self.provenance()
-        require(os.environ.get('PURETV_DISPOSABLE_EMULATOR') == '1', 'Only the explicitly disposable CI emulator')
+        require(os.environ.get('PLAYLINK_DISPOSABLE_EMULATOR') == '1', 'Only the explicitly disposable CI emulator')
         self.command('wait-for-device')
         require(self.command('shell', 'getprop', 'ro.kernel.qemu').strip() == b'1', 'Refuse a physical device')
         self.device_confirmed = True

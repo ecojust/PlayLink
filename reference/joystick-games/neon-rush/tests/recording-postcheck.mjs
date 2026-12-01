@@ -11,13 +11,13 @@ export default async function ({ page, url }) {
   const captures=[];
   for(const language of ['en','zh']){
     await page.goto(url+'?lang='+language,{waitUntil:'networkidle'});
-    await page.waitForFunction(language=>document.documentElement.lang===(language==='en'?'en':'zh-CN')&&window.PureTVQA?.snapshot().renderer.drawCalls>0,language);
+    await page.waitForFunction(language=>document.documentElement.lang===(language==='en'?'en':'zh-CN')&&window.PlayLinkQA?.snapshot().renderer.drawCalls>0,language);
     await page.locator('#version').waitFor();
     await page.setViewportSize({width:1280,height:720});
     const file=path.join(output,'menu-'+language+'-1280.png');
     await page.screenshot({path:file});
     const bytes=await readFile(file);
-    captures.push({file:path.basename(file),language,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),state:await page.evaluate(()=>({title:document.querySelector('#title').textContent,phase:PureTVQA.snapshot().phase,renderer:PureTVQA.snapshot().renderer}))});
+    captures.push({file:path.basename(file),language,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),state:await page.evaluate(()=>({title:document.querySelector('#title').textContent,phase:PlayLinkQA.snapshot().phase,renderer:PlayLinkQA.snapshot().renderer}))});
   }
   return {kind:'actual-local-game-UI-after-recording',syntheticBridge:false,physicalTvTested:false,physicalPhoneTested:false,captures};
 }

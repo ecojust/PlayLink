@@ -22,7 +22,7 @@ from window_snapshot import install_sampler, read_snapshot
 
 PACKAGE = 'com.ecojust.hostedgames'
 COMPONENT = PACKAGE + '/.MainActivity'
-REMOTE_XML = '/data/local/tmp/puretv-hosted-qa.xml'
+REMOTE_XML = '/data/local/tmp/playlink-hosted-qa.xml'
 AUTHOR_MARKERS = {
     'bandit': 'PLAY',
     'fish-loop': 'Fish Loop',

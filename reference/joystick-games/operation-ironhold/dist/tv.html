@@ -262,7 +262,7 @@
   #boot.hide{display:none;}
   #err{position:absolute;left:0;right:0;bottom:0;max-height:42%;overflow:auto;z-index:99;
     background:rgba(70,0,0,.94);color:#ffd9d5;font:11px/1.55 ui-monospace,Consolas,monospace;padding:10px 14px;display:none;white-space:pre-wrap;}
-  #puretv-controller-panel[data-playing=true]{width:auto!important;right:12px;text-align:right;}
+  #playlink-controller-panel[data-playing=true]{width:auto!important;right:12px;text-align:right;}
   #startScreen .key{grid-template-columns:minmax(68px,38%) 1fr;letter-spacing:.06em;}
   @media(max-height:560px){
     #startScreen .title{font-size:min(8vw,12vh);}
@@ -372,10 +372,10 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "OPERATION IRONHOLD — Warehouse District": "铁垒行动：仓储区",
     "HOLD BREATH": "屏息",

@@ -33,8 +33,8 @@ import Foundation
     }
     static func main() throws {
         if CommandLine.arguments.contains("--serve") {
-            let server = ControllerServer(preferredPort: UInt16(ProcessInfo.processInfo.environment["PURETV_TEST_PORT"] ?? "0") ?? 0)
-            let output = ProcessInfo.processInfo.environment["PURETV_TEST_STATE"]
+            let server = ControllerServer(preferredPort: UInt16(ProcessInfo.processInfo.environment["PLAYLINK_TEST_PORT"] ?? "0") ?? 0)
+            let output = ProcessInfo.processInfo.environment["PLAYLINK_TEST_STATE"]
             func publish() {
                 let value: [String: Any] = ["info": server.info(), "snapshot": server.snapshot()]
                 if let path = output, let data = try? JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]) { try? data.write(to: URL(fileURLWithPath: path), options: .atomic) }

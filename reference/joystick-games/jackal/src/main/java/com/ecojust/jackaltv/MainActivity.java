@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
             case "/tv.html": return "text/html";
             case "/tv.css": return "text/css";
             case "/bootstrap.js":
-            case "/puretv-controller.js":
+            case "/playlink-controller.js":
             case "/game.js":
             case "/game-model.js":
             case "/levels.js":

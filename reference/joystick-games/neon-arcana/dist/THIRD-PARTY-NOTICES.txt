@@ -1,6 +1,6 @@
 # NEON ARCANA — third-party notices
 
-Original game, procedural graphics, sound, card icons, accessibility helper and round-bloom kernel by Andrew Wooldridge. From triptych/web-games-andrew, game-111 and lib, revision a7051c34fe2e7550fd206e6272f758df171855b0. pureTV adapted the controller, TV layout, lifecycle and offline build.
+Original game, procedural graphics, sound, card icons, accessibility helper and round-bloom kernel by Andrew Wooldridge. From triptych/web-games-andrew, game-111 and lib, revision a7051c34fe2e7550fd206e6272f758df171855b0. PlayLink adapted the controller, TV layout, lifecycle and offline build.
 
 https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-111
 

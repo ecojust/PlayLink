@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="一场发生在拼布和线轴之间的微缩探险。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="../playlink-gamepad.js"></script>
+  <script type="module" src="./game.js"></script>
+  <title>针脚小径</title>
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <header class="hud" hidden>
+    <div class="tag"><span id="mission"></span><div id="supplies"></div></div>
+    <button id="pause" type="button" aria-label="暂停">Ⅱ</button>
+  </header>
+  <div id="connection" aria-live="polite"></div>
+  <div id="hint" class="tag" aria-live="polite" hidden></div>
+  <div id="touch" hidden>
+    <div class="directions">
+      <button data-key="UP">↑</button><button data-key="LEFT">←</button>
+      <button data-key="DOWN">↓</button><button data-key="RIGHT">→</button>
+    </div>
+    <div class="actions"><button data-key="B" id="touch-use">借</button><button data-key="A" id="touch-jump">跳</button></div>
+  </div>
+  <main id="menu" class="paper">
+    <div class="eyebrow" id="chapter">缝纫桌下</div>
+    <h1 id="title">针脚小径</h1>
+    <p id="subtitle">布艺微缩探险</p>
+    <p id="story">雨夜掀开了屋顶的一角。天黑前，去缝纫桌上借回三件材料。</p>
+    <button type="button" id="start" disabled>正在铺开拼布…</button>
+    <ul class="keys" id="keys">
+      <li><kbd>WASD / ↑↓←→</kbd> 移动</li>
+      <li><kbd>空格 / A</kbd> 跳跃</li>
+      <li><kbd>E / B</kbd> 借取与修补</li>
+      <li><kbd>Esc / Start</kbd> 暂停</li>
+    </ul>
+    <div id="pairing" hidden></div>
+  </main>
+</body>
+</html>

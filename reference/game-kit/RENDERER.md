@@ -67,7 +67,7 @@ ASCII 32–126 共 95 个字符一直保留。字符序号 `i = code - 32` 的�
 
 WebGL context 恢复会重新上传该 renderer 已烘焙的同一图集，不重新运行素材函数。无 WebGL 时 Canvas 2D 使用相同布局与图像；其性能与绘制指标应按 Canvas 降级单独报告，不能记为一次 GPU 提交。
 
-便携浏览器回归脚本为 `renderer-atlas-test.mjs`，使用本机 Chromium 与 `desktop` 的 Playwright 依赖。它验证布局、配置隔离、错误输入、Canvas 降级、实际 WebGL 提交及 context 恢复，并绘制旧三款游戏各三个关卡。默认输出位于系统临时目录的 `puretv-atlas-regression/`。
+便携浏览器回归脚本为 `renderer-atlas-test.mjs`，使用本机 Chromium 与 `desktop` 的 Playwright 依赖。它验证布局、配置隔离、错误输入、Canvas 降级、实际 WebGL 提交及 context 恢复，并绘制旧三款游戏各三个关卡。默认输出位于系统临时目录的 `playlink-atlas-regression/`。
 
 ```bash
 node reference/game-kit/renderer-atlas-test.mjs --output /tmp/atlas-check

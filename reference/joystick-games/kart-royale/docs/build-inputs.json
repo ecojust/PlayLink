@@ -3,13 +3,13 @@
   "inputs": [
     {
       "path": "../shared/web/controller-clients.js",
-      "bytes": 7746,
-      "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+      "bytes": 7831,
+      "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef"
     },
     {
       "path": "../shared/web/input.js",
-      "bytes": 13578,
-      "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+      "bytes": 13642,
+      "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286"
     },
     {
       "path": "node_modules/n8ao/dist/N8AO.js",
@@ -83,8 +83,8 @@
     },
     {
       "path": "src/src/core/Input.ts",
-      "bytes": 40121,
-      "sha256": "844f4a49ae9ecd9d6d093a005d7e2d74dd123e055bfec4a4ad24c62fbb320d01"
+      "bytes": 40123,
+      "sha256": "280ab4641d94940fbc7fc4ed6a6fda873e9328f6eddab51d05d5638dc82aeb87"
     },
     {
       "path": "src/src/core/Prewarm.ts",
@@ -183,13 +183,13 @@
     },
     {
       "path": "src/src/main.ts",
-      "bytes": 52231,
-      "sha256": "cf6a87a18380654e1bb67a36bb56ee5510d21b5128cf56a7498394bfb3dd7936"
+      "bytes": 52233,
+      "sha256": "cf3ba95e59a65c2346274fea5b0c379d01ea1270ea487d25d20d3bc94305303c"
     },
     {
-      "path": "src/src/puretv.css",
-      "bytes": 1315,
-      "sha256": "58ca49179f9755d47bf4f95142d53f1f7190c4608159a0c5dddac3b93a14c075"
+      "path": "src/src/playlink.css",
+      "bytes": 1325,
+      "sha256": "dccf845af9959955c3d41685094681133508d24d78f4abcf6c34fb4d08bcf5b3"
     },
     {
       "path": "src/src/render/Atmosphere.ts",
@@ -218,8 +218,8 @@
     },
     {
       "path": "src/src/render/Renderer.ts",
-      "bytes": 64267,
-      "sha256": "05d39e1c21dc79e0b809a7875575a324b0ab985947dcbd7e6e30c4f108258a01"
+      "bytes": 64269,
+      "sha256": "176bdb82bb7893672d61a6d416f389cadc860ba49021845c430fa3323cd7ef79"
     },
     {
       "path": "src/src/render/Sky.ts",
@@ -228,8 +228,8 @@
     },
     {
       "path": "src/src/render/SoftwareSurfaces.ts",
-      "bytes": 5615,
-      "sha256": "6d2176d6251e0d639d1c805d3f617cf299bd8b5ede1c626d0d486fdfc7f45c13"
+      "bytes": 5617,
+      "sha256": "9236050f9a5d4b9b1ace404f59342cd343ecf63c0eb18cc6e3af29efc61dc9f3"
     },
     {
       "path": "src/src/render/Textures.ts",
@@ -238,8 +238,8 @@
     },
     {
       "path": "src/src/tv-input.ts",
-      "bytes": 7197,
-      "sha256": "3d532d98511955a76a532c892b55228c57fe3650c59f61b64045c33ff22b508e"
+      "bytes": 7205,
+      "sha256": "07451bdd10005b4d863c1d80742af69434a01f12ff047fd9fe5e7aa624d8b009"
     },
     {
       "path": "src/src/types.ts",
@@ -263,8 +263,8 @@
     },
     {
       "path": "src/src/ui/Menus.ts",
-      "bytes": 32187,
-      "sha256": "86efc8014b6b3cda8c8417ec64fc690f0e33814074df3d6eeb338b5545090596"
+      "bytes": 32189,
+      "sha256": "525a3dff1262efedf62c65541f0d132c9f31594b22ffb8137c0845ccb491b17e"
     },
     {
       "path": "src/src/ui/Minimap.ts",
@@ -325,18 +325,18 @@
   "distribution": [
     {
       "path": "kart-royale.js",
-      "bytes": 3916197,
-      "sha256": "13b9bcf43b6824f2fc459ca4fb7e6f18b627b5446d1b7323e96e2bc99cfbb830"
+      "bytes": 3916372,
+      "sha256": "12320b6906dd05ba15f0ef01d0e55bf73a191f3e1250f28a97a7e0e84a023786"
     },
     {
       "path": "kart-royale.css",
-      "bytes": 50545,
-      "sha256": "e383f01aba13b1e3cd34b890ac4e40180ef5b6042f6834285aa740d74fb0655a"
+      "bytes": 50557,
+      "sha256": "3591228022bc0475e43f9b9393e56a7a783ec67cfb71bdd706ee8bfdcaad03b5"
     },
     {
       "path": "tv.html",
-      "bytes": 19813,
-      "sha256": "9f63a2fa90e871bd6bcbd85d66f445879043820558e1583ab77ce7ab8f17a90d"
+      "bytes": 19817,
+      "sha256": "855b6958607772850ff1084bce04b6b4e67d8fecfae6d05cb50bd9e2a43f33bc"
     },
     {
       "path": "manifest.webmanifest",
@@ -345,8 +345,8 @@
     },
     {
       "path": "THIRD-PARTY-NOTICES.txt",
-      "bytes": 11989,
-      "sha256": "49f495e721f70ec386df43cc09f5e471c1a364ecf70273dc02422bc301c69cbd"
+      "bytes": 11991,
+      "sha256": "927c66adc3b6c20e48d10437f67a08366bbdf102428f3c0d753763002ce2e82c"
     }
   ]
 }

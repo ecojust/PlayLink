@@ -19,7 +19,7 @@
   "coverSource": "Capture retained from the 0.1.5 release. Unmodified Android TV emulator gameplay screenshot of the signed 0.1.5 APK, captured during the original controller SDK checks.",
   "license": "MIT",
   "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4",
-  "buildRun": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/45525047289",
   "assetNotices": [
     "docs/reference.md",
     "src/main/assets/THREE-LICENSE.txt",
@@ -37,7 +37,7 @@
     "clientIdentityDisplay": true,
     "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
   },
-  "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/reference/joystick-games/alien-shooter/alien-shooter-0.1.7.apk",
+  "downloadUrl": "https://raw.githubusercontent.com/ecojust/PlayLink/master/reference/joystick-games/alien-shooter/alien-shooter-0.1.7.apk",
   "verification": {
     "status": "passed",
     "scope": "签名、包名、升级版本号及 APK 内游戏资产核验",
@@ -69,7 +69,7 @@
       "coverSource": "Actual bundled game page rendered in Chromium with Chinese locale and a simulated native room bridge; not a physical TV capture",
       "license": "MIT",
       "sourceCommit": "f3bf3389a197b39f63754515ede5fb4a3d7b8c3c",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/41295164848",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/41295164848",
       "assetNotices": [
         "docs/reference.md",
         "src/main/assets/THREE-LICENSE.txt",
@@ -105,7 +105,7 @@
       "coverSource": "Unmodified menu screenshot of this exact signed APK running in an Android TV emulator; not a physical TV capture.",
       "license": "MIT",
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/43733343883",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/43733343883",
       "assetNotices": [
         "docs/reference.md",
         "src/main/assets/THREE-LICENSE.txt",
@@ -164,7 +164,7 @@
       "coverSource": "Unmodified connected-controller screenshot of this signed APK running in an Android TV emulator.",
       "license": "MIT",
       "sourceCommit": "802c48bcec9d060bdce691045330c822c4f1cf83",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/43844665851",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/43844665851",
       "assetNotices": [
         "docs/reference.md",
         "src/main/assets/THREE-LICENSE.txt",
@@ -226,7 +226,7 @@
       "coverSource": "Unmodified Android TV emulator gameplay screenshot of the signed 0.1.5 APK, captured during the original controller SDK checks.",
       "license": "MIT",
       "sourceCommit": "6247c410e12f909451c91efc58aa199096a9dd4c",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/44756990162",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/44756990162",
       "assetNotices": [
         "docs/reference.md",
         "src/main/assets/THREE-LICENSE.txt",
@@ -281,7 +281,7 @@
       "coverSource": "Capture retained from the 0.1.5 release. Unmodified Android TV emulator gameplay screenshot of the signed 0.1.5 APK, captured during the original controller SDK checks.",
       "license": "MIT",
       "sourceCommit": "444bd563f2dbdb942a73bf1307f1c65b12224400",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/44873014406",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/44873014406",
       "assetNotices": [
         "docs/reference.md",
         "src/main/assets/THREE-LICENSE.txt",
@@ -299,7 +299,7 @@
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
-      "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/reference/joystick-games/alien-shooter/alien-shooter-0.1.6.apk",
+      "downloadUrl": "https://raw.githubusercontent.com/ecojust/PlayLink/master/reference/joystick-games/alien-shooter/alien-shooter-0.1.6.apk",
       "verification": {
         "status": "passed",
         "scope": "Android launcher icon and TV banner update",

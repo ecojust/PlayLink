@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script src="../puretv-gamepad.js"></script><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+<head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#1d1611">
@@ -127,13 +127,13 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
 // Player-facing labels for the offline game.
 (() => {
-  const zh = value => globalThis.PureTVChinese.translate(value);
-  globalThis.PureTVChinese.install({
+  const zh = value => globalThis.PlayLinkChinese.translate(value);
+  globalThis.PlayLinkChinese.install({
     strings: {
       "\"Sidewinder\" Sal": "“响尾蛇”萨尔",
       "\"Sidewinder\" Sal! Fourteen broken bones and ZERO regrets!": "我是“响尾蛇”萨尔！断过十四根骨头，一次也没后悔过！",

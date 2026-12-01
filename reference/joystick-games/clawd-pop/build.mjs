@@ -21,7 +21,7 @@ const adaptedHtml = read('src/upstream/index.html')
   .replace('Pop every specimen · reach the core', '深入实验室，抵达核心')
   .replace('>Start Run<', '>进入实验室<').replace('>Daily Lab<', '>每日挑战<').replace('>Options<', '>选项<')
   .replace('<div class="orientation-note">', '<div class="pad-controls">↑↓ 前后 · ←→ 转向 · A 射击 · B 闪避<br>X + 方向 平移 / 仰俯 · Y 奔跑 · START 暂停</div><div class="orientation-note">')
-  .replace('</style>', '.pad-controls{font:12px/1.5 system-ui;color:#9ed8d6;margin-top:8px} #puretv-controller-panel[data-playing=true]{top:auto!important;bottom:12%} #puretv-controller-panel{z-index:35!important} @media(max-height:600px){.pad-controls{font-size:11px;margin-top:4px}} </style>');
+  .replace('</style>', '.pad-controls{font:12px/1.5 system-ui;color:#9ed8d6;margin-top:8px} #playlink-controller-panel[data-playing=true]{top:auto!important;bottom:12%} #playlink-controller-panel{z-index:35!important} @media(max-height:600px){.pad-controls{font-size:11px;margin-top:4px}} </style>');
 const template = await localizeHtml(adaptedHtml, root);
 // The upstream hashes cover the unmodified boot script and stylesheet.
 // Keep scripts pinned to their exact generated content. The shared controller

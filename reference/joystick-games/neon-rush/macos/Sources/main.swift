@@ -123,7 +123,7 @@ final class NeonApplication: NSObject, NSApplicationDelegate, NSWindowDelegate, 
     }
 
     @objc private func showAbout() {
-        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: text("霓虹飞车", "Neon Rush"), .applicationVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "", .version: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "", .credits: NSAttributedString(string: text("pureTV 原创竞速 · 支持 pureTV Wi-Fi 手柄\nThree.js · MIT", "pureTV original racing · pureTV Wi-Fi controller support\nThree.js · MIT"))])
+        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: text("霓虹飞车", "Neon Rush"), .applicationVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "", .version: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "", .credits: NSAttributedString(string: text("PlayLink 原创竞速 · 支持 PlayLink Wi-Fi 手柄\nThree.js · MIT", "PlayLink original racing · PlayLink Wi-Fi controller support\nThree.js · MIT"))])
     }
     @objc private func toggleFullScreen() { window.toggleFullScreen(nil) }
     @objc private func pauseRace() { gameKey("p") }
@@ -264,14 +264,14 @@ final class NeonApplication: NSObject, NSApplicationDelegate, NSWindowDelegate, 
             visible=visible&&rect.right>clip.left&&rect.left<clip.right&&rect.bottom>clip.top&&rect.top<clip.bottom;
             return {visible,fullyVisible:visible&&within(rect,clip),rect,clip};
           };
-          const controllerClients=Array.from(document.querySelectorAll('[data-puretv-clients] [data-puretv-controller-id]')).map(card=>{
-            const text=card.querySelector('[data-puretv-controller-id-text]'),icon=card.querySelector('svg.ptv-client-icon');
+          const controllerClients=Array.from(document.querySelectorAll('[data-playlink-clients] [data-playlink-controller-id]')).map(card=>{
+            const text=card.querySelector('[data-playlink-controller-id-text]'),icon=card.querySelector('svg.ptv-client-icon');
             const cardGeometry=geometry(card),textGeometry=geometry(text),iconGeometry=geometry(icon),range=document.createRange();
             if(text)range.selectNodeContents(text);
             const textRects=text?Array.from(range.getClientRects()).map(rectangle):[];
-            return {controllerId:card.getAttribute('data-puretv-controller-id'),playerId:card.getAttribute('data-player-id'),visible:cardGeometry.visible,fullyVisible:cardGeometry.fullyVisible,rect:cardGeometry.rect,clip:cardGeometry.clip,iconVisible:iconGeometry.fullyVisible,iconRect:iconGeometry.rect,idText:text?.textContent||'',idTextRects:textRects,idTextFullyVisible:textGeometry.visible&&textRects.length>0&&textRects.every(r=>within(r,textGeometry.clip)),idTextOverflow:text?getComputedStyle(text).textOverflow:'',statusText:card.querySelector('.ptv-client-state')?.textContent||'',containerId:card.closest('[data-puretv-clients]')?.id||''};
+            return {controllerId:card.getAttribute('data-playlink-controller-id'),playerId:card.getAttribute('data-player-id'),visible:cardGeometry.visible,fullyVisible:cardGeometry.fullyVisible,rect:cardGeometry.rect,clip:cardGeometry.clip,iconVisible:iconGeometry.fullyVisible,iconRect:iconGeometry.rect,idText:text?.textContent||'',idTextRects:textRects,idTextFullyVisible:textGeometry.visible&&textRects.length>0&&textRects.every(r=>within(r,textGeometry.clip)),idTextOverflow:text?getComputedStyle(text).textOverflow:'',statusText:card.querySelector('.ptv-client-state')?.textContent||'',containerId:card.closest('[data-playlink-clients]')?.id||''};
           });
-          return {game:window.PureTVQA?.snapshot()||null,document:{url:location.href,title:document.title,width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,webglError:document.body.classList.contains('rush-webgl-error'),primaryText:document.getElementById('primary')?.textContent||'',language:document.documentElement.lang,controllerClients}};
+          return {game:window.PlayLinkQA?.snapshot()||null,document:{url:location.href,title:document.title,width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,webglError:document.body.classList.contains('rush-webgl-error'),primaryText:document.getElementById('primary')?.textContent||'',language:document.documentElement.lang,controllerClients}};
         })()
         """
         webView.evaluateJavaScript(script) { [weak self] value, error in

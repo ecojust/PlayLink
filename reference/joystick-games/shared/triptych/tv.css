@@ -1,6 +1,6 @@
 /* Menus reserve a column for pairing and instructions. Gameplay uses the full viewport. */
 :root { --tv-gutter: 216px; }
-#puretv-controller-panel { z-index: 200 !important; }
+#playlink-controller-panel { z-index: 200 !important; }
 .screen { right: var(--tv-gutter) !important; padding-top: 16px !important; }
 #hud { right: calc(var(--tv-gutter) + 12px) !important; }
 #btn-pause, #b-pause { right: calc(var(--tv-gutter) + 12px) !important; }
@@ -18,8 +18,8 @@ button:focus, select:focus, input:focus { outline: 3px solid #f6c65d !important;
   #tv-controls { font-size: 12px; }
 }
 
-body[data-puretv-playing="true"] { --tv-gutter: 0px; }
-body[data-puretv-playing="true"] #tv-controls { display: none; }
-body[data-puretv-playing="true"] #puretv-controller-panel[data-playing=true] {
+body[data-playlink-playing="true"] { --tv-gutter: 0px; }
+body[data-playlink-playing="true"] #tv-controls { display: none; }
+body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true] {
   top: auto !important; bottom: 6px; right: 6px;
 }

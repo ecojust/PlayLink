@@ -53,8 +53,8 @@ those checks does not constitute a physical television or ESP32 test.
 
 `.github/workflows/joystick-games-android.yml` builds each game, verifies frozen
 source and payload bindings, then signs with the repository's existing
-`PURETV_KEYSTORE_*` secret and the certificate pinned in
-`tools/puretv-release-certificate-v2.sha256`. It never generates a new key.
+`PLAYLINK_KEYSTORE_*` secret and the certificate pinned in
+`tools/playlink-release-certificate-v2.sha256`. It never generates a new key.
 Package name, version, size, ZIP content, assets, signature and alignment are
 checked again after signing and before runtime installation.
 

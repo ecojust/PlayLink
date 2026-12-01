@@ -151,20 +151,20 @@ def main():
     if args.validate_only:
         print(json.dumps({'validated': args.slug, 'bytes': len(raw), 'sourceSha': args.source_sha}))
         return
-    pin = Path(__file__).resolve().parents[2] / 'tools/puretv-release-certificate-v2.sha256'
+    pin = Path(__file__).resolve().parents[2] / 'tools/playlink-release-certificate-v2.sha256'
     expected_cert = pin.read_text().strip()
     require(re.fullmatch(r'[a-f0-9]{64}', expected_cert), 'Invalid pinned release certificate')
-    encoded = os.environ.get('PURETV_KEYSTORE_BASE64')
-    require(encoded and os.environ.get('PURETV_KEYSTORE_PASSWORD'), 'Existing repository release signing secrets are required')
-    with tempfile.TemporaryDirectory(prefix='puretv-signing-') as temporary:
+    encoded = os.environ.get('PLAYLINK_KEYSTORE_BASE64')
+    require(encoded and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing repository release signing secrets are required')
+    with tempfile.TemporaryDirectory(prefix='playlink-signing-') as temporary:
         key = Path(temporary) / 'release.jks'
         key.write_bytes(base64.b64decode(encoded, validate=True)); key.chmod(0o600)
         try:
-            certificate = command(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', key, '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'], quiet=True)
+            certificate = command(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', key, '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'], quiet=True)
             require(digest(certificate) == expected_cert, 'Existing signing key does not match pinned certificate')
             apk = args.output / (args.slug + '-' + meta['version'] + '.apk')
             command([args.build_tools / 'apksigner', 'sign', '--v4-signing-enabled', 'false', '--ks', key, '--ks-key-alias', 'puretv',
-                     '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', apk, unsigned], quiet=True)
+                     '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', apk, unsigned], quiet=True)
         finally:
             key.unlink(missing_ok=True)
     signed = apk.read_bytes()

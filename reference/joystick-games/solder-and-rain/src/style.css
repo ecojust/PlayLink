@@ -365,7 +365,7 @@ td:first-child { color: var(--amber); white-space: nowrap; padding-right: 12px; 
 #tv-play-area #btn-pause { right: 8px !important; }
 @media (max-width: 820px) and (orientation: landscape) {
     body { --tv-gutter: 154px; }
-    body #tv-controls, body #puretv-controller-panel { width: 140px !important; right: 6px !important; }
+    body #tv-controls, body #playlink-controller-panel { width: 140px !important; right: 6px !important; }
 }
 @media (orientation: portrait) {
     body { --tv-gutter: 0px; }

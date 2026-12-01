@@ -33,11 +33,12 @@ ALIASES = {
 
 
 # The dedicated Android packager places this tag immediately after <head>.
-APK_SDK_TAG = '<script src="puretv-gamepad.js"></script>'
+APK_SDK_FILE_NAMES = ("playlink-gamepad.js", "puretv-gamepad.js")
+APK_SDK_TAGS = tuple(f'<script src="{name}"></script>' for name in APK_SDK_FILE_NAMES)
 
 
 def with_controller_scripts(html, scripts):
-    head = r"(<head(?:\s[^>]*)?>)(?:" + re.escape(APK_SDK_TAG) + r")?"
+    head = r"(<head(?:\s[^>]*)?>)(?:" + "|".join(map(re.escape, APK_SDK_TAGS)) + r")?"
     entry, count = re.subn(head, lambda match: match[1] + scripts, html, count=1, flags=re.I)
     if not count:
         raise ValueError("APK assets/tv.html has no head element")
@@ -46,10 +47,10 @@ def with_controller_scripts(html, scripts):
 
 def controller_scripts():
     directory = Path(__file__).resolve().parent
-    sdk = directory / "puretv-gamepad.js"
+    sdk = directory / "playlink-gamepad.js"
     if not sdk.is_file():
         # Source checkouts keep the SDK in its own project. Bundles place it next to host.py.
-        sdk = directory / "../../puretv-joystick/puretv-gamepad.js"
+        sdk = directory / "../../playlink-joystick/playlink-gamepad.js"
     scripts = [sdk.read_bytes(), (directory / "pc-bridge.js").read_bytes()]
     if not all(script.strip() for script in scripts):
         raise ValueError("Empty controller script")
@@ -267,7 +268,7 @@ def addresses():
 def discovery(slug, addresses, port):
     service = None
     client = None
-    service_name = "pureTV-" + slug
+    service_name = "PlayLink-" + slug
     try:
         try:
             from zeroconf import ServiceInfo, Zeroconf, IPVersion
@@ -281,7 +282,7 @@ def discovery(slug, addresses, port):
                     addresses=[socket.inet_aton(ip) for ip in addresses],
                     port=port,
                     properties={"version": "1"},
-                    server="puretv-" + uuid.uuid4().hex[:12] + ".local.",
+                    server="playlink-" + uuid.uuid4().hex[:12] + ".local.",
                 )
                 client.register_service(service, allow_name_change=True)
                 service_name = service.name.removesuffix("." + kind)
@@ -374,7 +375,7 @@ class GamePage(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         rev = -1
         try:
-            self.wfile.write(b": pureTV controller stream\n\n")
+            self.wfile.write(b": PlayLink controller stream\n\n")
             self.wfile.flush()
             while not self.server.stopped.is_set():
                 room = self.server.room
@@ -490,7 +491,7 @@ def main(argv=None):
                 gameKit=args.game == "neon-rush",
             )
             web.bridge = (
-                "const pureTVPCConfig=" + json.dumps(config, ensure_ascii=True) + ";\n"
+                "const playLinkPCConfig=" + json.dumps(config, ensure_ascii=True) + ";\n"
             ).encode() + controller_scripts()
             web.archive, web.html, web.room, web.stopped = (
                 archive,
@@ -522,7 +523,7 @@ def main(argv=None):
                     room.condition.notify_all()
         return 0
     except (BadZipFile, OSError, KeyError, ValueError) as e:
-        print("pureTV PC: " + str(e), file=sys.stderr)
+        print("PlayLink PC: " + str(e), file=sys.stderr)
         return 1
 
 

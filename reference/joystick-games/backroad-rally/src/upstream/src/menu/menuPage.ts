@@ -8,8 +8,8 @@
 // the original rebuilt its diorama behind its curtain (debounced, so scrolling through stages builds only the last).
 // Light on purpose: no crowd, no effects, no engine sound.
 import * as THREE from 'three/webgpu';
-import { configurePureTv } from '../puretv';
-import { recordPureTvFrame } from '../puretv-observation';
+import { configurePlayLink } from '../playlink';
+import { recordPlayLinkFrame } from '../playlink-observation';
 import { load, loadCar, prefetch, type CameraData } from '../data';
 import { Stage, type CatalogEntry, type StageRuntimeJson } from '../world/stage';
 import { StageFeatures } from '../world/features';
@@ -134,7 +134,7 @@ export async function runMenu(params: URLSearchParams): Promise<void> {
   };
 
   const menu = new Menu(data, save, diorama, host, params, state);
-  configurePureTv({ phase: () => 'menu', ready: () => false, pause: () => {}, clear: () => {}, paused: () => false,
+  configurePlayLink({ phase: () => 'menu', ready: () => false, pause: () => {}, clear: () => {}, paused: () => false,
     audio: () => audio?.sys.ctx.state ?? 'loading',
     observe: () => ({ phase: 'menu', screen: menu.screen, flow: menu.flow, carIndex: menu.carIndex, stageIndex: menu.stageIndex,
       careerStarted: !!menu.career, quality: display.quality }),
@@ -334,7 +334,7 @@ export async function runMenu(params: URLSearchParams): Promise<void> {
   }, get auto() {
     return auto;
   }, gpu, ready: false, loaded, padlock };
-  // Mutable diorama debug handles are not exported by the installed pureTV package.
+  // Mutable diorama debug handles are not exported by the installed PlayLink package.
 
   let last = performance.now();
   let warm = 0;
@@ -345,7 +345,7 @@ export async function runMenu(params: URLSearchParams): Promise<void> {
   let gpuMs = 0;
   renderer.setAnimationLoop((now: number) => {
     if (!limiter.due(now)) return;
-    recordPureTvFrame();
+    recordPlayLinkFrame();
     const frameMs = now - last;
     const dt = Math.min(frameMs / 1000, 0.1);
     last = now;

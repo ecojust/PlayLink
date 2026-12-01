@@ -466,7 +466,7 @@ mod tests {
     impl Temporary {
         fn new() -> Self {
             Self(std::env::temp_dir().join(format!(
-                    "puretv-insight-{}-{}",
+                    "playlink-insight-{}-{}",
                     std::process::id(),
                     SystemTime::now()
                         .duration_since(UNIX_EPOCH)

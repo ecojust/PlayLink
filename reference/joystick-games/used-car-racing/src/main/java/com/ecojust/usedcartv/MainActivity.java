@@ -162,7 +162,7 @@ public class MainActivity extends Activity {
         switch (path) {
             case "/tv.html": return "text/html";
             case "/tv.css": return "text/css";
-            case "/puretv-controller.js":
+            case "/playlink-controller.js":
             case "/game.js":
             case "/materials.js":
             case "/tracks.js":
@@ -491,7 +491,7 @@ public class MainActivity extends Activity {
             if (!fingerprint.matches("[a-fA-F0-9]{64}")) return message;
             StringBuilder details = new StringBuilder(message).append("\n\n")
                 .append(getString(R.string.certificate_dialog_check)).append('\n')
-                .append(room.optString("certificateName", "pureTV")).append("\nSHA-256\n");
+                .append(room.optString("certificateName", "PlayLink")).append("\nSHA-256\n");
             fingerprint = fingerprint.toUpperCase(java.util.Locale.ROOT);
             for (int i = 0; i < fingerprint.length(); i += 4) {
                 if (i > 0) details.append(i % 16 == 0 ? '\n' : ' ');

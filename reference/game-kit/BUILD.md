@@ -80,9 +80,9 @@ asset bytes are checked. The workflow **always signs the fresh CI build**, never
 native bytecode supplied by the request. `localBuildMatchesCi` records a complete
 ZIP-entry comparison; toolchain differences cannot bypass source validation.
 
-Only the signing step receives existing `PURETV_KEYSTORE_BASE64` and
-`PURETV_KEYSTORE_PASSWORD` secrets. It checks the certificate against
-`tools/puretv-release-certificate-v2.sha256`, signs through password environment
+Only the signing step receives existing `PLAYLINK_KEYSTORE_BASE64` and
+`PLAYLINK_KEYSTORE_PASSWORD` secrets. It checks the certificate against
+`tools/playlink-release-certificate-v2.sha256`, signs through password environment
 references, verifies the finished APK and removes the temporary key. It uploads
 Actions artifact `game-kit-signed-<slug>-<source_sha>`, containing
 the signed APK and `signing-receipt.json` with source/native/asset hashes and the

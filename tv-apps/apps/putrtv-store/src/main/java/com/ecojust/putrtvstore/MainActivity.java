@@ -113,7 +113,7 @@ public class MainActivity extends Activity {
     private void build() {
         LinearLayout root = row(); root.setTag("store-root"); root.setBackgroundColor(BACK); root.setPadding(dp(24), dp(22), dp(24), dp(20));
         LinearLayout side = column(); side.setPadding(0, dp(3), dp(20), 0);
-        TextView brand = text("putrtv", 27, BLUE); brand.setTypeface(null, Typeface.BOLD); side.addView(brand);
+        TextView brand = text("PlayLink", 27, BLUE); brand.setTypeface(null, Typeface.BOLD); side.addView(brand);
         TextView brandHint = text(tr("电视应用商城", "TV app store"), 12, MUTED); side.addView(brandHint, space(-1, -2, 30));
         String[] kinds = {"media", "launcher", "updates"};
         for (String kind : kinds) {
@@ -295,7 +295,7 @@ public class MainActivity extends Activity {
     }
     private void download(StoreEntry entry) {
         if (!installer.canInstall()) {
-            LinearLayout body = dialog(tr("允许商城安装应用", "Allow app installation")); paragraph(body, tr("需要在电视系统设置中允许来自 putrtv商城 的安装。返回后，再次选择下载并安装。", "Allow installations from putrtv Store in your TV settings. Return here and choose Download and install again."));
+            LinearLayout body = dialog(tr("允许商城安装应用", "Allow app installation")); paragraph(body, tr("需要在电视系统设置中允许来自 PlayLink 商城 的安装。返回后，再次选择下载并安装。", "Allow installations from PlayLink Store in your TV settings. Return here and choose Download and install again."));
             action(body, tr("打开系统设置", "Open system settings"), "install-permission", v -> { try { installer.openPermissionSettings(); } catch (IOException e) { toast(installError(e)); } }).requestFocus(); action(body, tr("返回", "Back"), "close-detail", v -> detail(entry)); return;
         }
         LinearLayout body = dialog(tr("下载应用", "Downloading app")); paragraph(body, entry.displayName(english()) + " · " + sizeLabel(entry.bytes)); TextView progress = text(tr("准备下载…", "Preparing download…"), 15, BLUE); progress.setTag("download-progress"); body.addView(progress, space(-1, -2, 16)); paragraph(body, tr("下载校验完成后会打开系统安装确认。", "Android will ask you to confirm after the download is verified."));

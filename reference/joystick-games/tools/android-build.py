@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose a dedicated game payload with the unmodified pureTV Android host."""
+"""Compose a dedicated game payload with the unmodified PlayLink Android host."""
 import argparse
 import hashlib
 import importlib.util
@@ -20,10 +20,10 @@ LEGACY_PACKAGES = {'cf-transport-ship': 'com.ecojust.joystickcf', 'qq-speed': 'c
 REGISTRY = 'reference/joystick-games/catalog-registry.json'
 CATALOG_WORKFLOW = '.github/workflows/joystick-catalog-android.yml'
 PHONE = ('controller.html', 'controller.js', 'controller.css')
-GAMEPAD_SDK = 'puretv-joystick/puretv-gamepad.js'
+GAMEPAD_SDK = 'playlink-joystick/playlink-gamepad.js'
 # These upstream layouts use build inputs outside the conventional src/ tree.
 GAME_BUILD_FILES = {
-    'claude-of-tanks': ('input.patch', 'puretv-input.js', 'zh.js', 'THIRD-PARTY-NOTICES.txt'),
+    'claude-of-tanks': ('input.patch', 'playlink-input.js', 'zh.js', 'THIRD-PARTY-NOTICES.txt'),
     'openaero-dfw': ('tv.html', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js'),
 }
 GAME_BUILD_DIRECTORIES = {'openaero-dfw': ('public',)}
@@ -156,7 +156,7 @@ def sources(slug):
     from game_icons import source_image
     meta = metadata(slug)
     game = ROOT / 'reference/joystick-games' / slug
-    paths = [KIT / 'build.py', ROOT / POLICY_PATH, ROOT / 'tools/resource_catalog.py', ROOT / 'tools/puretv-release-certificate-v2.sha256',
+    paths = [KIT / 'build.py', ROOT / POLICY_PATH, ROOT / 'tools/resource_catalog.py', ROOT / 'tools/playlink-release-certificate-v2.sha256',
              game / 'game.json', game / 'package.json', game / 'package-lock.json', game / 'build.mjs']
     if meta.get('androidGamepadSdk'):
         paths.append(ROOT / GAMEPAD_SDK)
@@ -229,11 +229,11 @@ def prepare(slug, directory):
         shutil.copyfile(path, target)
     assert (assets / 'tv.html').is_file(), 'Build the committed Web game first'
     if meta.get('androidGamepadSdk'):
-        sdk = assets / 'puretv-gamepad.js'
+        sdk = assets / 'playlink-gamepad.js'
         assert not sdk.exists(), 'Distribution conflicts with the shared controller SDK'
         shutil.copyfile(ROOT / GAMEPAD_SDK, sdk)
         entry = assets / 'tv.html'
-        html, count = re.subn(rb'<head(?:\s[^>]*)?>', rb'\g<0><script src="puretv-gamepad.js"></script>',
+        html, count = re.subn(rb'<head(?:\s[^>]*)?>', rb'\g<0><script src="playlink-gamepad.js"></script>',
                               entry.read_bytes(), count=1, flags=re.I)
         assert count == 1, 'Missing game entry head'
         entry.write_bytes(html)

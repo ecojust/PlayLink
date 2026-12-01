@@ -1,8 +1,8 @@
 // Player-facing labels for the offline game.
 (() => {
-const zh = value => globalThis.PureTVChinese.translate(value);
+const zh = value => globalThis.PlayLinkChinese.translate(value);
 const racers = names => names.split(' & ').map(zh).join('、');
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "+10% grip & turn-in per level": "每级提高 10% 抓地力和入弯响应",
     "+25% armor per level": "每级提高 25% 装甲强度",

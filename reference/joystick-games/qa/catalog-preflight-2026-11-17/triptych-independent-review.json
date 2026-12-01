@@ -43,7 +43,7 @@
           "sha256": "cffe190e179eded4315a3805ee7243ce0cd6d90add93ce9154bddc40ab38562f"
         }
       ],
-      "visualResult": "Menu and pause choices, focus highlight, actual controller ID and right help panel readable within screenshot; no blank/error rendering observed. Original Popgun keyboard help remains alongside explicit pureTV help.",
+      "visualResult": "Menu and pause choices, focus highlight, actual controller ID and right help panel readable within screenshot; no blank/error rendering observed. Original Popgun keyboard help remains alongside explicit PlayLink help.",
       "initialPlan": {
         "schemaVersion": 1,
         "renderer": "canvas2d",
@@ -198,7 +198,7 @@
           "sha256": "e9ad7e4c507410ffb24ab1ba66bbbe5c5b34a2d85634e93b7a3c43adee567e3f"
         }
       ],
-      "visualResult": "Menu and pause choices, focus highlight, actual controller ID and right help panel readable within screenshot; no blank/error rendering observed. Original Popgun keyboard help remains alongside explicit pureTV help.",
+      "visualResult": "Menu and pause choices, focus highlight, actual controller ID and right help panel readable within screenshot; no blank/error rendering observed. Original Popgun keyboard help remains alongside explicit PlayLink help.",
       "initialPlan": {
         "schemaVersion": 1,
         "renderer": "canvas2d",
@@ -373,7 +373,7 @@
           "sha256": "3eded22b031ec3e01a788174a0e1f1a2a65f1d5753246836a1952d7fc570b009"
         }
       ],
-      "visualResult": "Menu and pause choices, focus highlight, actual controller ID and right help panel readable within screenshot; no blank/error rendering observed. Original Popgun keyboard help remains alongside explicit pureTV help.",
+      "visualResult": "Menu and pause choices, focus highlight, actual controller ID and right help panel readable within screenshot; no blank/error rendering observed. Original Popgun keyboard help remains alongside explicit PlayLink help.",
       "initialPlan": {
         "schemaVersion": 1,
         "renderer": "canvas2d",

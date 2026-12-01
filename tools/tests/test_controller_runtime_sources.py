@@ -86,7 +86,7 @@ class DisposableEmulator(unittest.TestCase):
             return ''
         raise AssertionError(args)
     def configure(self,serial='emulator-5554',environment=None):
-        return self.batch.configure_disposable_emulator(self.command,['adb','-s',serial],serial,{'PURETV_DISPOSABLE_EMULATOR':'1'} if environment is None else environment,self.receipt)
+        return self.batch.configure_disposable_emulator(self.command,['adb','-s',serial],serial,{'PLAYLINK_DISPOSABLE_EMULATOR':'1'} if environment is None else environment,self.receipt)
     def test_disposable_device_records_both_original_and_applied_values(self):
         result=self.configure()
         self.assertEqual(result['before'],{'verifier_verify_adb_installs':'1','package_verifier_enable':'null'})

@@ -1240,7 +1240,7 @@
     [/^Act (.*?)$/, "第 $1 幕"],
     [/^(.*?) is$/, "$1是"],
   ];
-  globalThis.PureTVChinese.install({
+  globalThis.PlayLinkChinese.install({
     strings,
     patterns: patterns.map(([pattern, template]) => [pattern, (match, ...values) =>
       template.replace(/\$(\d+)/g, (_, i) => {

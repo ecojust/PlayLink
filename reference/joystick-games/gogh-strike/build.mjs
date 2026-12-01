@@ -60,7 +60,7 @@ for (const name of await names('src/assets')) {
   }
 }
 const notices = await Promise.all(['NOTICE.md','LICENSE','src/vendor/THREE-LICENSE.txt',
-  'src/vendor/makehuman/LICENSE.ASSETS.md','node_modules/meshoptimizer/LICENSE.md','src/puretv-license.txt'].map(read));
+  'src/vendor/makehuman/LICENSE.ASSETS.md','node_modules/meshoptimizer/LICENSE.md','src/playlink-license.txt'].map(read));
 files.set('THIRD-PARTY-NOTICES.txt',Buffer.from(notices.join('\n\n')));
 if(process.argv.includes('--check')) {
   if(JSON.stringify(await names('dist')) !== JSON.stringify([...files.keys()].sort())) throw Error('Distribution inventory mismatch');

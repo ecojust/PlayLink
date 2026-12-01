@@ -3,7 +3,7 @@
 #title h1{font-size:clamp(38px,6vw,72px)}
 .seg{display:inline-flex;flex-wrap:wrap;max-width:100%}
 .opts{min-width:0}.tbox>*{min-width:0;max-width:100%}
-#puretv-controller-panel{max-height:calc(100vh - 270px)!important}
+#playlink-controller-panel{max-height:calc(100vh - 270px)!important}
 #tv-help{margin-top:8px;padding-top:7px;border-top:1px solid #36516a;color:#d9e8fc;font:12px/1.5 system-ui,sans-serif}
 #tv-help[hidden]{display:none}
 .tv-save-warning{position:fixed;z-index:110;top:12px;left:25%;right:25%;padding:16px;color:#fff;background:#713b19;border:1px solid #ffc485;font:16px/1.5 system-ui}

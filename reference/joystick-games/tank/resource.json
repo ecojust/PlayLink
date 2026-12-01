@@ -19,7 +19,7 @@
   "coverSource": "Capture retained from the 0.5.6 release. Unmodified Android TV emulator gameplay screenshot of the signed 0.5.6 APK, captured during the original controller SDK checks.",
   "license": "MIT (application code); third-party art and music retain their original rights",
   "sourceCommit": "87e373ccb647c82d4217f7da88e461329eab49d4",
-  "buildRun": "https://github.com/ecojust/pureTV/actions/runs/45525047289",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/45525047289",
   "assetNotices": [
     "docs/reference-art-audio.md"
   ],
@@ -35,7 +35,7 @@
     "clientIdentityDisplay": true,
     "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
   },
-  "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/reference/joystick-games/tank/tank-0.5.8.apk",
+  "downloadUrl": "https://raw.githubusercontent.com/ecojust/PlayLink/master/reference/joystick-games/tank/tank-0.5.8.apk",
   "verification": {
     "status": "passed",
     "scope": "签名、包名、升级版本号及 APK 内游戏资产核验",
@@ -67,7 +67,7 @@
       "coverSource": "Actual bundled game page rendered in Chromium with Chinese locale and a simulated native room bridge; not a physical TV capture",
       "license": "MIT (application code); third-party art and music retain their original rights",
       "sourceCommit": "0752b658aecbb1322cb7294e3176500639db1b54",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/40843467072",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/40843467072",
       "assetNotices": [
         "docs/reference-art-audio.md"
       ],
@@ -101,7 +101,7 @@
       "coverSource": "Unmodified menu screenshot of this exact signed APK running in an Android TV emulator; not a physical TV capture.",
       "license": "MIT (application code); third-party art and music retain their original rights",
       "sourceCommit": "ed925cc1839da4629991ecf46fc2f625821322ce",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/43733343883",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/43733343883",
       "assetNotices": [
         "docs/reference-art-audio.md"
       ],
@@ -158,7 +158,7 @@
       "coverSource": "Unmodified connected-controller screenshot of this signed APK running in an Android TV emulator.",
       "license": "MIT (application code); third-party art and music retain their original rights",
       "sourceCommit": "802c48bcec9d060bdce691045330c822c4f1cf83",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/43844665851",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/43844665851",
       "assetNotices": [
         "docs/reference-art-audio.md"
       ],
@@ -218,7 +218,7 @@
       "coverSource": "Unmodified Android TV emulator gameplay screenshot of the signed 0.5.6 APK, captured during the original controller SDK checks.",
       "license": "MIT (application code); third-party art and music retain their original rights",
       "sourceCommit": "4225d8c8e1614a3596bad529d7e7ac0cf71c51fa",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/44763360849",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/44763360849",
       "assetNotices": [
         "docs/reference-art-audio.md"
       ],
@@ -271,7 +271,7 @@
       "coverSource": "Capture retained from the 0.5.6 release. Unmodified Android TV emulator gameplay screenshot of the signed 0.5.6 APK, captured during the original controller SDK checks.",
       "license": "MIT (application code); third-party art and music retain their original rights",
       "sourceCommit": "444bd563f2dbdb942a73bf1307f1c65b12224400",
-      "buildRun": "https://github.com/ecojust/pureTV/actions/runs/44873014406",
+      "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/44873014406",
       "assetNotices": [
         "docs/reference-art-audio.md"
       ],
@@ -287,7 +287,7 @@
         "clientIdentityDisplay": true,
         "signalStrength": "Unavailable: current controller protocol does not report RSSI; signal strength is not displayed."
       },
-      "downloadUrl": "https://raw.githubusercontent.com/ecojust/pureTV/master/reference/joystick-games/tank/tank-0.5.7.apk",
+      "downloadUrl": "https://raw.githubusercontent.com/ecojust/PlayLink/master/reference/joystick-games/tank/tank-0.5.7.apk",
       "verification": {
         "status": "passed",
         "scope": "Android launcher icon and TV banner update",

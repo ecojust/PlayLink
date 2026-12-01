@@ -13,7 +13,7 @@ class SourceScope(unittest.TestCase):
         for name in ('CMakeLists.txt','dependencies.json','README.md','.gitattributes','.gitignore'):put(scope.HOST+'/'+name)
         for name in ('Sources/main.cpp','Web/bridge.js','tests/protocol.test.cpp'):put(scope.HOST+'/'+name)
         for name in scope.TOOLS:put('reference/joystick-games/tools/'+name)
-        for name in (scope.WORKFLOW,'reference/joystick-games/catalog-registry.json','puretv-joystick/joystick_sdk.py'):put(name)
+        for name in (scope.WORKFLOW,'reference/joystick-games/catalog-registry.json','playlink-joystick/joystick_sdk.py'):put(name)
         put('reference/joystick-games/shared/web/input.js');put('reference/joystick-games/shared/triptych/build.mjs')
         for name in scope.GAME_REQUIRED:put('reference/joystick-games/sample/'+name,'{}' if name.endswith('.json') else 'source')
         put('reference/joystick-games/sample/LICENSE');put('reference/joystick-games/sample/src/nested/engine.js');put('reference/joystick-games/sample/dist/tv.html');put('reference/joystick-games/sample/dist/assets/track.glb')
@@ -23,7 +23,7 @@ class SourceScope(unittest.TestCase):
         self.put(path+'/package.json',json.dumps(manifest));self.put(path+'/index.js','local dependency')
     def test_production_derivation_qa_and_complete_set_changes(self):
         baseline=scope.file_records(self.selection())
-        names=['reference/joystick-games/sample/dist/assets/track.glb','reference/joystick-games/sample/package-lock.json','reference/joystick-games/shared/triptych/build.mjs','puretv-joystick/joystick_sdk.py','reference/joystick-games/tools/windows-packages.py',scope.HOST+'/Sources/main.cpp',scope.WORKFLOW]
+        names=['reference/joystick-games/sample/dist/assets/track.glb','reference/joystick-games/sample/package-lock.json','reference/joystick-games/shared/triptych/build.mjs','playlink-joystick/joystick_sdk.py','reference/joystick-games/tools/windows-packages.py',scope.HOST+'/Sources/main.cpp',scope.WORKFLOW]
         for name in names:
             self.assertIn(name,baseline);p=self.root/name;old=p.read_bytes();p.write_bytes(old+b'\n');self.assertNotEqual(scope.file_records(self.selection()),baseline,name);p.write_bytes(old)
         new=self.put('reference/joystick-games/sample/dist/assets/new.ogg');self.assertNotEqual(scope.file_records(self.selection()),baseline);new.unlink()
@@ -164,7 +164,7 @@ class SourceScope(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,'missing'):scope.verify_complete_git_selection(self.selection(),blobs)
     def remote_mac_fixture(self):
         name='Sample-0.1.0-macos-universal.zip';tag='joystick-sample-v0.1.0'
-        row={'file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/pureTV/releases/download/'+tag+'/'+name,'assetId':123,'bytes':105275042,'sha256':'a'*64}
+        row={'file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/PlayLink/releases/download/'+tag+'/'+name,'assetId':123,'bytes':105275042,'sha256':'a'*64}
         meta={'schemaVersion':1,'game':'sample','macos':{'version':'0.1.0','releaseTag':tag,'releaseId':456,'files':[row]}}
         self.put('reference/joystick-games/sample/packages.json',json.dumps(meta));return meta,row
     def test_remote_mac_metadata_never_excludes_a_source_path(self):
@@ -191,7 +191,7 @@ class SourceScope(unittest.TestCase):
         for mutate in mutations:
             changed=copy.deepcopy(meta);mutate(changed);path.write_text(json.dumps(changed))
             with self.subTest(meta=changed),self.assertRaises(AssertionError):self.selection()
-        for url in ['http://github.com/ecojust/pureTV/releases/download/'+meta['macos']['releaseTag']+'/'+row['file'],row['url'].replace('ecojust/pureTV','someone/pureTV'),row['url']+'?redirect=1',row['url']+'#fragment',row['url'].replace(row['file'],'../'+row['file']),row['url'].replace('github.com','github.com.evil.invalid')]:
+        for url in ['http://github.com/ecojust/PlayLink/releases/download/'+meta['macos']['releaseTag']+'/'+row['file'],row['url'].replace('ecojust/PlayLink','someone/PlayLink'),row['url']+'?redirect=1',row['url']+'#fragment',row['url'].replace(row['file'],'../'+row['file']),row['url'].replace('github.com','github.com.evil.invalid')]:
             changed=copy.deepcopy(meta);changed['macos']['files'][0]['url']=url;path.write_text(json.dumps(changed))
             with self.subTest(url=url),self.assertRaisesRegex(AssertionError,'URL differs'):self.selection()
     def test_remote_mac_retains_original_path_size_hash_and_alias_guards(self):
@@ -227,7 +227,7 @@ class SourceScope(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,'Undeclared file'):self.selection()
     def remote_android_fixture(self):
         name='sample-0.1.0.apk';tag='joystick-sample-v0.1.0'
-        row={'version':'0.1.0','file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/pureTV/releases/download/'+tag+'/'+name,'releaseTag':tag,'releaseId':456,'assetId':123,'bytes':105024551,'sha256':'b'*64}
+        row={'version':'0.1.0','file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/PlayLink/releases/download/'+tag+'/'+name,'releaseTag':tag,'releaseId':456,'assetId':123,'bytes':105024551,'sha256':'b'*64}
         meta={'schemaVersion':1,'game':'sample','android':row};self.put('reference/joystick-games/sample/packages.json',json.dumps(meta));return meta,row
     def test_remote_android_keeps_exact_index_and_cannot_hide_missing_input(self):
         meta,row=self.remote_android_fixture();readme=self.put('reference/joystick-games/sample/android/README.md','Original APK download');sums=self.put('reference/joystick-games/sample/android/SHA256SUMS.txt',row['sha256']+'  '+row['file']+'\n')
@@ -256,7 +256,7 @@ class SourceScope(unittest.TestCase):
     def remote_windows_fixture(self):
         tag='joystick-sample-v0.1.0';rows=[]
         for index,suffix in enumerate(['windows-x64.zip','windows-x64-setup.exe']):
-            name='Sample-0.1.0-'+suffix;rows.append({'file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/pureTV/releases/download/'+tag+'/'+name,'assetId':123+index,'bytes':104921739+index,'sha256':str(index+1)*64})
+            name='Sample-0.1.0-'+suffix;rows.append({'file':name,'storage':'github-release-asset','url':'https://github.com/ecojust/PlayLink/releases/download/'+tag+'/'+name,'assetId':123+index,'bytes':104921739+index,'sha256':str(index+1)*64})
         meta={'schemaVersion':1,'game':'sample','windows':{'version':'0.1.0','releaseTag':tag,'releaseId':456,'files':rows}}
         self.put('reference/joystick-games/sample/packages.json',json.dumps(meta))
         self.put('reference/joystick-games/sample/windows-release.json',json.dumps({'game':'sample','packages':{r['file']:{'bytes':r['bytes'],'sha256':r['sha256']} for r in rows}}))
@@ -277,7 +277,7 @@ class SourceScope(unittest.TestCase):
                           ('joystick-sample-macos-v0.1.0',False)]:
             meta['windows']['releaseTag']=tag
             for row in rows:
-                row['url']=f"https://github.com/ecojust/pureTV/releases/download/{tag}/{row['file']}"
+                row['url']=f"https://github.com/ecojust/PlayLink/releases/download/{tag}/{row['file']}"
             self.put('reference/joystick-games/sample/packages.json',json.dumps(meta))
             with self.subTest(tag=tag):
                 if valid:self.selection()
@@ -285,7 +285,7 @@ class SourceScope(unittest.TestCase):
                     with self.assertRaisesRegex(AssertionError,'release tag'):self.selection()
     def test_remote_windows_pair_keeps_exact_identities_and_local_conflict_guard(self):
         meta,rows=self.remote_windows_fixture();path=self.game/'packages.json'
-        for update in [{'storage':'external'},{'url':rows[0]['url'].replace('ecojust/pureTV','other/pureTV')},{'file':'src/'+rows[0]['file']},{'assetId':True},{'bytes':0},{'sha256':'bad'}]:
+        for update in [{'storage':'external'},{'url':rows[0]['url'].replace('ecojust/PlayLink','other/PlayLink')},{'file':'src/'+rows[0]['file']},{'assetId':True},{'bytes':0},{'sha256':'bad'}]:
             changed=copy.deepcopy(meta);changed['windows']['files'][0].update(update);path.write_text(json.dumps(changed))
             with self.subTest(update=update),self.assertRaises(AssertionError):self.selection()
         path.write_text(json.dumps(meta));self.put('reference/joystick-games/sample/'+rows[1]['file'],'local source')
@@ -310,7 +310,7 @@ class SourceScope(unittest.TestCase):
         self.put('vendor/dependency.tgz','original package bytes');(self.game/'package.json').write_text(json.dumps({'dependencies':{'dep':'file:../../../vendor/dependency.tgz'}}))
         self.assertIn('vendor/dependency.tgz',self.selection()['files'])
     def test_missing_required_qa_or_workflow_is_fatal(self):
-        for name in ('puretv-joystick/joystick_sdk.py',scope.WORKFLOW,'reference/joystick-games/sample/package-lock.json'):
+        for name in ('playlink-joystick/joystick_sdk.py',scope.WORKFLOW,'reference/joystick-games/sample/package-lock.json'):
             p=self.root/name;data=p.read_bytes();p.unlink()
             with self.assertRaisesRegex(AssertionError,'Required source file missing'):self.selection()
             p.write_bytes(data)
@@ -331,6 +331,6 @@ class SourceScope(unittest.TestCase):
     def test_evidence_execution_graph_complete_without_historical_recursion(self):
         self.put(scope.HOST+'/docs/attempt/report.json','history');selection=self.selection();executed=scope.executed_sources(selection)
         for name in scope.TOOLS:self.assertIn('reference/joystick-games/tools/'+name,executed)
-        for name in (scope.WORKFLOW,'puretv-joystick/joystick_sdk.py','reference/joystick-games/sample/qa-plan.json','reference/joystick-games/sample/build.mjs'):self.assertIn(name,executed)
+        for name in (scope.WORKFLOW,'playlink-joystick/joystick_sdk.py','reference/joystick-games/sample/qa-plan.json','reference/joystick-games/sample/build.mjs'):self.assertIn(name,executed)
         self.assertFalse(any('/docs/' in name for name in executed));self.assertIn('reference/joystick-games/sample/dist/assets/track.glb',selection['files'])
 if __name__=='__main__':unittest.main()

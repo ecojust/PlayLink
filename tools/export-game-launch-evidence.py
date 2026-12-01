@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-REPOSITORY = 'ecojust/pureTV'
+REPOSITORY = 'ecojust/PlayLink'
 WORKFLOW = '.github/workflows/game-apk-launch-probe.yml'
 SOURCE_BRANCH = 'fix/neon-rush-launch'
 ARTIFACT = 'game-apk-launch-api36-x86_64'
@@ -171,7 +171,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
-    require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Restricted to ecojust/pureTV')
+    require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Restricted to ecojust/PlayLink')
     require(os.environ.get('GITHUB_REF') == 'refs/heads/' + SOURCE_BRANCH, 'Exporter must run on the diagnostic source branch')
     require(args.evidence_run_id != os.environ.get('GITHUB_RUN_ID'), 'Cannot export the currently running export job')
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parents[1], text=True).strip()

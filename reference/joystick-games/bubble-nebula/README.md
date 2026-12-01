@@ -1,8 +1,8 @@
-# BUBBLE NEBULA · pureTV
+# BUBBLE NEBULA · PlayLink
 
 左右移动，A跳跃、B吹泡泡；泡泡困住敌人，触碰引发爆破与战利品连锁。保留原25个星区、跳跃/平台规则、Boss、道具、泡泡反弹、字母奖励和程序3D素材。
 
-改编自[Andrew Wooldridge / triptych 的 game-082](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-082)，固定提交 `a7051c34fe2e7550fd206e6272f758df171855b0`。原模拟与渲染规则保留，不是原创pureTV游戏。所有图形/音效由原作程序生成，Three.js固定原版本0.165.0并本地捆绑；原MIT与Three完整许可见[NOTICE.md](NOTICE.md)和[LICENSE](LICENSE)。可选外链/PWA辅助脚本移除、网络字体改用系统字体，无运行时CDN依赖。
+改编自[Andrew Wooldridge / triptych 的 game-082](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-082)，固定提交 `a7051c34fe2e7550fd206e6272f758df171855b0`。原模拟与渲染规则保留，不是原创PlayLink游戏。所有图形/音效由原作程序生成，Three.js固定原版本0.165.0并本地捆绑；原MIT与Three完整许可见[NOTICE.md](NOTICE.md)和[LICENSE](LICENSE)。可选外链/PWA辅助脚本移除、网络字体改用系统字体，无运行时CDN依赖。
 
 START开始/暂停/明确继续，Y返回或暂停；菜单上下选择，A确认，设置左右调整。九键独立、单人取最低在线座位；只在唯一RAF内poll共享Wi-Fi输入，诊断与客户端ID侧栏都读取缓存。断线、取消、失焦清键并冻结真实模拟，重连不自动继续。
 

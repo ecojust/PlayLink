@@ -58,7 +58,13 @@ class Fake:
     def __init__(self, body=None):
         self.body = body or archive_bytes()
         self.artifact_constant = {'name': m.ARTIFACT['name'], **m.record(self.body)}
-        self.release = load(FIX / 'release.json'); self.assets = copy.deepcopy(self.release['assets'])
+        self.release = load(FIX / 'release.json')
+        # GitHub returns canonical release URLs after a repository rename.
+        for response in [self.release, *self.release['assets']]:
+            for key in ('url', 'upload_url', 'browser_download_url'):
+                if key in response:
+                    response[key] = response[key].replace('/ecojust/pureTV/', '/' + m.origin.REPO + '/')
+        self.assets = copy.deepcopy(self.release['assets'])
         self.uploads, self.gets, self.downloads = [], [], 0
         self.fail_upload, self.change_release, self.change_artifact, self.change_ref = False, False, False, False
         self.qa = load(FIX / 'pending-qa-run.json'); self.qa.update(status='completed', conclusion='success')
@@ -309,7 +315,7 @@ class HttpUpload(unittest.TestCase):
             path = Path(tmp) / NAME; path.write_bytes(BODY)
             result = m.GitHub('fixture-token').upload(m.RELEASE, NAME, path, len(BODY))
             self.assertEqual(result, {'id': 999}); ctor.assert_called_once_with('uploads.github.com', timeout=30)
-            conn.putrequest.assert_called_once_with('POST', f'/repos/ecojust/pureTV/releases/{m.RELEASE}/assets?name={NAME}')
+            conn.putrequest.assert_called_once_with('POST', f'/repos/ecojust/PlayLink/releases/{m.RELEASE}/assets?name={NAME}')
             self.assertIn(mock.call('Content-Type', 'application/vnd.android.package-archive'), conn.putheader.call_args_list)
             self.assertEqual(b''.join(c.args[0] for c in conn.send.call_args_list), BODY); conn.close.assert_called_once()
 

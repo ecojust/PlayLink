@@ -226,7 +226,7 @@ export class Forum {
     const warning = data?.stale ? data.warning || t('论坛暂时无法刷新，当前显示的是此前读取的帖子。') : '';
     const posts = data?.posts || [];
     const empty = !this.loading && !error && data && !posts.length;
-    return ui`<section class="panel forum-panel" tabindex="-1" aria-label="论坛帖子"><div class="forum-toolbar"><div><h2>社区帖子</h2><p>来自 Gitee · pure-tv-store · 按最近更新排序</p></div><div class="toolbar-buttons"><button type="button" class="primary" data-forum-action="create">发布帖子${externalIcon}</button><button type="button" data-forum-action="refresh"${disabled(!available || this.loading)}>${refreshIcon}刷新帖子</button></div></div>
+    return ui`<section class="panel forum-panel" tabindex="-1" aria-label="论坛帖子"><div class="forum-toolbar"><div><h2>社区帖子</h2><p>来自 Gitee · 按最近更新排序</p></div><div class="toolbar-buttons"><button type="button" class="primary" data-forum-action="create">发布帖子${externalIcon}</button><button type="button" data-forum-action="refresh"${disabled(!available || this.loading)}>${refreshIcon}刷新帖子</button></div></div>
       ${this.loading ? `<p class="forum-loading" role="status" data-forum-loading-page="${this.loadingPage}"><span class="spinner" aria-hidden="true"></span>${esc(t('正在读取帖子…'))}</p>` : ''}
       ${error ? `<p class="forum-error" role="alert">${data ? `${esc(t('当前仍显示此前成功读取的页面。'))} ` : ''}${esc(message(error))}</p>` : ''}
       ${warning ? `<p class="forum-warning" role="status">${esc(message(warning))}</p>` : ''}

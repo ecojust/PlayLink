@@ -135,7 +135,7 @@ class RetentionIdentityTests(unittest.TestCase):
     def test_source_attempt_repository_workflow_and_unique_producer_are_mandatory(self):
         for field,wrong in [('id',124),('run_attempt',3),('head_sha','d'*40),('path','.github/workflows/other.yml'),('event','push'),('status','queued')]:
             with self.subTest(field=field):self.reject(lambda v:v['run'].__setitem__(field,wrong))
-        self.reject(lambda v:v['run']['repository'].__setitem__('full_name','other/pureTV'))
+        self.reject(lambda v:v['run']['repository'].__setitem__('full_name','other/PlayLink'))
         self.reject(lambda v:v['jobs'].append(copy.deepcopy(v['jobs'][0])))
         self.reject(lambda v:v['jobs'][0].__setitem__('run_attempt',1))
         self.reject(lambda v:v['jobs'][0].__setitem__('head_sha','d'*40))

@@ -21,7 +21,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="launcher/nova/"><img src="launcher/nova/thumb.png" width="180" alt="Nova TV 界面"><br>Nova TV</a></td>
-    <td align="center" valign="top" width="207"><a href="launcher/puretv/"><img src="launcher/puretv/thumb.png" width="180" alt="pureTV Launcher 界面"><br>pureTV Launcher</a></td>
+    <td align="center" valign="top" width="207"><a href="launcher/puretv/"><img src="launcher/puretv/thumb.png" width="180" alt="PlayLink Launcher 界面"><br>PlayLink Launcher</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -48,7 +48,7 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="apps/putrtv-store/"><img src="apps/putrtv-store/thumb.png" width="180" alt="putrtv商城 界面"><br>putrtv商城</a></td>
+    <td align="center" valign="top" width="207"><a href="apps/putrtv-store/"><img src="apps/putrtv-store/thumb.png" width="180" alt="PlayLink 商城 界面"><br>PlayLink 商城</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>

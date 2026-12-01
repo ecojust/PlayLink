@@ -469,9 +469,9 @@ details[open] > summary::before { transform: rotate(90deg); }
 
 /* Keep the native controller card in its own column, in front of the
    onboarding backdrop. The desktop game's host owns its connection UI. */
-body:not(.openaero-native) #puretv-controller-panel { display: none; }
+body:not(.openaero-native) #playlink-controller-panel { display: none; }
 .openaero-native #onboardingModal { padding-right: min(204px, 33vw); }
-.openaero-native #puretv-controller-panel:not([data-playing="true"]) {
+.openaero-native #playlink-controller-panel:not([data-playing="true"]) {
   z-index: 51;
   max-width: calc(min(204px, 33vw) - 24px);
 }

@@ -82,7 +82,7 @@ def write_notices(archive, game, page, directory):
     revision = source_revision()
     source = {
         "game": slug,
-        "game_directory": f"https://github.com/ecojust/pureTV/tree/{revision}/{page}",
+        "game_directory": f"https://github.com/ecojust/PlayLink/tree/{revision}/{page}",
         "source_apk": game["url"].replace('/refs/heads/master/', f'/{revision}/', 1),
         "apk_sha256": game["sha256"],
     }

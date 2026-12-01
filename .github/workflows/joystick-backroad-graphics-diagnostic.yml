@@ -33,7 +33,7 @@ jobs:
             reference/joystick-games
             reference/game-kit
             tools
-            puretv-joystick
+            playlink-joystick
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -46,7 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$GITHUB_REPOSITORY" = ecojust/pureTV
+          test "$GITHUB_REPOSITORY" = ecojust/PlayLink
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git fetch --no-tags --depth=1 origin "$ORIGINAL_SOURCE"
           python3 reference/joystick-games/tools/android-runtime-artifact.py --metadata-only \
@@ -75,8 +75,8 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/driver-boundaries.log"
       - name: Sign only the test Observer with the existing pinned certificate
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           python3 reference/joystick-games/tools/backroad-graphics-observer-sign.py sign \
@@ -111,7 +111,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      PURETV_DISPOSABLE_EMULATOR: '1'
+      PLAYLINK_DISPOSABLE_EMULATOR: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -122,7 +122,7 @@ jobs:
             reference/joystick-games
             reference/game-kit
             tools
-            puretv-joystick
+            playlink-joystick
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -139,7 +139,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$GITHUB_REPOSITORY" = ecojust/pureTV
+          test "$GITHUB_REPOSITORY" = ecojust/PlayLink
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git fetch --no-tags --depth=1 origin "$ORIGINAL_SOURCE"
           python3 reference/joystick-games/tools/android-runtime-artifact.py \

@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace puretv {
+namespace playlink {
 inline constexpr std::size_t PreferenceValueByteLimit=1024*1024;
 inline constexpr std::size_t PreferenceMessageByteLimit=8*1024*1024;
 inline constexpr std::size_t PreferencesByteLimit=64*1024*1024;

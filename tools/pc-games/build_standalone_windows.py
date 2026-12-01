@@ -33,7 +33,7 @@ def include_runtime_licenses(runtime):
     notices.mkdir(parents=True, exist_ok=True)
     # The CPython Windows distribution includes third-party notices in LICENSE.txt.
     shutil.copyfile(Path(sys.base_prefix) / 'LICENSE.txt', notices / 'Python-LICENSE.txt')
-    shutil.copyfile(SOURCE.parents[1] / 'LICENSE', notices / 'pureTV-LICENSE.txt')
+    shutil.copyfile(SOURCE.parents[1] / 'LICENSE', notices / 'PlayLink-LICENSE.txt')
     for name in ('zeroconf', 'ifaddr', 'PyInstaller'):
         dist = importlib.metadata.distribution(name)
         files = [item for item in dist.files or ()
@@ -47,15 +47,15 @@ def include_runtime_licenses(runtime):
 def build_runtime(work, icon):
     subprocess.run([
         sys.executable, '-m', 'PyInstaller', '--noconfirm', '--onedir', '--icon', str(icon),
-        '--contents-directory', '.', '--name', 'puretv-runtime',
+        '--contents-directory', '.', '--name', 'playlink-runtime',
         '--add-data', f'{SOURCE / "pc-bridge.js"}{os.pathsep}.',
-        '--add-data', f'{SOURCE.parents[1] / "puretv-joystick/puretv-gamepad.js"}{os.pathsep}.',
+        '--add-data', f'{SOURCE.parents[1] / "playlink-joystick/playlink-gamepad.js"}{os.pathsep}.',
         '--collect-all', 'zeroconf', '--recursive-copy-metadata', 'zeroconf',
         '--specpath', str(work), '--distpath', str(work / 'dist'),
         '--workpath', str(work / 'build'), str(SOURCE / 'standalone.py')
     ], cwd=work, check=True)
-    runtime = work / 'dist' / 'puretv-runtime'
-    with (runtime / 'puretv-runtime.exe').open('rb') as exe:
+    runtime = work / 'dist' / 'playlink-runtime'
+    with (runtime / 'playlink-runtime.exe').open('rb') as exe:
         exe.seek(0x3c)
         exe.seek(struct.unpack('<I', exe.read(4))[0])
         if exe.read(6) != b'PE\x00\x00\x64\x86':
@@ -75,6 +75,7 @@ def build_game(compiler, runtime, source, output, work, icon):
     title = game['en']
     if not title or any(c in title for c in '\r\n"{}\\/:*?<>|'):
         raise ValueError(f'Invalid Windows shortcut title for {slug}: {title!r}')
+    # The original UUID namespace identifies existing Windows installations.
     app_id = uuid.uuid5(uuid.NAMESPACE_URL, f'https://github.com/ecojust/pureTV/games/{slug}')
     if not any(p.is_file() for p in (source / 'licenses').iterdir()):
         raise ValueError(f'Missing game notices for {slug}')
@@ -83,11 +84,11 @@ def build_game(compiler, runtime, source, output, work, icon):
 AppId={{{{{app_id}}}
 AppName={title}
 AppVersion={version}
-AppPublisher=pureTV
+AppPublisher=PlayLink
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
-DefaultDirName={{localappdata}}\\Programs\\pureTV\\{slug}
+DefaultDirName={{localappdata}}\\Programs\\PlayLink\\{slug}
 DisableProgramGroupPage=yes
 SetupIconFile={icon}
 UninstallDisplayIcon={{app}}\\{slug}.exe
@@ -98,15 +99,15 @@ SolidCompression=yes
 WizardStyle=modern
 
 [Files]
-Source: "{runtime}\\*"; Excludes: "puretv-runtime.exe"; DestDir: "{{app}}"; Flags: recursesubdirs createallsubdirs ignoreversion
-Source: "{runtime}\\puretv-runtime.exe"; DestDir: "{{app}}"; DestName: "{slug}.exe"; Flags: ignoreversion
+Source: "{runtime}\\*"; Excludes: "playlink-runtime.exe"; DestDir: "{{app}}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "{runtime}\\playlink-runtime.exe"; DestDir: "{{app}}"; DestName: "{slug}.exe"; Flags: ignoreversion
 Source: "{source}\\licenses\\*"; DestDir: "{{app}}\\licenses\\game"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "{icon}"; DestDir: "{{app}}"; DestName: "game.ico"; Flags: ignoreversion
 Source: "{source}\\game.json"; DestDir: "{{app}}"; Flags: ignoreversion
 Source: "{source}\\game.apk"; DestDir: "{{app}}"; Flags: ignoreversion
 
 [Icons]
-Name: "{{userprograms}}\\pureTV\\{title}"; Filename: "{{app}}\\{slug}.exe"; WorkingDir: "{{app}}"
+Name: "{{userprograms}}\\PlayLink\\{title}"; Filename: "{{app}}\\{slug}.exe"; WorkingDir: "{{app}}"
 
 [Run]
 Filename: "{{app}}\\{slug}.exe"; Description: "Play {title}"; Flags: nowait postinstall skipifsilent

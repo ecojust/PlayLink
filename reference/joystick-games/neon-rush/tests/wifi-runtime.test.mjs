@@ -32,11 +32,11 @@ test('Wi-Fi controller snapshots integrate with the real racing rules', {timeout
         window.PureGameHost={getInfo:()=>JSON.stringify(window.__info),snapshot:()=>JSON.stringify({players:window.__players}),publish(){}};
       });
       const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-      await page.goto(server.url);await page.waitForFunction(()=>!!window.PureTVQA);let time=100;
+      await page.goto(server.url);await page.waitForFunction(()=>!!window.PlayLinkQA);let time=100;
       const frame=async(delta=20)=>{time+=delta;await page.evaluate(now=>{const q=window.__queue.splice(0);for(const f of q)f(now);},time);};
       const pump=async(n=1)=>{for(let i=0;i<n;i++)await frame();};
       const put=async(p={},kind='wifi')=>page.evaluate(({p,kind})=>{window.__players=p===null?[]:[{id:1,session:'first',controllerId:'esp32-test',transport:kind,connected:true,x:0,y:0,a:false,b:false,start:false,select:false,cancelSeq:0,...p}];},{p,kind});
-      const snap=()=>page.evaluate(()=>PureTVQA.snapshot());
+      const snap=()=>page.evaluate(()=>PlayLinkQA.snapshot());
       const start=async(kind='wifi')=>{await put({},kind);await pump(2);await put({start:true},kind);await pump(3);await put({},kind);await pump(230);assert.equal((await snap()).phase,'playing');assert.equal((await snap()).paused,false);};
       return {context,page,errors,put,pump,snap,start};
     }

@@ -12,9 +12,9 @@ private func jsonText(_ value: Any) -> String? {
 }
 
 final class JoystickApplication: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKScriptMessageHandler {
-    private let gameName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "pureTV Game"
+    private let gameName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "PlayLink Game"
     private let preferences = option("--preferences-domain").flatMap { UserDefaults(suiteName: $0) } ?? .standard
-    private lazy var gameStorage = GameStorage(defaults: preferences, declaredKeys: Bundle.main.object(forInfoDictionaryKey: "PureTVStorageKeys") as? [String], bundleIdentifier: Bundle.main.bundleIdentifier ?? "puretv-game")
+    private lazy var gameStorage = GameStorage(defaults: preferences, declaredKeys: Bundle.main.object(forInfoDictionaryKey: "PureTVStorageKeys") as? [String], bundleIdentifier: Bundle.main.bundleIdentifier ?? "playlink-game")
     private let diagnostics = option("--diagnostics-dir").map { URL(fileURLWithPath: $0, isDirectory: true) }
     private var window: NSWindow!
     private var webView: WKWebView!
@@ -124,7 +124,7 @@ final class JoystickApplication: NSObject, NSApplicationDelegate, NSWindowDelega
 
     @objc private func showAbout() {
         let upstream = Bundle.main.object(forInfoDictionaryKey: "PureTVUpstreamAttribution") as? String ?? "riba2534"
-        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: gameName, .applicationVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "", .version: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "", .credits: NSAttributedString(string: text("pureTV 手柄适配 · 上游 \(upstream)\n详见随包来源说明", "pureTV controller adaptation · upstream \(upstream)\nSee bundled source notices"))])
+        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: gameName, .applicationVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "", .version: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "", .credits: NSAttributedString(string: text("PlayLink 手柄适配 · 上游 \(upstream)\n详见随包来源说明", "PlayLink controller adaptation · upstream \(upstream)\nSee bundled source notices"))])
     }
     @objc private func toggleFullScreen() { window.toggleFullScreen(nil) }
     @objc private func pauseRace() { gameKey("p") }
@@ -244,7 +244,7 @@ final class JoystickApplication: NSObject, NSApplicationDelegate, NSWindowDelega
         controller.stop()
         loading?.stringValue = text("无法打开游戏：", "Unable to open game: ") + detail
         loading?.isHidden = false
-        NSLog("pureTV game: %@", detail)
+        NSLog("PlayLink game: %@", detail)
     }
 
     private func writeDiagnostics() {
@@ -267,12 +267,12 @@ final class JoystickApplication: NSObject, NSApplicationDelegate, NSWindowDelega
             visible=visible&&rect.right>clip.left&&rect.left<clip.right&&rect.bottom>clip.top&&rect.top<clip.bottom;
             return {visible,fullyVisible:visible&&within(rect,clip),rect,clip};
           };
-          const controllerClients=Array.from(document.querySelectorAll('[data-puretv-clients] [data-puretv-controller-id]')).map(card=>{
-            const text=card.querySelector('[data-puretv-controller-id-text]'),icon=card.querySelector('svg.ptv-client-icon');
+          const controllerClients=Array.from(document.querySelectorAll('[data-playlink-clients] [data-playlink-controller-id]')).map(card=>{
+            const text=card.querySelector('[data-playlink-controller-id-text]'),icon=card.querySelector('svg.ptv-client-icon');
             const cardGeometry=geometry(card),textGeometry=geometry(text),iconGeometry=geometry(icon),range=document.createRange();
             if(text)range.selectNodeContents(text);
             const textRects=text?Array.from(range.getClientRects()).map(rectangle):[];
-            return {controllerId:card.getAttribute('data-puretv-controller-id'),playerId:card.getAttribute('data-player-id'),visible:cardGeometry.visible,fullyVisible:cardGeometry.fullyVisible,rect:cardGeometry.rect,clip:cardGeometry.clip,iconVisible:iconGeometry.fullyVisible,iconRect:iconGeometry.rect,idText:text?.textContent||'',idTextRects:textRects,idTextFullyVisible:textGeometry.visible&&textRects.length>0&&textRects.every(r=>within(r,textGeometry.clip)),idTextOverflow:text?getComputedStyle(text).textOverflow:'',statusText:card.querySelector('.ptv-client-state')?.textContent||'',containerId:card.closest('[data-puretv-clients]')?.id||''};
+            return {controllerId:card.getAttribute('data-playlink-controller-id'),playerId:card.getAttribute('data-player-id'),visible:cardGeometry.visible,fullyVisible:cardGeometry.fullyVisible,rect:cardGeometry.rect,clip:cardGeometry.clip,iconVisible:iconGeometry.fullyVisible,iconRect:iconGeometry.rect,idText:text?.textContent||'',idTextRects:textRects,idTextFullyVisible:textGeometry.visible&&textRects.length>0&&textRects.every(r=>within(r,textGeometry.clip)),idTextOverflow:text?getComputedStyle(text).textOverflow:'',statusText:card.querySelector('.ptv-client-state')?.textContent||'',containerId:card.closest('[data-playlink-clients]')?.id||''};
           });
           const storageKeys=JSON.parse(window.PureGameHost?.getInfo()||'{}').storageKeys||[];
           const storage={origin:location.origin,initial:window.JoystickDesktop?.initialStorage()||{},current:Object.fromEntries(storageKeys.map(key=>[key,localStorage.getItem(key)]))};

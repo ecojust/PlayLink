@@ -9,7 +9,7 @@ on:
       - 'tv-apps/launcher/puretv/build.gradle'
       - 'tv-apps/launcher/puretv/gradle.properties'
       - 'tv-apps/launcher/puretv/gradle/**'
-      - 'tools/puretv-release-certificate-v2.sha256'
+      - 'tools/playlink-release-certificate-v2.sha256'
       - 'tools/test-opera-emulator.py'
       - '.github/workflows/opera.yml'
   pull_request:
@@ -19,7 +19,7 @@ on:
       - 'tv-apps/launcher/puretv/build.gradle'
       - 'tv-apps/launcher/puretv/gradle.properties'
       - 'tv-apps/launcher/puretv/gradle/**'
-      - 'tools/puretv-release-certificate-v2.sha256'
+      - 'tools/playlink-release-certificate-v2.sha256'
       - 'tools/test-opera-emulator.py'
       - '.github/workflows/opera.yml'
   workflow_dispatch:
@@ -136,7 +136,7 @@ jobs:
 
   sign:
     needs: build
-    if: github.event_name != 'pull_request' && github.repository == 'ecojust/pureTV' && (github.ref == 'refs/heads/feat/opera-tv' || github.ref == 'refs/heads/master')
+    if: github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && (github.ref == 'refs/heads/feat/opera-tv' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -152,10 +152,10 @@ jobs:
         with:
           name: opera-build
           path: opera-input
-      - name: Sign with the existing pureTV release certificate
+      - name: Sign with the existing PlayLink release certificate
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           python3 - <<'PY'
           import base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
@@ -172,21 +172,21 @@ jobs:
           assert metadata['certificateSha256'] is None
           assert metadata['sha256'] == digest(unsigned)
           assert re.fullmatch(r'\d+\.\d+\.\d+', metadata['versionName'])
-          key_data = os.environ.get('PURETV_KEYSTORE_BASE64')
-          assert key_data and os.environ.get('PURETV_KEYSTORE_PASSWORD'), 'Existing pureTV signing secrets are required'
-          expected = Path('tools/puretv-release-certificate-v2.sha256').read_text().strip()
+          key_data = os.environ.get('PLAYLINK_KEYSTORE_BASE64')
+          assert key_data and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing PlayLink signing secrets are required'
+          expected = Path('tools/playlink-release-certificate-v2.sha256').read_text().strip()
           assert re.fullmatch(r'[a-f0-9]{64}', expected)
           output = Path('opera-release'); output.mkdir()
           with tempfile.TemporaryDirectory(prefix='opera-sign-', dir=os.environ['RUNNER_TEMP']) as temporary:
               temporary = Path(temporary)
-              key = temporary/'puretv.jks'
+              key = temporary/'playlink.jks'
               key.write_bytes(base64.b64decode(''.join(key_data.split()), validate=True)); key.chmod(0o600)
-              certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'])
+              certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
               assert hashlib.sha256(certificate).hexdigest() == expected, 'Unexpected release key'
               aligned = temporary/'aligned.apk'
               subprocess.run([str(tools/'zipalign'), '-f', '4', str(unsigned), str(aligned)], check=True)
               apk = output/('opera-'+metadata['versionName']+'.apk')
-              subprocess.run([str(tools/'apksigner'), 'sign', '--min-sdk-version', '19', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
+              subprocess.run([str(tools/'apksigner'), 'sign', '--min-sdk-version', '19', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
           subprocess.run([str(tools/'apksigner'), 'verify', '--min-sdk-version', '19', str(apk)], check=True)
           subprocess.run([str(tools/'zipalign'), '-c', '4', str(apk)], check=True)
           signed = apk_info(apk, tools)
@@ -241,7 +241,7 @@ jobs:
           assert metadata['buildRun'].endswith('/actions/runs/'+os.environ['GITHUB_RUN_ID'])
           assert info['packageName'] == 'com.ecojust.operatv'
           assert all(info[key] == metadata[key] for key in ('packageName','versionCode','versionName','bytes','sha256','certificateSha256'))
-          assert info['certificateSha256'] == Path('tools/puretv-release-certificate-v2.sha256').read_text().strip()
+          assert info['certificateSha256'] == Path('tools/playlink-release-certificate-v2.sha256').read_text().strip()
           Path(os.environ['GITHUB_ENV']).open('a').write('OPERA_TEST_APK='+str(apks[0].resolve())+'\n')
           PY
       - name: Prepare KVM and local media fixture tools
@@ -292,7 +292,7 @@ jobs:
 
   export:
     needs: [build, sign, runtime]
-    if: always() && github.event_name != 'pull_request' && github.repository == 'ecojust/pureTV' && (github.ref == 'refs/heads/feat/opera-tv' || github.ref == 'refs/heads/master')
+    if: always() && github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && (github.ref == 'refs/heads/feat/opera-tv' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -380,7 +380,7 @@ jobs:
               assert metadata['signatureVerified'] is True
               assert metadata['packageName'] == 'com.ecojust.operatv'
               assert re.fullmatch(r'\d+\.\d+\.\d+', metadata['versionName'])
-              assert metadata['certificateSha256'] == Path('tools/puretv-release-certificate-v2.sha256').read_text().strip()
+              assert metadata['certificateSha256'] == Path('tools/playlink-release-certificate-v2.sha256').read_text().strip()
               apk = release/('opera-'+metadata['versionName']+'.apk')
               assert apk.stat().st_size == metadata['bytes']
               assert hashlib.sha256(apk.read_bytes()).hexdigest() == metadata['sha256']

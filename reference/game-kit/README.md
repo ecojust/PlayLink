@@ -1,4 +1,4 @@
-# pureTV 小游戏公共组件
+# PlayLink 小游戏公共组件
 
 这里复用原生电视宿主、局域网手柄、绘制批次和菜单。每个游戏在 `reference/joystick-games/<id>/` 中维护独立规则、地图、美术组织与测试，生成独立包名的 APK。公共组件本身不计作游戏。
 
@@ -30,7 +30,7 @@ python3 reference/game-kit/build.py \
 - 三维游戏可选 `GameDef.createRenderer(canvas)`，返回实现 `begin/end/dispose` 和 `metrics` 的独立渲染器，由本游戏的 `render` 使用；未提供时仍使用默认图集渲染器。渲染器不能写入规则状态，指标须来自实际绘制。
 - 可选 `GameDef.afterUI(state, context)` 在共享界面更新后处理本游戏的附加仪表或翻译；`context` 包含 `phase/paused/level/best/phoneConnected/disconnected`，回调不得更改模型或跳过输入生命周期。
 - `GameDef.levelNames` 定义完整关卡列表，菜单按钮、遥控器／手机选关按实际关数循环；未提供时保留三个默认关卡。每款可用 `GameDef.stylesheet='game-theme.css'` 加载自身资产中的本地样式，独立组织舞台、仪表与操作面板，沿用共享输入和连接逻辑。
-- `PureTVQA.snapshot()` 只返回深拷贝，用于观察真实输入的结果；不提供改分数或强制胜利的入口。
+- `PlayLinkQA.snapshot()` 只返回深拷贝，用于观察真实输入的结果；不提供改分数或强制胜利的入口。
 - `PureRenderer` 用单个烘焙图集合并图形与 ASCII 字符；中文界面在 DOM 层绘制。可通过 `GameDef.atlas` 使用[每款游戏自己的素材布局](RENDERER.md)。`metrics.drawCalls` 只统计 WebGL 提交，Canvas 降级单独标记。
 
 手机手柄使用左侧自由起点摇杆，右侧三分之一为连续触控区：单动作覆盖整个右区，双动作分上下两半。禁用选字、长按菜单和触摸滚动；指针取消、后台、断线会释放输入。首次连接走随机房间令牌，陈旧输入由服务端超时清零。
@@ -42,17 +42,17 @@ python3 reference/game-kit/build.py \
 原生安全/生命周期/LAN 测试位于 `android/src/test`，`controller-test.mjs` 验证手机触摸交互。每款还需规则测试、浏览器真实输入回归、界面目视核对、最终签名与资源一致性检查，以及正常游玩录像。
 
 ```bash
-node reference/game-kit/qa/input-lifecycle-test.mjs --output /tmp/puretv-input-lifecycle
+node reference/game-kit/qa/input-lifecycle-test.mjs --output /tmp/playlink-input-lifecycle
 ```
 
 此项在 Chromium 中用手动推进的 RAF、探针模型和受控手机快照验证输入协议，包括持续确认键、短按、取消、暂停及断线恢复；它不代表实际游玩、帧率或实体硬件测试。旧游戏兼容性和新游戏的实际操作仍需分别回归。
 
-百款计划的游戏已下架，原验证和签名记录见[归档清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)。当前游戏见[首页游戏清单](../../README.md#games)。只有完成上述项目并逐款提交到 GitHub 后才计数，草稿与公共组件不计数。浏览器软件渲染的帧耗时不代表实体电视表现；报告必须说明是否做过真机验证。
+百款计划的游戏已下架，原验证和签名记录见[归档清单](https://github.com/ecojust/PlayLink/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)。当前游戏见[首页游戏清单](../../README.md#games)。只有完成上述项目并逐款提交到 GitHub 后才计数，草稿与公共组件不计数。浏览器软件渲染的帧耗时不代表实体电视表现；报告必须说明是否做过真机验证。
 
 原生宿主与局域网协议基于本仓库既有游戏实现，继续遵循根目录 [MIT 许可证](../../LICENSE)。新增公共渲染素材为代码绘制的原创图集，不包含第三方游戏资源。
 
 
-## pureTV Wi-Fi 实体手柄
+## PlayLink Wi-Fi 实体手柄
 
 共享宿主同时提供 TCP JSONL v1 手柄服务：首选端口63485，冲突时广播实际分配端口；通过NsdManager注册`_puretv._tcp`和TXT `version=1`，退出/按Home切换应用时撤销；临时窗口失焦或原生确认框保留监听、端口和会话，但隔离所有按键，恢复后须真实松开再按。ESP32协议按仓库AGENTS实现，扫码手机的HTTP/WebSocket入口继续保留。
 

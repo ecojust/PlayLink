@@ -1,12 +1,12 @@
-[![GitHub Release downloads](https://img.shields.io/github/downloads/ecojust/pureTV/total?style=flat-square&label=downloads&color=16a34a)](https://github.com/ecojust/pureTV/releases)
-[![Windows](https://img.shields.io/badge/Windows-supported-0078D4?style=flat-square)](https://github.com/ecojust/pureTV/releases/latest)
-[![macOS](https://img.shields.io/badge/macOS-supported-555555?style=flat-square&logo=apple)](https://github.com/ecojust/pureTV/releases/latest)
-[![Linux](https://img.shields.io/badge/Linux-supported-FCC624?style=flat-square&logo=linux)](https://github.com/ecojust/pureTV/releases/latest)
+[![GitHub Release downloads](https://img.shields.io/github/downloads/ecojust/PlayLink/total?style=flat-square&label=downloads&color=16a34a)](https://github.com/ecojust/PlayLink/releases)
+[![Windows](https://img.shields.io/badge/Windows-supported-0078D4?style=flat-square)](https://github.com/ecojust/PlayLink/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-supported-555555?style=flat-square&logo=apple)](https://github.com/ecojust/PlayLink/releases/latest)
+[![Linux](https://img.shields.io/badge/Linux-supported-FCC624?style=flat-square&logo=linux)](https://github.com/ecojust/PlayLink/releases/latest)
 [![Controller](reference/docs/branding/controller-badge.svg)](reference/docs/guide/README.en.md)
 [![Android TV](https://img.shields.io/badge/Android%20TV-supported-3DDC84?style=flat-square&logo=android)](reference/docs/guide/README.en.md)
 
 <div align="center">
-  <img src="reference/docs/branding/puretv-logo.png" width="112" alt="PlayLink Chinese zodiac dragon logo">
+  <img src="reference/docs/branding/playlink-logo.png" width="112" alt="PlayLink Chinese zodiac dragon logo">
 </div>
 
 [简体中文](README.md) · **English** · [User guide](reference/docs/guide/README.en.md) · [Development and MCP](reference/docs/guide/development.en.md)
@@ -25,8 +25,8 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>PlayLink</a><br>Play web apps with controllers and deploy to TV<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8">Download 0.10.8</a></td>
-    <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="reference/docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>putrtv Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>PlayLink</a><br>Play web apps with controllers and deploy to TV<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8">Download 0.10.8</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="reference/docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>PlayLink Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -57,7 +57,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="tv-apps/launcher/nova/"><img src="reference/docs/previews/en/launcher-nova.png" width="180" alt=""><br>Nova TV</a></td>
-    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/puretv/"><img src="reference/docs/previews/en/launcher-puretv.png" width="180" alt=""><br>PlayLink Launcher</a></td>
+    <td align="center" valign="top" width="207"><a href="tv-apps/launcher/puretv/"><img src="reference/docs/previews/en/launcher-playlink.png" width="180" alt=""><br>PlayLink Launcher</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
@@ -90,17 +90,17 @@
 
 ## Game catalog
 
-Open **Games → Online games** in PlayLink and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. In 0.10.3, **Local games** lets you register a title and cover for your web game, test controller input with `puretv-games`, and install the game on a TV from its card. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
+Open **Games → Online games** in PlayLink and select a cover to play. Offline-capable titles download on first use. Select **Deploy to TV** to install a catalog game on your connected TV. In 0.10.3, **Local games** lets you register a title and cover for your web game, test controller input through the game MCP server, and install the game on a TV from its card. [Developer guide](desktop/docs/mcp.md) · [Desktop play and TV deployment](reference/docs/guide/README.en.md#prepare-a-tv-apk-from-a-web-game) · [Game projects and standalone downloads](reference/joystick-games/README.md)
 
 Games that support saves store progress on your device. Open the game in the same browser or app to load your save.
 
-Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom controllers and software clients can use the same protocol to send button events over a TCP socket. [Controller protocol (Chinese)](puretv-joystick/README.md#游戏-app-接入-puretv-wi-fi-手柄)
+Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom controllers and software clients can use the same protocol to send button events over a TCP socket. [Controller protocol (Chinese)](playlink-joystick/README.md#游戏-app-接入-playlink-wi-fi-手柄)
 
 <!-- game-index:start -->
 
-**57 games**
+**58 games**
 
-[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (12)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
+[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (13)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -128,20 +128,20 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
   <tr>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/turbo-kart-rally/tv.html?lang=en"><img src="game-library/web/turbo-kart-rally/thumb.png" width="180" alt=""><br>Turbo Kart Rally</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/dolmus/tv.html?lang=en"><img src="game-library/web/dolmus/thumb.png" width="180" alt=""><br>Dolmuş</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/horizon-drive/tv.html?lang=en"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/lujiazui-drive/tv.html?lang=en"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>Lujiazui Drive</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/horizon-drive/tv.html?lang=en"><img src="game-library/web/horizon-drive/thumb.png" width="180" alt=""><br>Horizon Drive</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/lujiazui-drive/tv.html?lang=en"><img src="game-library/web/lujiazui-drive/thumb.png" width="180" alt=""><br>Lujiazui Drive</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/tachyon-sprint/tv.html?lang=en"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>Tachyon Sprint</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/maad-maxxing/tv.html?lang=en"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starry-nightrider/tv.html?lang=en"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/tachyon-sprint/tv.html?lang=en"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>Tachyon Sprint</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (12)
+### Action, RPGs and exploration (13)
 
 <table>
   <tr>
@@ -157,10 +157,16 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/claude-of-tanks/tv.html?lang=en"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/long-wind/tv.html?lang=en"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/saltline/tv.html?lang=en"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html?lang=en"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>Thread &amp; Thimble</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/valle-morta/tv.html?lang=en"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/wildbrush/tv.html?lang=en"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
@@ -205,7 +211,7 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/emberbrood/tv.html?lang=en"><img src="game-library/web/emberbrood/thumb.png" width="180" alt=""><br>Emberbrood</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/lumenrift/tv.html?lang=en"><img src="game-library/web/lumenrift/thumb.png" width="180" alt=""><br>LUMENRIFT</a></td>
     <td align="center" valign="top" width="207"><a href="https://apps.b14f.com/game-library/web/starfall/tv.html?lang=en"><img src="game-library/web/starfall/thumb.png" width="180" alt=""><br>Starfall</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/pureTV/games/emberwake/tv.html?lang=en"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>Emberwake</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/emberwake/tv.html?lang=en"><img src="game-library/web/emberwake/thumb.png" width="180" alt=""><br>Emberwake</a></td>
   </tr>
 </table>
 
@@ -244,67 +250,67 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 ### Game sources, authors and licenses
 
-Licenses apply to the source revision used by pureTV. For games independently implemented by ecojust / 桔子桑, the author column credits the original creators and the code license covers the PlayLink implementation. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
+Licenses apply to the source revision used by PlayLink. For games independently implemented by ecojust / 桔子桑, the author column credits the original creators and the code license covers the PlayLink implementation. Each game’s bundled notices cover its music, artwork, fonts and third-party libraries.
 
 | Game | Original repository or release page | Author | Game code license |
 | --- | --- | --- | --- |
-| Neon Rush TV | [ecojust/pureTV / neon-rush](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/neon-rush) | ecojust / 桔子桑 | [MIT](game-library/web/neon-rush/puretv-licenses/game-LICENSE) |
-| Used Car Racing TV | [ecojust/pureTV / used-car-racing](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/used-car-racing) | ecojust / 桔子桑 | [MIT](game-library/web/used-car-racing/puretv-licenses/game-LICENSE) |
-| backroad rally | [jason-c-dev/backroad-rally](https://github.com/jason-c-dev/backroad-rally) | jason-c-dev | [MIT](game-library/web/backroad-rally/puretv-licenses/game-LICENSE) |
-| ぽんぽこカート | [tanuu5/ponpoko-kart](https://github.com/tanuu5/ponpoko-kart) | たぬ | [MIT](game-library/web/ponpoko-kart/puretv-licenses/game-LICENSE) |
-| 夜行赛车 Night Racer | [zhuqipaopao-maker/night-racer-public](https://github.com/zhuqipaopao-maker/night-racer-public) | zhuqipaopao | [MIT](game-library/web/night-racer/puretv-licenses/game-LICENSE) |
-| Penguintrack | [SilverNinja71/Penguin-Track](https://github.com/SilverNinja71/Penguin-Track) | SilverNinja71 / Spear-Mace PVP Contributors | [MIT](game-library/web/penguintrack/puretv-licenses/game-LICENSE) |
-| Last Track | [alexander-uspenskiy/LastTrack](https://github.com/alexander-uspenskiy/LastTrack) | Alexander Uspenskiy | [MIT](game-library/web/last-track/puretv-licenses/game-LICENSE) |
-| Dirt Crown | [triptych/web-games-andrew / game-069](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-069) | Andrew Wooldridge | [MIT](game-library/web/dirt-crown/puretv-licenses/game-LICENSE) |
-| Turbo Kart Rush | [bridge-mind/turbo-kart-rush](https://github.com/bridge-mind/turbo-kart-rush) | BridgeMind | [MIT](game-library/web/turbo-kart-rush/puretv-licenses/game-LICENSE) |
-| Kart Rush | [stevkazt/kart-rush](https://github.com/stevkazt/kart-rush) | stevkazt | [Undeclared](game-library/web/kart-rush/puretv-licenses/game-NOTICE.md) |
-| Kart Royale | [ryancampbell/kart-royale](https://github.com/ryancampbell/kart-royale) | Ryan Campbell | [MIT (LICENSE), ISC (package.json)](game-library/web/kart-royale/puretv-licenses/game-NOTICE.md) |
-| QQ 飞车 | [riba2534/claude-opus-5-5-demo / qq-speed](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/qq-speed) | riba2534 | [ISC (package.json)](game-library/web/qq-speed/puretv-licenses/game-NOTICE.md) |
-| Turbo Kart Rally | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/puretv-licenses/game-LICENSE) |
-| Dolmuş | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/puretv-licenses/game-LICENSE) |
+| Neon Rush TV | [ecojust/PlayLink / neon-rush](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/neon-rush) | ecojust / 桔子桑 | [MIT](game-library/web/neon-rush/playlink-licenses/game-LICENSE) |
+| Used Car Racing TV | [ecojust/PlayLink / used-car-racing](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/used-car-racing) | ecojust / 桔子桑 | [MIT](game-library/web/used-car-racing/playlink-licenses/game-LICENSE) |
+| backroad rally | [jason-c-dev/backroad-rally](https://github.com/jason-c-dev/backroad-rally) | jason-c-dev | [MIT](game-library/web/backroad-rally/playlink-licenses/game-LICENSE) |
+| ぽんぽこカート | [tanuu5/ponpoko-kart](https://github.com/tanuu5/ponpoko-kart) | たぬ | [MIT](game-library/web/ponpoko-kart/playlink-licenses/game-LICENSE) |
+| 夜行赛车 Night Racer | [zhuqipaopao-maker/night-racer-public](https://github.com/zhuqipaopao-maker/night-racer-public) | zhuqipaopao | [MIT](game-library/web/night-racer/playlink-licenses/game-LICENSE) |
+| Penguintrack | [SilverNinja71/Penguin-Track](https://github.com/SilverNinja71/Penguin-Track) | SilverNinja71 / Spear-Mace PVP Contributors | [MIT](game-library/web/penguintrack/playlink-licenses/game-LICENSE) |
+| Last Track | [alexander-uspenskiy/LastTrack](https://github.com/alexander-uspenskiy/LastTrack) | Alexander Uspenskiy | [MIT](game-library/web/last-track/playlink-licenses/game-LICENSE) |
+| Dirt Crown | [triptych/web-games-andrew / game-069](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-069) | Andrew Wooldridge | [MIT](game-library/web/dirt-crown/playlink-licenses/game-LICENSE) |
+| Turbo Kart Rush | [bridge-mind/turbo-kart-rush](https://github.com/bridge-mind/turbo-kart-rush) | BridgeMind | [MIT](game-library/web/turbo-kart-rush/playlink-licenses/game-LICENSE) |
+| Kart Rush | [stevkazt/kart-rush](https://github.com/stevkazt/kart-rush) | stevkazt | [Undeclared](game-library/web/kart-rush/playlink-licenses/game-NOTICE.md) |
+| Kart Royale | [ryancampbell/kart-royale](https://github.com/ryancampbell/kart-royale) | Ryan Campbell | [MIT (LICENSE), ISC (package.json)](game-library/web/kart-royale/playlink-licenses/game-NOTICE.md) |
+| QQ 飞车 | [riba2534/claude-opus-5-5-demo / qq-speed](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/qq-speed) | riba2534 | [ISC (package.json)](game-library/web/qq-speed/playlink-licenses/game-NOTICE.md) |
+| Turbo Kart Rally | [bridge-mind/turbo-kart-rally](https://github.com/bridge-mind/turbo-kart-rally) | BridgeMind | [MIT](game-library/web/turbo-kart-rally/playlink-licenses/game-LICENSE) |
+| Dolmuş | [Furkiozknn/dolmus](https://github.com/Furkiozknn/dolmus) | Furkiozknn | [MIT](game-library/web/dolmus/playlink-licenses/game-LICENSE) |
 | Horizon Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) | vuyp | [Undeclared](reference/docs/guide/horizon-drive/README.md) |
 | Lujiazui Drive | [vuyp/horizon-drive](https://github.com/vuyp/horizon-drive) · [Lujiazui map and scene](game-library/web/lujiazui-drive/) | vuyp (engine), PlayLink (scene), OpenStreetMap contributors (map) | [Map data ODbL 1.0](game-library/web/lujiazui-drive/map-attribution.txt) · [Original game undeclared](reference/docs/guide/horizon-drive/README.md) |
 | MAAD MAXXING | [Original release](https://maad-maxxing.vercel.app/) | Andrew Blumson | [Undeclared](game-library/web/maad-maxxing/NOTICE.md) |
 | Starry Nightrider | [Original release](https://starrynightrider.com/) | @ebbyamir | [Undeclared](game-library/web/starry-nightrider/NOTICE.txt) |
 | Tachyon Sprint | [satyam-fp/race](https://github.com/satyam-fp/race) | satyam-fp | [No public redistribution license identified for the complete game](game-library/web/tachyon-sprint/NOTICE.md) |
-| Alien Shooter TV | [ecojust/pureTV / alien-shooter](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/puretv-licenses/game-LICENSE) |
-| 运输船 · 穿越火线 3D | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/puretv-licenses/game-NOTICE.md) |
-| Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder / Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/puretv-licenses/game-LICENSE) |
-| Operation Ironhold | [StarKnightt/operation-ironhold](https://github.com/StarKnightt/operation-ironhold) | StarKnightt | [MIT](game-library/web/operation-ironhold/puretv-licenses/game-LICENSE) |
-| KINDLE | [TonyDowney/kindle](https://github.com/TonyDowney/kindle) | Tony Downey | [MIT](game-library/web/kindle/puretv-licenses/game-LICENSE) |
-| NERD OF DUTY | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | Fintech NerdCon / Matt Shumer | [MIT](game-library/web/nerd-of-duty/puretv-licenses/game-LICENSE) |
-| Gogh Strike | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter and Gogh Strike contributors | [MIT](game-library/web/gogh-strike/puretv-licenses/game-LICENSE) |
-| Claude of Tanks | [Kevin-Liu-01/Claude-of-Tanks](https://github.com/Kevin-Liu-01/Claude-of-Tanks) | Kevin B. Liu | [MIT](game-library/web/claude-of-tanks/puretv-licenses/game-LICENSE) |
+| Alien Shooter TV | [ecojust/PlayLink / alien-shooter](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/alien-shooter) | ecojust / 桔子桑 | [MIT](game-library/web/alien-shooter/playlink-licenses/game-LICENSE) |
+| 运输船 · 穿越火线 3D | [riba2534/claude-opus-5-5-demo / cf-transport-ship](https://github.com/riba2534/claude-opus-5-5-demo/tree/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship) | riba2534 | [Undeclared](game-library/web/cf-transport-ship/playlink-licenses/game-NOTICE.md) |
+| Clawd Pop 3D | [VibezZzCoder/clawd-pop](https://github.com/VibezZzCoder/clawd-pop) | VibezZzCoder / Clawd Pop 3D contributors | [MIT](game-library/web/clawd-pop/playlink-licenses/game-LICENSE) |
+| Operation Ironhold | [StarKnightt/operation-ironhold](https://github.com/StarKnightt/operation-ironhold) | StarKnightt | [MIT](game-library/web/operation-ironhold/playlink-licenses/game-LICENSE) |
+| KINDLE | [TonyDowney/kindle](https://github.com/TonyDowney/kindle) | Tony Downey | [MIT](game-library/web/kindle/playlink-licenses/game-LICENSE) |
+| NERD OF DUTY | [sytaylor/nerd-of-duty](https://github.com/sytaylor/nerd-of-duty) | Fintech NerdCon / Matt Shumer | [MIT](game-library/web/nerd-of-duty/playlink-licenses/game-LICENSE) |
+| Gogh Strike | [petergpt/gogh-strike](https://github.com/petergpt/gogh-strike) | Peter and Gogh Strike contributors | [MIT](game-library/web/gogh-strike/playlink-licenses/game-LICENSE) |
+| Claude of Tanks | [Kevin-Liu-01/Claude-of-Tanks](https://github.com/Kevin-Liu-01/Claude-of-Tanks) | Kevin B. Liu | [MIT](game-library/web/claude-of-tanks/playlink-licenses/game-LICENSE) |
 | 长风 · Long Wind | [jbang2004/long-wind](https://github.com/jbang2004/long-wind) | jbang2004 | [Code (MIT)](game-library/web/long-wind/LICENSE) · [Poly Haven assets (CC0), fonts (OFL), and terms for online character models and motion capture](game-library/web/long-wind/CREDITS.md) |
 | Saltline | [Claude Artifact](https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA) | Claude Fable 5.2 / Felix Rieseberg | [Undeclared](game-library/web/saltline/NOTICE.md) |
 | Valle Morta | [Leonxlnx/valle-morta](https://github.com/Leonxlnx/valle-morta) | Leonxlnx / Valle Morta contributors | [MIT](game-library/web/valle-morta/LICENSE.txt) · [Audio credits (CC0, CC BY 3.0 or 4.0)](game-library/web/valle-morta/assets/audio/CREDITS.md) |
 | Wildbrush | [orbworlds/wildbrush](https://github.com/orbworlds/wildbrush) | Orb | [MIT](game-library/web/wildbrush/LICENSE.txt) |
-| OpenAero DFW | [mutaaf/openaero-dfw](https://github.com/mutaaf/openaero-dfw) | Mutaaf Aziz | [MIT](game-library/web/openaero-dfw/puretv-licenses/game-LICENSE) |
-| NOVA LANCER | [tanuu5/nova-lancer](https://github.com/tanuu5/nova-lancer) | たぬ | [MIT](game-library/web/nova-lancer/puretv-licenses/game-LICENSE) |
-| Super Mario Bros. | [ecojust/pureTV / super-mario](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/super-mario) | Nintendo | [MIT](game-library/web/super-mario/puretv-licenses/game-LICENSE) |
-| Jackal | [ecojust/pureTV / jackal](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/jackal) | Konami | [MIT](reference/joystick-games/jackal/README.md) (third-party assets retain their original rights) |
-| Battle City | [ecojust/pureTV / tank](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/tank) | Namco | [MIT](reference/joystick-games/tank/README.md) (third-party assets retain their original rights) |
-| GLUP — Nila y el pez gato | [gavilanbe/glup](https://github.com/gavilanbe/glup) | gavilanbe | [MIT](game-library/web/glup/puretv-licenses/game-LICENSE) |
-| Kaboom Arena | [janroudaut/kaboom-arena](https://github.com/janroudaut/kaboom-arena) | Jan Roudaut | [WTFPL v2](game-library/web/kaboom-arena/puretv-licenses/game-LICENSE) |
-| Mechapede | [davbachman/Mechapede](https://github.com/davbachman/Mechapede) | David Bachman | [MIT](game-library/web/mechapede/puretv-licenses/game-LICENSE) |
-| Martı · Seagull Run | [Furkiozknn/marti](https://github.com/Furkiozknn/marti) | Furkiozknn | [MIT](game-library/web/marti/puretv-licenses/game-LICENSE) |
-| Emberbrood | [triptych/web-games-andrew / game-038](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038) | Andrew Wooldridge | [MIT](game-library/web/emberbrood/puretv-licenses/game-LICENSE) |
-| LUMENRIFT | [WhiteBlackGoose/Lumenrift](https://github.com/WhiteBlackGoose/Lumenrift) | WhiteBlackGoose / Claude | [CC0-1.0](game-library/web/lumenrift/puretv-licenses/game-LICENSE) |
-| Starfall | [e01-ai/starfall](https://github.com/e01-ai/starfall) | Mike Luan | [MIT](game-library/web/starfall/puretv-licenses/game-LICENSE) |
+| OpenAero DFW | [mutaaf/openaero-dfw](https://github.com/mutaaf/openaero-dfw) | Mutaaf Aziz | [MIT](game-library/web/openaero-dfw/playlink-licenses/game-LICENSE) |
+| NOVA LANCER | [tanuu5/nova-lancer](https://github.com/tanuu5/nova-lancer) | たぬ | [MIT](game-library/web/nova-lancer/playlink-licenses/game-LICENSE) |
+| Super Mario Bros. | [ecojust/PlayLink / super-mario](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/super-mario) | Nintendo | [MIT](game-library/web/super-mario/playlink-licenses/game-LICENSE) |
+| Jackal | [ecojust/PlayLink / jackal](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/jackal) | Konami | [MIT](reference/joystick-games/jackal/README.md) (third-party assets retain their original rights) |
+| Battle City | [ecojust/PlayLink / tank](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/tank) | Namco | [MIT](reference/joystick-games/tank/README.md) (third-party assets retain their original rights) |
+| GLUP — Nila y el pez gato | [gavilanbe/glup](https://github.com/gavilanbe/glup) | gavilanbe | [MIT](game-library/web/glup/playlink-licenses/game-LICENSE) |
+| Kaboom Arena | [janroudaut/kaboom-arena](https://github.com/janroudaut/kaboom-arena) | Jan Roudaut | [WTFPL v2](game-library/web/kaboom-arena/playlink-licenses/game-LICENSE) |
+| Mechapede | [davbachman/Mechapede](https://github.com/davbachman/Mechapede) | David Bachman | [MIT](game-library/web/mechapede/playlink-licenses/game-LICENSE) |
+| Martı · Seagull Run | [Furkiozknn/marti](https://github.com/Furkiozknn/marti) | Furkiozknn | [MIT](game-library/web/marti/playlink-licenses/game-LICENSE) |
+| Emberbrood | [triptych/web-games-andrew / game-038](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038) | Andrew Wooldridge | [MIT](game-library/web/emberbrood/playlink-licenses/game-LICENSE) |
+| LUMENRIFT | [WhiteBlackGoose/Lumenrift](https://github.com/WhiteBlackGoose/Lumenrift) | WhiteBlackGoose / Claude | [CC0-1.0](game-library/web/lumenrift/playlink-licenses/game-LICENSE) |
+| Starfall | [e01-ai/starfall](https://github.com/e01-ai/starfall) | Mike Luan | [MIT](game-library/web/starfall/playlink-licenses/game-LICENSE) |
 | Emberwake | [dylanslife.com](https://dylanslife.com/games/emberwake/) | Dylan | [No open-source license declared](https://dylanslife.com/games/emberwake/) |
-| Tetris | [ecojust/pureTV / tetris](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/tetris) | Alexey Pajitnov | [MIT](game-library/web/tetris/puretv-licenses/game-LICENSE) |
-| Magic Jewelry | [ecojust/pureTV / jewel](https://github.com/ecojust/pureTV/tree/master/reference/joystick-games/jewel) | Hwang Shinwei | [MIT](game-library/web/jewel/puretv-licenses/game-LICENSE) |
-| Alchemist's Lattice | [triptych/web-games-andrew / game-027](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-027) | Andrew Wooldridge | [MIT](game-library/web/alchemists-lattice/puretv-licenses/game-LICENSE) |
-| The Story Thief of Greymantle | [triptych/web-games-andrew / game-044](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-044) | Andrew Wooldridge | [MIT](game-library/web/story-thief/puretv-licenses/game-LICENSE) |
-| Bumble Basket | [triptych/web-games-andrew / game-058](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-058) | Andrew Wooldridge | [MIT](game-library/web/bumble-basket/puretv-licenses/game-LICENSE) |
-| STARSLING | [triptych/web-games-andrew / game-102](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-102) | Andrew Wooldridge | [MIT](game-library/web/starsling/puretv-licenses/game-LICENSE) |
-| Solder & Rain | [triptych/web-games-andrew / game-105](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-105) | Andrew Wooldridge | [MIT](game-library/web/solder-and-rain/puretv-licenses/game-LICENSE) |
-| Oathstones | [triptych/web-games-andrew / game-108](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-108) | Andrew Wooldridge | [MIT](game-library/web/oathstones/puretv-licenses/game-LICENSE) |
-| NEON ARCANA | [triptych/web-games-andrew / game-111](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-111) | Andrew Wooldridge | [MIT](game-library/web/neon-arcana/puretv-licenses/game-LICENSE) |
-| Atlas of Ink | [triptych/web-games-andrew / game-123](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-123) | Andrew Wooldridge | [MIT](game-library/web/atlas-of-ink/puretv-licenses/game-LICENSE) |
-| Starbase Spooky | [triptych/web-games-andrew / game-130](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-130) | Andrew Wooldridge | [MIT](game-library/web/starbase-spooky/puretv-licenses/game-LICENSE) |
-| Sugarplum Drop | [triptych/web-games-andrew / game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078) | Andrew Wooldridge | [MIT](game-library/web/sugarplum-drop/puretv-licenses/game-LICENSE) |
-| Bloom Hop | [zeveck/bloom-hop](https://github.com/zeveck/bloom-hop) | zeveck | [MIT](game-library/web/bloom-hop/puretv-licenses/game-LICENSE) |
+| Tetris | [ecojust/PlayLink / tetris](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/tetris) | Alexey Pajitnov | [MIT](game-library/web/tetris/playlink-licenses/game-LICENSE) |
+| Magic Jewelry | [ecojust/PlayLink / jewel](https://github.com/ecojust/PlayLink/tree/master/reference/joystick-games/jewel) | Hwang Shinwei | [MIT](game-library/web/jewel/playlink-licenses/game-LICENSE) |
+| Alchemist's Lattice | [triptych/web-games-andrew / game-027](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-027) | Andrew Wooldridge | [MIT](game-library/web/alchemists-lattice/playlink-licenses/game-LICENSE) |
+| The Story Thief of Greymantle | [triptych/web-games-andrew / game-044](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-044) | Andrew Wooldridge | [MIT](game-library/web/story-thief/playlink-licenses/game-LICENSE) |
+| Bumble Basket | [triptych/web-games-andrew / game-058](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-058) | Andrew Wooldridge | [MIT](game-library/web/bumble-basket/playlink-licenses/game-LICENSE) |
+| STARSLING | [triptych/web-games-andrew / game-102](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-102) | Andrew Wooldridge | [MIT](game-library/web/starsling/playlink-licenses/game-LICENSE) |
+| Solder & Rain | [triptych/web-games-andrew / game-105](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-105) | Andrew Wooldridge | [MIT](game-library/web/solder-and-rain/playlink-licenses/game-LICENSE) |
+| Oathstones | [triptych/web-games-andrew / game-108](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-108) | Andrew Wooldridge | [MIT](game-library/web/oathstones/playlink-licenses/game-LICENSE) |
+| NEON ARCANA | [triptych/web-games-andrew / game-111](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-111) | Andrew Wooldridge | [MIT](game-library/web/neon-arcana/playlink-licenses/game-LICENSE) |
+| Atlas of Ink | [triptych/web-games-andrew / game-123](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-123) | Andrew Wooldridge | [MIT](game-library/web/atlas-of-ink/playlink-licenses/game-LICENSE) |
+| Starbase Spooky | [triptych/web-games-andrew / game-130](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-130) | Andrew Wooldridge | [MIT](game-library/web/starbase-spooky/playlink-licenses/game-LICENSE) |
+| Sugarplum Drop | [triptych/web-games-andrew / game-078](https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078) | Andrew Wooldridge | [MIT](game-library/web/sugarplum-drop/playlink-licenses/game-LICENSE) |
+| Bloom Hop | [zeveck/bloom-hop](https://github.com/zeveck/bloom-hop) | zeveck | [MIT](game-library/web/bloom-hop/playlink-licenses/game-LICENSE) |
 
 ## Community
 

@@ -96,7 +96,7 @@ def key(serial, code):
 
 
 def accessibility_text(serial):
-    path = "/data/local/tmp/puretv-game-window.xml"
+    path = "/data/local/tmp/playlink-game-window.xml"
     try:
         subprocess.run(["adb", "-s", serial, "shell", "uiautomator", "dump", path], check=True,
                        capture_output=True, timeout=12)

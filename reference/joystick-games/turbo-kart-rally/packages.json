@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "c44a7537b6cf18cc371b9dc5743b814002b00498",
     "buildRunId": 45517464251,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517464251",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517464251",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -33,7 +33,7 @@
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
         "sourceCommit": "f5b9743be438b715085cc58e119da81eceb6c022",
         "buildRunId": 44820225151,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/44820225151"
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/44820225151"
       },
       {
         "status": "verified",
@@ -49,7 +49,7 @@
         "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
         "sourceCommit": "51b66da764ede1513911802c922679fc23f93a91",
         "buildRunId": 44824074057,
-        "workflow": "https://github.com/ecojust/pureTV/actions/runs/44824074057",
+        "workflow": "https://github.com/ecojust/PlayLink/actions/runs/44824074057",
         "nativeRuntimePassed": true,
         "qaRunId": 44824074057,
         "qaRunAttempt": 1,
@@ -68,14 +68,14 @@
     "sourceCommit": "bc77c1ec350ea281d76f5e6f5f34271579723c6f",
     "buildRunId": 45523604132,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-macos-verification.json",
     "files": [
       {
         "file": "turbo-kart-rally-macos.dmg",
         "bytes": 19169983,
         "sha256": "7f2564258d9af22d16c913506a3e524a6d714efc9a5cf3fb20afbc249d3daa9e",
         "assetId": 789540184,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-macos.dmg",
         "storage": "github-release-asset"
       }
     ]
@@ -87,14 +87,14 @@
     "sourceCommit": "bc77c1ec350ea281d76f5e6f5f34271579723c6f",
     "buildRunId": 45523604132,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-windows-verification.json",
     "files": [
       {
         "file": "turbo-kart-rally-windows-x64-setup.exe",
         "bytes": 13109740,
         "sha256": "38d81b281b57cf3c30717ee00ca8a2770e6a87a1104fbcad831834364efefe21",
         "assetId": 789546452,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/turbo-kart-rally-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ]

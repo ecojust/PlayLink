@@ -4,8 +4,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-REMOTE_JAR = '/data/local/tmp/puretv-window-snapshot.jar'
-REMOTE_XML = '/data/local/tmp/puretv-hosted-qa.xml'
+REMOTE_JAR = '/data/local/tmp/playlink-window-snapshot.jar'
+REMOTE_XML = '/data/local/tmp/playlink-hosted-qa.xml'
 
 
 def build_sampler(sdk, work):
@@ -29,7 +29,7 @@ def build_sampler(sdk, work):
 
 def install_sampler(device):
     sdk = Path(os.environ.get('ANDROID_HOME') or os.environ['ANDROID_SDK_ROOT'])
-    with tempfile.TemporaryDirectory(prefix='puretv-window-snapshot-') as temp:
+    with tempfile.TemporaryDirectory(prefix='playlink-window-snapshot-') as temp:
         jar = build_sampler(sdk, Path(temp))
         device.shell('rm', '-f', REMOTE_JAR)
         device.adb('push', jar, REMOTE_JAR)

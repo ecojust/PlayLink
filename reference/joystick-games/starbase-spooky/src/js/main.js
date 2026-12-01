@@ -389,7 +389,7 @@ function theme() {
     return 'station';
 }
 
-// pureTV routes actions through the same game commands as pointer and gamepad.
+// PlayLink routes actions through the same game commands as pointer and gamepad.
 const tv = createTV({
     game: 'starbase-spooky',
     title: 'Starbase Spooky',

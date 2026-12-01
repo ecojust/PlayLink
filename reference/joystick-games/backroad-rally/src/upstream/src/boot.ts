@@ -1,7 +1,7 @@
 // What both kinds of page (the menus' diorama and a stage run) set up the same way: the renderer, the
 // weather's road marks, the look's options from camera.json, and the frame-rate limit.
 import * as THREE from 'three/webgpu';
-import { setPureTvRenderer } from './puretv-observation';
+import { setPlayLinkRenderer } from './playlink-observation';
 import type RAPIER from '@dimforge/rapier3d-compat';
 import type { Stage } from './world/stage';
 import type { StageFeatures } from './world/features';
@@ -52,7 +52,7 @@ export function createRenderCanvas(forceWebGL: boolean, dpr: number, makeCanvas 
  * hybrid laptop is the integrated one.
  */
 export async function createRenderer(params: URLSearchParams, trackTimestamp: boolean): Promise<{ renderer: THREE.WebGPURenderer; backend: 'webgpu' | 'webgl2' }> {
-  // pureTV uses the upstream renderer's official WebGL2 backend on every installed platform.
+  // PlayLink uses the upstream renderer's official WebGL2 backend on every installed platform.
   // Keep the same TSL materials, assets and rules; this is a production compatibility default.
   const nativeWebGL = true;
   const gpuAdapter = !nativeWebGL && !params.has('webgl') && 'gpu' in navigator
@@ -78,7 +78,7 @@ export async function createRenderer(params: URLSearchParams, trackTimestamp: bo
   await renderer.init();
   document.getElementById('app')!.appendChild(renderer.domElement);
   const backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'webgpu' : 'webgl2';
-  setPureTvRenderer(backend);
+  setPlayLinkRenderer(backend);
   return { renderer, backend };
 }
 

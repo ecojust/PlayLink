@@ -462,8 +462,8 @@
     "Overload": "过载",
     "P / Esc / gamepad Start · N mutes": "P、Esc 或手柄 START 暂停 · N 静音",
     "P or Esc": "P或ESC 数据",
-    "P1 pureTV": "P1 纯电视",
-    "P1: pureTV controller or keypad. P2: press Space for WASD, or join with a gamepad.": "玩家一使用 pureTV 手柄或数字小键盘。玩家二可按空格加入，再用 WASD 移动，也可以用手柄加入。",
+    "P1 PlayLink": "P1 纯电视",
+    "P1: PlayLink controller or keypad. P2: press Space for WASD, or join with a gamepad.": "玩家一使用 PlayLink 手柄或数字小键盘。玩家二可按空格加入，再用 WASD 移动，也可以用手柄加入。",
     "PRESS START": "开始",
     "Packed Maze": "包装的迷宫",
     "Pads": "传送点",
@@ -804,7 +804,7 @@
     "one challenge a day at 00:00 UTC, same seed for everyone. Tries are free, your best score and streak are kept here, and you can share a score card": "每日 UTC 0 点更新挑战。所有玩家遇到相同的关卡，可反复尝试。这里保存最高分和连续挑战天数，还可分享成绩卡。",
     "press bomb again to detonate": "再次按放炸弹键引爆",
     "press your bomb key or a pad button…": "按放炸弹键或任意手柄按钮……",
-    "pureTV controller / keypad": "pureTV 手柄／数字小键盘",
+    "PlayLink controller / keypad": "PlayLink 手柄／数字小键盘",
     "run faster": "移动速度提高",
     "second key, with a cooldown ring in the bottom bar. Each colour has its own; in story mode every fighter uses a signature move": "用第二动作键发动，底栏圆环显示冷却进度。不同颜色的玩家技能不同；剧情中每个角色都有自己的绝招。",
     "shield for 1 s and thaw": "获得 1 秒护盾，并解除冰冻",
@@ -897,7 +897,7 @@
     [/^Bot (.*?)$/, "电脑玩家 $1"],
     [/^(.*?) ms$/, "$1 毫秒"],
   ];
-  globalThis.PureTVChinese.install({
+  globalThis.PlayLinkChinese.install({
     strings,
     patterns: patterns.map(([pattern, template]) => [pattern, (match, ...values) =>
       template.replace(/\$(\d+)/g, (_, i) => {

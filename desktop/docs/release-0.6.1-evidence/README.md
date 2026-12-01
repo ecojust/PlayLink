@@ -1,6 +1,6 @@
 # Manager 0.6.1 客户端游戏栏目验收
 
-0.6.0 正式 Linux 安装包在左侧「游戏」显示 46 张卡片。0.6.1 从提交 `5e7145fdbf713a09957705771e373a6580687df9` 构建，游戏栏目内置 56 张卡片。Windows、macOS 两种架构和 Linux 均通过正式构建及升级安装检查。[正式构建](https://github.com/ecojust/pureTV/actions/runs/46108778463) · [下载 0.6.1](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.6.1)
+0.6.0 正式 Linux 安装包在左侧「游戏」显示 46 张卡片。0.6.1 从提交 `5e7145fdbf713a09957705771e373a6580687df9` 构建，游戏栏目内置 56 张卡片。Windows、macOS 两种架构和 Linux 均通过正式构建及升级安装检查。[正式构建](https://github.com/ecojust/PlayLink/actions/runs/46108778463) · [下载 0.6.1](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.6.1)
 
 五个公开下载文件均返回 HTTP 200。实际字节数与 GitHub 资产记录一致，各包 SHA-256 与 GitHub 摘要及发行校验清单逐一匹配。[下载记录](public-downloads.json)
 

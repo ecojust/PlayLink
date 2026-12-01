@@ -4,7 +4,7 @@
 
 ## 手柄
 
-| 操作 | pureTV 九键手柄和扫码手机 |
+| 操作 | PlayLink 九键手柄和扫码手机 |
 | --- | --- |
 | 选择菜单 / 确认 / 返回 | 方向 / A 或 START / B |
 | 前进后退 / 左右转身 | ↑↓ / ←→ |
@@ -24,4 +24,4 @@
 
 游戏包从该提交运行 `git apply /path/to/upstream-changes.txt`、`npm ci`、`npm run build` 生成。补丁在原版键鼠和触屏采样后叠加手柄输入，通过手柄选择菜单时跳过鼠标锁定。包内同时提供上游桌面和移动资源，原版按设备选择画质。Operation 的升级和设置保存在本地浏览器。
 
-输入桥和扫码手机控制页沿用 pureTV 的九键协议。第三方组件的许可见 [three.js](THREE-LICENSE.txt)、[three-mesh-bvh](THREE-MESH-BVH-LICENSE.txt) 和 [Inter](INTER-LICENSE.txt)。音频包含 CC0、CC BY 3.0 和 CC BY 4.0 作品，原作者、来源、许可及剪辑记录随素材提供。[音频署名](assets/audio/CREDITS.md)
+输入桥和扫码手机控制页沿用 PlayLink 的九键协议。第三方组件的许可见 [three.js](THREE-LICENSE.txt)、[three-mesh-bvh](THREE-MESH-BVH-LICENSE.txt) 和 [Inter](INTER-LICENSE.txt)。音频包含 CC0、CC BY 3.0 和 CC BY 4.0 作品，原作者、来源、许可及剪辑记录随素材提供。[音频署名](assets/audio/CREDITS.md)

@@ -2,13 +2,13 @@
   "neon-rush": {
     "title": "霓虹飞车",
     "author": "ecojust / 桔子桑",
-    "source": "https://github.com/ecojust/pureTV/blob/master/reference/joystick-games/neon-rush/resource.json",
+    "source": "https://github.com/ecojust/PlayLink/blob/master/reference/joystick-games/neon-rush/resource.json",
     "titleEn": "Neon Rush TV"
   },
   "used-car-racing": {
     "title": "极品二手车",
     "author": "ecojust / 桔子桑",
-    "source": "https://github.com/ecojust/pureTV/blob/master/reference/joystick-games/used-car-racing/resource.json",
+    "source": "https://github.com/ecojust/PlayLink/blob/master/reference/joystick-games/used-car-racing/resource.json",
     "titleEn": "Used Car Racing TV"
   },
   "backroad-rally": {
@@ -90,8 +90,8 @@
   },
   "lujiazui-drive": {
     "title": "陆家嘴驾驶",
-    "author": "vuyp / pureTV",
-    "source": "https://github.com/ecojust/pureTV/blob/master/reference/docs/guide/lujiazui-drive/README.md",
+    "author": "vuyp / PlayLink",
+    "source": "https://github.com/ecojust/PlayLink/blob/master/reference/docs/guide/lujiazui-drive/README.md",
     "titleEn": "Lujiazui Drive"
   },
   "maad-maxxing": {
@@ -109,7 +109,7 @@
   "alien-shooter": {
     "title": "孤胆枪手 TV",
     "author": "ecojust / 桔子桑",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/alien-shooter/resource.json",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/alien-shooter/resource.json",
     "titleEn": "Alien Shooter TV",
     "titleZh": "孤胆枪手"
   },
@@ -127,7 +127,7 @@
   "operation-ironhold": {
     "title": "Operation Ironhold",
     "author": "StarKnightt",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/operation-ironhold/NOTICE.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/operation-ironhold/NOTICE.md",
     "titleZh": "铁血堡垒行动"
   },
   "kindle": {
@@ -145,13 +145,13 @@
   "gogh-strike": {
     "title": "Gogh Strike",
     "author": "Peter and Gogh Strike contributors",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/gogh-strike/NOTICE.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/gogh-strike/NOTICE.md",
     "titleZh": "梵高突击"
   },
   "claude-of-tanks": {
     "title": "Claude of Tanks",
     "author": "Kevin B. Liu",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/claude-of-tanks/NOTICE.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/claude-of-tanks/NOTICE.md",
     "titleZh": "克劳德坦克"
   },
   "long-wind": {
@@ -163,13 +163,13 @@
   "saltline": {
     "title": "Saltline",
     "author": "Claude Fable 5.2 / Felix Rieseberg",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/game-library/web/saltline/NOTICE.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/game-library/web/saltline/NOTICE.md",
     "titleZh": "盐线"
   },
   "valle-morta": {
     "title": "Valle Morta",
     "author": "Leonxlnx / Valle Morta contributors",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/game-library/web/valle-morta/README.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/game-library/web/valle-morta/README.md",
     "titleZh": "死寂山谷"
   },
   "wildbrush": {
@@ -181,13 +181,13 @@
   "openaero-dfw": {
     "title": "OpenAero DFW",
     "author": "Mutaaf Aziz",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/openaero-dfw/NOTICE.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/openaero-dfw/NOTICE.md",
     "titleZh": "达拉斯飞行模拟"
   },
   "nova-lancer": {
     "title": "NOVA LANCER",
     "author": "たぬ",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/nova-lancer/NOTICE.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/nova-lancer/NOTICE.md",
     "titleZh": "新星枪骑兵"
   },
   "super-mario": {
@@ -199,13 +199,13 @@
   "jackal": {
     "title": "Jackal",
     "author": "Konami",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/jackal/README.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/jackal/README.md",
     "titleZh": "赤色要塞"
   },
   "tank": {
     "title": "Battle City",
     "author": "Namco",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/tank/README.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/tank/README.md",
     "titleZh": "坦克大战"
   },
   "glup": {
@@ -223,7 +223,7 @@
   "mechapede": {
     "title": "Mechapede",
     "author": "David Bachman",
-    "source": "https://github.com/ecojust/pureTV/blob/59ffb69/reference/joystick-games/mechapede/NOTICE.md",
+    "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/mechapede/NOTICE.md",
     "titleZh": "机械蜈蚣"
   },
   "marti": {
@@ -339,5 +339,11 @@
     "author": "Satyam Kumar (@_satyam_ai)",
     "source": "https://github.com/satyam-fp/race/tree/48623f4acf86ca3a7e1747c94b9cb25733b4ca13/v2",
     "titleZh": "快子冲刺"
+  },
+  "thread-and-thimble": {
+    "title": "针脚小径",
+    "titleEn": "Thread & Thimble",
+    "author": "PlayLink",
+    "source": "https://github.com/ecojust/PlayLink/tree/master/game-library/web/thread-and-thimble"
   }
 }

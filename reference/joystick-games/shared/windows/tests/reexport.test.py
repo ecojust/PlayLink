@@ -16,7 +16,7 @@ m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 GAME = 'sugarplum-drop'
 SOURCE = 'a' * 40
-REPO = 'ecojust/pureTV'
+REPO = 'ecojust/PlayLink'
 REJECT = (AssertionError, ValueError, TypeError, KeyError, m.transfer.Rejected)
 
 
@@ -75,7 +75,7 @@ class ProducerTests(unittest.TestCase):
                 self.reject(lambda v: v['run'].__setitem__(key, wrong))
         for field in ['repository', 'head_repository']:
             with self.subTest(field=field):
-                self.reject(lambda v: v['run'][field].__setitem__('full_name', 'fork/pureTV'))
+                self.reject(lambda v: v['run'][field].__setitem__('full_name', 'fork/PlayLink'))
         self.reject(lambda v: v['run']['head_repository'].__setitem__('id', 457))
 
     def test_selected_games_are_explicit_unique_valid_and_registered(self):

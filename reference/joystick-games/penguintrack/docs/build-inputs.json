@@ -3,14 +3,14 @@
   "scope": "Source bundle inputs; asset inventory and exact bytes verified by build:check.",
   "inputs": [
     {
-      "path": "../shared/web/controller-clients.js",
-      "bytes": 7746,
-      "sha256": "3aa03cc8f276aa3c8b7f218fb3a5cac176bb2bb01b3aaec2cc59a69596a36e2a"
+      "path": "../../../workspace/PlayLink/reference/joystick-games/shared/web/controller-clients.js",
+      "bytes": 7831,
+      "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef"
     },
     {
-      "path": "../shared/web/input.js",
-      "bytes": 13578,
-      "sha256": "12c771f1f4d088341d0f88c153605274345ab73b91594c8e04ce9baf0ec13cd6"
+      "path": "../../../workspace/PlayLink/reference/joystick-games/shared/web/input.js",
+      "bytes": 13642,
+      "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286"
     },
     {
       "path": "src/js/ai/env.js",
@@ -529,8 +529,8 @@
     },
     {
       "path": "src/js/services/config.js",
-      "bytes": 2437,
-      "sha256": "a81fc4bbe2d0b3945a0132616781eb44a13b4172c525e9e77b7cfd6b006999a9"
+      "bytes": 2439,
+      "sha256": "992651b769d54b5b0864c4e9e04598bbdad4032904d0f4fd95b55f0b08748127"
     },
     {
       "path": "src/js/services/entitlements.js",
@@ -599,8 +599,8 @@
     },
     {
       "path": "src/js/tv-input.js",
-      "bytes": 11076,
-      "sha256": "44f33e5d81a8e48dd3c7dd90e5615a757e161fcb294642bc5ed9d4250eb26e4b"
+      "bytes": 11082,
+      "sha256": "3aa46b4ade96da39ec895097fc2436271517c162f9214dcb00bf41e82367a85f"
     },
     {
       "path": "src/js/tv-mapping.js",
@@ -650,9 +650,9 @@
       "sha256": "e3a828b11db2fd682128463c9befb3e539cde288409b0d525e65bb66bf6e702f"
     },
     {
-      "path": "css/puretv.css",
-      "bytes": 2158,
-      "sha256": "93d4f501d479ab75cb9945a0ed0797b1cf91a8e41f1ef7e3d9d30df23315f1f2"
+      "path": "css/playlink.css",
+      "bytes": 2170,
+      "sha256": "643a0e56c9932f34d5bb3943401ba25b461beb891e7e2bd1810cbfef80df130e"
     },
     {
       "path": "css/style.css",
@@ -1251,8 +1251,8 @@
     },
     {
       "path": "js/services/config.js",
-      "bytes": 2437,
-      "sha256": "a81fc4bbe2d0b3945a0132616781eb44a13b4172c525e9e77b7cfd6b006999a9"
+      "bytes": 2439,
+      "sha256": "992651b769d54b5b0864c4e9e04598bbdad4032904d0f4fd95b55f0b08748127"
     },
     {
       "path": "js/services/entitlements.js",
@@ -1331,8 +1331,8 @@
     },
     {
       "path": "js/tv-input.js",
-      "bytes": 11076,
-      "sha256": "44f33e5d81a8e48dd3c7dd90e5615a757e161fcb294642bc5ed9d4250eb26e4b"
+      "bytes": 11082,
+      "sha256": "3aa46b4ade96da39ec895097fc2436271517c162f9214dcb00bf41e82367a85f"
     },
     {
       "path": "js/tv-mapping.js",
@@ -1366,18 +1366,18 @@
     },
     {
       "path": "tv.html",
-      "bytes": 119539,
-      "sha256": "805eb3991da0ac6af3a84d3cc216dadef67b36f3011c2c054e0a04bb2a341b39"
+      "bytes": 119551,
+      "sha256": "4772be94440fb6bfc81d4e6eaf68dbe188a51c914b6f6306576191ae3f9b7a0e"
     },
     {
       "path": "penguintrack.js",
-      "bytes": 2601661,
-      "sha256": "80d403bdea6835637dee427680eed4b4a895b1ad7b59cdb44b2ef8d445001054"
+      "bytes": 2601916,
+      "sha256": "1826ff387a2023147eb31b550aea401d5d07594d3f2565589057927ff927ce45"
     },
     {
       "path": "THIRD-PARTY-NOTICES.txt",
-      "bytes": 7441,
-      "sha256": "25287411b620625b83c5ae9b933cf078bbcade847dee9b8b88ccbdeeb30bdc4a"
+      "bytes": 7443,
+      "sha256": "d37ab5d57ddfabeb77f45958f464804139c7ff5995228145bd0bdecc645af789"
     }
   ]
 }

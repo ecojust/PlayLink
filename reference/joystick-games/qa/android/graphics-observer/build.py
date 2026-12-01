@@ -43,7 +43,7 @@ def main():
     android = args.sdk / 'platforms/android-35/android.jar'
     bt = args.sdk / 'build-tools/34.0.0'
     manifest = out / 'AndroidManifest.xml'
-    manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PACKAGE}" android:versionCode="1" android:versionName="1.0"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/><uses-permission android:name="android.permission.INTERNET"/><application android:label="pureTV graphics diagnostic observer" android:hasCode="true" android:testOnly="true"/><instrumentation android:name="{RUNNER}" android:targetPackage="{TARGET}" android:functionalTest="true" android:handleProfiling="false"/></manifest>''')
+    manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PACKAGE}" android:versionCode="1" android:versionName="1.0"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/><uses-permission android:name="android.permission.INTERNET"/><application android:label="PlayLink graphics diagnostic observer" android:hasCode="true" android:testOnly="true"/><instrumentation android:name="{RUNNER}" android:targetPackage="{TARGET}" android:functionalTest="true" android:handleProfiling="false"/></manifest>''')
     classes = out / 'classes'; classes.mkdir()
     dex = out / 'dex'; dex.mkdir()
     def run(*command):

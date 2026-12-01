@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-namespace puretv {
+namespace playlink {
 // Query values are client navigation state, never file paths. Match the exact
 // offline origin and entry before accepting the same bounded query grammar as
 // the local Mac asset server. Fragments are not entry documents.

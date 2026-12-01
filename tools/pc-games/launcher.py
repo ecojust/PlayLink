@@ -41,7 +41,7 @@ def fetch_game(game, directory):
     target = directory / (game['id'] + '-' + game['sha256'][:16] + '.apk')
     if matching_file(target, game):
         return target
-    request = Request(game['url'], headers={'User-Agent': 'pureTV-game-player'})
+    request = Request(game['url'], headers={'User-Agent': 'PlayLink-game-player'})
     print(f'{game["en"]}  ·  {game["bytes"] / 1048576:.1f} MiB', flush=True)
     with tempfile.NamedTemporaryFile(dir=directory, suffix='.part', delete=False) as output:
         temporary = Path(output.name)
@@ -86,7 +86,7 @@ def choose_game(games, language):
         if not choice.isdecimal() or not 1 <= int(choice) <= len(games):
             raise ValueError('Invalid game number')
         return games[int(choice) - 1]
-    root.title('pureTV 游戏' if zh else 'pureTV Games')
+    root.title('PlayLink 游戏' if zh else 'PlayLink Games')
     root.minsize(330, 360)
     panel = ttk.Frame(root, padding=12)
     panel.pack(expand=True, fill='both')
@@ -120,7 +120,7 @@ def choose_game(games, language):
 
 def main(argv=None):
     games = json.loads(Path(__file__).with_name('catalog.json').read_text(encoding='utf-8'))
-    parser = argparse.ArgumentParser(description='pureTV desktop game player')
+    parser = argparse.ArgumentParser(description='PlayLink desktop game player')
     parser.add_argument('game', nargs='?', choices=[game['id'] for game in games], metavar='GAME')
     parser.add_argument('--list', action='store_true', help='list game IDs')
     parser.add_argument('--language', choices=['zh', 'en'], default='zh')
@@ -150,7 +150,7 @@ def main(argv=None):
             options.append('--no-browser')
         return host.main(options)
     except (OSError, ValueError, EOFError) as error:
-        print(f'pureTV: {error}', file=sys.stderr)
+        print(f'PlayLink: {error}', file=sys.stderr)
         return 1
 
 

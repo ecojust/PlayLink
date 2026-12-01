@@ -1,1 +1,1 @@
-export const translated = text => globalThis.PureTVChinese?.translate(text) ?? text;
+export const translated = text => globalThis.PlayLinkChinese?.translate(text) ?? text;

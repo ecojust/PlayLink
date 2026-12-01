@@ -17,7 +17,7 @@ const files = new Map([
   ['THIRD-PARTY-NOTICES.txt', Buffer.from(
     'Nerd of Duty / Claude of Duty\n' + await readFile('LICENSE', 'utf8') +
     '\nThree.js\n' + await readFile('src/Three-LICENSE.txt', 'utf8') +
-    '\npureTV\n' + await readFile('src/PureTV-LICENSE.txt', 'utf8'))],
+    '\nPlayLink\n' + await readFile('src/PlayLink-LICENSE.txt', 'utf8'))],
 ]);
 if (process.argv.includes('--check')) {
   const actual = (await readdir('dist')).sort();

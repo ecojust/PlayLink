@@ -19,8 +19,8 @@
 
 ## 正式发布与平台验证
 
-- [正式标签流程 42053380987](https://github.com/ecojust/pureTV/actions/runs/42053380987) 的四个平台及发布任务全部成功，没有失败或重跑；仅取消相同源码的 master 重复流程 42053380502，标签流程保留全部门禁。
-- [desktop-v0.5.2](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.2) 于 **2026-11-05T15:41:39Z** 公开并设为最新稳定版本；API 再核验标签解析到上述冻结源码。
+- [正式标签流程 42053380987](https://github.com/ecojust/PlayLink/actions/runs/42053380987) 的四个平台及发布任务全部成功，没有失败或重跑；仅取消相同源码的 master 重复流程 42053380502，标签流程保留全部门禁。
+- [desktop-v0.5.2](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.2) 于 **2026-11-05T15:41:39Z** 公开并设为最新稳定版本；API 再核验标签解析到上述冻结源码。
 
 | 平台 | Core 通过／忽略 | Native 通过／忽略 | 安装验证范围 |
 | --- | --- | --- | --- |

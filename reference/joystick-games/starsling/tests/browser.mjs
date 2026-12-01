@@ -71,7 +71,7 @@ try {
   await p.evaluate(()=>{buttonFixture.player.connected=true;buttonFixture.player.session='session-two';buttonFixture.player.buttons.START=true;});await waitFrame();
   assert.equal((await snap()).stage,'paused');await p.waitForFunction(()=>JoystickGameQA.snapshot().audioState==='suspended');
   await p.evaluate(()=>{buttonFixture.player.buttons.START=false;});await waitFrame();await press('START');assert.equal((await snap()).stage,'playing');
-  const layout=await p.evaluate(()=>{const rect=id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};};return {view:rect('view'),panel:rect('puretv-controller-panel'),controls:rect('tv-controls'),scrollWidth:document.documentElement.scrollWidth};});
+  const layout=await p.evaluate(()=>{const rect=id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};};return {view:rect('view'),panel:rect('playlink-controller-panel'),controls:rect('tv-controls'),scrollWidth:document.documentElement.scrollWidth};});
   assert.ok(layout.view.right<=layout.controls.left);assert.ok(layout.controls.bottom<=height);assert.equal(layout.scrollWidth,width);
   await p.waitForFunction(()=>JoystickGameQA.snapshot().audioState==='running');
   const final=await snap();assert.deepEqual(errors,[]);assert.deepEqual(final.errors,[]);assert.deepEqual(external,[]);

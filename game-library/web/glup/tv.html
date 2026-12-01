@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><script src="../puretv-gamepad.js"></script><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+<head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
 <meta charset="utf-8">
 <title>妮拉与猫鱼</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
@@ -157,9 +157,9 @@ body.portrait.in-play #rotate-hint { display: none; position: absolute; left: 14
 @media (prefers-reduced-motion: reduce) { #touch-buttons button, #stick { transition: none; animation: none !important; } }
 
 #shell { right:216px !important; }
-body[data-puretv-playing="true"] #shell { right:0 !important; }
-body[data-puretv-playing="true"] #tv-controls { display:none; }
-#puretv-controller-panel { z-index:100!important; }
+body[data-playlink-playing="true"] #shell { right:0 !important; }
+body[data-playlink-playing="true"] #tv-controls { display:none; }
+#playlink-controller-panel { z-index:100!important; }
 #hint { display:none!important; }
 #tv-controls { position:fixed; right:12px; bottom:20px; width:192px; color:#c4d8dc; font:14px/1.7 system-ui,sans-serif; }
 #tv-controls strong {display:block;color:#fff1bc;font-size:18px;margin-bottom:12px;}
@@ -274,7 +274,7 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
 (() => {
@@ -867,7 +867,7 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
     [/^Faltan (\d+) crías: vuelve a por las escondidas$/, '还缺 $1 条小猫鱼，回来找找藏起来的小家伙吧'],
     [/^Mejor tiempo: (.+)$/, '最佳用时：$1'],
   ];
-  globalThis.PureTVChinese.install({
+  globalThis.PlayLinkChinese.install({
     strings,
     patterns: patterns.map(([pattern, template]) => [pattern, (match, ...values) =>
       template.replace(/\$(\d+)/g, (_, i) => {
@@ -992,7 +992,7 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
       if (doc.getElementById("ptv-client-style")) return;
       var style = doc.createElement("style");
       style.id = "ptv-client-style";
-      style.textContent = "[data-puretv-clients]{box-sizing:border-box;min-width:0}[data-puretv-clients][hidden]{display:none!important}.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}.ptv-client-card+.ptv-client-card{margin-top:6px}.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}.ptv-client-body{flex:1;min-width:0}.ptv-client-heading{display:flex;align-items:baseline;flex-wrap:wrap;font:600 12px/1.35 sans-serif;letter-spacing:normal;text-transform:none}.ptv-client-seat{font:inherit;color:inherit}.ptv-client-state{font:inherit;margin-left:6px;color:#a9f0d4}.ptv-client-id{display:block;min-width:0;margin-top:3px;font:12px/1.4 monospace;color:#effcff;white-space:normal;word-break:break-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}";
+      style.textContent = "[data-playlink-clients]{box-sizing:border-box;min-width:0}[data-playlink-clients][hidden]{display:none!important}.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}.ptv-client-card+.ptv-client-card{margin-top:6px}.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}.ptv-client-body{flex:1;min-width:0}.ptv-client-heading{display:flex;align-items:baseline;flex-wrap:wrap;font:600 12px/1.35 sans-serif;letter-spacing:normal;text-transform:none}.ptv-client-seat{font:inherit;color:inherit}.ptv-client-state{font:inherit;margin-left:6px;color:#a9f0d4}.ptv-client-id{display:block;min-width:0;margin-top:3px;font:12px/1.4 monospace;color:#effcff;white-space:normal;word-break:break-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}";
       (doc.head || doc.documentElement).appendChild(style);
     }
     function controllerIcon(doc) {
@@ -1038,16 +1038,16 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
       clientViews.set(container, signature);
       var doc = container.ownerDocument;
       installClientStyle(doc);
-      container.setAttribute("data-puretv-clients", "");
+      container.setAttribute("data-playlink-clients", "");
       container.setAttribute("role", "status");
       container.setAttribute("aria-live", "polite");
       container.setAttribute("aria-atomic", "true");
-      container.setAttribute("aria-label", language === "en" ? "Connected pureTV controllers" : "\u5DF2\u8FDE\u63A5\u7684 pureTV \u624B\u67C4");
+      container.setAttribute("aria-label", language === "en" ? "Connected PlayLink controllers" : "\u5DF2\u8FDE\u63A5\u7684 PlayLink \u624B\u67C4");
       while (container.firstChild) container.removeChild(container.firstChild);
       rows.forEach(function(row) {
         var card = doc.createElement("div");
         card.className = "ptv-client-card";
-        card.setAttribute("data-puretv-controller-id", row.identity);
+        card.setAttribute("data-playlink-controller-id", row.identity);
         card.setAttribute("data-player-id", String(row.seat));
         card.appendChild(controllerIcon(doc));
         var body = doc.createElement("div");
@@ -1065,7 +1065,7 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
         body.appendChild(heading);
         var identity = doc.createElement("span");
         identity.className = "ptv-client-id";
-        identity.setAttribute("data-puretv-controller-id-text", "");
+        identity.setAttribute("data-playlink-controller-id-text", "");
         identity.textContent = "ID: " + (row.identity || (language === "en" ? "not reported" : "\u672A\u63D0\u4F9B"));
         body.appendChild(identity);
         card.appendChild(body);
@@ -1073,8 +1073,8 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
       });
       container.hidden = rows.length === 0;
     }
-    root.PureTVControllerAdapter = { create, renderClients };
-    if (typeof module !== "undefined" && module.exports) module.exports = root.PureTVControllerAdapter;
+    root.PlayLinkControllerAdapter = { create, renderClients };
+    if (typeof module !== "undefined" && module.exports) module.exports = root.PlayLinkControllerAdapter;
   })(typeof window !== "undefined" ? window : globalThis);
 
   // ../shared/web/input.js
@@ -1160,38 +1160,38 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
   function panel(document, options) {
     const style = document.createElement("style");
     style.textContent = `
-    #puretv-controller-panel{position:fixed;z-index:30;box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto;color:#eef6ff;background:rgba(12,22,36,.94);border:1px solid rgba(153,192,225,.35);border-radius:12px;padding:10px;font:13px/1.5 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;box-shadow:0 8px 28px #0004}
-    #puretv-controller-panel[hidden]{display:none!important}
-    #puretv-controller-panel strong{font-weight:650}
-    #puretv-controller-panel .ptv-host-title{display:block;font-size:13px;color:#a8ddff;margin-bottom:5px}
-    #puretv-controller-panel .ptv-host-info{white-space:pre-line;margin:6px 0 0;color:#c4d5e7;font-size:12px}
-    #puretv-controller-panel .ptv-phone{margin:4px 0}
-    #puretv-controller-panel .ptv-phone img{display:block;width:min(108px,20vh);height:auto;background:white;image-rendering:pixelated}
-    #puretv-controller-panel .ptv-phone small{display:block;color:#c4d5e7}
-    #puretv-controller-panel .ptv-phone [hidden],#puretv-controller-panel .ptv-phone[hidden]{display:none}
-    #puretv-controller-panel[data-playing=true]{background:transparent;border:0;padding:0;box-shadow:none;pointer-events:none}
-    #puretv-controller-panel[data-playing=true] .ptv-client-card{padding:3px 6px;align-items:center}
-    #puretv-controller-panel[data-playing=true] .ptv-client-icon{width:17px;height:17px;flex-basis:17px;margin-right:5px}
-    #puretv-controller-panel[data-playing=true] .ptv-client-heading,#puretv-controller-panel[data-playing=true] .ptv-client-id{line-height:1.2;margin-top:0}
-    #puretv-controller-panel .ptv-status{display:inline-block;border-radius:4px;padding:2px 5px;background:#0c192bee;color:#eef6ff;font:11px/1.25 system-ui,sans-serif}
-    #puretv-controller-panel .ptv-status[hidden]{display:none}
-    #puretv-controller-panel[data-playing=true] .ptv-host-title,#puretv-controller-panel[data-playing=true] .ptv-host-info{display:none}
-    #puretv-controller-panel .ptv-client-card{background:rgba(12,25,43,.94)}
-    #puretv-controller-panel .ptv-client-id{font-size:11px}
-    #puretv-controller-panel .ptv-client-heading{font-size:12px}
+    #playlink-controller-panel{position:fixed;z-index:30;box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto;color:#eef6ff;background:rgba(12,22,36,.94);border:1px solid rgba(153,192,225,.35);border-radius:12px;padding:10px;font:13px/1.5 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;box-shadow:0 8px 28px #0004}
+    #playlink-controller-panel[hidden]{display:none!important}
+    #playlink-controller-panel strong{font-weight:650}
+    #playlink-controller-panel .ptv-host-title{display:block;font-size:13px;color:#a8ddff;margin-bottom:5px}
+    #playlink-controller-panel .ptv-host-info{white-space:pre-line;margin:6px 0 0;color:#c4d5e7;font-size:12px}
+    #playlink-controller-panel .ptv-phone{margin:4px 0}
+    #playlink-controller-panel .ptv-phone img{display:block;width:min(108px,20vh);height:auto;background:white;image-rendering:pixelated}
+    #playlink-controller-panel .ptv-phone small{display:block;color:#c4d5e7}
+    #playlink-controller-panel .ptv-phone [hidden],#playlink-controller-panel .ptv-phone[hidden]{display:none}
+    #playlink-controller-panel[data-playing=true]{background:transparent;border:0;padding:0;box-shadow:none;pointer-events:none}
+    #playlink-controller-panel[data-playing=true] .ptv-client-card{padding:3px 6px;align-items:center}
+    #playlink-controller-panel[data-playing=true] .ptv-client-icon{width:17px;height:17px;flex-basis:17px;margin-right:5px}
+    #playlink-controller-panel[data-playing=true] .ptv-client-heading,#playlink-controller-panel[data-playing=true] .ptv-client-id{line-height:1.2;margin-top:0}
+    #playlink-controller-panel .ptv-status{display:inline-block;border-radius:4px;padding:2px 5px;background:#0c192bee;color:#eef6ff;font:11px/1.25 system-ui,sans-serif}
+    #playlink-controller-panel .ptv-status[hidden]{display:none}
+    #playlink-controller-panel[data-playing=true] .ptv-host-title,#playlink-controller-panel[data-playing=true] .ptv-host-info{display:none}
+    #playlink-controller-panel .ptv-client-card{background:rgba(12,25,43,.94)}
+    #playlink-controller-panel .ptv-client-id{font-size:11px}
+    #playlink-controller-panel .ptv-client-heading{font-size:12px}
   `;
     document.head.appendChild(style);
     const element = document.createElement("aside");
-    element.id = "puretv-controller-panel";
-    element.setAttribute("aria-label", "pureTV \u624B\u67C4\u8FDE\u63A5");
+    element.id = "playlink-controller-panel";
+    element.setAttribute("aria-label", "PlayLink \u624B\u67C4\u8FDE\u63A5");
     element.style[options.side === "left" ? "left" : "right"] = "12px";
     element.style.top = options.top || "12px";
     element.style.width = `${Math.max(150, Math.min(300, Number(options.width) || 198))}px`;
     const title = document.createElement("strong");
     title.className = "ptv-host-title";
-    title.textContent = "pureTV \u624B\u67C4";
+    title.textContent = "PlayLink \u624B\u67C4";
     const clients = document.createElement("div");
-    clients.id = "puretv-controller-clients";
+    clients.id = "playlink-controller-clients";
     clients.hidden = true;
     const info = document.createElement("p");
     info.className = "ptv-host-info";
@@ -1274,11 +1274,11 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
     root.addEventListener("blur", suspend);
     document.addEventListener("visibilitychange", onVisibility);
     function render() {
-      root.PureTVControllerAdapter.renderClients(view.clients, frame.players, { language: "zh" });
+      root.PlayLinkControllerAdapter.renderClients(view.clients, frame.players, { language: "zh" });
       const stage = String(playing);
       if (view.element.dataset.playing !== stage) {
         view.element.dataset.playing = stage;
-        document.body.dataset.puretvPlaying = stage;
+        document.body.dataset.playlinkPlaying = stage;
       }
       const phoneSeat = frame.players.find((p) => p.connected && p.transport === "phone");
       view.status.hidden = !playing || frame.transport === "wifi";
@@ -1287,7 +1287,7 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
       const room = typeof info.url === "string" && /^https?:\/\//.test(info.url) ? info.url : "";
       view.phone.hidden = playing || frame.connected || !room;
       const joining = String(!view.phone.hidden);
-      if (document.body.dataset.puretvJoining !== joining) document.body.dataset.puretvJoining = joining;
+      if (document.body.dataset.playlinkJoining !== joining) document.body.dataset.playlinkJoining = joining;
       if (!view.phone.hidden) {
         const qr = typeof info.qr === "string" && info.qr.startsWith("data:image/png;base64,") ? info.qr : "";
         view.qr.hidden = !qr;
@@ -1349,8 +1349,8 @@ body[data-puretv-playing="true"] #tv-controls { display:none; }
         document.removeEventListener("visibilitychange", onVisibility);
         if (root.PureGame === hooks) {
           root.PureGame = previousHost;
-          delete document.body.dataset.puretvPlaying;
-          delete document.body.dataset.puretvJoining;
+          delete document.body.dataset.playlinkPlaying;
+          delete document.body.dataset.playlinkJoining;
         }
         view.element.remove();
         view.style.remove();
@@ -9950,7 +9950,7 @@ const Cine = (() => {
     // Letterbox and caption.
     g.fillStyle = '#05050b'; g.fillRect(0, 0, W, BAR); g.fillRect(0, H - BAR, W, BAR);
     if (sh.caption) caption(g, sh.caption, lt - (sh.capAt || 0), sh.len - (sh.capAt || 0) - 10);
-    if (S.t > 40) { g.globalAlpha = .5; ART.text(g, Input.mode === 'puretv' ? 'A: saltar' : Touch.enabled ? 'Toca para saltar' : 'Z: saltar', W - 4, 5, '#6a6688', 'right'); g.globalAlpha = 1; }
+    if (S.t > 40) { g.globalAlpha = .5; ART.text(g, Input.mode === 'playlink' ? 'A: saltar' : Touch.enabled ? 'Toca para saltar' : 'Z: saltar', W - 4, 5, '#6a6688', 'right'); g.globalAlpha = 1; }
   }
   // A tiny gate so the browser lets the music play: the cinematic starts on the first press.
   const Gate = { t: 0 };
@@ -10277,7 +10277,7 @@ const Title = (() => {
     // The sign drops in on its ropes once the letters are home.
     if (S.sign) drawSign(g, t, S.sign);
     if (t > INTRO && !(Touch.enabled && Touch.portrait)) {   // upright on a phone, the big button below says it
-      const msg = Input.mode === 'puretv' ? 'Pulsa A o START' : Touch.enabled ? 'Toca para empezar' : 'Pulsa Z o espacio', a = .55 + Math.sin(t / 14) * .45;
+      const msg = Input.mode === 'playlink' ? 'Pulsa A o START' : Touch.enabled ? 'Toca para empezar' : 'Pulsa Z o espacio', a = .55 + Math.sin(t / 14) * .45;
       const mw = ART.textWidth(msg) + 24, mx = Math.round((W - mw) / 2);
       g.fillStyle = 'rgba(16,12,24,.72)'; g.fillRect(mx, 157, mw, 13); g.fillRect(mx + 1, 156, mw - 2, 15);
       g.globalAlpha = .7 + a * .3; ART.text(g, msg, W / 2 + 4, 160, '#fff6d6', 'center', '#1b2430'); g.globalAlpha = 1;
@@ -10958,7 +10958,7 @@ const Mapa = (() => {
     const shut = wall && Save.locked(sel), playable = !far && !shut;
     // The tab on top that says how to go in.
     if (playable) {
-      const lab = Input.mode === 'puretv' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', w = ART.textWidth(lab) + 16, x = P.x + P.w - w - 8, y = P.y - 10, k = (t >> 4) % 2;
+      const lab = Input.mode === 'playlink' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', w = ART.textWidth(lab) + 16, x = P.x + P.w - w - 8, y = P.y - 10, k = (t >> 4) % 2;
       RR(g, x - 1, y - 1, w + 2, 12, OUT); RR(g, x, y, w, 11, '#4a6a2a'); RR(g, x, y, w, 1, '#7a9a4a'); RR(g, x, y + 1, 1, 10, '#6a8a3a');
       ART.text(g, lab, x + 5, y + 2, '#f4ffe0', 'left', '#1a2a10'); RR(g, x + w - 7 + k, y + 3, 1, 5, '#fff6d6'); RR(g, x + w - 6 + k, y + 4, 1, 3, '#fff6d6'); RR(g, x + w - 5 + k, y + 5, 1, 1, '#fff6d6');
     }
@@ -11042,7 +11042,7 @@ const Mapa = (() => {
   }
   // Taps: a place (on screen; the edge arrows step to the next one), or the plaque to go in.
   function hit(pt) {
-    const lb = Input.mode === 'puretv' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', tw = ART.textWidth(lb) + 16;
+    const lb = Input.mode === 'playlink' ? 'A: jugar' : Touch.enabled ? 'Toca: jugar' : 'Z: jugar', tw = ART.textWidth(lb) + 16;
     if (pt.y >= PANEL.y || (pt.y >= PANEL.y - 11 && pt.x >= PANEL.x + PANEL.w - tw - 9)) return 'panel';
     const wx = pt.x + cam.x; let best = -1, bd = 1e9;
     NODES.forEach((n, i) => { const nest = i === 8, dx = wx - n.x, dy = pt.y - (n.y - (nest ? 40 : 12)), d = Math.hypot(dx, dy * (nest ? .35 : 1)); if (d < (nest ? 34 : 22) && d < bd) { bd = d; best = i; } });
@@ -11311,8 +11311,8 @@ const Aprende = (() => {
     resbalon: { chips: [{ b: 'stick', dir: 'down', verb: 'agáchate' }, '+', { b: 'puff', lab: 'soplo', verb: 'pulsa' }], text: 'Agachada con {down}, pulsa {puff}: Bigotes se hace trineo.', use: 'Pasas huecos bajos a toda velocidad. Corriendo, basta {down}.' },
     sorbo2: { chips: [Object.assign({ pips: 2 }, SORBE)], text: 'Mantén {fish} más rato: el sorbo sube de nivel y llega más lejos.', use: 'Alcanzas cosas que antes estaban demasiado lejos.' },
     sorbo3: { chips: [Object.assign({ pips: 3 }, SORBE)], text: 'Mantén {fish} aún más: tercer nivel, ¡SÚPER! Llega lejísimos.', use: 'Hasta las cajas vienen volando desde lejos.' } };
-  const TOK = { puretv: { jump: 'A', fish: 'B', puff: 'X', down: '↓', up: '↑' }, keys: { jump: 'Z', fish: 'X', puff: 'C', down: '↓', up: '↑' }, pad: { jump: 'A', fish: 'X', puff: 'B', down: '↓', up: '↑' }, touch: { jump: 'salta', fish: 'sorbe', puff: 'soplo', down: '↓', up: '↑' } };
-  const mode = () => Input.mode === 'puretv' ? 'puretv' : Input.mode === 'touch' || (Touch.enabled && Input.mode !== 'pad') ? 'touch' : Input.mode === 'pad' ? 'pad' : 'keys';
+  const TOK = { playlink: { jump: 'A', fish: 'B', puff: 'X', down: '↓', up: '↑' }, keys: { jump: 'Z', fish: 'X', puff: 'C', down: '↓', up: '↑' }, pad: { jump: 'A', fish: 'X', puff: 'B', down: '↓', up: '↑' }, touch: { jump: 'salta', fish: 'sorbe', puff: 'soplo', down: '↓', up: '↑' } };
+  const mode = () => Input.mode === 'playlink' ? 'playlink' : Input.mode === 'touch' || (Touch.enabled && Input.mode !== 'pad') ? 'touch' : Input.mode === 'pad' ? 'pad' : 'keys';
   // The parchment's inks and the wood (as on the pause board).
   const OUT = '#140e18', WD = ['#24160f', '#3e2718', '#5c3c24', '#7e5634', '#a47444', '#c8965a'];
   const INK = '#3a2418', INK2 = '#7a5a3a', INKR = '#a8342a', INKG = '#3e6a2a', INKF = '#b09a74';
@@ -11690,7 +11690,7 @@ const Aprende = (() => {
   // How to skip, small in the bottom bar.
   function skipHint(g, l) {
     if (l.t < 24 || l.t > CINE - 8) return; const m = mode();
-    g.globalAlpha = .6; if (m === 'touch') ART.text(g, 'toca para saltar', W - 6, H - 14, '#8a86a8', 'right'); else { const w = ART.text(g, 'saltar', W - 6, H - 14, '#8a86a8', 'right'); cap(g, (m === 'pad' || m === 'puretv') ? 'A' : 'Z', W - 10 - w - 10, H - 15, 9, 10, (m === 'pad' || m === 'puretv')); }
+    g.globalAlpha = .6; if (m === 'touch') ART.text(g, 'toca para saltar', W - 6, H - 14, '#8a86a8', 'right'); else { const w = ART.text(g, 'saltar', W - 6, H - 14, '#8a86a8', 'right'); cap(g, (m === 'pad' || m === 'playlink') ? 'A' : 'Z', W - 10 - w - 10, H - 15, 9, 10, (m === 'pad' || m === 'playlink')); }
     g.globalAlpha = 1;
   }
   // The extreme close-up: Bigotes' eye, huge. The pupil snaps small with a glint, the iris floods with the
@@ -11818,7 +11818,7 @@ const Aprende = (() => {
         const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[c.dir], push = 4 + Math.round(Math.abs(Math.sin(t / 10)) * 3);
         Touch.disc(g, cx + d[0] * push, cy + d[1] * push + 1, 7, '#1b1420'); Touch.disc(g, cx + d[0] * push, cy + d[1] * push, 6, '#6fb8c8'); Touch.disc(g, cx + d[0] * push - 1, cy + d[1] * push - 1, 4, '#a8e0e8'); RR(g, cx + d[0] * push - 3, cy + d[1] * push - 3, 2, 1, '#ffffff');
         arrowMark(g, cx + d[0] * 13, cy + d[1] * 13, c.dir, '#f2c43d');
-      } else if ((m === 'pad' || m === 'puretv')) {
+      } else if ((m === 'pad' || m === 'playlink')) {
         const cx = x + 15, cy = y + 15; for (const [dx, dy] of [[0, 0], [-8, 0], [8, 0], [0, -8], [0, 8]]) RR(g, cx + dx - 5, cy + dy - 5, 10, 10, OUT);
         for (const [dx, dy, k] of [[0, 0, ''], [-8, 0, 'left'], [8, 0, 'right'], [0, -8, 'up'], [0, 8, 'down']]) { RR(g, cx + dx - 4, cy + dy - 4, 8, 8, k === c.dir ? '#f2c43d' : '#5a5e6a'); RR(g, cx + dx - 4, cy + dy - 4, 8, 1, k === c.dir ? '#fff3b8' : '#7a7e8a'); }
       } else cap(g, { left: '←', right: '→', up: '↑', down: '↓' }[c.dir], x + 5, y + 6, 20, 17);
@@ -11840,7 +11840,7 @@ const Aprende = (() => {
       Letra.text(g, c.lab, x + 15 - (ART.textWidth(c.lab) >> 1), y + 18, { color: c.hot ? '#ffe36a' : '#fff6d6', outline: '#120c18' });
     } else {
       const L0 = TOK[m][c.b], w = Math.max(18, ART.textWidth(L0) + 10);
-      cap(g, L0, x + 15 - (w >> 1), y + 6, (m === 'pad' || m === 'puretv') ? 18 : w, (m === 'pad' || m === 'puretv') ? 18 : 17, (m === 'pad' || m === 'puretv'));
+      cap(g, L0, x + 15 - (w >> 1), y + 6, (m === 'pad' || m === 'playlink') ? 18 : w, (m === 'pad' || m === 'playlink') ? 18 : 17, (m === 'pad' || m === 'playlink'));
       if (c.pips) for (let i = 0; i < 3; i++) { RR(g, x + 8 + i * 5, y, 3, 3, OUT); RR(g, x + 9 + i * 5, y + 1, 2, 2, i < c.pips ? (c.pips === 3 && i === 2 ? '#e0a020' : '#3a9ab0') : '#d8c498'); }
       if (c.hot) { g.globalAlpha = .5 + .5 * Math.sin(t / 4); RR(g, x + 4, y + 26, 22, 1, '#e0602a'); g.globalAlpha = 1; }
     }
@@ -12111,7 +12111,7 @@ const Aprende = (() => {
     ART.text(g, lab, x - 5, y + 3, '#fff4dc', 'right', OUT);
     const bx = x - w + 3;
     if (m === 'touch') { g.drawImage(Touch.bubble('ok', 20), bx, y - 3 + pulse); const ax = bx + 8 + ((t >> 3) & 1); for (let i = 0; i < 4; i++) RR(g, ax + i, y + 7 - 3 + i * 0 - (3 - i) + pulse, 1, (3 - i) * 2 + 1, i ? '#ffe36a' : '#ffffff'); }
-    else cap(g, (m === 'pad' || m === 'puretv') ? 'A' : 'Z', bx + 1, y + 1 + (pulse > 0 ? 1 : 0), 12, 11, (m === 'pad' || m === 'puretv'));
+    else cap(g, (m === 'pad' || m === 'playlink') ? 'A' : 'Z', bx + 1, y + 1 + (pulse > 0 ? 1 : 0), 12, 11, (m === 'pad' || m === 'playlink'));
   }
   function cardDraw(g, l) {
     const s = l.t - CINE, t = l.rt, f = feel(l.power), P = Player, px = Math.round(P.x - Cam.x) + 5, py = Math.round(P.y - Cam.y) + 8;
@@ -12171,7 +12171,7 @@ const Aprende = (() => {
 // las palabras grandes de celebración; cada letra se puede aplastar, mover y hacer gotear por separado.
 'use strict';
 function glupText(value) {
-  return globalThis.PureTVChinese?.translate(String(value)) ?? String(value);
+  return globalThis.PlayLinkChinese?.translate(String(value)) ?? String(value);
 }
 const Letra = (() => {
   // 9 rows: 0-6 up to the baseline (capitals are 7 tall, lowercase x-height rows 2-6), 7-8 descenders.
@@ -16107,7 +16107,7 @@ const Pausa = (() => {
     for (const n of P.notes) if (n.t > 0) { g.globalAlpha = 1 - n.t / n.life; Letra.text(g, '♪', Math.round(n.x), Math.round(n.y), { color: '#fff6d6', shadow: INK }); g.globalAlpha = 1; }
     crias(g, t); times(g); tricks(g, t); tip(g, t);
     // How to drive it, on a tag hanging under the board.
-    const hint = (Input.mode === 'pad' || Input.mode === 'puretv') ? 'A vale · Start sigue' : Touch.enabled ? 'Toca una opción' : '↑↓ elige · Z vale · Esc sigue', hw = ART.textWidth(hint) + 12, hx = Math.round(W / 2 - hw / 2), hy = B.y + B.h + 2;
+    const hint = (Input.mode === 'pad' || Input.mode === 'playlink') ? 'A vale · Start sigue' : Touch.enabled ? 'Toca una opción' : '↑↓ elige · Z vale · Esc sigue', hw = ART.textWidth(hint) + 12, hx = Math.round(W / 2 - hw / 2), hy = B.y + B.h + 2;
     RR(g, hx + 5, hy - 2, 1, 3, '#8a6a44'); RR(g, hx + hw - 6, hy - 2, 1, 3, '#8a6a44');
     RR(g, hx - 1, hy + 1, hw + 2, 12, OUT); RR(g, hx, hy + 2, hw, 10, WD[2]); RR(g, hx, hy + 2, hw, 1, WD[4]);
     ART.text(g, hint, W / 2, hy + 3, '#f4e6c0', 'center', OUT);
@@ -18562,7 +18562,7 @@ const Game = {
   },
   title() { Game.state = 'title'; Game.titleT = 0; Game.titleParts = []; Sound.playMusic('march'); Sound.ambiente('atardecer', { vol: .8 }); },
   frame(now) {
-    if (typeof PureTVGLUP !== 'undefined') PureTVGLUP.poll();
+    if (typeof PlayLinkGLUP !== 'undefined') PlayLinkGLUP.poll();
     const dt = Math.min(100, now - Game.last); Game.last = now; Game.acc += dt;
     let steps = 0;
     while (Game.acc >= 1000 / 60 && steps < 4) { Game.acc -= 1000 / 60; Input.pollPad(); Game.update(); Input.endFrame(); steps++; }
@@ -18571,7 +18571,7 @@ const Game = {
     requestAnimationFrame(Game.frame);
   },
   update() {
-    // pureTV: rule clocks and fade transitions stop while the pause menu is active.
+    // PlayLink: rule clocks and fade transitions stop while the pause menu is active.
     if (Game.paused) { Game.updatePause(); Touch.updateButtons(); Game.updateShell(); return; }
     Game.t++;
     if (Input.pressed.mute) Game.toggleMute();
@@ -18845,7 +18845,7 @@ const Game = {
   noteRaw(e) { return (e.kind === 'ruca' ? L.def.ruca : L.def.signs)[e.idx] || ''; },
   signText(idx, rawText) {
     const def = L.def; const raw = rawText !== undefined && rawText !== null ? rawText : (def.signs[idx] || ''); const m = Input.mode;
-    const map = m === 'puretv' ? { move: 'Flechas', jump: 'A', fish: 'B', puff: 'X', up: 'arriba', down: 'abajo' } : m === 'touch' ? { move: 'El nenúfar', jump: '«salta»', fish: '«sorbe»', puff: 'el soplo', up: '▲', down: '▼' } : m === 'pad' ? { move: 'El stick', jump: 'A', fish: 'X', puff: 'B', up: 'arriba', down: 'abajo' } : { move: 'Flechas', jump: 'Z o espacio', fish: 'X', puff: 'C', up: '↑', down: '↓' };
+    const map = m === 'playlink' ? { move: 'Flechas', jump: 'A', fish: 'B', puff: 'X', up: 'arriba', down: 'abajo' } : m === 'touch' ? { move: 'El nenúfar', jump: '«salta»', fish: '«sorbe»', puff: 'el soplo', up: '▲', down: '▼' } : m === 'pad' ? { move: 'El stick', jump: 'A', fish: 'X', puff: 'B', up: 'arriba', down: 'abajo' } : { move: 'Flechas', jump: 'Z o espacio', fish: 'X', puff: 'C', up: '↑', down: '↓' };
     return glupText(raw).replace(/\{(\w+)\}/g, (_, k) => glupText(map[k] || k)).replace('▲', '↑').replace('▼', '↓');
   },
   // ---------------------------------------------------------------- Dibujo
@@ -19142,8 +19142,8 @@ const Game = {
 };
 
 addEventListener('DOMContentLoaded', () => Game.init());
-</script><script>// pureTV input is sampled exactly once by Game.frame; QA only reads this cached frame.
-const PureTVGLUP = (() => {
+</script><script>// PlayLink input is sampled exactly once by Game.frame; QA only reads this cached frame.
+const PlayLinkGLUP = (() => {
   let frames = 0;
   const errors = [];
   addEventListener('error', e => errors.push(String(e.error?.message || e.message)));
@@ -19167,7 +19167,7 @@ const PureTVGLUP = (() => {
       controller.setPlaying(Game.state === 'play' && !Game.paused);
       const frame = controller.poll();
       if (frame.cancelled) return;
-      if (frame.connected && Object.values(frame.pressed).some(Boolean)) Input.mode = 'puretv';
+      if (frame.connected && Object.values(frame.pressed).some(Boolean)) Input.mode = 'playlink';
       if (!Game.paused && Object.values(frame.pressed).some(Boolean)) Sound.suspend(false);
       const map = { LEFT:'left', RIGHT:'right', UP:'up', DOWN:'down', A:'jump', B:'fish', X:'puff',
         START:Game.state === 'play' ? 'pause' : 'confirm', Y:Game.state === 'play' && !Game.paused ? 'mute' : 'pause' };

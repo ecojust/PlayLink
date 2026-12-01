@@ -68,7 +68,7 @@ def configuration():
         raise Failure("The emulator matrix is not the reviewed fixed set")
     if (config["fixturePackage"], config["fixtureMinSdk"], config["fixtureTargetSdk"],
             config["buildTools"], config["buildPlatform"], config["minimumFreeBytes"]) != (
-            "org.puretv.compatfixture", 19, 28, "35.0.0", "android-35", 10 * 1024**3):
+            "org.playlink.compatfixture", 19, 28, "35.0.0", "android-35", 10 * 1024**3):
         raise Failure("Fixture or disk requirements differ from the reviewed configuration")
     for key, (sdk, tag) in expected.items():
         image = config["images"][key]
@@ -84,7 +84,7 @@ def configuration():
     manifest = ET.parse(FIXTURES / "AndroidManifest.xml").getroot()
     sdk = manifest.find("uses-sdk")
     app = manifest.find("application")
-    if (manifest.attrib.get("package") != "org.puretv.compatfixture"
+    if (manifest.attrib.get("package") != "org.playlink.compatfixture"
             or sdk is None or app is None or list(app)
             or sdk.attrib.get(ANDROID_NS + "minSdkVersion") != "19"
             or sdk.attrib.get(ANDROID_NS + "targetSdkVersion") != "28"
@@ -354,7 +354,7 @@ def fixture_apks(run, config, sdk, work):
     run.command("fixture-key", ["keytool", "-genkeypair", "-noprompt", "-keystore", key,
         "-storepass", "android", "-keypass", "android", "-alias", "fixture", "-keyalg", "RSA",
         "-keysize", "2048", "-sigalg", "SHA256withRSA", "-validity", "2",
-        "-dname", "CN=pureTV disposable emulator fixture"], timeout=60)
+        "-dname", "CN=PlayLink disposable emulator fixture"], timeout=60)
     apks = []
     metadata = {"package": config["fixturePackage"], "signing": "ephemeral-test-key-not-release",
                 "apksUploaded": False, "keyUploaded": False, "versions": []}
@@ -432,12 +432,12 @@ def main(argv=None):
     try:
         if (platform.system() != "Linux" or os.environ.get("GITHUB_ACTIONS") != "true"
                 or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
-                or os.environ.get("PURETV_EMULATOR_TEST") != "1"):
+                or os.environ.get("PLAYLINK_EMULATOR_TEST") != "1"):
             raise Failure("Execution requires the explicit isolated GitHub-hosted Linux emulator job")
         if any(name in os.environ for name in ADB_OVERRIDES):
             raise Failure("ADB server override variables are forbidden")
         temp_root = Path(os.environ["RUNNER_TEMP"]).resolve()
-        work = Path(tempfile.mkdtemp(prefix="puretv-emulator-", dir=temp_root))
+        work = Path(tempfile.mkdtemp(prefix="playlink-emulator-", dir=temp_root))
         summary["host"] = {"os": platform.system(), "release": platform.release(), "architecture": platform.machine(),
                            "freeBytesBeforeSetup": shutil.disk_usage(work).free}
         if summary["host"]["freeBytesBeforeSetup"] < config["minimumFreeBytes"]:
@@ -495,7 +495,7 @@ def main(argv=None):
         for port in (5554, 5555):
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as check:
                 check.bind(("127.0.0.1", port))
-        avd = "puretv-compatibility"
+        avd = "playlink-compatibility"
         run.command("avd-create", [avdmanager, "create", "avd", "--name", avd, "--package", image["package"]],
                     timeout=120, input_text="no\n")
         summary["stage"] = "boot"

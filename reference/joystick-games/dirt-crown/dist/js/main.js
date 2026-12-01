@@ -335,7 +335,7 @@ function pause() {
     sfx.click();
     UI.pauseMenu(() => { app.paused = false; }, () => { app.paused = false; app.startEvent(app.ev); }, () => { app.paused = false; stopRaceAudio(); hud.show(false); if (app.ev.free) app.toTitleOrHub(); else app.toHub('races'); }, app.ev.free);
 }
-// pureTV lifecycle owns background/focus cancellation and explicit resume.
+// PlayLink lifecycle owns background/focus cancellation and explicit resume.
 $('h-pause').addEventListener('click', (e) => { e.stopPropagation(); pause(); });
 
 // ------------------------------------------------------------------ input presses

@@ -3,7 +3,7 @@ import { TowerScene } from './scene.js';
 import { floors, createRun, move, strike, guard, advance, buy, wares, keyNames, enemyStats, directions, readCheckpoint } from './tower.js';
 
 const id = name => document.getElementById(name);
-const key = 'puretv.sabertower.checkpoint.v1';
+const key = 'playlink.sabertower.checkpoint.v1';
 let checkpoint;
 try { checkpoint = readCheckpoint(localStorage.getItem(key)); } catch {}
 let run = checkpoint ?? createRun(), menu = '', selection = 0, actions = [];

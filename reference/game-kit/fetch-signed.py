@@ -15,7 +15,7 @@ import subprocess
 import tempfile
 import zipfile
 
-REPOSITORY = 'ecojust/pureTV'
+REPOSITORY = 'ecojust/PlayLink'
 REPO = Path(__file__).resolve().parents[2]
 MAX_APK_BYTES = 10_000_000
 
@@ -108,7 +108,7 @@ def fetch_bundle(api, *, run_id, slug, source_sha, build_tools, expected_cert):
     require(type(apk_entry.get('size')) is int and 0 < apk_entry['size'] < MAX_APK_BYTES, 'APK exceeds size limit')
     raw = decode_blob(api('git/blobs/' + apk_entry['sha']), apk_entry['sha'], MAX_APK_BYTES - 1)
     require(type(receipt.get('bytes')) is int and receipt['bytes'] == len(raw) and receipt.get('sha256') == digest(raw), 'APK digest/size differs from receipt')
-    with tempfile.TemporaryDirectory(prefix='puretv-download-verify-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='playlink-download-verify-') as temporary:
         apk = Path(temporary) / apk_name
         apk.write_bytes(raw)
         with zipfile.ZipFile(apk) as archive:
@@ -182,7 +182,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--build-tools', type=Path, default=Path(os.environ.get('ANDROID_HOME', '/workspace/scratch/usedcar-android-sdk')) / 'build-tools/34.0.0')
     args = parser.parse_args()
-    pin = (REPO / 'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    pin = (REPO / 'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     bundle = fetch_bundle(github_read, run_id=args.run_id, slug=args.slug, source_sha=args.source_sha,
                           build_tools=args.build_tools, expected_cert=pin)
     print(json.dumps(store_bundle(bundle, args.output)))

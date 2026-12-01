@@ -1,4 +1,4 @@
-// The nine physical pureTV buttons stay independent; X/Y are not A/B aliases.
+// The nine physical PlayLink buttons stay independent; X/Y are not A/B aliases.
 export function mapController(frame, dt, settings = {}) {
   const b = frame.buttons || {}, p = frame.pressed || {};
   const fine = !!b.B, horizontal = Number(!!b.RIGHT) - Number(!!b.LEFT);

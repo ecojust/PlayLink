@@ -14,7 +14,7 @@
     "targetSdk": 29,
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520954196,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45520954196",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45520954196",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -56,18 +56,18 @@
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520887546,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos-verification.json",
     "files": [
       {
         "file": "dirt-crown-macos.dmg",
         "bytes": 3137433,
         "sha256": "553603328ff3f4087b90cda5811763a6f049a4526af7eb80fd2391ca94c0d1df",
         "assetId": 789495975,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dirt-crown/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dirt-crown/packages.json"
   },
   "windows": {
     "version": "0.1.3",
@@ -76,18 +76,18 @@
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520887500,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dirt-crown-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-windows-verification.json",
     "files": [
       {
         "file": "dirt-crown-windows-x64-setup.exe",
         "bytes": 1708174,
         "sha256": "23273a4b8df638a082685471b9a1421ec7c30029cbc2e7855d52e2cef3855382",
         "assetId": 789498634,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/dirt-crown-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/dirt-crown-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dirt-crown/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/dirt-crown/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

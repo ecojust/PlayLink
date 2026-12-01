@@ -1,6 +1,6 @@
 # pureTV Manager 0.10.0 发布验收
 
-版本标签 `desktop-v0.10.0` 指向提交 `3d1f5ff4451bd0d1d2eada963c6c1c92614619a0`。正式构建使用该提交同时生成 Windows x64 安装版和便携版、两种处理器架构的 macOS DMG 以及 Linux x64 DEB。[发布准备](https://github.com/ecojust/pureTV/pull/120) · [发行构建](https://github.com/ecojust/pureTV/actions/runs/46158828369)
+版本标签 `desktop-v0.10.0` 指向提交 `3d1f5ff4451bd0d1d2eada963c6c1c92614619a0`。正式构建使用该提交同时生成 Windows x64 安装版和便携版、两种处理器架构的 macOS DMG 以及 Linux x64 DEB。[发布准备](https://github.com/ecojust/PlayLink/pull/120) · [发行构建](https://github.com/ecojust/PlayLink/actions/runs/46158828369)
 
 ## 本地游戏与设备 MCP
 
@@ -14,7 +14,7 @@ Chromium 读取生产前端两处「复制」按钮写入的剪贴板。设备�
 
 ## 正式发布和离线电视部署
 
-GitHub 于 2026-11-28 15:33:06 UTC 将 0.10.0 公开并设为 Latest。Windows x64 与两种 macOS 架构均通过实际升级和重启测试。四平台打包后，发布工作流把同批生成的 Linux DEB 安装到测试机。测试机在仅有回环网络的环境里离线打开俄罗斯方块，通过已安装的管理器向 Android TV 模拟器部署游戏，并核对电视上实际安装的 APK。[正式安装包及校验清单](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.0) · [运行记录](https://github.com/ecojust/pureTV/actions/runs/46158828369)
+GitHub 于 2026-11-28 15:33:06 UTC 将 0.10.0 公开并设为 Latest。Windows x64 与两种 macOS 架构均通过实际升级和重启测试。四平台打包后，发布工作流把同批生成的 Linux DEB 安装到测试机。测试机在仅有回环网络的环境里离线打开俄罗斯方块，通过已安装的管理器向 Android TV 模拟器部署游戏，并核对电视上实际安装的 APK。[正式安装包及校验清单](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.0) · [运行记录](https://github.com/ecojust/PlayLink/actions/runs/46158828369)
 
 从公开链接分别下载五个安装包，共 54,882,370 字节。每个文件的大小与 GitHub 记录相符，SHA-256 与发布清单及 GitHub 的资产摘要一致。拆包核对了 Windows、macOS、Linux 的处理器架构和嵌入版本号。[逐包记录](public-downloads.json)
 

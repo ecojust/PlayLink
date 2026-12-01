@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 
-const require = createRequire(process.env.PURETV_PACKAGE || new URL('../../../desktop/package.json', import.meta.url));
+const require = createRequire(process.env.PLAYLINK_PACKAGE || new URL('../../../desktop/package.json', import.meta.url));
 export const { chromium } = require('playwright');
 export const { PNG } = require('pngjs');
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -68,14 +68,14 @@ export async function preparePage(browser, url, { metrics = false, viewport = { 
   page.on('response', response => { if (response.status() >= 400) network.push({ url:response.url(), status:response.status() }); });
   page.on('requestfailed', request => network.push({ url:request.url(), error:request.failure()?.errorText }));
   await page.goto(url, { waitUntil:'load' });
-  await page.waitForFunction(() => typeof window.PureTVQA?.snapshot === 'function', null, { timeout:15000 });
+  await page.waitForFunction(() => typeof window.PlayLinkQA?.snapshot === 'function', null, { timeout:15000 });
   await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
   return { context, page, errors, network, consoleErrors };
 }
 export async function snapshot(page) {
   return page.evaluate(() => {
-    const state = window.PureTVQA.snapshot();
-    if (!state || typeof state !== 'object' || typeof state.phase !== 'string') throw new Error('PureTVQA.snapshot() must return a serializable object with phase');
+    const state = window.PlayLinkQA.snapshot();
+    if (!state || typeof state !== 'object' || typeof state.phase !== 'string') throw new Error('PlayLinkQA.snapshot() must return a serializable object with phase');
     return JSON.parse(JSON.stringify(state));
   });
 }
