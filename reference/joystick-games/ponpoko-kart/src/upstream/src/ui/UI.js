@@ -491,7 +491,6 @@ export class UI {
     addChars(rowB, '卡丁车', 4);
     logo.append(rowA, rowB);
     logo.appendChild(h('div', 'pk-logo__leaf'));
-    logo.appendChild(h('div', 'pk-logo__en', 'PONPOKO KART'));
     const ribbon = h('div', 'pk-logo__ribbon');
     ribbon.appendChild(h('span', 'pk-logo__ribbon-end pk-logo__ribbon-end--l'));
     ribbon.appendChild(h('span', 'pk-logo__ribbon-end pk-logo__ribbon-end--r'));
