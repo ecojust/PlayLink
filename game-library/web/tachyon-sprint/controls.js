@@ -74,6 +74,28 @@
     'went past the track limits': '驶出了赛道',
     'were put back on the road': '被重置到赛道',
   };
+  const rivalPaces = {
+    'about 3 s a lap slower than your pace': '对手每圈比你慢约 3 秒',
+    'at your pace': '对手与你的速度相当',
+    'about 2 s a lap quicker than your pace': '对手每圈比你快约 2 秒',
+  };
+  function rivalLevel(level) {
+    return level === 'the gentlest level' ? '最低难度' : `难度 ${level.slice(6, -6)}/10`;
+  }
+  function qualifyingPace(text) {
+    return text.replace(/^: your rivals are set (about 3 s a lap slower than your pace|at your pace|about 2 s a lap quicker than your pace)(.*)\.$/,
+      (original, pace, detail) => {
+        const level = detail.match(/the gentlest level|level \d+(?:\.\d+)? of 10/)?.[0];
+        if (!level) return original;
+        if (detail.includes('this lap moved your place')) {
+          return `：${rivalPaces[pace]}，维持${rivalLevel(level)}。本圈仅改变你的发车顺序。`;
+        }
+        if (detail.endsWith('as before this lap')) {
+          return `：${rivalPaces[pace]}，维持排位前的${rivalLevel(level)}。`;
+        }
+        return `：${rivalPaces[pace]}。根据本圈表现，对手设为${rivalLevel(level)}。`;
+      });
+  }
   const menuPatterns = [
     [/^(\d+) drivers? in the world$/, '全球共有 $1 名车手'],
     [/^(\d+) drivers? in (.+)$/, '$2共有 $1 名车手'],
@@ -96,6 +118,9 @@
           !parent.closest('#result td:nth-child(3), #result td:nth-child(5), .board td[colspan], .board td:nth-child(4)')) continue;
       const label = node.data.trim();
       let translated = menuText.get(label) ?? raceText.get(label) ?? label;
+      if (node.previousSibling?.id === 'quali-difficulty') {
+        translated = qualifyingPace(label);
+      }
       if (parent?.matches('#grid-place') && gridPlaces.includes(label)) {
         translated = `第 ${gridPlaces.indexOf(label) + 1} 位`;
       }
