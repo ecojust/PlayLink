@@ -98,9 +98,9 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <!-- game-index:start -->
 
-**59 games**
+**60 games**
 
-[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (14)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
+[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (15)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -141,7 +141,7 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <a id="controller-action"></a>
 
-### Action, RPGs and exploration (14)
+### Action, RPGs and exploration (15)
 
 <table>
   <tr>
@@ -157,15 +157,15 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html"><img src="game-library/web/harbor-kitchen/thumb.png" width="180" alt=""><br>Harbor Kitchen</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/long-wind/tv.html"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html"><img src="game-library/web/micro-wilds/thumb.png" width="180" alt=""><br>Underleaf</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>Thread &amp; Thimble</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>Thread &amp; Thimble</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
-    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>

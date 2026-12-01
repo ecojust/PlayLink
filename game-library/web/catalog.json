@@ -12617,6 +12617,63 @@
       ]
     },
     {
+      "id": "harbor-kitchen",
+      "zh": "码头晚班",
+      "en": "Harbor Kitchen",
+      "author": "PlayLink",
+      "category": "action",
+      "playUrl": "https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html",
+      "versionCode": 1,
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/harbor-kitchen/README.md",
+          "bytes": 1007,
+          "sha256": "d120edb143015c5fe36cdc8fa556f0eb631fda94f9926eab8150c0647582aa00"
+        },
+        {
+          "path": "web/harbor-kitchen/android-entry.html",
+          "bytes": 1049,
+          "sha256": "26733aec98dd9647688777e09a5485088e913368f9cb75a32e39258bf16fdfd1"
+        },
+        {
+          "path": "web/harbor-kitchen/art.js",
+          "bytes": 8771,
+          "sha256": "6cb1364e388f23e751627cdac330d9281c8ac18eafb8198ca3bd1d78fab06bff"
+        },
+        {
+          "path": "web/harbor-kitchen/game-config.json",
+          "bytes": 391,
+          "sha256": "0d6b38c4fb63845e09d10f5f73293f486204fdef3740e4cf9201d6736ea3f1a9"
+        },
+        {
+          "path": "web/harbor-kitchen/game.js",
+          "bytes": 5928,
+          "sha256": "d8d9e9db805910ae8c58af121dc7a2de5f5e1baee5bd1d4f0a9b223a5ae0ce82"
+        },
+        {
+          "path": "web/harbor-kitchen/model.js",
+          "bytes": 5351,
+          "sha256": "45f2c6e91999818cc7fcf121894f3aff957133b7b26cac3d7cb8e768036c3960"
+        },
+        {
+          "path": "web/harbor-kitchen/style.css",
+          "bytes": 1542,
+          "sha256": "d39464490f7a5a5279bbbab72df1031824e0632b03d3f72100b2ae5c8224634a"
+        },
+        {
+          "path": "web/harbor-kitchen/thumb.png",
+          "bytes": 91296,
+          "sha256": "9c1361f35d887912331a93417ede0b081798931a40e3f0bb5cf0ef9056b9a486"
+        },
+        {
+          "path": "web/harbor-kitchen/tv.html",
+          "bytes": 1049,
+          "sha256": "26733aec98dd9647688777e09a5485088e913368f9cb75a32e39258bf16fdfd1"
+        }
+      ]
+    },
+    {
       "id": "long-wind",
       "zh": "长风 · Long Wind",
       "en": "长风 · Long Wind",

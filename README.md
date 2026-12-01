@@ -98,9 +98,9 @@
 
 <!-- game-index:start -->
 
-**59 款游戏**
+**60 款游戏**
 
-[竞速与体育（19）](#controller-racing) · [动作、角色扮演与探索（14）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
+[竞速与体育（19）](#controller-racing) · [动作、角色扮演与探索（15）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
@@ -141,7 +141,7 @@
 
 <a id="controller-action"></a>
 
-### 动作、角色扮演与探索（14）
+### 动作、角色扮演与探索（15）
 
 <table>
   <tr>
@@ -157,15 +157,15 @@
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/claude-of-tanks/tv.html"><img src="game-library/web/claude-of-tanks/thumb.png" width="180" alt=""><br>Claude of Tanks</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html"><img src="game-library/web/harbor-kitchen/thumb.png" width="180" alt=""><br>码头晚班</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/long-wind/tv.html"><img src="game-library/web/long-wind/thumb.png" width="180" alt=""><br>长风 · Long Wind</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html"><img src="game-library/web/micro-wilds/thumb.png" width="180" alt=""><br>露境</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/saltline/tv.html"><img src="game-library/web/saltline/thumb.png" width="180" alt=""><br>Saltline</a></td>
-    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>针脚小径</a></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html"><img src="game-library/web/thread-and-thimble/thumb.png" width="180" alt=""><br>针脚小径</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/valle-morta/tv.html"><img src="game-library/web/valle-morta/thumb.png" width="180" alt=""><br>Valle Morta</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
-    <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
