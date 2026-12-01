@@ -87,8 +87,34 @@ jobs:
       - name: Install UI tools, KVM and an Android TV image before disconnecting
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y xvfb openbox xdotool python3-pyatspi python3-pil tesseract-ocr tesseract-ocr-chi-sim libatk-adaptor dbus-x11 xauth x11-utils imagemagick libgl1-mesa-dri fonts-noto-cjk locales "$RUNNER_TEMP"/installer/*.deb
+          packages=(xvfb openbox xdotool python3-pyatspi python3-pil tesseract-ocr tesseract-ocr-chi-sim
+                    libatk-adaptor dbus-x11 xauth x11-utils imagemagick libgl1-mesa-dri fonts-noto-cjk
+                    locales "$RUNNER_TEMP"/installer/*.deb)
+          sudo tee /etc/apt/apt.conf.d/99puretv-ci >/dev/null <<'APT'
+          Acquire::Retries "1";
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          APT::Update::Error-Mode "any";
+          APT
+          download_dependencies() {
+            sudo timeout --kill-after=10s 120s apt-get update &&
+              sudo timeout --kill-after=10s 360s apt-get install --download-only -y "${packages[@]}"
+          }
+          if ! download_dependencies; then
+            echo "::warning::Could not fetch Ubuntu package indexes or dependencies. Retrying with the Ubuntu Azure HTTPS mirror."
+            cat > "$RUNNER_TEMP/puretv-ubuntu.list" <<'SOURCES'
+          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble main restricted universe multiverse
+          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
+          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble-backports main restricted universe multiverse
+          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://azure.archive.ubuntu.com/ubuntu noble-security main restricted universe multiverse
+          SOURCES
+            sudo tee -a /etc/apt/apt.conf.d/99puretv-ci >/dev/null <<APT
+          Dir::Etc::sourcelist "$RUNNER_TEMP/puretv-ubuntu.list";
+          Dir::Etc::sourceparts "-";
+          APT
+            download_dependencies
+          fi
+          sudo apt-get install -y "${packages[@]}"
           sudo locale-gen zh_CN.UTF-8
           sudo chmod a+rw /dev/kvm
           sdktools="$ANDROID_HOME/cmdline-tools/latest/bin"
