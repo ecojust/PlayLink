@@ -64,7 +64,7 @@ export async function checkGameDeployment(check, snapshot, withoutAdb) {
     assert.deepEqual(await feedback(page).locator('[data-deploy-step]').evaluateAll(steps=>steps.map(s=>s.dataset.state)),['done','active','pending']);
     assert.match(await feedback(page).innerText(),/正在安装到电视/);
     const device=snapshot().device;
-    assert.equal(await feedback(page).locator('.deployment-target').innerText(),'Tetris · '+device.serial+' · 当前用户 '+device.userId);
+    assert.equal(await feedback(page).locator('.deployment-target').innerText(),'俄罗斯方块 · '+device.serial+' · 当前用户 '+device.userId);
     assert.deepEqual(await page.evaluate(()=>window.__deployInstalls),[
       {request:{action:'install',paths:[apkPath]},expectedTarget:{serial:device.serial,userId:device.userId}},
     ]);
