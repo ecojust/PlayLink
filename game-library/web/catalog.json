@@ -23367,8 +23367,8 @@
         },
         {
           "path": "web/starbase-spooky/android-entry.html",
-          "bytes": 201923,
-          "sha256": "981f3a06a67db32669271428ebd9bc6156ca5e9452db9323e84be59fdf3410ef"
+          "bytes": 202000,
+          "sha256": "afe73a83d98da45dc4af968cbc5d15328b53e2642f74b24badd796bb680f99b8"
         },
         {
           "path": "web/starbase-spooky/art/bg/deck.webp",
@@ -24422,8 +24422,8 @@
         },
         {
           "path": "web/starbase-spooky/tv.html",
-          "bytes": 202074,
-          "sha256": "306b3081acd4569a08e5d6153da2cb1b3e17dc786067c4f61a756a4d073b61aa"
+          "bytes": 202151,
+          "sha256": "5d2171c4916861c9000450a447cb1e8bc936ea770734866a3b59d2911235b047"
         }
       ]
     },
