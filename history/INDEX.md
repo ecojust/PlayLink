@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-12-01-005](2026-12-01-005.md) | in_progress | 桌面软件改名 PlayLink 并发布新版 | PlayLink 0.10.8 更名完成，220 项界面测试通过，正在验证跨平台安装包。 |
+| [2026-12-01-005](2026-12-01-005.md) | completed | 桌面软件改名 PlayLink 并发布新版 | [PlayLink 0.10.8](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8) 已发布，五个安装包的公开下载校验通过。旧版需手动升级一次。[发布验收](../desktop/docs/release-0.10.8-evidence/) |
 | [2026-12-01-004](2026-12-01-004.md) | completed | 更正游戏专栏的手柄接入方式 | 中英文简介均已改为 pureTV Wi-Fi 手柄与兼容 TCP Socket 协议接入，协议链接和 57 张游戏卡片通过校验。 |
 | [2026-12-01-003](2026-12-01-003.md) | completed | 未查到明令禁止分发的游戏可先上架 | 已写入规则并核实线上 57 款，Tachyon Sprint 已上架且标注授权状态。[PR #178](https://github.com/ecojust/pureTV/pull/178) |
 | [2026-12-01-002](2026-12-01-002.md) | completed | 精简手柄测试和更新面板，统一游戏手柄 SDK 并提供存档接口 | 56 款网页游戏、54 款项目 APK 和两款专用 Android 构建已验收。[PR #174](https://github.com/ecojust/pureTV/pull/174) |
