@@ -164,7 +164,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/wildbrush/tv.html"><img src="game-library/web/wildbrush/thumb.png" width="180" alt=""><br>Wildbrush</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html"><img src="game-library/web/micro-wilds/thumb.png" width="180" alt=""><br>露境</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
   </tr>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>露境 · Underleaf</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script src="../playlink-gamepad.js"></script>
+<script type="module" src="./game.js"></script>
+<body>
+<canvas id="world" aria-label="温室地形"></canvas>
+<header><div class="brand">露境 <small>UNDERLEAF</small></div><button id="pause" aria-label="暂停">Ⅱ</button></header>
+<aside id="hud"><div id="region"></div><b id="objective"></b><div id="stats"></div><progress id="health" max="100" value="100" aria-label="生命值"></progress></aside>
+<canvas id="map" width="160" height="160" aria-label="小地图"></canvas>
+<div id="connection"></div>
+<footer><div id="hint" aria-live="polite"></div><div>WASD 移动　空格 攻击　E 互动　C 制作　R 骑乘　Q 治疗</div></footer>
+<section id="panel"><div class="caption">温室搜救行动</div><h1>露境</h1><p>暴雨毁掉了缩小实验的中继站。你醒在湿泥中，收音机里只剩一句话：「沿着水渠去温室。我把返程电芯留在了灯塔。」</p><button id="start" disabled>进入温室</button><p class="controls">方向键 / WASD 移动 · 空格攻击 · E 互动<br>C 制作 · R 骑乘 · Q 治疗 · Esc 暂停</p><div id="room"></div></section>
+</body>
+</html>
