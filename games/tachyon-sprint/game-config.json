@@ -1,0 +1,17 @@
+{
+  "id": "tachyon-sprint",
+  "name": "Tachyon Sprint",
+  "nameEn": "Tachyon Sprint",
+  "category": "racing",
+  "packageName": "com.puretv.g8d5b185a6d",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "actions": 4,
+  "players": 1,
+  "actionA": "手刹 / 确认",
+  "actionAEn": "Handbrake / Confirm",
+  "actionB": "刹车 / 返回",
+  "actionBEn": "Brake / Back",
+  "phoneControllerButtons": 9,
+  "upstream": "https://github.com/satyam-fp/race"
+}
