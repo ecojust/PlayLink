@@ -90,6 +90,81 @@
   quickRace();
   translateMenu();
 
+  const raceText = new Map(Object.entries({
+    'Ready in a moment': '即将就绪',
+    'Warming up the track: drawing every corner once': '正在预载赛道弯道',
+    'Between the corners': '弯道之间',
+    'Starting the engine': '正在启动引擎',
+    'Downloading the circuit': '正在下载赛道',
+    'Setting out the circuit': '正在准备赛道',
+    'Downloading the program': '正在下载程序',
+    "Loading from this browser's saved copy": '正在从浏览器缓存加载',
+    'The program comes first, then the circuit': '先加载程序，再加载赛道',
+    'Your browser keeps what is downloaded: a later visit fetches little or nothing.':
+      '浏览器会缓存已下载的资源，下次打开时通常无需重新下载。',
+    'This step is slow the first time on some computers. Your browser keeps part of its work, so a later visit is usually quicker.':
+      '部分电脑首次执行此步骤较慢。浏览器会缓存部分结果，下次打开通常更快。',
+    'ONE FLYING LAP SETS YOUR RIVALS’ PACE': '跑完一圈即可设定对手速度',
+    'PAUSE: SKIP TO THE RACE': '按暂停键跳过排位，直接比赛',
+    'BACKSPACE: SKIP TO THE RACE': '按退格键跳过排位，直接比赛',
+    'GHOST: YOUR BEST': '幽灵车：个人最快圈',
+    'GHOST AT THE LINE': '幽灵车已在起跑线就位',
+    'NO GHOST YET': '暂无幽灵车',
+    'FINAL LAP': '最后一圈',
+    'BACK ON THE ROAD': '已回到赛道',
+    'NEW GHOST': '已更新幽灵车',
+    'DID NOT FINISH': '未完成比赛',
+    'GAMEPAD CONNECTED': '手柄已连接',
+    'A NEW VERSION IS OUT: RELOAD THE PAGE TO GET IT': '已有新版本，重新加载页面即可更新',
+    'QUALIFYING SKIPPED · YOUR RIVALS FIND YOUR PACE DURING THE FIRST LAP':
+      '已跳过排位赛 · 对手会在第一圈适应你的速度',
+  }));
+  const racePatterns = [
+    [/^Power -(\d+) %$/, '动力下降 $1%'],
+    [/^(\d+) files$/, '$1 个文件'],
+    [/^GOLD(?: (.+))?$/, '金牌 $1'],
+    [/^SILVER(?: (.+))?$/, '银牌 $1'],
+    [/^BRONZE(?: (.+))?$/, '铜牌 $1'],
+    [/^FINISH\s+(\d+)(?:ST|ND)?$/, '完赛 · 第 $1 名'],
+    [/^SECTOR (\d+)\s+(.+?)\s+BEST$/, '第 $1 赛段 · $2 · 最佳'],
+    [/^SECTOR (\d+)\s+(.+)$/, '第 $1 赛段 · $2'],
+    [/^LAP (.+?)\s+BEST LAP$/, '单圈 $1 · 最快圈'],
+    [/^LAP (.+?)\s+NOT COUNTED: (.+)$/, '单圈 $1 · 成绩无效：$2'],
+    [/^LAP (.+)$/, '单圈 $1'],
+  ];
+  function translateRaceText(element) {
+    const original = element.textContent.trim();
+    const exact = raceText.get(original) ?? menuText.get(original);
+    if (exact) {
+      element.textContent = exact;
+      return;
+    }
+    for (const [pattern, replacement] of racePatterns) {
+      const translated = original.replace(pattern, replacement).trim();
+      if (translated === original) continue;
+      element.textContent = translated;
+      return;
+    }
+  }
+  const messages = document.getElementById('messages');
+  const hudObserver = new MutationObserver(records => {
+    for (const target of new Set(records.map(record => record.target))) {
+      if (target === messages) {
+        for (const message of messages.children) translateRaceText(message);
+      } else {
+        translateRaceText(target);
+      }
+    }
+  });
+  const hudLabels = document.querySelectorAll(
+    '#wait-stage, #wait-detail, #wait-calm, #notice, #target, #ghost, #worn, #trial-box .tag'
+  );
+  for (const element of hudLabels) {
+    translateRaceText(element);
+    hudObserver.observe(element, {childList: true});
+  }
+  if (messages) hudObserver.observe(messages, {childList: true});
+
   // The original standard-pad bindings include analog steering and triggers.
   // Nine-key controllers feed the same action keys as the local keyboard.
   const sdk = window.PureTVGamepad;
