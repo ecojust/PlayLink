@@ -9,7 +9,7 @@ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless
 try {
  for(const [width,height] of [[960,540],[1280,720]]){
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:true}),page=await ctx.newPage();
-  await page.addInitScript(()=>{window.__buttons={};window.PureGameHost={getInfo(){return JSON.stringify({wifiController:{state:'ready',port:63485,serviceName:'pureTV layout fixture',addresses:['127.0.0.1']}})},snapshot(){return JSON.stringify({players:[{id:1,controllerId:'QA-GLUP-LAYOUT-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ',session:'layout-1',connected:true,transport:'wifi',inputActive:true,cancelSeq:0,buttons:window.__buttons}]})}};});
+  await page.addInitScript(()=>{window.__buttons={};window.PureGameHost={getInfo(){return JSON.stringify({wifiController:{state:'ready',port:63485,serviceName:'PlayLink layout fixture',addresses:['127.0.0.1']}})},snapshot(){return JSON.stringify({players:[{id:1,controllerId:'QA-GLUP-LAYOUT-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ',session:'layout-1',connected:true,transport:'wifi',inputActive:true,cancelSeq:0,buttons:window.__buttons}]})}};});
   await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.JoystickGameQA?.snapshot().frames>5);
   const plan=JSON.parse(fs.readFileSync(path.join(root,'qa-plan.json')));
   for(const step of plan.steps.slice(0,4)){
@@ -19,8 +19,8 @@ try {
   await page.touchscreen.tap(20,20);await page.waitForTimeout(200);
   const layout=await page.evaluate(()=>{
    const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
-   const blocks=['puretv-controller-panel','tv-controls'].map(id=>{const el=document.getElementById(id),text=[];const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=walk.nextNode();n;n=walk.nextNode())if(n.textContent.trim()){const range=document.createRange();range.selectNodeContents(n);for(const r of range.getClientRects())text.push({text:n.textContent,left:r.left,right:r.right,top:r.top,bottom:r.bottom});}return {id,rect:rect(el),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,text}});
-   return {coarse:matchMedia('(pointer:coarse)').matches,touchNodes:[...document.querySelectorAll('.touch-only')].map(e=>({id:e.id,display:getComputedStyle(e).display})),canvas:rect(document.querySelector('#c')),blocks,identity:document.getElementById('puretv-controller-panel').innerText,width:innerWidth,height:innerHeight,documentScrollWidth:document.documentElement.scrollWidth};
+   const blocks=['playlink-controller-panel','tv-controls'].map(id=>{const el=document.getElementById(id),text=[];const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=walk.nextNode();n;n=walk.nextNode())if(n.textContent.trim()){const range=document.createRange();range.selectNodeContents(n);for(const r of range.getClientRects())text.push({text:n.textContent,left:r.left,right:r.right,top:r.top,bottom:r.bottom});}return {id,rect:rect(el),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,text}});
+   return {coarse:matchMedia('(pointer:coarse)').matches,touchNodes:[...document.querySelectorAll('.touch-only')].map(e=>({id:e.id,display:getComputedStyle(e).display})),canvas:rect(document.querySelector('#c')),blocks,identity:document.getElementById('playlink-controller-panel').innerText,width:innerWidth,height:innerHeight,documentScrollWidth:document.documentElement.scrollWidth};
   });
   assert.equal(layout.coarse,true);assert.ok(layout.touchNodes.every(e=>e.display==='none'));
   assert.equal(layout.documentScrollWidth,width);assert.ok(layout.identity.includes('QA-GLUP-LAYOUT-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ'));

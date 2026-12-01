@@ -218,7 +218,7 @@ mod tests {
                 .unwrap()
                 .as_nanos();
             let directory = std::env::temp_dir().join(format!(
-                "puretv-windows-adb-process-{}-{stamp}",
+                "playlink-windows-adb-process-{}-{stamp}",
                 std::process::id()
             ));
             fs::create_dir(&directory).unwrap();
@@ -226,7 +226,7 @@ mod tests {
             fs::copy(std::env::current_exe().unwrap(), &path).unwrap();
             let child = Command::new(path)
                 .args(["windows_process::tests::child_process", "--ignored"])
-                .env("PURETV_ADB_CLEANUP_TEST_CHILD", "1")
+                .env("PLAYLINK_ADB_CLEANUP_TEST_CHILD", "1")
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
@@ -256,7 +256,7 @@ mod tests {
     #[test]
     #[ignore = "Only launched as the owned process fixture for native cleanup tests"]
     fn child_process() {
-        if std::env::var("PURETV_ADB_CLEANUP_TEST_CHILD").as_deref() == Ok("1") {
+        if std::env::var("PLAYLINK_ADB_CLEANUP_TEST_CHILD").as_deref() == Ok("1") {
             std::thread::sleep(Duration::from_secs(60));
         }
     }

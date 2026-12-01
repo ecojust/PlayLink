@@ -42,7 +42,9 @@ DICTIONARY_ITEM = re.compile(r'^( *("(?:\\.|[^"\\])*"):\s*)("(?:\\.|[^"\\])*")',
 
 
 def restore_translations(html, slug, title):
-    start = html.find('PureTVChinese.install({')
+    start = html.find('PlayLinkChinese.install({')
+    if start == -1:
+        start = html.find('PureTVChinese.install({')
     end = html.find('</script>', start)
     if start == -1 or end == -1:
         return html
@@ -79,7 +81,7 @@ def restore_page(html, title):
     # Older ports translate canvas labels and text nodes, including game logos
     # split over several spans. Keep the original brand in these labels while
     # preserving Chinese controls, instructions and other headings.
-    if 'globalThis.PureTVChinese = ' in html:
+    if 'globalThis.PlayLinkChinese = ' in html or 'globalThis.PureTVChinese = ' in html:
         old = '    function lookup(text) {'
         if 'const originalGameTitle = ' not in html:
             html = html.replace(old, '''    const originalGameTitle = document.title.toLowerCase();

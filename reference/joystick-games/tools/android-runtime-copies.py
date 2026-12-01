@@ -121,7 +121,7 @@ def audit(evidence, games=GAMES):
                 referenced = references is not None and references.get(observer_path.relative_to(inputs).as_posix()) == {'bytes': identity['bytes'], 'sha256': identity['sha256']}
                 if not referenced and (not observer_path.is_file() or file_record(observer_path) != {'bytes': identity['bytes'], 'sha256': identity['sha256']}):
                     errors.append(slug + ': missing or changed Observer for ' + game)
-            sdk = 'puretv-joystick/joystick_sdk.py'
+            sdk = 'playlink-joystick/joystick_sdk.py'
             if sdk in report['files']:
                 expected[sdk] = report['files'][sdk]
             artifact_count = check_inventory(inputs / 'artifact-source', expected, errors, slug + ' artifact source')

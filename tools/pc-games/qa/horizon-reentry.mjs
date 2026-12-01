@@ -98,7 +98,7 @@ try {
     // A sibling or the child itself cannot impersonate the Manager.
     await frame.evaluate(() => window.postMessage({type:'puretv:game-activity', active:false}, location.origin));
     await frame.evaluate(() => new Promise(requestAnimationFrame));
-    assert.equal(await frame.evaluate(() => window.PureTVPC.active), true);
+    assert.equal(await frame.evaluate(() => window.PlayLinkPC.active), true);
     await state({UP:true}, {UP:1});
     await wait(driving);
     await activity(false);
@@ -113,9 +113,9 @@ try {
     await wait(() => window.__app.ctx.state.paused && window.testRadio.paused);
     await holdFrames();
     await activity(false);
-    await frame.waitForFunction(() => !window.PureTVPC.active, undefined, {polling:10});
+    await frame.waitForFunction(() => !window.PlayLinkPC.active, undefined, {polling:10});
     await activity(true);
-    await frame.waitForFunction(() => window.PureTVPC.active, undefined, {polling:10});
+    await frame.waitForFunction(() => window.PlayLinkPC.active, undefined, {polling:10});
     assert.equal(await frame.evaluate(() => window.__app.ctx.state.paused), true, 'manual pause survives focus');
     await state({}, {START:1});
     await received();

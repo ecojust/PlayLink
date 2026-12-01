@@ -4,7 +4,7 @@ import argparse
 from playwright.sync_api import expect, sync_playwright
 
 
-SLOT = "puretv.emberwake.checkpoint.v1"
+SLOT = "playlink.emberwake.checkpoint.v1"
 DIALOG = "#emberwake-checkpoint-dialog"
 OBSERVE = """async () => {
   const map = JSON.parse(document.querySelector('script[type=importmap]').textContent);

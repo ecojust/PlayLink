@@ -63,13 +63,13 @@ NEW_RELEASE_CERTIFICATE_PACKAGES.update({
 def expected_release_certificate(root, identity):
     """Return the single certificate pinned for an APK's package and version."""
     package = identity['packageName']
-    assert package.startswith('com.ecojust.'), 'Release certificate pins apply only to pureTV packages'
-    pin = 'puretv-release-certificate.sha256'
+    assert package.startswith('com.ecojust.'), 'Release certificate pins apply only to PlayLink packages'
+    pin = 'playlink-release-certificate.sha256'
     if package in NEW_RELEASE_CERTIFICATE_PACKAGES:
         assert identity['versionCode'] >= 1, f'{package}: invalid initial version code'
         version = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)(?:-preview\.\d+)?', identity['versionName'])
         assert version and tuple(map(int, version.groups())) >= (0, 1, 0), f'{package}: invalid release version'
-        pin = 'puretv-release-certificate-v2.sha256'
+        pin = 'playlink-release-certificate-v2.sha256'
     elif package in RELEASE_CERTIFICATE_CUTOVERS:
         version = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)(?:-preview\.\d+)?', identity['versionName'])
         assert version, f'{package}: invalid version name for certificate selection'
@@ -77,7 +77,7 @@ def expected_release_certificate(root, identity):
         new_code = identity['versionCode'] >= RELEASE_CERTIFICATE_CUTOVERS[package]
         assert new_version == new_code, f'{package}: version name and code disagree at the 0.5.0 certificate cutover'
         if new_code:
-            pin = 'puretv-release-certificate-v2.sha256'
+            pin = 'playlink-release-certificate-v2.sha256'
     certificate = (root / 'tools' / pin).read_text().strip()
     assert re.fullmatch(r'[a-f0-9]{64}', certificate), f'Invalid release certificate fingerprint: {pin}'
     return certificate

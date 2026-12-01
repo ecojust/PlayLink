@@ -1,6 +1,6 @@
 # 应用桌面布局失败及更换默认桌面未生效
 
-- 项目：https://github.com/ecojust/pureTV
+- 项目：https://github.com/ecojust/PlayLink
 - 记录日期：2026-11-24
 - 状态：待排查、未修复
 
@@ -35,7 +35,7 @@
 ## 待补充信息
 
 - 电视品牌、型号和 Android 版本。
-- pureTV 电脑端版本、目标启动器名称和版本。
+- PlayLink 电脑端版本、目标启动器名称和版本。
 - 切换前后的 HOME 组件、ADB 原始命令输出。
 - 手动设置默认桌面是否成功，以及其他问题的具体表现。
 

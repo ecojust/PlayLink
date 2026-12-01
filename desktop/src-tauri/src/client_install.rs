@@ -102,9 +102,9 @@ fn extension(platform: &str) -> Result<&'static str, String> {
 
 fn helper_name() -> &'static str {
     if cfg!(target_os = "windows") {
-        "puretv-update-helper.exe"
+        "playlink-update-helper.exe"
     } else {
-        "puretv-update-helper"
+        "playlink-update-helper"
     }
 }
 
@@ -608,8 +608,8 @@ fn powershell() -> Result<Command, String> {
 #[cfg(target_os = "windows")]
 fn verify_windows(payload: &Path, version: &str, cancel: &AtomicBool) -> Result<(), String> {
     let mut command = powershell()?;
-    command.arg("$ErrorActionPreference='Stop'; $v=[Diagnostics.FileVersionInfo]::GetVersionInfo($env:PURETV_UPDATE_PAYLOAD); if($v.ProductName -ne 'PlayLink' -or $v.ProductVersion -notin @($env:PURETV_UPDATE_VERSION,($env:PURETV_UPDATE_VERSION+'.0'))){throw 'Installer identity or version mismatch'}")
-        .env("PURETV_UPDATE_PAYLOAD", payload).env("PURETV_UPDATE_VERSION", version);
+    command.arg("$ErrorActionPreference='Stop'; $v=[Diagnostics.FileVersionInfo]::GetVersionInfo($env:PLAYLINK_UPDATE_PAYLOAD); if($v.ProductName -ne 'PlayLink' -or $v.ProductVersion -notin @($env:PLAYLINK_UPDATE_VERSION,($env:PLAYLINK_UPDATE_VERSION+'.0'))){throw 'Installer identity or version mismatch'}")
+        .env("PLAYLINK_UPDATE_PAYLOAD", payload).env("PLAYLINK_UPDATE_VERSION", version);
     run(&mut command, Duration::from_secs(30), cancel).map(|_| ())
 }
 
@@ -633,8 +633,8 @@ fn install_windows(payload: &Path, version: &str, cancel: &AtomicBool) -> Result
         return Err("Windows 客户端安装程序未确认成功".into());
     }
     let mut command = powershell()?;
-    command.arg("$ErrorActionPreference='Stop'; $p=Get-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PlayLink'; if($p.DisplayName -ne 'PlayLink' -or $p.DisplayVersion -ne $env:PURETV_UPDATE_VERSION){throw 'Installed version was not confirmed'}")
-        .env("PURETV_UPDATE_VERSION", version);
+    command.arg("$ErrorActionPreference='Stop'; $p=Get-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PlayLink'; if($p.DisplayName -ne 'PlayLink' -or $p.DisplayVersion -ne $env:PLAYLINK_UPDATE_VERSION){throw 'Installed version was not confirmed'}")
+        .env("PLAYLINK_UPDATE_VERSION", version);
     run(&mut command, Duration::from_secs(30), cancel).map(|_| ())
 }
 
@@ -831,8 +831,8 @@ fn install_macos(directory: &Path, plan: &Plan, cancel: &AtomicBool) -> Result<M
         .file_name()
         .and_then(|s| s.to_str())
         .ok_or("客户端更新标识无效")?;
-    let staged = parent.join(format!(".puretv-new-{suffix}.app"));
-    let backup = parent.join(format!(".puretv-backup-{suffix}.app"));
+    let staged = parent.join(format!(".playlink-new-{suffix}.app"));
+    let backup = parent.join(format!(".playlink-backup-{suffix}.app"));
     let old_version = plan
         .previous_version
         .clone()
@@ -1300,20 +1300,20 @@ mod tests {
     #[ignore = "requires an actual current-platform release package and isolated installation"]
     fn native_update_package_preparation() {
         let payload =
-            PathBuf::from(std::env::var_os("PURETV_TEST_UPDATE_PACKAGE").expect("package"));
+            PathBuf::from(std::env::var_os("PLAYLINK_TEST_UPDATE_PACKAGE").expect("package"));
         let executable = PathBuf::from(
-            std::env::var_os("PURETV_TEST_UPDATE_EXECUTABLE").expect("current executable"),
+            std::env::var_os("PLAYLINK_TEST_UPDATE_EXECUTABLE").expect("current executable"),
         );
         let helper = PathBuf::from(
-            std::env::var_os("PURETV_TEST_UPDATE_HELPER").expect("new helper executable"),
+            std::env::var_os("PLAYLINK_TEST_UPDATE_HELPER").expect("new helper executable"),
         );
         let data = PathBuf::from(
-            std::env::var_os("PURETV_TEST_UPDATE_DATA_DIR").expect("isolated data directory"),
+            std::env::var_os("PLAYLINK_TEST_UPDATE_DATA_DIR").expect("isolated data directory"),
         );
         let output = PathBuf::from(
-            std::env::var_os("PURETV_TEST_UPDATE_PLAN_OUTPUT").expect("output manifest"),
+            std::env::var_os("PLAYLINK_TEST_UPDATE_PLAN_OUTPUT").expect("output manifest"),
         );
-        let version = std::env::var("PURETV_TEST_UPDATE_VERSION")
+        let version = std::env::var("PLAYLINK_TEST_UPDATE_VERSION")
             .unwrap_or_else(|_| env!("CARGO_PKG_VERSION").into());
         assert!(data.is_dir() && executable.is_file() && helper.is_file());
         let cancel = AtomicBool::new(false);

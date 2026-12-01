@@ -2273,7 +2273,7 @@ const Game = {
   },
   title() { Game.state = 'title'; Game.titleT = 0; Game.titleParts = []; Sound.playMusic('march'); Sound.ambiente('atardecer', { vol: .8 }); },
   frame(now) {
-    if (typeof PureTVGLUP !== 'undefined') PureTVGLUP.poll();
+    if (typeof PlayLinkGLUP !== 'undefined') PlayLinkGLUP.poll();
     const dt = Math.min(100, now - Game.last); Game.last = now; Game.acc += dt;
     let steps = 0;
     while (Game.acc >= 1000 / 60 && steps < 4) { Game.acc -= 1000 / 60; Input.pollPad(); Game.update(); Input.endFrame(); steps++; }
@@ -2282,7 +2282,7 @@ const Game = {
     requestAnimationFrame(Game.frame);
   },
   update() {
-    // pureTV: rule clocks and fade transitions stop while the pause menu is active.
+    // PlayLink: rule clocks and fade transitions stop while the pause menu is active.
     if (Game.paused) { Game.updatePause(); Touch.updateButtons(); Game.updateShell(); return; }
     Game.t++;
     if (Input.pressed.mute) Game.toggleMute();
@@ -2556,7 +2556,7 @@ const Game = {
   noteRaw(e) { return (e.kind === 'ruca' ? L.def.ruca : L.def.signs)[e.idx] || ''; },
   signText(idx, rawText) {
     const def = L.def; const raw = rawText !== undefined && rawText !== null ? rawText : (def.signs[idx] || ''); const m = Input.mode;
-    const map = m === 'puretv' ? { move: 'Flechas', jump: 'A', fish: 'B', puff: 'X', up: 'arriba', down: 'abajo' } : m === 'touch' ? { move: 'El nenúfar', jump: '«salta»', fish: '«sorbe»', puff: 'el soplo', up: '▲', down: '▼' } : m === 'pad' ? { move: 'El stick', jump: 'A', fish: 'X', puff: 'B', up: 'arriba', down: 'abajo' } : { move: 'Flechas', jump: 'Z o espacio', fish: 'X', puff: 'C', up: '↑', down: '↓' };
+    const map = m === 'playlink' ? { move: 'Flechas', jump: 'A', fish: 'B', puff: 'X', up: 'arriba', down: 'abajo' } : m === 'touch' ? { move: 'El nenúfar', jump: '«salta»', fish: '«sorbe»', puff: 'el soplo', up: '▲', down: '▼' } : m === 'pad' ? { move: 'El stick', jump: 'A', fish: 'X', puff: 'B', up: 'arriba', down: 'abajo' } : { move: 'Flechas', jump: 'Z o espacio', fish: 'X', puff: 'C', up: '↑', down: '↓' };
     return glupText(raw).replace(/\{(\w+)\}/g, (_, k) => glupText(map[k] || k)).replace('▲', '↑').replace('▼', '↓');
   },
   // ---------------------------------------------------------------- Dibujo

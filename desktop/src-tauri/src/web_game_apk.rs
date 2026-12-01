@@ -57,7 +57,7 @@ fn lookup(directory: &Path, id: &str) -> Result<Game, String> {
 
 pub fn file_name(directory: &Path, game_id: &str) -> Result<String, String> {
     if is_project(directory, game_id)? {
-        return Ok(format!("{game_id}-puretv.apk"));
+        return Ok(format!("{game_id}-playlink.apk"));
     }
     Ok(lookup(directory, game_id)?.file_name)
 }
@@ -120,7 +120,7 @@ pub(crate) fn cache_built_apk(
     let mut digest = Sha256::new();
     let bytes = io::copy(&mut output, &mut digest).map_err(|e| e.to_string())?;
     let game = Game {
-        file_name: format!("{id}-puretv.apk"),
+        file_name: format!("{id}-playlink.apk"),
         sha256: format!("{:x}", digest.finalize()),
         bytes,
         source: Source::Online,
@@ -332,7 +332,7 @@ pub fn export(
         let game = Game {
             bytes: fs::metadata(path).map_err(|e| e.to_string())?.len(),
             sha256: apk.sha256,
-            file_name: format!("{game_id}-puretv.apk"),
+            file_name: format!("{game_id}-playlink.apk"),
             source: Source::Online,
         };
         return export_verified(path, &game, destination, cancel);

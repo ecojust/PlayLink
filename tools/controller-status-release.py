@@ -187,7 +187,7 @@ def stage(args):
             candidates.setdefault(slug, []).append({'folder':folder,'row':row,'inputReportSha256':report_hash})
     chosen = select_signed_candidates(selection, candidates)
     signed = {}
-    certificate = (ROOT/'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    certificate = (ROOT/'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     for slug, item in chosen.items():
         folder = item['folder'];row = item['row']
         package = folder/'packages'/slug
@@ -315,7 +315,7 @@ def stage(args):
         previous = copy.deepcopy(old);previous.pop('previousReleases', None)
         previous.update(cover=str(baseline/'thumb.png'),metadata=str(baseline/'resource.json'))
         current = copy.deepcopy(old)
-        current.update(version=game['version'],versionCode=game['versionCode'],apk=game['apk'],apkBytes=binding['package']['bytes'],sha256=binding['package']['sha256'],sourceCommit=receipt['sourceSha'],buildRun='https://github.com/ecojust/pureTV/actions/runs/'+str(receipt.get('workflowRun',receipt.get('runId'))),cover='thumb.png',coverSource='Unmodified connected-controller screenshot of this signed APK running in an Android TV emulator.',controllerStatusVideo='docs/releases/'+game['version']+'/controller-status.mp4',controllerStatusMetadata='docs/releases/'+game['version']+'/controller-status.json')
+        current.update(version=game['version'],versionCode=game['versionCode'],apk=game['apk'],apkBytes=binding['package']['bytes'],sha256=binding['package']['sha256'],sourceCommit=receipt['sourceSha'],buildRun='https://github.com/ecojust/PlayLink/actions/runs/'+str(receipt.get('workflowRun',receipt.get('runId'))),cover='thumb.png',coverSource='Unmodified connected-controller screenshot of this signed APK running in an Android TV emulator.',controllerStatusVideo='docs/releases/'+game['version']+'/controller-status.mp4',controllerStatusMetadata='docs/releases/'+game['version']+'/controller-status.json')
         if 'gameplayVideo' in current:
             current['historicalGameplayVideo'] = {'version':old['version'],'video':current.pop('gameplayVideo'),'metadata':current.pop('gameplayMetadata',None),'currentUiEvidence':False}
         current['wifiController']['clientIdentityDisplay'] = True
@@ -377,12 +377,12 @@ def public_verify(args):
     for name in paths:
         assert (ROOT/name).is_file(), name
     def verify(name):
-        p = ROOT/name;expected = sha(p);url = 'https://raw.githubusercontent.com/ecojust/pureTV/'+args.ref+'/'+quote(name)
+        p = ROOT/name;expected = sha(p);url = 'https://raw.githubusercontent.com/ecojust/PlayLink/'+args.ref+'/'+quote(name)
         attempts = []
         for number in range(1,4):
             try:
                 size = 0;fingerprint = hashlib.sha256()
-                with urlopen(Request(url,headers={'User-Agent':'pureTV-controller-status-verification'}),timeout=60) as response:
+                with urlopen(Request(url,headers={'User-Agent':'PlayLink-controller-status-verification'}),timeout=60) as response:
                     assert response.status == 200
                     while chunk := response.read(1024*1024):
                         size += len(chunk);fingerprint.update(chunk)

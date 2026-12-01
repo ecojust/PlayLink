@@ -8,7 +8,7 @@ export class ControllerIntegration {
     this.settings = { strafe: false, crouch: false };
     this.telemetry = { polls: 0, forwardFrames: 0, turnFrames: 0, aimFrames: 0, fireFrames: 0,
       reloadRequests: 0, jumpRequests: 0, weaponCycles: 0, scopeRequests: 0, pauses: 0, cancellations: 0 };
-    this.input = createController({ title: '运输船 · pureTV 手柄', width: 198,
+    this.input = createController({ title: '运输船 · PlayLink 手柄', width: 198,
       onCancel: () => this.cancel(), onSuspend: () => this.cancel() });
     this.previousScreen = null;
     this.repeatAt = {};

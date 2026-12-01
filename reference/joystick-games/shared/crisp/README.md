@@ -1,4 +1,4 @@
-# crisp 游戏的 pureTV 适配
+# crisp 游戏的 PlayLink 适配
 
 本目录只共享输入、时钟、电视菜单与构建。11 款游戏各自的 `src/game.js` 保留上游 d81f02a0928b35d9c979e9918aa9dc3c2770821b 原件，实际规则和画面没有合并成同一玩法。原 npm 发布包的浏览器运行库位于 `vendor/`，每次构建验证 `vendor-lock.json` 中的 SHA256。每款原件和全部音频也由 `upstream.json` 校验。`build:check` 比较完整 dist 字节及文件列表，不访问网络，不依赖全局打包器。
 
@@ -14,4 +14,4 @@
 
 所有 11 首 BGM 与 Switchboard 7 个连接音效本地化。构建仅把原音频地址映射为 dist 下的安全文件名；没有 CDN 或运行时下载。原页面加载但未用到的 gif-capture-canvas 与非 shape 滤镜没有打包。第三方完整许可位于 `licenses/`，随每款 dist 分发。原库带源代码注释和版权声明；首次测试与失败保留在各款 docs/browser-qa。
 
-可复查浏览器测试：先从仓库根目录启动 HTTP 服务，再用安装了 Playwright 的 Node 运行 `browser-qa.cjs <slug> <attempt>`；设置 `BASE_URL`（默认 `http://127.0.0.1:8768`）、`CHROMIUM` 与 `NODE_PATH`。共享环境请用 `flock /dev/shm/puretv-browser.lock` 包裹每款测试。测试通过正常键盘输入推进，模拟桥接仅验证连接/取消与身份卡，结果不冒充原生 TCP、真实 Android/Mac 或实体手柄验收。
+可复查浏览器测试：先从仓库根目录启动 HTTP 服务，再用安装了 Playwright 的 Node 运行 `browser-qa.cjs <slug> <attempt>`；设置 `BASE_URL`（默认 `http://127.0.0.1:8768`）、`CHROMIUM` 与 `NODE_PATH`。共享环境请用 `flock /dev/shm/playlink-browser.lock` 包裹每款测试。测试通过正常键盘输入推进，模拟桥接仅验证连接/取消与身份卡，结果不冒充原生 TCP、真实 Android/Mac 或实体手柄验收。

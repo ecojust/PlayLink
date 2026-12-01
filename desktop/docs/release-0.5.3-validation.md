@@ -1,17 +1,17 @@
 # Desktop 0.5.3 验证记录
 
-[pureTV Manager 0.5.3](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.3) 已于 **2026-11-06T00:11:01Z** 公开并设为最新稳定版本。五份公开安装产物及校验清单已重新下载，文件集合、字节数和 SHA256 全部一致。
+[pureTV Manager 0.5.3](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.3) 已于 **2026-11-06T00:11:01Z** 公开并设为最新稳定版本。五份公开安装产物及校验清单已重新下载，文件集合、字节数和 SHA256 全部一致。
 
 ## 源码与本次改动
 
 - 冻结源码：`4d74296a50bc864ec777f8632da47dba3322486d`，注解标签 `desktop-v0.5.3`。旧0.5.2标签对象及产物没有替换。
 - 收录Android5／6当前用户识别回退、Android4.4精确非致命linker诊断处理、固定 `/data` 文件系统容量回退和歧义HOME保护；Info三语同步说明实际命令。
 - 小米电视2加入P0待验清单，系统版本未知；小米4的Android6仍为用户报告。它们与此前Android4.4反馈的实机用例均保持NOT_RUN/E0，未按型号推定系统或合并设备。
-- 相对已验证的 `ae60c0af`，生产实现、测试和工作流保持一致；本次仅提升项目版本并更新文档，依赖版本未变。此前实际Android镜像证据继续绑定其原始源码与流程 [42081526201](https://github.com/ecojust/pureTV/actions/runs/42081526201)，本次没有重跑模拟器或声称实机通过，详见[兼容性验证记录](tv-compatibility-validation-2026-11-05.md)。
+- 相对已验证的 `ae60c0af`，生产实现、测试和工作流保持一致；本次仅提升项目版本并更新文档，依赖版本未变。此前实际Android镜像证据继续绑定其原始源码与流程 [42081526201](https://github.com/ecojust/PlayLink/actions/runs/42081526201)，本次没有重跑模拟器或声称实机通过，详见[兼容性验证记录](tv-compatibility-validation-2026-11-05.md)。
 
 ## 正式四平台验证
 
-[标签流程42133344048](https://github.com/ecojust/pureTV/actions/runs/42133344048) 的四个平台与发布任务均success，未发生失败或重跑；同SHA的master重复流程42133344051已取消。下表为本次正式日志的结果，不借用此前计数。
+[标签流程42133344048](https://github.com/ecojust/PlayLink/actions/runs/42133344048) 的四个平台与发布任务均success，未发生失败或重跑；同SHA的master重复流程42133344051已取消。下表为本次正式日志的结果，不借用此前计数。
 
 | 平台 | Core通过／忽略 | Native通过／忽略 | Collector通过 | 安装验证范围 |
 | --- | --- | --- | --- | --- |

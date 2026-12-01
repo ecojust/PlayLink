@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "KINDLE — a small world, and the dark": "星球点灯人：小小世界里的长夜",
     "KINDLE": "星球点灯人",

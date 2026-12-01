@@ -128,7 +128,7 @@ public final class StoreNetwork {
                 connection.setRequestMethod(method);
                 connection.setConnectTimeout(10000); connection.setReadTimeout(10000);
                 connection.setInstanceFollowRedirects(false); connection.setUseCaches(false);
-                connection.setRequestProperty("User-Agent", "putrtv-store");
+                connection.setRequestProperty("User-Agent", "playlink-store");
                 connection.setRequestProperty("Accept-Encoding", "identity");
                 if (entry != null) {
                     if (strongEtag(entry.etag)) connection.setRequestProperty("If-Match", entry.etag);

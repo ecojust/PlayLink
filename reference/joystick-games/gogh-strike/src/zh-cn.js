@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "Gogh Strike · Paint Clash": "梵高突击 · 颜料大战",
     "Gogh Strike": "梵高突击",

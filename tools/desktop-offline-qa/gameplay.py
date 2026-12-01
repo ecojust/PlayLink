@@ -22,7 +22,7 @@ ONLINE_ONLY = set(json.loads((DIRECTORY / "online-only.json").read_text(encoding
 CATALOG = [entry for entry in json.loads((DIRECTORY / "catalog.json").read_text(encoding="utf-8"))
            if entry["id"] not in ONLINE_ONLY]
 READ_STATE = """() => {
-    const s = window.JoystickGameQA?.snapshot?.() || window.PureTVQA?.snapshot?.();
+    const s = window.JoystickGameQA?.snapshot?.() || (window.PlayLinkQA || window.PureTVQA)?.snapshot?.();
     if (!s) return null;
     const r = s.renderer;
     const renderer = typeof r === 'object' && r ? {
@@ -38,7 +38,7 @@ READ_STATE = """() => {
 
 def wait_for_game(page):
     return page.wait_for_function("""() => {
-      const s = window.JoystickGameQA?.snapshot?.() || window.PureTVQA?.snapshot?.();
+      const s = window.JoystickGameQA?.snapshot?.() || (window.PlayLinkQA || window.PureTVQA)?.snapshot?.();
       const phase = s?.stage || s?.phase;
       return s?.ready !== false && phase && !['loading', 'boot', 'error'].includes(phase) && !s.webglError;
     }""", polling=200)
@@ -47,14 +47,14 @@ def wait_for_game(page):
 def tetris(page):
     page.keyboard.down("p")
     try:
-        page.wait_for_function("() => window.PureTVQA.snapshot().phase === 'playing'", polling=100)
+        page.wait_for_function("() => (window.PlayLinkQA || window.PureTVQA).snapshot().phase === 'playing'", polling=100)
     finally:
         page.keyboard.up("p")
-    position = "() => window.PureTVQA.snapshot().players[0].piece.x"
+    position = "() => (window.PlayLinkQA || window.PureTVQA).snapshot().players[0].piece.x"
     before = page.evaluate(position)
     page.keyboard.down("ArrowRight")
     try:
-        after = page.wait_for_function("x => window.PureTVQA.snapshot().players[0].piece.x > x && window.PureTVQA.snapshot().players[0].piece.x", arg=before).json_value()
+        after = page.wait_for_function("x => (window.PlayLinkQA || window.PureTVQA).snapshot().players[0].piece.x > x && (window.PlayLinkQA || window.PureTVQA).snapshot().players[0].piece.x", arg=before).json_value()
     finally:
         page.keyboard.up("ArrowRight")
     return {"phase": "playing", "pieceXBefore": before, "pieceXAfter": after}
@@ -160,7 +160,9 @@ def probe(browser, base, entry):
             document = page.goto(url, wait_until="commit")
             assert document and document.ok, "Local HTML failed to load"
             source = page.evaluate("""async () => {
-                const response = await fetch('puretv-licenses/source.json');
+                // Installed catalogs from before the rename retain their original asset paths.
+                const directory = window.PlayLinkGamepad ? 'playlink-licenses' : 'puretv-licenses';
+                const response = await fetch(directory + '/source.json');
                 if (!response.ok) throw Error('Missing installed game provenance');
                 return response.json();
             }""")

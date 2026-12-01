@@ -7,7 +7,7 @@ import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / 'puretv-joystick'))
+sys.path.insert(0, str(ROOT / 'playlink-joystick'))
 from joystick_sdk import JoystickClient
 
 

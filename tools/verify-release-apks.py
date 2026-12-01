@@ -16,9 +16,9 @@ gradle=(root/'tv-apps/launcher/puretv/app/build.gradle').read_text()
 assert built['versionName']==re.search(r"versionName '([^']+)'",gradle)[1]
 assert built['versionCode']==int(re.search(r'versionCode (\d+)',gradle)[1])
 assert built['bytes']<=5*1024*1024
-key_path=os.environ.get('PURETV_KEYSTORE_PATH')
+key_path=os.environ.get('PLAYLINK_KEYSTORE_PATH')
 if key_path:
-    certificate=subprocess.check_output(['keytool','-exportcert','-alias','puretv','-keystore',key_path,'-storepass:env','PURETV_KEYSTORE_PASSWORD'])
+    certificate=subprocess.check_output(['keytool','-exportcert','-alias','puretv','-keystore',key_path,'-storepass:env','PLAYLINK_KEYSTORE_PASSWORD'])
     assert built['certificateSha256']==hashlib.sha256(certificate).hexdigest()
 else:assert built['certificateSha256'] is None,'Unexpected build signing certificate'
 # A first build must precede signing the new app's resource.json and resource APK.

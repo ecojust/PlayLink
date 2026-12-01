@@ -182,7 +182,7 @@ export class TvInput {
   private snapshot() {
     const game = this.app.game;
     const frame = this.controller.peek();
-    const panel = document.getElementById('puretv-controller-panel')!;
+    const panel = document.getElementById('playlink-controller-panel')!;
     const rect = panel.getBoundingClientRect();
     return {
       game: 'lumenrift', renderer: 'canvas2d', frames: frame.pollCount, controller: frame, paused: this.app.paused,

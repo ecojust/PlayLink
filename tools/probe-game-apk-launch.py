@@ -74,7 +74,7 @@ class Probe:
         code, picture = self.run(folder, label + "-screen", "exec-out", "screencap", "-p", binary=True)
         foreground = [line.strip() for line in (activities + "\n" + windows).splitlines()
                       if any(key in line for key in ("topResumedActivity", "mResumedActivity", "mCurrentFocus", "mFocusedApp"))]
-        remote = "/data/local/tmp/puretv-launch-probe-" + folder.name + "-" + label + ".xml"
+        remote = "/data/local/tmp/playlink-launch-probe-" + folder.name + "-" + label + ".xml"
         self.run(folder, label + "-ui-remove-old", "shell", "rm", "-f", remote)
         dump_code, _ = self.run(folder, label + "-ui-dump", "shell", "uiautomator", "dump", remote, timeout=25)
         ui_code, xml = None, ""
@@ -103,7 +103,7 @@ def main():
     parser.add_argument("--serial", required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    require(os.environ.get("PURETV_DISPOSABLE_EMULATOR") == "1", "Explicit disposable-emulator flag required")
+    require(os.environ.get("PLAYLINK_DISPOSABLE_EMULATOR") == "1", "Explicit disposable-emulator flag required")
     require(args.serial == "emulator-5554", "Only this CI's emulator-5554 is permitted")
     root = Path(__file__).resolve().parents[1]
     output = args.output.resolve()

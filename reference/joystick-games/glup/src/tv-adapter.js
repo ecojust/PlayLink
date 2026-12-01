@@ -1,5 +1,5 @@
-// pureTV input is sampled exactly once by Game.frame; QA only reads this cached frame.
-const PureTVGLUP = (() => {
+// PlayLink input is sampled exactly once by Game.frame; QA only reads this cached frame.
+const PlayLinkGLUP = (() => {
   let frames = 0;
   const errors = [];
   addEventListener('error', e => errors.push(String(e.error?.message || e.message)));
@@ -23,7 +23,7 @@ const PureTVGLUP = (() => {
       controller.setPlaying(Game.state === 'play' && !Game.paused);
       const frame = controller.poll();
       if (frame.cancelled) return;
-      if (frame.connected && Object.values(frame.pressed).some(Boolean)) Input.mode = 'puretv';
+      if (frame.connected && Object.values(frame.pressed).some(Boolean)) Input.mode = 'playlink';
       if (!Game.paused && Object.values(frame.pressed).some(Boolean)) Sound.suspend(false);
       const map = { LEFT:'left', RIGHT:'right', UP:'up', DOWN:'down', A:'jump', B:'fish', X:'puff',
         START:Game.state === 'play' ? 'pause' : 'confirm', Y:Game.state === 'play' && !Game.paused ? 'mute' : 'pause' };

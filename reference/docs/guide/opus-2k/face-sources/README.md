@@ -35,7 +35,7 @@ import json, os, pathlib, urllib.request
 directory = pathlib.Path(os.environ['FACE_BUILD_DIR']) / 'photos'
 entries = json.loads(pathlib.Path('reference/docs/guide/opus-2k/face-sources/sources.json').read_text())
 for entry in entries:
-    request = urllib.request.Request(entry['originalUrl'], headers={'User-Agent': 'pureTV offline face asset rebuild'})
+    request = urllib.request.Request(entry['originalUrl'], headers={'User-Agent': 'PlayLink offline face asset rebuild'})
     with urllib.request.urlopen(request) as response:
         (directory / (entry['key'] + '.jpg')).write_bytes(response.read())
 PYTHON

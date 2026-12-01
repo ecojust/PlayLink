@@ -4,7 +4,7 @@
 
 ![底壳、左右握把及底部插装示意](drawing.png)
 
-左右握把是两个独立配件。与[上一版的小支脚](https://github.com/ecojust/pureTV/tree/6406925/reference/joystick-design/compact-grips/S11)相比，每只握把的宽度从 22.8 mm 增至 41.9 mm，前后长度从 18.2 mm 增至 53.0 mm，柄尾比裸底壳向腕侧多伸出 30.7 mm，可托住掌根。取下握把后，主体底面露出两组长槽。
+左右握把是两个独立配件。与[上一版的小支脚](https://github.com/ecojust/PlayLink/tree/6406925/reference/joystick-design/compact-grips/S11)相比，每只握把的宽度从 22.8 mm 增至 41.9 mm，前后长度从 18.2 mm 增至 53.0 mm，柄尾比裸底壳向腕侧多伸出 30.7 mm，可托住掌根。取下握把后，主体底面露出两组长槽。
 
 ## 装卸
 

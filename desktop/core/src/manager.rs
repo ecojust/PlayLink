@@ -719,7 +719,7 @@ impl Manager {
             if chunk.iter().any(|(_, name)| !parse::package(name)) {
                 continue;
             }
-            let script=format!("for p in {names}; do printf \"\\n@@puretv@@%s\\n\" \"$p\"; pm path --user {} \"$p\"; done",device.user_id);
+            let script=format!("for p in {names}; do printf \"\\n@@playlink@@%s\\n\" \"$p\"; pm path --user {} \"$p\"; done",device.user_id);
             let Some(paths) = self.metadata_batch(device, script) else {
                 continue;
             };
@@ -731,7 +731,7 @@ impl Manager {
                     continue;
                 };
                 let block = format!(
-                    "printf \"\\n@@puretv@@{name}\\n\"; stat -c %s -- {}; ",
+                    "printf \"\\n@@playlink@@{name}\\n\"; stat -c %s -- {}; ",
                     paths.join(" ")
                 )
                 .replace("\\\"", "\"");

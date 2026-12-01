@@ -1,8 +1,8 @@
 # 爆裂实验室 · Clawd Pop 3D
 
-[Android TV 0.1.3 · APK](clawd-pop-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/clawd-pop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/clawd-pop-windows-x64-setup.exe)
+[Android TV 0.1.3 · APK](clawd-pop-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/clawd-pop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/clawd-pop-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](clawd-pop-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/clawd-pop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/clawd-pop-windows-x64-setup.exe)
+历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](clawd-pop-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/clawd-pop-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/clawd-pop-windows-x64-setup.exe)
 
 [扫码连接手机](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上游玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -13,7 +13,7 @@
 | Codex Sentinel（编译哨兵） | 第 2 区起进入遭遇表。带有青色发光通风口，保持距离横移，蓄力后成对发射弹丸。 | 横移躲过扇形弹道，抓住齐射间隙接近。 |
 | Ember Hopper（余烬跳虫） | 第 4 区起进入遭遇表。宽扁的红色躯体、粗后腿和发光裂缝。短距离高跳，死亡时爆开。 | 闪开落点，等它接近其他样本再射击，可造成连锁伤害。 |
 
-| 操作 | pureTV 九键手柄 | 电脑键盘 |
+| 操作 | PlayLink 九键手柄 | 电脑键盘 |
 | --- | --- | --- |
 | 开始、暂停、继续 | START | P |
 | 前进、后退、转身 | 上下、左右 | 方向键 |
@@ -21,7 +21,7 @@
 | 射击、闪避、奔跑 | A、B、按住 Y | Z、X、按住 V |
 | 菜单选择、确认、返回 | 方向、A、B | 方向、Z、X |
 
-原作者的 WASD、鼠标瞄准、点击开火、Shift 奔跑、空格闪避和触屏控制均可使用。手机或 Wi-Fi 手柄由 pureTV 宿主提供；菜单显示配对详情，进入游戏后收为角落状态卡。断线及失焦会暂停，重新连接后按 START 继续。
+原作者的 WASD、鼠标瞄准、点击开火、Shift 奔跑、空格闪避和触屏控制均可使用。手机或 Wi-Fi 手柄由 PlayLink 宿主提供；菜单显示配对详情，进入游戏后收为角落状态卡。断线及失焦会暂停，重新连接后按 START 继续。
 
 ## 构建
 

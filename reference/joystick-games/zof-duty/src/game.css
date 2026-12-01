@@ -13,6 +13,6 @@ header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;
 #cursor{--size:22px;position:fixed;width:var(--size);height:var(--size);transform:translate(-50%,-50%);border:1.5px solid #f4ffdb;border-radius:50%;box-shadow:0 0 0 1px #123c46,0 0 8px #d8ffff70;pointer-events:none}#cursor:after{content:"";position:absolute;top:50%;left:50%;border-radius:50%;width:3px;height:3px;transform:translate(-50%,-50%);background:white}#cursor.pulse{animation:wave .23s ease-out}@keyframes wave{from{box-shadow:0 0 0 2px #e4ffab}to{box-shadow:0 0 0 16px transparent}}
 #feedback{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);font:bold 1.05rem ui-monospace,monospace;color:#f8ffc0;text-shadow:0 1px 6px #000;pointer-events:none}#help{position:fixed;right:clamp(15px,3vw,32px);bottom:clamp(14px,3vw,25px);margin:0;color:#b8cfca;font-size:.73rem;pointer-events:none}
 dl{margin:.7rem 0 1rem;display:flex;flex-wrap:wrap;gap:7px 18px}dd{margin:0;color:#ecffa6;font-size:1.15rem}#error{position:fixed;inset:35% 15% auto;background:#142e35;padding:1rem}
-body:not(.native) #puretv-controller-panel{display:none}
+body:not(.native) #playlink-controller-panel{display:none}
 @media(max-height:420px){header{padding:8px 16px}.card h1{font-size:2.3rem}.series{margin:0 0 4px}.card{width:50vw}#description{margin:.5rem 0}.values{margin:.5rem 0 .7rem}#primary{padding:.4rem .8rem}.guide{font-size:.68rem}#help{display:none}}
 @media(max-width:560px){.card{width:min(86vw,365px)}#help{display:none}.native .card{width:calc(100vw - 194px)}.brand span{display:none}}

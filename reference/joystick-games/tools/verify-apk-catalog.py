@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from readme_game_gallery import game_index
 
 GAMES = ROOT / 'reference/joystick-games'
-RAW = 'https://github.com/ecojust/pureTV/raw/refs/heads/master/'
-RAW_CONTENT = 'https://raw.githubusercontent.com/ecojust/pureTV/master/'
+RAW = 'https://github.com/ecojust/PlayLink/raw/refs/heads/master/'
+RAW_CONTENT = 'https://raw.githubusercontent.com/ecojust/PlayLink/master/'
 
 
 def read_json(path):

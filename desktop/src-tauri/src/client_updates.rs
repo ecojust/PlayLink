@@ -739,7 +739,7 @@ mod tests {
     impl TemporaryDirectory {
         fn new() -> Self {
             Self(std::env::temp_dir().join(format!(
-                "puretv-client-test-{}-{}-{}",
+                "playlink-client-test-{}-{}-{}",
                 std::process::id(),
                 now_ms(),
                 NEXT_TEMP.fetch_add(1, Ordering::Relaxed)

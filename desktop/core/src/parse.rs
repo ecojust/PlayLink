@@ -168,8 +168,8 @@ pub(crate) fn short(value: &str, count: usize) -> String {
 }
 pub(crate) fn label(pkg: &str) -> String {
     match pkg {
-        "com.ecojust.puretv" => "pureTV",
-        "com.ecojust.cleanyourtv" => "pureTV（旧版）",
+        "com.ecojust.puretv" => "PlayLink",
+        "com.ecojust.cleanyourtv" => "PlayLink（旧版）",
         "com.ecojust.music" => "Music TV",
         "com.ecojust.shortvideo" => "ShortVideo TV",
         "com.ecojust.webtv" => "WebTV",
@@ -548,7 +548,7 @@ pub(crate) fn package_blocks(output: &str) -> std::collections::BTreeMap<String,
     for line in output.lines() {
         if let Some(name) = line
             .trim()
-            .strip_prefix("@@puretv@@")
+            .strip_prefix("@@playlink@@")
             .filter(|name| package(name))
         {
             current = Some(name.to_string());

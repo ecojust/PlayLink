@@ -60,7 +60,7 @@
       if (doc.getElementById("ptv-client-style")) return;
       var style = doc.createElement("style");
       style.id = "ptv-client-style";
-      style.textContent = "[data-puretv-clients]{box-sizing:border-box;min-width:0}[data-puretv-clients][hidden]{display:none!important}.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}.ptv-client-card+.ptv-client-card{margin-top:6px}.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}.ptv-client-body{flex:1;min-width:0}.ptv-client-heading{display:flex;align-items:baseline;flex-wrap:wrap;font:600 12px/1.35 sans-serif;letter-spacing:normal;text-transform:none}.ptv-client-seat{font:inherit;color:inherit}.ptv-client-state{font:inherit;margin-left:6px;color:#a9f0d4}.ptv-client-id{display:block;min-width:0;margin-top:3px;font:12px/1.4 monospace;color:#effcff;white-space:normal;word-break:break-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}";
+      style.textContent = "[data-playlink-clients]{box-sizing:border-box;min-width:0}[data-playlink-clients][hidden]{display:none!important}.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}.ptv-client-card+.ptv-client-card{margin-top:6px}.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}.ptv-client-body{flex:1;min-width:0}.ptv-client-heading{display:flex;align-items:baseline;flex-wrap:wrap;font:600 12px/1.35 sans-serif;letter-spacing:normal;text-transform:none}.ptv-client-seat{font:inherit;color:inherit}.ptv-client-state{font:inherit;margin-left:6px;color:#a9f0d4}.ptv-client-id{display:block;min-width:0;margin-top:3px;font:12px/1.4 monospace;color:#effcff;white-space:normal;word-break:break-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}";
       (doc.head || doc.documentElement).appendChild(style);
     }
     function controllerIcon(doc) {
@@ -106,16 +106,16 @@
       clientViews.set(container, signature);
       var doc = container.ownerDocument;
       installClientStyle(doc);
-      container.setAttribute("data-puretv-clients", "");
+      container.setAttribute("data-playlink-clients", "");
       container.setAttribute("role", "status");
       container.setAttribute("aria-live", "polite");
       container.setAttribute("aria-atomic", "true");
-      container.setAttribute("aria-label", language === "en" ? "Connected pureTV controllers" : "\u5DF2\u8FDE\u63A5\u7684 pureTV \u624B\u67C4");
+      container.setAttribute("aria-label", language === "en" ? "Connected PlayLink controllers" : "\u5DF2\u8FDE\u63A5\u7684 PlayLink \u624B\u67C4");
       while (container.firstChild) container.removeChild(container.firstChild);
       rows.forEach(function(row) {
         var card = doc.createElement("div");
         card.className = "ptv-client-card";
-        card.setAttribute("data-puretv-controller-id", row.identity);
+        card.setAttribute("data-playlink-controller-id", row.identity);
         card.setAttribute("data-player-id", String(row.seat));
         card.appendChild(controllerIcon(doc));
         var body = doc.createElement("div");
@@ -133,7 +133,7 @@
         body.appendChild(heading);
         var identity = doc.createElement("span");
         identity.className = "ptv-client-id";
-        identity.setAttribute("data-puretv-controller-id-text", "");
+        identity.setAttribute("data-playlink-controller-id-text", "");
         identity.textContent = "ID: " + (row.identity || (language === "en" ? "not reported" : "\u672A\u63D0\u4F9B"));
         body.appendChild(identity);
         card.appendChild(body);
@@ -141,8 +141,8 @@
       });
       container.hidden = rows.length === 0;
     }
-    root.PureTVControllerAdapter = { create, renderClients };
-    if (typeof module !== "undefined" && module.exports) module.exports = root.PureTVControllerAdapter;
+    root.PlayLinkControllerAdapter = { create, renderClients };
+    if (typeof module !== "undefined" && module.exports) module.exports = root.PlayLinkControllerAdapter;
   })(typeof window !== "undefined" ? window : globalThis);
 
   // ../shared/web/input.js
@@ -206,38 +206,38 @@
   function panel(document, options) {
     const style = document.createElement("style");
     style.textContent = `
-    #puretv-controller-panel{position:fixed;z-index:30;box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto;color:#eef6ff;background:rgba(12,22,36,.94);border:1px solid rgba(153,192,225,.35);border-radius:12px;padding:10px;font:13px/1.5 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;box-shadow:0 8px 28px #0004}
-    #puretv-controller-panel[hidden]{display:none!important}
-    #puretv-controller-panel strong{font-weight:650}
-    #puretv-controller-panel .ptv-host-title{display:block;font-size:13px;color:#a8ddff;margin-bottom:5px}
-    #puretv-controller-panel .ptv-host-info{white-space:pre-line;margin:6px 0 0;color:#c4d5e7;font-size:12px}
-    #puretv-controller-panel .ptv-phone{margin:4px 0}
-    #puretv-controller-panel .ptv-phone img{display:block;width:min(108px,20vh);height:auto;background:white;image-rendering:pixelated}
-    #puretv-controller-panel .ptv-phone small{display:block;color:#c4d5e7}
-    #puretv-controller-panel .ptv-phone [hidden],#puretv-controller-panel .ptv-phone[hidden]{display:none}
-    #puretv-controller-panel[data-playing=true]{background:transparent;border:0;padding:0;box-shadow:none;pointer-events:none}
-    #puretv-controller-panel[data-playing=true] .ptv-client-card{padding:3px 6px;align-items:center}
-    #puretv-controller-panel[data-playing=true] .ptv-client-icon{width:17px;height:17px;flex-basis:17px;margin-right:5px}
-    #puretv-controller-panel[data-playing=true] .ptv-client-heading,#puretv-controller-panel[data-playing=true] .ptv-client-id{line-height:1.2;margin-top:0}
-    #puretv-controller-panel .ptv-status{display:inline-block;border-radius:4px;padding:2px 5px;background:#0c192bee;color:#eef6ff;font:11px/1.25 system-ui,sans-serif}
-    #puretv-controller-panel .ptv-status[hidden]{display:none}
-    #puretv-controller-panel[data-playing=true] .ptv-host-title,#puretv-controller-panel[data-playing=true] .ptv-host-info{display:none}
-    #puretv-controller-panel .ptv-client-card{background:rgba(12,25,43,.94)}
-    #puretv-controller-panel .ptv-client-id{font-size:11px}
-    #puretv-controller-panel .ptv-client-heading{font-size:12px}
+    #playlink-controller-panel{position:fixed;z-index:30;box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto;color:#eef6ff;background:rgba(12,22,36,.94);border:1px solid rgba(153,192,225,.35);border-radius:12px;padding:10px;font:13px/1.5 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;box-shadow:0 8px 28px #0004}
+    #playlink-controller-panel[hidden]{display:none!important}
+    #playlink-controller-panel strong{font-weight:650}
+    #playlink-controller-panel .ptv-host-title{display:block;font-size:13px;color:#a8ddff;margin-bottom:5px}
+    #playlink-controller-panel .ptv-host-info{white-space:pre-line;margin:6px 0 0;color:#c4d5e7;font-size:12px}
+    #playlink-controller-panel .ptv-phone{margin:4px 0}
+    #playlink-controller-panel .ptv-phone img{display:block;width:min(108px,20vh);height:auto;background:white;image-rendering:pixelated}
+    #playlink-controller-panel .ptv-phone small{display:block;color:#c4d5e7}
+    #playlink-controller-panel .ptv-phone [hidden],#playlink-controller-panel .ptv-phone[hidden]{display:none}
+    #playlink-controller-panel[data-playing=true]{background:transparent;border:0;padding:0;box-shadow:none;pointer-events:none}
+    #playlink-controller-panel[data-playing=true] .ptv-client-card{padding:3px 6px;align-items:center}
+    #playlink-controller-panel[data-playing=true] .ptv-client-icon{width:17px;height:17px;flex-basis:17px;margin-right:5px}
+    #playlink-controller-panel[data-playing=true] .ptv-client-heading,#playlink-controller-panel[data-playing=true] .ptv-client-id{line-height:1.2;margin-top:0}
+    #playlink-controller-panel .ptv-status{display:inline-block;border-radius:4px;padding:2px 5px;background:#0c192bee;color:#eef6ff;font:11px/1.25 system-ui,sans-serif}
+    #playlink-controller-panel .ptv-status[hidden]{display:none}
+    #playlink-controller-panel[data-playing=true] .ptv-host-title,#playlink-controller-panel[data-playing=true] .ptv-host-info{display:none}
+    #playlink-controller-panel .ptv-client-card{background:rgba(12,25,43,.94)}
+    #playlink-controller-panel .ptv-client-id{font-size:11px}
+    #playlink-controller-panel .ptv-client-heading{font-size:12px}
   `;
     document.head.appendChild(style);
     const element = document.createElement("aside");
-    element.id = "puretv-controller-panel";
-    element.setAttribute("aria-label", "pureTV \u624B\u67C4\u8FDE\u63A5");
+    element.id = "playlink-controller-panel";
+    element.setAttribute("aria-label", "PlayLink \u624B\u67C4\u8FDE\u63A5");
     element.style[options.side === "left" ? "left" : "right"] = "12px";
     element.style.top = options.top || "12px";
     element.style.width = `${Math.max(150, Math.min(300, Number(options.width) || 198))}px`;
     const title = document.createElement("strong");
     title.className = "ptv-host-title";
-    title.textContent = "pureTV \u624B\u67C4";
+    title.textContent = "PlayLink \u624B\u67C4";
     const clients = document.createElement("div");
-    clients.id = "puretv-controller-clients";
+    clients.id = "playlink-controller-clients";
     clients.hidden = true;
     const info = document.createElement("p");
     info.className = "ptv-host-info";
@@ -307,11 +307,11 @@
     root.addEventListener("blur", suspend);
     document.addEventListener("visibilitychange", onVisibility);
     function render() {
-      root.PureTVControllerAdapter.renderClients(view.clients, frame.players, { language: "zh" });
+      root.PlayLinkControllerAdapter.renderClients(view.clients, frame.players, { language: "zh" });
       const stage = String(playing);
       if (view.element.dataset.playing !== stage) {
         view.element.dataset.playing = stage;
-        document.body.dataset.puretvPlaying = stage;
+        document.body.dataset.playlinkPlaying = stage;
       }
       const phoneSeat = frame.players.find((p) => p.connected && p.transport === "phone");
       view.status.hidden = !playing || frame.transport === "wifi";
@@ -320,7 +320,7 @@
       const room = typeof info.url === "string" && /^https?:\/\//.test(info.url) ? info.url : "";
       view.phone.hidden = playing || frame.connected || !room;
       const joining = String(!view.phone.hidden);
-      if (document.body.dataset.puretvJoining !== joining) document.body.dataset.puretvJoining = joining;
+      if (document.body.dataset.playlinkJoining !== joining) document.body.dataset.playlinkJoining = joining;
       if (!view.phone.hidden) {
         const qr = typeof info.qr === "string" && info.qr.startsWith("data:image/png;base64,") ? info.qr : "";
         view.qr.hidden = !qr;
@@ -379,8 +379,8 @@
         document.removeEventListener("visibilitychange", onVisibility);
         if (root.PureGame === hooks) {
           root.PureGame = previousHost;
-          delete document.body.dataset.puretvPlaying;
-          delete document.body.dataset.puretvJoining;
+          delete document.body.dataset.playlinkPlaying;
+          delete document.body.dataset.playlinkJoining;
         }
         view.element.remove();
         view.style.remove();

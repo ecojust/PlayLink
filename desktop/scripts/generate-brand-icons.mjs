@@ -8,9 +8,9 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const desktop = fileURLToPath(new URL('..', import.meta.url));
-const source = fileURLToPath(new URL('../../reference/docs/branding/puretv-dragon-source.png', import.meta.url));
+const source = fileURLToPath(new URL('../../reference/docs/branding/playlink-dragon-source.png', import.meta.url));
 const icons = join(desktop, 'src-tauri/icons');
-const temporary = await mkdtemp(join(tmpdir(), 'puretv-brand-icons-'));
+const temporary = await mkdtemp(join(tmpdir(), 'playlink-brand-icons-'));
 
 // ICNS chunk order can vary between converter runs. Preserve a container when
 // all of its image chunks are unchanged, so regeneration is idempotent.
@@ -38,8 +38,8 @@ try {
     await copyFile(generated, target);
   }
   const web = join(temporary, '128x128@2x.png');
-  await copyFile(web, join(desktop, 'public/puretv-logo.png'));
-  await copyFile(web, fileURLToPath(new URL('../../reference/docs/branding/puretv-logo.png', import.meta.url)));
+  await copyFile(web, join(desktop, 'public/playlink-logo.png'));
+  await copyFile(web, fileURLToPath(new URL('../../reference/docs/branding/playlink-logo.png', import.meta.url)));
   console.log(`Updated ${names.length} desktop icons and both 256px web/README logos.`);
 } finally {
   await rm(temporary, {recursive: true, force: true});

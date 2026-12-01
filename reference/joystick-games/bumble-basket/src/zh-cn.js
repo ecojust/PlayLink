@@ -1,5 +1,5 @@
 // Simplified Chinese strings for the offline game.
-PureTVChinese.install({
+PlayLinkChinese.install({
   strings: {
     "🌳 Family": "🌳 类别",
     "📏 Size": "📏 大小",
@@ -207,16 +207,16 @@ PureTVChinese.install({
     "🧺 Picnic": "🧺 野餐"
   },
   patterns: [
-    [/^New jar: fill it with a (.*?) set to earn$/, (_, v1) => "新罐子:装上" + PureTVChinese.translate(v1) + "套来挣钱"],
-    [/^Sweet finish: (.{0,240}?) moves left → \+(.*?)$/, (_, v1, v2) => "甜蜜收尾：剩余 " + PureTVChinese.translate(v1) + " 步 → 奖励 " + PureTVChinese.translate(v2) + " 分"],
-    [/^linear-gradient\(160deg, (.{0,240}?), (.*?)6\)$/, (_, v1, v2) => "线性梯度( 160deg, " + PureTVChinese.translate(v1) + ", " + PureTVChinese.translate(v2) + "6)"],
-    [/^Collect (.{0,240}?) more (.{0,240}?) to earn (.{0,240}?) (.*?)$/, (_, v1, v2, v3, v4) => "收" + PureTVChinese.translate(v1) + ",再收" + PureTVChinese.translate(v2) + ",赚" + PureTVChinese.translate(v3) + "," + PureTVChinese.translate(v4)],
-    [/^🧺 Basket (.*?) full!$/, (_, v1) => "🧺 第 " + PureTVChinese.translate(v1) + " 个果篮装满了！"],
-    [/^(.{0,240}?) · Level (.*?)$/, (_, v1, v2) => PureTVChinese.translate(v1) + " · 第 " + PureTVChinese.translate(v2) + " 关"],
-    [/^Level (.{0,240}?): (.*?)$/, (_, v1, v2) => "第 " + PureTVChinese.translate(v1) + " 关：" + PureTVChinese.translate(v2)],
-    [/^(.{0,240}?) jar: (.*?)$/, (_, v1, v2) => PureTVChinese.translate(v1) + "罐：" + PureTVChinese.translate(v2)],
-    [/^(.*?) sense$/, (_, v1) => PureTVChinese.translate(v1) + "感知"],
+    [/^New jar: fill it with a (.*?) set to earn$/, (_, v1) => "新罐子:装上" + PlayLinkChinese.translate(v1) + "套来挣钱"],
+    [/^Sweet finish: (.{0,240}?) moves left → \+(.*?)$/, (_, v1, v2) => "甜蜜收尾：剩余 " + PlayLinkChinese.translate(v1) + " 步 → 奖励 " + PlayLinkChinese.translate(v2) + " 分"],
+    [/^linear-gradient\(160deg, (.{0,240}?), (.*?)6\)$/, (_, v1, v2) => "线性梯度( 160deg, " + PlayLinkChinese.translate(v1) + ", " + PlayLinkChinese.translate(v2) + "6)"],
+    [/^Collect (.{0,240}?) more (.{0,240}?) to earn (.{0,240}?) (.*?)$/, (_, v1, v2, v3, v4) => "收" + PlayLinkChinese.translate(v1) + ",再收" + PlayLinkChinese.translate(v2) + ",赚" + PlayLinkChinese.translate(v3) + "," + PlayLinkChinese.translate(v4)],
+    [/^🧺 Basket (.*?) full!$/, (_, v1) => "🧺 第 " + PlayLinkChinese.translate(v1) + " 个果篮装满了！"],
+    [/^(.{0,240}?) · Level (.*?)$/, (_, v1, v2) => PlayLinkChinese.translate(v1) + " · 第 " + PlayLinkChinese.translate(v2) + " 关"],
+    [/^Level (.{0,240}?): (.*?)$/, (_, v1, v2) => "第 " + PlayLinkChinese.translate(v1) + " 关：" + PlayLinkChinese.translate(v2)],
+    [/^(.{0,240}?) jar: (.*?)$/, (_, v1, v2) => PlayLinkChinese.translate(v1) + "罐：" + PlayLinkChinese.translate(v2)],
+    [/^(.*?) sense$/, (_, v1) => PlayLinkChinese.translate(v1) + "感知"],
     [/^(.*?) moves$/, "$1 步"],
-    [/^(.*?) more$/, (_, v1) => "还需 " + PureTVChinese.translate(v1)]
+    [/^(.*?) more$/, (_, v1) => "还需 " + PlayLinkChinese.translate(v1)]
   ]
 });

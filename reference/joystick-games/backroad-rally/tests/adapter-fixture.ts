@@ -1,12 +1,12 @@
 // Isolated adapter/input contract test: no game model, renderer, stage clock or assets.
-import { configurePureTv } from '../src/upstream/src/puretv';
+import { configurePlayLink } from '../src/upstream/src/playlink';
 import { Controls } from '../src/upstream/src/input/controls';
 const w = window as any;
-const result = { scope: 'Adapter-only fixture using actual Controls/puretv source with a mock stage; no game renderer/model loaded, not gameplay/native acceptance', checks: [] as any[], errors: [] as string[], passed: false };
+const result = { scope: 'Adapter-only fixture using actual Controls/playlink source with a mock stage; no game renderer/model loaded, not gameplay/native acceptance', checks: [] as any[], errors: [] as string[], passed: false };
 let paused = false;
 const controls = new Controls();
 window.addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) paused = !paused; });
-configurePureTv({ phase: () => paused ? 'menu' : 'play', ready: () => true, pause: () => { paused = true; }, clear: () => controls.cancel(), paused: () => paused, audio: () => 'fixture', observe: () => ({phase: 'fixture'}) });
+configurePlayLink({ phase: () => paused ? 'menu' : 'play', ready: () => true, pause: () => { paused = true; }, clear: () => controls.cancel(), paused: () => paused, audio: () => 'fixture', observe: () => ({phase: 'fixture'}) });
 const frames = async (n = 3) => { for (let i = 0; i < n; i++) await new Promise<void>(r => requestAnimationFrame(() => r())); };
 const check = (name: string, pass: boolean) => { result.checks.push({name, pass}); if (!pass) throw Error(name); };
 (async () => { try {

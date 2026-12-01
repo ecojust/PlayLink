@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sourcesCheckedAt": "2026-11-05",
-  "fixturePackage": "org.puretv.compatfixture",
+  "fixturePackage": "org.playlink.compatfixture",
   "fixtureMinSdk": 19,
   "fixtureTargetSdk": 28,
   "buildTools": "35.0.0",

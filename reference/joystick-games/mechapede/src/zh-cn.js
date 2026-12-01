@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "/ CLICK": "/ 鼠标点击",
     "3 TOOLS REMAINING": "剩余 3 台切割器",

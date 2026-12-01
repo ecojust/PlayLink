@@ -22,8 +22,8 @@ EXPECTED_ARGS = ['-port', '5554', '-avd', 'JoystickGamesValidation', '-no-window
 MAX_OUTPUT = 1024 * 1024
 MAX_SECONDS = 40 * 60
 SOURCE_LIMIT = 128 * 1024
-BACKUP_NAME = 'emulator.puretv-original'
-SHIM_NAME = 'emulator.puretv-shim.tmp'
+BACKUP_NAME = 'emulator.playlink-original'
+SHIM_NAME = 'emulator.playlink-shim.tmp'
 
 
 def digest(path):
@@ -77,7 +77,7 @@ def enabled(environment=os.environ):
     assert value in ('false', 'true'), 'Invalid supervisor opt-in'
     if value == 'false':
         return False
-    assert environment.get('PURETV_DISPOSABLE_EMULATOR') == '1'
+    assert environment.get('PLAYLINK_DISPOSABLE_EMULATOR') == '1'
     assert environment.get('GITHUB_ACTIONS') == 'true' and environment.get('GAME') == 'ponpoko-kart'
     assert environment.get('ARTIFACT_SOURCE') == '8f283c73f52f857777306eafc88f710262367834'
     assert environment.get('ARTIFACT_RUN') == '44597115244'

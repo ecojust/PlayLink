@@ -1,6 +1,6 @@
 # pureTV Manager 0.5.7 发布验证
 
-**已发布并设为最新稳定版。** [下载0.5.7](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.7)，发布时间 `2026-11-15T09:17:26Z`。五份安装包及 SHA256 清单已从公开 HTTPS 地址完整下载，大小和哈希同时匹配 Release API 与清单。发布正文与冻结源码一致，旧0.5.6标签未修改。
+**已发布并设为最新稳定版。** [下载0.5.7](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.7)，发布时间 `2026-11-15T09:17:26Z`。五份安装包及 SHA256 清单已从公开 HTTPS 地址完整下载，大小和哈希同时匹配 Release API 与清单。发布正文与冻结源码一致，旧0.5.6标签未修改。
 
 ## 改动与复现
 
@@ -10,11 +10,11 @@ Gitee 市场当前的麦动KTV 2.1.10 为 53,570,243 字节，原始地址返回
 
 用户尚未提供具体应用和错误，不能据此认定所有“下载按钮无法下载”反馈都由同一原因造成。客户端自身更新与APK市场是不同下载流程。
 
-源码固定在 [`0f5c4ffa`](https://github.com/ecojust/pureTV/commit/0f5c4ffa535b6f5f6c49758ca5be80290bfec21e)，标签 `desktop-v0.5.7`。7份版本/锁文件同步，第三方依赖未变。
+源码固定在 [`0f5c4ffa`](https://github.com/ecojust/PlayLink/commit/0f5c4ffa535b6f5f6c49758ca5be80290bfec21e)，标签 `desktop-v0.5.7`。7份版本/锁文件同步，第三方依赖未变。
 
 ## 验证结果
 
-[正式流程43696998459](https://github.com/ecojust/pureTV/actions/runs/43696998459) 四个平台及发布全部通过，首次运行完成，无失败重跑。
+[正式流程43696998459](https://github.com/ecojust/PlayLink/actions/runs/43696998459) 四个平台及发布全部通过，首次运行完成，无失败重跑。
 
 - 最终前端构建通过（TypeScript、744条文案、Vite）；本地11项下载UI回归通过，使用模拟IPC。Linux正式CI完整UI171项、SVG7项通过。
 - 四平台核心测试各110通过；原生Windows105、Linux106、两Mac各107通过。新增33MiB传输回归四平台均通过，验证raw403后的备用下载及内容校验；该fixture不是可安装APK，也不是公网下载。

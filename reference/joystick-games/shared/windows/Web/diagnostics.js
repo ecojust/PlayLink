@@ -14,14 +14,14 @@
     visible=visible&&rect.right>clip.left&&rect.left<clip.right&&rect.bottom>clip.top&&rect.top<clip.bottom;
     return {visible,fullyVisible:visible&&within(rect,clip),rect,clip};
   };
-  const controllerClients=Array.from(document.querySelectorAll('[data-puretv-clients] [data-puretv-controller-id]')).map(card=>{
-    const text=card.querySelector('[data-puretv-controller-id-text]'),icon=card.querySelector('svg.ptv-client-icon');
+  const controllerClients=Array.from(document.querySelectorAll('[data-playlink-clients] [data-playlink-controller-id]')).map(card=>{
+    const text=card.querySelector('[data-playlink-controller-id-text]'),icon=card.querySelector('svg.ptv-client-icon');
     const cardGeometry=geometry(card),textGeometry=geometry(text),iconGeometry=geometry(icon),range=document.createRange();
     if(text)range.selectNodeContents(text);
     const textRects=text?Array.from(range.getClientRects()).map(rectangle):[];
-    return {controllerId:card.getAttribute('data-puretv-controller-id'),playerId:card.getAttribute('data-player-id'),visible:cardGeometry.visible,fullyVisible:cardGeometry.fullyVisible,rect:cardGeometry.rect,clip:cardGeometry.clip,iconVisible:iconGeometry.fullyVisible,iconRect:iconGeometry.rect,idText:text?.textContent||'',idTextRects:textRects,idTextFullyVisible:textGeometry.visible&&textRects.length>0&&textRects.every(r=>within(r,textGeometry.clip)),idTextOverflow:text?getComputedStyle(text).textOverflow:'',statusText:card.querySelector('.ptv-client-state')?.textContent||'',containerId:card.closest('[data-puretv-clients]')?.id||''};
+    return {controllerId:card.getAttribute('data-playlink-controller-id'),playerId:card.getAttribute('data-player-id'),visible:cardGeometry.visible,fullyVisible:cardGeometry.fullyVisible,rect:cardGeometry.rect,clip:cardGeometry.clip,iconVisible:iconGeometry.fullyVisible,iconRect:iconGeometry.rect,idText:text?.textContent||'',idTextRects:textRects,idTextFullyVisible:textGeometry.visible&&textRects.length>0&&textRects.every(r=>within(r,textGeometry.clip)),idTextOverflow:text?getComputedStyle(text).textOverflow:'',statusText:card.querySelector('.ptv-client-state')?.textContent||'',containerId:card.closest('[data-playlink-clients]')?.id||''};
   });
   const storageKeys=JSON.parse(window.PureGameHost?.getInfo()||'{}').storageKeys||[];
   const storage={origin:location.origin,initial:window.JoystickDesktop?.initialStorage()||{},current:Object.fromEntries(storageKeys.map(key=>[key,localStorage.getItem(key)]))};
-  return {game:window.JoystickGameQA?.snapshot()||null,storage,inputEvents:window.JoystickDesktop?.inputDiagnostics()??null,document:{epoch:window.__puretvDocumentEpoch??null,url:location.href,title:document.title,width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,webglError:!!window.JoystickGameQA?.snapshot()?.webglError,primaryText:document.getElementById('primary')?.textContent||'',language:document.documentElement.lang,controllerClients}};
+  return {game:window.JoystickGameQA?.snapshot()||null,storage,inputEvents:window.JoystickDesktop?.inputDiagnostics()??null,document:{epoch:window.__playlinkDocumentEpoch??null,url:location.href,title:document.title,width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,webglError:!!window.JoystickGameQA?.snapshot()?.webglError,primaryText:document.getElementById('primary')?.textContent||'',language:document.documentElement.lang,controllerClients}};
 })()

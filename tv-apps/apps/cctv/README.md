@@ -3,18 +3,18 @@
 <!-- apk-resource:start -->
 [下载 APK](cctv-0.5.0.apk?raw=1) · [校验值](SHA256SUMS.txt) · [签名及构建来源](resource.json) · [源码](src/) · [64×64 SVG 图标](logo.svg)
 
-此目录内 APK 使用 pureTV 发布证书签名。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
+此目录内 APK 使用 PlayLink 发布证书签名。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。
 <!-- apk-resource:end -->
 
 ## 0.5.0 与签名迁移
 
-当前版本为 **0.5.0**，与其他自研应用和启动器统一使用新的 pureTV 发布证书。新证书与此前目录 APK 的证书不同，Android 无法覆盖安装旧版。请先备份能够导出的数据，再卸载旧版并安装 0.5.0；卸载会清除本机收藏、频道选择、网页缓存和应用设置。本项目不提供自动迁移工具，也不保证所有本机数据都可导出。
+当前版本为 **0.5.0**，与其他自研应用和启动器统一使用新的 PlayLink 发布证书。新证书与此前目录 APK 的证书不同，Android 无法覆盖安装旧版。请先备份能够导出的数据，再卸载旧版并安装 0.5.0；卸载会清除本机收藏、频道选择、网页缓存和应用设置。本项目不提供自动迁移工具，也不保证所有本机数据都可导出。
 
 0.5.0 安装包、校验值和构建来源见上方下载链接与 `resource.json`。
 
 [中文](README.md) · [English](README.en.md)
 
-pureTV 项目的独立央视频道播放器，适用于 Android TV / Google TV 遥控器。包名 `com.ecojust.cctvlive`，当前版本 `0.5.0`，要求 Android 8.0 及以上。应用外壳跟随系统语言，支持中文和英文；播放区域保留央视网页面自身的内容与提示。这是第三方客户端，不是央视官方应用。
+PlayLink 项目的独立央视频道播放器，适用于 Android TV / Google TV 遥控器。包名 `com.ecojust.cctvlive`，当前版本 `0.5.0`，要求 Android 8.0 及以上。应用外壳跟随系统语言，支持中文和英文；播放区域保留央视网页面自身的内容与提示。这是第三方客户端，不是央视官方应用。
 
 ## 页面与遥控器
 
@@ -69,6 +69,6 @@ cd ../../launcher/puretv
 ./gradlew :cctv:verifyReleaseSize
 ```
 
-APK 输出在 `tv-apps/apps/cctv/build/outputs/apk/`。Release 开启代码和资源压缩，体积上限为 5 MiB；正式资源 APK 使用 pureTV 发布证书单独签名。
+APK 输出在 `tv-apps/apps/cctv/build/outputs/apk/`。Release 开启代码和资源压缩，体积上限为 5 MiB；正式资源 APK 使用 PlayLink 发布证书单独签名。
 
 设置 `CCTV_UI_CAPTURE_DIR` 后运行 `:cctv:testDebugUnitTest`，可导出 `cctv-live.png` 与 `cctv-live.en.png` 中英文原生页面预览。正式更新使用 Android CI 的资源暂存流程，再运行 `tools/prepare-app-resources.py --app cctv`；完整步骤见[资源维护说明](../../../reference/docs/resource-maintenance.md)。

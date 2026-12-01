@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 const repo=fileURLToPath(new URL('../../../',import.meta.url)),out=process.argv[2];
 if(!out)throw Error('Pass fresh output directory');
-const {chromium}=createRequire(process.env.PURETV_PACKAGE||path.join(repo,'desktop/package.json'))('playwright');
+const {chromium}=createRequire(process.env.PLAYLINK_PACKAGE||path.join(repo,'desktop/package.json'))('playwright');
 const games={'alien-shooter':'AlienShooterHost','used-car-racing':'UsedCarHost'};
 await mkdir(out,{recursive:true});await copyFile(fileURLToPath(import.meta.url),path.join(out,'executed-layout-3d.mjs'));
 const report={status:'running',method:'Actual final bundled pages, synthetic Android information and clearly TEST-labelled QR graphic; no game-state or clock writes.',physicalTvTested:false,cases:[],hashes:{}};
@@ -21,24 +21,24 @@ for(const [slug,host] of Object.entries(games).filter(([slug])=>!process.env.GAM
  const context=await browser.newContext({viewport:{width:960,height:540}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({host,language})=>{const qr='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="#eeeeee"/><text x="80" y="86" text-anchor="middle" font-size="24" fill="#333">TEST QR</text></svg>');window.__info={language,url:'http://192.0.2.10:8080/',qr,secureUrl:'https://192.0.2.10:8443/',secureQr:qr,certificateFingerprint:'a'.repeat(64),wifiController:{addresses:['192.0.2.10'],port:63485,state:'available',connected:0,error:0,inputActive:true}};window[host]={getInfo:()=>JSON.stringify(window.__info),snapshot:()=>JSON.stringify({players:[]}),publish:()=>{}};},{host,language});
  try{
- await page.goto(`http://127.0.0.1:${server.address().port}/${slug}/tv.html`);await page.waitForFunction(()=>window.PureTVQA&&['title','garage'].includes(PureTVQA.snapshot().phase),null,{timeout:60000});
+ await page.goto(`http://127.0.0.1:${server.address().port}/${slug}/tv.html`);await page.waitForFunction(()=>window.PlayLinkQA&&['title','garage'].includes(PlayLinkQA.snapshot().phase),null,{timeout:60000});
  for(const size of [{width:960,height:540},{width:1280,height:720}]){
   await page.setViewportSize(size);await page.waitForTimeout(400);
-  const row={game:slug,language,...size};row.geometry=await page.locator('#puretv-panel').evaluate(e=>{const b=e.getBoundingClientRect(),ancestors=[];for(let p=e.parentElement;p;p=p.parentElement){const c=getComputedStyle(p),r=p.getBoundingClientRect();if(/hidden|auto|scroll/.test(c.overflowY))ancestors.push({tag:p.id||p.className,top:r.top,bottom:r.bottom,left:r.left,right:r.right,scroll:p.scrollHeight,client:p.clientHeight});}return {top:b.top,bottom:b.bottom,left:b.left,right:b.right,ancestors};});report.cases.push(row);
+  const row={game:slug,language,...size};row.geometry=await page.locator('#playlink-panel').evaluate(e=>{const b=e.getBoundingClientRect(),ancestors=[];for(let p=e.parentElement;p;p=p.parentElement){const c=getComputedStyle(p),r=p.getBoundingClientRect();if(/hidden|auto|scroll/.test(c.overflowY))ancestors.push({tag:p.id||p.className,top:r.top,bottom:r.bottom,left:r.left,right:r.right,scroll:p.scrollHeight,client:p.clientHeight});}return {top:b.top,bottom:b.bottom,left:b.left,right:b.right,ancestors};});report.cases.push(row);
   const g=row.geometry;assert.ok(g.top>=0&&g.bottom<=size.height&&g.left>=0&&g.right<=size.width,'Wi-Fi panel in viewport');
   for(const a of g.ancestors)assert.ok(g.top>=a.top-1&&g.bottom<=a.bottom+1,'Wi-Fi panel not clipped by '+a.tag);
   await page.screenshot({path:path.join(out,slug+'-'+language+'-'+size.width+'.png')});
   row.status='passed';
  }
  await page.evaluate(()=>{__info.wifiController.state='unavailable';__info.wifiController.error=-1;});
- await page.waitForFunction(()=>/直连|connect by address/.test(document.querySelector('#puretv-status').textContent),null,{timeout:60000});
- assert.doesNotMatch(await page.locator('#puretv-status').textContent(),/-1/);
+ await page.waitForFunction(()=>/直连|connect by address/.test(document.querySelector('#playlink-status').textContent),null,{timeout:60000});
+ assert.doesNotMatch(await page.locator('#playlink-status').textContent(),/-1/);
  await page.evaluate(()=>{__info.wifiController.state='available';__info.wifiController.error=0;__info.wifiController.connected=1;});
- await page.waitForFunction(()=>/已连接|Connected/.test(document.querySelector('#puretv-status').textContent),null,{timeout:60000});
+ await page.waitForFunction(()=>/已连接|Connected/.test(document.querySelector('#playlink-status').textContent),null,{timeout:60000});
  assert.deepEqual(errors,[]);
- }catch(error){report.failure={game:slug,language,error:error.stack,state:await page.evaluate(()=>({info:window.__info,status:document.querySelector('#puretv-status').textContent,visible:document.visibilityState})).catch(()=>null),pageErrors:errors};await page.screenshot({path:path.join(out,slug+'-'+language+'-failure.png')}).catch(()=>{});throw error;}finally{await context.close();}
+ }catch(error){report.failure={game:slug,language,error:error.stack,state:await page.evaluate(()=>({info:window.__info,status:document.querySelector('#playlink-status').textContent,visible:document.visibilityState})).catch(()=>null),pageErrors:errors};await page.screenshot({path:path.join(out,slug+'-'+language+'-failure.png')}).catch(()=>{});throw error;}finally{await context.close();}
  }
- for(const name of ['puretv-controller.js',slug==='used-car-racing'?'game.js':'runtime.js','tv.html','tv.css']){const rel=`reference/joystick-games/${slug}/src/main/assets/${name}`;report.hashes[rel]=createHash('sha256').update(await readFile(path.join(repo,rel))).digest('hex');}
+ for(const name of ['playlink-controller.js',slug==='used-car-racing'?'game.js':'runtime.js','tv.html','tv.css']){const rel=`reference/joystick-games/${slug}/src/main/assets/${name}`;report.hashes[rel]=createHash('sha256').update(await readFile(path.join(repo,rel))).digest('hex');}
  console.log('PASS '+slug+' layouts and live status');
 }
 report.status='passed';

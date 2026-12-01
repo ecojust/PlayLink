@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:"><link rel="icon" href="data:,"><title>pureTV</title><style>:root{--accent:#5be4ee;--back:#112c3a;font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;color:#eefaff;background:var(--back)}*{box-sizing:border-box}body{margin:0!important;overflow:hidden;background:var(--back)!important;color:#eefaff!important}#tv-layout{height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:24px 218px 24px 24px}#sidebar{align-self:center;max-height:calc(100vh - 48px);overflow:auto;padding-right:8px}#eyebrow{font-size:13px;letter-spacing:2px;color:var(--accent);margin:0 0 10px}h1{font-size:32px;line-height:1.15;margin:0}#game-name-en{font-size:18px;color:var(--accent);margin:8px 0 18px}#rule{font-size:20px;line-height:1.5;margin:0 0 14px}#score{font-size:25px;font-weight:700;margin:12px 0;color:var(--accent)}#stage-label{font-size:18px;margin:12px 0;line-height:1.4}#menu{display:flex;flex-direction:column;gap:8px}#menu button{font:600 20px/1.3 system-ui,sans-serif;text-align:left;color:#edf8ff;border:2px solid #ffffff38;background:#ffffff0d;border-radius:9px;padding:10px 12px;cursor:pointer}#menu button[aria-current=true]{background:var(--accent);color:#081f29;border-color:var(--accent);box-shadow:0 0 0 2px #ffffff33}#menu button:focus-visible{outline:3px solid white;outline-offset:2px}#help{font-size:18px;line-height:1.55;white-space:pre-line}#hint{font-size:15px;line-height:1.55;color:#d0e1e9;margin:16px 0 0}#game-board{align-self:center;justify-self:center;width:min(calc(100vh - 48px),calc(100vw - 514px));height:min(calc(100vh - 48px),calc(100vw - 514px));border-radius:14px;overflow:hidden;box-shadow:0 12px 42px #0005;background:#fff}#game-board canvas{position:static!important;transform:none!important;width:100%!important;height:100%!important;display:block}#puretv-controller-panel{width:196px!important;font-size:15px!important;top:24px!important;right:12px!important;max-height:calc(100vh - 48px)!important}#puretv-controller-panel .ptv-host-title{font-size:17px!important}#puretv-controller-panel .ptv-host-info{font-size:14px!important}#puretv-controller-panel .ptv-client-id{font-size:14px!important}#puretv-controller-panel .ptv-client-heading{font-size:15px!important}#puretv-controller-panel[data-playing=true]{background:#0c1624!important;padding:10px!important;border:1px solid #99c0e159!important}body[data-stage=playing] #game-board{box-shadow:0 0 0 2px var(--accent),0 12px 42px #0005}@media(min-height:650px){#tv-layout{grid-template-columns:270px minmax(0,1fr)}#game-board{width:min(calc(100vh - 48px),calc(100vw - 534px));height:min(calc(100vh - 48px),calc(100vw - 534px))}h1{font-size:36px}#rule{font-size:22px}#menu button{font-size:22px}#hint{font-size:17px}}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:"><link rel="icon" href="data:,"><title>PlayLink</title><style>:root{--accent:#5be4ee;--back:#112c3a;font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;color:#eefaff;background:var(--back)}*{box-sizing:border-box}body{margin:0!important;overflow:hidden;background:var(--back)!important;color:#eefaff!important}#tv-layout{height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:24px 218px 24px 24px}#sidebar{align-self:center;max-height:calc(100vh - 48px);overflow:auto;padding-right:8px}#eyebrow{font-size:13px;letter-spacing:2px;color:var(--accent);margin:0 0 10px}h1{font-size:32px;line-height:1.15;margin:0}#game-name-en{font-size:18px;color:var(--accent);margin:8px 0 18px}#rule{font-size:20px;line-height:1.5;margin:0 0 14px}#score{font-size:25px;font-weight:700;margin:12px 0;color:var(--accent)}#stage-label{font-size:18px;margin:12px 0;line-height:1.4}#menu{display:flex;flex-direction:column;gap:8px}#menu button{font:600 20px/1.3 system-ui,sans-serif;text-align:left;color:#edf8ff;border:2px solid #ffffff38;background:#ffffff0d;border-radius:9px;padding:10px 12px;cursor:pointer}#menu button[aria-current=true]{background:var(--accent);color:#081f29;border-color:var(--accent);box-shadow:0 0 0 2px #ffffff33}#menu button:focus-visible{outline:3px solid white;outline-offset:2px}#help{font-size:18px;line-height:1.55;white-space:pre-line}#hint{font-size:15px;line-height:1.55;color:#d0e1e9;margin:16px 0 0}#game-board{align-self:center;justify-self:center;width:min(calc(100vh - 48px),calc(100vw - 514px));height:min(calc(100vh - 48px),calc(100vw - 514px));border-radius:14px;overflow:hidden;box-shadow:0 12px 42px #0005;background:#fff}#game-board canvas{position:static!important;transform:none!important;width:100%!important;height:100%!important;display:block}#playlink-controller-panel{width:196px!important;font-size:15px!important;top:24px!important;right:12px!important;max-height:calc(100vh - 48px)!important}#playlink-controller-panel .ptv-host-title{font-size:17px!important}#playlink-controller-panel .ptv-host-info{font-size:14px!important}#playlink-controller-panel .ptv-client-id{font-size:14px!important}#playlink-controller-panel .ptv-client-heading{font-size:15px!important}#playlink-controller-panel[data-playing=true]{background:#0c1624!important;padding:10px!important;border:1px solid #99c0e159!important}body[data-stage=playing] #game-board{box-shadow:0 0 0 2px var(--accent),0 12px 42px #0005}@media(min-height:650px){#tv-layout{grid-template-columns:270px minmax(0,1fr)}#game-board{width:min(calc(100vh - 48px),calc(100vw - 534px));height:min(calc(100vh - 48px),calc(100vw - 534px))}h1{font-size:36px}#rule{font-size:22px}#menu button{font-size:22px}#hint{font-size:17px}}
 
 @media(max-height:600px){#eyebrow{font-size:11px;margin:0 0 7px}h1{font-size:28px}#game-name-en{font-size:16px;margin:6px 0 10px}#rule{font-size:18px;line-height:1.4;margin:0 0 8px}#score{font-size:22px;margin:8px 0}#stage-label{font-size:16px;margin:8px 0}#menu button{font-size:18px;padding:8px 10px}#hint{font-size:14px;margin:10px 0 0;line-height:1.4}}
 </style></head><body><main id="tv-layout"><section id="sidebar"><p id="eyebrow">ABAGAMES · ONE BUTTON</p><h1 id="game-name"></h1><p id="game-name-en"></p><p id="rule"></p><p id="score"></p><p id="stage-label"></p><nav id="menu" aria-label="游戏菜单"></nav><p id="help" hidden></p><p id="hint">A / 回车：操作<br>START / P：暂停<br>方向键：选择 · B：返回</p></section><section id="game-board" aria-label="原版游戏画面"></section></main><script>
@@ -5047,7 +5047,7 @@ var __publicField = (obj, key, value) => {
 ;
 (function (exports) {
     'use strict';
-    let puretvPixiApp, puretvDifficultyBase = 1;
+    let playlinkPixiApp, playlinkDifficultyBase = 1;
 
     function clamp(v, low = 0, high = 1) {
         return Math.max(low, Math.min(v, high));
@@ -5444,7 +5444,7 @@ image-rendering: pixelated;
         canvasSize.set(size);
         if (theme.isUsingPixi) {
             canvasSize.mul(graphicsScale);
-            const app = puretvPixiApp = new PIXI.Application({
+            const app = playlinkPixiApp = new PIXI.Application({
                 autoStart: false, sharedTicker: false,
                 width: canvasSize.x,
                 height: canvasSize.y,
@@ -8121,7 +8121,7 @@ lll
             sss.update();
         }
         _update$1();
-        if (puretvPixiApp) puretvPixiApp.render();
+        if (playlinkPixiApp) playlinkPixiApp.render();
         if (options$1.isCapturing) {
             capture();
         }
@@ -9128,7 +9128,7 @@ lll
         }
     }
     function _update() {
-        exports.df = exports.difficulty = exports.ticks / 3600 + puretvDifficultyBase;
+        exports.df = exports.difficulty = exports.ticks / 3600 + playlinkDifficultyBase;
         exports.tc = exports.ticks;
         const prevScore = exports.score;
         const prevTime = exports.time;
@@ -9703,10 +9703,10 @@ lll
     exports.yl = yl;
 
 
-    Object.defineProperty(window, '__puretvCrisp', { value: Object.freeze({
-      initialize() { onLoad(); _update(); if (puretvPixiApp) puretvPixiApp.render(); audioContext.suspend(); },
-      paintTitle() { if (state === 'title') { clear(); updateTitle(); if (puretvPixiApp) puretvPixiApp.render(); } },
-      start(level) { puretvDifficultyBase = level; initInGame(); exports.ticks = 0; nextFrameTime = 0; audioContext.resume(); },
+    Object.defineProperty(window, '__playlinkCrisp', { value: Object.freeze({
+      initialize() { onLoad(); _update(); if (playlinkPixiApp) playlinkPixiApp.render(); audioContext.suspend(); },
+      paintTitle() { if (state === 'title') { clear(); updateTitle(); if (playlinkPixiApp) playlinkPixiApp.render(); } },
+      start(level) { playlinkDifficultyBase = level; initInGame(); exports.ticks = 0; nextFrameTime = 0; audioContext.resume(); },
       step(button) { set({ pos: vec(50, 50), isPressed: button.held, isJustPressed: button.pressed, isJustReleased: button.released }); return update$3(); },
       cancel() { set({ pos: vec(50, 50), isPressed: false, isJustPressed: false, isJustReleased: false }); audioContext.suspend(); },
       resume() { nextFrameTime = 0; audioContext.resume(); },
@@ -10148,7 +10148,7 @@ function update() {
 }
 
 ;
-/* Shared pureTV input adapter and cached controller identity display.
+/* Shared PlayLink input adapter and cached controller identity display.
  * TCP decoding and sync suppression stay native.
  * Call read once per simulation frame: native snapshots consume short presses.
  * UI/diagnostics must use peek(), never poll the bridge a second time. */
@@ -10196,8 +10196,8 @@ function update() {
     var style = doc.createElement('style');
     style.id = 'ptv-client-style';
     style.textContent =
-      '[data-puretv-clients]{box-sizing:border-box;min-width:0}' +
-      '[data-puretv-clients][hidden]{display:none!important}' +
+      '[data-playlink-clients]{box-sizing:border-box;min-width:0}' +
+      '[data-playlink-clients][hidden]{display:none!important}' +
       '.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}' +
       '.ptv-client-card+.ptv-client-card{margin-top:6px}' +
       '.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}' +
@@ -10247,15 +10247,15 @@ function update() {
     clientViews.set(container, signature);
     var doc = container.ownerDocument;
     installClientStyle(doc);
-    container.setAttribute('data-puretv-clients', '');
+    container.setAttribute('data-playlink-clients', '');
     container.setAttribute('role', 'status');
     container.setAttribute('aria-live', 'polite');
     container.setAttribute('aria-atomic', 'true');
-    container.setAttribute('aria-label', language === 'en' ? 'Connected pureTV controllers' : '已连接的 pureTV 手柄');
+    container.setAttribute('aria-label', language === 'en' ? 'Connected PlayLink controllers' : '已连接的 PlayLink 手柄');
     while (container.firstChild) container.removeChild(container.firstChild);
     rows.forEach(function (row) {
       var card = doc.createElement('div'); card.className = 'ptv-client-card';
-      card.setAttribute('data-puretv-controller-id', row.identity);
+      card.setAttribute('data-playlink-controller-id', row.identity);
       card.setAttribute('data-player-id', String(row.seat));
       card.appendChild(controllerIcon(doc));
       var body = doc.createElement('div'); body.className = 'ptv-client-body';
@@ -10265,14 +10265,14 @@ function update() {
       state.textContent = language === 'en' ? 'Connected' : '已连接';
       heading.appendChild(seat); heading.appendChild(state); body.appendChild(heading);
       var identity = doc.createElement('span'); identity.className = 'ptv-client-id';
-      identity.setAttribute('data-puretv-controller-id-text', '');
+      identity.setAttribute('data-playlink-controller-id-text', '');
       identity.textContent = 'ID: ' + (row.identity || (language === 'en' ? 'not reported' : '未提供'));
       body.appendChild(identity); card.appendChild(body); container.appendChild(card);
     });
     container.hidden = rows.length === 0;
   }
-  root.PureTVControllerAdapter = { create: create, renderClients: renderClients };
-  if (typeof module !== 'undefined' && module.exports) module.exports = root.PureTVControllerAdapter;
+  root.PlayLinkControllerAdapter = { create: create, renderClients: renderClients };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.PlayLinkControllerAdapter;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
@@ -10321,26 +10321,26 @@ function createInputReducer() {
 function panel(document, options) {
   const style = document.createElement('style');
   style.textContent = `
-    #puretv-controller-panel{position:fixed;z-index:30;box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto;color:#eef6ff;background:rgba(12,22,36,.94);border:1px solid rgba(153,192,225,.35);border-radius:12px;padding:10px;font:13px/1.5 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;box-shadow:0 8px 28px #0004}
-    #puretv-controller-panel[hidden]{display:none!important}
-    #puretv-controller-panel strong{font-weight:650}
-    #puretv-controller-panel .ptv-host-title{display:block;font-size:13px;color:#a8ddff;margin-bottom:5px}
-    #puretv-controller-panel .ptv-host-info{white-space:pre-line;margin:6px 0 0;color:#c4d5e7;font-size:12px}
-    #puretv-controller-panel[data-playing=true]{background:transparent;border:0;padding:0;box-shadow:none}
-    #puretv-controller-panel[data-playing=true] .ptv-host-title,#puretv-controller-panel[data-playing=true] .ptv-host-info{display:none}
-    #puretv-controller-panel .ptv-client-card{background:rgba(12,25,43,.94)}
-    #puretv-controller-panel .ptv-client-id{font-size:11px}
-    #puretv-controller-panel .ptv-client-heading{font-size:12px}
+    #playlink-controller-panel{position:fixed;z-index:30;box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto;color:#eef6ff;background:rgba(12,22,36,.94);border:1px solid rgba(153,192,225,.35);border-radius:12px;padding:10px;font:13px/1.5 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;box-shadow:0 8px 28px #0004}
+    #playlink-controller-panel[hidden]{display:none!important}
+    #playlink-controller-panel strong{font-weight:650}
+    #playlink-controller-panel .ptv-host-title{display:block;font-size:13px;color:#a8ddff;margin-bottom:5px}
+    #playlink-controller-panel .ptv-host-info{white-space:pre-line;margin:6px 0 0;color:#c4d5e7;font-size:12px}
+    #playlink-controller-panel[data-playing=true]{background:transparent;border:0;padding:0;box-shadow:none}
+    #playlink-controller-panel[data-playing=true] .ptv-host-title,#playlink-controller-panel[data-playing=true] .ptv-host-info{display:none}
+    #playlink-controller-panel .ptv-client-card{background:rgba(12,25,43,.94)}
+    #playlink-controller-panel .ptv-client-id{font-size:11px}
+    #playlink-controller-panel .ptv-client-heading{font-size:12px}
   `;
   document.head.appendChild(style);
   const element = document.createElement('aside');
-  element.id = 'puretv-controller-panel';
-  element.setAttribute('aria-label', 'pureTV 手柄连接');
+  element.id = 'playlink-controller-panel';
+  element.setAttribute('aria-label', 'PlayLink 手柄连接');
   element.style[options.side === 'left' ? 'left' : 'right'] = '12px';
   element.style.top = options.top || '12px';
   element.style.width = `${Math.max(150, Math.min(300, Number(options.width) || 198))}px`;
-  const title = document.createElement('strong'); title.className = 'ptv-host-title'; title.textContent = 'pureTV 手柄';
-  const clients = document.createElement('div'); clients.id = 'puretv-controller-clients'; clients.hidden = true;
+  const title = document.createElement('strong'); title.className = 'ptv-host-title'; title.textContent = 'PlayLink 手柄';
+  const clients = document.createElement('div'); clients.id = 'playlink-controller-clients'; clients.hidden = true;
   const info = document.createElement('p'); info.className = 'ptv-host-info';
   element.append(title, clients, info); document.body.appendChild(element);
   return { element, clients, info };
@@ -10377,7 +10377,7 @@ function createController(options = {}) {
   root.addEventListener('blur', suspend);
   document.addEventListener('visibilitychange', onVisibility);
   function render() {
-    root.PureTVControllerAdapter.renderClients(view.clients, frame.players, { language: 'zh' });
+    root.PlayLinkControllerAdapter.renderClients(view.clients, frame.players, { language: 'zh' });
     view.element.dataset.playing = String(playing);
     view.element.hidden = playing && !frame.connected;
     const wifi = info.wifiController || {};
@@ -10426,7 +10426,7 @@ function createController(options = {}) {
 
 const config = {"id":"marble-bounce","name":"弹珠跃动","title":"Marble Bounce","accent":"#f9afcf","background":"#362842","rule":"轻点 A 增强弹跳，击中彩色弹钉得分。","action":"A：向上弹跳","help":"控制弹珠高度，连续击中弹钉提高倍率。\n优先击中闪烁的目标弹钉；目标超时爆炸会结束。","stateFields":["marble","pins","ground","marbleVelocity","gravity","pinSpawnTimer","multiplier","pinSpawnInterval","baseSpawnInterval"],"pixi":false,"audio":[{"key":"bgm","name":"bgm.mp3","url":"https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/marble-bounce/Marbles_in_Motion.mp3"}]};
 const readGameState = () => ({marble,pins,ground,marbleVelocity,gravity,pinSpawnTimer,multiplier,pinSpawnInterval,baseSpawnInterval});
-const engine = window.__puretvCrisp;
+const engine = window.__playlinkCrisp;
 let stage = 'menu', frames = 0, selected = 0, difficultyIndex = 0, help = false;
 let reason = '', blockedA = true, lastGameHeld = false, inputFrame, pending = { held: false, pressed: false, released: false };
 const runtimeErrors = [];

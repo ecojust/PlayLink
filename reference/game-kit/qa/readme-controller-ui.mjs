@@ -34,21 +34,21 @@ try{
   try{for(const viewport of [{width:960,height:540},{width:1280,height:720}]){
    const row={game:slug,viewport,status:'running',screenshots:[],errors:[]};report.cases.push(row);
    const context=await browser.newContext({viewport,locale:'zh-CN'});
-   await context.addInitScript(({qr})=>{window.__uiConnected=false;window.PureGameHost={getInfo:()=>JSON.stringify({url:'http://192.168.1.50:8123/?room=ui-fixture',qr,addresses:['192.168.1.50'],language:'zh',wifiController:{state:'available',serviceName:'pureTV UI fixture',port:63485,serviceType:'_puretv._tcp',version:'1'}}),snapshot:()=>JSON.stringify({connections:window.__uiConnected?1:0,players:window.__uiConnected?[{id:1,transport:'wifi',controllerId:'ui-fixture',session:'ui-session',connected:true,cancelSeq:0,x:0,y:0,a:false,b:false,start:false,select:false}]:[]}),publish(){}};},{qr:'data:image/png;base64,'+qr.toString('base64')});
+   await context.addInitScript(({qr})=>{window.__uiConnected=false;window.PureGameHost={getInfo:()=>JSON.stringify({url:'http://192.168.1.50:8123/?room=ui-fixture',qr,addresses:['192.168.1.50'],language:'zh',wifiController:{state:'available',serviceName:'PlayLink UI fixture',port:63485,serviceType:'_puretv._tcp',version:'1'}}),snapshot:()=>JSON.stringify({connections:window.__uiConnected?1:0,players:window.__uiConnected?[{id:1,transport:'wifi',controllerId:'ui-fixture',session:'ui-session',connected:true,cancelSeq:0,x:0,y:0,a:false,b:false,start:false,select:false}]:[]}),publish(){}};},{qr:'data:image/png;base64,'+qr.toString('base64')});
    const page=await context.newPage();page.on('pageerror',e=>row.errors.push(e.message));
    try{
-    await page.goto(server.url,{waitUntil:'load'});await page.waitForFunction(()=>!!window.PureTVQA);await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+    await page.goto(server.url,{waitUntil:'load'});await page.waitForFunction(()=>!!window.PlayLinkQA);await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
     await page.waitForFunction(()=>document.querySelector('#rush-wifi-status')?.textContent.includes('63485')||document.querySelector('#kit-wifi-address')?.textContent.includes('63485'));
     await page.waitForFunction(()=>{const a=document.querySelector('aside');return a.clientWidth<=a.clientHeight*3||a.classList.contains('controller-strip');});
     row.menu=await measure(page);
     const m=row.menu;assert.ok(m.document.width<=viewport.width+1&&m.document.height<=viewport.height+1,'Document overflow');assert.ok(m.primary.x>=0&&m.primary.y>=0&&m.primary.right<=viewport.width+1&&m.primary.bottom<=viewport.height+1,'Primary action clipped');assert.ok(!m.wifi.hidden&&m.wifi.width>0&&m.wifi.text.includes('192.168.1.50:63485'),'Wi-Fi instructions/address missing');assert.ok(m.wifi.y>=m.sidebar.y&&m.wifi.bottom<=m.sidebar.bottom+1,'Wi-Fi card clipped by the initial sidebar viewport');assert.ok(m.controls.every(c=>c.y>=m.sidebar.y&&c.bottom<=m.sidebar.bottom+1),'Primary instructions clipped');assert.ok(m.sidebar.scrollWidth<=m.sidebar.clientWidth+1,'Sidebar horizontal overflow');assert.ok(m.text.every(t=>!t.horizontalOverflow),'Sidebar text overflows its allocated width');
     let image=slug+'/'+viewport.width+'-menu.png';await page.screenshot({path:path.join(output,image)});row.screenshots.push(image);
-    const before=await page.evaluate(()=>PureTVQA.snapshot());row.levelBefore=before.level;
-    await keyUntil(page,'ArrowRight',()=>PureTVQA.snapshot().level===1);row.levelSelected=(await page.evaluate(()=>PureTVQA.snapshot())).level;
-    await keyUntil(page,'Enter',()=>PureTVQA.snapshot().phase==='playing');await page.evaluate(()=>window.__uiConnected=true);
-    await page.waitForFunction(()=>PureTVQA.snapshot().tick>=8,null,{timeout:20000});row.playing=await page.evaluate(()=>PureTVQA.snapshot());
+    const before=await page.evaluate(()=>PlayLinkQA.snapshot());row.levelBefore=before.level;
+    await keyUntil(page,'ArrowRight',()=>PlayLinkQA.snapshot().level===1);row.levelSelected=(await page.evaluate(()=>PlayLinkQA.snapshot())).level;
+    await keyUntil(page,'Enter',()=>PlayLinkQA.snapshot().phase==='playing');await page.evaluate(()=>window.__uiConnected=true);
+    await page.waitForFunction(()=>PlayLinkQA.snapshot().tick>=8,null,{timeout:20000});row.playing=await page.evaluate(()=>PlayLinkQA.snapshot());
     image=slug+'/'+viewport.width+'-playing.png';await page.screenshot({path:path.join(output,image)});row.screenshots.push(image);
-    await keyUntil(page,'p',()=>PureTVQA.snapshot().paused);row.paused=await page.evaluate(()=>PureTVQA.snapshot());row.pausedLayout=await measure(page);
+    await keyUntil(page,'p',()=>PlayLinkQA.snapshot().paused);row.paused=await page.evaluate(()=>PlayLinkQA.snapshot());row.pausedLayout=await measure(page);
     image=slug+'/'+viewport.width+'-paused.png';await page.screenshot({path:path.join(output,image)});row.screenshots.push(image);
     assert.equal(row.playing.phase,'playing');assert.equal(row.paused.paused,true);assert.equal(row.paused.connection.controllerKind,'wifi');assert.deepEqual(row.errors,[]);row.status='passed';
     console.log('PASS '+slug+' '+viewport.width+'x'+viewport.height+' scroll='+m.sidebar.requiresVerticalScroll);

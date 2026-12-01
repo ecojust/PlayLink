@@ -17,8 +17,8 @@ use tempfile::NamedTempFile;
 
 const SOURCE: &str = "https://apps.b14f.com/game-library/";
 const RELEASE_SOURCE: &str = concat!(
-    "https://raw.githubusercontent.com/ecojust/pureTV/",
-    env!("PURETV_GAME_REVISION"),
+    "https://raw.githubusercontent.com/ecojust/PlayLink/",
+    env!("PLAYLINK_GAME_REVISION"),
     "/game-library/"
 );
 const INDEX_LIMIT: u64 = 4 * 1024 * 1024;
@@ -97,7 +97,7 @@ impl Game {
     }
 
     fn official_web_project(&self) -> bool {
-        let page = format!("https://ecojust.github.io/pureTV/games/{}/tv.html", self.id);
+        let page = format!("https://ecojust.github.io/PlayLink/games/{}/tv.html", self.id);
         self.kind == "project" && self.play_url.as_deref() == Some(page.as_str())
     }
 
@@ -181,10 +181,13 @@ impl Catalog {
                 }
             }
         }
-        let mirror_has_sdk = self
-            .shared
-            .iter()
-            .any(|file| file.path == "web/puretv-gamepad.js" && file.bytes > 0);
+        let mirror_has_sdk = self.shared.iter().any(|file| {
+            file.bytes > 0
+                && matches!(
+                    file.path.as_str(),
+                    "web/playlink-gamepad.js" | "web/puretv-gamepad.js"
+                )
+        });
         for mut game in release.games {
             let existing = self.games.iter_mut().find(|entry| entry.id == game.id);
             let official = game.official_web_project();
@@ -525,7 +528,7 @@ fn response(client: &Client, base: &str, file: &Asset) -> Result<Box<dyn Read>, 
         && url.starts_with(RELEASE_SOURCE)
         && file.path.starts_with("web/emberwake/")
     {
-        let repository = "https://raw.githubusercontent.com/ecojust/pureTV/master/game-library/";
+        let repository = "https://raw.githubusercontent.com/ecojust/PlayLink/master/game-library/";
         response = get(&format!("{repository}{}", file.path))?;
     }
     if response.status() != StatusCode::OK {

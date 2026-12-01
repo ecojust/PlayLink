@@ -30,11 +30,11 @@ int main(int argc,char **argv) {
   puts("Android emulator version 37.3.10.0 (build_id 16970787)");
   fputs("fixture version stderr\n",stderr);return 0;
  }
- const char *mode=getenv("PURETV_SUPERVISOR_FIXTURE");if(!mode)mode="zero";
- const char *marker=getenv("PURETV_SUPERVISOR_MARKER");
+ const char *mode=getenv("PLAYLINK_SUPERVISOR_FIXTURE");if(!mode)mode="zero";
+ const char *marker=getenv("PLAYLINK_SUPERVISOR_MARKER");
  if(marker){FILE *f=fopen(marker,"w");fprintf(f,"%d",getpid());fclose(f);}
  if(!strcmp(mode,"exec")) {
-  const char *target=getenv("PURETV_SUPERVISOR_EXEC_TARGET");setenv("PURETV_SUPERVISOR_FIXTURE","nonzero",1);execv(target,argv);return 99;
+  const char *target=getenv("PLAYLINK_SUPERVISOR_EXEC_TARGET");setenv("PLAYLINK_SUPERVISOR_FIXTURE","nonzero",1);execv(target,argv);return 99;
  }
  if(!strcmp(mode,"fork")){if(fork()==0){usleep(200000);return 0;}return 0;}
  if(!strcmp(mode,"signal9")){raise(SIGKILL);return 99;}
@@ -64,7 +64,7 @@ class SupervisorTests(unittest.TestCase):
         self.root = Path(self.temp.name); self.sdk = self.root / 'sdk'; self.entry = self.sdk / 'emulator/emulator'
         self.entry.parent.mkdir(parents=True); shutil.copyfile(self.binary, self.entry); self.entry.chmod(0o755)
         self.original = self.entry.read_bytes(); self.output = self.root / 'observation'
-        self.env = {'SUPERVISE_PON_EMULATOR': 'true', 'PURETV_DISPOSABLE_EMULATOR': '1', 'GITHUB_ACTIONS': 'true',
+        self.env = {'SUPERVISE_PON_EMULATOR': 'true', 'PLAYLINK_DISPOSABLE_EMULATOR': '1', 'GITHUB_ACTIONS': 'true',
                     'PON_DISABLE_VULKAN': 'false', 'PON_CAPTURE_QEMU_STACK': 'false',
                     'GAME': 'ponpoko-kart', 'ARTIFACT_SOURCE': '8f283c73f52f857777306eafc88f710262367834',
                     'ARTIFACT_RUN': '44597115244', 'ARTIFACT_EXPORT': '4249f5c0ec3053a1dec652a7880a040e1bb143f0',
@@ -284,7 +284,7 @@ class SupervisorTests(unittest.TestCase):
     def test_exact_argv_queries_direct_and_unknown_avd_flags_rejected(self):
         self.prepared()
         try:
-            os.environ['PURETV_SUPERVISOR_FIXTURE'] = 'zero'
+            os.environ['PLAYLINK_SUPERVISOR_FIXTURE'] = 'zero'
             result = subprocess.run([str(self.entry), *m.EXPECTED_ARGS], capture_output=True, timeout=5)
             self.assertEqual(result.returncode, 0, result.stderr)
             report = json.loads((self.output/'launch/report.json').read_text())
@@ -334,7 +334,7 @@ class SupervisorTests(unittest.TestCase):
         finally: m.restore(self.output)
 
     def child_case(self, name, mode, seconds=2, budget=4096):
-        with patch.dict(os.environ, {'PURETV_SUPERVISOR_FIXTURE': mode}):
+        with patch.dict(os.environ, {'PLAYLINK_SUPERVISOR_FIXTURE': mode}):
             return m.run_child([str(self.entry), *m.EXPECTED_ARGS], self.entry, self.root/name,
                                sdk=self.sdk, seconds=seconds, budget=budget)
 
@@ -357,14 +357,14 @@ class SupervisorTests(unittest.TestCase):
     def test_same_pid_qemu_exec_is_bound_but_forked_launcher_exit_is_unknown(self):
         qemu = self.sdk/'emulator/qemu/linux-x86_64/qemu-system-x86_64-headless'; qemu.parent.mkdir(parents=True)
         shutil.copyfile(self.entry, qemu); qemu.chmod(0o755)
-        with patch.dict(os.environ, {'PURETV_SUPERVISOR_EXEC_TARGET': str(qemu)}): result = self.child_case('exec', 'exec')
+        with patch.dict(os.environ, {'PLAYLINK_SUPERVISOR_EXEC_TARGET': str(qemu)}): result = self.child_case('exec', 'exec')
         self.assertEqual(result['returnCode'], 23); self.assertTrue(result['actualQemuExitProven']); self.assertEqual(result['qemuExitCode'], 23)
         fork = self.child_case('fork', 'fork')
         self.assertEqual(fork['returnCode'], 0); self.assertFalse(fork['actualQemuExitProven']); self.assertIsNone(fork['qemuExitCode'])
 
     def test_signal_to_supervisor_cleans_owned_child_and_restore_succeeds(self):
         self.prepared(); marker = self.root/'child.pid'
-        env = dict(os.environ, PURETV_SUPERVISOR_FIXTURE='hang', PURETV_SUPERVISOR_MARKER=str(marker))
+        env = dict(os.environ, PLAYLINK_SUPERVISOR_FIXTURE='hang', PLAYLINK_SUPERVISOR_MARKER=str(marker))
         child = subprocess.Popen([str(self.entry), *m.EXPECTED_ARGS], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
             until = time.monotonic()+5
@@ -384,7 +384,7 @@ class SupervisorTests(unittest.TestCase):
     def test_restore_finishes_running_owned_supervisor(self):
         self.prepared(); marker = self.root/'restore-child.pid'
         child = subprocess.Popen([str(self.entry), *m.EXPECTED_ARGS], env=dict(os.environ,
-            PURETV_SUPERVISOR_FIXTURE='hang', PURETV_SUPERVISOR_MARKER=str(marker)), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            PLAYLINK_SUPERVISOR_FIXTURE='hang', PLAYLINK_SUPERVISOR_MARKER=str(marker)), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
             self.wait_owned_launch(child, marker)
             m.restore(self.output); child.communicate(timeout=8)
@@ -412,7 +412,7 @@ m.atomic_json=controlled
 sys.exit(m.launch(out,m.expected_arguments()))
 '''
         child = subprocess.Popen([sys.executable, '-c', driver, str(MODULE), str(self.output), str(release)],
-            env=dict(os.environ, PURETV_SUPERVISOR_FIXTURE='hang', PURETV_SUPERVISOR_MARKER=str(marker)),
+            env=dict(os.environ, PLAYLINK_SUPERVISOR_FIXTURE='hang', PLAYLINK_SUPERVISOR_MARKER=str(marker)),
             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
             until=time.monotonic()+5

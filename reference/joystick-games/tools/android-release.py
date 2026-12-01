@@ -31,7 +31,7 @@ def source():
 
 
 def pin():
-    value = (ROOT / 'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    value = (ROOT / 'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     assert re.fullmatch('[a-f0-9]{64}', value)
     return value
 
@@ -92,8 +92,8 @@ def sign_file(apk, output, key, tools, scratch):
     subprocess.run([str(tools / 'apksigner'), 'sign', '--min-sdk-version', '26',
                     '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true',
                     '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false',
-                    '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD',
-                    '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', str(output), str(aligned)], check=True)
+                    '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD',
+                    '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', str(output), str(aligned)], check=True)
     subprocess.run([str(tools / 'zipalign'), '-c', '4', str(output)], check=True)
     assert content(apk) == content(output), 'Signing altered package payload'
 
@@ -135,14 +135,14 @@ def sign(args):
     for slug in prepared:
         validate_observer(args.input / slug / 'observer', slug, args.build_tools, commit)
     assert not args.output.exists(), 'Use a new output directory'
-    encoded = os.environ.get('PURETV_KEYSTORE_BASE64')
-    assert encoded and os.environ.get('PURETV_KEYSTORE_PASSWORD'), 'Existing signing secrets required'
+    encoded = os.environ.get('PLAYLINK_KEYSTORE_BASE64')
+    assert encoded and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing signing secrets required'
     with tempfile.TemporaryDirectory(prefix='joystick-sign-') as temp:
         scratch = Path(temp)
         key = scratch / 'release.jks'
         key.write_bytes(base64.b64decode(encoded, validate=True))
         key.chmod(0o600)
-        cert = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'])
+        cert = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
         assert hashlib.sha256(cert).hexdigest() == pin(), 'Signing certificate mismatch'
         for slug, (receipt, inputs, assets) in prepared.items():
             folder = args.output / 'packages' / slug

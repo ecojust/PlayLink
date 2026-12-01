@@ -23,37 +23,37 @@ test('all nine physical keys remain independent; action combinations retain move
   };
   const neutral = {steer: 0, accel: 0, brake: 0, jump: false, jumpPressed: false, itemPressed: false, lookBack: false};
   for (const key of BUTTONS) {
-    input.endFrame(); input.applyPureTV(frame(), true);
-    input.applyPureTV(frame([key]), true);
+    input.endFrame(); input.applyPlayLink(frame(), true);
+    input.applyPlayLink(frame([key]), true);
     assert.deepEqual(input.controls(), {...neutral, ...expected[key]}, key);
   }
-  input.endFrame(); input.applyPureTV(frame(['UP','LEFT','A','B','X']), true);
+  input.endFrame(); input.applyPlayLink(frame(['UP','LEFT','A','B','X']), true);
   assert.deepEqual(input.controls(), {steer: -1, accel: 1, brake: 0, jump: true, jumpPressed: true, itemPressed: true, lookBack: true});
 });
 
 test('menu confirmation does not become race jump until a fresh press', () => {
   const {input} = setup();
-  input.applyPureTV(frame(['A']), false);
-  input.applyPureTV(frame(['A']), true);
+  input.applyPlayLink(frame(['A']), false);
+  input.applyPlayLink(frame(['A']), true);
   assert.equal(input.controls().jump, false);
-  input.applyPureTV(frame(), true);
-  input.applyPureTV(frame(['A']), true);
+  input.applyPlayLink(frame(), true);
+  input.applyPlayLink(frame(['A']), true);
   assert.equal(input.controls().jumpPressed, true);
 });
 
 test('disconnect/reconnect cancellation has no release edge or stale item/jump', () => {
   const {input} = setup(); const reducer = createInputReducer();
   const sample = (session, keys) => ({players:[{id:1,controllerId:'test',session,transport:'wifi',connected:true,buttons:frame(keys).buttons}]});
-  input.applyPureTV(reducer.read(sample('a',['UP','A','B'])),true);
+  input.applyPlayLink(reducer.read(sample('a',['UP','A','B'])),true);
   assert.equal(input.controls().itemPressed, true);
   const disconnected = reducer.read({players:[]});
   assert.equal(disconnected.cancelled,true);
   assert.equal(disconnected.released.A,false);
   input.cancel();
-  input.applyPureTV(reducer.read(sample('b',['UP','A','B'])),true);
+  input.applyPlayLink(reducer.read(sample('b',['UP','A','B'])),true);
   assert.equal(input.controls().accel,0); assert.equal(input.controls().itemPressed,false);
-  input.applyPureTV(reducer.read(sample('b',[])),true);
-  input.applyPureTV(reducer.read(sample('b',['UP','A','B'])),true);
+  input.applyPlayLink(reducer.read(sample('b',[])),true);
+  input.applyPlayLink(reducer.read(sample('b',['UP','A','B'])),true);
   assert.equal(input.controls().accel,1); assert.equal(input.controls().itemPressed,true);
 });
 
@@ -75,7 +75,7 @@ test('resume input reset preserves the shared START edge until physical release'
   assert.equal(resume.pressed.START, true);
   input.cancel(); // The original input reset on explicit resume is independent of the reducer.
   for (let i = 0; i < 12; i++) {
-    const held = reducer.read(sample(['START'])); input.applyPureTV(held, true);
+    const held = reducer.read(sample(['START'])); input.applyPlayLink(held, true);
     assert.equal(held.pressed.START, false, `held resume frame ${i}`);
     assert.equal(input.controls().jumpPressed, false);
   }

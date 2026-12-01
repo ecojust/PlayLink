@@ -338,7 +338,7 @@ function gameConfig(kind) {
   const name = kind === 'jewel' ? 'Jewel' : 'Tetris';
   return { kind, name, api: name + 'TV', bridge: name + 'Host',
     assets: resolve(process.env[kind.toUpperCase() + '_TEST_ASSETS'] || fileURLToPath(new URL('../../reference/joystick-games/' + kind + '/src/main/assets/', import.meta.url))),
-    output: resolve(process.env[kind.toUpperCase() + '_UI_CAPTURE_DIR'] || '/tmp/puretv-' + kind + '-previews') };
+    output: resolve(process.env[kind.toUpperCase() + '_UI_CAPTURE_DIR'] || '/tmp/playlink-' + kind + '-previews') };
 }
 
 async function assetServer(assets) {

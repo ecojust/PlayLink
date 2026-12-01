@@ -27,7 +27,7 @@ final class Probe: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         configuration.mediaTypesRequiringUserActionForPlayback = []
         web = WKWebView(frame: .zero, configuration: configuration); web.navigationDelegate = self
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 360), styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = "pureTV independent WebGL capability probe"; window.contentView = web
+        window.title = "PlayLink independent WebGL capability probe"; window.contentView = web
         window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
         web.loadHTMLString("<html><body><p>Independent WebGL capability observation</p><canvas id='probe' width='64' height='64'></canvas></body></html>", baseURL: URL(string: "http://127.0.0.1/"))
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) { self.save(["status":"timeout"]) }

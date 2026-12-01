@@ -30,7 +30,7 @@ const html = read('src/index.html').toString().replace('fonts/Fredoka.ttf', font
 files.set('tv.html', Buffer.from(await localizeHtml(html, root)));
 files.set('bloom-hop.js', await bundle('src/main.js'));
 files.set('hint-worker.js', await bundle('src/solve-worker.js'));
-files.set('THIRD-PARTY-NOTICES.txt', Buffer.from(['NOTICE.md', 'LICENSE', 'src/fonts/OFL.txt', 'docs/puretv-LICENSE.txt'].map(read).join('\n\n')));
+files.set('THIRD-PARTY-NOTICES.txt', Buffer.from(['NOTICE.md', 'LICENSE', 'src/fonts/OFL.txt', 'docs/playlink-LICENSE.txt'].map(read).join('\n\n')));
 const dist = path.join(root, 'dist');
 if (process.argv.includes('--check')) {
   if (fs.readdirSync(dist).sort().join() !== [...files.keys()].sort().join()) throw Error('Unexpected distribution inventory');

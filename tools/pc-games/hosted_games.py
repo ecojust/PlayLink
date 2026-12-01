@@ -1,4 +1,4 @@
-"""Build players for games served by their authors and listed in the pureTV library."""
+"""Build players for games served by their authors and listed in the PlayLink library."""
 from html import escape
 import json
 from pathlib import Path
@@ -43,7 +43,7 @@ def stage_hosted(game, output, read_file):
                       for term in guide['terms'])
     (target / 'tv.html').write_text(f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · pureTV</title><style>
+<title>{title} · PlayLink</title><style>
 *{{box-sizing:border-box}}
 html,body{{margin:0;width:100%;height:100%}}
 body{{display:flex;flex-direction:column;background:#101820;color:#edf4f5;font:1rem/1.5 system-ui,sans-serif}}

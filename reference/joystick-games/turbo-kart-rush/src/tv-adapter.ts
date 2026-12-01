@@ -12,7 +12,7 @@ export function createTVAdapter() {
   addEventListener('unhandledrejection', event => fail(event.reason));
   const suspend = () => game?.suspendForTV();
   const controller = createController({ width: 190, onSuspend: suspend, onCancel: suspend });
-  const panel = document.getElementById('puretv-controller-panel')!;
+  const panel = document.getElementById('playlink-controller-panel')!;
   const help = document.createElement('div');
   help.className = 'tv-help';
   help.innerHTML = '<strong>TURBO KART RUSH</strong><span>菜单：方向选择 · A / START 确认 · Y 返回</span><span>↑ 加速 · ↓ 刹车 / 倒车<br>← → 转向 · A 跳跃 / 漂移<br>B 道具 · X 回看 · Y 操作说明<br>START 暂停 / 手动继续</span>';

@@ -62,8 +62,8 @@ jobs:
           node reference/joystick-games/alien-shooter/tools/bake-materials.mjs --verify
       - name: Prepare verified Jackal preview artwork
         run: |
-          python reference/joystick-games/jackal/tools/extract-artwork.py --output "$RUNNER_TEMP/puretv-jackal-art"
-          echo "JACKAL_ART_DIR=$RUNNER_TEMP/puretv-jackal-art" >> "$GITHUB_ENV"
+          python reference/joystick-games/jackal/tools/extract-artwork.py --output "$RUNNER_TEMP/playlink-jackal-art"
+          echo "JACKAL_ART_DIR=$RUNNER_TEMP/playlink-jackal-art" >> "$GITHUB_ENV"
       - name: Install game browser test tools
         timeout-minutes: 5
         working-directory: desktop
@@ -117,7 +117,7 @@ jobs:
       - name: Verify Tank TV phone controls and capture actual game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
-          TANK_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-tank-previews
+          TANK_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-tank-previews
         run: |
           node reference/joystick-games/tank/tests/compatibility.mjs
           node reference/joystick-games/tank/tests/controller.mjs
@@ -125,7 +125,7 @@ jobs:
       - name: Verify Jackal TV phone controls and capture actual game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
-          JACKAL_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-jackal-previews
+          JACKAL_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-jackal-previews
         run: |
           node reference/joystick-games/jackal/tests/compatibility.mjs
           node reference/joystick-games/jackal/tests/controller.mjs
@@ -133,7 +133,7 @@ jobs:
       - name: Verify Magic Jewelry TV controls, compatibility and game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
-          JEWEL_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-jewel-previews
+          JEWEL_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-jewel-previews
         run: |
           node reference/joystick-games/jewel/tests/compatibility.mjs
           node reference/joystick-games/jewel/tests/controller.mjs
@@ -141,7 +141,7 @@ jobs:
       - name: Verify Tetris TV controls, compatibility and game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
-          TETRIS_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-tetris-previews
+          TETRIS_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-tetris-previews
         run: |
           node reference/joystick-games/tetris/tests/compatibility.mjs
           node reference/joystick-games/tetris/tests/controller.mjs
@@ -149,15 +149,15 @@ jobs:
       - name: Verify Super Mario TV controls, compatibility and game UI
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         env:
-          SUPER_MARIO_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-super-mario-previews
+          SUPER_MARIO_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-super-mario-previews
         run: |
           node reference/joystick-games/super-mario/tests/compatibility.mjs
           node reference/joystick-games/super-mario/tests/controller.mjs
           node reference/joystick-games/super-mario/tests/capture.mjs
       - name: Verify Used Car Racing controls, 3D runtime and bilingual previews
         env:
-          USED_CAR_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-used-car-racing-previews
-          GAME_RENDER_OUTPUT: ${{ runner.temp }}/puretv-used-car-rendering-checks
+          USED_CAR_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-used-car-racing-previews
+          GAME_RENDER_OUTPUT: ${{ runner.temp }}/playlink-used-car-rendering-checks
         run: |
           node reference/joystick-games/used-car-racing/tests/compatibility.mjs
           node reference/joystick-games/used-car-racing/tests/rendering.mjs
@@ -168,13 +168,13 @@ jobs:
       - name: Verify Alien Shooter phone controls and actual game scenes
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' || inputs.resource_scope == 'alien-shooter' }}
         env:
-          ALIEN_SHOOTER_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-alien-shooter-previews
+          ALIEN_SHOOTER_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-alien-shooter-previews
         run: |
           node reference/joystick-games/alien-shooter/tests/controller.mjs
-          node reference/joystick-games/alien-shooter/tests/performance.mjs --samples 6 --warmup 1 --regressions --output "$RUNNER_TEMP/puretv-alien-shooter-performance"
+          node reference/joystick-games/alien-shooter/tests/performance.mjs --samples 6 --warmup 1 --regressions --output "$RUNNER_TEMP/playlink-alien-shooter-performance"
           node reference/joystick-games/alien-shooter/tests/integration.mjs
           node reference/joystick-games/alien-shooter/tests/runtime-performance.mjs
-          node reference/joystick-games/alien-shooter/tests/animation.mjs --output "$RUNNER_TEMP/puretv-alien-shooter-animation"
+          node reference/joystick-games/alien-shooter/tests/animation.mjs --output "$RUNNER_TEMP/playlink-alien-shooter-animation"
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
@@ -189,29 +189,29 @@ jobs:
       - name: Prepare release signing
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.stage_resources }}
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
         run: |
-          if [ -n "$PURETV_KEYSTORE_BASE64" ]; then
+          if [ -n "$PLAYLINK_KEYSTORE_BASE64" ]; then
             python3 - <<'PYTHON'
           import base64, os
           from pathlib import Path
-          key = Path(os.environ['RUNNER_TEMP']) / 'pureTV.jks'
-          key.write_bytes(base64.b64decode(os.environ['PURETV_KEYSTORE_BASE64']))
+          key = Path(os.environ['RUNNER_TEMP']) / 'PlayLink.jks'
+          key.write_bytes(base64.b64decode(os.environ['PLAYLINK_KEYSTORE_BASE64']))
           key.chmod(0o600)
           with open(os.environ['GITHUB_ENV'], 'a') as env:
-              env.write(f'PURETV_KEYSTORE_PATH={key}\n')
+              env.write(f'PLAYLINK_KEYSTORE_PATH={key}\n')
           PYTHON
           fi
       - name: Build and lint
         env:
           # Robolectric downloads large Android runtime jars separately from Gradle.
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
-          CLEAN_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-tv-previews
-          HIFINI_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-hifini-previews
-          SHORTVIDEO_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-shortvideo-previews
-          WEBTV_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-webtv-previews
-          CCTV_UI_CAPTURE_DIR: ${{ runner.temp }}/puretv-cctv-previews
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
+          CLEAN_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-tv-previews
+          HIFINI_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-hifini-previews
+          SHORTVIDEO_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-shortvideo-previews
+          WEBTV_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-webtv-previews
+          CCTV_UI_CAPTURE_DIR: ${{ runner.temp }}/playlink-cctv-previews
         working-directory: tv-apps/launcher/puretv
         run: |
           set -o pipefail
@@ -234,60 +234,60 @@ jobs:
           PYTHON
       - name: Verify launcher identity and signing status
         env:
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: python tools/verify-release-apks.py
       - uses: actions/upload-artifact@v4
         with:
-          name: pureTV-release-metadata
+          name: PlayLink-release-metadata
           path: tv-apps/launcher/puretv/release-metadata.json
       - uses: actions/upload-artifact@v4
         with:
-          name: pureTV-tv-previews
-          path: ${{ runner.temp }}/puretv-tv-previews/*.png
+          name: PlayLink-tv-previews
+          path: ${{ runner.temp }}/playlink-tv-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: pureTV-debug
+          name: PlayLink-debug
           path: tv-apps/launcher/puretv/app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: pureTV-release
+          name: PlayLink-release
           path: tv-apps/launcher/puretv/release-output/*.apk
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: hifini-tv-previews
-          path: ${{ runner.temp }}/puretv-hifini-previews/*.png
+          path: ${{ runner.temp }}/playlink-hifini-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: shortvideo-tv-previews
-          path: ${{ runner.temp }}/puretv-shortvideo-previews/*.png
+          path: ${{ runner.temp }}/playlink-shortvideo-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: webtv-previews
-          path: ${{ runner.temp }}/puretv-webtv-previews/*.png
+          path: ${{ runner.temp }}/playlink-webtv-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: cctv-tv-previews
-          path: ${{ runner.temp }}/puretv-cctv-previews/*.png
+          path: ${{ runner.temp }}/playlink-cctv-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: tank-tv-previews
-          path: ${{ runner.temp }}/puretv-tank-previews/*.png
+          path: ${{ runner.temp }}/playlink-tank-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: jackal-tv-previews
-          path: ${{ runner.temp }}/puretv-jackal-previews/*.png
+          path: ${{ runner.temp }}/playlink-jackal-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
@@ -327,7 +327,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: jewel-tv-previews
-          path: ${{ runner.temp }}/puretv-jewel-previews/*.png
+          path: ${{ runner.temp }}/playlink-jewel-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
@@ -339,7 +339,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: tetris-tv-previews
-          path: ${{ runner.temp }}/puretv-tetris-previews/*.png
+          path: ${{ runner.temp }}/playlink-tetris-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
@@ -351,7 +351,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
         with:
           name: super-mario-tv-previews
-          path: ${{ runner.temp }}/puretv-super-mario-previews/*.png
+          path: ${{ runner.temp }}/playlink-super-mario-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' }}
@@ -362,7 +362,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: used-car-racing-tv-previews
-          path: ${{ runner.temp }}/puretv-used-car-racing-previews/*.png
+          path: ${{ runner.temp }}/playlink-used-car-racing-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
@@ -374,19 +374,19 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' || inputs.resource_scope == 'alien-shooter' }}
         with:
           name: alien-shooter-tv-previews
-          path: ${{ runner.temp }}/puretv-alien-shooter-previews/*.png
+          path: ${{ runner.temp }}/playlink-alien-shooter-previews/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' || inputs.resource_scope == 'alien-shooter') }}
         with:
           name: alien-shooter-rendering-performance
-          path: ${{ runner.temp }}/puretv-alien-shooter-performance/
+          path: ${{ runner.temp }}/playlink-alien-shooter-performance/
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' || inputs.resource_scope == 'alien-shooter') }}
         with:
           name: alien-shooter-character-motion
-          path: ${{ runner.temp }}/puretv-alien-shooter-animation/
+          path: ${{ runner.temp }}/playlink-alien-shooter-animation/
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.resource_scope == 'all' || inputs.resource_scope == 'alien-shooter' }}
@@ -455,10 +455,10 @@ jobs:
           from pathlib import Path
           root=Path('resource-artifacts');output=Path('release-staging');output.mkdir()
           scope=os.environ['RESOURCE_SCOPE'];assert scope in ('all','used-car-racing','alien-shooter'),scope
-          metadata=json.loads((root/'pureTV-release-metadata/release-metadata.json').read_text());info=metadata['launcher']
+          metadata=json.loads((root/'PlayLink-release-metadata/release-metadata.json').read_text());info=metadata['launcher']
           assert info['sourceSha']==os.environ['GITHUB_SHA']
-          apk=root/'pureTV-release'/info['releaseName'];assert hashlib.file_digest(apk.open('rb'),'sha256').hexdigest()==info['sha256']
-          shutil.copyfile(apk,output/info['releaseName']);shutil.copyfile(root/'pureTV-release-metadata/release-metadata.json',output/'release-metadata.json')
+          apk=root/'PlayLink-release'/info['releaseName'];assert hashlib.file_digest(apk.open('rb'),'sha256').hexdigest()==info['sha256']
+          shutil.copyfile(apk,output/info['releaseName']);shutil.copyfile(root/'PlayLink-release-metadata/release-metadata.json',output/'release-metadata.json')
           apps=['hifini','shortvideo','webtv','cctv','tank','jackal','jewel','tetris','super-mario','used-car-racing','alien-shooter'] if scope=='all' else [scope]
           for app in apps:
               apks=list((root/({'hifini':'hifini-tv','shortvideo':'shortvideo-tv','webtv':'webtv','cctv':'cctv-tv','tank':'tank-tv','jackal':'jackal-tv','jewel':'jewel-tv','tetris':'tetris-tv','super-mario':'super-mario-tv','used-car-racing':'used-car-racing-tv','alien-shooter':'alien-shooter-tv'}[app])).rglob('*.apk'))
@@ -487,7 +487,7 @@ jobs:
                       name='used-car-racing-'+scene+language+'.png'
                       shutil.copyfile(root/'used-car-racing-tv-previews'/name,output/name)
           for name in ['home-render.png','apps-render.png','home-render.en.png','apps-render.en.png']:
-              shutil.copyfile(root/'pureTV-tv-previews'/name,output/name)
+              shutil.copyfile(root/'PlayLink-tv-previews'/name,output/name)
           PYTHON
           git checkout -b "build-assets/resources-${GITHUB_RUN_ID}"
           git config user.name github-actions[bot]

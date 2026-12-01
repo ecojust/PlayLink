@@ -7,6 +7,6 @@ import com.android.uiautomator.testrunner.UiAutomatorTestCase;
 public final class WindowSnapshot extends UiAutomatorTestCase {
     public void testSnapshot() {
         // UiDevice reads getRootInActiveWindow() directly and writes standard accessibility XML.
-        getUiDevice().dumpWindowHierarchy("puretv-hosted-qa.xml");
+        getUiDevice().dumpWindowHierarchy("playlink-hosted-qa.xml");
     }
 }

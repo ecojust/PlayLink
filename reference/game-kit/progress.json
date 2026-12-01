@@ -4,5 +4,5 @@
   "countingRule": "A game counts only after its distinct rules, regression checks, signed APK under 10000000 bytes, actual gameplay recording, and individual GitHub commit are verified.",
   "games": [],
   "inProgress": [],
-  "archivedLedger": "https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json"
+  "archivedLedger": "https://github.com/ecojust/PlayLink/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json"
 }

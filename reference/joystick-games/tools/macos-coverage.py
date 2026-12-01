@@ -93,7 +93,7 @@ def inspect_sources(evidence,relative,report,inputs,game):
     plan = source_name('reference/joystick-games/' + game + '/qa-plan.json', inputs)
     network = source_name(NETWORK, inputs)
     hashes=report['sourceHashes'];assert isinstance(hashes,dict)
-    required={verifier,planner,'puretv-joystick/joystick_sdk.py',plan}
+    required={verifier,planner,'playlink-joystick/joystick_sdk.py',plan}
     assert required<=hashes.keys(),'Missing actual QA source hashes'
     for name,value in hashes.items():assert name in inputs and sha(value)==inputs[name]['sha256'],'QA source differs from frozen input: '+name
     copies={'executed-macos-verify.py':verifier,'executed-qa-plan.py':planner,'executed-qa-plan.json':plan}
@@ -219,7 +219,7 @@ def capability(evidence,phase,game,meta,plan,binary,report,inputs,require_contex
     assert jobs['total_count']==len(jobs['jobs']),'Capability job list is incomplete'
     matching=[item for item in jobs['jobs'] if item.get('runner_name')==record['runnerName'] and item.get('status')=='in_progress' and item.get('name','').startswith('verify') and record['runner'] in item.get('name','')]
     assert matching==[job],'Original API response does not identify the same unique job'
-    job_command=original_command(evidence,relative,'original-jobs',['gh','api',f"repos/ecojust/pureTV/actions/runs/{plan['runId']}/attempts/{plan['runAttempt']}/jobs?per_page=100"])
+    job_command=original_command(evidence,relative,'original-jobs',['gh','api',f"repos/ecojust/PlayLink/actions/runs/{plan['runId']}/attempts/{plan['runAttempt']}/jobs?per_page=100"])
     assert raw_jobs.decode('utf-8',errors='replace')==job_command['stdout']
     assert evidence.bytes(relative+'/original-jobs-stderr.log').decode('utf-8',errors='replace')==job_command['stderr']==''
     package=record['package'];assert package['game']==game and package['sourceCommit']==source and package['binarySha256']==binary

@@ -274,7 +274,7 @@ const Pausa = (() => {
     for (const n of P.notes) if (n.t > 0) { g.globalAlpha = 1 - n.t / n.life; Letra.text(g, '♪', Math.round(n.x), Math.round(n.y), { color: '#fff6d6', shadow: INK }); g.globalAlpha = 1; }
     crias(g, t); times(g); tricks(g, t); tip(g, t);
     // How to drive it, on a tag hanging under the board.
-    const hint = (Input.mode === 'pad' || Input.mode === 'puretv') ? 'A vale · Start sigue' : Touch.enabled ? 'Toca una opción' : '↑↓ elige · Z vale · Esc sigue', hw = ART.textWidth(hint) + 12, hx = Math.round(W / 2 - hw / 2), hy = B.y + B.h + 2;
+    const hint = (Input.mode === 'pad' || Input.mode === 'playlink') ? 'A vale · Start sigue' : Touch.enabled ? 'Toca una opción' : '↑↓ elige · Z vale · Esc sigue', hw = ART.textWidth(hint) + 12, hx = Math.round(W / 2 - hw / 2), hy = B.y + B.h + 2;
     RR(g, hx + 5, hy - 2, 1, 3, '#8a6a44'); RR(g, hx + hw - 6, hy - 2, 1, 3, '#8a6a44');
     RR(g, hx - 1, hy + 1, hw + 2, 12, OUT); RR(g, hx, hy + 2, hw, 10, WD[2]); RR(g, hx, hy + 2, hw, 1, WD[4]);
     ART.text(g, hint, W / 2, hy + 3, '#f4e6c0', 'center', OUT);

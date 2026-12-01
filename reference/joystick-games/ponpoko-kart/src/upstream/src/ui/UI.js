@@ -196,7 +196,7 @@ export class UI {
     this._mouseArmed = false;
     this._loadingOn = false;
 
-    // Original font families are bundled locally by the pureTV entry.
+    // Original font families are bundled locally by the PlayLink entry.
     const el = (this.el = h('div', 'pk-ui'));
     el.lang = 'ja';
     if (root !== document.body && root !== document.documentElement) el.classList.add('pk-ui--contained');

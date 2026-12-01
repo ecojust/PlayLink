@@ -44,7 +44,7 @@ SOURCE_FILES = {
     'joystick-games/qa/android/install_confirmation.py': {'bytes': 13439, 'sha256': '22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4'},
     'joystick-games/qa/android/build-observer.py': {'bytes': 3661, 'sha256': '7010b023cfd691d7a2179c45e91a25639d97a1af31622886e90954a3e0b7e4df'},
     'joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java': {'bytes': 11264, 'sha256': 'c3c3389d80a713c86c294453fdf70ab65042fda1fe65b5fd44f68218a0492305'},
-    'puretv-joystick/joystick_sdk.py': {'bytes': 2188, 'sha256': 'c5e18886fce56edf6c653640f056e01fe588403378f174c48553a054c1f9b023'},
+    'playlink-joystick/joystick_sdk.py': {'bytes': 2188, 'sha256': 'c5e18886fce56edf6c653640f056e01fe588403378f174c48553a054c1f9b023'},
     'joystick-games/tools/android-build.py': {'bytes': 13049, 'sha256': 'be47887c8fa964e0a17c8fc3d8ba3195e5ae503af4bbd728afab24bd9453277b'},
     'joystick-games/tools/qa-plan.py': {'bytes': 7106, 'sha256': '8fa99646235d8d3369e6606b94b1facaafda934dcc1df3ad693233f9bcfe6e54'},
     PLAN_PATH: {'bytes': 12109, 'sha256': '8306e5b2ad54cf35eb2602db045711572e35a728478e668fc65a6fb962ad157f'},
@@ -298,7 +298,7 @@ def extract_apk(archive, destination):
 
 class GitHub(origin.GitHub):
     def get(self, path):
-        if not re.fullmatch(r'/repos/ecojust/pureTV/git/blobs/[a-f0-9]{40}', path): return super().get(path)
+        if not re.fullmatch(r'/repos/ecojust/PlayLink/git/blobs/[a-f0-9]{40}', path): return super().get(path)
         with self.opener.open(urllib.request.Request(origin.API + path, headers=self.headers()), timeout=30) as response:
             data = response.read(MAX_EVIDENCE_FILE * 2 + 1)
             require(len(data) <= MAX_EVIDENCE_FILE * 2, 'qa_blob_response_large')

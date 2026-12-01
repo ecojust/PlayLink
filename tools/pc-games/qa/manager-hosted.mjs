@@ -15,14 +15,14 @@ const categories = JSON.parse(await readFile(join(pc, '../readme-app-games.json'
 const selected = catalog.filter(game => !process.env.GAME_ID || game.id === process.env.GAME_ID);
 assert.ok(selected.length, 'No matching hosted game');
 const manager = process.env.MANAGER_URL || 'http://127.0.0.1:1420';
-const output = resolve(process.env.QA_OUTPUT || join(tmpdir(), 'puretv-hosted-games'));
+const output = resolve(process.env.QA_OUTPUT || join(tmpdir(), 'playlink-hosted-games'));
 const local = process.env.LOCAL_GAMES && resolve(process.env.LOCAL_GAMES);
-const pages = 'https://ecojust.github.io/pureTV/games/';
+const pages = 'https://ecojust.github.io/PlayLink/games/';
 const pagesOrigin = new URL(pages).origin;
 const guidesOnly = process.env.GUIDES_ONLY === '1';
 
 async function mountStagedGames(page, game) {
-  // Only pureTV's wrapper and covers are served locally. Author documents and game assets stay live.
+  // Only PlayLink's wrapper and covers are served locally. Author documents and game assets stay live.
   await page.route(pages + '**', async route => {
     const relative = decodeURIComponent(new URL(route.request().url()).pathname.slice(new URL(pages).pathname.length));
     if (![game.id + '/tv.html', game.id + '/thumb.webp', 'hosted-player.js'].includes(relative)) return route.fallback();
@@ -247,7 +247,7 @@ async function verify(browser, game) {
   const page = await context.newPage();
   page.setDefaultTimeout(90000);
   const evidence = {scope:guidesOnly ? 'guides and navigation' : 'guides, navigation and original game', game:game.id, name:game.zh, category:game.category, manager, checkedAt:new Date().toISOString(),
-    wrapperSource:local ? 'local staged wrapper at Pages URL' : 'public pureTV Pages', browser:browser.version()};
+    wrapperSource:local ? 'local staged wrapper at Pages URL' : 'public PlayLink Pages', browser:browser.version()};
   const authorErrors = [];
   page.on('pageerror', error => {
     if (authorErrors.length < 5) authorErrors.push(error.message);

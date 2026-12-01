@@ -1,7 +1,7 @@
 //! E3 integration harness for disposable, isolated GitHub Actions emulators.
 //! APK inputs must be the fixtures produced and verified by the CI fixture builder.
 //! This is not a general-purpose device test and never certifies physical TVs.
-use puretv_core::{Manager, Request, Snapshot};
+use playlink_core::{Manager, Request, Snapshot};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
 use std::env;
@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 
 const EMULATOR: &str = "emulator-5554";
 const TARGET: &str = "127.0.0.1:5555";
-const FIXTURE: &str = "org.puretv.compatfixture";
+const FIXTURE: &str = "org.playlink.compatfixture";
 const KITKAT_DALVIK_WARNING: &str = "WARNING: linker: libdvm.so has text relocations. This is wasting memory and is a security risk. Please fix.";
 const OUTPUT_LIMIT: usize = 2 * 1024 * 1024;
 type Check<T> = Result<T, String>;
@@ -329,7 +329,7 @@ fn fixture_action(options: &Options, manager: &mut Manager, request: Request, ex
 
 fn run(options: &Options, report: &mut Value) -> Check<()> {
     report["activeStep"] = json!("isolated-emulator-guard");
-    require(env::var("PURETV_EMULATOR_TEST").as_deref() == Ok("1") && env::var("GITHUB_ACTIONS").as_deref() == Ok("true"), "Requires PURETV_EMULATOR_TEST=1 and GITHUB_ACTIONS=true; no device commands were run")?;
+    require(env::var("PLAYLINK_EMULATOR_TEST").as_deref() == Ok("1") && env::var("GITHUB_ACTIONS").as_deref() == Ok("true"), "Requires PLAYLINK_EMULATOR_TEST=1 and GITHUB_ACTIONS=true; no device commands were run")?;
     require(cfg!(target_os = "linux"), "This harness is restricted to the isolated Linux CI emulator job")?;
     for name in ["ADB_SERVER_SOCKET", "ANDROID_ADB_SERVER_ADDRESS", "ANDROID_ADB_SERVER_PORT", "ADB_SERVER_PORT"] {
         require(env::var_os(name).is_none(), "Custom ADB server configuration is not permitted")?;

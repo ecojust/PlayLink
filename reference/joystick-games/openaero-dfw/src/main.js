@@ -1,5 +1,5 @@
 import { localTerrain } from './localTerrain.js';
-import { connectFlightController } from './puretv-input.js';
+import { connectFlightController } from './playlink-input.js';
 // OpenAero DFW: renderer, scene, 6-DOF integrator, HUD, radar, and UI wiring.
 // Ported from the single-file prototype. Pure logic lives in the sibling modules
 // (constants, aircraft, runways, geo, aero, input, audio); the Keeper keeps carving
@@ -3378,7 +3378,7 @@ function setCamera(i) {
 }
 
 // The signed Android game is restricted to packaged resources.
-const packagedGame = !!window.PureGameHost && !window.PureTVPC;
+const packagedGame = !!window.PureGameHost && !window.PlayLinkPC;
 document.body.classList.toggle('openaero-native', packagedGame);
 if (packagedGame) {
   byId('btnSatLayer').style.display = 'none';

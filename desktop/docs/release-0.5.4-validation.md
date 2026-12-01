@@ -1,11 +1,11 @@
 # pureTV Manager 0.5.4 发布验证
 
-**已发布并设为最新稳定版。** [下载0.5.4](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.4)，发布时间 `2026-11-07T07:12:52Z`。五份安装包及SHA256清单均已实际完整下载，字节数和SHA256同时匹配发布API及清单；发行说明与冻结源码一致，旧0.5.3标签未修改。
+**已发布并设为最新稳定版。** [下载0.5.4](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.4)，发布时间 `2026-11-07T07:12:52Z`。五份安装包及SHA256清单均已实际完整下载，字节数和SHA256同时匹配发布API及清单；发行说明与冻结源码一致，旧0.5.3标签未修改。
 
 ## 来源与检查
 
-- 源码：[`4dce70bde1b4eb281f036b58a90c50ca6f9f0e99`](https://github.com/ecojust/pureTV/commit/4dce70bde1b4eb281f036b58a90c50ca6f9f0e99)，注解标签 `desktop-v0.5.4`。
-- 正式工作流：[42349769846](https://github.com/ecojust/pureTV/actions/runs/42349769846)，四个平台及发布任务全部success，没有失败或重跑。
+- 源码：[`4dce70bde1b4eb281f036b58a90c50ca6f9f0e99`](https://github.com/ecojust/PlayLink/commit/4dce70bde1b4eb281f036b58a90c50ca6f9f0e99)，注解标签 `desktop-v0.5.4`。
+- 正式工作流：[42349769846](https://github.com/ecojust/PlayLink/actions/runs/42349769846)，四个平台及发布任务全部success，没有失败或重跑。
 - 7份项目版本及锁文件统一为0.5.4，第三方依赖没有变更；本次仅将已完成的新主题、兼容性方案页面调整和紧凑导航修复发布成新版安装包。
 - 各平台核心测试110项通过；原生测试Windows99、Linux100、两Mac各101项通过。各平台只读采集28项、子网3项，以及Google／腾讯实际ADB下载检查通过。明确标记为ignored的测试仍保持该状态，详情在机器记录中，未宣称所有在线服务测试均执行。
 - Linux完整171项UI、7项SVG及运行中桌面进程的MCP检查通过。MCP使用模拟ADB；71条PASS日志包括轮询等重复调用，不是71种独立场景。

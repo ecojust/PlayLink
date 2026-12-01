@@ -22,8 +22,8 @@ class ReleaseCertificatesTest(unittest.TestCase):
         (self.root / 'tv-apps/launcher').mkdir()
         self.old = '1' * 64
         self.new = '2' * 64
-        (self.root / 'tools/puretv-release-certificate.sha256').write_text(self.old + '\n')
-        (self.root / 'tools/puretv-release-certificate-v2.sha256').write_text(self.new + '\n')
+        (self.root / 'tools/playlink-release-certificate.sha256').write_text(self.old + '\n')
+        (self.root / 'tools/playlink-release-certificate-v2.sha256').write_text(self.new + '\n')
 
     def identity(self, package, code, version, certificate=None):
         return {'packageName': package, 'versionCode': code, 'versionName': version,
@@ -185,7 +185,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
                     self.root, self.identity('com.ecojust.tanktv', code, version))
 
     def test_missing_new_pin_fails_closed_without_breaking_historical_packages(self):
-        (self.root / 'tools/puretv-release-certificate-v2.sha256').unlink()
+        (self.root / 'tools/playlink-release-certificate-v2.sha256').unlink()
         self.assertEqual(resource_catalog.expected_release_certificate(
             self.root, self.identity('com.ecojust.tanktv', 6, '0.3.1')), self.old)
         with self.assertRaises(FileNotFoundError):
@@ -193,7 +193,7 @@ class ReleaseCertificatesTest(unittest.TestCase):
                 self.root, self.identity('com.ecojust.tanktv', 7, '0.5.0'))
 
     def test_malformed_pin_is_rejected(self):
-        (self.root / 'tools/puretv-release-certificate-v2.sha256').write_text('pending\n')
+        (self.root / 'tools/playlink-release-certificate-v2.sha256').write_text('pending\n')
         with self.assertRaisesRegex(AssertionError, 'Invalid release certificate'):
             resource_catalog.expected_release_certificate(
                 self.root, self.identity('com.ecojust.tanktv', 7, '0.5.0'))

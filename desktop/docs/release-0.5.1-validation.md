@@ -1,8 +1,8 @@
 # pureTV Manager 0.5.1 发布验证
 
-- 正式发布：[desktop-v0.5.1](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.1)；发布时间 `2026-11-05T13:21:21Z`，非草稿、非预发布，已设为最新版本。
-- 冻结源码：[`7e6959c7`](https://github.com/ecojust/pureTV/commit/7e6959c73833501a9588637c083f462b06c3accb)。发布后仅补充记录，不改变此标签或安装包。
-- 正式流程：[42031341690](https://github.com/ecojust/pureTV/actions/runs/42031341690)；Windows x64、macOS ARM64、macOS Intel、Linux x64 和发布任务全部成功。
+- 正式发布：[desktop-v0.5.1](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.1)；发布时间 `2026-11-05T13:21:21Z`，非草稿、非预发布，已设为最新版本。
+- 冻结源码：[`7e6959c7`](https://github.com/ecojust/PlayLink/commit/7e6959c73833501a9588637c083f462b06c3accb)。发布后仅补充记录，不改变此标签或安装包。
+- 正式流程：[42031341690](https://github.com/ecojust/PlayLink/actions/runs/42031341690)；Windows x64、macOS ARM64、macOS Intel、Linux x64 和发布任务全部成功。
 
 ## 验证范围
 
@@ -16,11 +16,11 @@
 
 | 文件 | 字节数 | SHA256 |
 | --- | ---: | --- |
-| [pureTV-Manager-0.5.1-linux-x64.deb](https://github.com/ecojust/pureTV/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-linux-x64.deb) | 4159606 | `cf2df79cca8efe5c4f9b232c7bf5d8ac1110a13cd509fb421ddb267c82e3eb35` |
-| [pureTV-Manager-0.5.1-macos-arm64.dmg](https://github.com/ecojust/pureTV/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-macos-arm64.dmg) | 9790181 | `65f1a7693dd12bed1687f48b5e0a6e44d3b59d86097e404bf32599ec11958560` |
-| [pureTV-Manager-0.5.1-macos-x64.dmg](https://github.com/ecojust/pureTV/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-macos-x64.dmg) | 10035420 | `b7ed4ac5e6e719bfefdf9794857d5cad097cece9d38cc1603d063e294de99f68` |
-| [pureTV-Manager-0.5.1-windows-x64-portable.exe](https://github.com/ecojust/pureTV/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-windows-x64-portable.exe) | 5519872 | `d1f3d1bf402ea496e9ac8d8a5f0d7d87dbbcacbff53c6efcda92481bfc4ddc00` |
-| [pureTV-Manager-0.5.1-windows-x64-setup.exe](https://github.com/ecojust/pureTV/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-windows-x64-setup.exe) | 2253817 | `607f9e4bb1eb3401bceaff4fa725208691ee048774eeda1ad054463609a0afb8` |
+| [pureTV-Manager-0.5.1-linux-x64.deb](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-linux-x64.deb) | 4159606 | `cf2df79cca8efe5c4f9b232c7bf5d8ac1110a13cd509fb421ddb267c82e3eb35` |
+| [pureTV-Manager-0.5.1-macos-arm64.dmg](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-macos-arm64.dmg) | 9790181 | `65f1a7693dd12bed1687f48b5e0a6e44d3b59d86097e404bf32599ec11958560` |
+| [pureTV-Manager-0.5.1-macos-x64.dmg](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-macos-x64.dmg) | 10035420 | `b7ed4ac5e6e719bfefdf9794857d5cad097cece9d38cc1603d063e294de99f68` |
+| [pureTV-Manager-0.5.1-windows-x64-portable.exe](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-windows-x64-portable.exe) | 5519872 | `d1f3d1bf402ea496e9ac8d8a5f0d7d87dbbcacbff53c6efcda92481bfc4ddc00` |
+| [pureTV-Manager-0.5.1-windows-x64-setup.exe](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.5.1/pureTV-Manager-0.5.1-windows-x64-setup.exe) | 2253817 | `607f9e4bb1eb3401bceaff4fa725208691ee048774eeda1ad054463609a0afb8` |
 
 完整步骤结果及附件元数据见[机器可读验证记录](release-0.5.1-validation.json)。
 

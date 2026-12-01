@@ -22,7 +22,7 @@ class WebGameGalleryTests(unittest.TestCase):
         comet = web_game('comet', 'orbit', '长尾星', 'Long-tailed Comet')
         ridge = web_game('ridge', 'trail', '峰与谷', 'Peaks & Valleys')
         birch = web_game('birch', 'trail', '白桦林', 'Birch Woods')
-        comet['playUrl'] = 'https://ecojust.github.io/pureTV/games/comet/tv.html'
+        comet['playUrl'] = 'https://ecojust.github.io/PlayLink/games/comet/tv.html'
         catalog = {'version': 1, 'groups': groups, 'shared': [], 'games': [comet, ridge, birch]}
         for locale, count, headings, query in [
                 ('zh', '3 款游戏', ['山道（2）', '太空（1）'], ''),

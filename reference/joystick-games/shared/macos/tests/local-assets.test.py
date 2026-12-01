@@ -48,7 +48,7 @@ class NativeLocalAssets(unittest.TestCase):
                    'sourceSha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
                    'testSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                    'harnessSha256': hashlib.sha256(HARNESS.encode()).hexdigest(), 'status': 'compiling'}
-        evidence = Path(os.environ['PURETV_ASSET_TEST_EVIDENCE']) if os.environ.get('PURETV_ASSET_TEST_EVIDENCE') else None
+        evidence = Path(os.environ['PLAYLINK_ASSET_TEST_EVIDENCE']) if os.environ.get('PLAYLINK_ASSET_TEST_EVIDENCE') else None
         if evidence:
             evidence.mkdir(parents=True, exist_ok=False)
             (evidence / 'main.swift').write_text(HARNESS)
@@ -74,8 +74,8 @@ class NativeLocalAssets(unittest.TestCase):
         self.processes = []
         self.first_lines = {}
         self.case_evidence = None
-        if os.environ.get('PURETV_ASSET_TEST_EVIDENCE'):
-            self.case_evidence = Path(os.environ['PURETV_ASSET_TEST_EVIDENCE']) / 'cases' / self._testMethodName
+        if os.environ.get('PLAYLINK_ASSET_TEST_EVIDENCE'):
+            self.case_evidence = Path(os.environ['PLAYLINK_ASSET_TEST_EVIDENCE']) / 'cases' / self._testMethodName
             self.case_evidence.mkdir(parents=True, exist_ok=False)
         self.policy = {'schemaVersion': 1, 'maxAssetBytes': 64 * 1024 * 1024,
                        'maxTotalBytes': 128 * 1024 * 1024, 'maxApkBytes': 128_000_000}

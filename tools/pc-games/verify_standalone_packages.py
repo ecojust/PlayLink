@@ -68,7 +68,7 @@ def controller_input(base, port):
         for seq, fields in enumerate(({'type': 'hello'},
                                       {'type': 'button', 'key': 'A', 'action': 'down', 'pressed': True},
                                       {'type': 'button', 'key': 'A', 'action': 'tap', 'pressed': False})):
-            message = dict(fields, controller_id='puretv-package-qa', seq=seq)
+            message = dict(fields, controller_id='playlink-package-qa', seq=seq)
             pad.sendall(json.dumps(message).encode() + b'\n')
             if json.loads(replies.readline()) != {'type': 'ack', 'seq': seq}:
                 raise ValueError(f'Controller did not acknowledge {fields}')
@@ -107,9 +107,9 @@ def verify_server(base, game, source, log, child):
         config, script = response.read().split(b'\n', 1)
     if script.replace(b'\r\n', b'\n') != controller_scripts().replace(b'\r\n', b'\n'):
         raise ValueError('Controller bridge does not match the build source')
-    settings = json.loads(config.removeprefix(b'const pureTVPCConfig=').removesuffix(b';'))
+    settings = json.loads(config.removeprefix(b'const playLinkPCConfig=').removesuffix(b';'))
     pad = settings['info']['wifiController']
-    if not pad['serviceName'].startswith('pureTV-' + game['id']):
+    if not pad['serviceName'].startswith('PlayLink-' + game['id']):
         raise ValueError('The controller is advertising a different game')
     controller_input(base, pad['port'])
     return len(assets)
@@ -182,7 +182,7 @@ def verify_game(package, source, work, system, browser):
         port = 34000 + int.from_bytes(hashlib.sha256(slug.encode()).digest()[:2], 'big') % 24000
         base = f'http://127.0.0.1:{port}'
         log = work / 'start.log'
-        env = {**os.environ, 'PURETV_GAME_VERIFY': '1'}
+        env = {**os.environ, 'PLAYLINK_GAME_VERIFY': '1'}
         if browser is not None:
             env['BROWSER'] = browser_command(work)
         with log.open('wb') as output:

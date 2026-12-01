@@ -59,7 +59,7 @@ def inspect(item):
   try:
    if dest.is_file(): data=dest.read_bytes()
    else:
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'pureTV-fork-resource-import'}),timeout=45) as response:
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'PlayLink-fork-resource-import'}),timeout=45) as response:
      assert response.status==200
      data=response.read(item['size']+1)
    assert len(data)==item['size'] and len(data)>0

@@ -19,7 +19,7 @@ jobs:
           sparse-checkout: |
             tools/pc-games/qa
             reference/joystick-games
-            puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/setup-node@v4
         with:
@@ -80,7 +80,7 @@ jobs:
         with:
           sparse-checkout: |
             reference/joystick-games
-            puretv-joystick
+            playlink-joystick
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -16,7 +16,7 @@
   font-weight: 900;
 }
 #boot-message { text-align: center; margin-top: 45vh; }
-#puretv-controller-panel[data-playing=true] { top: 48% !important; }
+#playlink-controller-panel[data-playing=true] { top: 48% !important; }
 body[data-state=select] .select-screen,
 body[data-state=paused] .pause-screen { right: 196px; }
 .sel-grid { width: 51%; }
@@ -25,8 +25,8 @@ body[data-state=paused] .pause-screen { right: 196px; }
 .pv-portrait { flex-shrink: 0; width: 77px; height: 77px; }
 .pv-info { min-width: 0; }
 .pv-info .bar i { width: 12px; }
-#puretv-controller-panel .tv-mapping { margin: 6px 0 0; font: 12px/1.5 system-ui; }
-#puretv-controller-panel[data-playing=true] .tv-mapping { display: none; }
+#playlink-controller-panel .tv-mapping { margin: 6px 0 0; font: 12px/1.5 system-ui; }
+#playlink-controller-panel[data-playing=true] .tv-mapping { display: none; }
 @media (max-width: 1090px) {
   .card-stats { grid-template-columns: 1fr; }
   .card-portrait { width: 45px; height: 45px; }

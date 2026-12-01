@@ -1,6 +1,6 @@
 # pureTV Manager 0.5.9 发布验证
 
-**已发布并设为最新稳定版。** [下载0.5.9](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.9)，发布时间 `2026-11-15T10:29:29Z`。五份安装包及 SHA256 清单已从公开 HTTPS 地址完整下载，大小和哈希同时匹配 Release API 与清单；正文与冻结源码一致，旧0.5.7标签未修改。
+**已发布并设为最新稳定版。** [下载0.5.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.9)，发布时间 `2026-11-15T10:29:29Z`。五份安装包及 SHA256 清单已从公开 HTTPS 地址完整下载，大小和哈希同时匹配 Release API 与清单；正文与冻结源码一致，旧0.5.7标签未修改。
 
 ## 下载来源迁移
 
@@ -12,11 +12,11 @@ APK市场改读 `https://apps.b14f.com/` 下的 `launcher/`、`media/`、`game/`
 
 0.5.8在发布前发现来源按钮误开返回403的根网址，因此取消流程并保留原标签。0.5.9将按钮改为可访问的 `client/` 和 `launcher/`。三个下载模块与0.5.8冻结源码逐字节相同，复用上述网络证据；修改的1项来源按钮UI重跑通过，替代此前53项中的1项，未重复计数。[证据复用哈希](release-0.5.9-evidence/preflight.json) · [0.5.8未发布记录](release-0.5.8-validation.md)。
 
-源码固定在 [`b2f8513c`](https://github.com/ecojust/pureTV/commit/b2f8513c952e058df1a134fb2b564316733ee65c)，标签 `desktop-v0.5.9`。7份版本／锁文件同步，第三方依赖未变。
+源码固定在 [`b2f8513c`](https://github.com/ecojust/PlayLink/commit/b2f8513c952e058df1a134fb2b564316733ee65c)，标签 `desktop-v0.5.9`。7份版本／锁文件同步，第三方依赖未变。
 
 ## 正式验证
 
-[流程43702600015](https://github.com/ecojust/pureTV/actions/runs/43702600015) 四个平台及发布全部通过，首次运行完成，无失败重跑。
+[流程43702600015](https://github.com/ecojust/PlayLink/actions/runs/43702600015) 四个平台及发布全部通过，首次运行完成，无失败重跑。
 
 - 前端构建通过（TypeScript、744条文案、Vite）；Linux完整UI **172项**、SVG **7项**通过，界面测试使用模拟IPC。
 - 四平台核心各110项通过；原生Windows108、Linux109、两Mac各110项通过。直接HTTP下载33MiB的传输fixture四平台均通过；fixture不是可安装APK。

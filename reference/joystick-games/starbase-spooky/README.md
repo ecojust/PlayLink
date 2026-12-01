@@ -1,8 +1,8 @@
 # 幽灵空间站 · Starbase Spooky
 
-[Android TV 0.1.5 · APK](starbase-spooky-0.1.5.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starbase-spooky-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/starbase-spooky-windows-x64-setup.exe)
+[Android TV 0.1.5 · APK](starbase-spooky-0.1.5.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/starbase-spooky-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/starbase-spooky-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.4） · [Android TV 0.1.4 · APK](starbase-spooky-0.1.4.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/starbase-spooky-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/starbase-spooky-windows-x64-setup.exe)
+历史安装包（Android 0.1.4） · [Android TV 0.1.4 · APK](starbase-spooky-0.1.4.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/starbase-spooky-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/starbase-spooky-windows-x64-setup.exe)
 
 [用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -29,7 +29,7 @@ Kit 会自动走向选中的热点。连接中断时游戏暂停，重新连接�
 
 ## 构建与复核
 
-在本目录运行 `npm ci`、`npm test`、`npm run build` 和 `npm run build:check`。构建将原作脚本和 pureTV 控制器整合到 `dist/tv.html`，画面、音效和音乐均随包提供。可在本目录运行 `python3 -m http.server --directory dist 8080`，浏览器访问 `http://127.0.0.1:8080/tv.html`。
+在本目录运行 `npm ci`、`npm test`、`npm run build` 和 `npm run build:check`。构建将原作脚本和 PlayLink 控制器整合到 `dist/tv.html`，画面、音效和音乐均随包提供。可在本目录运行 `python3 -m http.server --directory dist 8080`，浏览器访问 `http://127.0.0.1:8080/tv.html`。
 
 原作模拟的 333 项检查通过，包含五天流程、谜题、线索、问答和存档。浏览器检查通过仓库的 Python SDK 发送 TCP 按键，在 960×540 和 1280×720 画面完成第一天的接线、取线索和存档续玩。主机层在这项浏览器检查中由本地测试服务提供。两种分辨率均在断线时停钟，重新连接后手动继续。重开后保留花园维修和发光线索，记录到的脚本异常和外部网络请求均为零。安装 Python Playwright 和 Chromium 后可用 `python3 tests/browser-sdk.py` 重现。三端原生宿主另按本目录的验收计划测试。[浏览器记录](docs/browser/report.json) · [维修画面](docs/browser/wires-960.png) · [线索画面](docs/browser/clue-1280.png) · [原生验收计划](qa-plan.json)
 
@@ -37,7 +37,7 @@ Kit 会自动走向选中的热点。连接中断时游戏暂停，重新连接�
 
 ### Android 安装版本
 
-0.1.2（versionCode 3）面向 Android API 35 构建，最低支持 API 26。此前 0.1.1 的签名包含 target 29。在 Android TV 16 模拟器上，两次安装均出现 Google Play Protect 的旧版目标警告，54 秒后超时，游戏尚未启动。[原签名包及构建记录](https://github.com/ecojust/pureTV/tree/aa38c2dde1fe0269f7a20d5c3503865dba3ad0d5/packages/starbase-spooky) · [默认端口系统画面](docs/android-0.1.1-install/normal-screen.png) · [占用回退系统画面](docs/android-0.1.1-install/occupied-screen.png)
+0.1.2（versionCode 3）面向 Android API 35 构建，最低支持 API 26。此前 0.1.1 的签名包含 target 29。在 Android TV 16 模拟器上，两次安装均出现 Google Play Protect 的旧版目标警告，54 秒后超时，游戏尚未启动。[原签名包及构建记录](https://github.com/ecojust/PlayLink/tree/aa38c2dde1fe0269f7a20d5c3503865dba3ad0d5/packages/starbase-spooky) · [默认端口系统画面](docs/android-0.1.1-install/normal-screen.png) · [占用回退系统画面](docs/android-0.1.1-install/occupied-screen.png)
 
 <!-- puzzle-downloads -->
 ## 0.1.2 版安装包与验证记录
@@ -45,8 +45,8 @@ Kit 会自动走向选中的热点。连接中断时游戏暂停，重新连接�
 | 平台 | 安装文件 |
 | --- | --- |
 | Android TV | [APK](starbase-spooky-0.1.2.apk?raw=1) |
-| macOS | [DMG](https://github.com/ecojust/pureTV/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-macos-universal.dmg) · [ZIP](https://github.com/ecojust/pureTV/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-macos-universal.zip) |
-| Windows x64 | [安装版 EXE](https://github.com/ecojust/pureTV/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-windows-x64-setup.exe) · [便携 ZIP](https://github.com/ecojust/pureTV/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-windows-x64.zip) |
+| macOS | [DMG](https://github.com/ecojust/PlayLink/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-macos-universal.dmg) · [ZIP](https://github.com/ecojust/PlayLink/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-macos-universal.zip) |
+| Windows x64 | [安装版 EXE](https://github.com/ecojust/PlayLink/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-windows-x64-setup.exe) · [便携 ZIP](https://github.com/ecojust/PlayLink/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-windows-x64.zip) |
 
 Android TV 和 Windows x64 均已通过默认端口和端口占用两种手柄实玩测试。macOS 通用版已通过 Apple Silicon 原生、Apple Silicon 端口占用、Rosetta 2 及 Intel 原生四项实玩验收。 macOS 包采用 ad-hoc 签名，尚未经过 Apple 公证。实体电视和 ESP32 实物手柄仍待验证。
 

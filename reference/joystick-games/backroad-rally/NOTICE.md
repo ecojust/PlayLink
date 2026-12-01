@@ -1,6 +1,6 @@
 # Backroad Rally · 乡野拉力
 
-Unofficial pureTV controller adaptation of jason-c-dev/backroad-rally.
+Unofficial PlayLink controller adaptation of jason-c-dev/backroad-rally.
 Original repository: https://github.com/jason-c-dev/backroad-rally
 Fixed upstream commit: e5542f96b9a9a2912fdaa160396054e81f022f23.
 
@@ -20,7 +20,7 @@ The original author describes art of rally as inspiration only, with no files,
 code, assets, sounds, music or reverse-engineered binaries taken from it, and no
 affiliation or sponsorship. This adaptation does not claim such affiliation.
 
-The pureTV changes add controller/menu input, cancellation, read-only observations,
+The PlayLink changes add controller/menu input, cancellation, read-only observations,
 explicit finite native storage keys, and offline packaging. The package defaults
 to the upstream renderer's existing WebGL2 backend. The same TSL materials,
 vehicle physics, stages, career rules and original asset bytes remain in use.

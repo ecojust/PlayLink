@@ -8,15 +8,15 @@ on:
         required: true
   workflow_call:
     secrets:
-      PURETV_KEYSTORE_BASE64: {required: true}
-      PURETV_KEYSTORE_PASSWORD: {required: true}
+      PLAYLINK_KEYSTORE_BASE64: {required: true}
+      PLAYLINK_KEYSTORE_PASSWORD: {required: true}
 
 permissions:
   contents: read
 
 jobs:
   build:
-    if: inputs.signed_run == '' && github.event_name == 'workflow_dispatch' && github.repository == 'ecojust/pureTV' && github.ref == 'refs/heads/master'
+    if: inputs.signed_run == '' && github.event_name == 'workflow_dispatch' && github.repository == 'ecojust/PlayLink' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
@@ -47,7 +47,7 @@ jobs:
         with: {packages: 'platforms;android-35 build-tools;34.0.0'}
       - uses: actions/cache@v4
         with:
-          path: ~/.cache/puretv/zxing-core-3.5.3.jar
+          path: ~/.cache/playlink/zxing-core-3.5.3.jar
           key: zxing-core-3.5.3-8d8064c1636fdaef7189dd9055c7d59950a8940a12f2293956446ec3c109fd82
       - name: Build one title from the frozen master revision
         shell: bash
@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          cached="$HOME/.cache/puretv/zxing-core-3.5.3.jar"
+          cached="$HOME/.cache/playlink/zxing-core-3.5.3.jar"
           verify=(python3 reference/joystick-games/tools/android-zxing.py --output "$RUNNER_TEMP/zxing.jar")
           if [[ ! -f "$cached" ]] || ! "${verify[@]}" --archive "$cached" --receipt "$RUNNER_TEMP/cache.json"; then
             "${verify[@]}" --receipt "$RUNNER_TEMP/download.json"
@@ -71,7 +71,7 @@ jobs:
 
   sign:
     needs: build
-    if: inputs.signed_run == '' && github.event_name == 'workflow_dispatch' && github.repository == 'ecojust/pureTV' && github.ref == 'refs/heads/master'
+    if: inputs.signed_run == '' && github.event_name == 'workflow_dispatch' && github.repository == 'ecojust/PlayLink' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -83,7 +83,7 @@ jobs:
             /reference/hosted-games/src/main/AndroidManifest.xml
             /tools/resource_catalog.py
             /tools/pc-games/hosted-games.json
-            /tools/puretv-release-certificate-v2.sha256
+            /tools/playlink-release-certificate-v2.sha256
             /tools/hosted-games-tv/package-release.py
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
@@ -96,8 +96,8 @@ jobs:
           path: ${{ runner.temp }}/unsigned
       - name: Match the six identities, sign with the pinned key, and verify the signed entries
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD }}
         run: python3 tools/hosted-games-tv/package-release.py --sign-from "$RUNNER_TEMP/unsigned" --signed "$RUNNER_TEMP/signed" --tools "$ANDROID_HOME/build-tools/34.0.0"
       - uses: actions/upload-artifact@v4
         with:
@@ -108,7 +108,7 @@ jobs:
 
   television:
     needs: sign
-    if: always() && github.ref == 'refs/heads/master' && github.repository == 'ecojust/pureTV' && (needs.sign.result == 'success' || inputs.signed_run != '')
+    if: always() && github.ref == 'refs/heads/master' && github.repository == 'ecojust/PlayLink' && (needs.sign.result == 'success' || inputs.signed_run != '')
     permissions:
       actions: read
       contents: read
@@ -130,7 +130,7 @@ jobs:
           set -euo pipefail
           [[ "$ORIGINAL" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGINAL" > "$RUNNER_TEMP/original.json"
-          jq -e '.event=="workflow_dispatch" and .head_branch=="master" and .head_repository.full_name=="ecojust/pureTV" and .path==".github/workflows/hosted-games-tv.yml"' "$RUNNER_TEMP/original.json"
+          jq -e '.event=="workflow_dispatch" and .head_branch=="master" and .head_repository.full_name=="ecojust/PlayLink" and .path==".github/workflows/hosted-games-tv.yml"' "$RUNNER_TEMP/original.json"
           echo "run=$ORIGINAL" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
@@ -199,7 +199,7 @@ jobs:
 
   export-device:
     needs: [sign, television]
-    if: always() && github.ref == 'refs/heads/master' && github.repository == 'ecojust/pureTV' && needs.television.result != 'skipped' && (needs.sign.result == 'success' || inputs.signed_run != '')
+    if: always() && github.ref == 'refs/heads/master' && github.repository == 'ecojust/PlayLink' && needs.television.result != 'skipped' && (needs.sign.result == 'success' || inputs.signed_run != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {contents: write}

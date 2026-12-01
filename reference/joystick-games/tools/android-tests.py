@@ -50,10 +50,10 @@ class PayloadBoundaries(unittest.TestCase):
         kit, game, payload = self.prepare()
         actual = {p.relative_to(kit).as_posix(): build.record(p) for p in (kit / 'android/src/main').rglob('*') if p.is_file()}
         self.assertEqual(before, actual)
-        sdk_tag = b'<script src="puretv-gamepad.js"></script>'
+        sdk_tag = b'<script src="playlink-gamepad.js"></script>'
         self.assertIn(b'<head>' + sdk_tag, payload['tv.html'])
         self.assertEqual(payload['tv.html'].replace(sdk_tag, b'', 1), (self.dist / 'tv.html').read_bytes())
-        self.assertEqual(payload['puretv-gamepad.js'], (self.root / build.GAMEPAD_SDK).read_bytes())
+        self.assertEqual(payload['playlink-gamepad.js'], (self.root / build.GAMEPAD_SDK).read_bytes())
         self.assertEqual(json.loads(payload['game-config.json']), {**self.meta, 'phoneControllerButtons': 9})
         self.assertEqual(json.loads((self.game / 'game.json').read_text()), self.meta)
         self.assertEqual(set(json.loads(payload['assets-index.json'])), set(payload) - {'assets-index.json'})
@@ -159,7 +159,7 @@ class SignatureInputBoundaries(unittest.TestCase):
             root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'reference/joystick-games/cf-transport-ship'
             for folder in (kit / 'android/src/main', game / 'src', game / 'dist', root / 'reference/joystick-games/shared/web'):
                 folder.mkdir(parents=True)
-            files = [kit / 'build.py', root / build.GAMEPAD_SDK, root / build.POLICY_PATH, root / 'tools/resource_catalog.py', root / 'tools/puretv-release-certificate-v2.sha256',
+            files = [kit / 'build.py', root / build.GAMEPAD_SDK, root / build.POLICY_PATH, root / 'tools/resource_catalog.py', root / 'tools/playlink-release-certificate-v2.sha256',
                      *[game / n for n in ('game.json', 'package.json', 'package-lock.json', 'build.mjs')],
                      *[kit / 'web' / n for n in build.PHONE]]
             for path in files:
@@ -245,7 +245,7 @@ class CatalogRegistrationBoundaries(unittest.TestCase):
             root = Path(tmp); kit = root / 'reference/game-kit'; game = root / 'reference/joystick-games/openaero-dfw'
             for directory in ('reference/game-kit/android/src/main', 'reference/joystick-games/shared/web', 'reference/joystick-games/openaero-dfw/src', 'reference/joystick-games/openaero-dfw/dist'):
                 (root / directory).mkdir(parents=True)
-            files = ['reference/game-kit/build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
+            files = ['reference/game-kit/build.py', build.POLICY_PATH, 'tools/resource_catalog.py', 'tools/playlink-release-certificate-v2.sha256',
                      '.github/workflows/joystick-games-android.yml', build.CATALOG_WORKFLOW, 'reference/joystick-games/tools/qa-plan.py',
                      'reference/joystick-games/tools/android-build.py', 'reference/joystick-games/shared/crisp/vendor/engine.js',
                      'reference/joystick-games/shared/triptych/build.mjs', 'reference/joystick-games/shared/web/input.js',

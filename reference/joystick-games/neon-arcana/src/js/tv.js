@@ -1,4 +1,4 @@
-// Route the pureTV pad through the original menu buttons and lattice controller.
+// Route the PlayLink pad through the original menu buttons and lattice controller.
 import { createTV, menuInput } from '../../../shared/triptych/tv.js';
 
 export function mountTV({ view, audio, ui, ctl, input, mode, game, pause }) {

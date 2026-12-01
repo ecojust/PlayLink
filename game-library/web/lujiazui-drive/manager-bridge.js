@@ -2,8 +2,8 @@
 // web-host.js authenticates controller snapshots and provides the bridge handshake.
 (() => {
   'use strict';
-  const { info } = pureTVPCConfig;
-  const keys = PureTVGamepad.keys;
+  const { info } = playLinkPCConfig;
+  const keys = PlayLinkGamepad.keys;
   const seats = new Map();
   let managerActive;
   let focused = !document.hidden;
@@ -98,18 +98,18 @@
     publish(text) {
       if (typeof text !== 'string' || text.length > 65536) return;
       try { published = JSON.parse(text); } catch { return; }
-      pureTVPCConfig.onPublish?.(published);
+      playLinkPCConfig.onPublish?.(published);
     },
-    exit: () => pureTVPCConfig.exit()
+    exit: () => playLinkPCConfig.exit()
   });
-  window.PureTVPC = Object.freeze({
+  window.PlayLinkPC = Object.freeze({
     get active() { return active; },
     published: () => published && JSON.parse(JSON.stringify(published))
   });
 
   info.wifiController.inputActive = active;
   info.wifiController.connected = false;
-  unsubscribe = pureTVPCConfig.subscribe(receive, activity, () => receive({revision, players: []}));
+  unsubscribe = playLinkPCConfig.subscribe(receive, activity, () => receive({revision, players: []}));
   addEventListener('blur', () => {
     focused = false;
     updateActivity();
@@ -128,6 +128,6 @@
     onPage = true;
     focused = document.hasFocus();
     updateActivity();
-    unsubscribe ??= pureTVPCConfig.subscribe(receive, activity, () => receive({revision, players: []}));
+    unsubscribe ??= playLinkPCConfig.subscribe(receive, activity, () => receive({revision, players: []}));
   });
 })();

@@ -1,5 +1,5 @@
 // Simplified Chinese strings for the offline game.
-PureTVChinese.install({
+PlayLinkChinese.install({
   strings: {
     "NOVA": "新星",
     "ICE": "冰块",
@@ -92,11 +92,11 @@ PureTVChinese.install({
     "· new best!": "新的最佳人选！"
   },
   patterns: [
-    [/^(.{0,240}?) (.*?) survived\. Try another angle\.$/, (_, v1, v2) => "还剩 " + PureTVChinese.translate(v1) + " 个" + PureTVChinese.translate(v2) + "，试试别的角度。"],
-    [/^(.{0,240}?) · (.*?) · drag back to aim$/, (_, v1, v2) => PureTVChinese.translate(v1) + " · " + PureTVChinese.translate(v2) + " · 向后拖动瞄准"],
-    [/^· (.{0,240}?) spare (.*?) banked$/, (_, v1, v2) => PureTVChinese.translate(v1) + " 备用" + PureTVChinese.translate(v2) + " 已存"],
-    [/^ROBOT DOWN \+(.*?)$/, (_, v1) => "击败机器人 +" + PureTVChinese.translate(v1)],
-    [/^SECTOR (.{0,240}?) · (.*?)$/, (_, v1, v2) => "第 " + PureTVChinese.translate(v1) + " 星区 · " + PureTVChinese.translate(v2)],
+    [/^(.{0,240}?) (.*?) survived\. Try another angle\.$/, (_, v1, v2) => "还剩 " + PlayLinkChinese.translate(v1) + " 个" + PlayLinkChinese.translate(v2) + "，试试别的角度。"],
+    [/^(.{0,240}?) · (.*?) · drag back to aim$/, (_, v1, v2) => PlayLinkChinese.translate(v1) + " · " + PlayLinkChinese.translate(v2) + " · 向后拖动瞄准"],
+    [/^· (.{0,240}?) spare (.*?) banked$/, (_, v1, v2) => PlayLinkChinese.translate(v1) + " 备用" + PlayLinkChinese.translate(v2) + " 已存"],
+    [/^ROBOT DOWN \+(.*?)$/, (_, v1) => "击败机器人 +" + PlayLinkChinese.translate(v1)],
+    [/^SECTOR (.{0,240}?) · (.*?)$/, (_, v1, v2) => "第 " + PlayLinkChinese.translate(v1) + " 星区 · " + PlayLinkChinese.translate(v2)],
     [/^SECTOR (.*?)$/, "第 $1 星区"]
   ]
 });

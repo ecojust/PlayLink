@@ -70,11 +70,11 @@
         try { if (bridge) info = Object.assign({}, info, JSON.parse(bridge.getInfo())); } catch (_) {}
       }
       var wifi = info.wifiController || {}, address = (wifi.addresses || []).filter(function(v){return typeof v === 'string';}).join(' / ');
-      var node = document.getElementById('puretv-address');
+      var node = document.getElementById('playlink-address');
       if (!node) return;
       node.textContent = wifi.port > 0 && address ? address + ':' + wifi.port : tr('等待局域网地址', 'Waiting for LAN address');
-      document.getElementById('puretv-status').textContent = (wifi.state === 'unavailable' ? (wifi.port > 0 ? tr('自动发现暂不可用，可按地址直连', 'Discovery unavailable; connect by address') : tr('手柄服务暂不可用，请重新打开游戏', 'Controller service unavailable; reopen game')) : wifi.connected ? tr('已连接 · START 开始 / 暂停', 'Connected · START begin / pause') : wifi.state === 'available' ? tr('同一网络，按手柄搜索键连接', 'Same network: press controller Search') : tr('正在准备手柄服务', 'Preparing controller service'));
-      document.getElementById('puretv-help').textContent = tr('方向移动 · A/X 射击 · B 手雷 · Y 换枪', 'Move · A/X fire · B grenade · Y weapon');
+      document.getElementById('playlink-status').textContent = (wifi.state === 'unavailable' ? (wifi.port > 0 ? tr('自动发现暂不可用，可按地址直连', 'Discovery unavailable; connect by address') : tr('手柄服务暂不可用，请重新打开游戏', 'Controller service unavailable; reopen game')) : wifi.connected ? tr('已连接 · START 开始 / 暂停', 'Connected · START begin / pause') : wifi.state === 'available' ? tr('同一网络，按手柄搜索键连接', 'Same network: press controller Search') : tr('正在准备手柄服务', 'Preparing controller service'));
+      document.getElementById('playlink-help').textContent = tr('方向移动 · A/X 射击 · B 手雷 · Y 换枪', 'Move · A/X fire · B grenade · Y weapon');
     }
     function updateRoom(value) {
       if (destroyed) return;
@@ -144,7 +144,7 @@
       pending[action] = true;
       unlock();
     }
-    root.PureTVQA = {snapshot: function () {
+    root.PlayLinkQA = {snapshot: function () {
       var players = game && game.players ? game.players.map(function(player) {
         var copy = {};
         ['id','x','y','z','yaw','angle','facing','speed','movingSpeed','lateral','s','u','v','steerAngle','driftTime','drifting','driftCharge','boost','item','heldItem','inventory','tool','netRaised','weapon','ammo','grenades','fireCooldown','previous','lap','rank','connected','joined','active','cancelSeq','telemetry'].forEach(function(key){if (player[key] !== undefined) copy[key] = player[key];});
@@ -155,7 +155,7 @@
       var camera = renderer && renderer.camera;
       return JSON.parse(JSON.stringify({phase:model.phase,paused:!!(suspended || !visible || model.phase === 'paused'),controllerPaused:!!(game && model.phase === 'paused'),controllers:controllerAdapter.peek(),info:info,model:model,players:players,camera:camera && camera.matrixWorldInverse ? {projection:camera.projectionMatrix.elements,view:camera.matrixWorldInverse.elements} : null}));
     }};
-    var controllerInputs = [], controllerAdapter = root.PureTVControllerAdapter.create({onCancel: function (event) { if (!game || ["playing", "paused"].indexOf(game.phase) < 0) return false;
+    var controllerInputs = [], controllerAdapter = root.PlayLinkControllerAdapter.create({onCancel: function (event) { if (!game || ["playing", "paused"].indexOf(game.phase) < 0) return false;
         game.pause("controller"); releaseKeys(); return true; }});
     function inputs() {
       var list = [];
@@ -353,7 +353,7 @@
       runtimeStats.uiPasses++; updateRoomPlayers(current); updateMenus(); updateHud();
       // Reuse the current input frame. The same ID card survives the QR menu closing.
       var clients = $("controller-clients");
-      root.PureTVControllerAdapter.renderClients(clients, controllerAdapter.peek(), { language: english ? "en" : "zh", showPhones: true });
+      root.PlayLinkControllerAdapter.renderClients(clients, controllerAdapter.peek(), { language: english ? "en" : "zh", showPhones: true });
       setText($("sound-button"), tr("声音：", "SOUND: ") + (muted ? tr("关", "OFF") : tr("开", "ON")));
       setAttribute($("sound-button"), "aria-pressed", String(!muted));
     }

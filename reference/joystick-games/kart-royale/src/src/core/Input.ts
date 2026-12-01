@@ -639,7 +639,7 @@ export class Input implements IInput {
       if (accel > 0 || brake > 0 || drift || item || look || pause) acted = true;
     }
 
-    // pureTV digital controls enter the same ramp/assist/edge pipeline as keys.
+    // PlayLink digital controls enter the same ramp/assist/edge pipeline as keys.
     // Menus are handled by DOM focus; their confirm never becomes an item shot.
     if (this.tvEnabled) {
       const b = this.tv.buttons;

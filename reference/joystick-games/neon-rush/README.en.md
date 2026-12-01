@@ -1,16 +1,16 @@
 # Neon Rush TV · 霓虹飞车
 
 <!-- apk-resource:start -->
-[Android TV 0.1.6 · APK](neon-rush-0.1.6.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/neon-rush-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/neon-rush-windows-x64-setup.exe)
+[Android TV 0.1.6 · APK](neon-rush-0.1.6.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/neon-rush-macos.dmg) · [Windows x64 · Installer](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/neon-rush-windows-x64-setup.exe)
 <!-- apk-resource:end -->
 
-Earlier downloads (Android 0.1.5) · [Android 0.1.5 APK](neon-rush-0.1.5.apk?raw=1) · [Windows x64](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/neon-rush-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/neon-rush-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.1.5/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.1.4 gameplay video](docs/releases/0.1.4/gameplay.mp4?raw=1)
+Earlier downloads (Android 0.1.5) · [Android 0.1.5 APK](neon-rush-0.1.5.apk?raw=1) · [Windows x64](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/neon-rush-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/neon-rush-macos.dmg) · [Launcher artwork and installation checks](docs/releases/0.1.5/android-icon-receipt.json) · [Checksums](SHA256SUMS.txt) · [0.1.4 gameplay video](docs/releases/0.1.4/gameplay.mp4?raw=1)
 
 ## Earlier Android release 0.1.4 · Controllers and phone pairing
 
 [Download the signed APK](neon-rush-0.1.4.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Package and source](resource.json)
 
-Connect a keyboard, pair a pureTV Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
+Connect a keyboard, pair a PlayLink Wi-Fi controller, or scan the TV room’s QR code with a phone on the same network. The connection indicator identifies each player while the game keeps its playing area at the same size. [Controller guide](../../docs/guide/README.en.md#install-a-game-and-connect-a-controller)
 
 The signed APK upgraded Android 0.1.3 in place on an Android TV emulator. The original controller SDK completed 8 checks and received matching acknowledgements for 76 messages. [Gameplay screenshot](docs/releases/0.1.4/gameplay.png) · [Android gameplay recording](docs/releases/0.1.4/gameplay.mp4?raw=1) · [Verification and limitations](docs/releases/0.1.4/verification.json)
 
@@ -70,11 +70,11 @@ You do not need to hold the accelerator. Drift charge requires a real turn and e
 
 The installed TV app shows its QR panel on menu and pause screens. Connect the phone and TV to the same Wi-Fi, then scan the code. In the browser preview, click Phone to see the controls. The left stick steers and brakes; the two right-hand regions control drift and nitro. The race pauses when the phone disconnects. Touchscreens also have local steering, brake, drift, and nitro buttons. The QR controller requires the installed app's LAN service; the standalone static preview does not host that service.
 
-## pureTV Wi-Fi controller
+## PlayLink Wi-Fi controller
 
-Since Android 0.1.2, the client has provided the nine-key pureTV TCP controller and mDNS service advertisement on default port **63485**. Put the TV and controller on the same network, wait for the game's connection address, and press the controller's GPIO23 Search key. Current firmware connects automatically only when it discovers exactly one target service. START starts/pauses; Left/Right steer; Down brakes; A/X drift; B/Y trigger nitro. Disconnecting or changing the control source clears input and pauses the race. Release the controls and press START again after reconnecting. Exiting the game closes the service.
+Since Android 0.1.2, the client has provided the nine-key PlayLink TCP controller and mDNS service advertisement on default port **63485**. Put the TV and controller on the same network, wait for the game's connection address, and press the controller's GPIO23 Search key. Current firmware connects automatically only when it discovers exactly one target service. START starts/pauses; Left/Right steer; Down brakes; A/X drift; B/Y trigger nitro. Disconnecting or changing the control source clears input and pauses the race. Release the controls and press START again after reconnecting. Exiting the game closes the service.
 
-The repository's original virtual controller also works: run `python3 puretv-joystick/bridge.py TV_IP --port 63485`, then open `http://127.0.0.1:8767/`. Use the advertised port if the default port was occupied. See [protocol and controls](docs/WIFI-CONTROLLER.md).
+The repository's original virtual controller also works: run `python3 playlink-joystick/bridge.py TV_IP --port 63485`, then open `http://127.0.0.1:8767/`. Use the advertised port if the default port was occupied. See [protocol and controls](docs/WIFI-CONTROLLER.md).
 
 Historical version 0.1.1 completed 66 native regressions and six actual-game checks through the original virtual page/SDK; those historical counts do not claim a new run for the controller-identity update. See the [release verification](docs/releases/0.1.2/verification.json) and [historical rollout record](../../docs/readme-controller-support/README.md) for the eight completed actual-APK controller checks, verified in-place upgrade using the same certificate, and source hashes. Discovery and control on physical TVs, phones, and ESP32 devices remain untested.
 
@@ -105,17 +105,17 @@ Android builds and the existing release certificate follow the [Game Kit build i
 <details>
 <summary>Historical 0.1.2 download and acceptance record</summary>
 
-The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/pureTV/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/neon-rush/README.en.md).
+The following describes the previous release; its tests and media do not validate the new controller-ID UI. [Original README at the previous source](https://github.com/ecojust/PlayLink/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/neon-rush/README.en.md).
 
 **Android 0.1.2 · Release-signed APK: 447,980 bytes (about 448 KB).** [Download APK](neon-rush-0.1.2.apk?raw=1) · [Actual Android controller regression video](docs/releases/0.1.2/gameplay.mp4) · [Release verification](docs/releases/0.1.2/verification.json) · [Controller rollout record](../../docs/readme-controller-support/README.md) · [Icon](logo.svg)
 
-That earlier update defaults the pureTV controller service to port **63485**, shows its actual connection status/address, and preserves the TCP connection while isolating input during temporary focus loss or QR-room refresh. It also brings the steering-direction fix already delivered in macOS 0.1.3 to Android.
+That earlier update defaults the PlayLink controller service to port **63485**, shows its actual connection status/address, and preserves the TCP connection while isolating input during temporary focus loss or QR-room refresh. It also brings the steering-direction fix already delivered in macOS 0.1.3 to Android.
 
 That historical release-signed APK passed all eight controller acceptance checks in an Android TV API 36 emulator, covering start, actual gameplay input, pause/resume, disconnect/reconnect, nine-key input, and per-message ACKs. An in-place upgrade from the previous release signed with the same certificate was also verified. The menu screenshot and linked video come from the actual Android 0.1.2 APK; the video records the controller regression run. Physical TVs, phones, and ESP32 devices have not been tested.
 
-Historical Android 0.1.1: [old English menu](https://raw.githubusercontent.com/ecojust/pureTV/bf58393ba8fa8bb3bdf731ab24f9ab09d90f5075/docs/previews/en/app-neon-rush.png) · [gameplay video](docs/releases/0.1.1/gameplay.mp4) · [verification](docs/releases/0.1.1/verification.json). These records describe the old version, not the 0.1.2 UI, steering fix, or controller validation.
+Historical Android 0.1.1: [old English menu](https://raw.githubusercontent.com/ecojust/PlayLink/bf58393ba8fa8bb3bdf731ab24f9ab09d90f5075/docs/previews/en/app-neon-rush.png) · [gameplay video](docs/releases/0.1.1/gameplay.mp4) · [verification](docs/releases/0.1.1/verification.json). These records describe the old version, not the 0.1.2 UI, steering fix, or controller validation.
 
-**macOS 0.1.3:** [Download universal DMG](macos/NeonRush-0.1.3-macos-universal.dmg?raw=1) · [ZIP, installation and controller guide](macos/README.md). Requires macOS 11+ and WebGL; includes Apple silicon / Intel code with keyboard and pureTV Wi-Fi controller support. The macOS 0.1.3 packages remain unchanged; their left/right steering fix is now included in Android 0.1.2 as well.
+**macOS 0.1.3:** [Download universal DMG](macos/NeonRush-0.1.3-macos-universal.dmg?raw=1) · [ZIP, installation and controller guide](macos/README.md). Requires macOS 11+ and WebGL; includes Apple silicon / Intel code with keyboard and PlayLink Wi-Fi controller support. The macOS 0.1.3 packages remain unchanged; their left/right steering fix is now included in Android 0.1.2 as well.
 
 ![Android 0.1.2 actual APK menu](docs/releases/0.1.2/menu.png)
 

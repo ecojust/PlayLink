@@ -3,7 +3,7 @@ import http from 'node:http';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import {chromium} from '/dev/shm/joystick-qa-deps/node_modules/playwright/index.mjs';
-const root='/dev/shm/puretv-joystick-games/joystick-games';
+const root='/dev/shm/playlink-joystick-games/joystick-games';
 const bridge=fs.readFileSync(root+'/shared/macos/Web/bridge.js','utf8');
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const report={method:'Actual macOS JavaScript bridge in Chromium, synthetic native postMessage persistence and controller snapshots; normal gameplay inputs; two real HTTP origins',nativeMacTested:false,swiftStoreTested:false,gameStateWritten:false,bridgeSha256:hash(bridge),games:[]};

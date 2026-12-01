@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Actual Android WebView + unchanged pureTV SDK acceptance, using read-only observation.
+"""Actual Android WebView + unchanged PlayLink SDK acceptance, using read-only observation.
 
-All control comes through TCP from puretv-joystick/joystick_sdk.py. The observer
+All control comes through TCP from playlink-joystick/joystick_sdk.py. The observer
 only reads cached production diagnostics and DOM; it cannot set model state.
 """
 import argparse
@@ -26,7 +26,7 @@ from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / 'puretv-joystick'))
+sys.path.insert(0, str(ROOT / 'playlink-joystick'))
 from joystick_sdk import JoystickClient, KEYS
 
 spec = importlib.util.spec_from_file_location('joystick_android_build', ROOT / 'reference/joystick-games/tools/android-build.py')
@@ -323,7 +323,7 @@ class Acceptance:
                        'apk': {'path': str(args.apk), **file_info(args.apk)}, 'observer': {'path': str(args.observer), **file_info(args.observer)},
                        'sourceFiles': {}, 'tests': self.tests, 'snapshots': self.snapshots, 'captures': self.captures}
         provenance = self.out / 'source'; provenance.mkdir()
-        source_paths = [Path(__file__), HERE / 'install_failure.py', HERE / 'install_confirmation.py', HERE / 'build-observer.py', HERE / 'src/com/ecojust/controllerqa/Observer.java', ROOT / 'puretv-joystick/joystick_sdk.py', ROOT / 'reference/joystick-games/tools/android-build.py', ROOT / 'reference/joystick-games/tools/qa-plan.py']
+        source_paths = [Path(__file__), HERE / 'install_failure.py', HERE / 'install_confirmation.py', HERE / 'build-observer.py', HERE / 'src/com/ecojust/controllerqa/Observer.java', ROOT / 'playlink-joystick/joystick_sdk.py', ROOT / 'reference/joystick-games/tools/android-build.py', ROOT / 'reference/joystick-games/tools/qa-plan.py']
         if self.plan: source_paths += [self.plan_path, ROOT / build.REGISTRY]
         for source in source_paths:
             relative = source.relative_to(ROOT)

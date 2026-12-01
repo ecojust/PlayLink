@@ -9,7 +9,7 @@
   "androidTargetSdk": 35,
   "players": 1,
   "actions": 4,
-  "storageKeys": ["puretv.sabertower.checkpoint.v1"],
+  "storageKeys": ["playlink.sabertower.checkpoint.v1"],
   "upstream": "https://github.com/Vheissu/saber-battle",
   "upstreamCommit": "8e4f70cf99bfb1342282ca4e9cd2f3d5db8519d6"
 }

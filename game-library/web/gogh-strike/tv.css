@@ -4,7 +4,7 @@ body[data-screen=menu] .menu-brand {right:202px}
 body[data-screen=menu] .menu-footer {left:26px;right:199px;text-align:center;font-size:clamp(10px,1vw,14px)}
 button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ffd674;outline-offset:3px}
 #pointer-resume {display:none!important}
-#puretv-controller-panel[data-playing=true] {top:7px!important}
+#playlink-controller-panel[data-playing=true] {top:7px!important}
 .tv-hint {font-weight:650;color:#ffe0a3}
 #hud .match-help {right:20px;bottom:7px}
 @media(max-height:600px) {

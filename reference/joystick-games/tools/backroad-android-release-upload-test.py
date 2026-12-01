@@ -309,7 +309,7 @@ class HttpUpload(unittest.TestCase):
             path = Path(tmp) / NAME; path.write_bytes(BODY)
             result = m.GitHub('fixture-token').upload(m.RELEASE, NAME, path, len(BODY))
             self.assertEqual(result, {'id': 999}); ctor.assert_called_once_with('uploads.github.com', timeout=30)
-            conn.putrequest.assert_called_once_with('POST', f'/repos/ecojust/pureTV/releases/{m.RELEASE}/assets?name={NAME}')
+            conn.putrequest.assert_called_once_with('POST', f'/repos/ecojust/PlayLink/releases/{m.RELEASE}/assets?name={NAME}')
             self.assertIn(mock.call('Content-Type', 'application/vnd.android.package-archive'), conn.putheader.call_args_list)
             self.assertEqual(b''.join(c.args[0] for c in conn.send.call_args_list), BODY); conn.close.assert_called_once()
 

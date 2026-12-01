@@ -205,7 +205,7 @@ final class ControllerServer: NSObject, NetServiceDelegate {
     private var generation = 0
     private var serviceState = "stopped"
     private var serviceError: String?
-    private var serviceName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "pureTV Game"
+    private var serviceName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "PlayLink Game"
     private var port: UInt16 = 0
     // Once successfully bound, explicit restarts must keep this endpoint.
     // A transient bind failure must never silently move an existing controller.

@@ -8,7 +8,7 @@ import re
 import subprocess
 from pathlib import Path
 
-REPO = 'ecojust/pureTV'
+REPO = 'ecojust/PlayLink'
 WORKFLOW = '.github/workflows/joystick-catalog-macos.yml'
 ROOT = Path(__file__).resolve().parents[3]
 LEGACY = {'cf-transport-ship', 'qq-speed'}

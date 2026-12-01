@@ -203,8 +203,8 @@ class SigningBoundaries(unittest.TestCase):
             key = Path(args[args.index('-keystore')+1])
             self.assertEqual(stat.S_IMODE(key.stat().st_mode), 0o600)
             return subprocess.CompletedProcess(args, 0, b'synthetic wrong public certificate', b'')
-        with (mock.patch.dict(os.environ, {'PURETV_KEYSTORE_BASE64': base64.b64encode(b'unit fake key').decode(),
-                                          'PURETV_KEYSTORE_PASSWORD': 'unit fake password'}),
+        with (mock.patch.dict(os.environ, {'PLAYLINK_KEYSTORE_BASE64': base64.b64encode(b'unit fake key').decode(),
+                                          'PLAYLINK_KEYSTORE_PASSWORD': 'unit fake password'}),
               mock.patch.object(m, 'command', side_effect=run)):
             with self.assertRaisesRegex(m.Rejected, 'key_certificate'): m.sign(self.input, self.output, self.tools, self.origin)
         self.assertEqual(len(calls), 1)
@@ -232,7 +232,7 @@ class SigningBoundaries(unittest.TestCase):
                     self.assertEqual(args[1], 'sign')
                     self.assertEqual(Path(args[args.index('--out') + 1]), output / m.SIGNED)
                     self.assertEqual(Path(args[-1]).name, 'observer-aligned.apk')
-                    self.assertEqual(args[args.index('--ks-pass') + 1], 'env:PURETV_KEYSTORE_PASSWORD')
+                    self.assertEqual(args[args.index('--ks-pass') + 1], 'env:PLAYLINK_KEYSTORE_PASSWORD')
                     self.assertNotIn(m.ORIGINAL['file'], ' '.join(args))
                     self.write_zip(output / m.SIGNED, True,
                                    dict(self.entries, **{'classes.dex': b'altered'}) if mode == 'changed_payload' else None)
@@ -241,8 +241,8 @@ class SigningBoundaries(unittest.TestCase):
                 return subprocess.CompletedProcess(args, 0, b'', b'')
             with (self.subTest(mode=mode), mock.patch.object(m, 'command', side_effect=run),
                   mock.patch.object(m.hashlib, 'sha256', side_effect=digest),
-                  mock.patch.dict(os.environ, {'PURETV_KEYSTORE_BASE64': base64.b64encode(b'unit fake key').decode(),
-                                              'PURETV_KEYSTORE_PASSWORD': 'unit fake password'})):
+                  mock.patch.dict(os.environ, {'PLAYLINK_KEYSTORE_BASE64': base64.b64encode(b'unit fake key').decode(),
+                                              'PLAYLINK_KEYSTORE_PASSWORD': 'unit fake password'})):
                 if mode == 'success':
                     receipt = m.sign(self.input, output, self.tools, self.origin)
                     self.assertTrue(receipt['testArtifactOnly'])

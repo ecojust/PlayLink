@@ -113,7 +113,7 @@ export class Input {
   }
 
   /** Native keys remain distinct; menu confirmation held into a race is quarantined. */
-  applyPureTV(frame, active) {
+  applyPlayLink(frame, active) {
     const buttons = frame.buttons || {};
     for (const key of ['UP', 'DOWN', 'LEFT', 'RIGHT', 'START', 'A', 'B', 'X', 'Y']) {
       if (!buttons[key]) this._tvBlocked[key] = false;

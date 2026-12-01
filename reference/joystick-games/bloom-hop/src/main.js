@@ -860,7 +860,7 @@ function text(str, x, y, size, { color = C.ink, align = 'center', weight = 600, 
 }
 function wrap(str, maxW, size, weight = 500) {
   ctx.font = `${weight} ${size}px ${FONT}`;
-  const localized = globalThis.PureTVChinese?.translate(str) ?? str;
+  const localized = globalThis.PlayLinkChinese?.translate(str) ?? str;
   const chinese = /[\u3400-\u9fff]/.test(localized);
   const words = chinese ? Array.from(localized) : localized.split(' '), lines = [];
   let line = '';

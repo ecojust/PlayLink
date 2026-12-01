@@ -1,4 +1,4 @@
-# pureTV 协作规范
+# PlayLink 协作规范
 
 本文件适用于整个仓库。用户当前指令优先于这里的项目约定；在已授权范围内继续完成工作，不重复请求确认。本文不新增发布、提交或普通修改的审批步骤。
 
@@ -47,7 +47,7 @@
 
 将已有游戏接入客户端 Web 游戏库时，改动限于该游戏的入口、必要的本地资源、目录登记和用户要求的适配。仅要求接入手柄时，保留原版界面、玩法、画质设置及键鼠操作，在独立适配层对接手柄。不要给游戏或客户端状态栏额外添加控件，也不要顺带修改其他游戏或客户端界面。验收时通过实际游戏入口分别验证纯键鼠和手柄操作。
 
-原百款计划已下架，历史计数可在[归档交付清单](https://github.com/ecojust/pureTV/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)复核。公共组件、草稿和未签名构建不计数。
+原百款计划已下架，历史计数可在[归档交付清单](https://github.com/ecojust/PlayLink/blob/7cba602846e3efe6ddb499db2be258edc82ab5de/resource/game-kit/progress.json)复核。公共组件、草稿和未签名构建不计数。
 
 原百款计划按以下标准验收。每款游戏必须具备独立可玩的规则，完成规则回归、浏览器实际输入回归及画面检查，提供严格小于 **10,000,000 字节**的正式签名 APK、实际游玩录像，并完成该款的独立 GitHub 提交后，才能计入完成数。不得为了达到数量复制换皮、虚构结果或提前增加计数。
 
@@ -64,13 +64,13 @@
 - 未做实体电视／手机测试时明确记录 `physicalTvTested:false` / `physicalPhoneTested:false`。软件浏览器结果和视频导出帧率不能当作设备帧率。
 - 运行与改动有关的检查；通过后除非有新修改、失败或未解决疑点，不反复运行相同测试。
 
-<a id="游戏-app-接入-puretv-wi-fi-手柄"></a>
+<a id="游戏-app-接入-playlink-wi-fi-手柄"></a>
 
 ## 游戏输入与连接显示
 
 新开发及移植的游戏必须按[游戏输入与连接显示规范](reference/docs/guide/game-controls.md)设计。发布前按其清单分别验证电脑键盘、电脑无线手柄、电视扫码手机和电视无线手柄，并在逐款记录中核对玩家加入、断开前后的画布与连接提示。
 
-开发或验收支持手柄的游戏时，参考 [puretv-joystick/README.md](puretv-joystick/README.md) 中的服务发现、TCP 协议和虚拟手柄测试说明。
+开发或验收支持手柄的游戏时，参考 [playlink-joystick/README.md](playlink-joystick/README.md) 中的服务发现、TCP 协议和虚拟手柄测试说明。
 
 ## 构建、签名与资源同步
 

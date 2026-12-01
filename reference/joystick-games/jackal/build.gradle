@@ -98,7 +98,7 @@ def preparePreviewAssets = tasks.register('prepareJackalPreviewAssets') {
             }
             if (staged.isDirectory()) {
                 new File(staged, 'preview-asset-provenance.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
-                    format:'puretv.jackal.preview-assets.v1',
+                    format:'playlink.jackal.preview-assets.v1',
                     transformation:'PNG IDAT zlib level 9 only; identical inflated bytes and unchanged non-IDAT chunks',
                     files:records]))
             }

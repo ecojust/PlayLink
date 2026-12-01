@@ -37,7 +37,7 @@ def build(output, cache):
             name = game['url'].rsplit('/', 1)[-1]
             if not re.fullmatch(r'[a-z0-9-]+', ident) or not re.fullmatch(r'[a-zA-Z0-9_.-]+\.apk', name):
                 raise ValueError(f'Invalid game file: {ident}/{name}')
-            url = f'https://github.com/ecojust/pureTV/raw/{rev}/reference/joystick-games/{ident}/{name}'
+            url = f'https://github.com/ecojust/PlayLink/raw/{rev}/reference/joystick-games/{ident}/{name}'
             apk = fetch_game({**game, 'url': url}, cache)
             staged = sources / ident / name
             staged.parent.mkdir(parents=True)
@@ -55,6 +55,6 @@ def build(output, cache):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='New directory for the static site')
-    parser.add_argument('--cache', type=Path, default=os.environ.get('PURETV_GAME_APK_CACHE') or cache_directory())
+    parser.add_argument('--cache', type=Path, default=os.environ.get('PLAYLINK_GAME_APK_CACHE') or cache_directory())
     args = parser.parse_args()
     build(args.output.resolve(), args.cache)

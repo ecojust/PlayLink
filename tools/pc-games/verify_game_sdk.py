@@ -18,7 +18,7 @@ class Scripts(HTMLParser):
 def verify(root):
     library = root / 'game-library'
     catalog = json.loads((library / 'web/catalog.json').read_bytes())
-    sdk = 'web/puretv-gamepad.js'
+    sdk = 'web/playlink-gamepad.js'
     receipt = next(asset for asset in catalog['shared'] if asset['path'] == sdk)
 
     def checked_bytes(asset):
@@ -27,8 +27,8 @@ def verify(root):
             raise ValueError('Stale catalog receipt for ' + asset['path'])
         return data
 
-    if checked_bytes(receipt) != (root / 'puretv-joystick/puretv-gamepad.js').read_bytes():
-        raise ValueError('The web library SDK differs from puretv-joystick/puretv-gamepad.js')
+    if checked_bytes(receipt) != (root / 'playlink-joystick/playlink-gamepad.js').read_bytes():
+        raise ValueError('The web library SDK differs from playlink-joystick/playlink-gamepad.js')
 
     for game in catalog['games']:
         assets = {item['path']: item for item in game['files']}
@@ -38,7 +38,7 @@ def verify(root):
                 continue
             parser = Scripts()
             parser.feed(checked_bytes(assets[path]).decode('utf-8-sig'))
-            src = '../puretv-gamepad.js'
+            src = '../playlink-gamepad.js'
             if parser.sources[:1] != [src] or parser.sources.count(src) != 1:
                 raise ValueError(f'{path} must load the shared SDK once before the game scripts')
     print(f"Verified the shared gamepad SDK for {len(catalog['games'])} games.")

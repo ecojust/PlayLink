@@ -100,7 +100,7 @@ try {
     }
     const expected=await page.locator('#game').boundingBox();
     assert.deepEqual(expected,menuSize,'controller changes must not resize the playfield');
-    const panel=await page.locator('#puretv-controller-panel').boundingBox();
+    const panel=await page.locator('#playlink-controller-panel').boundingBox();
     assert.ok(expected.x+expected.width<=panel.x+2,'connection panel overlaps playfield');
     assert.deepEqual(errors,[]); assert.deepEqual(remote,[]); assert.deepEqual((await read()).errors,[]);
     results.push({width,height,transport,board:expected,panel,observed});

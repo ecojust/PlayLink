@@ -588,7 +588,7 @@
     [/^Faltan (\d+) crías: vuelve a por las escondidas$/, '还缺 $1 条小猫鱼，回来找找藏起来的小家伙吧'],
     [/^Mejor tiempo: (.+)$/, '最佳用时：$1'],
   ];
-  globalThis.PureTVChinese.install({
+  globalThis.PlayLinkChinese.install({
     strings,
     patterns: patterns.map(([pattern, template]) => [pattern, (match, ...values) =>
       template.replace(/\$(\d+)/g, (_, i) => {

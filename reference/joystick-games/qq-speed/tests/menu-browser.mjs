@@ -17,7 +17,7 @@ try {
  await wait('menu');console.log('menu ready',await snap());
  for(const width of [960,1280]){
   await page.setViewportSize({width,height:width===960?540:720});await page.screenshot({path:path.join(out,`menu-${width}.png`),timeout:120000});
-  const dims=await page.evaluate(()=>({width:innerWidth,height:innerHeight,documentWidth:document.documentElement.scrollWidth,menuHeight:document.querySelector('#menu').clientHeight,menuScroll:document.querySelector('#menu').scrollHeight,panel:document.querySelector('#puretv-controller-panel').getBoundingClientRect().toJSON()}));
+  const dims=await page.evaluate(()=>({width:innerWidth,height:innerHeight,documentWidth:document.documentElement.scrollWidth,menuHeight:document.querySelector('#menu').clientHeight,menuScroll:document.querySelector('#menu').scrollHeight,panel:document.querySelector('#playlink-controller-panel').getBoundingClientRect().toJSON()}));
   report.cases.push({name:`menu-${width}`,status:'passed',dimensions:dims,state:await snap()});save();
  }
  await page.setViewportSize({width:960,height:540});

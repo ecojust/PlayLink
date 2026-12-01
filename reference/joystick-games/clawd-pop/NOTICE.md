@@ -42,10 +42,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## pureTV adaptation
+## PlayLink adaptation
 
 Source: https://github.com/VibezZzCoder/clawd-pop at d79750b5e2afec99b42680471b2dd5ff7d2f5f79.
 The upstream distribution contains the HTML and compiled WebGL and WebGPU
 renderers, without a dependency manifest or lock file. Originals are kept in
 src/upstream. This port extends specimen rules, models and encounters and
-adds the pureTV controller bridge. Codex Sentinel is an original fan design.
+adds the PlayLink controller bridge. Codex Sentinel is an original fan design.

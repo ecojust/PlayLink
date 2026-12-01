@@ -112,7 +112,7 @@ export function settings(onClose) {
         <div class="field"><label>Sound effects</label><input type="range" min="0" max="1" step="0.05" data-key="sfx" value="${s.sfx}"></div>
         <div class="field"><label>Graphics</label>${seg('quality', [['auto', 'Auto'], [0, 'High'], [1, 'Medium'], [2, 'Low']])}</div>
         <div class="field"><label>Camera</label>${seg('camera', [[0, 'Close'], [1, 'Far'], [2, 'High']])}</div>
-        <p>pureTV：按住 ↑ 加速，松开停止供油；自动油门已关闭。</p>
+        <p>PlayLink：按住 ↑ 加速，松开停止供油；自动油门已关闭。</p>
         <div class="field"><label>Camera shake</label>${seg('shake', [[true, 'On'], [false, 'Off']])}</div>
         <h3>Controls</h3>
         <p>Drive: W A S D or the arrows · Drift: Space (hold it through bends to fill nitro) · Nitro: Shift or N · Reset to the track: R · Camera: C · Pause: Esc or P · Mute: M. A gamepad works too: triggers to drive, A to drift, X for nitro.</p>
@@ -162,7 +162,7 @@ function nextLine() {
     $('dlg-who').style.color = who === 'you' ? story.paint : c.color;
     $('dlg-role').textContent = c.role;
     drawPortrait($('dlg-portrait'), who, mood, story.paint);
-    story.full = fillName(globalThis.PureTVChinese?.translate(text) ?? text, story.name);
+    story.full = fillName(globalThis.PlayLinkChinese?.translate(text) ?? text, story.name);
     story.typed = 0;
     story.who = who;
     $('dlg-text').textContent = '';

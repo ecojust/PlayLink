@@ -7,7 +7,7 @@
 对同时包含游戏输入改动和版本号的冻结源码分支运行下面的命令。把 `SOURCE_REF` 设为冻结分支名，将 `SOURCE_SHA` 设为该分支的完整 Git 提交号。
 
 ```sh
-gh workflow run controller-games.yml --repo ecojust/pureTV \
+gh workflow run controller-games.yml --repo ecojust/PlayLink \
   --ref "$SOURCE_REF" -f scope=home-8
 ```
 
@@ -15,7 +15,7 @@ gh workflow run controller-games.yml --repo ecojust/pureTV \
 
 ```sh
 REQUEST_REF="build-assets/game-kit-requests-home8-${LEGACY_RUN}-${ATTEMPT}"
-gh workflow run sign-game-kit.yml --repo ecojust/pureTV --ref "$SOURCE_REF" \
+gh workflow run sign-game-kit.yml --repo ecojust/PlayLink --ref "$SOURCE_REF" \
     -f source_sha="$SOURCE_SHA" -f slug=neon-rush -f request_branch="$REQUEST_REF"
 ```
 
@@ -25,7 +25,7 @@ gh workflow run sign-game-kit.yml --repo ecojust/pureTV --ref "$SOURCE_REF" \
 BUNDLE=$(jq -cn --arg sha "$SOURCE_SHA" --arg legacy "$LEGACY_RUN" \
   --argjson attempt "$ATTEMPT" --arg neon "$NEON_RUN" \
   '{scope:"home-8",sourceSha:$sha,legacyRunId:$legacy,legacyAttempt:$attempt,kitRuns:{"neon-rush":$neon}}')
-gh workflow run controller-games-runtime.yml --repo ecojust/pureTV \
+gh workflow run controller-games-runtime.yml --repo ecojust/PlayLink \
   --ref "$SOURCE_REF" -f acceptance_mode=complete -f bundle_manifest="$BUNDLE"
 ```
 
@@ -55,7 +55,7 @@ gh workflow run controller-games-runtime.yml --repo ecojust/pureTV \
 }
 ```
 
-五个独立 Android TV API 36 模拟器批次并行运行，每批验收一至两款；来源分组仍是 arcade/worlds/kit，正式包、观察器和严格验收内容不变。批次为 arcade-1/2/3、worlds-2、kit-1，各款只出现一次。只读观察 APK 声明为 testOnly，安装时单独使用 `adb install -r -t`。只有 `PURETV_DISPOSABLE_EMULATOR=1`、明确的 `emulator-*` 序列号和设备 `ro.kernel.qemu=1` 三项同时满足时，批处理才在该临时模拟器内关闭云端 ADB 安装验证，并保存平台指纹和设置前后值；这不会更改实体设备设置或免除正式 APK 的签名校验。每款通过 `git show` 从所属 APK 的源码提交读取旧 `resource.json`，校验保留的旧 APK 实际包名、版本、哈希及证书后安装，再 `adb install -r` 覆盖新正式 APK，并安装同证书只读观察器。观察器通过正常启动 Activity 找到真实 WebView，只提供读取快照的本机接口；普通输入由未修改的 pureTV SDK 和虚拟手柄发送到实际 Android TCP 服务。
+五个独立 Android TV API 36 模拟器批次并行运行，每批验收一至两款；来源分组仍是 arcade/worlds/kit，正式包、观察器和严格验收内容不变。批次为 arcade-1/2/3、worlds-2、kit-1，各款只出现一次。只读观察 APK 声明为 testOnly，安装时单独使用 `adb install -r -t`。只有 `PLAYLINK_DISPOSABLE_EMULATOR=1`、明确的 `emulator-*` 序列号和设备 `ro.kernel.qemu=1` 三项同时满足时，批处理才在该临时模拟器内关闭云端 ADB 安装验证，并保存平台指纹和设置前后值；这不会更改实体设备设置或免除正式 APK 的签名校验。每款通过 `git show` 从所属 APK 的源码提交读取旧 `resource.json`，校验保留的旧 APK 实际包名、版本、哈希及证书后安装，再 `adb install -r` 覆盖新正式 APK，并安装同证书只读观察器。观察器通过正常启动 Activity 找到真实 WebView，只提供读取快照的本机接口；普通输入由未修改的 PlayLink SDK 和虚拟手柄发送到实际 Android TCP 服务。
 
 可选 `batches` 输入留空时运行全部五批；例如 `["arcade-1","worlds-2","kit-1"]` 只运行这三批的五款。独立计划任务严格拒绝未知、重复或空数组；批内仍执行每款完整验收。每份证据和导出清单记录准确 QA 提交、所选批次及全部计划游戏；局部运行成功只表示所选批次成功，不能表述为八款全部通过。组合多次验收时必须逐款保存对应 run、QA 提交和正式包哈希，并保留失败原件。
 

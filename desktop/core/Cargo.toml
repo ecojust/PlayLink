@@ -1,5 +1,5 @@
 [package]
-name = "puretv-core"
+name = "playlink-core"
 version = "0.10.8"
 edition = "2021"
 license = "MIT"

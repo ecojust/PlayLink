@@ -10,7 +10,7 @@ const expression=main.match(/ExecuteScript\(L"(\(\(\)=>\{let state;.*?\}\)\(\))"
 
 test('observes actual document and invokes original cancellation exactly once',()=>{
   let suspends=0;
-  const window={__puretvDocumentEpoch:2,PureGame:{},JoystickDesktop:{suspend(){suspends++;window.__puretvDocumentEpoch=3;}}};
+  const window={__playlinkDocumentEpoch:2,PureGame:{},JoystickDesktop:{suspend(){suspends++;window.__playlinkDocumentEpoch=3;}}};
   Object.defineProperty(window,'PureGameHost',{get(){throw new Error('Diagnostic consumed input');}});
   Object.defineProperty(window,'JoystickGameQA',{get(){throw new Error('Diagnostic inspected model');}});
   const document={readyState:'loading',hidden:false,hasFocus:()=>true};
@@ -24,13 +24,13 @@ test('missing bridge is observed without inventing a document epoch or game',()=
 });
 test('original suspend failure propagates and is never replaced by a successful result',()=>{
   let calls=0;
-  const window={__puretvDocumentEpoch:4,JoystickDesktop:{suspend(){calls++;throw new Error('original cancellation failed');}}};
+  const window={__playlinkDocumentEpoch:4,JoystickDesktop:{suspend(){calls++;throw new Error('original cancellation failed');}}};
   assert.throws(()=>vm.runInNewContext(expression,{window,document:{readyState:'complete',hidden:false,hasFocus:()=>true}}),/original cancellation failed/);
   assert.equal(calls,1);
 });
 test('observation failure does not prevent the original cancellation',()=>{
   let calls=0;
-  const window={__puretvDocumentEpoch:5,JoystickDesktop:{suspend(){calls++;}}};
+  const window={__playlinkDocumentEpoch:5,JoystickDesktop:{suspend(){calls++;}}};
   const result=vm.runInNewContext(expression,{window,document:{readyState:'complete',hidden:false,hasFocus(){throw new Error('observation failed');}}});
   assert.deepEqual(JSON.parse(JSON.stringify(result)),{observationFailed:true});
   assert.equal(calls,1);

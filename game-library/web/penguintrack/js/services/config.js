@@ -44,7 +44,7 @@ export const PRO_GATING = 'on';
  * The hub's shared site account (gold for medals, shared with the other games).
  * Optional: the game plays as a guest when it is missing. null skips it.
  */
-export const SITE_ACCOUNTS_URL = null; // pureTV runs as an offline guest.
+export const SITE_ACCOUNTS_URL = null; // PlayLink runs as an offline guest.
 
 /**
  * Where the menu's "Support" button goes (opens in a new tab); null hides it.

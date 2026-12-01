@@ -38,8 +38,8 @@ const Aprende = (() => {
     resbalon: { chips: [{ b: 'stick', dir: 'down', verb: 'agáchate' }, '+', { b: 'puff', lab: 'soplo', verb: 'pulsa' }], text: 'Agachada con {down}, pulsa {puff}: Bigotes se hace trineo.', use: 'Pasas huecos bajos a toda velocidad. Corriendo, basta {down}.' },
     sorbo2: { chips: [Object.assign({ pips: 2 }, SORBE)], text: 'Mantén {fish} más rato: el sorbo sube de nivel y llega más lejos.', use: 'Alcanzas cosas que antes estaban demasiado lejos.' },
     sorbo3: { chips: [Object.assign({ pips: 3 }, SORBE)], text: 'Mantén {fish} aún más: tercer nivel, ¡SÚPER! Llega lejísimos.', use: 'Hasta las cajas vienen volando desde lejos.' } };
-  const TOK = { puretv: { jump: 'A', fish: 'B', puff: 'X', down: '↓', up: '↑' }, keys: { jump: 'Z', fish: 'X', puff: 'C', down: '↓', up: '↑' }, pad: { jump: 'A', fish: 'X', puff: 'B', down: '↓', up: '↑' }, touch: { jump: 'salta', fish: 'sorbe', puff: 'soplo', down: '↓', up: '↑' } };
-  const mode = () => Input.mode === 'puretv' ? 'puretv' : Input.mode === 'touch' || (Touch.enabled && Input.mode !== 'pad') ? 'touch' : Input.mode === 'pad' ? 'pad' : 'keys';
+  const TOK = { playlink: { jump: 'A', fish: 'B', puff: 'X', down: '↓', up: '↑' }, keys: { jump: 'Z', fish: 'X', puff: 'C', down: '↓', up: '↑' }, pad: { jump: 'A', fish: 'X', puff: 'B', down: '↓', up: '↑' }, touch: { jump: 'salta', fish: 'sorbe', puff: 'soplo', down: '↓', up: '↑' } };
+  const mode = () => Input.mode === 'playlink' ? 'playlink' : Input.mode === 'touch' || (Touch.enabled && Input.mode !== 'pad') ? 'touch' : Input.mode === 'pad' ? 'pad' : 'keys';
   // The parchment's inks and the wood (as on the pause board).
   const OUT = '#140e18', WD = ['#24160f', '#3e2718', '#5c3c24', '#7e5634', '#a47444', '#c8965a'];
   const INK = '#3a2418', INK2 = '#7a5a3a', INKR = '#a8342a', INKG = '#3e6a2a', INKF = '#b09a74';
@@ -417,7 +417,7 @@ const Aprende = (() => {
   // How to skip, small in the bottom bar.
   function skipHint(g, l) {
     if (l.t < 24 || l.t > CINE - 8) return; const m = mode();
-    g.globalAlpha = .6; if (m === 'touch') ART.text(g, 'toca para saltar', W - 6, H - 14, '#8a86a8', 'right'); else { const w = ART.text(g, 'saltar', W - 6, H - 14, '#8a86a8', 'right'); cap(g, (m === 'pad' || m === 'puretv') ? 'A' : 'Z', W - 10 - w - 10, H - 15, 9, 10, (m === 'pad' || m === 'puretv')); }
+    g.globalAlpha = .6; if (m === 'touch') ART.text(g, 'toca para saltar', W - 6, H - 14, '#8a86a8', 'right'); else { const w = ART.text(g, 'saltar', W - 6, H - 14, '#8a86a8', 'right'); cap(g, (m === 'pad' || m === 'playlink') ? 'A' : 'Z', W - 10 - w - 10, H - 15, 9, 10, (m === 'pad' || m === 'playlink')); }
     g.globalAlpha = 1;
   }
   // The extreme close-up: Bigotes' eye, huge. The pupil snaps small with a glint, the iris floods with the
@@ -545,7 +545,7 @@ const Aprende = (() => {
         const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[c.dir], push = 4 + Math.round(Math.abs(Math.sin(t / 10)) * 3);
         Touch.disc(g, cx + d[0] * push, cy + d[1] * push + 1, 7, '#1b1420'); Touch.disc(g, cx + d[0] * push, cy + d[1] * push, 6, '#6fb8c8'); Touch.disc(g, cx + d[0] * push - 1, cy + d[1] * push - 1, 4, '#a8e0e8'); RR(g, cx + d[0] * push - 3, cy + d[1] * push - 3, 2, 1, '#ffffff');
         arrowMark(g, cx + d[0] * 13, cy + d[1] * 13, c.dir, '#f2c43d');
-      } else if ((m === 'pad' || m === 'puretv')) {
+      } else if ((m === 'pad' || m === 'playlink')) {
         const cx = x + 15, cy = y + 15; for (const [dx, dy] of [[0, 0], [-8, 0], [8, 0], [0, -8], [0, 8]]) RR(g, cx + dx - 5, cy + dy - 5, 10, 10, OUT);
         for (const [dx, dy, k] of [[0, 0, ''], [-8, 0, 'left'], [8, 0, 'right'], [0, -8, 'up'], [0, 8, 'down']]) { RR(g, cx + dx - 4, cy + dy - 4, 8, 8, k === c.dir ? '#f2c43d' : '#5a5e6a'); RR(g, cx + dx - 4, cy + dy - 4, 8, 1, k === c.dir ? '#fff3b8' : '#7a7e8a'); }
       } else cap(g, { left: '←', right: '→', up: '↑', down: '↓' }[c.dir], x + 5, y + 6, 20, 17);
@@ -567,7 +567,7 @@ const Aprende = (() => {
       Letra.text(g, c.lab, x + 15 - (ART.textWidth(c.lab) >> 1), y + 18, { color: c.hot ? '#ffe36a' : '#fff6d6', outline: '#120c18' });
     } else {
       const L0 = TOK[m][c.b], w = Math.max(18, ART.textWidth(L0) + 10);
-      cap(g, L0, x + 15 - (w >> 1), y + 6, (m === 'pad' || m === 'puretv') ? 18 : w, (m === 'pad' || m === 'puretv') ? 18 : 17, (m === 'pad' || m === 'puretv'));
+      cap(g, L0, x + 15 - (w >> 1), y + 6, (m === 'pad' || m === 'playlink') ? 18 : w, (m === 'pad' || m === 'playlink') ? 18 : 17, (m === 'pad' || m === 'playlink'));
       if (c.pips) for (let i = 0; i < 3; i++) { RR(g, x + 8 + i * 5, y, 3, 3, OUT); RR(g, x + 9 + i * 5, y + 1, 2, 2, i < c.pips ? (c.pips === 3 && i === 2 ? '#e0a020' : '#3a9ab0') : '#d8c498'); }
       if (c.hot) { g.globalAlpha = .5 + .5 * Math.sin(t / 4); RR(g, x + 4, y + 26, 22, 1, '#e0602a'); g.globalAlpha = 1; }
     }
@@ -838,7 +838,7 @@ const Aprende = (() => {
     ART.text(g, lab, x - 5, y + 3, '#fff4dc', 'right', OUT);
     const bx = x - w + 3;
     if (m === 'touch') { g.drawImage(Touch.bubble('ok', 20), bx, y - 3 + pulse); const ax = bx + 8 + ((t >> 3) & 1); for (let i = 0; i < 4; i++) RR(g, ax + i, y + 7 - 3 + i * 0 - (3 - i) + pulse, 1, (3 - i) * 2 + 1, i ? '#ffe36a' : '#ffffff'); }
-    else cap(g, (m === 'pad' || m === 'puretv') ? 'A' : 'Z', bx + 1, y + 1 + (pulse > 0 ? 1 : 0), 12, 11, (m === 'pad' || m === 'puretv'));
+    else cap(g, (m === 'pad' || m === 'playlink') ? 'A' : 'Z', bx + 1, y + 1 + (pulse > 0 ? 1 : 0), 12, 11, (m === 'pad' || m === 'playlink'));
   }
   function cardDraw(g, l) {
     const s = l.t - CINE, t = l.rt, f = feel(l.power), P = Player, px = Math.round(P.x - Cam.x) + 5, py = Math.round(P.y - Cam.y) + 8;

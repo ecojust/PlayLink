@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      PURETV_DISPOSABLE_EMULATOR: '1'
+      PLAYLINK_DISPOSABLE_EMULATOR: '1'
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4

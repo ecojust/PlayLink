@@ -14,7 +14,7 @@ class Coverage(unittest.TestCase):
         self.game=game;self.source='a'*40;self.qa=self.source;self.binary=hashlib.sha256(b'actual binary fixture').hexdigest()
         self.entry={'packageName':'com.ecojust.joystick.dirtcrown','appName':'DirtCrown','executable':'DirtCrown'}
         self.qa_plan={'storageRestartRequired':True}
-        self.sources={coverage.VERIFY:b'original verifier fixture',coverage.QA_PLAN:b'original plan validator fixture','puretv-joystick/joystick_sdk.py':b'original SDK fixture','reference/joystick-games/'+self.game+'/qa-plan.json':json.dumps(self.qa_plan).encode(),coverage.PROBE:b'original default WKWebView probe fixture',coverage.CAPABILITY:b'original capability helper fixture',coverage.NETWORK:b'original network helper fixture'}
+        self.sources={coverage.VERIFY:b'original verifier fixture',coverage.QA_PLAN:b'original plan validator fixture','playlink-joystick/joystick_sdk.py':b'original SDK fixture','reference/joystick-games/'+self.game+'/qa-plan.json':json.dumps(self.qa_plan).encode(),coverage.PROBE:b'original default WKWebView probe fixture',coverage.CAPABILITY:b'original capability helper fixture',coverage.NETWORK:b'original network helper fixture'}
         self.inputs={name:{'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()} for name,data in self.sources.items()}
         self.meta={'game':self.game,'sourceCommit':self.source,'committedInputsVerified':True,'bundleIdentifier':self.entry['packageName'],'appName':'DirtCrown.app','architectures':['arm64','x86_64'],'signature':'ad-hoc','appleNotarized':False,'appFiles':{'Contents/MacOS/DirtCrown':{'bytes':21,'sha256':self.binary}},'inputFiles':copy.deepcopy(self.inputs)}
         self.plan={'sourceCommit':self.source,'runId':901,'runAttempt':2,'games':[self.game],'batches':[{'batch':'racing02','games':[self.game]}],'renderers':{self.game:['webgl2']},'inputFiles':copy.deepcopy(self.inputs)}
@@ -65,17 +65,17 @@ class Coverage(unittest.TestCase):
                 self.put(folder/(key+'-command.json'),{'command':['/usr/sbin/sysctl','-n',key],**value})
                 for stream in ('stdout','stderr'):self.put(folder/(key+'-'+stream+'.log'),value[stream].encode())
             jobs=json.dumps({'total_count':1,'jobs':[job]})
-            self.put(folder/'original-jobs-command.json',{'command':['gh','api','repos/ecojust/pureTV/actions/runs/901/attempts/2/jobs?per_page=100'],'returncode':0,'stdout':jobs,'stderr':''});self.put(folder/'original-jobs-stdout.log',jobs.encode());self.put(folder/'original-jobs-stderr.log',b'')
-            sdk='/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk';binary='/private/tmp/puretv-native-capability-fixture/probe'
+            self.put(folder/'original-jobs-command.json',{'command':['gh','api','repos/ecojust/PlayLink/actions/runs/901/attempts/2/jobs?per_page=100'],'returncode':0,'stdout':jobs,'stderr':''});self.put(folder/'original-jobs-stdout.log',jobs.encode());self.put(folder/'original-jobs-stderr.log',b'')
+            sdk='/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk';binary='/private/tmp/playlink-native-capability-fixture/probe'
             commands={
                 'system-version':(['/usr/bin/sw_vers'],'ProductVersion: 15.7.9\n','systemVersion'),
                 'xcode-version':(['/usr/bin/xcodebuild','-version'],'Xcode fixture\n','xcodeVersion'),
                 'swift-version':(['xcrun','swiftc','--version'],'Swift fixture\n','swiftVersion'),
                 'sdk-path':(['xcrun','--sdk','macosx','--show-sdk-path'],sdk+'\n',None),
                 'sdk-version':(['xcrun','--sdk','macosx','--show-sdk-version'],'15.0\n','sdkVersion'),
-                'compile-probe':(['xcrun','swiftc','-swift-version','5','-target','x86_64-apple-macos11.0','-sdk',sdk,'-framework','AppKit','-framework','WebKit','/Users/runner/work/pureTV/pureTV/'+coverage.PROBE,'-o',binary],'',None),
+                'compile-probe':(['xcrun','swiftc','-swift-version','5','-target','x86_64-apple-macos11.0','-sdk',sdk,'-framework','AppKit','-framework','WebKit','/Users/runner/work/PlayLink/PlayLink/'+coverage.PROBE,'-o',binary],'',None),
                 'sign-probe':(['/usr/bin/codesign','--force','--sign','-','--timestamp=none',binary],'',None),
-                'probe':([binary,'/Users/runner/work/pureTV/pureTV/qa/'+self.game+'/capability/'+phase+'/probe.json'],'',None)}
+                'probe':([binary,'/Users/runner/work/PlayLink/PlayLink/qa/'+self.game+'/capability/'+phase+'/probe.json'],'',None)}
             for name,(argv,stdout,field) in commands.items():
                 self.put(folder/(name+'-command.json'),{'command':argv,'returncode':0,'stdout':stdout,'stderr':''})
                 self.put(folder/(name+'-stdout.log'),stdout.encode());self.put(folder/(name+'-stderr.log'),b'')
@@ -111,7 +111,7 @@ class Coverage(unittest.TestCase):
             self.put(folder/'local-assets.log',b'Synthetic transcript only\nRan 1 test in 0.1s\n\nOK\n')
             self.put(folder/'local-assets-source-inputs.json',{'qaSourceCommit':self.plan.get('qaSourceCommit',self.source),'artifactSourceCommit':self.source,'runnerArchitecture':arch,'files':inputs})
             for name,data in sources.items():self.put(folder/'executed-source'/name,data)
-            context={'status':'compiled','architecture':arch,'system':'synthetic system','swiftVersion':'synthetic compiler','sourceSha256':inputs[coverage.HTTP_SOURCE]['sha256'],'testSha256':inputs[coverage.HTTP_TEST]['sha256'],'harnessSha256':coverage.digest(harness.encode()),'binarySha256':coverage.digest(b'synthetic binary'),'command':['xcrun','swiftc','-swift-version','5','-O','/Users/runner/work/pureTV/pureTV/'+coverage.HTTP_SOURCE,'/private/tmp/fixture/main.swift','-framework','Network','-o','/private/tmp/fixture/asset-server-test']}
+            context={'status':'compiled','architecture':arch,'system':'synthetic system','swiftVersion':'synthetic compiler','sourceSha256':inputs[coverage.HTTP_SOURCE]['sha256'],'testSha256':inputs[coverage.HTTP_TEST]['sha256'],'harnessSha256':coverage.digest(harness.encode()),'binarySha256':coverage.digest(b'synthetic binary'),'command':['xcrun','swiftc','-swift-version','5','-O','/Users/runner/work/PlayLink/PlayLink/'+coverage.HTTP_SOURCE,'/private/tmp/fixture/main.swift','-framework','Network','-o','/private/tmp/fixture/asset-server-test']}
             self.put(folder/'local-assets-compile/compile-context.json',context);self.put(folder/'local-assets-compile/main.swift',harness.encode())
             case=folder/'local-assets-compile/cases/test_fixture';self.put(case/'0-process.json',{'command':['/private/tmp/fixture/asset-server-test','/private/tmp/fixture/Web'],'exitCode':-15,'terminationAfterTestIsExpected':True});self.put(case/'0-stdout.log',b'READY synthetic fixture');self.put(case/'0-stderr.log',b'')
     def blocked(self):
@@ -174,7 +174,7 @@ class Coverage(unittest.TestCase):
     def test_missing_or_different_executed_source_blocks(self):
         path=self.arm/self.game/'native/executed-macos-verify.py';path.write_bytes(b'changed');self.blocked()
     def test_required_source_hash_cannot_be_omitted(self):
-        self.change(self.arm/self.game/'native/report.json',lambda value:value['sourceHashes'].pop('puretv-joystick/joystick_sdk.py'));self.blocked()
+        self.change(self.arm/self.game/'native/report.json',lambda value:value['sourceHashes'].pop('playlink-joystick/joystick_sdk.py'));self.blocked()
     def test_protocol_only_or_failed_arm_or_rosetta_never_qualifies(self):
         for mode in ('native','occupied-port','rosetta'):
             path=self.arm/self.game/mode/'report.json';old=path.read_bytes();self.change(path,lambda value:value.update(tests=value['tests'][:2]));self.blocked();path.write_bytes(old)

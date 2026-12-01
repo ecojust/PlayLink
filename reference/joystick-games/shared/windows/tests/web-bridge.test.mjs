@@ -85,7 +85,7 @@ function diagnosticPage(flag) {
    buttons:Object.fromEntries(KEYS.map(k=>[k,!!held[k]])),buttonCounters:Object.fromEntries(KEYS.map(k=>[k,counts[k]||0]))}]});
  const native={get snapshot(){nativeReads++;return JSON.stringify({
    documentEpoch:2,diagnosticsEnabled:flag,info:{preferences:{secret:'never-log-preferences'},wifiController:{inputEnabled:false}},input:sample(4,false,4)});}};
- w.chrome={webview:{postMessage(){},hostObjects:{sync:{puretvBootstrap:native}}}};
+ w.chrome={webview:{postMessage(){},hostObjects:{sync:{playlinkBootstrap:native}}}};
  const bootstrap=fs.readFileSync(new URL('../Web/bootstrap.js',import.meta.url),'utf8');
  vm.runInNewContext(source+'\n'+bootstrap,{window:w,location:w.location});
  w.PureGame={suspend(value){suspends.push(value);}};

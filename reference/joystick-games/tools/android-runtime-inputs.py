@@ -83,7 +83,7 @@ def expected_inputs(root, commit, slug):
     games = games_path(root, commit)
     registry_name = games + 'catalog-registry.json'
     game = games + slug + '/'
-    exact = {kit + 'build.py', 'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256',
+    exact = {kit + 'build.py', 'tools/resource_catalog.py', 'tools/playlink-release-certificate-v2.sha256',
              '.github/workflows/joystick-games-android.yml', *(kit + 'web/' + name for name in build.PHONE),
              *[game + name for name in ('game.json', 'package.json', 'package-lock.json', 'build.mjs')]}
     if json.loads(frozen(root, commit, game + 'game.json')).get('androidGamepadSdk'):
@@ -271,10 +271,10 @@ def verify(args):
         artifact_origin = {'kind': 'immutable-git-export', 'artifactSourceSha': args.artifact_source,
                            'artifactRunId': args.artifact_run_id, 'exportCommit': export_commit,
                            'originManifestSha256': record(args.artifact / origin_file)['sha256']}
-    pin_name = 'tools/puretv-release-certificate-v2.sha256'
+    pin_name = 'tools/playlink-release-certificate-v2.sha256'
     pin = frozen(ROOT, args.artifact_source, pin_name).decode().strip()
     assert re.fullmatch('[a-f0-9]{64}', pin) and (ROOT / pin_name).read_text().strip() == pin
-    sdk_name = 'puretv-joystick/joystick_sdk.py'
+    sdk_name = 'playlink-joystick/joystick_sdk.py'
     sdk_bytes = frozen(ROOT, args.artifact_source, sdk_name)
     check_production_bytes(ROOT / sdk_name, sdk_bytes, frozen(ROOT, qa, sdk_name))
     args.output.mkdir(parents=True)

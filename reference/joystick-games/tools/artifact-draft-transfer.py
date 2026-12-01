@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-REPO = 'ecojust/pureTV'
+REPO = 'ecojust/PlayLink'
 API = 'https://api.github.com'
 MAX_BYTES = 1_000_000_000
 MAX_JSON = 2_000_000
@@ -175,7 +175,7 @@ class GitHub:
         self.opener = urllib.request.build_opener(NoRedirect())
 
     def headers(self):
-        return {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'pureTV-artifact-draft-transfer'}
+        return {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'PlayLink-artifact-draft-transfer'}
 
     def get(self, path):
         require(path.startswith(f'/repos/{REPO}/') and not any(c in path for c in ('\n', '\r', '#')), 'invalid_api_path')
@@ -203,7 +203,7 @@ class GitHub:
         deadline = time.monotonic() + 900
         for _ in range(4):
             try:
-                response = self.opener.open(urllib.request.Request(url, headers=self.headers() if auth else {'User-Agent': 'pureTV-artifact-draft-transfer'}), timeout=30)
+                response = self.opener.open(urllib.request.Request(url, headers=self.headers() if auth else {'User-Agent': 'PlayLink-artifact-draft-transfer'}), timeout=30)
             except urllib.error.HTTPError as error:
                 if error.code not in (301, 302, 303, 307, 308):
                     raise

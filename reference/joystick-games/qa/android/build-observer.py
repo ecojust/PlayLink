@@ -37,7 +37,7 @@ def main():
     classes = out / 'classes'; classes.mkdir()
     dex = out / 'dex'; dex.mkdir()
     manifest = out / 'AndroidManifest.xml'
-    manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{observer}" android:versionCode="1" android:versionName="1.0"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/><uses-permission android:name="android.permission.INTERNET"/><application android:label="pureTV joystick read-only observer" android:hasCode="true" android:testOnly="true"/><instrumentation android:name="com.ecojust.controllerqa.Observer" android:targetPackage="{package}" android:functionalTest="true" android:handleProfiling="false"/></manifest>''')
+    manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{observer}" android:versionCode="1" android:versionName="1.0"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/><uses-permission android:name="android.permission.INTERNET"/><application android:label="PlayLink joystick read-only observer" android:hasCode="true" android:testOnly="true"/><instrumentation android:name="com.ecojust.controllerqa.Observer" android:targetPackage="{package}" android:functionalTest="true" android:handleProfiling="false"/></manifest>''')
     def run(*command):
         subprocess.run([str(v) for v in command], check=True)
     run(a.jdk / 'bin/javac', '-source', '8', '-target', '8', '-bootclasspath', android, '-d', classes, source)

@@ -81,7 +81,7 @@ export async function execute(request: Request, expectedTarget?: DeviceTarget): 
 }
 export async function cancel(): Promise<void> { if (demo) { demoDownloadCancelled = true; return; } if (!desktop) throw new Error(unavailable); await invoke('cancel'); }
 export async function chooseApks(): Promise<string[]> {
-  if (demo) return ['C:\\Applications\\pureTV-0.1.5.apk'];
+  if (demo) return ['C:\\Applications\\PlayLink-0.1.5.apk'];
   if (!desktop) throw new Error(unavailable);
   return invoke<string[]>('choose_apks');
 }
@@ -112,13 +112,13 @@ export async function installPlatformTools(onProgress: (progress: DownloadProgre
   return invoke<Snapshot>('install_platform_tools', { acceptedLicense: true, onProgress: progress, ...(forceDownload?{forceDownload:true}:{}) });
 }
 const resourceUrls = {
-  catalog: 'https://github.com/ecojust/pureTV/tree/master/tv-apps',
+  catalog: 'https://github.com/ecojust/PlayLink/tree/master/tv-apps',
   market: 'https://apps.b14f.com/launcher/',
   client: 'https://apps.b14f.com/client/',
   forum: 'https://gitee.com/juzisang331/pure-tv-store/issues',
   forumCreate: 'https://gitee.com/juzisang331/pure-tv-store/issues/new',
-  repository: 'https://github.com/ecojust/pureTV',
-  releases: 'https://github.com/ecojust/pureTV/releases',
+  repository: 'https://github.com/ecojust/PlayLink',
+  releases: 'https://github.com/ecojust/PlayLink/releases',
   platformTools: 'https://developer.android.com/tools/releases/platform-tools',
   platformToolsLicense: 'https://developer.android.com/studio/terms',
   claudeArtifact: 'https://claude.ai/artifact/R2HPqmhaqwHrZHXGkCkXLA',
@@ -310,7 +310,7 @@ export async function chooseLauncherJson(): Promise<string | null> {
 
 export async function launcherCovers(): Promise<Record<string,string>> { if(!desktop || demo)return {}; return invoke('get_launcher_covers'); }
 export async function chooseLauncherCover(key:string, remove=false): Promise<Record<string,string>> { return invoke('choose_launcher_cover',{key,remove}); }
-export async function chooseLauncherApks(): Promise<{path:string;cover?:string|null;homeBackground?:string|null;homeBackgroundColor?:string|null}[]> { if(demo)return [{path:'pureTV.apk'}]; return invoke('choose_launcher_apks'); }
+export async function chooseLauncherApks(): Promise<{path:string;cover?:string|null;homeBackground?:string|null;homeBackgroundColor?:string|null}[]> { if(demo)return [{path:'PlayLink.apk'}]; return invoke('choose_launcher_apks'); }
 
 export async function adoptLauncherCover(key:string,apkPath:string):Promise<Record<string,string>> {return invoke('choose_launcher_cover',{key,apkPath});}
 

@@ -73,8 +73,8 @@
         ? addresses.map(value => value + ":" + wifi.port).join(" · ") : "";
       $("wifi-address").textContent = address;
       $("wifi-state").textContent = wifi.connected
-        ? tr("pureTV 手柄已连接", "pureTV controller connected")
-        : wifi.state === "available" ? tr("pureTV 手柄待连接", "pureTV controller ready")
+        ? tr("PlayLink 手柄已连接", "PlayLink controller connected")
+        : wifi.state === "available" ? tr("PlayLink 手柄待连接", "PlayLink controller ready")
         : wifi.state === "registering" ? tr("正在发布手柄服务", "Publishing controller service")
         : wifi.state === "stopped" ? tr("手柄服务已停止", "Controller service stopped")
         : address ? tr("手柄自动发现不可用", "Controller discovery unavailable")
@@ -126,7 +126,7 @@
       }
       return false;
     }
-    const controllerInput = root.PureTVControllerAdapter.create({ onCancel: pauseController });
+    const controllerInput = root.PlayLinkControllerAdapter.create({ onCancel: pauseController });
     function wifiPresent() { return currentInputs.some(p => p.transport === "wifi"); }
     function gateControllers(current) {
       const start = current.some(p => p.connected && p.start);
@@ -243,7 +243,7 @@
     function updateUi(current) {
       // Display the last native identities without consuming short button pulses.
       const clients = $("wifi-clients");
-      root.PureTVControllerAdapter.renderClients(clients, controllerInput.peek(), { language: english ? "en" : "zh", showPhones: true });
+      root.PlayLinkControllerAdapter.renderClients(clients, controllerInput.peek(), { language: english ? "en" : "zh", showPhones: true });
       for (const id of [1, 2]) {
         const player = game && game.players.find((value) => value.id === id);
         const controller = current.find((value) => value.id === id);
@@ -369,7 +369,7 @@
         return renderer;
       },
     };
-    root.PureTVQA = { snapshot: function () {
+    root.PlayLinkQA = { snapshot: function () {
       return JSON.parse(JSON.stringify({
         phase: game ? state().phase : "loading", paused: suspended || controllerPaused || !!(game && game.phase === "paused"),
         controllerPaused, controllers: currentInputs, info,

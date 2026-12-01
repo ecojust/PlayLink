@@ -124,7 +124,7 @@ function describeProgram(
     }
     // The lit families three ships. Any of them being rejected takes visible
     // geometry with it; a postprocessing EffectMaterial being rejected does not.
-    if (/RE_Direct_Physical|RE_Direct_BlinnPhong|RE_Direct_Lambert|RE_Direct_Toon|PURETV_SOFTWARE_SURFACE/.test(src)) {
+    if (/RE_Direct_Physical|RE_Direct_BlinnPhong|RE_Direct_Lambert|RE_Direct_Toon|PLAYLINK_SOFTWARE_SURFACE/.test(src)) {
       world = true;
     }
   }

@@ -1,6 +1,6 @@
 # macOS 手柄游戏宿主
 
-为 `cf-transport-ship`、`qq-speed` 及 `catalog-registry.json` 注册游戏打包原生 AppKit/WKWebView 客户端。沿用 pureTV 霓虹飞车 0.1.4 的 TCP/Bonjour、固定监听端口及本机资源服务实现；这里只扩展独立九键快照和通用应用信息，原霓虹客户端不变。
+为 `cf-transport-ship`、`qq-speed` 及 `catalog-registry.json` 注册游戏打包原生 AppKit/WKWebView 客户端。沿用 PlayLink 霓虹飞车 0.1.4 的 TCP/Bonjour、固定监听端口及本机资源服务实现；这里只扩展独立九键快照和通用应用信息，原霓虹客户端不变。
 
 ```sh
 # 在所选游戏目录先安装锁定依赖并构建、检查 dist

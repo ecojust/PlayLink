@@ -5,10 +5,10 @@ import { Script } from 'node:vm';
 
 const source = readFileSync(new URL('../../main/assets/player-focus.js', import.meta.url), 'utf8');
 const script = new Script(source);
-const HIDDEN = 'data-puretv-cctv-hidden';
-const ROOT = 'data-puretv-cctv-root';
-const PATH = 'data-puretv-cctv-path';
-const FILL = 'data-puretv-cctv-fill';
+const HIDDEN = 'data-playlink-cctv-hidden';
+const ROOT = 'data-playlink-cctv-root';
+const PATH = 'data-playlink-cctv-path';
+const FILL = 'data-playlink-cctv-fill';
 
 class Target {
     constructor() { this.listeners = new Map(); }
@@ -74,7 +74,7 @@ function environment() {
         }
         time = end;
     }
-    return { win, document, doc, observers, timers, advance, run: () => script.runInNewContext(context, { timeout: 1000 }), get api() { return win.__puretvCctvFocus; } };
+    return { win, document, doc, observers, timers, advance, run: () => script.runInNewContext(context, { timeout: 1000 }), get api() { return win.__playlinkCctvFocus; } };
 }
 
 function official(doc) {

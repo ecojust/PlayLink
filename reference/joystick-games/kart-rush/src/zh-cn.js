@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "Loading…": "正在加载…",
     "Turbo": "涡轮",

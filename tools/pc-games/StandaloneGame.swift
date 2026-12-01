@@ -15,7 +15,7 @@ if CommandLine.arguments.dropFirst().first?.hasPrefix("--") == true {
 }
 
 final class GameWindow: NSObject, NSApplicationDelegate, WKNavigationDelegate {
-    let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "pureTV"
+    let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "PlayLink"
     let worker = Process()
     let output = Pipe()
     var window: NSWindow!
@@ -84,7 +84,7 @@ final class GameWindow: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         window.title = name
         window.makeFirstResponder(webView)
         FileHandle.standardError.write(Data("WKWebView ready\n".utf8))
-        if ProcessInfo.processInfo.environment["PURETV_GAME_VERIFY"] == "1" {
+        if ProcessInfo.processInfo.environment["PLAYLINK_GAME_VERIFY"] == "1" {
             reportGameState(until: Date().addingTimeInterval(60))
         }
     }

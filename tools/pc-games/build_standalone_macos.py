@@ -30,7 +30,7 @@ def build_players(work):
         "--name", "player", "--target-architecture", "universal2",
         "--distpath", work, "--specpath", work, "--workpath", work / "pyinstaller",
         "--add-data", f"{SOURCE / 'pc-bridge.js'}:.",
-        "--add-data", f"{SOURCE.parents[1] / 'puretv-joystick/puretv-gamepad.js'}:.", "--collect-all", "zeroconf",
+        "--add-data", f"{SOURCE.parents[1] / 'playlink-joystick/playlink-gamepad.js'}:.", "--collect-all", "zeroconf",
         "--recursive-copy-metadata", "zeroconf", SOURCE / "standalone.py", cwd=work,
     )
     parts = []
@@ -49,7 +49,7 @@ def licenses(resources, apk, game_licenses):
     directory.mkdir()
     if game_licenses.is_dir():
         shutil.copytree(game_licenses, directory / "Game")
-    shutil.copyfile(SOURCE.parents[1] / "LICENSE", directory / "pureTV.txt")
+    shutil.copyfile(SOURCE.parents[1] / "LICENSE", directory / "PlayLink.txt")
     shutil.copyfile(Path(sysconfig.get_path("stdlib")) / "LICENSE.txt", directory / "Python.txt")
     for name in ("zeroconf", "ifaddr", "PyInstaller"):
         dist = importlib.metadata.distribution(name)
@@ -94,7 +94,7 @@ def build_game(source, game, players, output):
             "CFBundleShortVersionString": game["version"], "CFBundleVersion": game["version"],
             "LSMinimumSystemVersion": "11.0", "LSApplicationCategoryType": "public.app-category.games",
             "NSHighResolutionCapable": True, "NSBonjourServices": ["_puretv._tcp"],
-            "NSLocalNetworkUsageDescription": "Connect a pureTV Wi-Fi controller to this game.",
+            "NSLocalNetworkUsageDescription": "Connect a PlayLink Wi-Fi controller to this game.",
             "NSAppTransportSecurity": {"NSAllowsLocalNetworking": True},
         }
         (contents / "Info.plist").write_bytes(plistlib.dumps(info))

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
-const output = process.argv.includes('--check') ? await mkdtemp(join(tmpdir(), 'puretv-openaero-')) : null;
+const output = process.argv.includes('--check') ? await mkdtemp(join(tmpdir(), 'playlink-openaero-')) : null;
 async function files(path) {
   const entries = await readdir(path, {recursive: true, withFileTypes: true});
   return entries.filter(e => e.isFile()).map(e => join(e.parentPath, e.name).slice(path.length + 1)).sort();
