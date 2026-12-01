@@ -1,0 +1,64 @@
+{
+  "checkedAtUtc": "2026-12-01T00:58:02.788644+00:00",
+  "releaseUrl": "https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.7",
+  "latestTag": "desktop-v0.10.7",
+  "publishedAt": "2026-12-01T00:57:48Z",
+  "tagCommit": "96ca38a9d507b88d946815dbecdf7ed32b175c03",
+  "manifest": {
+    "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.7/SHA256SUMS.txt",
+    "bytes": 531,
+    "sha256": "f9cb87aeb46ee80d45976b1c1f4df9e53d5c27cb07b759414a33f1b911f91dab",
+    "githubAssetDigest": "sha256:f9cb87aeb46ee80d45976b1c1f4df9e53d5c27cb07b759414a33f1b911f91dab"
+  },
+  "packages": [
+    {
+      "name": "pureTV-Manager-0.10.7-linux-x64.deb",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.7/pureTV-Manager-0.10.7-linux-x64.deb",
+      "bytes": 8732634,
+      "sha256": "aa95d9eda9202c8474b1dd7f296447d9b87b5119b156f74018343a6cc843e88d",
+      "githubAssetDigest": "sha256:aa95d9eda9202c8474b1dd7f296447d9b87b5119b156f74018343a6cc843e88d"
+    },
+    {
+      "name": "pureTV-Manager-0.10.7-macos-arm64.dmg",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.7/pureTV-Manager-0.10.7-macos-arm64.dmg",
+      "bytes": 13858140,
+      "sha256": "f8dccd43e071a204f3a4ffe47eb3f22a50beecd208bb9bdd8006ff51e0a15ead",
+      "githubAssetDigest": "sha256:f8dccd43e071a204f3a4ffe47eb3f22a50beecd208bb9bdd8006ff51e0a15ead"
+    },
+    {
+      "name": "pureTV-Manager-0.10.7-macos-x64.dmg",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.7/pureTV-Manager-0.10.7-macos-x64.dmg",
+      "bytes": 13870253,
+      "sha256": "a549bb1ba6823f125c2e7b835a5c4a4fc8af4ad17282ce6d5c66e1ffd096ada7",
+      "githubAssetDigest": "sha256:a549bb1ba6823f125c2e7b835a5c4a4fc8af4ad17282ce6d5c66e1ffd096ada7"
+    },
+    {
+      "name": "pureTV-Manager-0.10.7-windows-x64-portable.exe",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.7/pureTV-Manager-0.10.7-windows-x64-portable.exe",
+      "bytes": 14540800,
+      "sha256": "e9362cff4ecde15c451d9ab0b9e636da850a6b7d23fd7adde73cfa70b458e711",
+      "githubAssetDigest": "sha256:e9362cff4ecde15c451d9ab0b9e636da850a6b7d23fd7adde73cfa70b458e711"
+    },
+    {
+      "name": "pureTV-Manager-0.10.7-windows-x64-setup.exe",
+      "url": "https://github.com/ecojust/pureTV/releases/download/desktop-v0.10.7/pureTV-Manager-0.10.7-windows-x64-setup.exe",
+      "bytes": 5939044,
+      "sha256": "e986f9c8ddf030d61d065e1c6f05103d983d0caf2df49b8bb7e73ee26754f460",
+      "githubAssetDigest": "sha256:e986f9c8ddf030d61d065e1c6f05103d983d0caf2df49b8bb7e73ee26754f460"
+    }
+  ],
+  "totalPackageBytes": 56940871,
+  "inAppUpdateSource": {
+    "url": "https://apps.b14f.com/client/",
+    "latestListedPerPlatform": {
+      "linux-x64.deb": "0.10.6",
+      "macos-arm64.dmg": "0.10.6",
+      "macos-x64.dmg": "0.10.6",
+      "windows-x64-portable.exe": "0.10.6",
+      "windows-x64-setup.exe": "0.10.6"
+    },
+    "versionListedFiles": [],
+    "verifiedFiles": [],
+    "allCurrentPlatformInstallersAvailable": false
+  }
+}
