@@ -14118,8 +14118,8 @@
         },
         {
           "path": "web/thread-and-thimble/android-entry.html",
-          "bytes": 1832,
-          "sha256": "44e17c5d2bb08d0467eb4fa786aa62d5a939e9396c3cee2b98d2b7b13023dc51"
+          "bytes": 2072,
+          "sha256": "af1eb1a28f5911cf9eaaa7dff647a38ba8a69126f4182df0da148ad45b38a017"
         },
         {
           "path": "web/thread-and-thimble/cloth/fabric.js",
@@ -14153,8 +14153,8 @@
         },
         {
           "path": "web/thread-and-thimble/game.js",
-          "bytes": 10506,
-          "sha256": "26ed4f3ae683396222de44db0e270283eb068c2f34be804a5ccec19ab8425f6c"
+          "bytes": 10883,
+          "sha256": "34a54a5c2797f0a00556f7087df8079a930b44fb5930cd6323a1ea00860b62be"
         },
         {
           "path": "web/thread-and-thimble/route.js",
@@ -14178,8 +14178,8 @@
         },
         {
           "path": "web/thread-and-thimble/tv.html",
-          "bytes": 1832,
-          "sha256": "44e17c5d2bb08d0467eb4fa786aa62d5a939e9396c3cee2b98d2b7b13023dc51"
+          "bytes": 2072,
+          "sha256": "af1eb1a28f5911cf9eaaa7dff647a38ba8a69126f4182df0da148ad45b38a017"
         },
         {
           "path": "web/thread-and-thimble/vendor/three.core.js",

@@ -18,7 +18,7 @@ const pauseButton = byId('pause');
 const title = local('针脚小径', 'Thread & Thimble');
 const story = local('雨夜掀开了屋顶的一角。天黑前，去缝纫桌上借回三件材料。', 'Last night’s rain pulled loose a corner of the roof. Borrow three supplies from the sewing table before dark.');
 const restart = local('再走一次', 'Play again');
-const useKey = local('E / B 或触屏', 'E / B or touch');
+const useKey = local('按 E / B，或轻触「使用」', 'Press E / B, or tap Use');
 const label = item => en ? item.en : item.zh;
 
 const tags = supplies.map(item => {
@@ -30,7 +30,12 @@ const tags = supplies.map(item => {
 });
 if (en) {
   byId('keys').innerHTML = '<li><kbd>WASD / Arrows</kbd> Move</li><li><kbd>Space / A</kbd> Jump</li><li><kbd>E / B</kbd> Borrow &amp; mend</li><li><kbd>Esc / Start</kbd> Pause</li>';
+  for (const [key, direction] of Object.entries({ UP: 'up', LEFT: 'left', DOWN: 'down', RIGHT: 'right' })) {
+    touch.querySelector(`[data-key="${key}"]`).setAttribute('aria-label', `Move ${direction}`);
+  }
   byId('touch-use').textContent = 'Use';
+  byId('touch-use').setAttribute('aria-label', 'Borrow and mend');
+  byId('touch-jump').setAttribute('aria-label', 'Jump');
   byId('touch-jump').textContent = 'Jump';
   pauseButton.setAttribute('aria-label', 'Pause');
 }
@@ -136,7 +141,7 @@ function use() {
 
 function updateHud() {
   const objective = player.found.size === supplies.length ? local('回到小屋 · 修补屋顶', 'Return home and mend the roof') :
-    local('借回屋顶材料', 'Borrow supplies for the roof') + ' · ' + player.found.size + '/3';
+    local('借回屋顶材料', 'Borrow supplies for the roof') + ' · ' + player.found.size + '/' + supplies.length;
   byId('mission').textContent = objective;
   tags.forEach((tag, i) => tag.toggleAttribute('data-found', player.found.has(supplies[i].id)));
 }
