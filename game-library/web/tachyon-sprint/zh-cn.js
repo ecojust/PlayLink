@@ -103,6 +103,16 @@
   globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
+function penaltyPlace(corner) {
+  if (!corner) return '';
+  const turn = /^turn (\d+)$/i.exec(corner);
+  if (turn) return `第 ${turn[1]} 弯 · `;
+  const name = {esses: 'S 弯', sweep: '高速弯', hairpin: '发夹弯', chicane: '减速弯'}[
+    corner.toLowerCase().replace(/^the /, '')
+  ] ?? corner;
+  return `${name} · `;
+}
+
 PlayLinkChinese.install({
   strings: {
     "Throttle": "油门",
@@ -385,7 +395,7 @@ PlayLinkChinese.install({
     "Normal": "普通",
     "at your pace": "以你的速度前进",
     "Hard": "困难",
-    "about 2 s a lap quicker than your pace": "比你的速度快两圈左右",
+    "about 2 s a lap quicker than your pace": "每圈比你快约 2 秒",
     "QUALIFYING SKIPPED · RIVALS SET TO WHAT THE LAP SHOWED: LEVEL": "已跳过排位赛 · 已按本圈表现设置对手等级：",
     "OF 10": "／10 级",
     "QUALIFYING SKIPPED · YOUR RIVALS FIND YOUR PACE DURING THE FIRST LAP": "已跳过排位赛 · 对手将在首圈按你的速度调整难度",
@@ -394,8 +404,8 @@ PlayLinkChinese.install({
     "BEST": "最佳",
     "TRACK LIMITS": "赛道边界",
     "PUT BACK ON THE ROAD": "已回到赛道",
-    "went past the track limits": "过了赛道极限",
-    "were put back on the road": "被放回路上了 被放回路上了 被放回路上了",
+    "went past the track limits": "驶出了赛道",
+    "were put back on the road": "被重置到赛道",
     "LAP": "圈数",
     "BEST LAP": "最快圈速",
     "NOT COUNTED:": "成绩无效：",
@@ -583,6 +593,22 @@ PlayLinkChinese.install({
     "AT": "发生于"
   },
   patterns: [
+    [/^Power -(\d+) %$/, '动力下降 $1%'],
+    [/^FINISH\s+(\d+)(?:ST|ND|RD|TH)?$/, '完赛 · 第 $1 名'],
+    [/^SECTOR (\d+)\s+(.+?)\s+BEST$/, '第 $1 赛段 · $2 · 最佳'],
+    [/^SECTOR (\d+)\s+(.+)$/, '第 $1 赛段 · $2'],
+    [/^LAP (.+?)\s+BEST LAP$/, '单圈 $1 · 最快圈'],
+    [/^LAP (.+?)\s+NOT COUNTED: (TRACK LIMITS|PUT BACK ON THE ROAD)$/,
+      (_, time, reason) => `单圈 ${time} · 成绩无效：${reason === 'TRACK LIMITS' ? '驶出赛道' : '重置到赛道'}`],
+    [/^(CORNER CUT|TRACK LIMITS)(?: AT (.+?))?: (?:gained ([\d.]+) s|no time gained), \+([\d.]+) s PENALTY$/,
+      (_, reason, corner, gain, penalty) => `${penaltyPlace(corner)}${PlayLinkChinese.translate(reason)} · ${gain ? `节省了 ${gain} 秒` : '未节省时间'} · 加罚 ${penalty} 秒`],
+    [/^(CORNER CUT|TRACK LIMITS)(?: AT (.+?))?: LAP WILL NOT COUNT$/,
+      (_, reason, corner) => `${penaltyPlace(corner)}${PlayLinkChinese.translate(reason)} · 本圈成绩无效`],
+    [/^\+(\d+(?:\.\d+)?) s penalty$/, '加罚 $1 秒'],
+    [/^\+(\d+) lap$/, '落后 $1 圈'],
+    [/^(\d+) drivers? in the world$/, '全球共有 $1 名车手'],
+    [/^Auto \((High|Medium|Low)\)$/, (_, quality) => `自动（${PlayLinkChinese.translate(quality)}）`],
+    [/^Auto · (\d+)%$/, '自动 · $1%'],
     [/^Lap (\d+)(.*)$/, '第 $1 圈$2'],
     [/^(Gold|Silver|Bronze) (.+)$/, (_, medal, score) => PlayLinkChinese.translate(medal) + ' ' + score],
   ],
