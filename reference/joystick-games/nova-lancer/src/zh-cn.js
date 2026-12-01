@@ -1,6 +1,11 @@
 globalThis.PlayLinkChinese.install({
   strings: {
+    "RENDERER": "正在启动渲染器",
+    "ATMOSPHERE": "正在生成大气效果",
+    "TERRAIN": "正在生成地形",
+    "SQUADRON": "正在准备飞行中队",
     "SHADERS": "正在编译着色器",
+    "READY": "就绪",
     "NOVA LANCER": "新星枪骑兵",
     "SHIELD": "护盾",
     "BOOST": "加速",
