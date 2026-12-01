@@ -148,7 +148,7 @@ export class Game {
     for (const team of [my, other]) {
       const count = team === my ? N - 1 : N;
       for (let i = 0; i < count; i++) {
-        const b = new Bot(this, { id: id++, name: names.pop() || 'Bot' + id, team, diff: o.diff });
+        const b = new Bot(this, { id: id++, name: names.pop() || '电脑队员' + id, team, diff: o.diff });
         b.primary = prim(team, team === my ? i + 1 : i);
         this.actors.push(b);
         if (team === my) this.addTag(b);
@@ -640,7 +640,7 @@ export class Game {
     if (this.fpsAcc > 1) {
       this.fps = Math.round(this.fpsN / this.fpsAcc); this.fpsAcc = 0; this.fpsN = 0;
       const lbl = document.querySelector('#radarWrap .lbl');
-      if (lbl) lbl.textContent = `运输船 · ${this.fps} FPS`;
+      if (lbl) lbl.textContent = `运输船 · ${this.fps} 帧/秒`;
       if (this.playing && !this.paused && this.time > 8 && !this.fpsHinted && this.fps < 32 && this.opts.quality !== 'low') {
         this.fpsHinted = true;
         this.hud.toast('帧率较低：可按 Esc 在主菜单把画质调到「均衡」或「流畅」', 5);

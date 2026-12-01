@@ -108,7 +108,7 @@ export class HUD {
     const w = s.weapon;
     if (w) {
       const d = w.def;
-      e.wName.textContent = d.hudName;
+      e.wName.textContent = d.name;
       if (d.type === 'melee') { e.aMag.textContent = '∞'; e.aRes.textContent = ''; }
       else if (d.type === 'grenade') { e.aMag.textContent = w.mag; e.aRes.textContent = ''; }
       else { e.aMag.textContent = w.mag; e.aRes.textContent = '/ ' + w.reserve; }
@@ -147,7 +147,7 @@ export class HUD {
       e.cBig.innerHTML = s.killedBy || '你阵亡了';
       e.cSmall.textContent = `${s.respawnIn.toFixed(1)} 秒后复活 · 按 B 更换武器`;
     } else e.center.classList.add('hidden');
-    e.protect.textContent = s.protect > 0 && s.alive ? `出生保护 ${s.protect.toFixed(1)}s（开火即解除）` : '';
+    e.protect.textContent = s.protect > 0 && s.alive ? `出生保护 ${s.protect.toFixed(1)} 秒（开火即解除）` : '';
     e.nameTip.textContent = s.aimName || ''; e.nameTip.className = s.aimTeam || '';
     if (this.slotsT > 0) { this.slotsT -= dt; e.slots.style.opacity = Math.min(1, this.slotsT * 2); } else e.slots.style.opacity = 0;
   }
@@ -344,7 +344,7 @@ const TEMPLATE = `
     </div>
     <div class="opts">
       <div class="opt"><div class="lab">阵营</div><div class="seg team" data-k="team"><button data-v="BL">潜伏者</button><button data-v="GR">保卫者</button></div></div>
-      <div class="opt"><div class="lab">主武器</div><div class="seg" data-k="primary"><button data-v="ak47">AK-47</button><button data-v="m4a1">M4A1</button><button data-v="awm">AWM</button><button data-v="mp5">MP5</button></div></div>
+      <div class="opt"><div class="lab">主武器</div><div class="seg" data-k="primary"><button data-v="ak47">${WEAPONS.ak47.name}</button><button data-v="m4a1">${WEAPONS.m4a1.name}</button><button data-v="awm">${WEAPONS.awm.name}</button><button data-v="mp5">${WEAPONS.mp5.name}</button></div></div>
       <div class="row2">
         <div class="opt"><div class="lab">对战规模</div><div class="seg" data-k="size"><button data-v="4">4v4</button><button data-v="6">6v6</button><button data-v="8">8v8</button></div></div>
         <div class="opt"><div class="lab">目标击杀</div><div class="seg" data-k="goal"><button data-v="30">30</button><button data-v="50">50</button><button data-v="100">100</button></div></div>
