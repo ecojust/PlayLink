@@ -1,16 +1,9 @@
 import { create, step } from './model.js';
 import { renderer } from './art.js';
 
-const lang = Number(new URLSearchParams(location.search).get('lang') === 'en');
-const tr = (zh,en) => lang ? en : zh;
 const $ = id => document.getElementById(id);
-document.documentElement.lang = tr('zh-CN','en');
-$('title').textContent = tr('码头晚班','Harbor Kitchen');
-$('route').textContent = tr('渡轮 07 · 夜间航线','FERRY 07 · NIGHT CROSSING');
-$('instruction').textContent = tr('切好食材再煮汤。用净碗盛汤，送到出餐口。长按操作键洗碗。','Chop ingredients, cook them, then fill a clean bowl and serve. Hold Prep to wash bowls.');
-$('legend').textContent = tr(
-  '蓝队 WASD · E 拿放 · F 操作 · G 冲刺　｜　橙队方向键 · / 拿放 · . 操作 · , 冲刺　｜　手柄 A/B/X · 单人 Tab 或 Y 换人',
-  'Blue WASD · E pick · F prep · G dash   |   Orange arrows · / pick · . prep · , dash   |   Pad A/B/X · Swap solo chef with Tab or Y');
+$('instruction').textContent = '切好食材再煮汤。用净碗盛汤，送到出餐口。长按操作键洗碗。';
+$('legend').textContent = '蓝队 WASD · E 拿放 · F 操作 · G 冲刺　｜　橙队方向键 · / 拿放 · . 操作 · , 冲刺　｜　手柄 A/B/X · 单人 Tab 或 Y 换人';
 const controls = [
   { KeyW:'UP',KeyA:'LEFT',KeyS:'DOWN',KeyD:'RIGHT',KeyE:'A',KeyF:'B',KeyG:'X' },
   { ArrowUp:'UP',ArrowLeft:'LEFT',ArrowDown:'DOWN',ArrowRight:'RIGHT',Slash:'A',Period:'B',Comma:'X' },
@@ -18,7 +11,7 @@ const controls = [
 const keyboard = [new Set(), new Set()];
 const pads = [new Set(), new Set()];
 const picks = [false,false];
-const draw = renderer(document.querySelector('canvas'),lang);
+const draw = renderer(document.querySelector('canvas'));
 let state=create(), mode='menu', solo=true, seat=0, last=performance.now(), audio;
 let padSeats=[];
 
@@ -40,16 +33,16 @@ function show(next) {
   clearInput();
   $('overlay').hidden=next==='play';
   $('pause').disabled=next==='menu'||next==='end';
-  $('pause').setAttribute('aria-label',next==='pause'?tr('继续','Resume'):tr('暂停','Pause'));
+  $('pause').setAttribute('aria-label',next==='pause'?'继续':'暂停');
   $('pause').textContent=next==='pause'?'▶':'Ⅱ';
   $('modes').hidden=next==='play';
-  $('heading').textContent=next==='end'?tr('已到码头','Docked'):next==='pause'?tr('休息一下','Service paused'):tr('码头晚班','Harbor Kitchen');
+  $('heading').textContent=next==='end'?'已到码头':next==='pause'?'休息一下':'码头晚班';
   const stars=state.score>=450?3:state.score>=280?2:state.score>=140?1:0;
   $('summary').textContent=next==='end'
-    ? tr(`${'★'.repeat(stars)}${'☆'.repeat(3-stars)}　${state.score} 分 · 出餐 ${state.served} 份`,`${'★'.repeat(stars)}${'☆'.repeat(3-stars)}   ${state.score} points · ${state.served} served`)
-    : next==='pause'?tr('计时已暂停。','The clock is paused.'):tr('在靠岸前，把热汤送到乘客手中。','Serve hot soup before the ferry docks.');
-  $('solo').textContent=next==='pause'?tr('继续晚班','Resume'):tr('单人切换','Solo shift');
-  $('duo').textContent=next==='pause'?tr('重新开局','Restart'):tr('双人同屏','Two chefs');
+    ? `${'★'.repeat(stars)}${'☆'.repeat(3-stars)}　${state.score} 分 · 出餐 ${state.served} 份`
+    : next==='pause'?'计时已暂停。':'在靠岸前，把热汤送到乘客手中。';
+  $('solo').textContent=next==='pause'?'继续晚班':'单人切换';
+  $('duo').textContent=next==='pause'?'重新开局':'双人同屏';
 }
 function start(one) {
   const Audio=window.AudioContext||window.webkitAudioContext;
