@@ -1,0 +1,34 @@
+{
+  "controller.css": {
+    "bytes": 3504,
+    "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+  },
+  "controller.html": {
+    "bytes": 1313,
+    "sha256": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e"
+  },
+  "controller.js": {
+    "bytes": 9478,
+    "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
+  },
+  "THIRD-PARTY-NOTICES.txt": {
+    "bytes": 2261,
+    "sha256": "80862b691cae4e50ec7a85dc453fa4957fc3667a69b4de9b5196cc5d9218412a"
+  },
+  "playlink-gamepad.js": {
+    "bytes": 17102,
+    "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d"
+  },
+  "tv.html": {
+    "bytes": 884969,
+    "sha256": "4cb284dc36f67a6c0d0aea5c92115e15b8b04813259b681438b465562d5f5904"
+  },
+  "game-config.json": {
+    "bytes": 349,
+    "sha256": "416adce3ddfd8535791fb0b9ad54843df244a8bf7f26f6295a2ea77a26bae3fd"
+  },
+  "assets-index.json": {
+    "bytes": 130,
+    "sha256": "0d31ce6c735b865aa33d504662728c3ccb555138652585f11be0ab5dedafe8a5"
+  }
+}

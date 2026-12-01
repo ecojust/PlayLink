@@ -1,0 +1,4 @@
+
+Warning:
+The JKS keystore uses a proprietary format. It is recommended to migrate to PKCS12 which is an industry standard format using "keytool -importkeystore -srckeystore /tmp/joystick-sign-qrpemlnx/release.jks -destkeystore /tmp/joystick-sign-qrpemlnx/release.jks -deststoretype pkcs12".
+{"signedGames": 2, "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23", "sourceSha": "ecc1710fba6be9e46f972200e18a38c764b555a6"}

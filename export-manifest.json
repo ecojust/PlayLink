@@ -1,0 +1,647 @@
+{
+  "sourceSha": "ecc1710fba6be9e46f972200e18a38c764b555a6",
+  "runId": "46689411630",
+  "buildResult": "success",
+  "signResult": "success",
+  "runtimeResult": "success",
+  "files": {
+    "observers/cf-transport-ship/observer-build.json": {
+      "bytes": 1925,
+      "sha256": "46ad185a31e6a1ad30beafcc60496e78d6d6140625bd0251b9c57e4c8c11f0ae"
+    },
+    "observers/cf-transport-ship/observer-cf-transport-ship.apk": {
+      "bytes": 16783,
+      "sha256": "2d11f0aaca2fb9520669b441d16653768523c5d5fc4ad723451e53b954f4b9cc"
+    },
+    "observers/cf-transport-ship/observer-signing-receipt.json": {
+      "bytes": 2260,
+      "sha256": "69842c0baf89855c02b057003ec56ef5b583c0e3ba02578ebac640b899ff675a"
+    },
+    "observers/qq-speed/observer-build.json": {
+      "bytes": 1888,
+      "sha256": "23c34f79c0f264175ba9f66e978ba8a94d81dc6eb61167f0df1aa3c5291566ac"
+    },
+    "observers/qq-speed/observer-qq-speed.apk": {
+      "bytes": 16783,
+      "sha256": "6f6cca0f685571b081d07d4f1f217075a04fea33d953cc8c1e40523a4bb91531"
+    },
+    "observers/qq-speed/observer-signing-receipt.json": {
+      "bytes": 2215,
+      "sha256": "f3c7ebef0b055b19d5283c4030e33c65348ab4ef856b637334ff2bf64091b3a8"
+    },
+    "packages/cf-transport-ship/SHA256SUMS.txt": {
+      "bytes": 94,
+      "sha256": "3250ef083f9a16165c190f768109971e361981c27d8b146682bd2d3089386429"
+    },
+    "packages/cf-transport-ship/build-receipt.json": {
+      "bytes": 3147,
+      "sha256": "5117e0466752607de9610ef9505a6462a4ac151b7e9d96260ea6f7c1dca63c29"
+    },
+    "packages/cf-transport-ship/cf-transport-ship-0.1.4.apk": {
+      "bytes": 677009,
+      "sha256": "175de066d60dd6a65946003555121381259f06a4c296312b143cf3faa576c448"
+    },
+    "packages/cf-transport-ship/signing-receipt.json": {
+      "bytes": 17322,
+      "sha256": "360dbbaa63a840249a708f0d244608b7792cf33235fc53cc7cacad6e54fe70fe"
+    },
+    "packages/qq-speed/SHA256SUMS.txt": {
+      "bytes": 85,
+      "sha256": "6e317d554670a01ba1f9a15216def68780a91e427a7cf499d93f4a8b8766a02a"
+    },
+    "packages/qq-speed/build-receipt.json": {
+      "bytes": 2946,
+      "sha256": "84ba08a2bb83ad1ffd0e404a73b1d0bef4544bf12e6afc30a1786f36688d77e4"
+    },
+    "packages/qq-speed/qq-speed-0.1.3.apk": {
+      "bytes": 631881,
+      "sha256": "47cf2ae6a0662e4eba362d3d48eb58720a0d283bae9f30b9383b744502f47c00"
+    },
+    "packages/qq-speed/signing-receipt.json": {
+      "bytes": 15968,
+      "sha256": "5e01e1083b82251f69e57853a04866f9791d04819d56f09b818245859018a79b"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/android-contract-tests.log": {
+      "bytes": 3168,
+      "sha256": "12aa86e5586dc08d7d8e6327f2cd69b556744f4255fd977efd137a99562f3be4"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/build.log": {
+      "bytes": 638,
+      "sha256": "f4cb73ca4dbffbc759c8ea44a5910d45db125038e88060825b9db8c069abc718"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/observer-build.log": {
+      "bytes": 217,
+      "sha256": "4d7bcc5b26d798e7016bf8a1c66435e07644c7604c31b19f363c9ca5302fc1b8"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/unsigned/cf-transport-ship/build-receipt.json": {
+      "bytes": 3147,
+      "sha256": "5117e0466752607de9610ef9505a6462a4ac151b7e9d96260ea6f7c1dca63c29"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/unsigned/cf-transport-ship/payload-sha256.json": {
+      "bytes": 1032,
+      "sha256": "6e3aa6331eab0ea3e1f8cdd6350141e08f33ddcdf41b308082a66a4aaa2b0a40"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/unsigned/cf-transport-ship/source-context.json": {
+      "bytes": 147,
+      "sha256": "583764602f11cd0aadbfe4eeea2d9d5d32551d2d28023af06dcd94dbdf40f191"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/unsigned/cf-transport-ship/source-inputs.json": {
+      "bytes": 13534,
+      "sha256": "933ce6cbfa023dbe21b7fc4c570626ec536daf52b0fc5b9c4f7f2dbde77c727d"
+    },
+    "reports/joystick-android-report-build-cf-transport-ship/web-build-check.log": {
+      "bytes": 844,
+      "sha256": "8f7f553f09e0d5c7c14477c88b95abbd1d3d65de1d1840fc4b7a41f590b5c70f"
+    },
+    "reports/joystick-android-report-build-qq-speed/android-contract-tests.log": {
+      "bytes": 3168,
+      "sha256": "ab448d4301e2a2654da09ed131b450e0d56772db6f6963541ffe5545c0fc7475"
+    },
+    "reports/joystick-android-report-build-qq-speed/build.log": {
+      "bytes": 602,
+      "sha256": "9b619bd7087c7f0f97d36a69f1c2fcf47adf18431dda894473a7ecd66fc29ff7"
+    },
+    "reports/joystick-android-report-build-qq-speed/observer-build.log": {
+      "bytes": 191,
+      "sha256": "ff19af27f46489d2c9bf607c7930e64e704c44460f8587bdd4301c2c24d87ca2"
+    },
+    "reports/joystick-android-report-build-qq-speed/unsigned/qq-speed/build-receipt.json": {
+      "bytes": 2946,
+      "sha256": "84ba08a2bb83ad1ffd0e404a73b1d0bef4544bf12e6afc30a1786f36688d77e4"
+    },
+    "reports/joystick-android-report-build-qq-speed/unsigned/qq-speed/payload-sha256.json": {
+      "bytes": 899,
+      "sha256": "d4894af3ba0ce8ab5cdca040d5d7e0f159a4b57f0d48e0bbf015cba2edad728d"
+    },
+    "reports/joystick-android-report-build-qq-speed/unsigned/qq-speed/source-context.json": {
+      "bytes": 138,
+      "sha256": "1c292d9f13ee83a3094782880edb3ea06655313425e616b3f0caac59e0ec7605"
+    },
+    "reports/joystick-android-report-build-qq-speed/unsigned/qq-speed/source-inputs.json": {
+      "bytes": 12467,
+      "sha256": "33925d43e32472c8feb4ddc9df4626d53c91bacf9a8a1b493c9bda35d4db9f60"
+    },
+    "reports/joystick-android-report-build-qq-speed/web-build-check.log": {
+      "bytes": 792,
+      "sha256": "6089b76b7983b568d384d67efffb1c00273c28a5ca8ee7e5126c4608a56c1d0f"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/emulator-version.txt": {
+      "bytes": 185,
+      "sha256": "3ff97565dc43f47ef8751d5e1f25224e7f12a6283ebd43cd574071a26064e6e1"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/graphics-observer/build.py": {
+      "bytes": 4878,
+      "sha256": "8236cf0e678a8b3f939376d73bed49af5ccefac095fb2b2eeec2aa3385c19a89"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/graphics-observer/run.py": {
+      "bytes": 32860,
+      "sha256": "a46a1bc86a662fb9759ea6113bcea92a9fb6800881a908774ad86eb375e25fce"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/BoundedEvents.java": {
+      "bytes": 2022,
+      "sha256": "0c02671deec63ea8264aa62caa6eb7a0d310d853e9690b8f807eb06b146c765f"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/GraphicsObserver.java": {
+      "bytes": 11200,
+      "sha256": "d34bcebc2c4fffaccbf36a3edaa9ae9b1facb588f9644911225fdbd0aead66d1"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/BoundedEventsTest.java": {
+      "bytes": 1508,
+      "sha256": "73a5e826a578a15d04fd3d93cc5b72a9424e086d4a88cfeb20f1b7c2b491eb6d"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/HeaderBudgetTest.java": {
+      "bytes": 2127,
+      "sha256": "47d26acd4bd45b078fe1cb83263c62e6f5cc4b5322cf8caae6258a56971d8741"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/test_driver.py": {
+      "bytes": 22833,
+      "sha256": "115c3ec83d69737297368b105807bdf14e0d71e7bee721996b5b39cd561fd9af"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/test_emulator_supervisor.py": {
+      "bytes": 28551,
+      "sha256": "adad3d20ae08f32ceb44b8cbb04b5e877f38866bc0401329dcdb4aa5c95eb3a5"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/test_environment_diagnostics.py": {
+      "bytes": 19182,
+      "sha256": "db90458172611b9bf25fc448424cd6317fbce85bbf23155e0c8f9eee63b292d3"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/test_install_confirmation.py": {
+      "bytes": 17321,
+      "sha256": "067ede33a39abe6dc00a8eb5160c0212976166684f66291d81c0cefdead2c166"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/test_qemu_permission.py": {
+      "bytes": 13554,
+      "sha256": "9fae8bc192a25e02cc51d9df7588589837a01b11a8ec7ea326b4573f13b7e724"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/test_qemu_stack.py": {
+      "bytes": 23931,
+      "sha256": "a072e11c33ede0ec27e1b2d19e34953102ff08587125574b8bcd42ed290c901d"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/test_qemu_stack_integration.py": {
+      "bytes": 8712,
+      "sha256": "1f00525801db49d088d18164f26beb746970211616bd84e98fc668d1d7bdaa39"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source/reference/joystick-games/qa/android/test_runner.py": {
+      "bytes": 78255,
+      "sha256": "2343c609448810d774c81516909fffcdce6edfbe859965fa32201b1b330e0eec"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship/executed-source.json": {
+      "bytes": 4005,
+      "sha256": "9c10ad530e0d7f7859b7721179076b81087dc382b731d1d885900453c4ccea6c"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/adb-commands.jsonl": {
+      "bytes": 4462904,
+      "sha256": "7b40dd965d210ae38cd2b0ff773740f9660966fae92c570c4ff0dd9c8cab93a8"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/connected.png": {
+      "bytes": 1387856,
+      "sha256": "e00e9c7afe89efb38c687513ad3968cfafe95f303245ad749c85e4a2a86f64fc"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/controller-gameplay.mp4": {
+      "bytes": 5834678,
+      "sha256": "d78923dcb666909bc86d0bfd7aa20b48ee7c264a64d5c0b941e91be8de29ab4f"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/disconnected.png": {
+      "bytes": 904179,
+      "sha256": "e043b990f37446deb7ab416a629a4135ec2aeb5e89871ee083d81cec043e97e4"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/instrumentation.log": {
+      "bytes": 189,
+      "sha256": "313c0502d19866b91ed78f629224441fc32c0a8b6d601d1b155db849cc080c79"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/join-before-connection.png": {
+      "bytes": 1321081,
+      "sha256": "7b32d96435828b83f0edec7bbece32f97d338f890ce818aeb4f6678331846dd9"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/paused.png": {
+      "bytes": 1036696,
+      "sha256": "08d1c084554dd7960589c9446e35d36b7f4de92765492fc1cae2929d76dca0dd"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/playing.png": {
+      "bytes": 1884478,
+      "sha256": "8c023069e5cdfe75f0cfa90eebcb1b05791d030f8ee340c49559bcd4a8121bff"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/reconnected.png": {
+      "bytes": 922074,
+      "sha256": "ee69aa00e7681efb85e262aec37907592b0a668ac8557a4262bfbd1be4e4a541"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/report.json": {
+      "bytes": 653026,
+      "sha256": "9d0fe31a0f34bd44acf126749355b7583d44e958bb76297de815c190f8248fab"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/screenrecord.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/second-rejected.png": {
+      "bytes": 1814727,
+      "sha256": "52da19402968f6cea39f2a71299c75f090f98a8c6a35841ed53d38d9b2931c07"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-normal/wire.jsonl": {
+      "bytes": 139225,
+      "sha256": "fee47d4aaae846e4ef144e4c2eba9150861a2f7d186b946a909b23d1f4b0bed2"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/adb-commands.jsonl": {
+      "bytes": 5326054,
+      "sha256": "02f141e2dc74cbfe9c22a8455928f5cd7c6b45881fafc0f5d843053d0437563f"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/connected.png": {
+      "bytes": 1385318,
+      "sha256": "610af50c61f8c393fe43642f6feb57c9c6df688c691d6388112a1c8eed4065aa"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/controller-gameplay.mp4": {
+      "bytes": 5810586,
+      "sha256": "4ac163cef2f38a38ffc2da50d9041400684cadf5019f0b719f327c557aabbcdc"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/disconnected.png": {
+      "bytes": 962898,
+      "sha256": "8e53f1b276d43ddd2d035a4858d63e823d4bbfaf3842451ea88f9e25612e5dd8"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/instrumentation.log": {
+      "bytes": 189,
+      "sha256": "313c0502d19866b91ed78f629224441fc32c0a8b6d601d1b155db849cc080c79"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/join-before-connection.png": {
+      "bytes": 1320972,
+      "sha256": "557566fc5bcc1700bbc897c1192a077d83b05a4fa8795531b20f3f867827dfc0"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/paused.png": {
+      "bytes": 1151309,
+      "sha256": "d14d9de237b74ae8c667f77e41412ad31bec183cdb94027372506567b1dfdbdb"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/playing.png": {
+      "bytes": 1992559,
+      "sha256": "2ad73ef0694d39d9ee8d0f0825fbedf2e3ff3615caa5845f9ea0bcc93c90d23b"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/reconnected.png": {
+      "bytes": 991648,
+      "sha256": "842fe6965edc7bea2634e2e7ae2257eaf75dbeb4f91fd6bd63503a066566d97e"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/report.json": {
+      "bytes": 649352,
+      "sha256": "49124b340aa7cf8f3d4f38a48e8f703c489118839e2e48ce291edf077cd784d6"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/screenrecord.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/second-rejected.png": {
+      "bytes": 1930548,
+      "sha256": "c22dc52a1b791b162a48fa18231530186d25d1dae22f2de2c4acd25c969b8595"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reports/joystick-android-report-runtime-cf-transport-ship/cf-transport-ship-occupied/wire.jsonl": {
+      "bytes": 141565,
+      "sha256": "943f15475adc8785c5f7983927ebd60b84cbee2b20dbd2ba6bf0a43000b5ea19"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/emulator-version.txt": {
+      "bytes": 185,
+      "sha256": "3ff97565dc43f47ef8751d5e1f25224e7f12a6283ebd43cd574071a26064e6e1"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/graphics-observer/build.py": {
+      "bytes": 4878,
+      "sha256": "8236cf0e678a8b3f939376d73bed49af5ccefac095fb2b2eeec2aa3385c19a89"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/graphics-observer/run.py": {
+      "bytes": 32860,
+      "sha256": "a46a1bc86a662fb9759ea6113bcea92a9fb6800881a908774ad86eb375e25fce"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/BoundedEvents.java": {
+      "bytes": 2022,
+      "sha256": "0c02671deec63ea8264aa62caa6eb7a0d310d853e9690b8f807eb06b146c765f"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/GraphicsObserver.java": {
+      "bytes": 11200,
+      "sha256": "d34bcebc2c4fffaccbf36a3edaa9ae9b1facb588f9644911225fdbd0aead66d1"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/BoundedEventsTest.java": {
+      "bytes": 1508,
+      "sha256": "73a5e826a578a15d04fd3d93cc5b72a9424e086d4a88cfeb20f1b7c2b491eb6d"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/HeaderBudgetTest.java": {
+      "bytes": 2127,
+      "sha256": "47d26acd4bd45b078fe1cb83263c62e6f5cc4b5322cf8caae6258a56971d8741"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/graphics-observer/tests/test_driver.py": {
+      "bytes": 22833,
+      "sha256": "115c3ec83d69737297368b105807bdf14e0d71e7bee721996b5b39cd561fd9af"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/test_emulator_supervisor.py": {
+      "bytes": 28551,
+      "sha256": "adad3d20ae08f32ceb44b8cbb04b5e877f38866bc0401329dcdb4aa5c95eb3a5"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/test_environment_diagnostics.py": {
+      "bytes": 19182,
+      "sha256": "db90458172611b9bf25fc448424cd6317fbce85bbf23155e0c8f9eee63b292d3"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/test_install_confirmation.py": {
+      "bytes": 17321,
+      "sha256": "067ede33a39abe6dc00a8eb5160c0212976166684f66291d81c0cefdead2c166"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/test_qemu_permission.py": {
+      "bytes": 13554,
+      "sha256": "9fae8bc192a25e02cc51d9df7588589837a01b11a8ec7ea326b4573f13b7e724"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/test_qemu_stack.py": {
+      "bytes": 23931,
+      "sha256": "a072e11c33ede0ec27e1b2d19e34953102ff08587125574b8bcd42ed290c901d"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/test_qemu_stack_integration.py": {
+      "bytes": 8712,
+      "sha256": "1f00525801db49d088d18164f26beb746970211616bd84e98fc668d1d7bdaa39"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source/reference/joystick-games/qa/android/test_runner.py": {
+      "bytes": 78255,
+      "sha256": "2343c609448810d774c81516909fffcdce6edfbe859965fa32201b1b330e0eec"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed/executed-source.json": {
+      "bytes": 4005,
+      "sha256": "4af491018e5731c2f36fbc11fc3032db633a1f799e15a39b544c309204322298"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/adb-commands.jsonl": {
+      "bytes": 4924015,
+      "sha256": "1e60a968a2c4fce7acda264ea058b557bd6560d76c70bcfe406ffe9d21a97ba2"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/connected.png": {
+      "bytes": 1070837,
+      "sha256": "1a2b032aefbfeb6c01c2f9a0453fc175a31765af887746e7f004560c773adc69"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/controller-gameplay.mp4": {
+      "bytes": 7349508,
+      "sha256": "e5c11e50c73eff64879621480607f0f875908e37816f3b99fed687b90fc59fff"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/disconnected.png": {
+      "bytes": 637354,
+      "sha256": "dddcac5bc76d08ffc60a145c2f9c2d3db6fe615165bed4bf0f1145361f3cbbeb"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/instrumentation.log": {
+      "bytes": 189,
+      "sha256": "313c0502d19866b91ed78f629224441fc32c0a8b6d601d1b155db849cc080c79"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/join-before-connection.png": {
+      "bytes": 977718,
+      "sha256": "910fe21ff385eff5203d5aeac1ac26968b7d70149b531bf387ee4cc3c9e1359c"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/paused.png": {
+      "bytes": 595868,
+      "sha256": "22229a1c1e754face701561a06a110862cca53df8b43df43ccaae6508c194e5f"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/playing.png": {
+      "bytes": 1210424,
+      "sha256": "4c2938d1e3bacc671dd58b58ae8f3d38a4031ff0636daa999fd875f83e27823d"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/reconnected.png": {
+      "bytes": 656276,
+      "sha256": "9919bce4d0d610904c9e41896238ca63d8667eb6c41486d6b546c488fd6d86aa"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/report.json": {
+      "bytes": 659395,
+      "sha256": "8ed756d455aecfcc4850a6b4144b80e7af55b514ea5a03da57fcf2ce68869b87"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/screenrecord.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/second-rejected.png": {
+      "bytes": 1226000,
+      "sha256": "d824da921d4fec5b1c44807a8b3c7f010588237cf7f524c8e2cbc041a856229e"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-normal/wire.jsonl": {
+      "bytes": 135541,
+      "sha256": "96b45645a1669a64ae80e221c97251bc5918b93be79cabc26ca606d0921f78f8"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/adb-commands.jsonl": {
+      "bytes": 5683812,
+      "sha256": "02a19680b8eba3e328398878f68ecc7ad149e2a6b4d304621f02874cc1ab9c59"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/connected.png": {
+      "bytes": 1096228,
+      "sha256": "c94f0f0608d652883179700cd7878682fd07019c17892e98e144f3c16e996428"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/controller-gameplay.mp4": {
+      "bytes": 7579071,
+      "sha256": "49e1a1862e8e72a2c44029e5d6cc5ec9c4d9a312b8e26a2fe4d722fd4f8ce819"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/disconnected.png": {
+      "bytes": 628490,
+      "sha256": "42e5073910ede3fd20ada7ae6c5d8479fc2184b192baff7a7b6f934b6c5abf5c"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/instrumentation.log": {
+      "bytes": 189,
+      "sha256": "313c0502d19866b91ed78f629224441fc32c0a8b6d601d1b155db849cc080c79"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/join-before-connection.png": {
+      "bytes": 983360,
+      "sha256": "069d5ec55b57ccd5e7364082857cc3344b82026cc73251b321d2a5e8bff4111f"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/paused.png": {
+      "bytes": 613751,
+      "sha256": "071afc22f0e1429092fddfaf33f8fa112ce336a712688c084cd56841ce967389"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/playing.png": {
+      "bytes": 1167533,
+      "sha256": "5c9627181c814030bbe64cdb7074d52feadcac929a33c3475f865e3ba0813a61"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/reconnected.png": {
+      "bytes": 646112,
+      "sha256": "a1243e35e154fb4c54a10eb25318306cdcdf0c8f3b44ef67860a8357a8269239"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/report.json": {
+      "bytes": 654328,
+      "sha256": "483ba738865e06e014fbba842b0d53b39793b91c68735256a8eccf02d27b0a02"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/screenrecord.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/second-rejected.png": {
+      "bytes": 1218849,
+      "sha256": "7cef7b78e25fb2dee1f3429f74d92e95f742c3e77928782c99a8a612cf8e5296"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/source/reference/joystick-games/tools/qa-plan.py": {
+      "bytes": 8288,
+      "sha256": "3f39471e539675ac589a44ea062ee3d42d7363dd85b9ee1d64257df27bec96f9"
+    },
+    "reports/joystick-android-report-runtime-qq-speed/qq-speed-occupied/wire.jsonl": {
+      "bytes": 133184,
+      "sha256": "92d52a88f0d833aff7f69d2813cc49af3fa8c30646ab5daa03e9715da098cb8c"
+    },
+    "reports/joystick-android-report-sign/sign.log": {
+      "bytes": 457,
+      "sha256": "f37f0d6b7f8f61b40f05363ed77fd4e43a95b19a6db22439ea2ea8500c96b7ac"
+    }
+  },
+  "physicalTvTested": false,
+  "physicalEsp32Tested": false
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "game": "qq-speed",
+  "packageName": "com.ecojust.joystickqqspeed",
+  "version": "0.1.3",
+  "versionCode": 4,
+  "unsigned": true,
+  "bytes": 620514,
+  "sha256": "580905f8e07886d8066bd5d6fbdf4b8035dc6d70a74078b077fd6f92d5b30b77",
+  "minSdk": 26,
+  "targetSdk": 29,
+  "assets": {
+    "controller.css": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7",
+    "controller.html": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e",
+    "controller.js": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53",
+    "THIRD-PARTY-NOTICES.txt": "668bf5bacc038e30cf12087cb6dd60bc54b3903e8ba85a0b3bdba1e51b7297ac",
+    "tv.html": "e02ba0e378bb51f36074234d2e1e19cc2071b33879dc245dd922623ec0b68857",
+    "game-config.json": "db9299cfc3fc2af28b4135e763b63d225b76c4d39eeed4687b0ed99f1b37963c",
+    "assets-index.json": "81955bdb94ebcdc75d3768d0d9f45418fa08bbd1e8b03c20f40ffd39aa22a615"
+  },
+  "hostDexCacheKey": "2c29c9c8e6de1375748ffa3a825a6011f97c3c2ca44b51f7616bbcee014e76d5",
+  "gameIconSha256": "6da8685d7e81058bba7fa0c2d576c6684fe1d6a6ad457ef97f9d049b99bb6327",
+  "gameBannerSha256": "ae63772597f3bc9003036c85d3c4668703d709d58f1e3585a7fbf17f0fd4b9a6",
+  "physicalTvTested": false,
+  "assetLimits": {
+    "maxAssetBytes": 8000000,
+    "maxTotalBytes": 32000000,
+    "maxApkBytes": 10000000,
+    "extraExtensions": [],
+    "allowNestedAssets": false
+  },
+  "sourceSha": "ecc1710fba6be9e46f972200e18a38c764b555a6",
+  "runId": "46689411630",
+  "committedInputsVerified": true,
+  "contentSha256": {
+    "AndroidManifest.xml": "db0956e2f3e52094cf9065fda79d38c24c2db4d583b2a83ad728690966f82fc0",
+    "res/drawable-nodpi-v4/banner.png": "adda042e4e3d8691f8d84909222f4b80bee4316c470edf531e653e146c0abcff",
+    "res/drawable-nodpi-v4/ic_game.png": "758ba098dfea913b84617d443ad650303f8573aa8c211092e2b0ce9e19fd94a4",
+    "res/raw/license.txt": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15",
+    "resources.arsc": "d844943eb2743fd2a56514348f623662e3838a49cc655e08be95892096749870",
+    "assets/THIRD-PARTY-NOTICES.txt": "668bf5bacc038e30cf12087cb6dd60bc54b3903e8ba85a0b3bdba1e51b7297ac",
+    "assets/assets-index.json": "81955bdb94ebcdc75d3768d0d9f45418fa08bbd1e8b03c20f40ffd39aa22a615",
+    "assets/controller.css": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7",
+    "assets/controller.html": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e",
+    "assets/controller.js": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53",
+    "assets/game-config.json": "db9299cfc3fc2af28b4135e763b63d225b76c4d39eeed4687b0ed99f1b37963c",
+    "assets/tv.html": "e02ba0e378bb51f36074234d2e1e19cc2071b33879dc245dd922623ec0b68857",
+    "classes.dex": "58287ef162cfcad9636a8db76670be507aa1b98f3f4a20c2df6001e3c6d35e38"
+  },
+  "sourceInputsSha256": "a637a46d333bb4c84a1afa43c1ae00f938660e1b56a430ce670a17d10531be0f",
+  "physicalEsp32Tested": false
+}

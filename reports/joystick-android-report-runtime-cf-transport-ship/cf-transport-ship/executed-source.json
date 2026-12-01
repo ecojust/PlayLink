@@ -1,0 +1,90 @@
+{
+  "sourceSha": "ecc1710fba6be9e46f972200e18a38c764b555a6",
+  "runId": "46689411630",
+  "files": {
+    "reference/joystick-games/qa/android/install_confirmation.py": {
+      "bytes": 13439,
+      "sha256": "22c0b48fa13d0f3dc072b0049f5dc07efeef70d02d3bb8b2fa2de743aef09ac4"
+    },
+    "reference/joystick-games/qa/android/test_runner.py": {
+      "bytes": 78255,
+      "sha256": "2343c609448810d774c81516909fffcdce6edfbe859965fa32201b1b330e0eec"
+    },
+    "reference/joystick-games/qa/android/test_qemu_stack.py": {
+      "bytes": 23931,
+      "sha256": "a072e11c33ede0ec27e1b2d19e34953102ff08587125574b8bcd42ed290c901d"
+    },
+    "reference/joystick-games/qa/android/test_qemu_stack_integration.py": {
+      "bytes": 8712,
+      "sha256": "1f00525801db49d088d18164f26beb746970211616bd84e98fc668d1d7bdaa39"
+    },
+    "reference/joystick-games/qa/android/test_install_confirmation.py": {
+      "bytes": 17321,
+      "sha256": "067ede33a39abe6dc00a8eb5160c0212976166684f66291d81c0cefdead2c166"
+    },
+    "reference/joystick-games/qa/android/build-observer.py": {
+      "bytes": 3673,
+      "sha256": "e44a102b1d8ffb1c0b40aa7d8e88cda51343bb9bb9656340eb908161eb476d04"
+    },
+    "reference/joystick-games/qa/android/test_qemu_permission.py": {
+      "bytes": 13554,
+      "sha256": "9fae8bc192a25e02cc51d9df7588589837a01b11a8ec7ea326b4573f13b7e724"
+    },
+    "reference/joystick-games/qa/android/install_failure.py": {
+      "bytes": 8044,
+      "sha256": "3d6535fe44701a5ff83896137b45b51945eb2bc4bea83d2a08391fd8deb800f1"
+    },
+    "reference/joystick-games/qa/android/run.py": {
+      "bytes": 78024,
+      "sha256": "733e1df23d7fc4698d774488ade3d96ff0b9667bc120ce4ed64dd8913c0bb1da"
+    },
+    "reference/joystick-games/qa/android/test_environment_diagnostics.py": {
+      "bytes": 19182,
+      "sha256": "db90458172611b9bf25fc448424cd6317fbce85bbf23155e0c8f9eee63b292d3"
+    },
+    "reference/joystick-games/qa/android/test_emulator_supervisor.py": {
+      "bytes": 28551,
+      "sha256": "adad3d20ae08f32ceb44b8cbb04b5e877f38866bc0401329dcdb4aa5c95eb3a5"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/build.py": {
+      "bytes": 4878,
+      "sha256": "8236cf0e678a8b3f939376d73bed49af5ccefac095fb2b2eeec2aa3385c19a89"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/run.py": {
+      "bytes": 32860,
+      "sha256": "a46a1bc86a662fb9759ea6113bcea92a9fb6800881a908774ad86eb375e25fce"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/tests/test_driver.py": {
+      "bytes": 22833,
+      "sha256": "115c3ec83d69737297368b105807bdf14e0d71e7bee721996b5b39cd561fd9af"
+    },
+    "reference/joystick-games/qa/android/src/com/ecojust/controllerqa/Observer.java": {
+      "bytes": 11501,
+      "sha256": "cf405751a63a44fb88f897e941f8fd15502b54b193856dedcc578f7c98d53701"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/tests/BoundedEventsTest.java": {
+      "bytes": 1508,
+      "sha256": "73a5e826a578a15d04fd3d93cc5b72a9424e086d4a88cfeb20f1b7c2b491eb6d"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/tests/HeaderBudgetTest.java": {
+      "bytes": 2127,
+      "sha256": "47d26acd4bd45b078fe1cb83263c62e6f5cc4b5322cf8caae6258a56971d8741"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/BoundedEvents.java": {
+      "bytes": 2022,
+      "sha256": "0c02671deec63ea8264aa62caa6eb7a0d310d853e9690b8f807eb06b146c765f"
+    },
+    "reference/joystick-games/qa/android/graphics-observer/src/com/ecojust/graphicsqa/GraphicsObserver.java": {
+      "bytes": 11200,
+      "sha256": "d34bcebc2c4fffaccbf36a3edaa9ae9b1facb588f9644911225fdbd0aead66d1"
+    },
+    "playlink-joystick/joystick_sdk.py": {
+      "bytes": 2190,
+      "sha256": "6b90384fecf23343903db62307f52f201d9268239ca93dc7ea530bedc387d011"
+    },
+    ".github/workflows/joystick-games-android.yml": {
+      "bytes": 13332,
+      "sha256": "1136213c4fa5af22bf17ab7455171d0b54f18d05840b5e7c96abb9f290789707"
+    }
+  }
+}

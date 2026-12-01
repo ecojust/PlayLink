@@ -1,0 +1,393 @@
+{
+  "packageName": "com.ecojust.joystickcf",
+  "versionCode": 5,
+  "versionName": "0.1.4",
+  "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+  "bytes": 677009,
+  "sha256": "175de066d60dd6a65946003555121381259f06a4c296312b143cf3faa576c448",
+  "minSdk": 26,
+  "targetSdk": 29,
+  "game": "cf-transport-ship",
+  "sourceSha": "ecc1710fba6be9e46f972200e18a38c764b555a6",
+  "runId": "46689411630",
+  "sourceInputs": {
+    ".github/workflows/joystick-games-android.yml": {
+      "bytes": 13332,
+      "sha256": "1136213c4fa5af22bf17ab7455171d0b54f18d05840b5e7c96abb9f290789707"
+    },
+    "playlink-joystick/playlink-gamepad.js": {
+      "bytes": 17102,
+      "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d"
+    },
+    "reference/game-kit/android/src/main/AndroidManifest.xml": {
+      "bytes": 1212,
+      "sha256": "b92c3d649b7171e2f895cde3108538ad38dfc0dbeaee8d1cf2cb2e2f9e31d9b9"
+    },
+    "reference/game-kit/android/src/main/java/com/ecojust/gamekit/LanGameServer.java": {
+      "bytes": 29512,
+      "sha256": "cbdde5fd07a76de402b0e74cb5c8a6a1b2ffec3c18c16c51d1bf3cbae32aaad6"
+    },
+    "reference/game-kit/android/src/main/java/com/ecojust/gamekit/LocalGameUrl.java": {
+      "bytes": 2501,
+      "sha256": "398eceef5f75395d1e64c6b55ee0181719f35d07aae73761dfd566bda7eaf4bb"
+    },
+    "reference/game-kit/android/src/main/java/com/ecojust/gamekit/MainActivity.java": {
+      "bytes": 26477,
+      "sha256": "5c03d29f9b8075160e5fd409f302eb081b386fbe6133d118e500e1bf0744f1e0"
+    },
+    "reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerDiscovery.java": {
+      "bytes": 3622,
+      "sha256": "9321b8357282c23513f7353cf36d111b79451aaf3a3a7d1ec8ea0d5f2fcb05da"
+    },
+    "reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java": {
+      "bytes": 20636,
+      "sha256": "e3a7b4a2fd49fb329d8a8db8791f3eb096609568385e6c5d1ae750c7a210611b"
+    },
+    "reference/game-kit/android/src/main/res/drawable/banner.xml": {
+      "bytes": 322,
+      "sha256": "7b636795d3b97da3a6b1684e1ddbaa18f3018a3bb50596e522a76806e2fc5ab1"
+    },
+    "reference/game-kit/android/src/main/res/drawable/ic_game.xml": {
+      "bytes": 629,
+      "sha256": "901f258563e97c8ec937bbf3dd04aaa9d60aa7c5623eada4cfd372abe1e1df8e"
+    },
+    "reference/game-kit/android/src/main/res/raw/license.txt": {
+      "bytes": 1121,
+      "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+    },
+    "reference/game-kit/android/src/main/res/values/strings.xml": {
+      "bytes": 726,
+      "sha256": "972d6b85fae3d6239959d392a7486235151bbbaf7019c2e0f01293c2e6e41923"
+    },
+    "reference/game-kit/android/src/main/res/values/styles.xml": {
+      "bytes": 531,
+      "sha256": "3c84e89403aa731903bcf2c56a712f45db5c8a6dd94fffef313179d08360843e"
+    },
+    "reference/game-kit/build.py": {
+      "bytes": 19493,
+      "sha256": "a926a35517e492b4fbbeeaa7249fff67bbd8fd37e89fc8a2e8cffcb5128e4477"
+    },
+    "reference/game-kit/web/controller.css": {
+      "bytes": 3504,
+      "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+    },
+    "reference/game-kit/web/controller.html": {
+      "bytes": 1313,
+      "sha256": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e"
+    },
+    "reference/game-kit/web/controller.js": {
+      "bytes": 9478,
+      "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
+    },
+    "reference/joystick-games/cf-transport-ship/build.mjs": {
+      "bytes": 1944,
+      "sha256": "c500f08043917f4aa0e766c072fac9be530c3ffc608de0944686ce2d240af22e"
+    },
+    "reference/joystick-games/cf-transport-ship/dist/THIRD-PARTY-NOTICES.txt": {
+      "bytes": 2261,
+      "sha256": "80862b691cae4e50ec7a85dc453fa4957fc3667a69b4de9b5196cc5d9218412a"
+    },
+    "reference/joystick-games/cf-transport-ship/dist/tv.html": {
+      "bytes": 884926,
+      "sha256": "588688fc44145e512b262b8c36c85ecfdc65f1d3ae26c5207e0426a06a175c86"
+    },
+    "reference/joystick-games/cf-transport-ship/game.json": {
+      "bytes": 367,
+      "sha256": "b1cbe441b7de19f955f60c6b92265d0be3db5d0ee3acba9af8236e7e78e7cd12"
+    },
+    "reference/joystick-games/cf-transport-ship/package-lock.json": {
+      "bytes": 14787,
+      "sha256": "65f98a85607c33ad0a69927692d71b547fb3e811f97790934702a653d750fcbf"
+    },
+    "reference/joystick-games/cf-transport-ship/package.json": {
+      "bytes": 370,
+      "sha256": "92ac4625f1b18f51f59cbdbe83bec5b8059816807a3a642ac184a1c9a39abf74"
+    },
+    "reference/joystick-games/cf-transport-ship/src/actor.js": {
+      "bytes": 10099,
+      "sha256": "0c63f30df571f1cb21e435efe4462f35bf28a6957497be21daa3b5ce8a2dd4be"
+    },
+    "reference/joystick-games/cf-transport-ship/src/audio.js": {
+      "bytes": 74263,
+      "sha256": "7f8944aefeac7e04586807592f44d0f5880cc626dfe2d6facced5a16793e955a"
+    },
+    "reference/joystick-games/cf-transport-ship/src/bots.js": {
+      "bytes": 13271,
+      "sha256": "8cca7626394cfea85f5dddee2657de8a4f0e8c36657ae4fce3acd6137fca3583"
+    },
+    "reference/joystick-games/cf-transport-ship/src/character.js": {
+      "bytes": 20020,
+      "sha256": "96ea78b0da82e4850229147d55fd3ae05d7c312569b7090670a0c7ff0097284a"
+    },
+    "reference/joystick-games/cf-transport-ship/src/controller-map.js": {
+      "bytes": 1103,
+      "sha256": "f9550b7b5b2be43d93cda595fe7269ad5682aafbbcf3dae8bc6e28d5c710fbb6"
+    },
+    "reference/joystick-games/cf-transport-ship/src/controller.js": {
+      "bytes": 7799,
+      "sha256": "a02b149442060e51a09b8f35a8a1f2bf486fbc890bd82ae9950fda0157c80b00"
+    },
+    "reference/joystick-games/cf-transport-ship/src/effects.js": {
+      "bytes": 15515,
+      "sha256": "3c8c570edecdda2d9457381694b9cc6f6ec368c5373a7533252c9af402de4a16"
+    },
+    "reference/joystick-games/cf-transport-ship/src/env.js": {
+      "bytes": 14865,
+      "sha256": "c97c3fdd27b1c81bff64b620f8b1b9349d0bd55f15cf005f5f00ba9cfe727d5e"
+    },
+    "reference/joystick-games/cf-transport-ship/src/game.js": {
+      "bytes": 33225,
+      "sha256": "b4ea5acf3e26ec817f43cb40da99d1f63b5ee2c3a2121131df8f9fc6b6c9283b"
+    },
+    "reference/joystick-games/cf-transport-ship/src/guns.js": {
+      "bytes": 14349,
+      "sha256": "440e24fbe0fd5972c8e721db0aced5bec998c71dce01fa2e3a5d35446aa3a815"
+    },
+    "reference/joystick-games/cf-transport-ship/src/hud.js": {
+      "bytes": 26370,
+      "sha256": "59591c81fb5e1a67468ba0e7c36f15a104b5e9b1bbd5302d8817db601e77948a"
+    },
+    "reference/joystick-games/cf-transport-ship/src/index.html": {
+      "bytes": 874,
+      "sha256": "e2008a1014e30ff5ebe2d211857f2754cc716a5ca58686be7545ee02558656de"
+    },
+    "reference/joystick-games/cf-transport-ship/src/main.js": {
+      "bytes": 479,
+      "sha256": "61924ebc35bce8c33fa7e27bfa8c8498a28a51b17be299fac308c682cb5d4494"
+    },
+    "reference/joystick-games/cf-transport-ship/src/map.js": {
+      "bytes": 36351,
+      "sha256": "82ba3f2eaee4abb86524c14654782f3c762e25dbc848ebcbf3269800eeb67c8e"
+    },
+    "reference/joystick-games/cf-transport-ship/src/physics.js": {
+      "bytes": 16159,
+      "sha256": "595316049d0b68b17b598167d3525929be66bfcb6f435469d9450f8df460877e"
+    },
+    "reference/joystick-games/cf-transport-ship/src/player.js": {
+      "bytes": 7752,
+      "sha256": "9eb14c2d967d85b9115899edc19da26c1fddfeaffc352ef04baab00441e75eca"
+    },
+    "reference/joystick-games/cf-transport-ship/src/render.js": {
+      "bytes": 4354,
+      "sha256": "12ca3c2357b680975d5762edb11c98c3c0645ad93ea327ac789afbef75ece4d0"
+    },
+    "reference/joystick-games/cf-transport-ship/src/style.css": {
+      "bytes": 16927,
+      "sha256": "526272d534569ac0e6266c16c8aa4438bb195f9077d9f59061de85f11639dd38"
+    },
+    "reference/joystick-games/cf-transport-ship/src/textures.js": {
+      "bytes": 36520,
+      "sha256": "f469791b84d1175278a7cabfe84e510dd7975a65025ea65b323559420f04412c"
+    },
+    "reference/joystick-games/cf-transport-ship/src/touch.js": {
+      "bytes": 4029,
+      "sha256": "2aca381f400d32a0c74340397bb52c229337b857a945a02ef37903c318fa8bb0"
+    },
+    "reference/joystick-games/cf-transport-ship/src/viewmodel.js": {
+      "bytes": 15267,
+      "sha256": "c776b4dbce20819dbf66b9bfb20f69ef2ab14cb352d65e8d971893e1328bbf3d"
+    },
+    "reference/joystick-games/cf-transport-ship/src/weapons.js": {
+      "bytes": 5587,
+      "sha256": "67719ed91470bb96b968e9ef4ed4236b3609d8522c060160d4c416d1e02732f3"
+    },
+    "reference/joystick-games/cf-transport-ship/thumb.png": {
+      "bytes": 641307,
+      "sha256": "ae6c8a738df304579b7302c5949b6ab6e2e0cafaf49ecea35bc3fcb1b1dbcd9c"
+    },
+    "reference/joystick-games/shared/web/controller-clients.js": {
+      "bytes": 7831,
+      "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef"
+    },
+    "reference/joystick-games/shared/web/input.js": {
+      "bytes": 13642,
+      "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286"
+    },
+    "reference/joystick-games/shared/web/input.test.mjs": {
+      "bytes": 5969,
+      "sha256": "188c91c455be5f7ee7482692de406a786e08216e57d9980ffa2fd3c0c6bb667d"
+    },
+    "reference/joystick-games/shared/web/localize-html.mjs": {
+      "bytes": 908,
+      "sha256": "1fffc71ec9e5cf7e2d7ba830f484845264461ec2e1307f03d075cd6eaf8d8c02"
+    },
+    "reference/joystick-games/shared/web/package.json": {
+      "bytes": 33,
+      "sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428"
+    },
+    "reference/joystick-games/shared/web/standard-gamepad.js": {
+      "bytes": 3465,
+      "sha256": "3ad8dac7945c5e8e691be81b734641bfc45f41dc3d7d3cc1297bdff7b79abf79"
+    },
+    "reference/joystick-games/shared/web/standard-gamepad.test.mjs": {
+      "bytes": 2293,
+      "sha256": "9dd0ede4ac97a2f0bee9c6a172016d51a5e01e47ffe2169ef9cd171b0498e142"
+    },
+    "reference/joystick-games/shared/web/zh-cn.js": {
+      "bytes": 4272,
+      "sha256": "789401274adbc2a0d69f652fc5fda03fbf67d4c89a33aec4b881237419b14ede"
+    },
+    "reference/joystick-games/shared/web/zh-cn.test.mjs": {
+      "bytes": 2576,
+      "sha256": "07bf43b0f3dd3802a8af859b11e1dfa79ffa618d1da2c9bfa60dc34d2ed6e609"
+    },
+    "reference/joystick-games/tools/android-asset-tests.py": {
+      "bytes": 17819,
+      "sha256": "e55471d530577be8d98f68231d07e23424307994e222ebe67907f65d250f5dac"
+    },
+    "reference/joystick-games/tools/android-build.py": {
+      "bytes": 15250,
+      "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+    },
+    "reference/joystick-games/tools/android-catalog.py": {
+      "bytes": 3384,
+      "sha256": "452cd811b8574443da908539a961909a3e61ad8c500ad4790ef87a6c47aa158e"
+    },
+    "reference/joystick-games/tools/android-emulator-supervisor.py": {
+      "bytes": 26595,
+      "sha256": "acd0b0604ef2d280a430c690548f8cb848d7872fe56e5f76665e98c9f7f23236"
+    },
+    "reference/joystick-games/tools/android-environment-diagnostics.py": {
+      "bytes": 40003,
+      "sha256": "92d8b974280353a8768cf505d1b51e739f97df77d27d9720d7e7d0f2b0f3160e"
+    },
+    "reference/joystick-games/tools/android-qemu-stack.py": {
+      "bytes": 51405,
+      "sha256": "c2acd26eb58d8173b916e7896a1b6b990b076acffe14d07b1cf35a3c36ced509"
+    },
+    "reference/joystick-games/tools/android-release.py": {
+      "bytes": 11286,
+      "sha256": "6ac0551ea0ea65bd139f8172877757e3c4bcce1da4195bec025a5e17a4128a04"
+    },
+    "reference/joystick-games/tools/android-runtime-artifact-tests.py": {
+      "bytes": 15299,
+      "sha256": "fddedfa556d5b65c065e2a6f554f22b91fa52948080d09b994847eae916ff52c"
+    },
+    "reference/joystick-games/tools/android-runtime-artifact.py": {
+      "bytes": 9210,
+      "sha256": "ee5d128e3510ed59778e7e871978fc8a8345e6d7e5a8436c5bf531a0879543d5"
+    },
+    "reference/joystick-games/tools/android-runtime-copies.py": {
+      "bytes": 10373,
+      "sha256": "7ce0d4c1b3e52743d28ff4e86cbee334168f2dd9a2eca043922d1b80f99ac389"
+    },
+    "reference/joystick-games/tools/android-runtime-inputs.py": {
+      "bytes": 23328,
+      "sha256": "3d954eb28c574b979e64693e5da7dcb1450dc06050a3efe79a02220685dbd5e5"
+    },
+    "reference/joystick-games/tools/android-runtime-tests.py": {
+      "bytes": 8401,
+      "sha256": "842690c071fe3a47519fd9389ed6c9066ba99041971c4dece7783259aae1d4fd"
+    },
+    "reference/joystick-games/tools/android-tests.py": {
+      "bytes": 18128,
+      "sha256": "8bd28a16805757c4427d285d45c0f0d2966e2aab9d8dbf8a890c4faf8d0d01b1"
+    },
+    "reference/joystick-games/tools/android-url-tests.py": {
+      "bytes": 4835,
+      "sha256": "b3b294d87d8d02d1c78cbe960cd2edf3532c4f9c6644aea59b587c59b79f2a76"
+    },
+    "reference/joystick-games/tools/android-zxing-tests.py": {
+      "bytes": 6458,
+      "sha256": "98f9555b089b454a43852473fa3b6ee4da5277aa169e5271ccbd768e8f697187"
+    },
+    "reference/joystick-games/tools/android-zxing.py": {
+      "bytes": 4798,
+      "sha256": "023f4785eacb5a80a9a77bc00d2505d61df473953ea4e270564db10116332c2d"
+    },
+    "reference/joystick-games/tools/asset-policy.py": {
+      "bytes": 3418,
+      "sha256": "c316afe71b1589c0cef6a38489a814d94a918a7e1b4132876e8a65ca8a3d8fa5"
+    },
+    "reference/joystick-games/tools/fixtures/audio/LICENSE.txt": {
+      "bytes": 1068,
+      "sha256": "882aac3d7c17cc4581b88665311949b58c99b196fa56ae9c21507df4fded8a51"
+    },
+    "reference/joystick-games/tools/fixtures/audio/backfire.m4a": {
+      "bytes": 3401,
+      "sha256": "fd9de2405618d3b65b670a73c224b4ff30a8f87466a6cbb828f31e329535f8a1"
+    },
+    "reference/joystick-games/tools/fixtures/audio/backfire.opus": {
+      "bytes": 1952,
+      "sha256": "11d554b0fdf5b7be22e7e4e1066c7315b4c77954739237ecca8c9760d12b43b5"
+    },
+    "reference/joystick-games/tools/fixtures/audio/provenance.json": {
+      "bytes": 1213,
+      "sha256": "6360ce51a9eb5cc13b2a0acf79b5e012a53555a09251fbf27bf218cda6d0e1c5"
+    },
+    "tools/game-icon-crops.json": {
+      "bytes": 4088,
+      "sha256": "9c954c231f584efce3b15090042947ae5ca4072a714ae112640e995896e323dd"
+    },
+    "tools/game-icon-sources.json": {
+      "bytes": 2761,
+      "sha256": "00d76138917aaed0adf4c54150ebed523d0ee82d18be0d536fdbf51b63421674"
+    },
+    "tools/game_icons.py": {
+      "bytes": 5079,
+      "sha256": "ff40ba10f363c125fb719fb003901829c902a1e26004e292f93f6acf10b1afe7"
+    },
+    "tools/playlink-release-certificate-v2.sha256": {
+      "bytes": 65,
+      "sha256": "ec380e3fe6830d3f7c1988f6035296ab67fcb2ddd9e6183747d6d9f9322dc3f2"
+    },
+    "tools/resource_catalog.py": {
+      "bytes": 15569,
+      "sha256": "7f2ab8b8c9662f2947df186b1b03b158741290d49a93fb3d60264d3b7ac2d4a7"
+    }
+  },
+  "assets": {
+    "controller.css": {
+      "bytes": 3504,
+      "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+    },
+    "controller.html": {
+      "bytes": 1313,
+      "sha256": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e"
+    },
+    "controller.js": {
+      "bytes": 9478,
+      "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
+    },
+    "THIRD-PARTY-NOTICES.txt": {
+      "bytes": 2261,
+      "sha256": "80862b691cae4e50ec7a85dc453fa4957fc3667a69b4de9b5196cc5d9218412a"
+    },
+    "playlink-gamepad.js": {
+      "bytes": 17102,
+      "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d"
+    },
+    "tv.html": {
+      "bytes": 884969,
+      "sha256": "4cb284dc36f67a6c0d0aea5c92115e15b8b04813259b681438b465562d5f5904"
+    },
+    "game-config.json": {
+      "bytes": 349,
+      "sha256": "416adce3ddfd8535791fb0b9ad54843df244a8bf7f26f6295a2ea77a26bae3fd"
+    },
+    "assets-index.json": {
+      "bytes": 130,
+      "sha256": "0d31ce6c735b865aa33d504662728c3ccb555138652585f11be0ab5dedafe8a5"
+    }
+  },
+  "contentSha256": {
+    "AndroidManifest.xml": "98d7d931ea794f45c7bae4f53dcee143236eb6c3eaa80bee9ea022ef5ac296e2",
+    "res/drawable-nodpi-v4/banner.png": "33558ba649b62d2f977dc8e0f5829fcdf0332eca5a3ea5462dc2f1d765a18a31",
+    "res/drawable-nodpi-v4/ic_game.png": "b93de4f295017a04c520ab26fa7238bd28bb7ddd3b1d5ad4055ab03c61f0d3cc",
+    "res/raw/license.txt": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15",
+    "resources.arsc": "9971f43f30569f27a9ae00824666610f5d16106fef88a5fe4972a128a28de36a",
+    "assets/THIRD-PARTY-NOTICES.txt": "80862b691cae4e50ec7a85dc453fa4957fc3667a69b4de9b5196cc5d9218412a",
+    "assets/assets-index.json": "0d31ce6c735b865aa33d504662728c3ccb555138652585f11be0ab5dedafe8a5",
+    "assets/controller.css": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7",
+    "assets/controller.html": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e",
+    "assets/controller.js": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53",
+    "assets/game-config.json": "416adce3ddfd8535791fb0b9ad54843df244a8bf7f26f6295a2ea77a26bae3fd",
+    "assets/playlink-gamepad.js": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d",
+    "assets/tv.html": "4cb284dc36f67a6c0d0aea5c92115e15b8b04813259b681438b465562d5f5904",
+    "classes.dex": "58287ef162cfcad9636a8db76670be507aa1b98f3f4a20c2df6001e3c6d35e38"
+  },
+  "unsignedSha256": "7c63db3c5e61deccc1979de75f6be692d9fe349944b5a41001f27a2c3206f395",
+  "signatureVerified": true,
+  "physicalTvTested": false,
+  "physicalEsp32Tested": false
+}

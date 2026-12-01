@@ -1,0 +1,306 @@
+{
+  ".github/workflows/joystick-games-android.yml": {
+    "bytes": 13332,
+    "sha256": "1136213c4fa5af22bf17ab7455171d0b54f18d05840b5e7c96abb9f290789707"
+  },
+  "reference/game-kit/android/src/main/AndroidManifest.xml": {
+    "bytes": 1212,
+    "sha256": "b92c3d649b7171e2f895cde3108538ad38dfc0dbeaee8d1cf2cb2e2f9e31d9b9"
+  },
+  "reference/game-kit/android/src/main/java/com/ecojust/gamekit/LanGameServer.java": {
+    "bytes": 29512,
+    "sha256": "cbdde5fd07a76de402b0e74cb5c8a6a1b2ffec3c18c16c51d1bf3cbae32aaad6"
+  },
+  "reference/game-kit/android/src/main/java/com/ecojust/gamekit/LocalGameUrl.java": {
+    "bytes": 2501,
+    "sha256": "398eceef5f75395d1e64c6b55ee0181719f35d07aae73761dfd566bda7eaf4bb"
+  },
+  "reference/game-kit/android/src/main/java/com/ecojust/gamekit/MainActivity.java": {
+    "bytes": 26477,
+    "sha256": "5c03d29f9b8075160e5fd409f302eb081b386fbe6133d118e500e1bf0744f1e0"
+  },
+  "reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerDiscovery.java": {
+    "bytes": 3622,
+    "sha256": "9321b8357282c23513f7353cf36d111b79451aaf3a3a7d1ec8ea0d5f2fcb05da"
+  },
+  "reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java": {
+    "bytes": 20636,
+    "sha256": "e3a7b4a2fd49fb329d8a8db8791f3eb096609568385e6c5d1ae750c7a210611b"
+  },
+  "reference/game-kit/android/src/main/res/drawable/banner.xml": {
+    "bytes": 322,
+    "sha256": "7b636795d3b97da3a6b1684e1ddbaa18f3018a3bb50596e522a76806e2fc5ab1"
+  },
+  "reference/game-kit/android/src/main/res/drawable/ic_game.xml": {
+    "bytes": 629,
+    "sha256": "901f258563e97c8ec937bbf3dd04aaa9d60aa7c5623eada4cfd372abe1e1df8e"
+  },
+  "reference/game-kit/android/src/main/res/raw/license.txt": {
+    "bytes": 1121,
+    "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+  },
+  "reference/game-kit/android/src/main/res/values/strings.xml": {
+    "bytes": 726,
+    "sha256": "972d6b85fae3d6239959d392a7486235151bbbaf7019c2e0f01293c2e6e41923"
+  },
+  "reference/game-kit/android/src/main/res/values/styles.xml": {
+    "bytes": 531,
+    "sha256": "3c84e89403aa731903bcf2c56a712f45db5c8a6dd94fffef313179d08360843e"
+  },
+  "reference/game-kit/build.py": {
+    "bytes": 19493,
+    "sha256": "a926a35517e492b4fbbeeaa7249fff67bbd8fd37e89fc8a2e8cffcb5128e4477"
+  },
+  "reference/game-kit/web/controller.css": {
+    "bytes": 3504,
+    "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+  },
+  "reference/game-kit/web/controller.html": {
+    "bytes": 1313,
+    "sha256": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e"
+  },
+  "reference/game-kit/web/controller.js": {
+    "bytes": 9478,
+    "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
+  },
+  "reference/joystick-games/qq-speed/build.mjs": {
+    "bytes": 1168,
+    "sha256": "a7d7ce079d58fce32556fdce53a96eb681f9bfbf8ca1062c8994f518d3767f65"
+  },
+  "reference/joystick-games/qq-speed/dist/THIRD-PARTY-NOTICES.txt": {
+    "bytes": 1978,
+    "sha256": "668bf5bacc038e30cf12087cb6dd60bc54b3903e8ba85a0b3bdba1e51b7297ac"
+  },
+  "reference/joystick-games/qq-speed/dist/tv.html": {
+    "bytes": 740041,
+    "sha256": "e02ba0e378bb51f36074234d2e1e19cc2071b33879dc245dd922623ec0b68857"
+  },
+  "reference/joystick-games/qq-speed/game.json": {
+    "bytes": 322,
+    "sha256": "366ea071a1a3129ba43e8006870bb9841e6a49a38d8b24c46b82f153b97ba980"
+  },
+  "reference/joystick-games/qq-speed/package-lock.json": {
+    "bytes": 65262,
+    "sha256": "89d88aa91aace7d12a79904cd3eca15e58e2620a47b02890ee28a526ee70f2ee"
+  },
+  "reference/joystick-games/qq-speed/package.json": {
+    "bytes": 483,
+    "sha256": "8ddbd1132675f30af9d697d7430031944b8c494bd98dca3149c54024c4471c56"
+  },
+  "reference/joystick-games/qq-speed/src/ai.js": {
+    "bytes": 5209,
+    "sha256": "03c6f22a97cfe897dda38f658d2bcd992835a5c66226211e42133e2ae82d27fc"
+  },
+  "reference/joystick-games/qq-speed/src/audio.js": {
+    "bytes": 11962,
+    "sha256": "4d670d863a9f76f63fcb1cfecfa96948524f3c008db20452aaf3e090ded51c39"
+  },
+  "reference/joystick-games/qq-speed/src/carModel.js": {
+    "bytes": 9510,
+    "sha256": "0ac207d5bf78b29a6fd3027c96460fe7c09316d2465c49f6a5a0a8cc50084ec1"
+  },
+  "reference/joystick-games/qq-speed/src/controller.js": {
+    "bytes": 1801,
+    "sha256": "6baa5ebcbc7e575fc44873e25f10aae4c1842daf4ebf114ab75dbc095d88456c"
+  },
+  "reference/joystick-games/qq-speed/src/effects.js": {
+    "bytes": 7076,
+    "sha256": "f6a7f4cb6731c220e7220215eff52770672e102a98a2bf3c6c48264e4a484b62"
+  },
+  "reference/joystick-games/qq-speed/src/hud.js": {
+    "bytes": 9623,
+    "sha256": "c827456169543017670391de5f669a913c84008b03339dc115a7a846af04eb3d"
+  },
+  "reference/joystick-games/qq-speed/src/index.html": {
+    "bytes": 25016,
+    "sha256": "8c6da3dcb91508e537f8a7152bfd7ad1d8341052cb2571b99482c76c296fa3e4"
+  },
+  "reference/joystick-games/qq-speed/src/input.js": {
+    "bytes": 3405,
+    "sha256": "882e0b318c6796c5bc0a74b80bad137da64ced0f56ad601bbfb6852f640507e0"
+  },
+  "reference/joystick-games/qq-speed/src/items.js": {
+    "bytes": 8157,
+    "sha256": "a078b59d034af2a15f208a7ad8a3fb6c301affd6b59a21453d5cd50d02b31e93"
+  },
+  "reference/joystick-games/qq-speed/src/layouts.js": {
+    "bytes": 2203,
+    "sha256": "5d2fbfc2f6f28b1c5d8c4646d12f149d057e2d305fd598a5387ea10f674b4b35"
+  },
+  "reference/joystick-games/qq-speed/src/main.js": {
+    "bytes": 48896,
+    "sha256": "0169927d75b35a6f736f0a6f7f1c2962874cc18747d45680b399865a773a6c46"
+  },
+  "reference/joystick-games/qq-speed/src/maps.js": {
+    "bytes": 4294,
+    "sha256": "c836c6fadad9c8b8425380ed970615164a06c0d29175da28caf2e286e566c69c"
+  },
+  "reference/joystick-games/qq-speed/src/props.js": {
+    "bytes": 55792,
+    "sha256": "b7a561aae6571a734545176e0cf5c873bf955c0f891d90d5a63106755dc398e6"
+  },
+  "reference/joystick-games/qq-speed/src/textures.js": {
+    "bytes": 19997,
+    "sha256": "276f6726648db8e0ba50b9d55299dc96f217d4a41f9773c988ed7d86a109f13f"
+  },
+  "reference/joystick-games/qq-speed/src/track.js": {
+    "bytes": 23950,
+    "sha256": "2305a0e17aefd312fde1c218699539f54889e11689ce4a53ea1da85ecadf37eb"
+  },
+  "reference/joystick-games/qq-speed/src/util.js": {
+    "bytes": 2161,
+    "sha256": "911a9f0c661d548b0e110c1ac7d94d67c8d4af25fd8cc0b26b0c056d9729c204"
+  },
+  "reference/joystick-games/qq-speed/src/vehicle.js": {
+    "bytes": 12765,
+    "sha256": "667b7aae414b9c19822cef59021f2619fa83be837a00c3fd5ed98edb0e425104"
+  },
+  "reference/joystick-games/qq-speed/src/world.js": {
+    "bytes": 11623,
+    "sha256": "d1db1dbb682e48e126f6b1b04f5c8720c19f4b56f1afd6b81c4a8b6be3db8090"
+  },
+  "reference/joystick-games/qq-speed/thumb.png": {
+    "bytes": 799865,
+    "sha256": "155f0ccf4278d59456b7a8641081e4556f5feafef18aa3210e0ca0a98ce758ff"
+  },
+  "reference/joystick-games/shared/web/controller-clients.js": {
+    "bytes": 7831,
+    "sha256": "d8f821b8523f19cf0a542bc506501f874944502e2746af270e36303fa643ddef"
+  },
+  "reference/joystick-games/shared/web/input.js": {
+    "bytes": 13642,
+    "sha256": "873f53fa8324dd81d6ce0806558858f20c6820b84abe7b79ad93089e7a06b286"
+  },
+  "reference/joystick-games/shared/web/input.test.mjs": {
+    "bytes": 5969,
+    "sha256": "188c91c455be5f7ee7482692de406a786e08216e57d9980ffa2fd3c0c6bb667d"
+  },
+  "reference/joystick-games/shared/web/localize-html.mjs": {
+    "bytes": 908,
+    "sha256": "1fffc71ec9e5cf7e2d7ba830f484845264461ec2e1307f03d075cd6eaf8d8c02"
+  },
+  "reference/joystick-games/shared/web/package.json": {
+    "bytes": 33,
+    "sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428"
+  },
+  "reference/joystick-games/shared/web/standard-gamepad.js": {
+    "bytes": 3465,
+    "sha256": "3ad8dac7945c5e8e691be81b734641bfc45f41dc3d7d3cc1297bdff7b79abf79"
+  },
+  "reference/joystick-games/shared/web/standard-gamepad.test.mjs": {
+    "bytes": 2293,
+    "sha256": "9dd0ede4ac97a2f0bee9c6a172016d51a5e01e47ffe2169ef9cd171b0498e142"
+  },
+  "reference/joystick-games/shared/web/zh-cn.js": {
+    "bytes": 4272,
+    "sha256": "789401274adbc2a0d69f652fc5fda03fbf67d4c89a33aec4b881237419b14ede"
+  },
+  "reference/joystick-games/shared/web/zh-cn.test.mjs": {
+    "bytes": 2576,
+    "sha256": "07bf43b0f3dd3802a8af859b11e1dfa79ffa618d1da2c9bfa60dc34d2ed6e609"
+  },
+  "reference/joystick-games/tools/android-asset-tests.py": {
+    "bytes": 17819,
+    "sha256": "e55471d530577be8d98f68231d07e23424307994e222ebe67907f65d250f5dac"
+  },
+  "reference/joystick-games/tools/android-build.py": {
+    "bytes": 15250,
+    "sha256": "65b9f87ae84997a210068ec4f8b32382912fdd04b27a79186e8bb1361969e900"
+  },
+  "reference/joystick-games/tools/android-catalog.py": {
+    "bytes": 3384,
+    "sha256": "452cd811b8574443da908539a961909a3e61ad8c500ad4790ef87a6c47aa158e"
+  },
+  "reference/joystick-games/tools/android-emulator-supervisor.py": {
+    "bytes": 26595,
+    "sha256": "acd0b0604ef2d280a430c690548f8cb848d7872fe56e5f76665e98c9f7f23236"
+  },
+  "reference/joystick-games/tools/android-environment-diagnostics.py": {
+    "bytes": 40003,
+    "sha256": "92d8b974280353a8768cf505d1b51e739f97df77d27d9720d7e7d0f2b0f3160e"
+  },
+  "reference/joystick-games/tools/android-qemu-stack.py": {
+    "bytes": 51405,
+    "sha256": "c2acd26eb58d8173b916e7896a1b6b990b076acffe14d07b1cf35a3c36ced509"
+  },
+  "reference/joystick-games/tools/android-release.py": {
+    "bytes": 11286,
+    "sha256": "6ac0551ea0ea65bd139f8172877757e3c4bcce1da4195bec025a5e17a4128a04"
+  },
+  "reference/joystick-games/tools/android-runtime-artifact-tests.py": {
+    "bytes": 15299,
+    "sha256": "fddedfa556d5b65c065e2a6f554f22b91fa52948080d09b994847eae916ff52c"
+  },
+  "reference/joystick-games/tools/android-runtime-artifact.py": {
+    "bytes": 9210,
+    "sha256": "ee5d128e3510ed59778e7e871978fc8a8345e6d7e5a8436c5bf531a0879543d5"
+  },
+  "reference/joystick-games/tools/android-runtime-copies.py": {
+    "bytes": 10373,
+    "sha256": "7ce0d4c1b3e52743d28ff4e86cbee334168f2dd9a2eca043922d1b80f99ac389"
+  },
+  "reference/joystick-games/tools/android-runtime-inputs.py": {
+    "bytes": 23328,
+    "sha256": "3d954eb28c574b979e64693e5da7dcb1450dc06050a3efe79a02220685dbd5e5"
+  },
+  "reference/joystick-games/tools/android-runtime-tests.py": {
+    "bytes": 8401,
+    "sha256": "842690c071fe3a47519fd9389ed6c9066ba99041971c4dece7783259aae1d4fd"
+  },
+  "reference/joystick-games/tools/android-tests.py": {
+    "bytes": 18128,
+    "sha256": "8bd28a16805757c4427d285d45c0f0d2966e2aab9d8dbf8a890c4faf8d0d01b1"
+  },
+  "reference/joystick-games/tools/android-url-tests.py": {
+    "bytes": 4835,
+    "sha256": "b3b294d87d8d02d1c78cbe960cd2edf3532c4f9c6644aea59b587c59b79f2a76"
+  },
+  "reference/joystick-games/tools/android-zxing-tests.py": {
+    "bytes": 6458,
+    "sha256": "98f9555b089b454a43852473fa3b6ee4da5277aa169e5271ccbd768e8f697187"
+  },
+  "reference/joystick-games/tools/android-zxing.py": {
+    "bytes": 4798,
+    "sha256": "023f4785eacb5a80a9a77bc00d2505d61df473953ea4e270564db10116332c2d"
+  },
+  "reference/joystick-games/tools/asset-policy.py": {
+    "bytes": 3418,
+    "sha256": "c316afe71b1589c0cef6a38489a814d94a918a7e1b4132876e8a65ca8a3d8fa5"
+  },
+  "reference/joystick-games/tools/fixtures/audio/LICENSE.txt": {
+    "bytes": 1068,
+    "sha256": "882aac3d7c17cc4581b88665311949b58c99b196fa56ae9c21507df4fded8a51"
+  },
+  "reference/joystick-games/tools/fixtures/audio/backfire.m4a": {
+    "bytes": 3401,
+    "sha256": "fd9de2405618d3b65b670a73c224b4ff30a8f87466a6cbb828f31e329535f8a1"
+  },
+  "reference/joystick-games/tools/fixtures/audio/backfire.opus": {
+    "bytes": 1952,
+    "sha256": "11d554b0fdf5b7be22e7e4e1066c7315b4c77954739237ecca8c9760d12b43b5"
+  },
+  "reference/joystick-games/tools/fixtures/audio/provenance.json": {
+    "bytes": 1213,
+    "sha256": "6360ce51a9eb5cc13b2a0acf79b5e012a53555a09251fbf27bf218cda6d0e1c5"
+  },
+  "tools/game-icon-crops.json": {
+    "bytes": 4088,
+    "sha256": "9c954c231f584efce3b15090042947ae5ca4072a714ae112640e995896e323dd"
+  },
+  "tools/game-icon-sources.json": {
+    "bytes": 2761,
+    "sha256": "00d76138917aaed0adf4c54150ebed523d0ee82d18be0d536fdbf51b63421674"
+  },
+  "tools/game_icons.py": {
+    "bytes": 5079,
+    "sha256": "ff40ba10f363c125fb719fb003901829c902a1e26004e292f93f6acf10b1afe7"
+  },
+  "tools/playlink-release-certificate-v2.sha256": {
+    "bytes": 65,
+    "sha256": "ec380e3fe6830d3f7c1988f6035296ab67fcb2ddd9e6183747d6d9f9322dc3f2"
+  },
+  "tools/resource_catalog.py": {
+    "bytes": 15569,
+    "sha256": "7f2ab8b8c9662f2947df186b1b03b158741290d49a93fb3d60264d3b7ac2d4a7"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "controller.css": {
+    "bytes": 3504,
+    "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
+  },
+  "controller.html": {
+    "bytes": 1313,
+    "sha256": "37e25e92a8f5079ca0156e4d0cfd91d5068465ad5be8a090a9bad9b86657968e"
+  },
+  "controller.js": {
+    "bytes": 9478,
+    "sha256": "9be6201fcba3a772354ebff545386cb6101d87e82527d2972a3af40c6d2e3e53"
+  },
+  "THIRD-PARTY-NOTICES.txt": {
+    "bytes": 1978,
+    "sha256": "668bf5bacc038e30cf12087cb6dd60bc54b3903e8ba85a0b3bdba1e51b7297ac"
+  },
+  "tv.html": {
+    "bytes": 740041,
+    "sha256": "e02ba0e378bb51f36074234d2e1e19cc2071b33879dc245dd922623ec0b68857"
+  },
+  "game-config.json": {
+    "bytes": 308,
+    "sha256": "db9299cfc3fc2af28b4135e763b63d225b76c4d39eeed4687b0ed99f1b37963c"
+  },
+  "assets-index.json": {
+    "bytes": 108,
+    "sha256": "81955bdb94ebcdc75d3768d0d9f45418fa08bbd1e8b03c20f40ffd39aa22a615"
+  }
+}

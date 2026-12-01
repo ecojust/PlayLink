@@ -1,0 +1,4 @@
+Note: /home/runner/work/_temp/unsigned/cf-transport-ship/compose-ce1eh6rp/kit/android/src/main/java/com/ecojust/gamekit/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+{"apk": "/home/runner/work/_temp/unsigned/cf-transport-ship/build/unsigned.apk", "bytes": 665487, "sha256": "7c63db3c5e61deccc1979de75f6be692d9fe349944b5a41001f27a2c3206f395", "unsigned": true}
+{"game": "cf-transport-ship", "apk": "/home/runner/work/_temp/unsigned/cf-transport-ship/unsigned.apk", "bytes": 665487, "sha256": "7c63db3c5e61deccc1979de75f6be692d9fe349944b5a41001f27a2c3206f395", "unsigned": true}
