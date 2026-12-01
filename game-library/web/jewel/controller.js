@@ -2,6 +2,11 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const english = new URLSearchParams(location.search).get('lang') === 'en';
+  if (english) {
+    document.title = 'MAGIC JEWELRY · Controller';
+    document.querySelector('.brand strong').textContent = 'MAGIC JEWELRY';
+    document.querySelector('.system-keys').setAttribute('aria-label', 'NES menu controls');
+  }
   const messages = english ? {
     "controller": "PHONE CONTROLLER",
     "status": "Game status",

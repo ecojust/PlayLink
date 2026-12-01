@@ -16982,13 +16982,13 @@
         },
         {
           "path": "web/super-mario/controller.html",
-          "bytes": 4438,
-          "sha256": "08adfe2c0592187df34ff59239e662f7ae632afa78309e73decd8f734c6011c6"
+          "bytes": 4442,
+          "sha256": "df67cb94e48d7a5a861b5077347dcccfb61294b458fcd75de2b822d6b30a6caa"
         },
         {
           "path": "web/super-mario/controller.js",
-          "bytes": 24278,
-          "sha256": "4dfd1bb8905462530a714b04b70e17d4dbb177f62b0d4bd66625cb01cc87574b"
+          "bytes": 24282,
+          "sha256": "c9b95519f5d3465f5be90aac06b7dd982be5939f4293c01a68a3e57aece2e7c7"
         },
         {
           "path": "web/super-mario/game-model.js",
@@ -18922,8 +18922,8 @@
         },
         {
           "path": "web/jackal/controller.html",
-          "bytes": 4297,
-          "sha256": "9f7b265de28a7e3d4a18a104004e2feff60935d6099fdce494badf715c43418d"
+          "bytes": 4304,
+          "sha256": "4b19f6b1d2c317df91599bc85dc839d71342d3c3d59c0e98d3c4709c23516ef1"
         },
         {
           "path": "web/jackal/controller.js",
@@ -19162,13 +19162,13 @@
         },
         {
           "path": "web/tank/controller.html",
-          "bytes": 4137,
-          "sha256": "89906fbe24ef4bed889c424665681aac7be9937cc0ecb0f493cb06dced050ba5"
+          "bytes": 4138,
+          "sha256": "cf873ffba48256ffa4774c001f0e82023f9e7c001105d2871e7ebf943ff396bb"
         },
         {
           "path": "web/tank/controller.js",
-          "bytes": 20079,
-          "sha256": "8839e44e648eb60b53be2b6d53044973283d4c3da59b51c7e6708f59cf6d5f7f"
+          "bytes": 20080,
+          "sha256": "de4c13f6686edb07d8f4a0d25c0c769d4ef08a4b524bd95e459c134cc940e74e"
         },
         {
           "path": "web/tank/game-model.js",
@@ -22330,13 +22330,13 @@
         },
         {
           "path": "web/tetris/controller.html",
-          "bytes": 4217,
-          "sha256": "784215255be90c40eff2fb3073b0b162bf37c5d1d7a1b55a3b10ae85c8ecce8e"
+          "bytes": 4227,
+          "sha256": "600bb3758c5a982eb3c82d5b1a48709df37545dbc37830dc81c822e5ed97812e"
         },
         {
           "path": "web/tetris/controller.js",
-          "bytes": 20837,
-          "sha256": "dd49c2e4b6094333ad527df57b5528f8129aa4db6e31c4252a4adfdf734230d1"
+          "bytes": 21063,
+          "sha256": "b476d36c63f06ff5c61f1247dfddebf8ced314bf82cfddfa92bbe53f47c87fab"
         },
         {
           "path": "web/tetris/game-model.js",
@@ -22426,12 +22426,12 @@
         {
           "path": "web/jewel/controller.html",
           "bytes": 4248,
-          "sha256": "9283a629db723fd63be9e8c4fca7c7db82a2bce547334e1ec144a2850de14d25"
+          "sha256": "654f6bb31381071f99a1eee9da47a210e0bdfe6c024bee22ab81896031010649"
         },
         {
           "path": "web/jewel/controller.js",
-          "bytes": 20829,
-          "sha256": "343c9fe6130a90c89d18069bdb3802b16a31d4d80f1efbe1a18d418b445e1dfc"
+          "bytes": 21069,
+          "sha256": "209c00906daf5696d079bf7f001e1f11bb13a6dc0b00cbc8c968c89e65af7b57"
         },
         {
           "path": "web/jewel/game-model.js",
