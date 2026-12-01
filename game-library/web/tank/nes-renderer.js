@@ -337,7 +337,8 @@
       const shift = Number(game.titleOffset) || 0;
       this.text(this.english ? "I-    00" : "得分 00", 16, 16 + shift);
       this.text((this.english ? "HI- " : "最高分 ") + String(game.highScore || 20000), 88, 16 + shift);
-      this.sprite("battle_city", 28, 40 + shift);
+      if (this.english) this.sprite("battle_city", 28, 40 + shift);
+      else this.chinese("坦克大战", 64, 54 + shift, C.red, 32);
       const labels = this.english ? ["1 PLAYER", "2 PLAYERS", "CONSTRUCTION"] : ["单人游戏", "双人游戏", "自建地图"];
       for (let i = 0; i < labels.length; i++)
         this.text(labels[i], 80, 128 + i * 16 + shift);

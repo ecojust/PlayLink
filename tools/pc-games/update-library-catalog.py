@@ -50,7 +50,7 @@ def build(root):
             if not credit or not all(isinstance(credit.get(key), str) and credit[key].strip()
                                      for key in ('title', 'author', 'source')):
                 raise ValueError(f'Missing original game title, author or source: {ident}')
-            entry = {'id': ident, 'zh': credit['title'], 'en': credit.get('titleEn', credit['title']),
+            entry = {'id': ident, 'zh': credit.get('titleZh', credit['title']), 'en': credit.get('titleEn', credit['title']),
                      'author': credit['author'], 'category': category}
             for key in ('upstream', 'playUrl', 'versionCode'):
                 if key in game:

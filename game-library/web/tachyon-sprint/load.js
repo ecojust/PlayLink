@@ -12,10 +12,37 @@
     const bytes = await response.arrayBuffer();
     const hash = await crypto.subtle.digest('SHA-256', bytes);
     if (Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('') !== digest) {
-      throw Error(name + ' integrity check failed');
+      throw Error(name + ' 完整性校验失败');
     }
     return new TextDecoder().decode(bytes);
   }
+
+  const labels = new Map([
+    ['Tachyon Sprint', '快子冲刺'],
+    ['Built for a keyboard and a big screen. Play it on a computer.', '建议在电脑上使用键盘和大屏幕游玩。'],
+    ['Send the link to my computer', '将链接发送到电脑'],
+    ['Copy link', '复制链接'],
+    ['Try it here anyway ', '仍在此设备上游玩 '],
+    ['· a large download', '· 下载量较大'],
+    ['Place', '名次'],
+    ['Time trial', '计时赛'],
+    ['Lap', '圈数'],
+    ['Ahead', '领先'],
+    ['Behind', '落后'],
+    ['WRONG WAY', '逆向行驶'],
+    ['Time', '用时'],
+    ['Last', '上一圈'],
+    ['Best', '最快圈'],
+    ['Penalty ', '罚时 '],
+    ['Gear', '挡位'],
+    ['Revs × 1000', '转速 × 1000'],
+    ['hold ', '按住 '],
+    ['Damage', '车损'],
+    ['PAUSE ', '暂停 '],
+    ['Downloading the game', '正在下载游戏'],
+    ['Warm up while it loads: the race starts under these lights. Press Space when they go out.',
+      '加载期间可以练习起步。信号灯熄灭时按空格键出发。'],
+  ]);
 
   try {
     let [page, config] = await Promise.all([
@@ -33,12 +60,15 @@
     // The pinned page uses its own local single-player game, menus and renderer.
     // Leave leaderboards and deployment-specific analytics out of this edition.
     config += "\nwindow.TACHYON_DEPLOY.api = ''; window.TACHYON_DEPLOY.count.key = '';\n";
+    page = page.replace('<html lang="en">', '<html lang="zh-CN">')
+      .replace(/>([^<>]+)(?=<)/g, (original, label) =>
+        labels.has(label) ? '>' + labels.get(label) : original);
     page = page.replace('<script src="config.js"></script>', () =>
       '<script id="release-config">' + config + '</script><script src="./controls.js"></script>');
     document.open();
     document.write(page);
     document.close();
   } catch (error) {
-    document.querySelector('main').textContent = 'Tachyon Sprint could not load. ' + error.message;
+    document.querySelector('main').textContent = '快子冲刺加载失败。' + error.message;
   }
 })();

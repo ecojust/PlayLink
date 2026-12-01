@@ -1,6 +1,6 @@
 /* Game-specific configuration; all room and exit cleanup lives in runtime.js. */
 startTvGame({
-  chineseTitle: "Magic Jewelry", title: "Magic Jewelry", bridge: "JewelHost", api: "JewelTV",
+  chineseTitle: "钻石方块", title: "Magic Jewelry", bridge: "JewelHost", api: "JewelTV",
   actions: { a: ["换序", "CYCLE"], b: ["换序", "CYCLE"] },
   createGame: function () {
     var saved = {};

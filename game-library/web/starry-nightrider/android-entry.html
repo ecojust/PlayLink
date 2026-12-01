@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-tv-game>
+<html lang="zh-CN" data-tv-game>
   <head><script src="../puretv-gamepad.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <title>Starry Nightrider</title>
+    <title>星空夜行者</title>
     <meta name="description" content="Ride a bicycle through Van Gogh’s The Starry Night: collect the orbs, carry them to the steeple, and beat your best score." />
     <link rel="canonical" href="https://starrynightrider.com/" />
     <meta name="theme-color" content="#0b1a5c" />
@@ -26,11 +26,11 @@
       <div id="frame"></div>
       <div id="frame-lip"></div>
       <div id="plaque">
-        <h1>Starry Nightrider</h1>
-        <p class="sub">after Vincent van Gogh &middot; <em>The Starry Night</em>, 1889</p>
-        <button id="enter" type="button">Step into the painting</button>
-        <button id="enter-vr" class="hidden" type="button">Ride in VR</button>
-        <button id="open-board" type="button">Local score</button>
+        <h1>星空夜行者</h1>
+        <p class="sub">取材自文森特·梵高的<em>星月夜</em>, 1889</p>
+        <button id="enter" type="button">走进画中</button>
+        <button id="enter-vr" class="hidden" type="button">在 VR 中骑行</button>
+        <button id="open-board" type="button">本地成绩</button>
         <p id="lifetime" class="hidden"></p>
       </div>
       <a id="handle" href="https://x.com/ebbyamir" target="_blank" rel="noopener">@ebbyamir</a>
@@ -38,64 +38,64 @@
 
     <div id="hud" class="hidden">
       <div id="stars"><span class="glyph">✦</span><span id="star-count">0</span><span id="mult"></span></div>
-      <div id="bank"><span id="bank-count">0</span> delivered</div>
+      <div id="bank"><span id="bank-count">0</span> 个光球已送达</div>
       <div id="hyper"><div id="hyper-fill"></div></div>
       <div id="trick"><span id="trick-name"></span><span id="trick-points"></span></div>
       <div id="brief">
-        <p class="lead">Collect as many orbs as you can<br />and carry them into the steeple.</p>
+        <p class="lead">收集尽可能多的光球，<br />并把它们送进尖塔。</p>
       </div>
       <div id="finish">
-        <p><strong id="finish-score">0</strong> delivered. Finished for the night?</p>
+        <p><strong id="finish-score">0</strong> 个光球已送达。今晚就到这里吗？</p>
         <div class="row">
-          <button id="finish-yes" type="button">Finish Game</button>
-          <button id="finish-no" type="button">Continue riding</button>
+          <button id="finish-yes" type="button">结束游戏</button>
+          <button id="finish-no" type="button">继续骑行</button>
         </div>
-        <p class="keys for-keys"><kbd>Enter</kbd> to finish</p>
+        <p class="keys for-keys"><kbd>Enter</kbd> 结束游戏</p>
       </div>
-      <div id="riders"><span class="dot"></span><span id="riders-count">1</span><span id="riders-label">rider in the painting</span><span id="riders-best"></span></div>
+      <div id="riders"><span class="dot"></span><span id="riders-count">1</span><span id="riders-label">名骑手在画中</span><span id="riders-best"></span></div>
       <div id="guide">
         <span id="guide-arrow">↑</span>
-        <span id="guide-label">The Steeple</span>
+        <span id="guide-label">尖塔</span>
         <span id="guide-dist"></span>
       </div>
       <div id="hint">
         <!-- the keys, where they lie on the keyboard -->
         <div class="kb-row kb-top">
-          <kbd data-code="KeyW"><b>W</b><i>pedal</i></kbd>
-          <kbd data-code="KeyE"><b>E</b><i>trick</i></kbd>
-          <kbd data-code="KeyR"><b>R</b><i>talk</i></kbd>
-          <kbd data-code="KeyT"><b>T</b><i>theater</i></kbd>
+          <kbd data-code="KeyW"><b>W</b><i>踩踏</i></kbd>
+          <kbd data-code="KeyE"><b>E</b><i>特技</i></kbd>
+          <kbd data-code="KeyR"><b>R</b><i>交谈</i></kbd>
+          <kbd data-code="KeyT"><b>T</b><i>观景</i></kbd>
         </div>
         <div class="kb-row kb-home">
-          <kbd data-code="KeyA"><b>A</b><i>left</i></kbd>
-          <kbd data-code="KeyS"><b>S</b><i>brake</i></kbd>
-          <kbd data-code="KeyD"><b>D</b><i>right</i></kbd>
-          <kbd data-code="KeyF"><b>F</b><i>walk</i></kbd>
-          <kbd data-code="Enter" class="enter"><b>Enter</b><i>chat</i></kbd>
+          <kbd data-code="KeyA"><b>A</b><i>左转</i></kbd>
+          <kbd data-code="KeyS"><b>S</b><i>刹车</i></kbd>
+          <kbd data-code="KeyD"><b>D</b><i>右转</i></kbd>
+          <kbd data-code="KeyF"><b>F</b><i>步行</i></kbd>
+          <kbd data-code="Enter" class="enter"><b>Enter</b><i>聊天</i></kbd>
         </div>
         <div class="kb-row kb-space">
-          <kbd data-code="Space" class="space"><b>Space</b><i>leap &nbsp;·&nbsp; tap ×3 to fly</i></kbd>
+          <kbd data-code="Space" class="space"><b>Space</b><i>跳跃 · 连按三次飞行</i></kbd>
         </div>
       </div>
       <div id="pad">
         <div id="stick"><div id="stick-knob"></div></div>
         <!-- how the stick is used, shown on a phone's first rides: a ghost of it, worked by an unseen thumb -->
         <div id="stick-demo" aria-hidden="true"><div class="ring"><div class="knob"></div></div></div>
-        <button id="pad-jump" type="button">Leap</button>
+        <button id="pad-jump" type="button">跳跃</button>
       </div>
       <div id="corner">
-        <button id="btn-chat" type="button" title="Say something to the riders nearby (Enter)">✎</button>
-        <button id="btn-theater" type="button" title="Theater mode: hide the game and just ride (T)">☾</button>
-        <button id="btn-walk" type="button" title="Get off and walk, or back on the bicycle (F)">⇅</button>
-        <button id="btn-sound" type="button" title="Sound (M)">♪</button>
-        <button id="btn-gallery" type="button" title="Back to the gallery (Esc)">▢</button>
+        <button id="btn-chat" type="button" title="与附近骑手聊天（Enter）">✎</button>
+        <button id="btn-theater" type="button" title="观景模式：隐藏游戏界面（T）">☾</button>
+        <button id="btn-walk" type="button" title="切换骑行与步行（F）">⇅</button>
+        <button id="btn-sound" type="button" title="声音（M）">♪</button>
+        <button id="btn-gallery" type="button" title="返回画廊（Esc）">▢</button>
       </div>
       <!-- lines said by the riders nearby, each over whoever said it; and the box a line is typed in -->
       <div id="bubbles"></div>
       <!-- beside one of the townsfolk: who can be spoken to -->
-      <button id="talk-tip" type="button"><kbd>R</kbd><span id="talk-who">talk</span></button>
+      <button id="talk-tip" type="button"><kbd>R</kbd><span id="talk-who">交谈</span></button>
       <form id="chat" autocomplete="off">
-        <input id="chat-input" name="line" maxlength="90" spellcheck="false" autocapitalize="sentences" enterkeyhint="send" placeholder="Say something to the riders nearby…" />
+        <input id="chat-input" name="line" maxlength="90" spellcheck="false" autocapitalize="sentences" enterkeyhint="send" placeholder="与附近骑手聊天…" />
       </form>
       <div id="map"></div>
       <div id="toast"></div>
@@ -104,9 +104,9 @@
     <!-- the leaderboard: the score just ridden, a field for an X handle, the table -->
     <div id="board" class="hidden">
       <div class="card">
-        <h2 id="board-title">Leaderboard</h2>
+        <h2 id="board-title">排行榜</h2>
         <div id="board-you">
-          <p class="score">Your score <strong id="board-score">0</strong></p>
+          <p class="score">你的得分 <strong id="board-score">0</strong></p>
 
         </div>
         <p id="board-msg"></p>
@@ -114,8 +114,8 @@
         <p id="board-empty" class="hidden"></p>
         <p id="board-count"></p>
         <div class="row">
-          <button id="board-again" type="button">Ride again</button>
-          <button id="board-back" type="button">Close</button>
+          <button id="board-again" type="button">再次骑行</button>
+          <button id="board-back" type="button">关闭</button>
         </div>
       </div>
     </div>
@@ -132,8 +132,8 @@
           <p class="sub" id="p-sub"></p>
           <p class="how" id="p-how"></p>
           <div class="row">
-            <button id="p-play" type="button">Play</button>
-            <button id="p-back" type="button">Back to the town</button>
+            <button id="p-play" type="button">开始</button>
+            <button id="p-back" type="button">返回小镇</button>
           </div>
           <p class="best" id="p-best"></p>
         </div>
@@ -144,7 +144,7 @@
         <div id="p-note"></div>
         <div id="p-custom"></div>
         <div id="p-labels"></div>
-        <button id="p-leave" type="button" title="Back to the town (Esc)">▢</button>
+        <button id="p-leave" type="button" title="返回小镇（Esc）">▢</button>
       </div>
       <div id="p-result">
         <div class="card">
@@ -154,8 +154,8 @@
           <p id="p-r-best"></p>
           <p id="p-r-reward"></p>
           <div class="row">
-            <button id="p-again" type="button">Play again</button>
-            <button id="p-done" type="button">Back to the town</button>
+            <button id="p-again" type="button">再玩一次</button>
+            <button id="p-done" type="button">返回小镇</button>
           </div>
         </div>
       </div>

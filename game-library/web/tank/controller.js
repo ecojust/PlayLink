@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const english = new URLSearchParams(location.search).get('lang') === 'en';
-  document.title = english ? "Battle City · Controller" : "Battle City · 手机手柄";
+  document.title = english ? "Battle City · Controller" : "坦克大战 · 手机手柄";
   document.querySelector(".brand strong").textContent = english ? "Battle City" : "Battle City";
   document.querySelector(".system-keys").setAttribute("aria-label", english ? "NES menu controls" : "游戏菜单按键");
   const messages = english ? {

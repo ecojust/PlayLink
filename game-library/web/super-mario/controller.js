@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const english = new URLSearchParams(location.search).get('lang') === 'en';
-  document.title = english ? "Super Mario Bros. · Controller" : "Super Mario Bros. · 手机手柄";
+  document.title = english ? "Super Mario Bros. · Controller" : "超级马里奥兄弟 · 手机手柄";
   document.querySelector(".brand strong").textContent = english ? "Super Mario Bros." : "Super Mario Bros.";
   document.querySelector(".system-keys").setAttribute("aria-label", english ? "NES menu controls" : "游戏菜单按键");
   const messages = english ? {
