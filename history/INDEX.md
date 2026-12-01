@@ -114,3 +114,5 @@
 | [2026-12-01-community-qr](2026-12-01-community-qr.md) | completed | README软件定位、下载量徽章及群二维码 | 中英文README与无头像二维码已完成，注明有效期。 |
 
 | [2026-12-01-platform-badges](2026-12-01-platform-badges.md) | completed | README三端、手柄与电视徽章 | 中英文首行补齐五枚支持徽章，保留下载量。 |
+
+| [2026-12-01-controller-icon](2026-12-01-controller-icon.md) | completed | Controller徽章手柄图标 | 中英文README同步使用手柄SVG图标。 |
