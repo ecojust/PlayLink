@@ -9306,7 +9306,7 @@
         {
           "path": "web/clawd-pop/android-entry.html",
           "bytes": 223490,
-          "sha256": "970b505cf00a80da1446d153c7b9e5a17cac3cefa127f96e80c51f91e8aab1be"
+          "sha256": "025d3f2fb2958415b1f12c79e94ea12cf99f946d860de424eb7d1465427a43a7"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9381,7 +9381,7 @@
         {
           "path": "web/clawd-pop/tv.html",
           "bytes": 223641,
-          "sha256": "ac2c52c77b06ac5830c8681c06608849d8373e23097feb0d3112dd40ed66aea6"
+          "sha256": "b44173f6232021a9b72d23860a823cebcdbfd60035b6ef4eaa45e3c8fc536089"
         },
         {
           "path": "web/clawd-pop/webgl.js",
