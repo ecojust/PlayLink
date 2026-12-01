@@ -12,12 +12,14 @@
     "titleEn": "Used Car Racing TV"
   },
   "backroad-rally": {
-    "title": "backroad rally",
+    "title": "乡野拉力",
+    "titleEn": "backroad rally",
     "author": "jason-c-dev",
     "source": "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/README.md"
   },
   "ponpoko-kart": {
-    "title": "ぽんぽこカート",
+    "title": "狸猫卡丁车",
+    "titleEn": "ぽんぽこカート",
     "author": "たぬ",
     "source": "https://github.com/tanuu5/ponpoko-kart/blob/88edb72d25c2f957431cc4d12547d3138d1bca48/index.html"
   },
@@ -27,32 +29,38 @@
     "source": "https://github.com/zhuqipaopao-maker/night-racer-public/blob/3a432cd3bf059dbaaa00d700f0f83e0e5313d40b/README.md"
   },
   "penguintrack": {
-    "title": "Penguintrack",
+    "title": "企鹅雪道",
+    "titleEn": "Penguintrack",
     "author": "SilverNinja71",
     "source": "https://github.com/SilverNinja71/Penguin-Track/blob/0369367ff5aa76902bdf0736e4644efbbd3f1d82/README.md"
   },
   "last-track": {
-    "title": "Last Track",
+    "title": "末路战车",
+    "titleEn": "Last Track",
     "author": "Alexander Uspenskiy",
     "source": "https://github.com/alexander-uspenskiy/LastTrack/blob/7fdf7cfb6affb84748e11980f837255b12130bb7/README.md"
   },
   "dirt-crown": {
-    "title": "Dirt Crown",
+    "title": "尘土王冠",
+    "titleEn": "Dirt Crown",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/blob/a7051c34fe2e7550fd206e6272f758df171855b0/game-069/index.html"
   },
   "turbo-kart-rush": {
-    "title": "Turbo Kart Rush",
+    "title": "涡轮卡丁车冲刺",
+    "titleEn": "Turbo Kart Rush",
     "author": "BridgeMind",
     "source": "https://github.com/bridge-mind/turbo-kart-rush/blob/6c0456c7642447eae29e0832e7e542fec07ec07d/README.md"
   },
   "kart-rush": {
-    "title": "Kart Rush",
+    "title": "卡丁狂飙",
+    "titleEn": "Kart Rush",
     "author": "stevkazt",
     "source": "https://github.com/stevkazt/kart-rush/blob/4b0cf276d84e76171feb765d87b5e8a6159cc421/index.html"
   },
   "kart-royale": {
-    "title": "Kart Royale",
+    "title": "海湾卡丁车",
+    "titleEn": "Kart Royale",
     "author": "Ryan Campbell",
     "source": "https://github.com/ryancampbell/kart-royale/blob/036c0efb025f5ecf8fc31c405e9d818c61e03e21/README.md"
   },
@@ -62,17 +70,20 @@
     "source": "https://github.com/riba2534/claude-opus-5-5-demo/blob/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/README.md"
   },
   "turbo-kart-rally": {
-    "title": "Turbo Kart Rally",
+    "title": "涡轮卡丁拉力赛",
+    "titleEn": "Turbo Kart Rally",
     "author": "BridgeMind",
     "source": "https://github.com/bridge-mind/turbo-kart-rally/blob/c52aca3f10c7995884c316810cac6514daa40e9c/README.md"
   },
   "dolmus": {
-    "title": "Dolmuş",
+    "title": "伊斯坦布尔小巴",
+    "titleEn": "Dolmuş",
     "author": "Furkiozknn",
     "source": "https://github.com/Furkiozknn/dolmus/blob/9a44c78e550e721042a557f5cf580dfedefb57a0/index.html"
   },
   "horizon-drive": {
-    "title": "Horizon Drive",
+    "title": "地平线驾驶",
+    "titleEn": "Horizon Drive",
     "author": "vuyp",
     "source": "https://github.com/vuyp/horizon-drive/blob/e5268c2f6b5ba4d916cccf08026a398b77bc1c85/README.md"
   },
@@ -83,12 +94,14 @@
     "titleEn": "Lujiazui Drive"
   },
   "maad-maxxing": {
-    "title": "MAAD MAXXING",
+    "title": "狂野追逐",
+    "titleEn": "MAAD MAXXING",
     "author": "Andrew Blumson",
     "source": "https://maad-maxxing.vercel.app/"
   },
   "starry-nightrider": {
-    "title": "Starry Nightrider",
+    "title": "星夜骑行",
+    "titleEn": "Starry Nightrider",
     "author": "@ebbyamir",
     "source": "https://starrynightrider.com/"
   },
@@ -104,32 +117,38 @@
     "source": "https://github.com/riba2534/claude-opus-5-5-demo/blob/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/cf-transport-ship/src/index.html"
   },
   "clawd-pop": {
-    "title": "Clawd Pop 3D",
+    "title": "爆裂实验室 3D",
+    "titleEn": "Clawd Pop 3D",
     "author": "VibezZzCoder / Clawd Pop 3D contributors",
     "source": "https://github.com/VibezZzCoder/clawd-pop/blob/d79750b5e2afec99b42680471b2dd5ff7d2f5f79/LICENSE"
   },
   "operation-ironhold": {
-    "title": "Operation Ironhold",
+    "title": "铁垒行动",
+    "titleEn": "Operation Ironhold",
     "author": "StarKnightt",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/operation-ironhold/NOTICE.md"
   },
   "kindle": {
-    "title": "KINDLE",
+    "title": "星球点灯人",
+    "titleEn": "KINDLE",
     "author": "Tony Downey",
     "source": "https://github.com/TonyDowney/kindle/tree/dfe9240c75e50a9e77719f361b48719f078e8f28"
   },
   "nerd-of-duty": {
-    "title": "NERD OF DUTY",
+    "title": "账本保卫战",
+    "titleEn": "NERD OF DUTY",
     "author": "Fintech NerdCon / Matt Shumer",
     "source": "https://github.com/sytaylor/nerd-of-duty/blob/1bd18d4e0c4c5116ffc3ae229bd0261cbd744148/README.md"
   },
   "gogh-strike": {
-    "title": "Gogh Strike",
+    "title": "梵高突击",
+    "titleEn": "Gogh Strike",
     "author": "Peter and Gogh Strike contributors",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/gogh-strike/NOTICE.md"
   },
   "claude-of-tanks": {
-    "title": "Claude of Tanks",
+    "title": "克劳德坦克",
+    "titleEn": "Claude of Tanks",
     "author": "Kevin B. Liu",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/claude-of-tanks/NOTICE.md"
   },
@@ -139,77 +158,92 @@
     "source": "https://github.com/jbang2004/long-wind"
   },
   "saltline": {
-    "title": "Saltline",
+    "title": "盐线",
+    "titleEn": "Saltline",
     "author": "Claude Fable 5.2 / Felix Rieseberg",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/game-library/web/saltline/NOTICE.md"
   },
   "valle-morta": {
-    "title": "Valle Morta",
+    "title": "死亡山谷",
+    "titleEn": "Valle Morta",
     "author": "Leonxlnx / Valle Morta contributors",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/game-library/web/valle-morta/README.md"
   },
   "wildbrush": {
-    "title": "Wildbrush",
+    "title": "荒野之笔",
+    "titleEn": "Wildbrush",
     "author": "Orb",
     "source": "https://github.com/orbworlds/wildbrush/tree/37b03811bedab2b34a2925120d4d863a3444fc3b"
   },
   "openaero-dfw": {
-    "title": "OpenAero DFW",
+    "title": "达拉斯飞行模拟",
+    "titleEn": "OpenAero DFW",
     "author": "Mutaaf Aziz",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/openaero-dfw/NOTICE.md"
   },
   "nova-lancer": {
-    "title": "NOVA LANCER",
+    "title": "新星枪骑兵",
+    "titleEn": "NOVA LANCER",
     "author": "たぬ",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/nova-lancer/NOTICE.md"
   },
   "super-mario": {
-    "title": "Super Mario Bros.",
+    "title": "超级马里奥兄弟",
+    "titleEn": "Super Mario Bros.",
     "author": "Nintendo",
     "source": "https://www.nintendo.com/jp/famicom/software/smb1/index.html"
   },
   "jackal": {
-    "title": "Jackal",
+    "title": "赤色要塞",
+    "titleEn": "Jackal",
     "author": "Konami",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/jackal/README.md"
   },
   "tank": {
-    "title": "Battle City",
+    "title": "坦克大战",
+    "titleEn": "Battle City",
     "author": "Namco",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/tank/README.md"
   },
   "glup": {
-    "title": "GLUP — Nila y el pez gato",
+    "title": "沼泽猫鱼",
+    "titleEn": "GLUP — Nila y el pez gato",
     "author": "gavilanbe",
     "source": "https://github.com/gavilanbe/glup/tree/db4bc2cf502b9b53bd06fe65491215ea2324ef82"
   },
   "kaboom-arena": {
-    "title": "Kaboom Arena",
+    "title": "爆破竞技场",
+    "titleEn": "Kaboom Arena",
     "author": "Jan Roudaut",
     "source": "https://github.com/janroudaut/kaboom-arena/commit/b9191f6f045e4153ec238a47969a21621a940713"
   },
   "mechapede": {
-    "title": "Mechapede",
+    "title": "机甲蜈蚣",
+    "titleEn": "Mechapede",
     "author": "David Bachman",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/reference/joystick-games/mechapede/NOTICE.md"
   },
   "marti": {
-    "title": "Martı · Seagull Run",
+    "title": "博斯普鲁斯海鸥",
+    "titleEn": "Martı · Seagull Run",
     "author": "Furkiozknn",
     "source": "https://github.com/Furkiozknn/marti/tree/044a43c279e6295b580e22c6ec14260b9323fb56"
   },
   "emberbrood": {
-    "title": "Emberbrood",
+    "title": "余烬龙裔",
+    "titleEn": "Emberbrood",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-038"
   },
   "lumenrift": {
-    "title": "LUMENRIFT",
+    "title": "光隙守望",
+    "titleEn": "LUMENRIFT",
     "author": "WhiteBlackGoose / Claude",
     "source": "https://github.com/WhiteBlackGoose/Lumenrift/tree/4081ca0ea41f7904d44746eebcd1d28d3be963a0"
   },
   "starfall": {
-    "title": "Starfall",
+    "title": "星落舰队",
+    "titleEn": "Starfall",
     "author": "Mike Luan",
     "source": "https://github.com/e01-ai/starfall/blob/f062c9b2b7e770e184a328bcf7f2bf216554d3ee/README.md"
   },
@@ -220,72 +254,86 @@
     "titleEn": "Emberwake"
   },
   "tetris": {
-    "title": "Tetris",
+    "title": "俄罗斯方块",
+    "titleEn": "Tetris",
     "author": "Alexey Pajitnov",
     "source": "https://tetris.com/"
   },
   "jewel": {
-    "title": "Magic Jewelry",
+    "title": "钻石方块",
+    "titleEn": "Magic Jewelry",
     "author": "Hwang Shinwei",
     "source": "https://en.wikipedia.org/wiki/Hwang_Shinwei"
   },
   "alchemists-lattice": {
-    "title": "Alchemist's Lattice",
+    "title": "炼金方阵",
+    "titleEn": "Alchemist's Lattice",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-027"
   },
   "story-thief": {
-    "title": "The Story Thief of Greymantle",
+    "title": "灰斗篷山的故事大盗",
+    "titleEn": "The Story Thief of Greymantle",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-044"
   },
   "bumble-basket": {
-    "title": "Bumble Basket",
+    "title": "蜜蜂果篮",
+    "titleEn": "Bumble Basket",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-058"
   },
   "starsling": {
-    "title": "STARSLING",
+    "title": "星际弹弓",
+    "titleEn": "STARSLING",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-102"
   },
   "solder-and-rain": {
-    "title": "Solder & Rain",
+    "title": "雨夜维修铺",
+    "titleEn": "Solder & Rain",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-105"
   },
   "oathstones": {
-    "title": "Oathstones",
+    "title": "誓约宝石",
+    "titleEn": "Oathstones",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-108"
   },
   "neon-arcana": {
-    "title": "NEON ARCANA",
+    "title": "霓虹秘仪",
+    "titleEn": "NEON ARCANA",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-111"
   },
   "atlas-of-ink": {
-    "title": "Atlas of Ink",
+    "title": "墨绘地图集",
+    "titleEn": "Atlas of Ink",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-123"
   },
   "starbase-spooky": {
-    "title": "Starbase Spooky",
+    "title": "幽灵空间站",
+    "titleEn": "Starbase Spooky",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-130"
   },
   "sugarplum-drop": {
-    "title": "Sugarplum Drop",
+    "title": "糖梅落落",
+    "titleEn": "Sugarplum Drop",
     "author": "Andrew Wooldridge",
     "source": "https://github.com/triptych/web-games-andrew/tree/a7051c34fe2e7550fd206e6272f758df171855b0/game-078"
   },
   "bloom-hop": {
-    "title": "Bloom Hop",
+    "title": "莲池跃蛙",
+    "titleEn": "Bloom Hop",
     "author": "zeveck",
     "source": "https://github.com/zeveck/bloom-hop/tree/9642dc350515038081948a10c95394b388618c76"
   },
   "tachyon-sprint": {
-    "title": "Tachyon Sprint",
+    "title": "超光速冲刺",
+    "titleEn": "Tachyon Sprint",
     "author": "Satyam Kumar (@_satyam_ai)",
     "source": "https://github.com/satyam-fp/race/tree/48623f4acf86ca3a7e1747c94b9cb25733b4ca13/v2"
   },

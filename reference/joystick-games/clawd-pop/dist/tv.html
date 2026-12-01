@@ -4322,12 +4322,12 @@ globalThis.PlayLinkChinese.install({
              on once the game code has arrived (`setBootStage`). -->
         <div class="boot-status">
           <span class="boot-label"><span class="boot-text">
-            <span class="boot-msg boot-msg-download">Downloading game</span>
-            <span class="boot-msg boot-msg-slow">Still downloading…</span>
-            <span class="boot-msg boot-msg-stuck">Slow connection — try reloading</span>
-            <span class="boot-msg boot-msg-build">Building laboratory</span>
-            <span class="boot-msg boot-msg-compile">Warming up shaders</span>
-            <span class="boot-msg boot-msg-rebuild">Rebuilding laboratory</span>
+            <span class="boot-msg boot-msg-download">正在下载游戏</span>
+            <span class="boot-msg boot-msg-slow">仍在下载…</span>
+            <span class="boot-msg boot-msg-stuck">连接较慢，请尝试重新加载</span>
+            <span class="boot-msg boot-msg-build">正在生成实验室</span>
+            <span class="boot-msg boot-msg-compile">正在预热着色器</span>
+            <span class="boot-msg boot-msg-rebuild">正在重建实验室</span>
           </span></span>
           <span class="boot-bar"><b></b><i></i></span>
         </div>
@@ -4397,8 +4397,8 @@ globalThis.PlayLinkChinese.install({
              interactive, one at a time. -->
         <div id="coach" role="status" aria-live="polite"><div class="coach-chip" id="coach-chip"></div></div>
         <div id="capture-hint" hidden>
-          <span class="ch-long">Mouse not captured — <b>click</b> to capture, or <b>trackpad click&nbsp;and&nbsp;drag</b> to aim</span>
-          <span class="ch-short"><b>Click</b> to capture the mouse</span>
+          <span class="ch-long">鼠标未锁定，请<b>点击</b>锁定鼠标，或<b>按住触控板并拖动</b>来瞄准</span>
+          <span class="ch-short"><b>点击</b>锁定鼠标</span>
         </div>
         <div id="diagnostics">
           <div id="debug" hidden></div>
@@ -4459,8 +4459,8 @@ globalThis.PlayLinkChinese.install({
            stays in view on the right; narrow screens stack it centred. -->
       <div class="overlay overlay-live title-screen" id="screen-title" role="dialog" aria-labelledby="title-name">
         <div class="menu-panel title-panel stagger">
-          <div class="title-kicker"><span class="kicker-lamp" aria-hidden="true"></span>Specimen containment facility</div>
-          <div class="title" id="title-name" role="heading" aria-level="1" aria-label="Clawd Pop 3D">
+          <div class="title-kicker"><span class="kicker-lamp" aria-hidden="true"></span>标本收容设施</div>
+          <div class="title" id="title-name" role="heading" aria-level="1" aria-label="爆裂实验室 3D">
             <div class="title-main" aria-hidden="true">
               <span class="title-clawd">CLAWD</span>
               <span class="title-line2"><span class="title-pop">POP</span><span class="title-3d">3D</span></span>
@@ -4468,21 +4468,21 @@ globalThis.PlayLinkChinese.install({
           </div>
           <div class="tagline">封锁失效 <span class="tagline-sub">深入实验室，抵达核心</span></div>
           <div class="btn-row title-actions">
-            <button class="btn btn-primary" id="btn-start" data-autofocus aria-describedby="start-desc">进入实验室<small class="btn-sub" id="start-desc"><span class="sub-idle">A new lab every run</span><span class="sub-busy">Building laboratory…</span></small><span class="btn-load" aria-hidden="true"></span></button>
-            <button class="btn btn-daily" id="btn-daily" aria-describedby="daily-desc">每日挑战<small class="btn-sub" id="daily-desc"><span class="sub-idle">Same lab for every player today</span><span class="sub-busy">Building today's lab…</span></small><span class="btn-load" aria-hidden="true"></span></button>
+            <button class="btn btn-primary" id="btn-start" data-autofocus aria-describedby="start-desc">进入实验室<small class="btn-sub" id="start-desc"><span class="sub-idle">每次行动都会生成新的实验室</span><span class="sub-busy">正在生成实验室…</span></small><span class="btn-load" aria-hidden="true"></span></button>
+            <button class="btn btn-daily" id="btn-daily" aria-describedby="daily-desc">每日挑战<small class="btn-sub" id="daily-desc"><span class="sub-idle">今天所有玩家使用相同的地图</span><span class="sub-busy">正在生成今日地图…</span></small><span class="btn-load" aria-hidden="true"></span></button>
             <button class="btn" id="btn-options">选项</button>
           </div>
           <div class="title-records" id="title-records" hidden></div>
           <div class="hint hint-desktop">
-            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp;·&nbsp; mouse aim
-            &nbsp;·&nbsp; click fire<br />
-            <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>Space</kbd> dash
-            &nbsp;·&nbsp; <kbd>Esc</kbd> pause &nbsp;·&nbsp; <kbd>M</kbd> mute
+            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 &nbsp;·&nbsp; 鼠标瞄准
+            &nbsp;·&nbsp; 点击射击<br />
+            <kbd>Shift</kbd> 冲刺 &nbsp;·&nbsp; <kbd>Space</kbd> 闪避
+            &nbsp;·&nbsp; <kbd>Esc</kbd> 暂停 &nbsp;·&nbsp; <kbd>M</kbd> 静音
           </div>
           <div class="hint hint-touch">
-            Left stick moves &nbsp;·&nbsp; push past the rim to run<br />
-            Drag right to aim &nbsp;·&nbsp; hold <b>Fire</b> and slide to shoot while turning
-            &nbsp;·&nbsp; <b>Dash</b> dodges
+            左摇杆移动 &nbsp;·&nbsp; 推至外圈奔跑<br />
+            拖动屏幕右侧瞄准 &nbsp;·&nbsp; 按住<b>射击</b>并滑动可边射击边转向
+            &nbsp;·&nbsp; 点按<b>闪避</b>躲避攻击
           </div>
           <div class="pad-controls">↑↓ 前后 · ←→ 转向 · A 射击 · B 闪避<br>X + 方向 平移 / 仰俯 · Y 奔跑 · START 暂停</div><div class="orientation-note">Landscape plays best — portrait works too</div>
           <div class="project-credit">A fan project by <a href="https://github.com/VibezZzCoder/clawd-pop" target="_blank" rel="noopener noreferrer">VibezZzCoder</a></div>

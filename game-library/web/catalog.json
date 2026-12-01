@@ -433,7 +433,7 @@
     },
     {
       "id": "backroad-rally",
-      "zh": "backroad rally",
+      "zh": "乡野拉力",
       "en": "backroad rally",
       "author": "jason-c-dev",
       "category": "racing",
@@ -2178,7 +2178,7 @@
     },
     {
       "id": "ponpoko-kart",
-      "zh": "ぽんぽこカート",
+      "zh": "狸猫卡丁车",
       "en": "ぽんぽこカート",
       "author": "たぬ",
       "category": "racing",
@@ -2533,7 +2533,7 @@
     },
     {
       "id": "penguintrack",
-      "zh": "Penguintrack",
+      "zh": "企鹅雪道",
       "en": "Penguintrack",
       "author": "SilverNinja71",
       "category": "racing",
@@ -2546,8 +2546,8 @@
         },
         {
           "path": "web/penguintrack/android-entry.html",
-          "bytes": 119605,
-          "sha256": "ab8461b2c5490f62327e94970ec46c00cd1554d989ba284cc02d9571de300876"
+          "bytes": 120171,
+          "sha256": "fb46fa40c5a953fdf2b3bffd732e13d0739c0f8fe8a3b9b72da3a129dc13fddc"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -3306,8 +3306,8 @@
         },
         {
           "path": "web/penguintrack/tv.html",
-          "bytes": 119756,
-          "sha256": "d0e205c8ac326b4c1404b9313332b1fa016cc32707fe7aeade06d027e88319a3"
+          "bytes": 120322,
+          "sha256": "bd0d1dff34651358d5c7ee48257977e3fc0466d60783beb1a5ea610fd4f3bfcd"
         },
         {
           "path": "web/penguintrack/vendor/THREE_LICENSE",
@@ -3373,7 +3373,7 @@
     },
     {
       "id": "last-track",
-      "zh": "Last Track",
+      "zh": "末路战车",
       "en": "Last Track",
       "author": "Alexander Uspenskiy",
       "category": "racing",
@@ -4193,7 +4193,7 @@
     },
     {
       "id": "dirt-crown",
-      "zh": "Dirt Crown",
+      "zh": "尘土王冠",
       "en": "Dirt Crown",
       "author": "Andrew Wooldridge",
       "category": "racing",
@@ -4211,8 +4211,8 @@
         },
         {
           "path": "web/dirt-crown/android-entry.html",
-          "bytes": 60704,
-          "sha256": "e31ee75aec0ff79cbc15e29c1685a8edc52d9a6315c97a97ded3322153a27a56"
+          "bytes": 60786,
+          "sha256": "580f6d13d316f1f4a039e991f01e3b303b6c04298557e2440dc8e4cb64fe3e69"
         },
         {
           "path": "web/dirt-crown/asset-provenance.json",
@@ -4351,8 +4351,8 @@
         },
         {
           "path": "web/dirt-crown/js/ui/screens.js",
-          "bytes": 38878,
-          "sha256": "9a8d4f518e6f9263be849fed271b57eba77611ec6b882a883e67556067f1d568"
+          "bytes": 38954,
+          "sha256": "446c3e6077af44820be9d051101908bca0b3ac886e9b78ba375df1fe071d9876"
         },
         {
           "path": "web/dirt-crown/js/view/carmodel.js",
@@ -4481,8 +4481,8 @@
         },
         {
           "path": "web/dirt-crown/tv.html",
-          "bytes": 60855,
-          "sha256": "63108c31a59a339a62a8a25f8115b95555b15cfae3dec679bf1562c271894006"
+          "bytes": 60937,
+          "sha256": "353008881961d8e5483f4b408db9cda6f24eb93052ee1486e3f1dd015df103b8"
         },
         {
           "path": "web/dirt-crown/vendor/fonts/081450ba228c97ae5a.ttf",
@@ -4603,7 +4603,7 @@
     },
     {
       "id": "turbo-kart-rush",
-      "zh": "Turbo Kart Rush",
+      "zh": "涡轮卡丁车冲刺",
       "en": "Turbo Kart Rush",
       "author": "BridgeMind",
       "category": "racing",
@@ -4708,7 +4708,7 @@
     },
     {
       "id": "kart-rush",
-      "zh": "Kart Rush",
+      "zh": "卡丁狂飙",
       "en": "Kart Rush",
       "author": "stevkazt",
       "category": "racing",
@@ -4918,7 +4918,7 @@
     },
     {
       "id": "kart-royale",
-      "zh": "Kart Royale",
+      "zh": "海湾卡丁车",
       "en": "Kart Royale",
       "author": "Ryan Campbell",
       "category": "racing",
@@ -4931,8 +4931,8 @@
         },
         {
           "path": "web/kart-royale/android-entry.html",
-          "bytes": 19866,
-          "sha256": "f95315ff601722837b974fc393068c5832f48fe904572cb9ffcb0c6d32fc118c"
+          "bytes": 20111,
+          "sha256": "2fa98743fdf3001c051507a83227dc864322ce19c6fdbb98f493ea47329c5c86"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -5021,8 +5021,8 @@
         },
         {
           "path": "web/kart-royale/tv.html",
-          "bytes": 20017,
-          "sha256": "da7c02eca09adac56bc34454704c4f6bd93b7eb3995438fbbc6eeda8faa6246c"
+          "bytes": 20262,
+          "sha256": "c2b30af58cbfcae635225e7348c18788c8caa4a0fe328ca3921773a058b400fc"
         }
       ]
     },
@@ -5041,8 +5041,8 @@
         },
         {
           "path": "web/qq-speed/android-entry.html",
-          "bytes": 740033,
-          "sha256": "c539f35a80b7030a8f6aaecdc1c3107732e2c7ce25064275d235cb691f1999c8"
+          "bytes": 740093,
+          "sha256": "6e3e756b16dc42c2ebd73ea6e317d9bc6b5d02b4956e0148a652ad530e1dff22"
         },
         {
           "path": "web/qq-speed/controller.css",
@@ -5106,14 +5106,14 @@
         },
         {
           "path": "web/qq-speed/tv.html",
-          "bytes": 740184,
-          "sha256": "ab715d468b55f016e947de98faa8156b7e2dcf5481d7f480fad7160dfd1262d7"
+          "bytes": 740244,
+          "sha256": "b8948357592e9fa991e85a73fe30c8d3bd28731ee56b3e7df030ec5759f095ab"
         }
       ]
     },
     {
       "id": "turbo-kart-rally",
-      "zh": "Turbo Kart Rally",
+      "zh": "涡轮卡丁拉力赛",
       "en": "Turbo Kart Rally",
       "author": "BridgeMind",
       "category": "racing",
@@ -5218,7 +5218,7 @@
     },
     {
       "id": "dolmus",
-      "zh": "Dolmuş",
+      "zh": "伊斯坦布尔小巴",
       "en": "Dolmuş",
       "author": "Furkiozknn",
       "category": "racing",
@@ -5508,7 +5508,7 @@
     },
     {
       "id": "horizon-drive",
-      "zh": "Horizon Drive",
+      "zh": "地平线驾驶",
       "en": "Horizon Drive",
       "author": "vuyp",
       "category": "racing",
@@ -5774,7 +5774,7 @@
     },
     {
       "id": "maad-maxxing",
-      "zh": "MAAD MAXXING",
+      "zh": "狂野追逐",
       "en": "MAAD MAXXING",
       "author": "Andrew Blumson",
       "category": "racing",
@@ -6602,7 +6602,7 @@
     },
     {
       "id": "starry-nightrider",
-      "zh": "Starry Nightrider",
+      "zh": "星夜骑行",
       "en": "Starry Nightrider",
       "author": "@ebbyamir",
       "category": "racing",
@@ -7470,7 +7470,7 @@
     },
     {
       "id": "tachyon-sprint",
-      "zh": "Tachyon Sprint",
+      "zh": "超光速冲刺",
       "en": "Tachyon Sprint",
       "author": "Satyam Kumar (@_satyam_ai)",
       "category": "racing",
@@ -9061,8 +9061,8 @@
         },
         {
           "path": "web/tachyon-sprint/zh-cn.js",
-          "bytes": 35996,
-          "sha256": "615ac851eb6540eea5068439093c41f9a75f22eea66a329a0f570de0f7496abf"
+          "bytes": 40922,
+          "sha256": "222d9f43255f9afb6ac99df69fec9816e5ddccb6d5ff7a58384b448bea0f8bbe"
         }
       ]
     },
@@ -9318,7 +9318,7 @@
     },
     {
       "id": "clawd-pop",
-      "zh": "Clawd Pop 3D",
+      "zh": "爆裂实验室 3D",
       "en": "Clawd Pop 3D",
       "author": "VibezZzCoder / Clawd Pop 3D contributors",
       "category": "action",
@@ -9331,8 +9331,8 @@
         },
         {
           "path": "web/clawd-pop/android-entry.html",
-          "bytes": 223192,
-          "sha256": "2c445c04e6331fa8313e425b747d7438c053bdb2fe2b4f97e4a0f1e334f1f41d"
+          "bytes": 223246,
+          "sha256": "3f140c6e4e490e76ac4d720e61acc7ead5aafc5a996b65352ab6d0dd2562b363"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9406,8 +9406,8 @@
         },
         {
           "path": "web/clawd-pop/tv.html",
-          "bytes": 223343,
-          "sha256": "e4ae320bbe12908bf82e1288925b431ca29797fa56fb8dfbcae5149102cf9c44"
+          "bytes": 223397,
+          "sha256": "37e8a9d61d54288172963cef3de14e39b71287aa133835bae3cb6c7e3898a279"
         },
         {
           "path": "web/clawd-pop/webgl.js",
@@ -9423,7 +9423,7 @@
     },
     {
       "id": "operation-ironhold",
-      "zh": "Operation Ironhold",
+      "zh": "铁垒行动",
       "en": "Operation Ironhold",
       "author": "StarKnightt",
       "category": "action",
@@ -9523,7 +9523,7 @@
     },
     {
       "id": "kindle",
-      "zh": "KINDLE",
+      "zh": "星球点灯人",
       "en": "KINDLE",
       "author": "Tony Downey",
       "category": "action",
@@ -9628,7 +9628,7 @@
     },
     {
       "id": "nerd-of-duty",
-      "zh": "NERD OF DUTY",
+      "zh": "账本保卫战",
       "en": "NERD OF DUTY",
       "author": "Fintech NerdCon / Matt Shumer",
       "category": "action",
@@ -9733,7 +9733,7 @@
     },
     {
       "id": "gogh-strike",
-      "zh": "Gogh Strike",
+      "zh": "梵高突击",
       "en": "Gogh Strike",
       "author": "Peter and Gogh Strike contributors",
       "category": "action",
@@ -10083,7 +10083,7 @@
     },
     {
       "id": "claude-of-tanks",
-      "zh": "Claude of Tanks",
+      "zh": "克劳德坦克",
       "en": "Claude of Tanks",
       "author": "Kevin B. Liu",
       "category": "action",
@@ -14125,7 +14125,7 @@
     },
     {
       "id": "saltline",
-      "zh": "Saltline",
+      "zh": "盐线",
       "en": "Saltline",
       "author": "Claude Fable 5.2 / Felix Rieseberg",
       "category": "action",
@@ -14146,8 +14146,8 @@
         },
         {
           "path": "web/saltline/android-entry.html",
-          "bytes": 774,
-          "sha256": "02a13d089d3373d786393927802bf250daf2aa1d2706d738528305abb31acc5f"
+          "bytes": 770,
+          "sha256": "30f455c2dc8f21925114595dfd3d722568dc03e8fb0c835bea19c66685544824"
         },
         {
           "path": "web/saltline/controller.css",
@@ -14231,8 +14231,8 @@
         },
         {
           "path": "web/saltline/saltline.js",
-          "bytes": 1391985,
-          "sha256": "8d0057dc4d6dac77e20be2ef1f2b623e19346b5803fde1b3dbabbab508d75d9d"
+          "bytes": 1392012,
+          "sha256": "290969330eec35a0caf3696b7b0ac52afbde8e9bd2658ec973b8990d8ab5fbb2"
         },
         {
           "path": "web/saltline/thumb.png",
@@ -14241,8 +14241,8 @@
         },
         {
           "path": "web/saltline/tv.html",
-          "bytes": 991,
-          "sha256": "f6c43ca2c31c2641f72af96f340ffa7cbd342e3fd74590c05b54caa7a3b7213b"
+          "bytes": 987,
+          "sha256": "5c9fd84838025895df1cd9947142dd25d970d27106e2046905aae226173744a5"
         },
         {
           "path": "web/saltline/zh-cn.js",
@@ -14355,7 +14355,7 @@
     },
     {
       "id": "valle-morta",
-      "zh": "Valle Morta",
+      "zh": "死亡山谷",
       "en": "Valle Morta",
       "author": "Leonxlnx / Valle Morta contributors",
       "category": "action",
@@ -15071,8 +15071,8 @@
         },
         {
           "path": "web/valle-morta/assets/index-CaE-fSPD.js",
-          "bytes": 531926,
-          "sha256": "fbd3e913b18dd66a4bc4b02728830fdc10f78ec44823875cc5ceff4e26ed49e8"
+          "bytes": 531935,
+          "sha256": "2c5cb0e234641e6dae1062f66a99c5b1fd3afe10da18ea9bd6ed1ecb5478b1ce"
         },
         {
           "path": "web/valle-morta/assets/index-DvFC06Uc.css",
@@ -16153,7 +16153,7 @@
     },
     {
       "id": "wildbrush",
-      "zh": "Wildbrush",
+      "zh": "荒野之笔",
       "en": "Wildbrush",
       "author": "Orb",
       "category": "action",
@@ -16491,7 +16491,7 @@
     },
     {
       "id": "openaero-dfw",
-      "zh": "OpenAero DFW",
+      "zh": "达拉斯飞行模拟",
       "en": "OpenAero DFW",
       "author": "Mutaaf Aziz",
       "category": "flight",
@@ -17121,7 +17121,7 @@
     },
     {
       "id": "nova-lancer",
-      "zh": "NOVA LANCER",
+      "zh": "新星枪骑兵",
       "en": "NOVA LANCER",
       "author": "たぬ",
       "category": "arcade",
@@ -17221,7 +17221,7 @@
     },
     {
       "id": "super-mario",
-      "zh": "Super Mario Bros.",
+      "zh": "超级马里奥兄弟",
       "en": "Super Mario Bros.",
       "author": "Nintendo",
       "category": "arcade",
@@ -17316,7 +17316,7 @@
     },
     {
       "id": "jackal",
-      "zh": "Jackal",
+      "zh": "赤色要塞",
       "en": "Jackal",
       "author": "Konami",
       "category": "arcade",
@@ -19189,8 +19189,8 @@
         },
         {
           "path": "web/jackal/controller.html",
-          "bytes": 4303,
-          "sha256": "1e059000dbf7e632da67a4fe94a6be105a8de3485fdbc8785b45410bf4a40094"
+          "bytes": 4304,
+          "sha256": "4b19f6b1d2c317df91599bc85dc839d71342d3c3d59c0e98d3c4709c23516ef1"
         },
         {
           "path": "web/jackal/controller.js",
@@ -19346,7 +19346,7 @@
     },
     {
       "id": "tank",
-      "zh": "Battle City",
+      "zh": "坦克大战",
       "en": "Battle City",
       "author": "Namco",
       "category": "arcade",
@@ -19521,7 +19521,7 @@
     },
     {
       "id": "glup",
-      "zh": "GLUP — Nila y el pez gato",
+      "zh": "沼泽猫鱼",
       "en": "GLUP — Nila y el pez gato",
       "author": "gavilanbe",
       "category": "arcade",
@@ -19616,7 +19616,7 @@
     },
     {
       "id": "kaboom-arena",
-      "zh": "Kaboom Arena",
+      "zh": "爆破竞技场",
       "en": "Kaboom Arena",
       "author": "Jan Roudaut",
       "category": "arcade",
@@ -19816,7 +19816,7 @@
     },
     {
       "id": "mechapede",
-      "zh": "Mechapede",
+      "zh": "机甲蜈蚣",
       "en": "Mechapede",
       "author": "David Bachman",
       "category": "arcade",
@@ -19931,7 +19931,7 @@
     },
     {
       "id": "marti",
-      "zh": "Martı · Seagull Run",
+      "zh": "博斯普鲁斯海鸥",
       "en": "Martı · Seagull Run",
       "author": "Furkiozknn",
       "category": "arcade",
@@ -20151,7 +20151,7 @@
     },
     {
       "id": "emberbrood",
-      "zh": "Emberbrood",
+      "zh": "余烬龙裔",
       "en": "Emberbrood",
       "author": "Andrew Wooldridge",
       "category": "strategy",
@@ -20246,7 +20246,7 @@
     },
     {
       "id": "lumenrift",
-      "zh": "LUMENRIFT",
+      "zh": "光隙守望",
       "en": "LUMENRIFT",
       "author": "WhiteBlackGoose / Claude",
       "category": "strategy",
@@ -20351,7 +20351,7 @@
     },
     {
       "id": "starfall",
-      "zh": "Starfall",
+      "zh": "星落舰队",
       "en": "Starfall",
       "author": "Mike Luan",
       "category": "strategy",
@@ -22569,7 +22569,7 @@
     },
     {
       "id": "tetris",
-      "zh": "Tetris",
+      "zh": "俄罗斯方块",
       "en": "Tetris",
       "author": "Alexey Pajitnov",
       "category": "puzzle",
@@ -22597,8 +22597,8 @@
         },
         {
           "path": "web/tetris/controller.html",
-          "bytes": 4226,
-          "sha256": "3ed22d997dd9fc3e19df3abb0c24aa06da41c1c123ddeeffaecde38937ff21d7"
+          "bytes": 4227,
+          "sha256": "600bb3758c5a982eb3c82d5b1a48709df37545dbc37830dc81c822e5ed97812e"
         },
         {
           "path": "web/tetris/controller.js",
@@ -22664,7 +22664,7 @@
     },
     {
       "id": "jewel",
-      "zh": "Magic Jewelry",
+      "zh": "钻石方块",
       "en": "Magic Jewelry",
       "author": "Hwang Shinwei",
       "category": "puzzle",
@@ -22692,8 +22692,8 @@
         },
         {
           "path": "web/jewel/controller.html",
-          "bytes": 4247,
-          "sha256": "d6cae3663d50d09efe2541b6d7c4ab3e31b3a3b81a1ab94872032d95241ecc8b"
+          "bytes": 4248,
+          "sha256": "654f6bb31381071f99a1eee9da47a210e0bdfe6c024bee22ab81896031010649"
         },
         {
           "path": "web/jewel/controller.js",
@@ -22759,7 +22759,7 @@
     },
     {
       "id": "alchemists-lattice",
-      "zh": "Alchemist's Lattice",
+      "zh": "炼金方阵",
       "en": "Alchemist's Lattice",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -22854,7 +22854,7 @@
     },
     {
       "id": "story-thief",
-      "zh": "The Story Thief of Greymantle",
+      "zh": "灰斗篷山的故事大盗",
       "en": "The Story Thief of Greymantle",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -22949,7 +22949,7 @@
     },
     {
       "id": "bumble-basket",
-      "zh": "Bumble Basket",
+      "zh": "蜜蜂果篮",
       "en": "Bumble Basket",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23044,7 +23044,7 @@
     },
     {
       "id": "starsling",
-      "zh": "STARSLING",
+      "zh": "星际弹弓",
       "en": "STARSLING",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23139,7 +23139,7 @@
     },
     {
       "id": "solder-and-rain",
-      "zh": "Solder & Rain",
+      "zh": "雨夜维修铺",
       "en": "Solder & Rain",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23234,7 +23234,7 @@
     },
     {
       "id": "oathstones",
-      "zh": "Oathstones",
+      "zh": "誓约宝石",
       "en": "Oathstones",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23329,7 +23329,7 @@
     },
     {
       "id": "neon-arcana",
-      "zh": "NEON ARCANA",
+      "zh": "霓虹秘仪",
       "en": "NEON ARCANA",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23424,7 +23424,7 @@
     },
     {
       "id": "atlas-of-ink",
-      "zh": "Atlas of Ink",
+      "zh": "墨绘地图集",
       "en": "Atlas of Ink",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23519,7 +23519,7 @@
     },
     {
       "id": "starbase-spooky",
-      "zh": "Starbase Spooky",
+      "zh": "幽灵空间站",
       "en": "Starbase Spooky",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -23532,8 +23532,8 @@
         },
         {
           "path": "web/starbase-spooky/android-entry.html",
-          "bytes": 201446,
-          "sha256": "76b5022632dc40219447a1feb48e59df32974a3e7e60c674c1124dc1fad19a6f"
+          "bytes": 201602,
+          "sha256": "6c06b088a6d163dd90c26534c261f0681f765ad201c86740a91691c9e5bae5c1"
         },
         {
           "path": "web/starbase-spooky/art/bg/deck.webp",
@@ -24587,14 +24587,14 @@
         },
         {
           "path": "web/starbase-spooky/tv.html",
-          "bytes": 201597,
-          "sha256": "4627703e46e975ecc19d3ce290b5668c7c7c1d6cecc37c755bd9712afdc71186"
+          "bytes": 201753,
+          "sha256": "5171cee52e8394c51a6f87bf218f377cbc5af17ebcef24f11c094125a13d8f91"
         }
       ]
     },
     {
       "id": "sugarplum-drop",
-      "zh": "Sugarplum Drop",
+      "zh": "糖梅落落",
       "en": "Sugarplum Drop",
       "author": "Andrew Wooldridge",
       "category": "puzzle",
@@ -24684,7 +24684,7 @@
     },
     {
       "id": "bloom-hop",
-      "zh": "Bloom Hop",
+      "zh": "莲池跃蛙",
       "en": "Bloom Hop",
       "author": "zeveck",
       "category": "puzzle",

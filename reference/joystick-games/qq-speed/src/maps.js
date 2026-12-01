@@ -5,7 +5,7 @@ export const MAPS = [
   {
     id: 'city',
     name: '11城',
-    en: 'CITY 11',
+    en: '11城',
     tag: '经典竞速 · 11 个弯道',
     desc: '跨河塔桥、摩天楼群与蓝色霓虹加速带，节奏感极强的都市赛道。',
     layout: 'city',
@@ -27,7 +27,7 @@ export const MAPS = [
   {
     id: 'aegean',
     name: '情迷爱琴海',
-    en: 'AEGEAN SEA',
+    en: '情迷爱琴海',
     tag: '山城爬坡 · 连续发卡弯',
     desc: '白墙蓝顶的海岛小镇，石板路盘山而上，发卡弯考验连续漂移。',
     layout: 'aegean',
@@ -50,7 +50,7 @@ export const MAPS = [
   {
     id: 'egypt',
     name: '法老金字塔',
-    en: 'PHARAOH',
+    en: '法老金字塔',
     tag: '沙漠飞跃 · 神殿隧道',
     desc: '穿过法老神殿，冲上沙丘跳台飞跃，落地瞬间来一记落地喷！',
     layout: 'egypt',
@@ -72,7 +72,7 @@ export const MAPS = [
   {
     id: 'snow',
     name: '雪地大冒险',
-    en: 'SNOW ADVENTURE',
+    en: '雪地大冒险',
     tag: '8 字立交 · 冰雪隧道',
     desc: '雪松林与冰雪隧道，8 字形立交桥上下穿梭，终点看台为你欢呼。',
     layout: 'snow',

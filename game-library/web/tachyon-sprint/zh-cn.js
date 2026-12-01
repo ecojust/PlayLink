@@ -103,6 +103,46 @@
   globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
+function penaltyPlace(corner) {
+  if (!corner) return '';
+  const turn = /^turn (\d+)$/i.exec(corner);
+  if (turn) return `第 ${turn[1]} 弯 · `;
+  const name = {esses: 'S 弯', sweep: '高速弯', hairpin: '发夹弯', chicane: '减速弯'}[
+    corner.toLowerCase().replace(/^the /, '')
+  ] ?? corner;
+  return `${name} · `;
+}
+
+const gridPlaces = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+const gridPlace = place => Number(place) || gridPlaces.indexOf(place) + 1;
+const noLeaderboardLap = '本场没有完成单圈，排行榜未收录本场成绩。';
+const rivalLevel = level => level === 'the gentlest level' ? '最低难度' : `难度 ${level.split(' ')[1]}/10`;
+
+function nextRaceAdvice(text) {
+  return text
+    .replace(/Fixed level (\d+) of 10 is about your pace\./, '固定难度 $1/10 与你的速度相当。')
+    .replace(/Your best lap was ([\d:.]+): a rival at level (\d+) of 10 laps about as fast \(this one was level (\d+)\)\. Choose "Fixed level \2" under Difficulty\./,
+      '你的最快圈是 $1，与难度 $2/10 的对手速度相当（本场难度为 $3）。可在「难度」中选择「固定难度 $2」。')
+    .replace(/Started (\w+), finished (\w+): (\d+) places? (gained|lost)\./,
+      (_, start, finish, count, change) => `第 ${gridPlace(start)} 位发车，第 ${gridPlace(finish)} 名完赛，${change === 'gained' ? '上升' : '下降'} ${count} 位。`)
+    .replace(/Started and finished (\w+)\./,
+      (_, place) => `发车和完赛均为第 ${gridPlace(place)} 位。`)
+    .replace(/You won easily: /, '你轻松夺冠。')
+    .replace(/You won: /, '你赢得了比赛。')
+    .replace(/Off the podium: /, '你未能登上领奖台。')
+    .replace(/your rivals are already at (the gentlest level|level \d+(?:\.\d+)? of 10), (the quickest, )?and stay there\./,
+      (_, level, quickest) => `对手维持${rivalLevel(level)}${quickest ? '，已达到最快速度' : ''}。`)
+    .replace(/your rivals (?:get quicker|ease) for the next race, still at the gentlest level \(about ([\d.]+) s a lap (quicker|slower)\)\./,
+      (_, seconds, pace) => `下场仍为最低难度，对手每圈将${pace === 'quicker' ? '加快' : '放慢'}约 ${seconds} 秒。`)
+    .replace(/your rivals (?:step up|ease) for the next race, from (level [\d.]+(?: of 10)?|the gentlest level) to (level [\d.]+ of 10|the gentlest level) \(about ([\d.]+) s a lap (quicker|slower)\)\./,
+      (_, from, to, seconds, pace) => `下场对手由${rivalLevel(from)}调整为${rivalLevel(to)}，每圈${pace === 'quicker' ? '加快' : '放慢'}约 ${seconds} 秒。`)
+    .replace(/On the podium: your rivals stay at (the gentlest level|level \d+(?:\.\d+)? of 10)\.( Win, and they step up\.)?/,
+      (_, level, win) => `你登上了领奖台，对手维持${rivalLevel(level)}。${win ? '赢得比赛后难度会提高。' : ''}`)
+    .replace(/No qualifying lap, so this race began with your rivals at (level \d+(?:\.\d+)? of 10)(, and you were quicker than that field)?\. From how you drove it, your rivals are set at (the gentlest level|level \d+(?:\.\d+)? of 10) for the next race\. A qualifying lap also gives you a grid place by your time\./,
+      (_, initial, faster, next) => `本场跳过排位赛，对手以${rivalLevel(initial)}起步${faster ? '，你的速度超过了他们' : ''}。根据本场表现，下场对手设为${rivalLevel(next)}。参加排位赛可按圈速决定发车顺序。`)
+    .replace(/No lap finished this race, so nothing went on the leaderboard\.$/, noLeaderboardLap);
+}
+
 PlayLinkChinese.install({
   strings: {
     "Throttle": "油门",
@@ -385,7 +425,7 @@ PlayLinkChinese.install({
     "Normal": "普通",
     "at your pace": "以你的速度前进",
     "Hard": "困难",
-    "about 2 s a lap quicker than your pace": "比你的速度快两圈左右",
+    "about 2 s a lap quicker than your pace": "每圈比你快约 2 秒",
     "QUALIFYING SKIPPED · RIVALS SET TO WHAT THE LAP SHOWED: LEVEL": "已跳过排位赛 · 已按本圈表现设置对手等级：",
     "OF 10": "／10 级",
     "QUALIFYING SKIPPED · YOUR RIVALS FIND YOUR PACE DURING THE FIRST LAP": "已跳过排位赛 · 对手将在首圈按你的速度调整难度",
@@ -394,8 +434,8 @@ PlayLinkChinese.install({
     "BEST": "最佳",
     "TRACK LIMITS": "赛道边界",
     "PUT BACK ON THE ROAD": "已回到赛道",
-    "went past the track limits": "过了赛道极限",
-    "were put back on the road": "被放回路上了 被放回路上了 被放回路上了",
+    "went past the track limits": "驶出了赛道",
+    "were put back on the road": "被重置到赛道",
     "LAP": "圈数",
     "BEST LAP": "最快圈速",
     "NOT COUNTED:": "成绩无效：",
@@ -476,7 +516,7 @@ PlayLinkChinese.install({
     "NOT ON THE BOARDS: JOIN FROM THE LEADERBOARD OR OPTIONS": "不在董事会上: 参加讨论或选择",
     "Tab": "标签",
     "LAPS AFTER FOUR MINUTES ARE NOT RANKED: RESTART FOR A BOARD TIME": "过了四分钟后， 董事会议暂停了",
-    "No lap finished this race, so nothing went on the leaderboard.": "比赛没有结束，所以没有在主板上。",
+    "No lap finished this race, so nothing went on the leaderboard.": noLeaderboardLap,
     "not counted: past the track limits": "未计数: 超过音轨限制",
     "not counted: the replay found another lap": "未计数: 重播找到了另一圈",
     "not counted: the server could not replay it": "未计数 : 服务器无法重放",
@@ -583,6 +623,23 @@ PlayLinkChinese.install({
     "AT": "发生于"
   },
   patterns: [
+    [/^(?:Fixed level \d+ of 10|Your best lap was|Started |No qualifying lap,|You won|Off the podium:|On the podium:).+$/, nextRaceAdvice],
+    [/^Power -(\d+) %$/, '动力下降 $1%'],
+    [/^FINISH\s+(\d+)(?:ST|ND|RD|TH)?$/, '完赛 · 第 $1 名'],
+    [/^SECTOR (\d+)\s+(.+?)\s+BEST$/, '第 $1 赛段 · $2 · 最佳'],
+    [/^SECTOR (\d+)\s+(.+)$/, '第 $1 赛段 · $2'],
+    [/^LAP (.+?)\s+BEST LAP$/, '单圈 $1 · 最快圈'],
+    [/^LAP (.+?)\s+NOT COUNTED: (TRACK LIMITS|PUT BACK ON THE ROAD)$/,
+      (_, time, reason) => `单圈 ${time} · 成绩无效：${reason === 'TRACK LIMITS' ? '驶出赛道' : '重置到赛道'}`],
+    [/^(CORNER CUT|TRACK LIMITS)(?: AT (.+?))?: (?:gained ([\d.]+) s|no time gained), \+([\d.]+) s PENALTY$/,
+      (_, reason, corner, gain, penalty) => `${penaltyPlace(corner)}${PlayLinkChinese.translate(reason)} · ${gain ? `节省了 ${gain} 秒` : '未节省时间'} · 加罚 ${penalty} 秒`],
+    [/^(CORNER CUT|TRACK LIMITS)(?: AT (.+?))?: LAP WILL NOT COUNT$/,
+      (_, reason, corner) => `${penaltyPlace(corner)}${PlayLinkChinese.translate(reason)} · 本圈成绩无效`],
+    [/^\+(\d+(?:\.\d+)?) s penalty$/, '加罚 $1 秒'],
+    [/^\+(\d+) lap$/, '落后 $1 圈'],
+    [/^(\d+) drivers? in the world$/, '全球共有 $1 名车手'],
+    [/^Auto \((High|Medium|Low)\)$/, (_, quality) => `自动（${PlayLinkChinese.translate(quality)}）`],
+    [/^Auto · (\d+)%$/, '自动 · $1%'],
     [/^Lap (\d+)(.*)$/, '第 $1 圈$2'],
     [/^(Gold|Silver|Bronze) (.+)$/, (_, medal, score) => PlayLinkChinese.translate(medal) + ' ' + score],
   ],
