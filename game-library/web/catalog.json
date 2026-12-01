@@ -5563,8 +5563,8 @@
         },
         {
           "path": "web/horizon-drive/horizon-drive.js",
-          "bytes": 1503844,
-          "sha256": "def8b90fbadada3fd9137b4cac1887fb0ed3de728cd7440511465401a09eb072"
+          "bytes": 1503823,
+          "sha256": "2a4e65dea11eb1f1a00504b6edaa26c45701ca030e38d366550d033abcc482d6"
         },
         {
           "path": "web/horizon-drive/input.js",
@@ -5711,8 +5711,8 @@
         },
         {
           "path": "web/lujiazui-drive/horizon-drive.js",
-          "bytes": 1503800,
-          "sha256": "b813bbef0b2cb6bdbefe36a148406e3db5857375fb9cabfadd451dbcdc4a2d83"
+          "bytes": 1503823,
+          "sha256": "2a4e65dea11eb1f1a00504b6edaa26c45701ca030e38d366550d033abcc482d6"
         },
         {
           "path": "web/lujiazui-drive/input.js",
@@ -6627,8 +6627,8 @@
         },
         {
           "path": "web/starry-nightrider/assets/index-CQrjeIkV.js",
-          "bytes": 617520,
-          "sha256": "e9bf34c96de7528c0a9b918b75d0bf91e458100f5bcc45007af7097b896cd1f1"
+          "bytes": 617435,
+          "sha256": "766033592424bea1ff7a0b26a25841fa8684ad81218717677365730b251799e3"
         },
         {
           "path": "web/starry-nightrider/assets/index-DRUnmMVr.css",
@@ -14076,8 +14076,8 @@
         },
         {
           "path": "web/saltline/saltline.js",
-          "bytes": 1392031,
-          "sha256": "b9c76b649d784dfeaba1190c8238b7810ec53ab155a0068a0ae4374831974a15"
+          "bytes": 1392024,
+          "sha256": "bdaae0b2b874a21bd2fe4394032c0f59d29b263d193a8b1b77a0cba8e06f4884"
         },
         {
           "path": "web/saltline/thumb.png",
@@ -14809,8 +14809,8 @@
         },
         {
           "path": "web/valle-morta/assets/index-CaE-fSPD.js",
-          "bytes": 531873,
-          "sha256": "b7e354ebcbb156a7212c931e8c13eee8eeac015a5d150c03b5ff713408ed5dda"
+          "bytes": 531883,
+          "sha256": "23a5d14c705d85341f0c168282ca69f2a3ebe1d808908ad948519377c20aeb9c"
         },
         {
           "path": "web/valle-morta/assets/index-DvFC06Uc.css",
