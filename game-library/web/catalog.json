@@ -5040,8 +5040,8 @@
         },
         {
           "path": "web/qq-speed/android-entry.html",
-          "bytes": 740066,
-          "sha256": "2d14c9db4dffc729bff431bdf47d8340b2991fd42af69c7d97d8eb6ae8c215e3"
+          "bytes": 740037,
+          "sha256": "3916305a371262d240f4d033bd5f90b1cdcd0516f3b25bca02d986f15505dfdb"
         },
         {
           "path": "web/qq-speed/controller.css",
@@ -5105,8 +5105,8 @@
         },
         {
           "path": "web/qq-speed/tv.html",
-          "bytes": 740217,
-          "sha256": "0b4892107481c141b43ac8accd484571d6f167f9e33f187c8fb1772acaab6835"
+          "bytes": 740188,
+          "sha256": "441814bdbfaea23913075ffc15b33db437f1ea44a5d22893cab63fa301ea968c"
         }
       ]
     },
@@ -9306,7 +9306,7 @@
         {
           "path": "web/clawd-pop/android-entry.html",
           "bytes": 223490,
-          "sha256": "881857e538858eea465f7f42774c1efa659a64c3084fcebc5a2faba307940498"
+          "sha256": "970b505cf00a80da1446d153c7b9e5a17cac3cefa127f96e80c51f91e8aab1be"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9381,7 +9381,7 @@
         {
           "path": "web/clawd-pop/tv.html",
           "bytes": 223641,
-          "sha256": "1ac774ced44b2948e558a2ee8b7fbfc839041e19dd8b67fb2a02607c9aa28950"
+          "sha256": "ac2c52c77b06ac5830c8681c06608849d8373e23097feb0d3112dd40ed66aea6"
         },
         {
           "path": "web/clawd-pop/webgl.js",
@@ -14911,8 +14911,8 @@
         },
         {
           "path": "web/valle-morta/assets/index-CaE-fSPD.js",
-          "bytes": 531883,
-          "sha256": "23a5d14c705d85341f0c168282ca69f2a3ebe1d808908ad948519377c20aeb9c"
+          "bytes": 531888,
+          "sha256": "cba5e72cdc68f9e9a95eff90e23cb85770b2a67933659bc01d61423e43dca3ad"
         },
         {
           "path": "web/valle-morta/assets/index-DvFC06Uc.css",

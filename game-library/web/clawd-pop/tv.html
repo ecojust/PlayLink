@@ -4337,7 +4337,7 @@ globalThis.PlayLinkChinese.install({
 
       <!-- HUD -------------------------------------------------------- -->
       <div id="hud" hidden>
-        <div id="fps-counter" hidden>FPS —</div>
+        <div id="fps-counter" hidden>帧率 —</div>
         <div id="damage"></div>
         <div id="vignette-low"></div>
         <svg id="threat-ring" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
@@ -4357,8 +4357,8 @@ globalThis.PlayLinkChinese.install({
         <div id="hitmarker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div id="killmarker" aria-hidden="true"><div class="km-ring"></div><i></i><i></i><i></i><i></i></div>
         <div id="minimap">
-          <div class="label"><span><span class="scan-long">Facility </span>Scan</span><span id="scan-sectors"></span></div>
-          <canvas id="minimap-canvas" role="img" aria-label="Discovered facility minimap"></canvas>
+          <div class="label"><span><span class="scan-long">设施 </span>扫描</span><span id="scan-sectors"></span></div>
+          <canvas id="minimap-canvas" role="img" aria-label="已探索区域地图"></canvas>
         </div>
         <div id="status" role="status" aria-live="polite">
           <div class="status-main" id="status-main"></div>
@@ -4376,11 +4376,11 @@ globalThis.PlayLinkChinese.install({
           </div>
         </div>
         <div id="scoreboard">
-          <div class="sb-label">Score</div>
+          <div class="sb-label">得分</div>
           <div id="score-value">0</div>
         </div>
         <div id="chain" aria-hidden="true">
-          <div class="chain-row"><span id="chain-count"></span><span class="chain-label">chain</span></div>
+          <div class="chain-row"><span id="chain-count"></span><span class="chain-label">连击</span></div>
           <div class="chain-bar"><div id="chain-fill"></div></div>
         </div>
         <div id="chain-callout" aria-hidden="true"></div>
@@ -4392,15 +4392,15 @@ globalThis.PlayLinkChinese.install({
           <div class="banner-sub" id="banner-sub"></div>
         </div>
         <div id="integrity">
-          <div class="label"><span><span class="int-long">Suit </span>Integrity</span><span id="integrity-heal"></span><b id="integrity-value">100</b></div>
+          <div class="label"><span><span class="int-long">防护服 </span>耐久</span><span id="integrity-heal"></span><b id="integrity-value">100</b></div>
           <div class="bar"><div class="ghost" id="integrity-ghost"></div><div class="fill" id="integrity-fill"></div><div class="segments"></div></div>
         </div>
         <!-- First-run control tip (ui/CoachView.ts). Off the playfield, never
              interactive, one at a time. -->
         <div id="coach" role="status" aria-live="polite"><div class="coach-chip" id="coach-chip"></div></div>
         <div id="capture-hint" hidden>
-          <span class="ch-long">Mouse not captured — <b>click</b> to capture, or <b>trackpad click&nbsp;and&nbsp;drag</b> to aim</span>
-          <span class="ch-short"><b>Click</b> to capture the mouse</span>
+          <span class="ch-long">鼠标未锁定 — <b>点击</b> 锁定鼠标，或 <b>在触控板上点击并拖动</b> 瞄准</span>
+          <span class="ch-short"><b>点击</b> 锁定鼠标</span>
         </div>
         <div id="diagnostics">
           <div id="debug" hidden></div>
@@ -4419,19 +4419,19 @@ globalThis.PlayLinkChinese.install({
           <div id="touch-move"><div id="touch-stick"><div id="touch-knob"></div></div></div>
           <div id="touch-buttons">
             <button class="touch-btn" id="touch-pause" type="button"
-                    aria-label="Pause">&#10073;&#10073;</button>
+                    aria-label="暂停">&#10073;&#10073;</button>
             <button class="touch-btn" id="touch-sprint" type="button"
-                    aria-pressed="false" aria-label="Toggle sprint">Run</button>
+                    aria-pressed="false" aria-label="切换冲刺">奔跑</button>
           </div>
         </div>
         <!-- Right-thumb actions. Siblings of the aim surfaces, never children,
              so a press here can never also start an aim-region gesture. -->
         <div id="touch-actions">
-          <button class="touch-act" id="touch-dash" type="button" aria-label="Dash">
+          <button class="touch-act" id="touch-dash" type="button" aria-label="闪避">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M12 6l6 6-6 6" /></svg>
-            <span>Dash</span>
+            <span>闪避</span>
           </button>
-          <button class="touch-act" id="touch-fire" type="button" aria-label="Fire">
+          <button class="touch-act" id="touch-fire" type="button" aria-label="射击">
             <span class="fire-core" aria-hidden="true"></span>
           </button>
         </div>
@@ -4447,9 +4447,9 @@ globalThis.PlayLinkChinese.install({
         <div class="ending-flash"></div>
         <div class="ending-secure"></div>
         <div class="ending-banner">
-          <span class="ending-kicker">Facility status</span>
-          <b class="ending-title">Containment restored</b>
-          <span class="ending-sub">Every specimen popped · the core is quiet</span>
+          <span class="ending-kicker">设施状态</span>
+          <b class="ending-title">已恢复收容</b>
+          <span class="ending-sub">标本已全部清除，核心归于平静</span>
         </div>
         <div class="ending-skip" id="ending-skip"></div>
       </div>
@@ -4470,8 +4470,8 @@ globalThis.PlayLinkChinese.install({
           </div>
           <div class="tagline">封锁失效 <span class="tagline-sub">深入实验室，抵达核心</span></div>
           <div class="btn-row title-actions">
-            <button class="btn btn-primary" id="btn-start" data-autofocus aria-describedby="start-desc">进入实验室<small class="btn-sub" id="start-desc"><span class="sub-idle">每次行动都会生成新的实验室</span><span class="sub-busy">Building laboratory…</span></small><span class="btn-load" aria-hidden="true"></span></button>
-            <button class="btn btn-daily" id="btn-daily" aria-describedby="daily-desc">每日挑战<small class="btn-sub" id="daily-desc"><span class="sub-idle">今天所有玩家挑战同一座实验室</span><span class="sub-busy">Building today's lab…</span></small><span class="btn-load" aria-hidden="true"></span></button>
+            <button class="btn btn-primary" id="btn-start" data-autofocus aria-describedby="start-desc">进入实验室<small class="btn-sub" id="start-desc"><span class="sub-idle">每次行动都会生成新的实验室</span><span class="sub-busy">正在生成实验室…</span></small><span class="btn-load" aria-hidden="true"></span></button>
+            <button class="btn btn-daily" id="btn-daily" aria-describedby="daily-desc">每日挑战<small class="btn-sub" id="daily-desc"><span class="sub-idle">今天所有玩家挑战同一座实验室</span><span class="sub-busy">正在生成今日地图…</span></small><span class="btn-load" aria-hidden="true"></span></button>
             <button class="btn" id="btn-options">选项</button>
           </div>
           <div class="title-records" id="title-records" hidden></div>
@@ -4489,7 +4489,7 @@ globalThis.PlayLinkChinese.install({
           <div class="pad-controls">↑↓ 前后 · ←→ 转向 · A 射击 · B 闪避<br>X + 方向 平移 / 仰俯 · Y 奔跑 · START 暂停</div><div class="orientation-note">建议横屏游玩，也支持竖屏</div>
           <div class="project-credit">同人作品，作者为 <a href="https://github.com/VibezZzCoder/clawd-pop" target="_blank" rel="noopener noreferrer">VibezZzCoder</a></div>
         </div>
-        <div class="title-lab-chip" aria-hidden="true"><span>Lab</span><b id="title-lab"></b></div>
+        <div class="title-lab-chip" aria-hidden="true"><span>实验室</span><b id="title-lab"></b></div>
       </div>
 
       <!-- Pause ------------------------------------------------------ -->
@@ -4497,15 +4497,15 @@ globalThis.PlayLinkChinese.install({
            is not a button resumes (the backdrop and the panel alike). -->
       <div class="overlay overlay-live" id="screen-pause" hidden role="dialog" aria-labelledby="pause-title">
         <div class="menu-panel pause-panel stagger">
-          <div class="result-title" id="pause-title">PAUSED</div>
+          <div class="result-title" id="pause-title">已暂停</div>
           <div class="pause-context" id="pause-context"></div>
           <div class="btn-grid pause-actions">
-            <button class="btn btn-primary" id="btn-resume" data-autofocus>Resume</button>
-            <button class="btn" id="btn-options-pause">Options</button>
+            <button class="btn btn-primary" id="btn-resume" data-autofocus>继续</button>
+            <button class="btn" id="btn-options-pause">选项</button>
             <button class="btn btn-confirm" id="btn-restart" data-label="Restart"
-                    data-confirm="Confirm restart">Restart</button>
+                    data-confirm="Confirm restart">重新开始</button>
             <button class="btn btn-confirm" id="btn-quit" data-label="Quit to Title"
-                    data-confirm="Confirm quit">Quit to Title</button>
+                    data-confirm="Confirm quit">返回标题</button>
           </div>
           <div class="pause-note" id="pause-note" aria-live="polite"></div>
           <div class="hint hint-desktop">
@@ -4528,49 +4528,49 @@ globalThis.PlayLinkChinese.install({
            on devices it does nothing for (CSS only). -->
       <div class="overlay overlay-live" id="screen-settings" hidden role="dialog" aria-labelledby="opt-title">
         <div class="menu-panel settings stagger">
-          <div class="result-title" id="opt-title">OPTIONS</div>
-          <div class="settings-tabs" id="opt-tabs" role="tablist" aria-label="Option groups">
+          <div class="result-title" id="opt-title">选项</div>
+          <div class="settings-tabs" id="opt-tabs" role="tablist" aria-label="设置分类">
             <button type="button" role="tab" id="opt-tab-controls" data-tab="controls"
-                    aria-controls="opt-panel-controls" aria-selected="true">Controls</button>
+                    aria-controls="opt-panel-controls" aria-selected="true">操控</button>
             <button type="button" role="tab" id="opt-tab-display" data-tab="display"
-                    aria-controls="opt-panel-display" aria-selected="false" tabindex="-1">Display</button>
+                    aria-controls="opt-panel-display" aria-selected="false" tabindex="-1">显示</button>
             <button type="button" role="tab" id="opt-tab-audio" data-tab="audio"
-                    aria-controls="opt-panel-audio" aria-selected="false" tabindex="-1">Audio</button>
+                    aria-controls="opt-panel-audio" aria-selected="false" tabindex="-1">声音</button>
             <button type="button" role="tab" id="opt-tab-access" data-tab="access"
                     aria-controls="opt-panel-access" aria-selected="false" tabindex="-1"
-                    aria-label="Accessibility"><span class="tab-long">Accessibility</span><span class="tab-short">Access</span></button>
+                    aria-label="辅助功能"><span class="tab-long">辅助功能</span><span class="tab-short">辅助</span></button>
           </div>
           <div class="settings-panels">
             <!-- Controls -->
             <div class="settings-rows" id="opt-panel-controls" role="tabpanel"
                  aria-labelledby="opt-tab-controls" data-group="controls">
               <div class="setting setting-compact opt-mouse-only">
-                <span class="setting-name" id="opt-mouse-label">Mouse sensitivity</span>
+                <span class="setting-name" id="opt-mouse-label">鼠标灵敏度</span>
                 <output class="setting-value" id="opt-mouse-value"></output>
                 <input class="setting-range" id="opt-mouse" type="range"
                        aria-labelledby="opt-mouse-label" />
               </div>
               <div class="setting setting-compact opt-touch-only">
-                <span class="setting-name" id="opt-touch-label">Touch sensitivity
+                <span class="setting-name" id="opt-touch-label">触控灵敏度
                   <small>Portrait keeps its 2&times; turning rate</small></span>
                 <output class="setting-value" id="opt-touch-value"></output>
                 <input class="setting-range" id="opt-touch" type="range"
                        aria-labelledby="opt-touch-label" />
               </div>
               <div class="setting">
-                <span class="setting-name">Invert vertical aim</span>
+                <span class="setting-name">反转垂直瞄准</span>
                 <button class="setting-toggle" id="opt-invert" type="button"
-                        aria-pressed="false" aria-label="Invert vertical aim">Off</button>
+                        aria-pressed="false" aria-label="反转垂直瞄准">关</button>
               </div>
               <div class="setting opt-touch-only">
-                <span class="setting-name">Auto-fire on touch
-                  <small>Fire without the trigger: a resting aim thumb keeps shooting</small></span>
+                <span class="setting-name">触摸时自动开火
+                  <small>手指停在瞄准区即可持续射击</small></span>
                 <button class="setting-toggle" id="opt-autofire" type="button"
-                        aria-pressed="false" aria-label="Auto-fire on touch">Off</button>
+                        aria-pressed="false" aria-label="触摸时自动开火">关</button>
               </div>
               <!-- Read-only key map: what every key does, on any device with one. -->
-              <div class="setting setting-keys opt-mouse-only" role="group" aria-label="Keys">
-                <span class="setting-name">Keys</span>
+              <div class="setting setting-keys opt-mouse-only" role="group" aria-label="按键">
+                <span class="setting-name">按键</span>
                 <dl class="keymap">
                   <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>移动</dd></div>
                   <div><dt><kbd>Mouse</kbd></dt><dd>瞄准 · 点击射击</dd></div>
@@ -4584,124 +4584,124 @@ globalThis.PlayLinkChinese.install({
               </div>
               <!-- Touch sessions on haptic-capable hardware only (input/Haptics.ts). -->
               <div class="setting setting-haptics opt-touch-only" id="opt-haptics-row" hidden>
-                <span class="setting-name">Haptics
-                  <small>Vibrate on shots, pops and hits</small></span>
+                <span class="setting-name">触觉反馈
+                  <small>射击、击破或受击时震动</small></span>
                 <button class="setting-toggle" id="opt-haptics" type="button"
-                        aria-pressed="true" aria-label="Haptics">On</button>
+                        aria-pressed="true" aria-label="触觉反馈">开</button>
               </div>
             </div>
             <!-- Display -->
             <div class="settings-rows" id="opt-panel-display" role="tabpanel"
                  aria-labelledby="opt-tab-display" data-group="display" hidden>
               <div class="setting setting-stack">
-                <span class="setting-name" id="opt-quality-label">Quality</span>
+                <span class="setting-name" id="opt-quality-label">画质</span>
                 <div class="setting-choice" id="opt-quality" role="radiogroup"
                      aria-labelledby="opt-quality-label">
-                  <button type="button" role="radio" aria-checked="true" data-quality="auto">Auto</button>
-                  <button type="button" role="radio" aria-checked="false" data-quality="high">High</button>
-                  <button type="button" role="radio" aria-checked="false" data-quality="medium">Medium</button>
-                  <button type="button" role="radio" aria-checked="false" data-quality="low">Low</button>
+                  <button type="button" role="radio" aria-checked="true" data-quality="auto">自动</button>
+                  <button type="button" role="radio" aria-checked="false" data-quality="high">高</button>
+                  <button type="button" role="radio" aria-checked="false" data-quality="medium">中</button>
+                  <button type="button" role="radio" aria-checked="false" data-quality="low">低</button>
                   <button type="button" role="radio" aria-checked="false" data-quality="phone"
-                          title="Tuned for phones: sharp, no shadows">Phone</button>
+                          title="手机模式：清晰画面，关闭阴影">手机</button>
                 </div>
               </div>
               <div class="setting setting-stack">
-                <span class="setting-name" id="opt-renderer-label">Renderer
-                  <small id="opt-renderer-active">Applies on reload</small></span>
+                <span class="setting-name" id="opt-renderer-label">渲染器
+                  <small id="opt-renderer-active">重新载入后生效</small></span>
                 <div class="setting-choice" id="opt-renderer" role="radiogroup"
                      aria-labelledby="opt-renderer-label">
                   <button type="button" role="radio" aria-checked="true" data-renderer="auto"
-                          title="WebGL on phones and tablets; WebGPU on computers that support it">Auto</button>
+                          title="手机和平板使用 WebGL，支持 WebGPU 的电脑使用 WebGPU">自动</button>
                   <button type="button" role="radio" aria-checked="false" data-renderer="webgpu">WebGPU</button>
                   <button type="button" role="radio" aria-checked="false" data-renderer="webgl">WebGL</button>
                 </div>
               </div>
               <div class="setting">
-                <span class="setting-name">Adaptive quality
-                  <small>Lowers resolution if frames stay slow</small></span>
+                <span class="setting-name">自适应画质
+                  <small>帧率持续偏低时降低分辨率</small></span>
                 <button class="setting-toggle" id="opt-adaptive" type="button"
-                        aria-pressed="true" aria-label="Adaptive quality">On</button>
+                        aria-pressed="true" aria-label="自适应画质">开</button>
               </div>
               <div class="setting">
-                <span class="setting-name">Frame rate counter</span>
+                <span class="setting-name">显示帧率</span>
                 <button class="setting-toggle" id="opt-fps" type="button"
-                        aria-pressed="false" aria-label="Frame rate counter">Off</button>
+                        aria-pressed="false" aria-label="显示帧率">关</button>
               </div>
             </div>
             <!-- Audio -->
             <div class="settings-rows" id="opt-panel-audio" role="tabpanel"
                  aria-labelledby="opt-tab-audio" data-group="audio" hidden>
               <div class="setting setting-compact">
-                <span class="setting-name" id="opt-master-label">Master volume</span>
+                <span class="setting-name" id="opt-master-label">总音量</span>
                 <output class="setting-value" id="opt-master-value"></output>
                 <input class="setting-range" id="opt-master" type="range"
                        aria-labelledby="opt-master-label" />
               </div>
               <div class="setting setting-compact">
-                <span class="setting-name" id="opt-effects-label">Effects volume
-                  <small>Cannon, specimens, pops and alarms</small></span>
+                <span class="setting-name" id="opt-effects-label">音效音量
+                  <small>炮声、标本、爆裂声和警报</small></span>
                 <output class="setting-value" id="opt-effects-value"></output>
                 <input class="setting-range" id="opt-effects" type="range"
                        aria-labelledby="opt-effects-label" />
               </div>
               <div class="setting setting-compact">
-                <span class="setting-name" id="opt-music-label">Music volume</span>
+                <span class="setting-name" id="opt-music-label">音乐音量</span>
                 <output class="setting-value" id="opt-music-value"></output>
                 <input class="setting-range" id="opt-music" type="range"
                        aria-labelledby="opt-music-label" />
               </div>
               <div class="setting setting-compact">
-                <span class="setting-name" id="opt-ambience-label">Ambience volume
-                  <small>The facility's hum, vents and machinery</small></span>
+                <span class="setting-name" id="opt-ambience-label">环境音量
+                  <small>设施低鸣、通风和机械声</small></span>
                 <output class="setting-value" id="opt-ambience-value"></output>
                 <input class="setting-range" id="opt-ambience" type="range"
                        aria-labelledby="opt-ambience-label" />
               </div>
               <!-- The same switch as M; the slider levels are kept underneath. -->
               <div class="setting">
-                <span class="setting-name">Mute all audio
-                  <small>Same as <kbd>M</kbd> — your volume levels are kept</small></span>
+                <span class="setting-name">全部静音
+                  <small>相当于按下 <kbd>M</kbd> ，原有音量设置会保留</small></span>
                 <button class="setting-toggle" id="opt-mute" type="button"
-                        aria-pressed="false" aria-label="Mute all audio">Off</button>
+                        aria-pressed="false" aria-label="全部静音">关</button>
               </div>
             </div>
             <!-- Accessibility -->
             <div class="settings-rows" id="opt-panel-access" role="tabpanel"
                  aria-labelledby="opt-tab-access" data-group="access" hidden>
               <div class="setting">
-                <span class="setting-name">Screen shake
-                  <small>Camera shake, recoil punch and field-of-view kicks</small></span>
+                <span class="setting-name">画面震动
+                  <small>镜头晃动、后坐力和视野变化</small></span>
                 <button class="setting-toggle" id="opt-shake" type="button"
-                        aria-pressed="true" aria-label="Screen shake">Full</button>
+                        aria-pressed="true" aria-label="画面震动">完整</button>
               </div>
               <div class="setting">
-                <span class="setting-name">Reduce motion
-                  <small>Calmer HUD and menus; your system setting also applies</small></span>
+                <span class="setting-name">减少动态效果
+                  <small>减弱界面动画，也会遵循系统设置</small></span>
                 <button class="setting-toggle" id="opt-reduce-motion" type="button"
-                        aria-pressed="false" aria-label="Reduce motion">Off</button>
+                        aria-pressed="false" aria-label="减少动态效果">关</button>
               </div>
               <div class="setting">
-                <span class="setting-name">Control tips
-                  <small>Short first-run hints, each shown once</small></span>
+                <span class="setting-name">操作提示
+                  <small>首次游玩的提示，每条显示一次</small></span>
                 <button class="setting-toggle" id="opt-hints" type="button"
-                        aria-pressed="true" aria-label="Control tips">On</button>
+                        aria-pressed="true" aria-label="操作提示">开</button>
               </div>
               <div class="setting">
-                <span class="setting-name" id="opt-replay-label">Replay tips
-                  <small>Show every tip again from the next run</small></span>
+                <span class="setting-name" id="opt-replay-label">重看提示
+                  <small>下次行动时重新显示所有提示</small></span>
                 <button class="setting-toggle" id="opt-replay-tips" type="button"
-                        aria-labelledby="opt-replay-label">Replay</button>
+                        aria-labelledby="opt-replay-label">重播</button>
               </div>
             </div>
           </div>
           <div class="setting-note" id="opt-note" hidden></div>
           <div class="btn-row settings-actions">
-            <button class="btn btn-primary" id="btn-settings-back" data-autofocus>Back</button>
+            <button class="btn btn-primary" id="btn-settings-back" data-autofocus>返回</button>
             <button class="btn btn-ghost btn-confirm" id="btn-settings-reset" data-label="Reset"
-                    data-confirm="Confirm reset">Reset</button>
-            <button class="btn" id="btn-settings-reload" hidden>Reload</button>
+                    data-confirm="Confirm reset">重置</button>
+            <button class="btn" id="btn-settings-reload" hidden>重新载入</button>
           </div>
-          <div class="hint settings-foot">Changes apply instantly and are saved on this device</div>
+          <div class="hint settings-foot">修改立即生效，并保存在此设备上</div>
         </div>
       </div>
 
@@ -4712,11 +4712,11 @@ globalThis.PlayLinkChinese.install({
         <div class="menu-panel results">
           <div class="results-head stagger">
             <div class="result-kicker" id="over-kicker"></div>
-            <div class="result-title" id="over-title">CONTAINMENT LOST</div>
+            <div class="result-title" id="over-title">收容失效</div>
             <div class="result-story" id="over-story" aria-live="polite"></div>
           </div>
           <div class="results-hero">
-            <div class="grade" id="over-grade" aria-label="Grade"><b id="over-grade-letter">C</b><small>/100</small></div>
+            <div class="grade" id="over-grade" aria-label="评价"><b id="over-grade-letter">C</b><small>/100</small></div>
             <div class="hero-score">
               <div class="result-score" id="over-score">0</div>
               <div class="best-stamp" id="over-stamp" hidden></div>
@@ -4728,10 +4728,10 @@ globalThis.PlayLinkChinese.install({
           <dl class="result-stats" id="over-stats"></dl>
           <div class="sector-log" id="over-log"></div>
           <div class="btn-row results-actions">
-            <button class="btn btn-primary" id="btn-retry" data-autofocus>Retry <kbd class="key hint-key">R</kbd></button>
-            <button class="btn" id="btn-newseed">New Lab</button>
-            <button class="btn" id="btn-daily-over">Daily Lab</button>
-            <button class="btn" id="btn-title">Title</button>
+            <button class="btn btn-primary" id="btn-retry" data-autofocus>重试 <kbd class="key hint-key">R</kbd></button>
+            <button class="btn" id="btn-newseed">新实验室</button>
+            <button class="btn" id="btn-daily-over">每日挑战</button>
+            <button class="btn" id="btn-title">标题</button>
           </div>
         </div>
       </div>
