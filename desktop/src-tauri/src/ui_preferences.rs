@@ -112,7 +112,7 @@ mod tests {
     #[test]
     fn preferences_validate_persist_and_do_not_store_device_data() {
         let directory =
-            std::env::temp_dir().join(format!("puretv-preferences-{}", std::process::id()));
+            std::env::temp_dir().join(format!("playlink-preferences-{}", std::process::id()));
         let settings = Settings::load(directory.clone());
         assert!(settings.get().unwrap().locale.is_none());
         assert!(settings.set(json!({"host":"192.168.1.1"})).is_err());

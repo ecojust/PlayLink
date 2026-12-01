@@ -200,7 +200,7 @@ pub fn valid_svg(data: &[u8]) -> Option<&str> {
         return None;
     }
     let value = std::str::from_utf8(data).ok()?;
-    puretv_core::validate_svg_icon(value).ok()?;
+    playlink_core::validate_svg_icon(value).ok()?;
     Some(value)
 }
 fn read_svg(path: &Path) -> Option<String> {
@@ -280,7 +280,7 @@ mod tests {
     #[test]
     fn cached_logos_are_bounded_safe_and_scoped_to_installed_package_identity() {
         let root = std::env::temp_dir().join(format!(
-            "puretv-logo-test-{}",
+            "playlink-logo-test-{}",
             NEXT_TEMP.fetch_add(1, Ordering::Relaxed)
         ));
         fs::create_dir_all(root.join("application-logos")).unwrap();
@@ -310,7 +310,7 @@ mod tests {
     fn shipped_apks_bind_persisted_logos_to_real_package_names() {
         // Existing shipped APKs cover AAPT variants, UTF-8/UTF-16 string pools,
         // and both project apps and third-party manifests without duplicating ZIPs.
-        let roots = match std::env::var_os("PURETV_RESOURCE_APPS") {
+        let roots = match std::env::var_os("PLAYLINK_RESOURCE_APPS") {
             Some(path) => vec![std::path::PathBuf::from(path)],
             None => {
                 let project = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -321,7 +321,7 @@ mod tests {
             }
         };
         let cache = std::env::temp_dir().join(format!(
-            "puretv-logo-apks-{}-{}",
+            "playlink-logo-apks-{}-{}",
             std::process::id(),
             NEXT_TEMP.fetch_add(1, Ordering::Relaxed)
         ));

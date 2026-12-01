@@ -814,7 +814,7 @@ print_mark('WROOM shield identification','ESP32',-11.07,esp_front-2.84,esp_z,3.0
 board_group.objects['WROOM shield identification'].rotation_euler.x=math.pi/2
 
 # Place top markings on the horizontal part of the lid.
-print_mark('Product makers mark','pureTV',-57,39.5,13.035,6.6,top_group,ink,boldfont)
+print_mark('Product makers mark','PlayLink',-57,39.5,13.035,6.6,top_group,ink,boldfont)
 print_mark('Series mark','M12   /   R12',62,39.5,13.045,6.1,top_group,ink,boldfont,'RIGHT',1.06)
 for i,h in enumerate((2.0,3.5,5.1)):
     stripe=cub('Signal mark',(-64.7+i*1.65,39.0,13.045),(1.02,h,.07),saffron)
@@ -1548,7 +1548,7 @@ for grp,newname in [(top_group,'03   Front housing & palm pads'),(base_group,'07
 
 scene.name='01  ·  Assembled'
 dest=Path(__file__).resolve().parent
-scene['Source']='ecojust/pureTV • reference/joystick-design • M12 Modular Grid'
+scene['Source']='ecojust/PlayLink • reference/joystick-design • M12 Modular Grid'
 scene['Shell width / length (mm)']=[round(base.dimensions.x,2),round(base.dimensions.y,2)]
 scene['Model scale']='1 BU = 1 mm'
 scene['M12 deck']='Integral with upper housing; 19 through bores, 2.6 mm clamp seats'
@@ -1702,9 +1702,9 @@ upper_inner.rotation_euler.x = math.pi
 setup(edge_view, (25, -75, 178), (2, 55, -5), 142, (1600, 1000), True)
 
 readme=bpy.data.texts.new('阅读我  ·  M12-R12')
-readme.write(f"""pureTV M12-R12｜模块化 Wi-Fi 手柄
-基于 ecojust/pureTV 的 M12-Modular-Grid 模型与生成脚本改型。
-https://github.com/ecojust/pureTV/tree/master/reference/joystick-design
+readme.write(f"""PlayLink M12-R12｜模块化 Wi-Fi 手柄
+基于 ecojust/PlayLink 的 M12-Modular-Grid 模型与生成脚本改型。
+https://github.com/ecojust/PlayLink/tree/master/reference/joystick-design
 
 01 整机斜视，02 分解，03 右肩侧穿线孔与连续数据线（默认打开），04 一体上盖背面，05 子板在上盖内的固定方式，06 独立双摇杆子板，07 按钮正投影，08 顶边 ESP32 的上下壳定位结构。
 每 Blender 单位代表 1 mm。实物维护时，拆开底壳并断开相应按钮接线，从内侧松开按钮螺母，再将按钮从正面抽出；如拆机板妨碍工具操作，可松开固定螺钉，整板取下。

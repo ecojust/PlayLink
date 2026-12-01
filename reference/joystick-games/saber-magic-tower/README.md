@@ -1,8 +1,8 @@
 # 光刃魔塔 · Saber Magic Tower
 
-[Android TV 0.1.3 · APK](saber-magic-tower-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-windows-x64-setup.exe)
+[Android TV 0.1.3 · APK](saber-magic-tower-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/saber-magic-tower-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](saber-magic-tower-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/saber-magic-tower-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/saber-magic-tower-windows-x64-setup.exe)
+历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](saber-magic-tower-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/saber-magic-tower-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/saber-magic-tower-windows-x64-setup.exe)
 
 [扫码连接手机](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上游玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -12,7 +12,7 @@
 
 ## 游玩
 
-在本目录运行 `npm ci`、`npm run build`，用支持 WebGL 2 的浏览器打开 `dist/tv.html`。网页可离线游玩。pureTV 原生宿主使用同一份页面，并提供手机扫码与 Wi-Fi 手柄连接。进入或离开楼层时自动保存角色和全塔已取得的物品，标题页可继续。战败可从最近的楼层入口重试。
+在本目录运行 `npm ci`、`npm run build`，用支持 WebGL 2 的浏览器打开 `dist/tv.html`。网页可离线游玩。PlayLink 原生宿主使用同一份页面，并提供手机扫码与 Wi-Fi 手柄连接。进入或离开楼层时自动保存角色和全塔已取得的物品，标题页可继续。战败可从最近的楼层入口重试。
 
 | 操作 | 手柄 | 键盘 |
 | --- | --- | --- |

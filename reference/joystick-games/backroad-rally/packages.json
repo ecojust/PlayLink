@@ -14,7 +14,7 @@
     "targetSdk": 35,
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520954103,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45520954103",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45520954103",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -25,7 +25,7 @@
         "status": "verified",
         "version": "0.1.2",
         "file": "backroad-rally-0.1.2.apk",
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/backroad-rally/backroad-rally-0.1.2.apk",
+        "url": "https://github.com/ecojust/PlayLink/raw/refs/heads/master/reference/joystick-games/backroad-rally/backroad-rally-0.1.2.apk",
         "releaseTag": "joystick-backroad-rally-android-v0.1.2",
         "bytes": 105024551,
         "sha256": "67f61471e0e23e9ea963475425d5c43fa9d3265167f9028bd55dc319494fbe3c",
@@ -82,7 +82,7 @@
         "verification": "docs/android-delivery/README.md",
         "previousTestRelease": {
           "file": "backroad-rally-0.1.2.apk",
-          "url": "https://github.com/ecojust/pureTV/releases/download/joystick-racing-nine-test-20261120/backroad-rally-0.1.2.apk",
+          "url": "https://github.com/ecojust/PlayLink/releases/download/joystick-racing-nine-test-20261120/backroad-rally-0.1.2.apk",
           "versionName": "0.1.2",
           "versionCode": 3,
           "bytes": 105024551,
@@ -103,18 +103,18 @@
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520887546,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/backroad-rally-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/backroad-rally-macos-verification.json",
     "files": [
       {
         "file": "backroad-rally-macos.dmg",
         "bytes": 109994798,
         "sha256": "d2564d8d4e0fa6c204d2d5eed25a96cad1500ed730a6b953510390991009fd50",
         "assetId": 789503213,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/backroad-rally-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/backroad-rally-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/backroad-rally/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/backroad-rally/packages.json"
   },
   "windows": {
     "version": "0.1.9",
@@ -123,18 +123,18 @@
     "sourceCommit": "519e7a5a05521b7b87b7115d04be2c8ebf378949",
     "buildRunId": 45520887500,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/backroad-rally-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/backroad-rally-windows-verification.json",
     "files": [
       {
         "file": "backroad-rally-windows-x64-setup.exe",
         "bytes": 105486579,
         "sha256": "61b00994d454c74e44e9f97613264ed042694d1268c1990ef1dd4e954a6a8437",
         "assetId": 789489709,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/backroad-rally-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/backroad-rally-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/backroad-rally/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/backroad-rally/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false

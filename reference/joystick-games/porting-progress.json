@@ -2158,27 +2158,27 @@
     "android": {
       "triptych-01": {
         "runId": 44150603503,
-        "url": "https://github.com/ecojust/pureTV/actions/runs/44150603503",
+        "url": "https://github.com/ecojust/PlayLink/actions/runs/44150603503",
         "statusAtDispatch": "in_progress",
         "sourceCommit": "a73a1976e7d38ff27b8e457b933519ea66eaa949",
         "supersedesRunId": 44148578083
       },
       "one-button-01": {
         "runId": 44148596095,
-        "url": "https://github.com/ecojust/pureTV/actions/runs/44148596095",
+        "url": "https://github.com/ecojust/PlayLink/actions/runs/44148596095",
         "statusAtDispatch": "queued",
         "sourceCommit": "127d108053297e2ae5f2b6e14aa20550ae97dae4"
       },
       "triptych-02": {
         "runId": 44148614236,
-        "url": "https://github.com/ecojust/pureTV/actions/runs/44148614236",
+        "url": "https://github.com/ecojust/PlayLink/actions/runs/44148614236",
         "statusAtDispatch": "queued",
         "sourceCommit": "127d108053297e2ae5f2b6e14aa20550ae97dae4"
       }
     },
     "macos": {
       "runId": 44150598155,
-      "url": "https://github.com/ecojust/pureTV/actions/runs/44150598155",
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/44150598155",
       "batches": [
         "one-button-01",
         "triptych-01",
@@ -2196,26 +2196,26 @@
         "android": {
           "triptych-01": {
             "runId": 44148578083,
-            "url": "https://github.com/ecojust/pureTV/actions/runs/44148578083",
+            "url": "https://github.com/ecojust/PlayLink/actions/runs/44148578083",
             "statusAtDispatch": "queued",
             "sourceCommit": "127d108053297e2ae5f2b6e14aa20550ae97dae4"
           },
           "one-button-01": {
             "runId": 44148596095,
-            "url": "https://github.com/ecojust/pureTV/actions/runs/44148596095",
+            "url": "https://github.com/ecojust/PlayLink/actions/runs/44148596095",
             "statusAtDispatch": "queued",
             "sourceCommit": "127d108053297e2ae5f2b6e14aa20550ae97dae4"
           },
           "triptych-02": {
             "runId": 44148614236,
-            "url": "https://github.com/ecojust/pureTV/actions/runs/44148614236",
+            "url": "https://github.com/ecojust/PlayLink/actions/runs/44148614236",
             "statusAtDispatch": "queued",
             "sourceCommit": "127d108053297e2ae5f2b6e14aa20550ae97dae4"
           }
         },
         "macos": {
           "runId": 44148493011,
-          "url": "https://github.com/ecojust/pureTV/actions/runs/44148493011",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/44148493011",
           "batches": [
             "one-button-01",
             "triptych-01",

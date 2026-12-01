@@ -57,7 +57,7 @@ class CatalogDownloadTests(unittest.TestCase):
             self.assertEqual(self.fetch().read_bytes(), self.data)
 
     def test_frozen_pre_move_catalog_seeds_the_same_cache(self):
-        repository = 'https://github.com/ecojust/pureTV/raw/'
+        repository = 'https://github.com/ecojust/PlayLink/raw/'
         artifact = 'joystick-games/kart-rush/kart-rush-0.1.3.apk'
         old_url = repository + '91da348a470b2dc45a86662c3d972bebf0d23e70/' + artifact
         current_url = repository + 'refs/heads/master/reference/' + artifact

@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [原创 SVG 图标](logo.svg) · [源码](src/main/) · [公开内容来源](docs/research/SOURCES.md)
 
-**[下载梨园 TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/pureTV/master/tv-apps/apps/opera/opera-0.1.0.apk)** · 54,011 字节（约53 KiB） · Android 4.4+ · [校验清单](SHA256SUMS.txt) · [验证记录](docs/VALIDATION.md)
+**[下载梨园 TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/PlayLink/master/tv-apps/apps/opera/opera-0.1.0.apk)** · 54,011 字节（约53 KiB） · Android 4.4+ · [校验清单](SHA256SUMS.txt) · [验证记录](docs/VALIDATION.md)
 
 ![梨园 TV 原生界面，节目为预览测试数据](thumb.png)
 
@@ -55,4 +55,4 @@ cd tv-apps/launcher/puretv
 ./gradlew :opera:assembleDebug :opera:verifyReleaseSize :opera:testDebugUnitTest :opera:lintDebug
 ```
 
-设置 `OPERA_UI_CAPTURE_DIR` 可由Robolectric原生图形测试导出预览；真实Android检查脚本为 `tools/test-opera-emulator.py`，只用于独立测试AVD，会安装并卸载本次测试包。正式发布使用既有pureTV证书，由定向CI在构建、测试和lint通过后隔离签名。
+设置 `OPERA_UI_CAPTURE_DIR` 可由Robolectric原生图形测试导出预览；真实Android检查脚本为 `tools/test-opera-emulator.py`，只用于独立测试AVD，会安装并卸载本次测试包。正式发布使用既有PlayLink证书，由定向CI在构建、测试和lint通过后隔离签名。

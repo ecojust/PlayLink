@@ -1,4 +1,4 @@
-# README 游戏 pureTV 手柄验收
+# README 游戏 PlayLink 手柄验收
 
 当前运行范围是首页的八款迁移游戏，源码位于 `reference/joystick-games/<id>/`。`baseline-inventory.json` 保存当时 20 个入口的历史基线，基线提交为 bf58393b。该文件记录的是旧已发布APK及元数据；签名指纹是元数据记录，不冒充重新执行过的签名验证。基线APK中仅霓虹飞车包含Wi-Fi接收类和 `_puretv._tcp` 常量。
 
@@ -19,7 +19,7 @@
 ```sh
 python3 tools/readme-controller-qa/prepare-assets.py --slug tetris \
   --apk /absolute/tetris-final.apk --output /absolute/empty-assets
-PURETV_PACKAGE=/absolute/package-with-playwright-and-pngjs.json \
+PLAYLINK_PACKAGE=/absolute/package-with-playwright-and-pngjs.json \
 node tools/readme-controller-qa/run.mjs --mode browser --slug tetris \
   --assets /absolute/empty-assets --output /absolute/new-evidence \
   --jdk /absolute/jdk17 --json-jar /absolute/json-20240303.jar
@@ -42,7 +42,7 @@ adb shell am instrument -w -e diagnosticPort 63486 \
   com.ecojust.controllerqa.tetris/com.ecojust.controllerqa.Observer
 ```
 
-该命令作为后台受管进程保持运行。Observer正常启动真实目标Activity，在主线程读真实WebView的 `PureTVQA.snapshot()` 深拷贝、宿主getInfo和页面尺寸。只监听设备loopback63486，只提供GET `/status`、`/snapshot`；不提供写模型、注入键盘、改时钟或执行任意JavaScript的路由。没有开启WebView远程调试。
+该命令作为后台受管进程保持运行。Observer正常启动真实目标Activity，在主线程读真实WebView的 `PlayLinkQA.snapshot()` 深拷贝、宿主getInfo和页面尺寸。只监听设备loopback63486，只提供GET `/status`、`/snapshot`；不提供写模型、注入键盘、改时钟或执行任意JavaScript的路由。没有开启WebView远程调试。
 
 CI为真实游戏TCP63485与诊断63486分别建立ADB forward；`run.mjs`参数使用对应电脑端口：
 
@@ -65,7 +65,7 @@ Android NSD注册状态来自实际宿主信息，不等同实体ESP32 GPIO23发
 
 `run.mjs --status-only` 使用同一未修改的原版 SDK、虚拟页和真实 Java TCP 接收器／实际 APK，只验证本轮连接标识。它与 `--gameplay-only` 互斥；不传该参数时仍执行原完整玩法验收。
 
-专项读取每帧已经缓存的控制器身份，再与 `[data-puretv-controller-id]` 的可见文本、1P／2P、SVG 图标、文字 Range 和父级裁剪边界逐项核对。菜单初始无手柄；真实连接后显示准确 ID；双席宿主另验不同 ID、第二席单独断开和同 ID 重连；最后核对全部实际消息的同序号 ACK。没有额外调用生产 `native.snapshot()`，没有写入模型或游戏时钟。
+专项读取每帧已经缓存的控制器身份，再与 `[data-playlink-controller-id]` 的可见文本、1P／2P、SVG 图标、文字 Range 和父级裁剪边界逐项核对。菜单初始无手柄；真实连接后显示准确 ID；双席宿主另验不同 ID、第二席单独断开和同 ID 重连；最后核对全部实际消息的同序号 ACK。没有额外调用生产 `native.snapshot()`，没有写入模型或游戏时钟。
 
 - Android：`scope="controller client status acceptance"`、`statusAcceptanceEnvironment="android-menu"`、`fullGameplayAcceptance=false`。只在真实 APK 菜单完成连接/断线/重连/截图，不能称为完整玩法通过。
 - 浏览器：相同 scope，environment 为 `browser-menu-and-playing`，另用普通 START 开始和暂停，验证游玩时二维码收起后连接标识仍可见。模拟宿主的 connected 数量仅从最后一个真实接收器快照派生，不另读或消费输入；页面仍明确为合成原生桥。

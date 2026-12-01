@@ -1,6 +1,6 @@
 # pureTV Manager 0.5.5 发布验证
 
-**已发布并设为最新稳定版。** [下载0.5.5](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.5)，发布时间 `2026-11-08T05:59:23Z`。五份安装包及SHA256清单均已实际完整下载，大小和SHA256同时匹配发布API及清单；发行说明与冻结源码一致，旧0.5.4标签未修改。
+**已发布并设为最新稳定版。** [下载0.5.5](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.5)，发布时间 `2026-11-08T05:59:23Z`。五份安装包及SHA256清单均已实际完整下载，大小和SHA256同时匹配发布API及清单；发行说明与冻结源码一致，旧0.5.4标签未修改。
 
 ## 改动与来源
 
@@ -8,11 +8,11 @@ APK市场在每款软件名称下显示作者，来自Gitee对应APK同目录 `m
 
 缺失、无效或无法读取的作者显示「未提供」，可用作者按原文显示，长名称保留完整title。新v3缓存会在升级后重新获取作者，旧v2只用于过期离线回退。实际Gitee三种manifest及Base64/UTF-8/Git blob约定已独立只读核验，见 [来源记录](release-0.5.5-evidence/gitee-manifests.json)及[接口核验](release-0.5.5-evidence/gitee-blob-contract.json)。这与模拟网络的Rust测试分别记录。
 
-源码固定在 [`45df495dd5605fee3761654b1648793957c9f56b`](https://github.com/ecojust/pureTV/commit/45df495dd5605fee3761654b1648793957c9f56b)，标签 `desktop-v0.5.5`。7份项目版本/锁文件一致，第三方依赖没有变更。
+源码固定在 [`45df495dd5605fee3761654b1648793957c9f56b`](https://github.com/ecojust/PlayLink/commit/45df495dd5605fee3761654b1648793957c9f56b)，标签 `desktop-v0.5.5`。7份项目版本/锁文件一致，第三方依赖没有变更。
 
 ## 验证结果
 
-[正式流程42452344249](https://github.com/ecojust/pureTV/actions/runs/42452344249) 四个平台及publish全部成功，无CI失败重跑。
+[正式流程42452344249](https://github.com/ecojust/PlayLink/actions/runs/42452344249) 四个平台及publish全部成功，无CI失败重跑。
 
 - 每个平台核心测试110项通过；原生测试Windows104、Linux105、两Mac各106项通过，包含5项新作者目录/缓存回归。核心ignored为Windows2、其余1；原生各8，未执行项不计入通过数。
 - 各平台采集28项、子网3项及Google/腾讯ADB实际下载检查通过；Linux完整UI171项、SVG7项及运行中管理器/MCP联调通过。MCP日志中的72条PASS含重复轮询和12条预期拒绝，不表示72种独立操作。

@@ -1,12 +1,12 @@
 # 长夜薪火 · Emberwake
 
-pureTV 将手柄按键映射到《长夜薪火》原有的键盘、鼠标和菜单操作。画面、角色、规则和设置由原作提供。[进入原作](https://dylanslife.com/games/emberwake/)
+PlayLink 将手柄按键映射到《长夜薪火》原有的键盘、鼠标和菜单操作。画面、角色、规则和设置由原作提供。[进入原作](https://dylanslife.com/games/emberwake/)
 
 ## 浏览器入口
 
-从 pureTV 游戏库进入即可使用手柄和存档。连接标准手柄并按任意键唤醒，标题画面按 A 选英雄，再按 A 开始。[直接游玩](https://ecojust.github.io/pureTV/games/emberwake/tv.html)
+从 PlayLink 游戏库进入即可使用手柄和存档。连接标准手柄并按任意键唤醒，标题画面按 A 选英雄，再按 A 开始。[直接游玩](https://ecojust.github.io/PlayLink/games/emberwake/tv.html)
 
-如果选择在作者网站游玩，可通过用户脚本管理器安装同一份适配脚本。以前在作者网站保存的进度仍可在那里读取。GitHub Pages 的进度保存在当前浏览器的 pureTV 网址下。[原作网站](https://dylanslife.com/games/emberwake/) · [作者站适配脚本](https://ecojust.github.io/pureTV/games/emberwake/adapter.user.js)
+如果选择在作者网站游玩，可通过用户脚本管理器安装同一份适配脚本。以前在作者网站保存的进度仍可在那里读取。GitHub Pages 的进度保存在当前浏览器的 PlayLink 网址下。[原作网站](https://dylanslife.com/games/emberwake/) · [作者站适配脚本](https://ecojust.github.io/PlayLink/games/emberwake/adapter.user.js)
 
 从 PlayLink 打开游戏或用它准备电视 APK，均可使用手柄。管理器第一次准备游戏时从原站下载版本 `4243102677`，按[文件清单](../../../../tools/pc-games/emberwake-original.json)中的大小和 SHA-256 校验。电视上的手机手柄使用菜单里的房间二维码连接。
 
@@ -20,7 +20,7 @@ pureTV 将手柄按键映射到《长夜薪火》原有的键盘、鼠标和菜�
 
 ## 按键
 
-| 操作 | 标准手柄、pureTV 九键手柄和扫码手机 |
+| 操作 | 标准手柄、PlayLink 九键手柄和扫码手机 |
 | --- | --- |
 | 选择菜单项、确认 | 方向键或左摇杆移动选择，A 确认；滑块用左右方向键调节 |
 | 行走 | 方向键或左摇杆 |

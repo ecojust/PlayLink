@@ -1,4 +1,4 @@
-//! One LAN receiver for the active game. Wire format is shared with puretv-joystick.
+//! One LAN receiver for the active game. Wire format is shared with playlink-joystick.
 mod websocket;
 
 use mdns_sd::{ServiceDaemon, ServiceInfo};

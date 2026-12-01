@@ -6,7 +6,7 @@ import {RangeTargetManager} from './targets.js';
 
 const el = id => document.getElementById(id);
 const canvas = el('world');
-const native = !!window.PureGameHost && !window.PureTVPC;
+const native = !!window.PureGameHost && !window.PlayLinkPC;
 document.body.classList.toggle('native', native);
 function boot() {
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});

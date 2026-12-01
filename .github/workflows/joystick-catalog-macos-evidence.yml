@@ -60,9 +60,9 @@ jobs:
           run=os.environ['SOURCE_RUN'];source=os.environ['SOURCE_SHA'];attempt=os.environ['SOURCE_ATTEMPT'];batch=os.environ['BATCH'];kind=os.environ['EVIDENCE_KIND'];package_source=os.environ['ARTIFACT_SOURCE_SHA'] or source
           assert re.fullmatch('[1-9][0-9]*',run) and re.fullmatch('[1-9][0-9]*',attempt) and re.fullmatch('[a-f0-9]{40}',source)
           assert re.fullmatch('[a-f0-9]{40}',package_source)
-          assert os.environ['GITHUB_REPOSITORY']=='ecojust/pureTV'
+          assert os.environ['GITHUB_REPOSITORY']=='ecojust/PlayLink'
           assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',batch) and kind in ['plan','build','qa-arm64','qa-intel','capability-arm64','capability-intel']
-          def api(path):return json.loads(subprocess.check_output(['gh','api','repos/ecojust/pureTV/'+path]))
+          def api(path):return json.loads(subprocess.check_output(['gh','api','repos/ecojust/PlayLink/'+path]))
           original=api('actions/runs/'+run)
           assert original['path'] in ['.github/workflows/joystick-catalog-macos.yml','.github/workflows/joystick-catalog-macos-runtime.yml','.github/workflows/joystick-macos-capability.yml'] and original['event']=='workflow_dispatch'
           capability=original['path']=='.github/workflows/joystick-macos-capability.yml'
@@ -72,12 +72,12 @@ jobs:
           elif runtime:assert kind not in ['build','plan'] and os.environ['ARTIFACT_SOURCE_SHA'], 'Separate runtime evidence requires the explicit original package source'
           else:assert package_source==source, 'Original build/runtime workflow package source must match its workflow commit'
           assert original['head_sha']==source and original['run_attempt']==int(attempt), 'Run source or attempt changed'
-          assert original['repository']['full_name']==original['head_repository']['full_name']=='ecojust/pureTV'
+          assert original['repository']['full_name']==original['head_repository']['full_name']=='ecojust/PlayLink'
           if not capability:
               root_contents=api('contents?ref='+package_source)
               game_root='joystick-games' if any(item['name']=='joystick-games' and item['type']=='dir' for item in root_contents) else 'reference/joystick-games'
               with open(os.environ['GITHUB_ENV'],'a') as env:env.write('FROZEN_GAME_ROOT='+game_root+'\n')
-              registry=json.loads(subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',f'repos/ecojust/pureTV/contents/{game_root}/catalog-registry.json?ref={package_source}']))
+              registry=json.loads(subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',f'repos/ecojust/PlayLink/contents/{game_root}/catalog-registry.json?ref={package_source}']))
               assert batch in registry['batches'], 'Batch missing from frozen package registry'
           plan=kind=='plan'
           if plan:assert original['path']=='.github/workflows/joystick-catalog-macos.yml', 'Plan evidence is restricted to the original catalog build workflow'
@@ -114,7 +114,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          repository: ecojust/pureTV
+          repository: ecojust/PlayLink
           run-id: ${{ inputs.source_run }}
           artifact-ids: ${{ env.ARTIFACT_ID }}
           merge-multiple: true
@@ -169,7 +169,7 @@ jobs:
                   for filename,source_path in [('catalog-registry.json',os.environ['FROZEN_GAME_ROOT']+'/catalog-registry.json'),('executed-workflow.yml','.github/workflows/joystick-catalog-macos.yml')]:
                       data=(artifact/filename).read_bytes();expected={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
                       assert report['inputFiles'][source_path]==expected, 'Original plan/file hash mismatch: '+source_path
-                      endpoint='repos/ecojust/pureTV/contents/'+source_path+'?ref='+original['sourceCommit']
+                      endpoint='repos/ecojust/PlayLink/contents/'+source_path+'?ref='+original['sourceCommit']
                       fixed=json.loads(subprocess.check_output(['gh','api',endpoint],timeout=60))
                       assert fixed['type']=='file' and fixed['path']==source_path and fixed['encoding']=='base64'
                       frozen=base64.b64decode(fixed['content']);assert frozen==data and fixed['size']==len(data), 'Original plan artifact differs from fixed Git source: '+source_path
@@ -194,7 +194,7 @@ jobs:
               report_status=report.get('status')
           # This fixed workflow has no signing step, credentials or environment dumps.
           # Preserve raw logs without rendering their control sequences in the console.
-          result=subprocess.run(['gh','api','--allow-escape-sequences','repos/ecojust/pureTV/actions/jobs/'+job+'/logs?cachebust='+os.environ['GITHUB_RUN_ID']],capture_output=True)
+          result=subprocess.run(['gh','api','--allow-escape-sequences','repos/ecojust/PlayLink/actions/jobs/'+job+'/logs?cachebust='+os.environ['GITHUB_RUN_ID']],capture_output=True)
           status={'originalJobId':int(job),'downloaded':result.returncode==0,'exitCode':result.returncode}
           if result.returncode==0:
               raw=result.stdout;status['originalDownloadedLog']={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}

@@ -9,7 +9,7 @@ const { outputFiles } = await build({ absWorkingDir: root, entryPoints: ['src/ma
   minify: true, format: 'iife', target: 'es2020', legalComments: 'eof' });
 const files = { 'tv.html': Buffer.from(await localizeHtml(read('src/index.html').toString('utf8'), root)), 'mechapede.js': Buffer.from(outputFiles[0].contents),
   'style.css': read('src/style.css'), 'machine-interior.png': read('src/assets/machine-interior.png'), 'favicon.svg': read('src/favicon.svg'),
-  'THIRD-PARTY-NOTICES.txt': Buffer.from(['NOTICE.md', 'LICENSE', 'docs/puretv-LICENSE.txt'].map(read).join('\n\n')) };
+  'THIRD-PARTY-NOTICES.txt': Buffer.from(['NOTICE.md', 'LICENSE', 'docs/playlink-LICENSE.txt'].map(read).join('\n\n')) };
 const dist = path.join(root, 'dist');
 if (process.argv.includes('--check')) {
   if (fs.readdirSync(dist).sort().join() !== Object.keys(files).sort().join()) throw Error('Unexpected distribution inventory');

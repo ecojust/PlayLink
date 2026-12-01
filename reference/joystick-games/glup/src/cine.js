@@ -287,7 +287,7 @@ const Cine = (() => {
     // Letterbox and caption.
     g.fillStyle = '#05050b'; g.fillRect(0, 0, W, BAR); g.fillRect(0, H - BAR, W, BAR);
     if (sh.caption) caption(g, sh.caption, lt - (sh.capAt || 0), sh.len - (sh.capAt || 0) - 10);
-    if (S.t > 40) { g.globalAlpha = .5; ART.text(g, Input.mode === 'puretv' ? 'A: saltar' : Touch.enabled ? 'Toca para saltar' : 'Z: saltar', W - 4, 5, '#6a6688', 'right'); g.globalAlpha = 1; }
+    if (S.t > 40) { g.globalAlpha = .5; ART.text(g, Input.mode === 'playlink' ? 'A: saltar' : Touch.enabled ? 'Toca para saltar' : 'Z: saltar', W - 4, 5, '#6a6688', 'right'); g.globalAlpha = 1; }
   }
   // A tiny gate so the browser lets the music play: the cinematic starts on the first press.
   const Gate = { t: 0 };

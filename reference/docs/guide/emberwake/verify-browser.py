@@ -113,11 +113,11 @@ def exercise(browser, base, kind, pixel_ratio):
         elif kind == "desktop":
             page.evaluate("seat.connected=true;publish()")
         elif kind in ("phone", "wifi"):
-            ready(frame, "#puretv-controller-panel img")
+            ready(frame, "#playlink-controller-panel img")
             if kind == "wifi":
                 frame.evaluate("Object.assign(testSeat,{transport:'wifi',controllerId:'qa',session:'qa',buttons:{}})")
             frame.evaluate("testSeat.connected=true")
-            frame.wait_for_selector("#puretv-controller-panel",state="hidden")
+            frame.wait_for_selector("#playlink-controller-panel",state="hidden")
         frames(frame)
         if kind == "keyboard":
             frame.locator(".ew-title__menu .ew-btn--primary").click()
@@ -127,7 +127,7 @@ def exercise(browser, base, kind, pixel_ratio):
             ready(frame, ".ew-title__heroes:not([hidden])")
             tap(frame, kind, "A")
         ready(frame, "#ui[data-screen=none] .ew-resources")
-        assert not frame.locator("#puretv-controller-panel").is_visible()
+        assert not frame.locator("#playlink-controller-panel").is_visible()
         print(f"{kind} started", flush=True)
         move(frame, kind)
         print(f"{kind} moved", flush=True)

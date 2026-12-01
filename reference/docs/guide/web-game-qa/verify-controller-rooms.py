@@ -1,4 +1,4 @@
-"""Exercise the Android HTML entries through a simulated pureTV host in Chromium."""
+"""Exercise the Android HTML entries through a simulated PlayLink host in Chromium."""
 
 import argparse
 
@@ -32,7 +32,7 @@ def verify(browser, base, slug):
     page.goto(url + ('?quality=low&post=0' if slug == 'wildbrush' else ''))
     if slug == 'wildbrush':
         page.wait_for_function('window.__wb?.ready && document.querySelector(".wb-title.ready")', polling=600)
-    panel = page.locator('#puretv-controller-panel')
+    panel = page.locator('#playlink-controller-panel')
     qr = panel.locator('.ptv-phone img')
     qr.wait_for()
     assert '63486' in panel.locator('.ptv-host-info').inner_text(), slug
@@ -42,7 +42,7 @@ def verify(browser, base, slug):
     page.evaluate('phone.start = true')
     started, moved = GAMES[slug]
     page.wait_for_function(started, polling=400)
-    page.wait_for_function("document.body.dataset.puretvPlaying === 'true'", polling=400)
+    page.wait_for_function("document.body.dataset.playlinkPlaying === 'true'", polling=400)
     page.evaluate('phone.start = false; phone.y = -1')
     if slug == 'wildbrush':
         before = page.evaluate('__wb.ctx.player.state.position.z')
@@ -51,7 +51,7 @@ def verify(browser, base, slug):
         page.wait_for_function(moved, polling=400)
 
     page.evaluate('phone.connected = false')
-    page.wait_for_function("document.body.dataset.puretvPlaying === 'false'", polling=400)
+    page.wait_for_function("document.body.dataset.playlinkPlaying === 'false'", polling=400)
     qr.wait_for()
     assert not errors, (slug, errors)
     page.close()

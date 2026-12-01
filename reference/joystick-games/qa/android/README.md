@@ -1,6 +1,6 @@
-# Android 实包与 pureTV SDK 验收
+# Android 实包与 PlayLink SDK 验收
 
-此工具安装正式签名游戏和同证书签名的独立 `testOnly` Observer。游戏输入全部来自仓库原版 `puretv-joystick/joystick_sdk.py`，经透明 TCP 转发器记录真实消息和 ACK。Observer 只读 `JoystickGameQA.snapshot()`、`PureGameHost.getInfo()` 和侧栏 DOM，不消费原生输入快照、不改模型、不改时钟。
+此工具安装正式签名游戏和同证书签名的独立 `testOnly` Observer。游戏输入全部来自仓库原版 `playlink-joystick/joystick_sdk.py`，经透明 TCP 转发器记录真实消息和 ACK。Observer 只读 `JoystickGameQA.snapshot()`、`PureGameHost.getInfo()` 和侧栏 DOM，不消费原生输入快照、不改模型、不改时钟。
 
 ```sh
 python3 reference/joystick-games/qa/android/build-observer.py \

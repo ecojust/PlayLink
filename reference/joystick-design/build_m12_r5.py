@@ -537,7 +537,7 @@ def print_mark(name,value,x,y,z,height,group,m,font,align='LEFT',space=1.0):
     bpy.ops.object.convert(target='MESH')
 
 # Place top markings on the horizontal part of the lid.
-print_mark('Product makers mark','pureTV',-84,43.0,13.035,6.6,top_group,ink,boldfont)
+print_mark('Product makers mark','PlayLink',-84,43.0,13.035,6.6,top_group,ink,boldfont)
 print_mark('Series mark','M12   /   R5',89,43.0,13.045,6.1,top_group,ink,boldfont,'RIGHT',1.06)
 for i,h in enumerate((2.0,3.5,5.1)):
     stripe=cub('Signal mark',(-91.7+i*1.65,42.5,13.045),(1.02,h,.07),saffron)
@@ -1121,7 +1121,7 @@ for grp,newname in [(top_group,'03   Front housing & palm pads'),(base_group,'07
 
 scene.name='01  ·  Assembled'
 dest=Path(__file__).resolve().parent
-scene['Source']='ecojust/pureTV • reference/joystick-design • M12 Modular Grid'
+scene['Source']='ecojust/PlayLink • reference/joystick-design • M12 Modular Grid'
 scene['Shell width / length (mm)']=[round(base.dimensions.x,2),round(base.dimensions.y,2)]
 scene['Model scale']='1 BU = 1 mm'
 scene['M12 deck']='Integral with upper housing; 25 through bores, 2.6 mm clamp seats'
@@ -1229,9 +1229,9 @@ for x,y in joystick_centers:
 scene['Dual-stick shaft pitch (mm)']=AXIS_PITCH
 scene['Donor PCB reference']='SA1Q74A, intact PS2 board, photo-estimated mechanical envelope'
 readme=bpy.data.texts.new('阅读我  ·  M12-R5')
-readme.write(f"""pureTV M12-R5｜模块化 Wi-Fi 手柄
-基于 ecojust/pureTV 的 M12-Modular-Grid 模型与生成脚本改型。
-https://github.com/ecojust/pureTV/tree/master/reference/joystick-design
+readme.write(f"""PlayLink M12-R5｜模块化 Wi-Fi 手柄
+基于 ecojust/PlayLink 的 M12-Modular-Grid 模型与生成脚本改型。
+https://github.com/ecojust/PlayLink/tree/master/reference/joystick-design
 
 01 整机，02 分解，03 USB 与肩键，04 一体上盖背面，05 原装摇杆板安装。各场景均已有渲染相机。
 每 Blender 单位代表 1 mm。实物维护时，拆开底壳并断开相应按钮接线，从内侧松开按钮螺母，再将按钮从正面抽出；如拆机板妨碍工具操作，可松开固定螺钉，整板取下。

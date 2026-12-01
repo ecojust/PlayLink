@@ -11,7 +11,7 @@ const repo = 'https://github.com/Kevin-Liu-01/Claude-of-Tanks.git';
 const patterns = ['/src/', '/public/audio/', '/public/fx/', '/public/maps/', '/public/textures/',
   '/public/icons/*_side_silhouette.png', '/public/icons/*_top_silhouette.png',
   '/public/media/featured/f1_09_winter_lake_duel.webp', '/LICENSE', '/NOTICE.md', '/docs/ATTRIBUTION.md'];
-const temp = mkdtempSync(join(tmpdir(), 'puretv-tanks-'));
+const temp = mkdtempSync(join(tmpdir(), 'playlink-tanks-'));
 const dist = join(temp, 'dist');
 const read = path => readFileSync(path, 'utf8');
 const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], {encoding: 'utf8'});
@@ -44,7 +44,7 @@ try {
   mkdirSync(work);
   cpSync(join(upstream, 'src'), join(work, 'src'), {recursive: true});
   git(work, 'apply', join(root, 'input.patch'));
-  cpSync(join(root, 'puretv-input.js'), join(work, 'src/puretv-input.js'));
+  cpSync(join(root, 'playlink-input.js'), join(work, 'src/playlink-input.js'));
   for (const [from, to] of Object.entries({
     'garage.js': 'ui/garage.js', 'boot.js': 'ui/bootScreen.js', 'featured.js': 'ui/featuredShots.js',
     'fonts.js': 'ui/fonts.js', 'status.js': 'game/killcam.js',
@@ -172,7 +172,7 @@ document.addEventListener('visibilitychange', () => { lastCountdownMs = null; })
     target: 'es2020', supported: {'top-level-await': true}, legalComments: 'eof',
     define: {'import.meta': '{"env":{"BASE_URL":"./","MODE":"production","DEV":false,"PROD":true}}', 'import.meta.env.BASE_URL': '"./"', 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true'},
     logOverride: {'commonjs-variable-in-esm':'silent'},
-    nodePaths: [join(root, 'node_modules')], alias: {'puretv-input-bridge': join(root, '../shared/web/input.js')},
+    nodePaths: [join(root, 'node_modules')], alias: {'playlink-input-bridge': join(root, '../shared/web/input.js')},
     loader: {'.svg': 'dataurl'},
     plugins: [{name:'local-assets', setup(b) {
       b.onLoad({filter: /\.js$/}, args => {

@@ -38,7 +38,7 @@ def main():
     original=fetch.github_read('actions/runs/'+run)
     assert original['head_sha']==legacy_source and original['conclusion']=='success' and original['status']=='completed'
     assert original['path']=='.github/workflows/controller-games.yml'
-    assert original['repository']['full_name']==original['head_repository']['full_name']=='ecojust/pureTV'
+    assert original['repository']['full_name']==original['head_repository']['full_name']=='ecojust/PlayLink'
     branch='build-assets/controller-games-'+run+'-attempt-'+str(attempt)
     subprocess.run(['git','fetch','--no-tags','origin','refs/heads/'+branch],cwd=ROOT,check=True)
     exported=subprocess.check_output(['git','rev-parse','FETCH_HEAD'],cwd=ROOT,text=True).strip()
@@ -54,7 +54,7 @@ def main():
         if name.startswith(('packages/','observers/')):
             path=a.output/name
             assert path.is_file() and not path.is_symlink() and path.stat().st_size==item['bytes'] and digest(path)==item['sha256']
-    pin=(ROOT/'tools/puretv-release-certificate-v2.sha256').read_text().strip()
+    pin=(ROOT/'tools/playlink-release-certificate-v2.sha256').read_text().strip()
     groups=release.scoped_games(release.KIT_SLUGS if a.group=='kit' else release.GROUPS[a.group], scope)
     if a.group=='kit':
         for slug in groups:

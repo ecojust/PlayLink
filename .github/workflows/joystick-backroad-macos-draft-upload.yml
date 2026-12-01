@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   transfer:
-    if: github.repository == 'ecojust/pureTV'
+    if: github.repository == 'ecojust/PlayLink'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:

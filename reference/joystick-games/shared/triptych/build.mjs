@@ -1,5 +1,5 @@
 // The original games are dependency-free ES modules. Bundle their unchanged simulation
-// and procedural assets with the pureTV adapter into a self-contained, offline page.
+// and procedural assets with the PlayLink adapter into a self-contained, offline page.
 import fs from 'node:fs';
 import { localizeHtml } from '../web/localize-html.mjs';
 import path from 'node:path';

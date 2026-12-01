@@ -1,4 +1,4 @@
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "OPERATION IRONHOLD — Warehouse District": "铁垒行动：仓储区",
     "HOLD BREATH": "屏息",

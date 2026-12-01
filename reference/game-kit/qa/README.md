@@ -34,7 +34,7 @@ python3 reference/game-kit/qa/verify-artifacts.py --apk /game.apk --assets /game
 
 ## Runtime 契约
 
-`window.PureTVQA.snapshot()` 返回可 JSON 序列化的深拷贝：
+`window.PlayLinkQA.snapshot()` 返回可 JSON 序列化的深拷贝：
 
 ```js
 { phase: 'menu'|'playing'|'won'|'lost', paused: false, tick: 0, model: { /* 游戏特有可读状态 */ } }
@@ -85,14 +85,14 @@ export function assertRetry({ before, after }, assert) {
 
 ## 工具链与自检
 
-Node 24、Playwright 1.64.1、`/usr/bin/chromium`、系统 ffmpeg 7.1.5、Python 3。默认 Playwright headless-shell/ffmpeg 缓存缺失，所以指定系统 Chromium 并使用系统 ffmpeg；无需下载浏览器附件。`CHROMIUM_PATH` 可覆盖浏览器，`PURETV_PACKAGE` 可覆盖依赖解析用的 desktop/package.json。
+Node 24、Playwright 1.64.1、`/usr/bin/chromium`、系统 ffmpeg 7.1.5、Python 3。默认 Playwright headless-shell/ffmpeg 缓存缺失，所以指定系统 Chromium 并使用系统 ffmpeg；无需下载浏览器附件。`CHROMIUM_PATH` 可覆盖浏览器，`PLAYLINK_PACKAGE` 可覆盖依赖解析用的 desktop/package.json。
 
 录制帧接收规则的无浏览器回归：`node --test reference/game-kit/qa/frame-stream.test.mjs`，覆盖乱序／重复／无效时间戳、停止后回调和文件名隔离。该测试不能代替实际录像及完整解码。
 
 输入生命周期的独立协议检查：
 
 ```sh
-node reference/game-kit/qa/input-lifecycle-test.mjs --output /tmp/puretv-input-lifecycle
+node reference/game-kit/qa/input-lifecycle-test.mjs --output /tmp/playlink-input-lifecycle
 ```
 
 这个专项在 Chromium 中使用探针模型、受控手机快照和手动推进的 RAF，验证确认键持续按住、取消标识跨帧保留、按键重新武装及断线后的键盘接管。它不会运行游戏策略或录制视频，不能当作实际游玩、性能或硬件证据；正常录像仍遵守上面的真实墙钟流程。结果绑定实际运行时与检查脚本的哈希，见 [输入协议及默认游戏兼容验证](../docs/input-lifecycle-verification.json)。

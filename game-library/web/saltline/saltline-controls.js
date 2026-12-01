@@ -1,4 +1,4 @@
-// Saltline polls the standard Gamepad API. Present the pureTV controller at that boundary.
+// Saltline polls the standard Gamepad API. Present the PlayLink controller at that boundary.
 (() => {
   'use strict';
   let lastSource = null;
@@ -23,7 +23,7 @@
   window.addEventListener('focus', () => { suspended = false; });
 
   function standardPad() {
-    return PureTVGamepad.getGamepads().find(pad => pad?.connected && pad.mapping === 'standard');
+    return PlayLinkGamepad.getGamepads().find(pad => pad?.connected && pad.mapping === 'standard');
   }
 
   function read(frame) {

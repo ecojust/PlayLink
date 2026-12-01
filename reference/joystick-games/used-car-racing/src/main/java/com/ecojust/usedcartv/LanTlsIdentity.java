@@ -29,7 +29,7 @@ final class LanTlsIdentity {
     // v2 enables the raw, pre-hashed signature operations used by Android's TLS stack.
     // A server-key policy change never replaces the authority already trusted by phones.
     private static final String SERVER_ALIAS = "com.ecojust.usedcartv.lan.server.v2";
-    private static final String CERTIFICATE_FILE = "puretv-lan-authority-v1.der";
+    private static final String CERTIFICATE_FILE = "playlink-lan-authority-v1.der";
     private static final long DAY = 86_400_000L;
     private final X509Certificate authority;
     private final KeyPair authorityKeys;

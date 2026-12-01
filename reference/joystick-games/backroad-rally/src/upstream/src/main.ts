@@ -1,6 +1,6 @@
 import './style.css';
-import { configurePureTv } from './puretv';
-import { recordPureTvFrame } from './puretv-observation';
+import { configurePlayLink } from './playlink';
+import { recordPlayLinkFrame } from './playlink-observation';
 import * as THREE from 'three/webgpu';
 import type RAPIER from '@dimforge/rapier3d-compat';
 import { load, loadCar, type CameraData, type TestTrack } from './data';
@@ -600,7 +600,7 @@ async function runStage(play: PlaySetup | null) {
   let warmedTier = look.qualityName;
   if (stageOf) stageOf.timings.warmup = performance.now() - t0;
   const controls = new Controls();
-  configurePureTv({
+  configurePlayLink({
     phase: () => menus.ready && !menus.open ? 'play' : 'menu',
     ready: () => menus.ready,
     pause: () => {
@@ -768,7 +768,7 @@ async function runStage(play: PlaySetup | null) {
   const camState = { position: sim.renderPos, forward: new THREE.Vector3(), velocity: vehicle.velocity };
   renderer.setAnimationLoop((now: number) => {
     if (!limiter.due(now)) return;
-    recordPureTvFrame();
+    recordPlayLinkFrame();
     const frameDt = now - last;
     const realDt = Math.min(frameDt / 1000, 0.1);
     last = now;

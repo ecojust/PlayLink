@@ -5,7 +5,7 @@
 // las palabras grandes de celebración; cada letra se puede aplastar, mover y hacer gotear por separado.
 'use strict';
 function glupText(value) {
-  return globalThis.PureTVChinese?.translate(String(value)) ?? String(value);
+  return globalThis.PlayLinkChinese?.translate(String(value)) ?? String(value);
 }
 const Letra = (() => {
   // 9 rows: 0-6 up to the baseline (capitals are 7 tall, lowercase x-height rows 2-6), 7-8 descenders.

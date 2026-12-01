@@ -14,7 +14,7 @@
     "targetSdk": 29,
     "sourceCommit": "40d67be52e1a6958e035b7c215e4973bed34aacc",
     "buildRunId": 45519591366,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45519591366",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45519591366",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -65,18 +65,18 @@
     "sourceCommit": "40d67be52e1a6958e035b7c215e4973bed34aacc",
     "buildRunId": 45519612270,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/last-track-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-macos-verification.json",
     "files": [
       {
         "file": "last-track-macos.dmg",
         "bytes": 11007864,
         "sha256": "a68287cc25f286ff7394358ac9897a274d1b3c16c6c4cc7fb42e722e3b1083fb",
         "assetId": 789466220,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/last-track-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/last-track/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/last-track/packages.json"
   },
   "windows": {
     "version": "0.1.3",
@@ -85,18 +85,18 @@
     "sourceCommit": "40d67be52e1a6958e035b7c215e4973bed34aacc",
     "buildRunId": 45519611761,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/last-track-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-windows-verification.json",
     "files": [
       {
         "file": "last-track-windows-x64-setup.exe",
         "bytes": 9464407,
         "sha256": "ca7fb0ae365c1e522f99841e96dc2d56b339855d670db7f9fe38c810397f3a4b",
         "assetId": 789487797,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/last-track-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/last-track-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/last-track/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/last-track/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false,

@@ -52,7 +52,7 @@
     </aside>
   </div>
 </main>
-<script src="./puretv-gamepad.js"></script>
+<script src="./playlink-gamepad.js"></script>
 <script>
   "use strict";
   const board = document.querySelector("#board");
@@ -193,7 +193,7 @@
     connection.dataset.active = String(active);
   }
 
-  PureTVGamepad.connect({
+  PlayLinkGamepad.connect({
     onInput({key, pressed}) {
       if (!pressed) return;
       if (key in directions) turn(key);

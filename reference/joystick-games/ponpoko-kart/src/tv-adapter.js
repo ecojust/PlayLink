@@ -2,7 +2,7 @@ import { createController } from '../../shared/web/input.js';
 
 const RACE_MODES = new Set(['intro', 'countdown', 'racing', 'finished']);
 
-/** PureTV owns one native poll per original animation frame; observers only peek. */
+/** PlayLink owns one native poll per original animation frame; observers only peek. */
 export function createTVAdapter() {
   let game = null, ui = null, audio = null, frames = 0, rendered = 0;
   let pendingPause = false, failure = null, helpOpen = false;
@@ -20,7 +20,7 @@ export function createTVAdapter() {
   }
 
   const controller = createController({ width: 186, onSuspend: suspend, onCancel: suspend });
-  const panel = document.getElementById('puretv-controller-panel');
+  const panel = document.getElementById('playlink-controller-panel');
   const help = document.createElement('div');
   help.className = 'tv-control-help';
   help.innerHTML = '<strong>狸猫卡丁车</strong><span>菜单：方向选择 · A / START 确认 · Y 返回</span><span>↑ 油门 · ↓ 刹车 / 倒车<br>← → 转向 · A 跳跃 / 漂移<br>B 道具 · X 回看 · Y 操作说明<br>START 暂停 / 手动继续</span>';
@@ -82,7 +82,7 @@ export function createTVAdapter() {
         return;
       }
       const inRace = RACE_MODES.has(game.mode);
-      game.input.applyPureTV(frame, inRace && !game.paused);
+      game.input.applyPlayLink(frame, inRace && !game.paused);
       if (!game.paused && Object.values(frame.pressed).some(Boolean)) audio?.unlock();
       if (game.paused) {
         if (frame.pressed.START) game.togglePause();

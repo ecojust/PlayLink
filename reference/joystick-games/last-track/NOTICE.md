@@ -1,6 +1,6 @@
 # Last Track · 末路战车
 
-Unofficial pureTV controller adaptation of Alexander Uspenskiy's Last Track v0.10.6.
+Unofficial PlayLink controller adaptation of Alexander Uspenskiy's Last Track v0.10.6.
 Original repository: https://github.com/alexander-uspenskiy/LastTrack
 Fixed upstream commit: 7fdf7cfb6affb84748e11980f837255b12130bb7.
 
@@ -16,7 +16,7 @@ dist/THIRD-PARTY-NOTICES.txt. All original runtime assets retain their source by
 The separate top-level upstream trailer production tools are preserved in source
 and are not required by the installed game.
 
-The pureTV changes provide nine-button input, visible menu focus, cancellation,
+The PlayLink changes provide nine-button input, visible menu focus, cancellation,
 read-only QA observations, native storage declarations and offline packaging.
 The original vehicle physics, AI, weapons, tracks and economy remain upstream.
 The hosted analytics bootstrap is removed. Bare Three.js imports become relative

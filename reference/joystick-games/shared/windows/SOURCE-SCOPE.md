@@ -15,7 +15,7 @@ Windows workflow
 │  └─ package → native EXE + complete Web/ + licenses/notices + generated NSIS script
 ├─ package check → actual ZIP + NSIS install/uninstall + complete installed inventory
 ├─ runtime → windows-verify.py → macos-verify.py → qa-plan.py
-│  ├─ original puretv-joystick/joystick_sdk.py + game qa-plan.json
+│  ├─ original playlink-joystick/joystick_sdk.py + game qa-plan.json
 │  └─ actual installed EXE → packaged bridge.js + diagnostics.js
 └─ evidence/export → same source helper + original reports + package hashes
 ```

@@ -19,7 +19,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             tools/pc-games
-            puretv-joystick
+            playlink-joystick
             reference/joystick-games/tools
             reference/joystick-games/shared/windows/Sources
       - uses: actions/setup-python@v5

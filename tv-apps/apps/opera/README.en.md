@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Original SVG icon](logo.svg) · [Source](src/main/) · [Public sources](docs/research/SOURCES.md)
 
-**[Download Opera TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/pureTV/master/tv-apps/apps/opera/opera-0.1.0.apk)** · 54,011 bytes (~53 KiB) · Android 4.4+ · [Checksums](SHA256SUMS.txt) · [Validation](docs/VALIDATION.md)
+**[Download Opera TV 0.1.0 APK](https://raw.githubusercontent.com/ecojust/PlayLink/master/tv-apps/apps/opera/opera-0.1.0.apk)** · 54,011 bytes (~53 KiB) · Android 4.4+ · [Checksums](SHA256SUMS.txt) · [Validation](docs/VALIDATION.md)
 
 ![Native Opera TV interface with preview fixture content](docs/previews/opera-tv.en.png)
 
@@ -32,4 +32,4 @@ Build from `tv-apps/launcher/puretv` with JDK17, SDK35 and BuildTools34.0.0:
 ./gradlew :opera:assembleDebug :opera:verifyReleaseSize :opera:testDebugUnitTest :opera:lintDebug
 ```
 
-`OPERA_UI_CAPTURE_DIR` enables Robolectric native preview exports. `tools/test-opera-emulator.py` exercises a disposable real Android AVD and uninstalls its test application afterward. Release signing uses the existing pureTV certificate in an isolated CI job after successful checks.
+`OPERA_UI_CAPTURE_DIR` enables Robolectric native preview exports. `tools/test-opera-emulator.py` exercises a disposable real Android AVD and uninstalls its test application afterward. Release signing uses the existing PlayLink certificate in an isolated CI job after successful checks.

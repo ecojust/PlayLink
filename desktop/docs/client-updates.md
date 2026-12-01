@@ -1,6 +1,6 @@
 # PlayLink 客户端更新
 
-**从 pureTV Manager 0.10.7 或更早版本升级，请先退出旧客户端，手动安装一次 PlayLink 0.10.8。** 旧版更新器只查找原品牌的文件，Windows 和 macOS 还会核验包内的产品身份。PlayLink 会继续使用原有配置、下载的游戏和 MCP 会话目录。如果 MCP 配置指向旧的可执行文件，请在 PlayLink 中重新复制配置。[下载 PlayLink 0.10.8](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)
+**从 pureTV Manager 0.10.7 或更早版本升级，请先退出旧客户端，手动安装一次 PlayLink 0.10.8。** 旧版更新器只查找原品牌的文件，Windows 和 macOS 还会核验包内的产品身份。PlayLink 会继续使用原有配置、下载的游戏和 MCP 会话目录。如果 MCP 配置指向旧的可执行文件，请在 PlayLink 中重新复制配置。[下载 PlayLink 0.10.8](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8)
 
 | 平台 | 首次升级 |
 | --- | --- |
@@ -43,7 +43,7 @@ Windows 通过 NSIS 安装版更新，安装前会核对安装程序的产品名
 
 ## Update behavior (English)
 
-**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The older updater looks for the previous product name. Its Windows and macOS installers also check the identity inside the package. PlayLink uses your existing settings and downloaded games. If your MCP configuration points to the old executable, copy the command path from PlayLink. [Download PlayLink 0.10.8](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)
+**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The older updater looks for the previous product name. Its Windows and macOS installers also check the identity inside the package. PlayLink uses your existing settings and downloaded games. If your MCP configuration points to the old executable, copy the command path from PlayLink. [Download PlayLink 0.10.8](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8)
 
 On Windows, run the setup EXE to upgrade in the existing install directory, or switch to the new portable EXE. On macOS, choose the DMG for your chip, drag `PlayLink.app` to Applications and launch it. Once you have confirmed your settings, you can remove the old `pureTV Manager.app`. On Linux, install the DEB with your package manager. Its package name is still `pure-tv-manager`.
 

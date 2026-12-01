@@ -1,4 +1,4 @@
-import { connectTV } from "../puretv.js";
+import { connectTV } from "../playlink.js";
 import { newGame, step, W, T, ABILITIES } from "./sim.js";
 import { think } from "./ai.js";
 import { draw, CW, CH } from "./render.js";
@@ -676,7 +676,7 @@ for (const b of document.querySelectorAll("[data-solo]")) {
 }
 $("local").onclick = () => {
   mode = "local-lobby";
-  humans = ["puretv"];
+  humans = ["playlink"];
   renderLocalLobby();
   show("localLobby");
 };

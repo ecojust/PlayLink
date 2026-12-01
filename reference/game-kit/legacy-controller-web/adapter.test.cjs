@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {create}=require('./puretv-controller.js');
+const {create}=require('./playlink-controller.js');
 const wifi=(extra={})=>({id:1,transport:'wifi',session:'first',connected:true,cancelSeq:0,x:0,y:0,a:false,b:false,start:false,select:false,...extra});
 test('first menu START is preserved; peek is a copy and never re-reads native input',()=>{let events=[];const a=create({onCancel:e=>{events.push(e);return false;}});assert.equal(a.read([wifi({start:true})])[0].start,true);const peek=a.peek();peek[0].start=false;assert.equal(a.peek()[0].start,true);assert.equal(events.length,1);assert.equal(a.read([wifi()])[0].start,false);});
 test('session replacement pauses and quarantines held actions until a real release',()=>{let running=false,calls=0;const a=create({onCancel:()=>{calls++;return running;}});a.read([wifi()]);running=true;const changed=a.read([wifi({session:'second',a:true,start:true,x:1})])[0];assert.equal(changed.a,false);assert.equal(changed.start,false);assert.equal(changed.x,0);assert.equal(changed.cancelSeq,1);assert.equal(a.read([wifi({session:'second',a:true})])[0].a,false);a.read([wifi({session:'second'})]);assert.equal(a.read([wifi({session:'second',a:true})])[0].a,true);assert.equal(calls,2);});

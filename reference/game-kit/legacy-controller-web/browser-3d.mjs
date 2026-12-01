@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 const repo=fileURLToPath(new URL('../../../',import.meta.url)),out=process.argv[2];
 if(!out)throw new Error('Pass a fresh RAM output directory');
-const {chromium}=createRequire(process.env.PURETV_PACKAGE||path.join(repo,'desktop/package.json'))('playwright');
+const {chromium}=createRequire(process.env.PLAYLINK_PACKAGE||path.join(repo,'desktop/package.json'))('playwright');
 const games={'alien-shooter':'AlienShooterHost','used-car-racing':'UsedCarHost'};
 await mkdir(out,{recursive:true});await copyFile(fileURLToPath(import.meta.url),path.join(out,'executed-browser-3d.mjs'));
 const report={startedAt:new Date().toISOString(),method:'Unmodified bundled game with normal synthetic native bridge inputs and actual requestAnimationFrame; no model, time or camera writes.',physicalTvTested:false,physicalEsp32Tested:false,gameStateWrites:false,cases:[],sourceHashes:{}};
@@ -25,15 +25,15 @@ for(const [slug,host] of Object.entries(games).filter(([slug])=>!process.env.GAM
   window.__players=[{id:1,transport:'wifi',session:'first',connected:true,x:0,y:0,a:false,b:false,start:false,select:false,cancelSeq:0}];window.__reads=0;
   window[host]={getInfo:()=>JSON.stringify({language:'zh',url:'',qr:'',wifiController:{port:63485,addresses:['192.0.2.10'],state:'available',connected:1,inputActive:true}}),snapshot:()=>{window.__reads++;return JSON.stringify({players:window.__players});},publish:()=>{},exit:()=>{}};
  },{host});
- const snap=()=>page.evaluate(()=>PureTVQA.snapshot());
- const put=async fields=>{const reads=await page.evaluate(fields=>{Object.assign(window.__players[0],fields);return window.__reads;},fields);if(fields.connected!==false&&!fields.session){const check=Object.fromEntries(Object.entries(fields).filter(([key])=>['x','y','a','b','start','select'].includes(key)));if(Object.keys(check).length)await page.waitForFunction(({check,reads})=>window.__reads>reads&&window.PureTVQA&&PureTVQA.snapshot().controllers[0]&&Object.entries(check).every(([key,value])=>PureTVQA.snapshot().controllers[0][key]===value),{check,reads},{timeout:30000});}};
- const waitPhase=async phases=>page.waitForFunction(phases=>window.PureTVQA&&phases.includes(PureTVQA.snapshot().phase),phases,{timeout:60000});
+ const snap=()=>page.evaluate(()=>PlayLinkQA.snapshot());
+ const put=async fields=>{const reads=await page.evaluate(fields=>{Object.assign(window.__players[0],fields);return window.__reads;},fields);if(fields.connected!==false&&!fields.session){const check=Object.fromEntries(Object.entries(fields).filter(([key])=>['x','y','a','b','start','select'].includes(key)));if(Object.keys(check).length)await page.waitForFunction(({check,reads})=>window.__reads>reads&&window.PlayLinkQA&&PlayLinkQA.snapshot().controllers[0]&&Object.entries(check).every(([key,value])=>PlayLinkQA.snapshot().controllers[0][key]===value),{check,reads},{timeout:30000});}};
+ const waitPhase=async phases=>page.waitForFunction(phases=>window.PlayLinkQA&&phases.includes(PlayLinkQA.snapshot().phase),phases,{timeout:60000});
  try{
   await page.goto(`http://127.0.0.1:${server.address().port}/${slug}/tv.html`);await waitPhase(['title','garage']);
   for(const viewport of [{width:960,height:540},{width:1280,height:720}]){
    await page.setViewportSize(viewport);await page.waitForTimeout(350);
-   assert.match(await page.locator('#puretv-address').textContent(),/192\.0\.2\.10:63485/);
-   const layout=await page.evaluate(()=>({width:innerWidth,height:innerHeight,bodyWidth:document.documentElement.scrollWidth,bodyHeight:document.documentElement.scrollHeight,panel:(()=>{const e=document.querySelector('#puretv-panel'),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};})(),sidebar:(()=>{const e=document.querySelector('.sidebar,.room-panel'),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};})()}));
+   assert.match(await page.locator('#playlink-address').textContent(),/192\.0\.2\.10:63485/);
+   const layout=await page.evaluate(()=>({width:innerWidth,height:innerHeight,bodyWidth:document.documentElement.scrollWidth,bodyHeight:document.documentElement.scrollHeight,panel:(()=>{const e=document.querySelector('#playlink-panel'),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};})(),sidebar:(()=>{const e=document.querySelector('.sidebar,.room-panel'),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};})()}));
    row.layouts.push(layout);assert.ok(layout.bodyWidth<=viewport.width+1 && layout.bodyHeight<=viewport.height+1,'page bounds');
    await page.screenshot({path:path.join(out,slug+'-'+viewport.width+'.png')});
   }
@@ -52,7 +52,7 @@ for(const [slug,host] of Object.entries(games).filter(([slug])=>!process.env.GAM
   assert.deepEqual(errors,[]);row.status='passed';
  }catch(error){row.status='failed';row.error=error.stack;row.pageErrors=errors;row.last=await snap().catch(()=>null);row.debug=await page.evaluate(()=>({reads:window.__reads,controls:window.AlienShooterTV&&AlienShooterTV.game._controls,runtime:window.AlienShooterTV&&AlienShooterTV.runtimeStats})).catch(()=>null);await page.screenshot({path:path.join(out,slug+'-failure.png')}).catch(()=>{});throw error;}
  finally{await context.close();await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');}
- for(const name of ['puretv-controller.js',slug==='used-car-racing'?'game.js':'runtime.js','game-model.js','tv.html','tv.css']){const rel=`reference/joystick-games/${slug}/src/main/assets/${name}`;report.sourceHashes[rel]=createHash('sha256').update(await readFile(path.join(repo,rel))).digest('hex');}
+ for(const name of ['playlink-controller.js',slug==='used-car-racing'?'game.js':'runtime.js','game-model.js','tv.html','tv.css']){const rel=`reference/joystick-games/${slug}/src/main/assets/${name}`;report.sourceHashes[rel]=createHash('sha256').update(await readFile(path.join(repo,rel))).digest('hex');}
  console.log('PASS '+slug);
 }
 report.status='passed';

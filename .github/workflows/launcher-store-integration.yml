@@ -6,13 +6,13 @@ on:
     paths:
       - 'tv-apps/launcher/**'
       - 'tools/resource_catalog.py'
-      - 'tools/puretv-release-certificate-v2.sha256'
+      - 'tools/playlink-release-certificate-v2.sha256'
       - '.github/workflows/launcher-store-integration.yml'
   pull_request:
     paths:
       - 'tv-apps/launcher/**'
       - 'tools/resource_catalog.py'
-      - 'tools/puretv-release-certificate-v2.sha256'
+      - 'tools/playlink-release-certificate-v2.sha256'
       - '.github/workflows/launcher-store-integration.yml'
   workflow_dispatch:
 
@@ -140,7 +140,7 @@ jobs:
 
   sign:
     needs: build
-    if: github.event_name != 'pull_request' && github.repository == 'ecojust/pureTV' && (github.ref == 'refs/heads/feat/putrtv-store' || github.ref == 'refs/heads/master')
+    if: github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && (github.ref == 'refs/heads/feat/putrtv-store' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -156,10 +156,10 @@ jobs:
         with:
           pattern: launcher-store-build-*
           path: launcher-store-input
-      - name: Sign ten launchers with the existing pureTV certificate
+      - name: Sign ten launchers with the existing PlayLink certificate
         env:
-          PURETV_KEYSTORE_BASE64: ${{ secrets.PURETV_KEYSTORE_BASE64 }}
-          PURETV_KEYSTORE_PASSWORD: ${{ secrets.PURETV_KEYSTORE_PASSWORD }}
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
         run: |
           python3 - <<'PY'
           import base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
@@ -168,16 +168,16 @@ jobs:
           from resource_catalog import apk_info, digest
           names = ('puretv','nova','aster','sol','moss','forma','mono','drift','circuit','pixel')
           tools = Path(os.environ['ANDROID_HOME'])/'build-tools/34.0.0'
-          expected = Path('tools/puretv-release-certificate-v2.sha256').read_text().strip()
+          expected = Path('tools/playlink-release-certificate-v2.sha256').read_text().strip()
           assert re.fullmatch(r'[a-f0-9]{64}', expected)
-          key_data = os.environ.get('PURETV_KEYSTORE_BASE64')
-          assert key_data and os.environ.get('PURETV_KEYSTORE_PASSWORD'), 'Existing pureTV signing secrets are required'
+          key_data = os.environ.get('PLAYLINK_KEYSTORE_BASE64')
+          assert key_data and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing PlayLink signing secrets are required'
           output_root = Path('launcher-store-release'); output_root.mkdir()
           with tempfile.TemporaryDirectory(prefix='launcher-store-sign-', dir=os.environ['RUNNER_TEMP']) as temporary:
               temporary = Path(temporary)
-              key = temporary/'puretv.jks'
+              key = temporary/'playlink.jks'
               key.write_bytes(base64.b64decode(''.join(key_data.split()), validate=True)); key.chmod(0o600)
-              certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'])
+              certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
               assert hashlib.sha256(certificate).hexdigest() == expected, 'Unexpected release key'
               for name in names:
                   source = Path('launcher-store-input')/('launcher-store-build-'+name)
@@ -195,7 +195,7 @@ jobs:
                   subprocess.run([str(tools/'zipalign'), '-f', '4', str(unsigned), str(aligned)], check=True)
                   apk_name = ('pureTV' if name == 'puretv' else name.capitalize()+'TV')+'-'+metadata['versionName']+'.apk'
                   apk = output/apk_name
-                  subprocess.run([str(tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
+                  subprocess.run([str(tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', str(apk), str(aligned)], check=True)
                   subprocess.run([str(tools/'apksigner'), 'verify', '--min-sdk-version', '26', str(apk)], check=True)
                   subprocess.run([str(tools/'zipalign'), '-c', '4', str(apk)], check=True)
                   signed = apk_info(apk, tools)
@@ -218,7 +218,7 @@ jobs:
 
   export:
     needs: [build, sign]
-    if: always() && github.event_name != 'pull_request' && github.repository == 'ecojust/pureTV' && (github.ref == 'refs/heads/feat/putrtv-store' || github.ref == 'refs/heads/master')
+    if: always() && github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && (github.ref == 'refs/heads/feat/putrtv-store' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -272,7 +272,7 @@ jobs:
                   assert metadata['signatureVerified'] is True and metadata['launcher'] == name
                   assert metadata['packageName'] == ('com.ecojust.puretv' if name == 'puretv' else 'com.ecojust.'+name+'tv')
                   assert re.fullmatch(r'\d+\.\d+\.\d+', metadata['versionName'])
-                  assert metadata['certificateSha256'] == Path('tools/puretv-release-certificate-v2.sha256').read_text().strip()
+                  assert metadata['certificateSha256'] == Path('tools/playlink-release-certificate-v2.sha256').read_text().strip()
                   apk_name = ('pureTV' if name == 'puretv' else name.capitalize()+'TV')+'-'+metadata['versionName']+'.apk'
                   assert metadata['apk'] == apk_name
                   apk = release/apk_name

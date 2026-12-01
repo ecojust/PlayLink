@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 
-const staging = await mkdtemp(join(tmpdir(), 'puretv-game-'));
+const staging = await mkdtemp(join(tmpdir(), 'playlink-game-'));
 async function inventory(root, folder = '') {
   const result = [];
   for (const item of await readdir(join(root, folder), {withFileTypes: true})) {

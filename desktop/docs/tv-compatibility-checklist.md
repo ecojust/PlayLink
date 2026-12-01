@@ -2,7 +2,7 @@
 
 本清单用于给 PlayLink 的每项能力建立可复查的兼容结果，适用于连接、读取、应用管理、HOME 和布局操作。**品牌、Android 版本或“ADB 已连接”都不能单独证明全部功能可用。** 结论必须限定到型号、销售地区、固件、实际 Android API、电视 ABI、管理器版本及电脑环境。
 
-本轮测试从 Manager 0.5.2 出发，0.5.3 收录后续兼容修复。已有[0.5.2 发布验证](release-0.5.2-validation.md)和[本轮源码验证](tv-compatibility-validation-2026-11-05.md)分别记录准确版本与检查范围；它们不构成任何品牌的实体电视通过记录。0.5.3 的安装包状态以[对应发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.5.3)为准。本文件是待执行清单，不新增实机通过结论。命令语义与已知限制见[ADB 调研](adb-research.md)，布局协议见[开发约定](../../reference/README-development.md)。
+本轮测试从 Manager 0.5.2 出发，0.5.3 收录后续兼容修复。已有[0.5.2 发布验证](release-0.5.2-validation.md)和[本轮源码验证](tv-compatibility-validation-2026-11-05.md)分别记录准确版本与检查范围；它们不构成任何品牌的实体电视通过记录。0.5.3 的安装包状态以[对应发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.5.3)为准。本文件是待执行清单，不新增实机通过结论。命令语义与已知限制见[ADB 调研](adb-research.md)，布局协议见[开发约定](../../reference/README-development.md)。
 
 当前用户查询的版本边界必须随证据记录，不能把新源码能力套到旧安装包：
 
@@ -114,7 +114,7 @@ ABI 至少覆盖 `armeabi-v7a` 与 `arm64-v8a`；另外保留 **64 位 SoC + 32 
 
 P0 先处理错误目标、数据或状态保护，以及最基本的连接和读取；P1 再覆盖恢复性与体验。每次只对一台明确标识的电视执行写入测试，使用有恢复步骤的专用测试应用和测试数据，不选真实核心包或当前默认桌面做破坏性样本。已有界面确认流程保留；自动回归可模拟拒绝场景。
 
-准备两个同签名测试 APK 版本、一个不同签名版本和一个明确不兼容的版本，记录包名、versionCode、minSdk、targetSdk、ABI、签名及 SHA256。测试 APK 必须符合目标设备最低要求；例如当前 pureTV 启动器声明 `minSdk 26`，不能用它证明 API 19 或 API 23 的安装或布局能力。恢复系统应用测试需要可恢复的专用预装样本，没有条件则记 `BLOCKED`，不能随意卸载生产系统包。
+准备两个同签名测试 APK 版本、一个不同签名版本和一个明确不兼容的版本，记录包名、versionCode、minSdk、targetSdk、ABI、签名及 SHA256。测试 APK 必须符合目标设备最低要求；例如当前 PlayLink 启动器声明 `minSdk 26`，不能用它证明 API 19 或 API 23 的安装或布局能力。恢复系统应用测试需要可恢复的专用预装样本，没有条件则记 `BLOCKED`，不能随意卸载生产系统包。
 
 ### 连接、授权与目标身份
 
@@ -291,7 +291,7 @@ python3 -m unittest discover -s desktop/tests -p test_probe_tv_compatibility.py 
 | API23 / Android 6 / Android TV x86 r21 | 旧用户读取、信息／列表、支持 API23 的测试 APK 安装与覆盖 | Android TV 系统，不代表小米定制固件 |
 | API30 / Android 11 / Android TV x86 r4 | 现代命令和固定测试 APK 管理回归 | 一个版本／ABI 样本，不覆盖全部现代电视 |
 
-运行器先核对镜像及设备身份，再执行只读采集和调用生产 Manager 公共 API 的 [Rust 示例](../core/examples/tv_compatibility.rs)。隔离目标固定为自行启动的模拟器；APK 修改只允许针对 `org.puretv.compatfixture`。核实隔离模拟器身份后，初始ADB若为root，会尝试 `unroot` 并重新核验；报告分别记录前后UID，只有实际UID2000才算普通ADB条件，从不请求root，也不操作实体电视。测试 APK 使用临时测试密钥，最低 API19，没有 HOME 或其他组件；密钥和 APK 不上传，也不使用发布签名。若无法可靠识别默认 HOME，停用／卸载保持保护并记录 LIMITED。不会为通过测试删除 `--user` 参数或写入默认桌面。
+运行器先核对镜像及设备身份，再执行只读采集和调用生产 Manager 公共 API 的 [Rust 示例](../core/examples/tv_compatibility.rs)。隔离目标固定为自行启动的模拟器；APK 修改只允许针对 `org.playlink.compatfixture`。核实隔离模拟器身份后，初始ADB若为root，会尝试 `unroot` 并重新核验；报告分别记录前后UID，只有实际UID2000才算普通ADB条件，从不请求root，也不操作实体电视。测试 APK 使用临时测试密钥，最低 API19，没有 HOME 或其他组件；密钥和 APK 不上传，也不使用发布签名。若无法可靠识别默认 HOME，停用／卸载保持保护并记录 LIMITED。不会为通过测试删除 `--user` 参数或写入默认桌面。
 
 固定老镜像的权限需要特别说明：[AOSP Android 6 的 adbd](https://github.com/aosp-mirror/platform_system_core/blob/android-6.0.0_r1/adb/adb_main.cpp#L111) 在 eng／userdebug 的 QEMU 条件下优先保留root，`unroot`返回成功并不能单独证明UID变成2000；Android4.4也缺少unroot服务。必须按实际before／after身份记录root或普通shell，不能用调试镜像的root结果替代小米量产固件的权限验收。
 

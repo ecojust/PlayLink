@@ -17,7 +17,7 @@ const require = createRequire(new URL('../../desktop/package.json', import.meta.
 const {chromium} = require('playwright');
 const current = await readFile(join(kit, 'web/renderer.js'), 'utf8');
 const baseline = options.baseline ? await readFile(options.baseline, 'utf8') : null;
-const output = options.output || join(tmpdir(), 'puretv-atlas-regression');
+const output = options.output || join(tmpdir(), 'playlink-atlas-regression');
 await mkdir(output, {recursive: true});
 const browser = await chromium.launch({executablePath: options.chromium || process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true,
   args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});

@@ -205,7 +205,7 @@ def rasterize_vector(svg, destination):
     executable = shutil.which('inkscape')
     if not executable:
         raise ValueError('Inkscape is required for large vector-only APK icons')
-    with tempfile.TemporaryDirectory(prefix='puretv-fork-vector-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='playlink-fork-vector-') as temporary:
         source = Path(temporary) / 'original.svg'
         source.write_text(svg)
         subprocess.run([executable, str(source), '--export-type=png', '--export-width=256', '--export-height=256',
@@ -375,7 +375,7 @@ const {chromium}=require(process.argv[1]);
 
 def generate(items, build_tools, playwright, chromium):
     results, jobs = [], []
-    with tempfile.TemporaryDirectory(prefix='puretv-fork-covers-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='playlink-fork-covers-') as temporary:
         for index, item in enumerate(items):
             directory = Path(item['appDir']).resolve()
             directory.mkdir(parents=True, exist_ok=True)

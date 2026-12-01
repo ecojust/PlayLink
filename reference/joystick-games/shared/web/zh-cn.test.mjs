@@ -9,15 +9,15 @@ import { localizeHtml } from './localize-html.mjs';
 const { chromium } = createRequire(new URL('../../../../desktop/package.json', import.meta.url))('playwright');
 
 test('first frame, dynamic UI and canvas all use the packaged translations', async t => {
-  const root = await mkdtemp(join(tmpdir(), 'puretv-zh-'));
+  const root = await mkdtemp(join(tmpdir(), 'playlink-zh-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, 'src'));
-  await writeFile(join(root, 'src', 'zh-cn.js'), `PureTVChinese.install({
+  await writeFile(join(root, 'src', 'zh-cn.js'), `PlayLinkChinese.install({
     strings: {'New game': '新游戏', 'Easy': '简单', 'Quit': '退出', 'Long label': '长标签'},
     patterns: [[/^Level ([0-9]+)$/, '第 $1 关']]
   });`);
   const html = await localizeHtml(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-    <script>window.first = PureTVChinese.translate('New game')</script><title>New game</title></head>
+    <script>window.first = PlayLinkChinese.translate('New game')</script><title>New game</title></head>
     <body><button title="Quit">Long
        label</button><select><option>Easy</option></select><span translate="no">Easy</span></body></html>`, root);
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium'});

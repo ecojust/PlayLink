@@ -1,8 +1,8 @@
 # 炼金方阵 · Alchemist's Lattice
 
-[Android TV 0.1.4 · APK](alchemists-lattice-0.1.4.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alchemists-lattice-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/alchemists-lattice-windows-x64-setup.exe)
+[Android TV 0.1.4 · APK](alchemists-lattice-0.1.4.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/alchemists-lattice-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/alchemists-lattice-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.3） · [Android TV 0.1.3 · APK](alchemists-lattice-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/alchemists-lattice-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/alchemists-lattice-windows-x64-setup.exe)
+历史安装包（Android 0.1.3） · [Android TV 0.1.3 · APK](alchemists-lattice-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/alchemists-lattice-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/alchemists-lattice-windows-x64-setup.exe)
 
 [用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -27,8 +27,8 @@
 | 平台 | 安装文件 |
 | --- | --- |
 | Android TV | [APK](alchemists-lattice-0.1.1.apk?raw=1) |
-| macOS | [DMG](https://github.com/ecojust/pureTV/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-macos-universal.dmg) · [ZIP](https://github.com/ecojust/pureTV/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-macos-universal.zip) |
-| Windows x64 | [安装版 EXE](https://github.com/ecojust/pureTV/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-windows-x64-setup.exe) · [便携 ZIP](https://github.com/ecojust/pureTV/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-windows-x64.zip) |
+| macOS | [DMG](https://github.com/ecojust/PlayLink/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-macos-universal.dmg) · [ZIP](https://github.com/ecojust/PlayLink/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-macos-universal.zip) |
+| Windows x64 | [安装版 EXE](https://github.com/ecojust/PlayLink/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-windows-x64-setup.exe) · [便携 ZIP](https://github.com/ecojust/PlayLink/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-windows-x64.zip) |
 
 Android TV 和 Windows x64 均已通过默认端口和端口占用两种手柄实玩测试。macOS 通用包为预览版，Apple Silicon 原生、Apple Silicon 端口占用以及 Rosetta 2 三种模式均已实玩通过。托管 Intel Mac 未提供可用的游戏图形加速，Intel 实体机游玩仍待验证。 macOS 包采用 ad-hoc 签名，尚未经过 Apple 公证。实体电视和 ESP32 实物手柄仍待验证。
 

@@ -14,7 +14,7 @@ const html = '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">\n
   + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
   + head.trim() + '\n</head><body>\n'
   + body.trim().replace('<!-- @@SCRIPT@@ -->', '<script src="nova-lancer.js"></script>') + '\n</body></html>\n';
-const notices = await Promise.all(['NOTICE.md', 'LICENSE', 'src/Three-LICENSE.txt', 'src/PureTV-LICENSE.txt'].map(read));
+const notices = await Promise.all(['NOTICE.md', 'LICENSE', 'src/Three-LICENSE.txt', 'src/PlayLink-LICENSE.txt'].map(read));
 const files = { 'tv.html': await localizeHtml(html, root), 'nova-lancer.js': result.outputFiles[0].text,
   'THIRD-PARTY-NOTICES.txt': notices.join('\n\n') };
 const dist = path.join(root, 'dist');

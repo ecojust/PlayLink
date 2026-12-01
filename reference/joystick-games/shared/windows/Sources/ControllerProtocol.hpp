@@ -13,7 +13,7 @@
 #include <utility>
 #include "json.hpp"
 
-namespace puretv {
+namespace playlink {
 using Json = nlohmann::json;
 
 // Transport-independent state machine. The window thread owns every call.
@@ -267,4 +267,4 @@ private:
         return {object, true, std::nullopt};
     }
 };
-} // namespace puretv
+} // namespace playlink

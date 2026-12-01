@@ -27,7 +27,7 @@ state.packages=[
   {packageName:'com.android.settings',label:'System Settings',system:true,enabled:true,installed:true,protectedReason:'Core system component',apkSizeBytes:6*1024*1024},
 ];
 for(const [folder,label] of [
-  ['launcher/nova','Nova TV'],['launcher/puretv','pureTV Launcher'],
+  ['launcher/nova','Nova TV'],['launcher/puretv','PlayLink Launcher'],
   ['apps/shortvideo','ShortVideo TV'],['apps/webtv','WebTV'],
 ]){
   const resource=JSON.parse(await readFile(new URL(`../../tv-apps/${folder}/resource.json`,import.meta.url),'utf8'));
@@ -38,7 +38,7 @@ state.originalHome='com.vendor.home/.Main';
 state.launchers=[
   {packageName:'com.vendor.home',component:'com.vendor.home/.Main',label:'Original TV Launcher',isDefault:false},
   {packageName:'com.ecojust.novatv',component:state.defaultHome,label:'Nova TV',isDefault:true},
-  {packageName:'com.ecojust.puretv',component:'com.ecojust.puretv/.MainActivity',label:'pureTV Launcher',isDefault:false},
+  {packageName:'com.ecojust.puretv',component:'com.ecojust.puretv/.MainActivity',label:'PlayLink Launcher',isDefault:false},
 ];
 assert.doesNotMatch(JSON.stringify(state),/\p{Script=Han}/u,'All screenshot fixture values must be English');
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port',String(port),'--strictPort'],{cwd:desktop,stdio:['ignore','pipe','pipe']});

@@ -6,9 +6,9 @@ import {mkdtemp,mkdir,copyFile,writeFile,readFile,rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {parseArgs,serveAssets,launch,preparePage,tap,snapshot,verifyErrors,sha256} from './common.mjs';
 
-const args=parseArgs(), output=path.resolve(args.output||path.join(os.tmpdir(),'puretv-presentation-report'));
+const args=parseArgs(), output=path.resolve(args.output||path.join(os.tmpdir(),'playlink-presentation-report'));
 const web=fileURLToPath(new URL('../web/',import.meta.url));
-const fixture=await mkdtemp(path.join(os.tmpdir(),'puretv-presentation-'));
+const fixture=await mkdtemp(path.join(os.tmpdir(),'playlink-presentation-'));
 await mkdir(output,{recursive:true});
 for(const name of ['runtime.js','renderer.js','tv.html','tv.css'])await copyFile(path.join(web,name),path.join(fixture,name));
 await writeFile(path.join(fixture,'game-config.json'),' {"version":"0.0.0"}');
@@ -22,17 +22,17 @@ try{
  await check('default three-level menu preserves wraparound and start',server.url,async page=>{
   assert.equal(await page.locator('[data-level]').count(),3);
   assert.equal(await page.locator('link[href="probe-theme.css"]').count(),0);
-  await tap(page,'ArrowLeft');await page.waitForFunction(()=>PureTVQA.snapshot().level===2);
-  await tap(page,'ArrowRight');await page.waitForFunction(()=>PureTVQA.snapshot().level===0);
-  await tap(page,'Enter');await page.waitForFunction(()=>PureTVQA.snapshot().phase==='playing');
+  await tap(page,'ArrowLeft');await page.waitForFunction(()=>PlayLinkQA.snapshot().level===2);
+  await tap(page,'ArrowRight');await page.waitForFunction(()=>PlayLinkQA.snapshot().level===0);
+  await tap(page,'Enter');await page.waitForFunction(()=>PlayLinkQA.snapshot().phase==='playing');
  });
  await check('six levels support buttons, keyboard wrap, restart and local theme',server.url+'?extended=1',async page=>{
   assert.equal(await page.locator('[data-level]').count(),6);
   await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--presentation-probe').trim()==='loaded');
   await page.locator('[data-level="5"]').click();assert.equal((await snapshot(page)).model.level,5);
-  await tap(page,'ArrowRight');await page.waitForFunction(()=>PureTVQA.snapshot().level===0);
-  await tap(page,'ArrowLeft');await page.waitForFunction(()=>PureTVQA.snapshot().level===5);
-  await tap(page,'Enter');await page.waitForFunction(()=>PureTVQA.snapshot().phase==='playing');assert.equal((await snapshot(page)).model.level,5);
+  await tap(page,'ArrowRight');await page.waitForFunction(()=>PlayLinkQA.snapshot().level===0);
+  await tap(page,'ArrowLeft');await page.waitForFunction(()=>PlayLinkQA.snapshot().level===5);
+  await tap(page,'Enter');await page.waitForFunction(()=>PlayLinkQA.snapshot().phase==='playing');assert.equal((await snapshot(page)).model.level,5);
   await tap(page,'r');assert.equal((await snapshot(page)).model.level,5);
   for(const viewport of [{width:960,height:540},{width:1280,height:720}]){
    await page.setViewportSize(viewport);

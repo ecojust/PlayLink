@@ -1,8 +1,8 @@
-# Kart Rush · pureTV 手柄适配
+# Kart Rush · PlayLink 手柄适配
 
-[Android TV 0.1.3 · APK](kart-rush-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe)
+[Android TV 0.1.3 · APK](kart-rush-0.1.3.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](kart-rush-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/kart-rush-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/kart-rush-windows-x64-setup.exe)
+历史安装包（Android 0.1.2） · [Android TV 0.1.2 · APK](kart-rush-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/kart-rush-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/kart-rush-windows-x64-setup.exe)
 
 [用手机扫码加入](../../docs/guide/README.md#在电视上扫码加入) · [在电脑上用键盘或无线手柄玩](../../docs/guide/README.md#在电脑上玩)
 
@@ -18,7 +18,7 @@
 
 ## 源码版 0.1.1 的连接与操作
 
-首次用方向键移动姓名键盘，Enter 选字、Y 完成。按 P 开始单场比赛，用方向键或 WASD 驾驶。 电脑也可以连接同一局域网的 pureTV 无线手柄，按手柄搜索键（GPIO 23）配对。Android TV 可用同一 Wi-Fi 下的手机扫描菜单连接卡中的二维码，打开虚拟手柄。比赛时连接卡缩小，断线后重新连接，再手动继续。
+首次用方向键移动姓名键盘，Enter 选字、Y 完成。按 P 开始单场比赛，用方向键或 WASD 驾驶。 电脑也可以连接同一局域网的 PlayLink 无线手柄，按手柄搜索键（GPIO 23）配对。Android TV 可用同一 Wi-Fi 下的手机扫描菜单连接卡中的二维码，打开虚拟手柄。比赛时连接卡缩小，断线后重新连接，再手动继续。
 
 ## macOS 0.1.0 版交付记录
 
@@ -26,7 +26,7 @@ Intel 原生的补充复验覆盖 macOS 26。已发布原包成功进入前台�
 
 0.1.0 Universal：[DMG](macos/KartRush-0.1.0-macos-universal.dmg) · [ZIP](macos/KartRush-0.1.0-macos-universal.zip) · [SHA256 校验](SHA256SUMS.txt)。DMG 内应用可拖入 Applications；ZIP 提供相同应用。需要 **macOS 11 或更新版本和可用的 WebGL**，保留原版 WebGL 2 首选与 WebGL 1 回退。
 
-Apple Silicon 原生、默认端口占用回退及 Rosetta 三种模式的实际游戏与 pureTV SDK 检查通过，实际观察到 WebGL 2。**Intel 原生图形与玩法未验证，WebGL 1 回退未观察**；独立 WebGL 2 探针的 context-loss 记录不等于证明游戏失败原因。包包含 arm64 / x86_64，采用 ad-hoc 签名、未经过 Apple 公证；未做实体手柄或用户设备测试。原包、源码和同批失败保留情况见[逐款审计](../../docs/racing-nine/native-readiness/ci-44605303936-attempt-1/kart-rush-assessment/README.md)。
+Apple Silicon 原生、默认端口占用回退及 Rosetta 三种模式的实际游戏与 PlayLink SDK 检查通过，实际观察到 WebGL 2。**Intel 原生图形与玩法未验证，WebGL 1 回退未观察**；独立 WebGL 2 探针的 context-loss 记录不等于证明游戏失败原因。包包含 arm64 / x86_64，采用 ad-hoc 签名、未经过 Apple 公证；未做实体手柄或用户设备测试。原包、源码和同批失败保留情况见[逐款审计](../../docs/racing-nine/native-readiness/ci-44605303936-attempt-1/kart-rush-assessment/README.md)。
 
 | 按键 | 比赛 | 菜单 |
 | --- | --- | --- |

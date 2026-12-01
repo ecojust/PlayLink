@@ -9,7 +9,7 @@
 | [desktop/](../../../desktop/README.md) | PlayLink, the desktop TV manager, including its interface, ADB operations and Tauri host. |
 | [tv-apps/](../../../tv-apps/README.md) | Source, APKs and manifests for published TV launchers and applications. |
 | [reference/joystick-games/](../../joystick-games/README.md) | Games for the PlayLink Wi-Fi controller. Each game has its own directory for source, platform packages and verification records. |
-| [puretv-joystick/](../../../puretv-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
+| [playlink-joystick/](../../../playlink-joystick/README.md) | ESP32 controller firmware, the TCP protocol, the Python SDK and tools for testing a connection. |
 | [reference/](../../README.md) | The [Game Kit host](../../game-kit/README.md), launcher development guide, historical hosted-games app and [third-party APK archive](../../fork/). |
 | [tools/](../../../tools/) | Scripts for catalog maintenance, verification and releases. Third-party APK import and verification tools are in [tools/tvapp/](../../../tools/tvapp/). |
 
@@ -47,7 +47,7 @@ A third-party launcher can include a default layout and Home background in `asse
 
 For every new game, verify keyboard and Wi-Fi controller play on PC, phone pairing and Wi-Fi controller play on Android TV, and a stable playfield as players join, disconnect or return. [Game input, connection display and acceptance checklist (Chinese)](game-controls.md)
 
-The game acts as the TCP server. The ESP32 controller initiates the connection. An Android game can reuse the Game Kit host's listener, service advertisement and input forwarding. An independent host implements the same discovery and input interfaces. [Game Kit controller support (Chinese)](../../game-kit/README.md#puretv-wi-fi-实体手柄)
+The game acts as the TCP server. The ESP32 controller initiates the connection. An Android game can reuse the Game Kit host's listener, service advertisement and input forwarding. An independent host implements the same discovery and input interfaces. [Game Kit controller support (Chinese)](../../game-kit/README.md#playlink-wi-fi-实体手柄)
 
 ### Service advertisement and discovery
 
@@ -76,11 +76,11 @@ The nine case-sensitive `key` values are `UP`, `DOWN`, `LEFT`, `RIGHT`, `START`,
 | `long_release` | `false` | End a long press. |
 | `sync` | Current state | Restore the held state without firing a one-shot action. |
 
-`duration_ms` gives the elapsed hold time in milliseconds. It is 0 for `down` and `sync`. Clear the pressed keys for the disconnected connection. On reconnect, use the new `sync` messages. The side indicator pairs the actual client ID with its player seat and updates on disconnect. The current firmware and Python SDK do not transmit RSSI. [Field definitions and reference implementation](../../../puretv-joystick/README.md)
+`duration_ms` gives the elapsed hold time in milliseconds. It is 0 for `down` and `sync`. Clear the pressed keys for the disconnected connection. On reconnect, use the new `sync` messages. The side indicator pairs the actual client ID with its player seat and updates on disconnect. The current firmware and Python SDK do not transmit RSSI. [Field definitions and reference implementation](../../../playlink-joystick/README.md)
 
 ### Test a game client
 
-Start the game. From `puretv-joystick/` on the computer, run the command below with the game host's actual IP and listening port. Open the virtual controller and select **Connect to game** (连接游戏). Check all nine keys, long presses, matching ACK sequences and reconnection. To inspect what a controller sends, run the reference server separately and open its monitor page. [Virtual controller, monitor and SDK instructions (Chinese)](../../../puretv-joystick/README.md)
+Start the game. From `playlink-joystick/` on the computer, run the command below with the game host's actual IP and listening port. Open the virtual controller and select **Connect to game** (连接游戏). Check all nine keys, long presses, matching ACK sequences and reconnection. To inspect what a controller sends, run the reference server separately and open its monitor page. [Virtual controller, monitor and SDK instructions (Chinese)](../../../playlink-joystick/README.md)
 
 ```sh
 python3 bridge.py 192.168.1.100 --port 63485

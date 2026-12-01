@@ -14,7 +14,7 @@ const port = 1429, url = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { cwd: directory, stdio: ['ignore', 'pipe', 'pipe'] });
 let serverLog = ''; server.stdout.on('data', d => serverLog += d); server.stderr.on('data', d => serverLog += d);
 let browser, passed = 0;
-const testMatch=process.env.PURETV_TEST_MATCH?new RegExp(process.env.PURETV_TEST_MATCH):null;
+const testMatch=process.env.PLAYLINK_TEST_MATCH?new RegExp(process.env.PLAYLINK_TEST_MATCH):null;
 const feedback = p => p.locator('dialog.operation-feedback[open]');
 const act = (p, action) => p.locator(action==='cancel' ? 'dialog.operation-feedback[open][data-phase="loading"] [data-feedback-cancel], body:not(:has(dialog.operation-feedback[open][data-phase="loading"])) [data-act="cancel"]' : `[data-act="${action}"]`).first();
 const nav = async (p, page) => {if(page==='install'){await p.locator('[data-page="apps"]').click();await p.locator('[data-act="go-install"]').first().click();}else if(page==='launchers'){await p.locator('[data-page="market"]').click();await p.locator('[data-market-category="launcher"]').click();}else await p.locator(`[data-page="${page}"]`).click();};
@@ -59,7 +59,7 @@ async function closeGamePlayer(dialog) {
   if (await handle.isVisible()) await handle.focus();
   await dialog.locator('[data-close-game]').click();
 }
-const captureDir = process.env.PURETV_CAPTURE_DIR;
+const captureDir = process.env.PLAYLINK_CAPTURE_DIR;
 async function shot(p, name) { if (captureDir) { await mkdir(captureDir, { recursive: true }); await p.screenshot({path:`${captureDir}/${name}.png`, fullPage:true}); } }
 async function check(name, run, state = snapshot(), options = {}) {
   if(testMatch&&!testMatch.test(name))return;
@@ -72,7 +72,7 @@ async function check(name, run, state = snapshot(), options = {}) {
       json:options.gameCatalog ?? gameLibrary
     }));
     await p.route('https://apps.b14f.com/game-library/web/**/thumb.*', route => route.fulfill({status:204}));
-    await p.route('https://ecojust.github.io/pureTV/games/**/thumb.*', route => route.fulfill({status:204}));
+    await p.route('https://ecojust.github.io/PlayLink/games/**/thumb.*', route => route.fulfill({status:204}));
     await p.goto(url);
     await p.locator(options.pendingLocalGame ? 'dialog.game-player[open]' : '.connection-strip').waitFor();
     if (state?.device) await p.getByText(state.device.model, { exact:true }).first().waitFor();
@@ -111,7 +111,7 @@ try {
     {id:'frontline-warfare-deathmatch', zh:'Withdrawn', en:'Withdrawn', category:'action', kind:'hosted', files:[]}
   ]}});
   await check('browser preview fills missing official releases and prefers the mirror for existing games', async p => {
-    const pages = 'https://ecojust.github.io/pureTV/games/';
+    const pages = 'https://ecojust.github.io/PlayLink/games/';
     await p.route(pages + 'tachyon-sprint/tv.html*', route => route.fulfill({contentType:'text/html', body:'<canvas></canvas>'}));
     await nav(p, 'games');
     const race = p.locator('[data-play-game="tachyon-sprint"]');
@@ -138,7 +138,7 @@ try {
     });
     await nav(p, 'install');
     await act(p, 'resource-catalog').click();
-    assert.equal(await p.evaluate(() => window.openedCatalog), 'https://github.com/ecojust/pureTV/tree/master/tv-apps');
+    assert.equal(await p.evaluate(() => window.openedCatalog), 'https://github.com/ecojust/PlayLink/tree/master/tv-apps');
   }, null);
   const gamePage = 'http://127.0.0.1:48731/games/tetris/tv.html';
   const browserGamePage = 'https://apps.b14f.com/game-library/web/tetris/tv.html';
@@ -1484,7 +1484,7 @@ try {
   const unifiedLayout=JSON.parse(await readFile(new URL('../public/layout-v4.json',import.meta.url),'utf8'));
   const rawSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M2 2h20v20H2z"/></svg>';
   const unifiedState=structuredClone(customHome);unifiedState.packages.push({packageName:'com.ecojust.music',label:'Music',installed:true,enabled:true,system:false,protectedReason:null});
-  const unifiedApps=[{packageName:'com.ecojust.webtv',label:'WebTV'},{packageName:'com.ecojust.puretv',label:'pureTV'},{packageName:'com.ecojust.music',label:'Music'}];
+  const unifiedApps=[{packageName:'com.ecojust.webtv',label:'WebTV'},{packageName:'com.ecojust.puretv',label:'PlayLink'},{packageName:'com.ecojust.music',label:'Music'}];
   unifiedLayout.home.users=unifiedApps.map((a,i)=>({id:'user-'+i,name:a.label,text:a.label,action:a.packageName,frame:{x:[48,300,650][i],y:220+i*20,width:160,height:140},visible:true,icon:rawSvg,color:'#EEEEEE',backgroundColor:'#374959'}));
   await check('v4 uses editable users and immutable system nodes with a top toolbar and raw JSON viewer',async p=>{
     await nav(p,'launchers');await settled(p);await act(p,'open-layout').click();await p.locator('[data-unified-editor]').waitFor();
@@ -1899,7 +1899,7 @@ try {
     assert.match(await feedback(p).innerText(),/启动器/);await release(p,'install');assert.match(await (await result(p,'success')).innerText(),/启动器/);
     await p.waitForFunction(()=>!document.querySelector('.busy-bar'));assert.equal(await feedback(p).getAttribute('data-phase'),'result','Optional layout reads do not cover or dismiss the success result');assert.equal(await p.locator('.pending-launcher').count(),0);await acknowledge(p);
     await p.locator('[data-act="set-home"]:enabled').click();await p.locator('#confirm-operation').click();await held(p,'setHome');await release(p,'setHome');await result(p,'success');
-    await p.waitForFunction(()=>!document.querySelector('.busy-bar'));assert.equal(await feedback(p).getAttribute('data-outcome'),'success');assert.match(await p.locator('.launcher-card.current').innerText(),/pureTV/);await acknowledge(p);
+    await p.waitForFunction(()=>!document.querySelector('.busy-bar'));assert.equal(await feedback(p).getAttribute('data-outcome'),'success');assert.match(await p.locator('.launcher-card.current').innerText(),/PlayLink/);await acknowledge(p);
     assert.equal(await act(p,'restore-home').isEnabled(),true);
   },snapshot(),{holdActions:['install','setHome']});
   await check('feedback: a rejected launcher switch reports failure and retains the active launcher',async p=>{
@@ -2483,6 +2483,23 @@ try {
     await marketCard(p,latest).locator('[data-act="download-market"]').click();await result(p,'success');await acknowledge(p);
     assert.deepEqual((await marketRequests(p)).filter(value=>value.command==='download_market_item'),[{command:'download_market_item',id:latest.id,revision:'d'.repeat(64)}],'Fallback uses the refreshed revision and latest APK identifier');
   },withoutAdb(),{marketCatalog:versionedStore});
+  const brandedStore = marketCatalog();
+  for (const [index, folder, name] of [[0, 'media/putrtv-store', 'putrtv-store'], [2, 'launcher/puretv', 'pureTV']]) {
+    const item = brandedStore.items[index];
+    item.name = name;
+    item.fileName = name + '-' + item.version + '.apk';
+    item.id = folder + '/' + item.fileName;
+  }
+  await check('market search finds PlayLink products under their released APK names', async p => {
+    await openMarket(p);
+    await p.locator('[name="marketSearch"]').fill('PlayLink');
+    assert.equal(await p.locator('.market-card h2').innerText(), 'PlayLink 商城');
+    await p.locator('[data-market-category="launcher"]').click();
+    await p.locator('[name="marketSearch"]').fill('PlayLink');
+    assert.equal(await p.locator('.market-card h2').innerText(), 'PlayLink Launcher');
+    assert.equal(await p.locator('.market-file').innerText(), brandedStore.items[2].fileName);
+  }, withoutAdb(), {marketCatalog:brandedStore});
+
   const unsafeMarket=marketCatalog();unsafeMarket.items[0].name='<img src=x onerror="window.__xss=true">';
   unsafeMarket.items[0].provider='<img src=x onerror="window.__xss=true">作者 & "团队"';
   await check('market discovers categorized APKs without ADB and escapes repository metadata',async p=>{
@@ -2526,7 +2543,7 @@ try {
   await check('market launcher download carries APK Home background into the launcher queue',async p=>{
     await openMarket(p);await p.locator('[data-market-category="launcher"]').click();await act(p,'download-market').click();await result(p,'success');await acknowledge(p);
     await p.locator('[data-act="market-pending"][data-kind="launcher"]').click();
-    const pending=p.locator('[data-launcher-apk="/tmp/puretv-market/nova-0.1.1.apk"]');await pending.waitFor();
+    const pending=p.locator('[data-launcher-apk="/tmp/playlink-market/nova-0.1.1.apk"]');await pending.waitFor();
     assert.equal(await pending.locator('.launcher-card-background').evaluate(element=>getComputedStyle(element).backgroundColor),'rgb(34, 51, 68)');
     assert.deepEqual(await requests(p),[],'Downloading a launcher never changes the default Home');
   },withoutAdb());
@@ -2699,7 +2716,7 @@ try {
     assert.equal(await p.locator('.market-card').count(),1);assert.match(await p.locator('.market-card').innerText(),/Agent import/);
     await p.evaluate(()=>{window.__emitMcp('mcp-operation',{running:true,tool:'download_market_item'});window.__emitMcp('mcp-market-progress',{stage:'downloading',downloaded:50,total:100,itemId:'media/agent/agent.apk'});});
     await p.locator('.busy-bar').waitFor();assert.match(await p.locator('.busy-bar').innerText(),/50%/);
-    const download={item:imported,path:'/tmp/puretv-market/agent.apk'};
+    const download={item:imported,path:'/tmp/playlink-market/agent.apk'};
     await p.evaluate(value=>window.__emitMcp('mcp-operation',{running:false,tool:'download_market_item',marketResult:{operation:'download',download:value,installed:false}}),download);
     await settled(p);await p.locator('[data-act="market-pending"][data-kind="app"]').click();assert.equal(await p.locator('.apk-item').count(),1);
     const installed=snapshot();installed.revision=3;installed.installResults=[{path:download.path,success:true,message:'Installed'}];
@@ -2723,7 +2740,7 @@ try {
     await openMarket(p);await act(p,'download-market').click();await result(p,'success');await acknowledge(p);
     await p.locator('[data-market-category="launcher"]').click();await act(p,'download-market').click();await result(p,'success');await acknowledge(p);
     await nav(p,'install');assert.equal(await p.locator('.apk-item').count(),1);
-    const appPath='/tmp/puretv-market/'+store.items[0].fileName,launcherPath='/tmp/puretv-market/'+store.items[2].fileName;
+    const appPath='/tmp/playlink-market/'+store.items[0].fileName,launcherPath='/tmp/playlink-market/'+store.items[2].fileName;
     const previous={...snapshot(),revision:2,installResults:[{path:appPath,success:true,message:'Previous install'},{path:launcherPath,success:true,message:'Previous install'}]};
     await p.evaluate(value=>window.__emitMcp('mcp-operation',{running:false,tool:'install',snapshot:value,error:'安装前检查失败'}),previous);
     await settled(p);assert.equal(await p.locator('.apk-item').count(),1,'A failed call cannot reuse successful results from an earlier install');

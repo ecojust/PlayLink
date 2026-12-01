@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFile} from 'node:fs/promises';
 
-const require = createRequire(process.env.PURETV_PACKAGE || new URL('../../../desktop/package.json', import.meta.url));
+const require = createRequire(process.env.PLAYLINK_PACKAGE || new URL('../../../desktop/package.json', import.meta.url));
 const {chromium} = require('playwright');
 const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, args: ['--no-sandbox']});
 try {
@@ -27,7 +27,7 @@ try {
       await route.fulfill({body: await readFile(asset), contentType});
     });
     await page.goto('http://127.0.0.1/tv.html');
-    await page.waitForFunction(() => window.PureTVQA?.snapshot().phase === 'title');
+    await page.waitForFunction(() => window.PlayLinkQA?.snapshot().phase === 'title');
     const field = page.locator('#battlefield');
     const before = await field.boundingBox();
     assert.ok(before.width > 0 && before.height > 0);
@@ -35,7 +35,7 @@ try {
       const seat = {id: 1, connected: true, session: 'private-token'};
       if (!phone) Object.assign(seat, {transport: 'wifi', controllerId: 'ESP32-0123456789'});
       await page.evaluate(seat => { window.testInputs = [seat]; }, seat);
-      const card = page.locator(phone ? '[data-puretv-phone]' : '[data-puretv-controller-id]');
+      const card = page.locator(phone ? '[data-playlink-phone]' : '[data-playlink-controller-id]');
       await card.waitFor({state: 'visible'});
       const label = await card.innerText();
       assert.match(label, /1P/);

@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const [beforeFile,output]=process.argv.slice(2);assert.ok(beforeFile&&output,'proxy-close-test.mjs BEFORE_RUN.mjs EMPTY_OUTPUT');
 await mkdir(output,{recursive:true});assert.equal((await readdir(output)).length,0);
-const afterFile=path.join(here,'run.mjs'),sdkFile=path.resolve(here,'../../puretv-joystick/joystick_sdk.py');
+const afterFile=path.join(here,'run.mjs'),sdkFile=path.resolve(here,'../../playlink-joystick/joystick_sdk.py');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const sources={};
 for(const [label,p]of[['before',beforeFile],['after',afterFile],['sdk',sdkFile],['test',fileURLToPath(import.meta.url)]]){const b=await readFile(p);sources[label]={file:p,sha256:sha(b)};await copyFile(p,path.join(output,label+'-'+path.basename(p)));}

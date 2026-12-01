@@ -17,9 +17,9 @@ cd tv-apps/launcher/puretv
 
 [Bili TV build](../../../../.github/workflows/bilibili.yml) 在 `feat/bilibili-tv` 和 `master` 的相关 push、相关 PR 以及手动 dispatch 时运行。只构建此应用模块；不会触发发布、改写目录资源或上传 Gitee。
 
-Build job 不接收发布密钥。所有构建、单元测试、lint 和预览检查成功后，独立的 sign job 才使用仓库已配置的 `PURETV_KEYSTORE_BASE64` 与 `PURETV_KEYSTORE_PASSWORD`，别名为 `puretv`。PR 不运行 sign job。签名启用 v1 / v2 / v3，并再次用 API 19 最低系统条件验证 APK；不生成或替换发布密钥。
+Build job 不接收发布密钥。所有构建、单元测试、lint 和预览检查成功后，独立的 sign job 才使用仓库的 `PLAYLINK_KEYSTORE_BASE64` 与 `PLAYLINK_KEYSTORE_PASSWORD`（兼容已配置的 `PURETV_KEYSTORE_*`），别名为 `puretv`。PR 不运行 sign job。签名启用 v1 / v2 / v3，并再次用 API 19 最低系统条件验证 APK；不生成或替换发布密钥。
 
-预期证书 SHA256 读取 `tools/puretv-release-certificate-v2.sha256`，当前为：
+预期证书 SHA256 读取 `tools/playlink-release-certificate-v2.sha256`，当前为：
 
 ```text
 eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23
@@ -36,9 +36,9 @@ CI artifacts：
 下载时先核对工作流的实际结论及源码 SHA：
 
 ```bash
-gh run list --repo ecojust/pureTV --workflow bilibili.yml --branch feat/bilibili-tv
-gh run view RUN_ID --repo ecojust/pureTV --json conclusion,headSha,url
-gh run download RUN_ID --repo ecojust/pureTV --name bilibili-release --dir /absolute/scratch/bilibili-release
+gh run list --repo ecojust/PlayLink --workflow bilibili.yml --branch feat/bilibili-tv
+gh run view RUN_ID --repo ecojust/PlayLink --json conclusion,headSha,url
+gh run download RUN_ID --repo ecojust/PlayLink --name bilibili-release --dir /absolute/scratch/bilibili-release
 ```
 
 将 `RUN_ID` 换为实际成功的工作流编号。`metadata.json` 保存源码 SHA、工作流链接、包名、版本、文件大小、SHA256 和签名指纹。对下载的 APK 再执行 `apksigner verify --min-sdk-version 19 --print-certs` 与 SHA256 核验，确认来源后再更新应用目录的 `resource.json`、APK、预览与索引。工作流 artifact 与仓库资源、GitHub Release 是不同交付状态。

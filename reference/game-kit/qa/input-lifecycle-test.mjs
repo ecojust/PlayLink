@@ -9,11 +9,11 @@ import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promi
 import { launch, serveAssets, parseArgs, sha256 } from './common.mjs';
 
 const args = parseArgs();
-const output = path.resolve(args.output || path.join(os.tmpdir(), 'puretv-input-lifecycle-report'));
+const output = path.resolve(args.output || path.join(os.tmpdir(), 'playlink-input-lifecycle-report'));
 const web = fileURLToPath(new URL('../web/', import.meta.url));
-const fixture = await mkdtemp(path.join(os.tmpdir(), 'puretv-input-lifecycle-'));
+const fixture = await mkdtemp(path.join(os.tmpdir(), 'playlink-input-lifecycle-'));
 await mkdir(output, { recursive: true });
-for (const name of ['runtime.js', 'renderer.js', 'tv.html', 'tv.css', 'puretv-controller.js']) await copyFile(path.join(web, name), path.join(fixture, name));
+for (const name of ['runtime.js', 'renderer.js', 'tv.html', 'tv.css', 'playlink-controller.js']) await copyFile(path.join(web, name), path.join(fixture, name));
 await writeFile(path.join(fixture, 'game-config.json'), JSON.stringify({ version: '0.0.0' }));
 await writeFile(path.join(fixture, 'game-model.js'), `window.PureModel={
  create(){return {phase:'playing',score:0,tick:0,elapsed:0,events:[],samples:[]};},
@@ -40,14 +40,14 @@ async function open(hold = true) {
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(server.url + '?hold=' + Number(hold), { waitUntil: 'load' });
-  await page.waitForFunction(() => !!window.PureTVQA);
+  await page.waitForFunction(() => !!window.PlayLinkQA);
   let time = 100;
   const frame = async (delta = 20) => {
     time += delta;
     await page.evaluate(now => { const callbacks = window.__rafQueue.splice(0); for (const callback of callbacks) callback(now); }, time);
   };
   const pump = async (count = 1, delta = 20) => { for (let i = 0; i < count; i++) await frame(delta); };
-  const snap = () => page.evaluate(() => window.PureTVQA.snapshot());
+  const snap = () => page.evaluate(() => window.PlayLinkQA.snapshot());
   const key = async (name, down) => { if (down) await page.keyboard.down(name); else await page.keyboard.up(name); };
   const tap = async name => { await key(name, true); await pump(); await key(name, false); await pump(); };
   const phone = async value => page.evaluate(p => { window.__phonePlayers = p ? [{ id: 1, connected: true, x: 0, y: 0, a: false, b: false, start: false, select: false, cancelSeq: 0, ...p }] : []; }, value);

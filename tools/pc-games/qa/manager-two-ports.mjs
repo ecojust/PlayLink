@@ -10,7 +10,7 @@ import { chromium } from '../../../desktop/node_modules/playwright/index.mjs';
 import { mockBridge, snapshot } from '../../../desktop/tests/fixtures.mjs';
 
 const manager = process.env.MANAGER_URL || 'http://127.0.0.1:1420';
-const output = resolve(process.env.QA_OUTPUT || join(tmpdir(), 'puretv-manager-two-ports'));
+const output = resolve(process.env.QA_OUTPUT || join(tmpdir(), 'playlink-manager-two-ports'));
 const pages = process.env.LOCAL_GAME_BASE;
 assert.ok(pages && /^http:\/\/127\.0\.0\.1:4873[1-4]$/.test(new URL(pages).origin), 'Set LOCAL_GAME_BASE to the active desktop game session');
 const games = [
@@ -45,7 +45,7 @@ async function statusOutsideFrame(dialog, frame) {
   const statusBox = await status.boundingBox();
   const gameBox = await dialog.locator('iframe').boundingBox();
   assert.ok(statusBox && gameBox && statusBox.y + statusBox.height <= gameBox.y + 1);
-  assert.equal(await frame.locator('#puretv-controller-panel:visible, #puretv-web-notice:visible').count(), 0);
+  assert.equal(await frame.locator('#playlink-controller-panel:visible, #playlink-web-notice:visible').count(), 0);
   return status.innerText();
 }
 
@@ -175,7 +175,7 @@ async function verify(browser, game) {
     const element = dialog.locator('iframe');
     const frame = await (await element.elementHandle()).contentFrame();
     assert.notEqual(new URL(url).origin, new URL(manager).origin);
-    await wait(frame, id => document.documentElement.dataset.puretvGame === id && window.JoystickGameQA?.snapshot().stage === 'menu', game.id);
+    await wait(frame, id => document.documentElement.dataset.playlinkGame === id && window.JoystickGameQA?.snapshot().stage === 'menu', game.id);
     assert.match(await frame.locator(game.start).innerText(), /开始|继续/);
     await page.waitForFunction(() => window.__windowFullscreen && document.querySelector('[data-socket-status]')?.textContent.includes('搜索键'));
     evidence.fullscreen = true;

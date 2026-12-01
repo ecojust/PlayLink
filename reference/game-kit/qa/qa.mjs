@@ -32,10 +32,10 @@ try {
     assert.equal(state.phase, 'menu');
     await page.waitForFunction(version=>document.querySelector('#version').textContent===version,gameConfig.version);
     const cloneCheck = await page.evaluate(() => {
-      const first=PureTVQA.snapshot();
+      const first=PlayLinkQA.snapshot();
       try { first.phase='__qa_mutation_probe'; } catch(error) { if(!(error instanceof TypeError)) throw error; }
       try { if(first.model) first.model.__qa_mutation_probe=true; } catch(error) { if(!(error instanceof TypeError)) throw error; }
-      const second=PureTVQA.snapshot(); return second.phase!=='__qa_mutation_probe'&&!second.model?.__qa_mutation_probe;
+      const second=PlayLinkQA.snapshot(); return second.phase!=='__qa_mutation_probe'&&!second.model?.__qa_mutation_probe;
     });
     assert.ok(cloneCheck, 'Snapshot must return a deep copy, without exposing live model references');
     return state;
@@ -44,14 +44,14 @@ try {
     const file=path.join(output,'01-title.png'); report.screenshots.push(file); return inspectFrame(page,file);
   });
   await test('Enter starts the normal game', async () => {
-    await tap(page,'Enter'); await page.waitForFunction(()=>PureTVQA.snapshot().phase==='playing');
+    await tap(page,'Enter'); await page.waitForFunction(()=>PlayLinkQA.snapshot().phase==='playing');
     const state=await snapshot(page); assert.equal(state.paused,false); assert.ok(Number.isFinite(state.tick)); return state;
   });
   await test('P freezes gameplay state and tick, P resumes', async () => {
-    await tap(page,'p'); await page.waitForFunction(()=>PureTVQA.snapshot().paused===true);
+    await tap(page,'p'); await page.waitForFunction(()=>PlayLinkQA.snapshot().paused===true);
     const paused=await snapshot(page); await delay(240); const later=await snapshot(page);
     assert.equal(later.tick,paused.tick,'Paused simulation tick must freeze'); assert.deepEqual(later.model,paused.model,'Paused model must freeze');
-    await tap(page,'p'); await page.waitForFunction(tick=>!PureTVQA.snapshot().paused&&PureTVQA.snapshot().tick>tick,paused.tick); return {pausedTick:paused.tick};
+    await tap(page,'p'); await page.waitForFunction(tick=>!PlayLinkQA.snapshot().paused&&PlayLinkQA.snapshot().tick>tick,paused.tick); return {pausedTick:paused.tick};
   });
   const before=await snapshot(page), trace=[];
   await test('ordinary movement and action input', async () => {
@@ -69,7 +69,7 @@ try {
     const endTime=await page.evaluate(()=>performance.now());
     const after=await snapshot(page); trace.push({elapsed:(performance.now()-started)/1000,state:after});
     assert.ok(after.tick>before.tick,'Normal game simulation must advance');
-    const raw=await page.evaluate(()=>PureTVRenderMetrics.snapshot());
+    const raw=await page.evaluate(()=>PlayLinkRenderMetrics.snapshot());
     const samples=raw.samples.filter(s=>s.time>=startTime+500&&s.time<=endTime);
     assert.ok(samples.length>=10,'Need enough performance samples');
     report.performance={ note:raw.note, instrumentationOverheadIncluded:true, samples:samples.length, rafIntervalMs:summarize(samples.map(s=>s.rafIntervalMs)), webglDrawCalls:summarize(samples.map(s=>s.webglDrawCalls)), canvasPaintCommands:summarize(samples.map(s=>s.canvasPaintCommands)), budgets:automation?.budgets||{} };
@@ -84,7 +84,7 @@ try {
   else report.missingCoverage=['No game-specific assertProgress was supplied'];
   await test('gameplay frame is visible',async()=>{const file=path.join(output,'02-gameplay.png');report.screenshots.push(file);return inspectFrame(page,file);});
   await test('R restarts with clean simulation state',async()=>{
-    await tap(page,'r'); await page.waitForFunction(()=>PureTVQA.snapshot().phase==='playing'&&!PureTVQA.snapshot().paused);
+    await tap(page,'r'); await page.waitForFunction(()=>PlayLinkQA.snapshot().phase==='playing'&&!PlayLinkQA.snapshot().paused);
     const restarted=await snapshot(page); assert.ok(restarted.tick<after.tick,'Restart resets simulation tick');
     if(automation?.assertRetry) await automation.assertRetry({before:after,after:restarted,initial},assert);
     return restarted;

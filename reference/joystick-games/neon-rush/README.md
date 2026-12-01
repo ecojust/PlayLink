@@ -1,16 +1,16 @@
 # 霓虹飞车 · Neon Rush TV
 
 <!-- apk-resource:start -->
-[Android TV 0.1.6 · APK](neon-rush-0.1.6.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/neon-rush-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/neon-rush-windows-x64-setup.exe)
+[Android TV 0.1.6 · APK](neon-rush-0.1.6.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/neon-rush-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/neon-rush-windows-x64-setup.exe)
 <!-- apk-resource:end -->
 
-历史安装包（Android 0.1.5） · [Android 0.1.5 APK](neon-rush-0.1.5.apk?raw=1) · [Windows x64](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/neon-rush-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/neon-rush-macos.dmg) · [图标与安装验证](docs/releases/0.1.5/android-icon-receipt.json) · [文件校验](SHA256SUMS.txt) · [0.1.4 实玩录像](docs/releases/0.1.4/gameplay.mp4?raw=1)
+历史安装包（Android 0.1.5） · [Android 0.1.5 APK](neon-rush-0.1.5.apk?raw=1) · [Windows x64](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/neon-rush-windows-x64-setup.exe) · [macOS](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/neon-rush-macos.dmg) · [图标与安装验证](docs/releases/0.1.5/android-icon-receipt.json) · [文件校验](SHA256SUMS.txt) · [0.1.4 实玩录像](docs/releases/0.1.4/gameplay.mp4?raw=1)
 
 ## 历史 Android 版本 0.1.4 · 手柄与手机连接
 
 [下载签名 APK](neon-rush-0.1.4.apk?raw=1) · [校验值](SHA256SUMS.txt) · [安装包与源码](resource.json)
 
-可用键盘、pureTV Wi-Fi 手柄，或用同一局域网内的手机扫描电视房间二维码。连接标识区分玩家，连接与断开时保留游戏画布尺寸。[连接手柄指南](../../docs/guide/README.md#安装游戏与连接手柄)
+可用键盘、PlayLink Wi-Fi 手柄，或用同一局域网内的手机扫描电视房间二维码。连接标识区分玩家，连接与断开时保留游戏画布尺寸。[连接手柄指南](../../docs/guide/README.md#安装游戏与连接手柄)
 
 此签名 APK 已从 0.1.3 在 Android TV 模拟器完成覆盖安装。原版手柄 SDK 通过 8 项检查，实际发出的 76 条消息全部收到同序号确认。[游戏截图](docs/releases/0.1.4/gameplay.png) · [Android 玩法录像](docs/releases/0.1.4/gameplay.mp4?raw=1) · [验证记录与测试范围](docs/releases/0.1.4/verification.json)
 
@@ -68,11 +68,11 @@ Mac 安装和手柄设置见 [macOS 指南](macos/README.md)。
 
 电视安装版在菜单和暂停页直接显示二维码。让手机与电视连接同一 Wi-Fi，扫码打开手柄。浏览器预览可点顶部“手机手柄”查看说明。连接后用左侧摇杆转向、下拉刹车，右侧两块区域分别控制漂移和氮气。手机断开时比赛会暂停。触屏设备也提供画面内的方向、刹车、漂移和氮气按钮。扫码手柄依赖安装版提供的局域网服务，单独的静态网页预览不提供电视端服务。
 
-## pureTV Wi-Fi 实体手柄
+## PlayLink Wi-Fi 实体手柄
 
-Android 客户端自 0.1.2 起提供 pureTV 九键 TCP 手柄与 mDNS 自动发现，默认端口 **63485**。电视与手柄连接同一网络，游戏显示连接地址后按手柄 GPIO23 搜索键；当前固件仅在同网发现一个目标服务时自动连接。START 开始/暂停，左右转向，下键刹车，A/X 漂移，B/Y 氮气。断线或切换控制来源会清除输入并暂停，重连后先松开按键，再按 START 继续。真正退出游戏时关闭服务。
+Android 客户端自 0.1.2 起提供 PlayLink 九键 TCP 手柄与 mDNS 自动发现，默认端口 **63485**。电视与手柄连接同一网络，游戏显示连接地址后按手柄 GPIO23 搜索键；当前固件仅在同网发现一个目标服务时自动连接。START 开始/暂停，左右转向，下键刹车，A/X 漂移，B/Y 氮气。断线或切换控制来源会清除输入并暂停，重连后先松开按键，再按 START 继续。真正退出游戏时关闭服务。
 
-也可以在电脑运行仓库的 `python3 puretv-joystick/bridge.py 电视IP --port 63485`，打开 `http://127.0.0.1:8767/` 使用原版虚拟手柄；若服务使用备用端口，请填写实际端口。操作和协议见[Wi-Fi 手柄说明](docs/WIFI-CONTROLLER.md)。
+也可以在电脑运行仓库的 `python3 playlink-joystick/bridge.py 电视IP --port 63485`，打开 `http://127.0.0.1:8767/` 使用原版虚拟手柄；若服务使用备用端口，请填写实际端口。操作和协议见[Wi-Fi 手柄说明](docs/WIFI-CONTROLLER.md)。
 
 历史 0.1.1 完成了 66 项原生回归和 6 项原版虚拟手柄实际游戏联调；这些历史计数不代表本次连接标识更新重新执行。历史 Android 0.1.2 已完成的 8 项实包手柄验收、同证书覆盖安装结果及来源哈希见[版本验证](docs/releases/0.1.2/verification.json)和[历史手柄接入记录](../../docs/readme-controller-support/README.md)。实体电视、手机和 ESP32 的同网搜索、连接尚未实测。
 
@@ -103,17 +103,17 @@ Android 构建和固定证书签名沿用 [Game Kit 构建说明](../../game-kit
 <details>
 <summary>历史 0.1.2 安装包与验收记录</summary>
 
-以下为旧版发布记录，其测试与画面不代表本次连接 ID 界面验收。[原提交中的完整说明](https://github.com/ecojust/pureTV/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/neon-rush/README.md)。
+以下为旧版发布记录，其测试与画面不代表本次连接 ID 界面验收。[原提交中的完整说明](https://github.com/ecojust/PlayLink/blob/9af9f197855eb7a0ce7174c0e6295c8974b3250d/resource/apps/neon-rush/README.md)。
 
 **Android 0.1.2 · 正式签名 APK：447,980 字节（约 448 KB）。** [下载安装包](neon-rush-0.1.2.apk?raw=1) · [Android 实包手柄回归录像](docs/releases/0.1.2/gameplay.mp4) · [版本验证](docs/releases/0.1.2/verification.json) · [当时接入记录](../../docs/readme-controller-support/README.md) · [图标](logo.svg)
 
-当时将 pureTV 手柄默认端口改为 **63485**，补充连接状态与地址说明，短暂失焦或扫码房间刷新时保留 TCP 连接并隔离输入。macOS 0.1.3 已交付的左右转向修复也已进入此 Android 安装包。
+当时将 PlayLink 手柄默认端口改为 **63485**，补充连接状态与地址说明，短暂失焦或扫码房间刷新时保留 TCP 连接并隔离输入。macOS 0.1.3 已交付的左右转向修复也已进入此 Android 安装包。
 
 该历史版 APK 已签名，并在 Android TV API 36 模拟器中完成同证书覆盖安装验证，通过全部 8 项手柄验收，覆盖开始、实际游戏操作、暂停恢复、断线重连、九键输入及逐消息 ACK。下图和上方录像来自 Android 0.1.2 实际 APK，录像记录当时手柄回归过程。尚未进行实体电视、手机或 ESP32 测试。
 
 历史 Android 0.1.1：[旧版菜单](docs/controller-update-baseline/0.1.1/thumb.png) · [实玩录像](docs/releases/0.1.1/gameplay.mp4) · [验证记录](docs/releases/0.1.1/verification.json)。这些记录保留为旧版依据，不代表 0.1.2 的画面、转向或手柄验收。
 
-**macOS 0.1.3：** [下载通用 DMG](macos/NeonRush-0.1.3-macos-universal.dmg?raw=1) · [ZIP、安装与手柄说明](macos/README.md)。需要 macOS 11+ 和 WebGL，包含 Apple 芯片／Intel 代码，支持键盘与 pureTV Wi-Fi 手柄。macOS 0.1.3 安装包保持原样，其左右转向修复现也包含在 Android 0.1.2 中。
+**macOS 0.1.3：** [下载通用 DMG](macos/NeonRush-0.1.3-macos-universal.dmg?raw=1) · [ZIP、安装与手柄说明](macos/README.md)。需要 macOS 11+ 和 WebGL，包含 Apple 芯片／Intel 代码，支持键盘与 PlayLink Wi-Fi 手柄。macOS 0.1.3 安装包保持原样，其左右转向修复现也包含在 Android 0.1.2 中。
 
 ![Android 0.1.2 实际 APK 菜单](docs/releases/0.1.2/menu.png)
 

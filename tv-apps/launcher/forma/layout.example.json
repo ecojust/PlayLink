@@ -93,8 +93,8 @@
       },
       {
         "id": "app-5",
-        "name": "pureTV",
-        "text": "pureTV",
+        "name": "PlayLink",
+        "text": "PlayLink",
         "frame": {
           "x": 720,
           "y": 330,
@@ -327,8 +327,8 @@
       },
       {
         "id": "app-5",
-        "name": "pureTV",
-        "text": "pureTV",
+        "name": "PlayLink",
+        "text": "PlayLink",
         "frame": {
           "x": 640,
           "y": 306,

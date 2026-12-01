@@ -21,7 +21,7 @@
     try {
       const row = {event, sequence: ++diagnostic.total, ...detail};
       try {
-        row.documentEpoch = integer(root.__puretvDocumentEpoch) ? root.__puretvDocumentEpoch : null;
+        row.documentEpoch = integer(root.__playlinkDocumentEpoch) ? root.__playlinkDocumentEpoch : null;
         const time = root.performance?.now(); row.performanceMilliseconds = Number.isFinite(time) ? time : null;
         row.hidden = typeof root.document?.hidden === 'boolean' ? root.document.hidden : null;
         row.focused = typeof root.document?.hasFocus === 'function' ? !!root.document.hasFocus() : null;

@@ -6,8 +6,8 @@ on:
       - 'game-library/web/catalog.json'
       - 'game-library/web/*/tv.html'
       - 'game-library/web/*/android-entry.html'
-      - 'game-library/web/puretv-gamepad.js'
-      - 'puretv-joystick/puretv-gamepad.js'
+      - 'game-library/web/playlink-gamepad.js'
+      - 'playlink-joystick/playlink-gamepad.js'
       - 'tools/pc-games/verify_game_sdk.py'
       - 'game-library/web/*/thumb.png'
       - 'tools/readme_game_gallery.py'
@@ -47,8 +47,8 @@ jobs:
             /game-library/web/catalog.json
             /game-library/web/*/tv.html
             /game-library/web/*/android-entry.html
-            /game-library/web/puretv-gamepad.js
-            /puretv-joystick/puretv-gamepad.js
+            /game-library/web/playlink-gamepad.js
+            /playlink-joystick/playlink-gamepad.js
             /tools/pc-games/verify_game_sdk.py
             /game-library/web/*/thumb.png
             /tools/readme_game_gallery.py

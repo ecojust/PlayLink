@@ -4,9 +4,9 @@
 
 ## 下载
 
-[Android TV 0.1.2 · APK](nova-lancer-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nova-lancer-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/nova-lancer-windows-x64-setup.exe)
+[Android TV 0.1.2 · APK](nova-lancer-0.1.2.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nova-lancer-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/nova-lancer-windows-x64-setup.exe)
 
-历史安装包（Android 0.1.1） · [Android TV 0.1.1 · APK](nova-lancer-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/nova-lancer-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/pureTV/releases/download/gameplay-icons-2026.11.21/nova-lancer-windows-x64-setup.exe)
+历史安装包（Android 0.1.1） · [Android TV 0.1.1 · APK](nova-lancer-0.1.1.apk?raw=1) · [macOS · DMG](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/nova-lancer-macos.dmg) · [Windows x64 · 安装程序](https://github.com/ecojust/PlayLink/releases/download/gameplay-icons-2026.11.21/nova-lancer-windows-x64-setup.exe)
 
 Windows 客户端需要 Microsoft Edge WebView2 Runtime。macOS 安装包包含 arm64 和 x86_64，采用临时签名，未经 Apple 公证。0.1.0 的 Apple Silicon 原生运行和 Rosetta 测试均通过实玩；Intel 测试机未能初始化 WebGL 2，原生 Intel 游戏兼容性尚未验证。
 
@@ -14,7 +14,7 @@ Windows 客户端需要 Microsoft Edge WebView2 Runtime。macOS 安装包包含 
 
 在标题画面按 START 快速出击，或按 A 浏览原版菜单。游戏需要 WebGL 2。[电视扫码和电脑手柄连接指南](../../docs/guide/README.md#安装游戏与连接手柄)
 
-| 动作 | pureTV 手柄 | 电脑键盘 |
+| 动作 | PlayLink 手柄 | 电脑键盘 |
 | --- | --- | --- |
 | 驾驶、选择菜单项 | 方向键 | 方向键或 WASD |
 | 射击、确认 | A；按住蓄力，松开发射 | J 或空格；菜单可用 Enter |

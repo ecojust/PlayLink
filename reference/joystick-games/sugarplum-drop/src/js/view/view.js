@@ -33,7 +33,7 @@ export class View {
 
     resize() {
         const vv = window.visualViewport;
-        const gutter = document.body.dataset.puretvPlaying === 'true' ? 0 : 216;
+        const gutter = document.body.dataset.playlinkPlaying === 'true' ? 0 : 216;
         const w = Math.max(1, Math.round(vv ? vv.width : innerWidth) - gutter);
         const h = Math.max(1, Math.round(vv ? vv.height : innerHeight));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);

@@ -225,7 +225,7 @@ class TransferTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(m, 'PACKAGES', SMALL), mock.patch.object(m.http.client, 'HTTPSConnection', Connection):
             path = Path(d) / NAMES[1]; path.write_bytes(BODIES[NAMES[1]])
             self.assertEqual(client.upload(m.REQUEST['release'], NAMES[1], path, SMALL[NAMES[1]]['bytes']), {'id': 1})
-        self.assertEqual([c for c in calls if c[0] == 'POST'], [('POST', f'/repos/ecojust/pureTV/releases/451969286/assets?name={NAMES[1]}')])
+        self.assertEqual([c for c in calls if c[0] == 'POST'], [('POST', f'/repos/ecojust/PlayLink/releases/451969286/assets?name={NAMES[1]}')])
         self.assertIn(('Content-Type', 'application/x-apple-diskimage'), calls)
         self.assertIn(('body', BODIES[NAMES[1]]), calls)
         calls.clear()

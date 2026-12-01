@@ -22,7 +22,7 @@ args = parser.parse_args()
 if not re.fullmatch(r'build-assets/resources-\d+', args.stage_branch) or not re.fullmatch(r'[a-f0-9]{40}', args.source_sha):
     parser.error('Expected a build-assets/resources-RUN_ID branch and a complete source SHA')
 root = Path(__file__).resolve().parents[1]
-auth = os.environ.get('PURETV_GITHUB_HEADER')
+auth = os.environ.get('PLAYLINK_GITHUB_HEADER')
 
 
 def require(condition, message):
@@ -36,10 +36,10 @@ def git(*arguments):
 
 
 run_id = args.stage_branch.rsplit('-', 1)[1]
-status = json.loads(subprocess.check_output(['gh', 'api'] + (['-H', auth] if auth else []) + [f'repos/ecojust/pureTV/actions/runs/{run_id}']))
+status = json.loads(subprocess.check_output(['gh', 'api'] + (['-H', auth] if auth else []) + [f'repos/ecojust/PlayLink/actions/runs/{run_id}']))
 require(status['status'] == 'completed' and status['conclusion'] == 'success', 'Resource build must have completed successfully')
 require(status['head_sha'] == args.source_sha, 'Resource build does not match the requested source commit')
-run_url = f'https://github.com/ecojust/pureTV/actions/runs/{run_id}'
+run_url = f'https://github.com/ecojust/PlayLink/actions/runs/{run_id}'
 stage_ref = 'refs/remotes/origin/' + args.stage_branch
 git('fetch', 'origin', 'refs/heads/' + args.stage_branch + ':' + stage_ref)
 
@@ -50,8 +50,8 @@ def artifact(name):
 
 metadata = json.loads(artifact('release-metadata.json'))['launcher']
 require(metadata['sourceSha'] == args.source_sha, 'Staged metadata does not match the requested source commit')
-key = os.environ['PURETV_KEYSTORE_PATH']
-require(bool(os.environ.get('PURETV_KEYSTORE_PASSWORD')), 'PURETV_KEYSTORE_PASSWORD is required')
+key = os.environ['PLAYLINK_KEYSTORE_PATH']
+require(bool(os.environ.get('PLAYLINK_KEYSTORE_PASSWORD')), 'PLAYLINK_KEYSTORE_PASSWORD is required')
 GAMES = ('tank', 'jackal', 'jewel', 'tetris', 'super-mario', 'used-car-racing', 'alien-shooter')
 apps = [
     ('shortvideo', 'ShortVideo TV', '遥控器短视频播放器', 'shortvideo-tv', 'controls-preview', 'com.ecojust.shortvideo'),
@@ -68,7 +68,7 @@ apps = [
 ]
 selected_apps = args.app or ['shortvideo', 'webtv']
 apps = [app for app in apps if app[0] in selected_apps]
-with tempfile.TemporaryDirectory(prefix='puretv-app-resources-') as temporary:
+with tempfile.TemporaryDirectory(prefix='playlink-app-resources-') as temporary:
     temporary = Path(temporary)
     for slug, name, description, capture, doc_image, package_name in apps:
         folder = root / ('reference/joystick-games' if slug in GAMES else 'tv-apps/apps') / slug
@@ -98,7 +98,7 @@ with tempfile.TemporaryDirectory(prefix='puretv-app-resources-') as temporary:
         aligned = temporary / (slug + '-aligned.apk')
         signed = temporary / (slug + '-signed.apk')
         subprocess.run([str(args.build_tools / 'zipalign'), '-f', '4', str(unsigned), str(aligned)], check=True)
-        subprocess.run([str(args.build_tools / 'apksigner'), 'sign', '--v4-signing-enabled', 'false', '--ks', key, '--ks-key-alias', 'puretv', '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', str(signed), str(aligned)], check=True)
+        subprocess.run([str(args.build_tools / 'apksigner'), 'sign', '--v4-signing-enabled', 'false', '--ks', key, '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', str(signed), str(aligned)], check=True)
         info = apk_info(signed, args.build_tools)
         require(info['certificateSha256'] == expected, f'{slug}: unexpected release signing certificate')
         require(all(info[field] == identity[field] for field in ('packageName', 'versionName', 'versionCode')), f'{slug}: signed application identity changed')
@@ -146,7 +146,7 @@ with tempfile.TemporaryDirectory(prefix='puretv-app-resources-') as temporary:
             resource['releaseChannel'] = 'preview'
         if slug in GAMES:
             resource['romIncluded'] = False
-            resource['downloadUrl'] = 'https://raw.githubusercontent.com/ecojust/pureTV/master/' + apk.relative_to(root).as_posix()
+            resource['downloadUrl'] = 'https://raw.githubusercontent.com/ecojust/PlayLink/master/' + apk.relative_to(root).as_posix()
         resource_path.write_text(json.dumps(resource, ensure_ascii=False, indent=2) + '\n')
         checksums = [apk.name, 'thumb.png', 'docs/' + doc_image + '.png', 'docs/' + doc_image + '.en.png']
         logo = folder / 'logo.svg'
@@ -178,7 +178,7 @@ with tempfile.TemporaryDirectory(prefix='puretv-app-resources-') as temporary:
         heading, _, rest = readme_text.partition('\n')
         rest = re.sub(r'\n*<!-- apk-resource:start -->.*?<!-- apk-resource:end -->\n*', '\n', rest, flags=re.S)
         logo_link = ' · [64×64 SVG 图标](logo.svg)' if has_logo else ''
-        readme.write_text(heading + '\n\n<!-- apk-resource:start -->\n[下载 APK](' + apk.name + '?raw=1) · [校验值](SHA256SUMS.txt) · [签名及构建来源](resource.json) · [源码](src/)' + logo_link + '\n\n此目录内 APK 使用 pureTV 发布证书签名。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。\n<!-- apk-resource:end -->\n' + rest)
+        readme.write_text(heading + '\n\n<!-- apk-resource:start -->\n[下载 APK](' + apk.name + '?raw=1) · [校验值](SHA256SUMS.txt) · [签名及构建来源](resource.json) · [源码](src/)' + logo_link + '\n\n此目录内 APK 使用 PlayLink 发布证书签名。若设备中存在使用旧证书的同包应用，Android 无法直接覆盖安装；需先备份数据并卸载旧包。\n<!-- apk-resource:end -->\n' + rest)
         english_readme = folder / 'README.en.md'
         if english_readme.exists():
             english_text = english_readme.read_text()
@@ -191,7 +191,7 @@ with tempfile.TemporaryDirectory(prefix='puretv-app-resources-') as temporary:
                     english_text += '\n' + previews + '\n'
             logo_link_en = ' · [64×64 SVG icon](logo.svg)' if has_logo else ''
             block = ('<!-- apk-resource:start -->\n[Download APK](' + apk.name + '?raw=1) · [Checksums](SHA256SUMS.txt) · [Signing and build provenance](resource.json) · [Source code](src/)' + logo_link_en + '\n\n'
-                     'The APK in this directory is signed with the pureTV release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.\n<!-- apk-resource:end -->')
+                     'The APK in this directory is signed with the PlayLink release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.\n<!-- apk-resource:end -->')
             if '<!-- apk-resource:start -->' in english_text:
                 english_text = re.sub(r'<!-- apk-resource:start -->.*?<!-- apk-resource:end -->', lambda _: block, english_text, flags=re.S)
             else:

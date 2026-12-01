@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require = createRequire(new URL('../../../../desktop/package.json', import.meta.url));
 const {chromium} = require('playwright');
 const assets = new URL('../src/main/assets/', import.meta.url);
-const output = process.env.USED_CAR_UI_CAPTURE_DIR || '/tmp/puretv-used-car-gallery';
+const output = process.env.USED_CAR_UI_CAPTURE_DIR || '/tmp/playlink-used-car-gallery';
 await mkdir(output, {recursive:true});
 const html = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#101b22;color:#e7ede6;font-family:Arial,sans-serif}canvas{display:block;width:100vw;height:100vh}#caption{position:absolute;left:32px;bottom:24px;padding:12px 16px;background:#09131bd9;border-left:3px solid #b7ee80;font-size:16px;letter-spacing:1px}#caption small{display:block;color:#b1c2c9;font-size:11px;margin-top:5px}.labels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);pointer-events:none}.labels span{align-self:end;padding:20px 24px 26px;font-size:19px;text-shadow:0 2px 4px #000}.labels small{display:block;color:#b3c5cd;font-size:12px;letter-spacing:1px;margin-top:6px}</style></head><body><canvas id="scene"></canvas><div id="caption"></div><script src="three.min.js"></script><script src="materials.js"></script><script src="tracks.js"></script><script src="game-model.js"></script><script src="vehicle-models.js"></script><script src="renderer-3d.js"></script></body></html>';
 const server = http.createServer(async (req,res) => {

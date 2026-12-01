@@ -150,7 +150,7 @@ def inputs(game):
     audio_fixtures=ROOT/'reference/joystick-games/tools/fixtures/audio'
     if audio_fixtures.exists():selected.extend(p for p in audio_fixtures.rglob('*') if p.is_file() or p.is_symlink())
     if game.name not in LEGACY_GAMES:
-        selected.extend([REGISTRY,ROOT/'reference/joystick-games/tools/qa-plan.py',ROOT/'puretv-joystick/joystick_sdk.py'])
+        selected.extend([REGISTRY,ROOT/'reference/joystick-games/tools/qa-plan.py',ROOT/'playlink-joystick/joystick_sdk.py'])
         selected.extend((ROOT/'.github/workflows').glob('joystick-catalog-macos*.yml'))
     return {p.relative_to(ROOT).as_posix():regular_input(p) for p in sorted(set(selected))}
 def host_cache_inputs(sdk):
@@ -215,7 +215,7 @@ def main():
     verify_web_budget(web,limits,explicit=declaration is not None)
     for p in [game/'NOTICE.md',game/'LICENSE',game/'LICENSE.txt',game/'UPSTREAM.md',game/'upstream.json']:
         if p.is_file():shutil.copy2(p,resources/p.name)
-    info={'CFBundleName':name,'CFBundleDisplayName':meta['name'],'CFBundleIdentifier':meta['packageName'],'CFBundleExecutable':executable,'CFBundlePackageType':'APPL','CFBundleShortVersionString':meta['version'],'CFBundleVersion':str(meta['versionCode']),'CFBundleIconFile':'Game','LSMinimumSystemVersion':'11.0','NSHighResolutionCapable':True,'NSSupportsAutomaticGraphicsSwitching':True,'NSPrincipalClass':'NSApplication','NSLocalNetworkUsageDescription':'Connect the pureTV Wi-Fi controller to this game on your Mac.','NSBonjourServices':['_puretv._tcp'],'NSAppTransportSecurity':{'NSAllowsLocalNetworking':True},'PureTVUpstreamAttribution':meta.get('upstreamAttribution',meta.get('upstream','See bundled source notices')),'NSHumanReadableCopyright':'Upstream authors; pureTV controller adaptation. See bundled source and license notices.'}
+    info={'CFBundleName':name,'CFBundleDisplayName':meta['name'],'CFBundleIdentifier':meta['packageName'],'CFBundleExecutable':executable,'CFBundlePackageType':'APPL','CFBundleShortVersionString':meta['version'],'CFBundleVersion':str(meta['versionCode']),'CFBundleIconFile':'Game','LSMinimumSystemVersion':'11.0','NSHighResolutionCapable':True,'NSSupportsAutomaticGraphicsSwitching':True,'NSPrincipalClass':'NSApplication','NSLocalNetworkUsageDescription':'Connect the PlayLink Wi-Fi controller to this game on your Mac.','NSBonjourServices':['_puretv._tcp'],'NSAppTransportSecurity':{'NSAllowsLocalNetworking':True},'PureTVUpstreamAttribution':meta.get('upstreamAttribution',meta.get('upstream','See bundled source notices')),'NSHumanReadableCopyright':'Upstream authors; pureTV controller adaptation. See bundled source and license notices.'}
     if persistent_keys is not None:info['PureTVStorageKeys']=persistent_keys
     if declaration is not None:info['PureTVAssetPolicy']=declaration
     (contents/'Info.plist').write_bytes(plistlib.dumps(info));(contents/'PkgInfo').write_bytes(b'APPL????')

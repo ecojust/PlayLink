@@ -29,15 +29,15 @@ export function controllerClientDom() {
     }
     return box;
   }
-  return {containers:Array.prototype.map.call(document.querySelectorAll('[data-puretv-clients]'),function(container) {
-    return {visible:visible(container),hiddenAttribute:container.hidden,rect:rect(container),clip:clip(container),rows:Array.prototype.map.call(container.querySelectorAll('[data-puretv-controller-id]'),function(row) {
-      var id = row.querySelector('[data-puretv-controller-id-text]') || row.querySelector('.ptv-client-id'),icon = row.querySelector('svg');
+  return {containers:Array.prototype.map.call(document.querySelectorAll('[data-playlink-clients], [data-puretv-clients]'),function(container) {
+    return {visible:visible(container),hiddenAttribute:container.hidden,rect:rect(container),clip:clip(container),rows:Array.prototype.map.call(container.querySelectorAll('[data-playlink-controller-id], [data-puretv-controller-id]'),function(row) {
+      var id = row.querySelector('[data-playlink-controller-id-text], [data-puretv-controller-id-text]') || row.querySelector('.ptv-client-id'),icon = row.querySelector('svg');
       var ranges = [];
       if (id) {
         var range = document.createRange();range.selectNodeContents(id);
         ranges = Array.prototype.map.call(range.getClientRects(),function(r) { return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}; });
       }
-      return {controllerId:row.getAttribute('data-puretv-controller-id'),playerId:Number(row.getAttribute('data-player-id')),text:row.textContent,idText:id ? id.textContent : null,visible:visible(row),rect:rect(row),clip:clip(row),idRect:id ? rect(id) : null,idClip:id ? clip(id) : null,idTextRects:ranges,idClientWidth:id ? id.clientWidth : 0,idScrollWidth:id ? id.scrollWidth : 0,idClientHeight:id ? id.clientHeight : 0,idScrollHeight:id ? id.scrollHeight : 0,iconVisible:visible(icon),iconRect:icon ? rect(icon) : null};
+      return {controllerId:row.getAttribute('data-playlink-controller-id') || row.getAttribute('data-puretv-controller-id'),playerId:Number(row.getAttribute('data-player-id')),text:row.textContent,idText:id ? id.textContent : null,visible:visible(row),rect:rect(row),clip:clip(row),idRect:id ? rect(id) : null,idClip:id ? clip(id) : null,idTextRects:ranges,idClientWidth:id ? id.clientWidth : 0,idScrollWidth:id ? id.scrollWidth : 0,idClientHeight:id ? id.clientHeight : 0,idScrollHeight:id ? id.scrollHeight : 0,iconVisible:visible(icon),iconRect:icon ? rect(icon) : null};
     })};
   })};
 }

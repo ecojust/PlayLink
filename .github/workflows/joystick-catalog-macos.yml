@@ -25,7 +25,7 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: |
             reference/joystick-games
-            puretv-joystick
+            playlink-joystick
             .github/workflows
       - name: Validate frozen source and registered batches
         id: plan
@@ -62,7 +62,7 @@ jobs:
               test_scripts[game]=json.loads((Path('reference/joystick-games')/game/'package.json').read_text()).get('scripts',{}).get('test') or None
             selected.append({'batch':batch,'games':games})
           build={'include':selected};verify={'include':[dict(item,runner=runner) for item in selected for runner in ['macos-latest','macos-15-intel']]}
-          paths=[registry_path,Path('.github/workflows/joystick-catalog-macos.yml'),Path('reference/joystick-games/tools/qa-plan.py'),Path('puretv-joystick/joystick_sdk.py'),*sorted(Path('reference/joystick-games/tools').glob('macos-*.py'))]
+          paths=[registry_path,Path('.github/workflows/joystick-catalog-macos.yml'),Path('reference/joystick-games/tools/qa-plan.py'),Path('playlink-joystick/joystick_sdk.py'),*sorted(Path('reference/joystick-games/tools').glob('macos-*.py'))]
           paths += [Path('reference/joystick-games/shared/macos/tools/webgl-probe.swift'),Path('reference/joystick-games/shared/macos/tests/capability.test.py'),Path('reference/joystick-games/shared/macos/tests/coverage.test.py')]
           inputs={str(p):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths}
           record={'sourceCommit':source,'runId':int(os.environ['GITHUB_RUN_ID']),'runAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'batches':selected,'games':sorted(seen),'renderers':renderers,'coveragePolicies':coverage_policies,'originalTestScripts':test_scripts,'inputFiles':inputs}
@@ -96,7 +96,7 @@ jobs:
           sparse-checkout: |
             tools/pc-games/qa
             reference/joystick-games
-            puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/setup-node@v4
         with:
@@ -146,7 +146,7 @@ jobs:
             target=evidence/'executed-source'/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
             coverage_inputs[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
           (evidence/'coverage-source-inputs.json').write_text(json.dumps({'sourceCommit':source,'files':coverage_inputs},indent=2)+'\n')
-          os.environ['PURETV_ASSET_TEST_EVIDENCE']=str(evidence/'local-assets-compile')
+          os.environ['PLAYLINK_ASSET_TEST_EVIDENCE']=str(evidence/'local-assets-compile')
           shared=[['node','--test','reference/joystick-games/shared/macos/tests/web-bridge.test.mjs']]
           shared += [['python3',str(path)] for path in sorted(Path('reference/joystick-games/shared/macos/tests').glob('*.test.py'))]
           assert any('catalog-tools.test.py' in str(arg) for command in shared for arg in command), 'Catalog source/cache/QA regression must exist'
@@ -215,7 +215,7 @@ jobs:
           sparse-checkout: |
             tools/pc-games/qa
             reference/joystick-games
-            puretv-joystick
+            playlink-joystick
             .github/workflows
       - uses: actions/setup-python@v5
         with:

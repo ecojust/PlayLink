@@ -201,7 +201,7 @@ window.addEventListener('gamepaddisconnected', suspend);
 const mapping = document.createElement('p');
 mapping.className = 'tv-mapping';
 mapping.textContent = '方向键驾驶 · A 漂移 · B 道具 · X 回看 · Y 静音 / 菜单返回 · START 暂停或确认';
-document.getElementById('puretv-controller-panel').append(mapping);
+document.getElementById('playlink-controller-panel').append(mapping);
 
 function menuKey(code) {
   window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }));

@@ -464,7 +464,7 @@ export class Menus {
     this.titlePrompt = el('div', 'kr-prompt', wrap);
     this.titleGlyphs = el('div', 'kr-glyphs', wrap);
     this.titleHint = el('div', 'kr-hint', wrap);
-    const start = el('div', 'kr-btn puretv-start', wrap, 'Start');
+    const start = el('div', 'kr-btn playlink-start', wrap, 'Start');
     start.onclick = (e) => { e.stopPropagation(); this.chooseRacer(); };
     const cbtn = el('div', 'kr-btn kr-btn-controls', wrap, 'Controls');
     cbtn.onclick = (e) => { e.stopPropagation(); this.controls.show(); };

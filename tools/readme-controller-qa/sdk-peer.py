@@ -2,7 +2,7 @@
 """Test command adapter around the unchanged repository SDK; no replacement wire client."""
 import json,sys,threading
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'puretv-joystick'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'playlink-joystick'))
 from joystick_sdk import JoystickClient
 client=JoystickClient('127.0.0.1',int(sys.argv[1]))
 assert all(value=='--heartbeat' for value in sys.argv[2:]), 'Unknown SDK peer option'

@@ -31,7 +31,7 @@ jobs:
       matrix:
         image: [api19-default, api23-tv, api30-tv]
     env:
-      PURETV_EMULATOR_TEST: '1'
+      PLAYLINK_EMULATOR_TEST: '1'
       PYTHONUNBUFFERED: '1'
       CARGO_TERM_COLOR: never
       CARGO_INCREMENTAL: '0'
@@ -59,14 +59,14 @@ jobs:
         run: >-
           python desktop/scripts/run-tv-emulator-compatibility.py
           --image '${{ matrix.image }}'
-          --artifacts "$RUNNER_TEMP/puretv-emulator-results"
+          --artifacts "$RUNNER_TEMP/playlink-emulator-results"
       - name: Print bounded JSON evidence
         if: always()
         run: |
           python - <<'PY'
           import os
           from pathlib import Path
-          root = Path(os.environ['RUNNER_TEMP']) / 'puretv-emulator-results'
+          root = Path(os.environ['RUNNER_TEMP']) / 'playlink-emulator-results'
           for name in ('summary.json', 'core-report.json', 'probe/compatibility-report.json', 'fixture.json'):
               path = root / name
               print(f'--- Evidence: {name} ---', flush=True)
@@ -85,6 +85,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tv-emulator-${{ matrix.image }}
-          path: ${{ runner.temp }}/puretv-emulator-results/
+          path: ${{ runner.temp }}/playlink-emulator-results/
           retention-days: 14
           if-no-files-found: warn

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="../puretv-gamepad.js"></script><script>const pureTVPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+<head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
   <meta name="description" content="Last Track — a browser vehicular-combat racer. Race rivals for money, buy armor and weapons, survive 10 tracks.">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./hud.css">
-  <!-- Installed pureTV build loads local resources only. -->
+  <!-- Installed PlayLink build loads local resources only. -->
 <script>
 // Offline Simplified Chinese for ports whose upstream UI draws its own text.
 (() => {
@@ -122,14 +122,14 @@
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
     });
   }
-  globalThis.PureTVChinese = { install, translate: text => translate(text) };
+  globalThis.PlayLinkChinese = { install, translate: text => translate(text) };
 })();
 
 // Player-facing labels for the offline game.
 (() => {
-const zh = value => globalThis.PureTVChinese.translate(value);
+const zh = value => globalThis.PlayLinkChinese.translate(value);
 const racers = names => names.split(' & ').map(zh).join('、');
-globalThis.PureTVChinese.install({
+globalThis.PlayLinkChinese.install({
   strings: {
     "+10% grip & turn-in per level": "每级提高 10% 抓地力和入弯响应",
     "+25% armor per level": "每级提高 25% 装甲强度",

@@ -23,7 +23,7 @@ KEYPAD = {'UP': 'Numpad8', 'DOWN': 'Numpad2', 'LEFT': 'Numpad4', 'RIGHT': 'Numpa
           'START': 'Numpad5', 'A': 'Numpad1', 'B': 'Numpad3', 'X': 'Numpad7', 'Y': 'Numpad9'}
 GEOMETRY = """() => {
  const box = el => {const r = el.getBoundingClientRect(); return [r.x,r.y,r.width,r.height];};
- const panel = document.getElementById('puretv-controller-panel');
+ const panel = document.getElementById('playlink-controller-panel');
  return {canvas:box(document.querySelector('canvas')), badge:box(panel.querySelector('.ptv-client-card') || panel.querySelector('.ptv-status')),
          pointer:getComputedStyle(panel).pointerEvents, qr:!panel.querySelector('.ptv-phone').hidden,
          help:getComputedStyle(document.getElementById('tv-controls')).display};
@@ -113,7 +113,7 @@ def verify(args, assets, java, report):
                 for w,h in [(960,540),(1280,720)]:
                     tv.set_viewport_size({'width':w,'height':h})
                     tv.wait_for_function(f"document.querySelector('canvas').getBoundingClientRect().width === {w}")
-                    assert client.identity in tv.locator('[data-puretv-controller-id-text]').inner_text()
+                    assert client.identity in tv.locator('[data-playlink-controller-id-text]').inner_text()
                     g = tv.evaluate(GEOMETRY)
                     assert g['canvas'] == [0,0,w,h] and g['pointer'] == 'none' and not g['qr'] and g['help'] == 'none'
                     report['tcpPlaying'][f'{w}x{h}'] = g

@@ -10,7 +10,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {createRequire} from 'node:module';
 const execute=promisify(execFile);
-const options={output:process.env.GAME_PERFORMANCE_OUTPUT||'/tmp/puretv-used-car-performance',samples:8};
+const options={output:process.env.GAME_PERFORMANCE_OUTPUT||'/tmp/playlink-used-car-performance',samples:8};
 for(let i=2;i<process.argv.length;i++){
  const key=process.argv[i];
  if(key==='--help'){console.log('Usage: node tests/performance.mjs --baseline <40-char commit SHA> [--output directory] [--samples 3..20]');process.exit(0);}

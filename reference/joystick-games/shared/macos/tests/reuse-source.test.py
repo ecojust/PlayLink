@@ -35,7 +35,7 @@ class Provenance(unittest.TestCase):
    # macOS exposes its temporary directory through /var -> /private/var.
    # Match the fixture builder's resolved __file__ root; source symlinks remain rejected.
    root=Path(directory).resolve();frozen=root/'original';frozen.mkdir();game='cf-transport-ship'
-   names=['reference/joystick-games/shared/macos/Sources/main.swift','reference/joystick-games/shared/macos/Web/bridge.js','reference/joystick-games/shared/web/input.js',f'reference/joystick-games/{game}/src/main.js',f'reference/joystick-games/{game}/dist/tv.html',f'reference/joystick-games/{game}/game.json','puretv-joystick/joystick_sdk.py','.github/workflows/joystick-games-macos.yml']
+   names=['reference/joystick-games/shared/macos/Sources/main.swift','reference/joystick-games/shared/macos/Web/bridge.js','reference/joystick-games/shared/web/input.js',f'reference/joystick-games/{game}/src/main.js',f'reference/joystick-games/{game}/dist/tv.html',f'reference/joystick-games/{game}/game.json','playlink-joystick/joystick_sdk.py','.github/workflows/joystick-games-macos.yml']
    names.extend(['reference/joystick-games/qq-speed/src/main.js','reference/joystick-games/qq-speed/dist/tv.html','reference/joystick-games/qq-speed/game.json'])
    for name in names:p=frozen/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(name+'\n')
    target=frozen/'reference/joystick-games/tools/macos-build.py';target.parent.mkdir();shutil.copy2(ROOT/'reference/joystick-games/tools/macos-build.py',target)

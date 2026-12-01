@@ -270,10 +270,10 @@ pub(crate) fn build<'a>(
         if cancel.load(Ordering::Acquire) {
             return Err("游戏 APK 操作已取消".into());
         }
-        // At the root of the Android WebView, ../puretv-gamepad.js resolves
-        // to /puretv-gamepad.js. Use the same verified bytes as the web entry.
-        let name = if path == "web/puretv-gamepad.js" {
-            "puretv-gamepad.js"
+        // At the root of the Android WebView, ../playlink-gamepad.js resolves
+        // to /playlink-gamepad.js. Use the same verified bytes as the web entry.
+        let name = if matches!(path, "web/playlink-gamepad.js" | "web/puretv-gamepad.js") {
+            &path["web/".len()..]
         } else if let Some(name) = path.strip_prefix(&prefix) {
             name
         } else {

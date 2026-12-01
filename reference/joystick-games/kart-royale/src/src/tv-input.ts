@@ -13,7 +13,7 @@ export function installTV(ctx: Ctx, input: Input) {
     repeat.clear();
   }
   const controller = createController({ side: 'left', width: 176, top: '130px', onSuspend: cancel, onCancel: cancel });
-  const hint = document.createElement('div'); hint.id = 'puretv-key-hint'; document.body.append(hint);
+  const hint = document.createElement('div'); hint.id = 'playlink-key-hint'; document.body.append(hint);
   const activeRoot = () => document.querySelector('.kc-root.on') || document.querySelector('.kr-screen.on');
   function controls(root: Element | null): HTMLElement[] {
     if (!root) return [];
@@ -50,7 +50,7 @@ export function installTV(ctx: Ctx, input: Input) {
       if (root?.matches('.kc-root')) back(root);
       else if (ctx.race.state === RaceState.Paused) back(root);
       else if (playing) cancel();
-      else if (root?.matches('.kr-s-title')) (root.querySelector('.puretv-start') as HTMLElement)?.click();
+      else if (root?.matches('.kr-s-title')) (root.querySelector('.playlink-start') as HTMLElement)?.click();
       else back(root);
       return;
     }
@@ -58,7 +58,7 @@ export function installTV(ctx: Ctx, input: Input) {
     // An entering screen may not accept focus on its first visible frame.
     // Retry only while focus is outside it; keep the player's in-menu choice.
     if (root !== previousRoot || (root && !root.contains(document.activeElement))) {
-      const items = controls(root); focus(items.find(e => e.matches('.puretv-start,.kr-s-select .kr-menu-list .kr-btn')) || items[0]);
+      const items = controls(root); focus(items.find(e => e.matches('.playlink-start,.kr-s-select .kr-menu-list .kr-btn')) || items[0]);
       if (root !== previousRoot) repeat.clear();
       previousRoot = root;
     }
@@ -81,7 +81,7 @@ export function installTV(ctx: Ctx, input: Input) {
     webglRenderer = null;
   }
   (window as any).JoystickGameQA = { snapshot() {
-    const p = ctx.race.player, panel = document.getElementById('puretv-controller-panel'), rect = panel?.getBoundingClientRect();
+    const p = ctx.race.player, panel = document.getElementById('playlink-controller-panel'), rect = panel?.getBoundingClientRect();
     const frame = controller.peek(), gl = ctx.renderer?.getContext() ?? null;
     if (gl !== sampledContext) {
       sampledContext?.canvas.removeEventListener('webglcontextrestored', clearRendererInfo);

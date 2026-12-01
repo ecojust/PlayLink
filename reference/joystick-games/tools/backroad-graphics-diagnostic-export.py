@@ -20,7 +20,7 @@ def module(name, path):
     return value
 origin = module('graphics_export_origin', Path(__file__).with_name('artifact-draft-transfer.py'))
 signer = module('graphics_export_signer', Path(__file__).with_name('backroad-graphics-observer-sign.py'))
-REPO = 'ecojust/pureTV'
+REPO = 'ecojust/PlayLink'
 WORKFLOW = '.github/workflows/joystick-backroad-graphics-diagnostic.yml'
 ARTIFACTS = {
     'backroad-graphics-test-observer-build-evidence': ('observer', 'Preserve test Observer build evidence'),
@@ -44,13 +44,13 @@ DIAGNOSTIC_FILES |= {label + suffix for label in ('initial-menu', 'original-low-
 DIAGNOSTIC_FILES |= {'install-failure/' + n for n in ('foreground.txt', 'windows.txt', 'installer-sessions.txt',
                     'screen.png', 'ui-dump-command.txt', 'ui.xml', 'executed-install_failure.py', 'report.json')}
 SOURCE_FILES = {
-    'puretv-joystick/joystick_sdk.py', 'reference/joystick-games/qa/android/run.py',
+    'playlink-joystick/joystick_sdk.py', 'reference/joystick-games/qa/android/run.py',
     'reference/joystick-games/qa/android/install_failure.py', 'reference/joystick-games/qa/android/install_confirmation.py',
     'reference/joystick-games/tools/android-build.py', 'reference/joystick-games/tools/asset-policy.py',
     'reference/joystick-games/catalog-registry.json', 'reference/joystick-games/tools/qa-plan.py',
     'reference/joystick-games/tools/android-runtime-inputs.py', 'reference/joystick-games/tools/android-runtime-artifact.py',
     'reference/joystick-games/tools/artifact-draft-transfer.py', 'reference/joystick-games/tools/backroad-graphics-observer-sign.py',
-    'tools/resource_catalog.py', 'tools/puretv-release-certificate-v2.sha256', WORKFLOW,
+    'tools/resource_catalog.py', 'tools/playlink-release-certificate-v2.sha256', WORKFLOW,
     *signer.SOURCE_NAMES, signer.HERE + 'run.py', signer.HERE + 'tests/test_driver.py',
     signer.HERE + 'tests/BoundedEventsTest.java', signer.HERE + 'tests/HeaderBudgetTest.java',
     signer.HERE + 'tests/graphics.test.cjs'}

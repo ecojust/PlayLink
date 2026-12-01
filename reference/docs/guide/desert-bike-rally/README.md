@@ -1,10 +1,10 @@
 # 公路乱斗
 
-此页记录已下架的 pureTV 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/pureTV/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/desert-bike-rally)
+此页记录已下架的 PlayLink 版本及其验证结果。[归档源码与资源](https://github.com/ecojust/PlayLink/tree/e0c995d6732eb7074ce0dd6bf3d311c9d192a62d/game-library/web/desert-bike-rally)
 
 单人 2.8 公里荒漠摩托赛，与四名电脑车手争夺名次。在赛道上拾取弹簧拳套或泡沫弹。弹簧拳套适合近距离，泡沫弹可以干扰前方稍远的对手。
 
-| 操作 | 键盘 | 标准手柄 | pureTV 宿主 |
+| 操作 | 键盘 | 标准手柄 | PlayLink 宿主 |
 | --- | --- | --- | --- |
 | 开始、继续 | Enter / 空格 | START / A | START / A |
 | 转向 | A、D / 左、右 | 左摇杆 / 方向键 | 左、右 |
@@ -18,4 +18,4 @@
 
 960×540 Chromium 实际键盘输入完成转向、拾道具、有效命中对手、暂停、跑完全程和再赛。1280×720、720×480 通过模拟标准手柄检查开始、方向、油门和断开。Android 入口在 Chromium 通过注入的宿主接口验证 START 和加速。封面来自键盘比赛过程。尚未进行实体电视、手机扫码、无线协议或实体手柄验证。
 
-Android 网页入口使用 Long Wind 的 pureTV 手柄房间组件。Chromium 用符合手机房间格式的快照验证了二维码面板、非默认手柄端口、加入、START 开局、断开暂停及重新显示二维码。
+Android 网页入口使用 Long Wind 的 PlayLink 手柄房间组件。Chromium 用符合手机房间格式的快照验证了二维码面板、非默认手柄端口、加入、START 开局、断开暂停及重新显示二维码。

@@ -82,7 +82,7 @@ def main():
         source = os.environ.get('ARTIFACT_SOURCE_COMMIT', os.environ['GITHUB_SHA']); qa_source = os.environ['GITHUB_SHA']
         assert re.fullmatch('[a-f0-9]{40}', source) and re.fullmatch('[a-f0-9]{40}', qa_source)
         run, attempt = int(os.environ['GITHUB_RUN_ID']), int(os.environ['GITHUB_RUN_ATTEMPT'])
-        assert run > 0 and attempt > 0 and os.environ['GITHUB_REPOSITORY'] == 'ecojust/pureTV'
+        assert run > 0 and attempt > 0 and os.environ['GITHUB_REPOSITORY'] == 'ecojust/PlayLink'
         runner, runner_name = os.environ['RUNNER_KIND'], os.environ['RUNNER_NAME']
         assert runner in ['macos-latest', 'macos-15-intel']
         report.update(sourceCommit=source, qaSourceCommit=qa_source, runId=run, runAttempt=attempt, runner=runner, runnerName=runner_name)
@@ -95,7 +95,7 @@ def main():
             report['executedSources'][name] = {'bytes': len(data), 'sha256': digest(data)}
             report['sourceHashes'][relative] = digest(data)
         report['probeSourceSha256'] = digest(PROBE.read_bytes())
-        jobs = json.loads(command(['gh', 'api', f'repos/ecojust/pureTV/actions/runs/{run}/attempts/{attempt}/jobs?per_page=100'], out, 'original-jobs')['stdout'])
+        jobs = json.loads(command(['gh', 'api', f'repos/ecojust/PlayLink/actions/runs/{run}/attempts/{attempt}/jobs?per_page=100'], out, 'original-jobs')['stdout'])
         assert jobs['total_count'] <= len(jobs['jobs']), 'Job selection requires the complete run attempt job list'
         job = select_job(jobs['jobs'], run, attempt, qa_source, runner_name, runner, os.environ['BATCH'])
         report.update(jobId=job['id'], job=job)
@@ -124,7 +124,7 @@ def main():
         report['swiftVersion'] = command(['xcrun', 'swiftc', '--version'], out, 'swift-version')['stdout']
         sdk = command(['xcrun', '--sdk', 'macosx', '--show-sdk-path'], out, 'sdk-path')['stdout'].strip()
         report['sdkVersion'] = command(['xcrun', '--sdk', 'macosx', '--show-sdk-version'], out, 'sdk-version')['stdout'].strip()
-        with tempfile.TemporaryDirectory(prefix='puretv-native-capability-') as temporary:
+        with tempfile.TemporaryDirectory(prefix='playlink-native-capability-') as temporary:
             binary = Path(temporary) / 'probe'
             command(['xcrun', 'swiftc', '-swift-version', '5', '-target', machine + '-apple-macos11.0', '-sdk', sdk,
                      '-framework', 'AppKit', '-framework', 'WebKit', PROBE, '-o', binary], out, 'compile-probe')

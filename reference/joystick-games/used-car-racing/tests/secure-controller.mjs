@@ -18,9 +18,9 @@ const assetRoot=new URL('../src/main/assets/',import.meta.url);
 const actualAssets=Object.fromEntries(await Promise.all(['controller.html','controller.css','controller.js','steering.js','secure-controller.js'].map(async name=>[name,await readFile(new URL(name,assetRoot))])));
 const privateIp=Object.values(os.networkInterfaces()).flat().find(a=>a.family==='IPv4'&&!a.internal&&/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(a.address))?.address;
 assert.ok(privateIp,'A real private LAN address is required; localhost would hide the insecure HTTP constraint');
-const taskDirectory=await mkdtemp(join(os.tmpdir(),'puretv-lan-controller-test-'));
+const taskDirectory=await mkdtemp(join(os.tmpdir(),'playlink-lan-controller-test-'));
 const trustDirectory=join(os.homedir(),'.pki','nssdb');
-const trustNickname='pureTV temporary controller test '+randomBytes(16).toString('hex');
+const trustNickname='PlayLink temporary controller test '+randomBytes(16).toString('hex');
 const browserOptions={headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--no-proxy-server']};
 const part=process.env.USED_CAR_TLS_PART||'all';assert.ok(['all','setup'].includes(part),'Unknown local TLS test selection');if(part==='setup')assert.ok(process.env.USED_CAR_UI_CAPTURE_DIR,'Setup-only checks require a capture output directory');
 const rooms=new Map(),sockets=new Set();
@@ -68,7 +68,7 @@ async function until(predicate,message='Timed out waiting for local controller i
 async function check(name,body){if(part==='setup'&&!name.startsWith('Local certificate setup'))return;await body();console.log('PASS '+(++passed)+': '+name);}
 function config(room,secure){
  const requestOrigin=secure?secureOrigin:plainOrigin;
- const value={room:room.token,secureUrl:secureOrigin+'/?room='+room.token,localUrl:plainOrigin+'/?room='+room.token,certificateUrl:requestOrigin+'/ca.crt?room='+room.token,profileUrl:requestOrigin+'/ca.mobileconfig?room='+room.token,certificateSha256:certificateFingerprint,certificateName:'pureTV Test Living Room'};
+ const value={room:room.token,secureUrl:secureOrigin+'/?room='+room.token,localUrl:plainOrigin+'/?room='+room.token,certificateUrl:requestOrigin+'/ca.crt?room='+room.token,profileUrl:requestOrigin+'/ca.mobileconfig?room='+room.token,certificateSha256:certificateFingerprint,certificateName:'PlayLink Test Living Room'};
  return room.changeConfig?room.changeConfig(value):value;
 }
 function serve(secure){return async(request,response)=>{

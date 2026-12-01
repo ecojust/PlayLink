@@ -113,7 +113,7 @@ def build(label):
     assembly['Shell thickness (mm)'] = round(max((deck.matrix_world @ Vector(v)).z
                                                  for v in deck.bound_box) - shell.TABLE_Z, 2)
     notes = next(t for t in bpy.data.texts if '阅读我' in t.name)
-    paragraphs = notes.as_string().split('pureTV M12-S01｜', 1)[1].splitlines()
+    paragraphs = notes.as_string().split('PlayLink M12-S01｜', 1)[1].splitlines()
     board_note = ('ESP32 拆除两排公针，导线直接焊到原排针孔。场景 08 可查看开发板、焊点和走线。'
                   '六根示意线用于校核装配空间，实际接线请按固件与开发板引脚定义核对。')
     spec = '\n'.join(board_note if p.startswith('ESP32-DevKitC V4') else p for p in paragraphs)
@@ -123,7 +123,7 @@ def build(label):
     notes.write('S11 · 底部插槽与可拆握把\n'
                 '默认场景 10 为从底部拆开握把的视图。09 显示装上的左右握把，01 显示整机。\n'
                 '左右握把的长短插舌对准底壳各自的槽，向上压入。抓住握把沿插入方向反向拉出，可交替松开两端。\n'
-                '底壳按大斜面贴床，握把按平底贴床、插舌朝上。仓库中的三个 STL 已按此朝向导出。\n\npureTV M12-S11｜' + spec)
+                '底壳按大斜面贴床，握把按平底贴床、插舌朝上。仓库中的三个 STL 已按此朝向导出。\n\nPlayLink M12-S11｜' + spec)
     underside(assembly)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'M12-S11.blend'), compress=True)

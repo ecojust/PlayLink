@@ -27,7 +27,7 @@ import java.util.List;
  * Read once in {@link MainActivity#onCreate}; nothing here touches the network.
  */
 final class Config {
-    private static final String TAG = "PureTV.Config";
+    private static final String TAG = "PlayLink.Config";
     static final String FILE_NAME = "config.json";
     static final String WALLPAPER_NAME = "wallpaper.jpg";
 

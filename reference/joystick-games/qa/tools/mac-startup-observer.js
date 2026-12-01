@@ -11,7 +11,7 @@
   const add = (kind, values) => {
     if (records.length < 100) records.push({kind, time: Date.now(), values: values.map(value => text(value).slice(0, 4096))});
   };
-  Object.defineProperty(window, '__pureTVStartupObservation', {value: records, writable: false, configurable: false});
+  Object.defineProperty(window, '__playLinkStartupObservation', {value: records, writable: false, configurable: false});
   add('document-start', [document.readyState, location.href, navigator.userAgent]);
   window.addEventListener('error', event => add('error', [event.message, event.filename, event.lineno, event.colno, event.error, event.target?.tagName, event.target?.src, event.target?.href]), true);
   window.addEventListener('unhandledrejection', event => add('unhandledrejection', [event.reason]));

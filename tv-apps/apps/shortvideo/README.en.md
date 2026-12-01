@@ -5,12 +5,12 @@ English | [Chinese](README.md)
 <!-- apk-resource:start -->
 [Download APK](shortvideo-0.5.0.apk?raw=1) · [Checksums](SHA256SUMS.txt) · [Signing and build provenance](resource.json) · [Source code](src/) · [64×64 SVG icon](logo.svg)
 
-The APK in this directory is signed with the pureTV release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
+The APK in this directory is signed with the PlayLink release certificate. Android cannot update an existing installation of the same package if it uses a different signing certificate. Back up its data and uninstall the old package first.
 <!-- apk-resource:end -->
 
 ## 0.5.0 and signature migration
 
-The current release is **0.5.0**, using the new pureTV release certificate shared by the project's own apps and launchers. Its certificate differs from the previously published APK, so Android cannot install it over the old version. Back up any data you can export before uninstalling the old app and installing 0.5.0. Uninstalling clears local settings and private app data. This project provides no automatic migration tool and does not guarantee that all local data can be exported.
+The current release is **0.5.0**, using the new PlayLink release certificate shared by the project's own apps and launchers. Its certificate differs from the previously published APK, so Android cannot install it over the old version. Back up any data you can export before uninstalling the old app and installing 0.5.0. Uninstalling clears local settings and private app data. This project provides no automatic migration tool and does not guarantee that all local data can be exported.
 
 Use the links above for the 0.5.0 APK, checksums and build provenance in `resource.json`.
 

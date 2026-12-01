@@ -42,7 +42,7 @@ class Provenance(unittest.TestCase):
         for key, value in [('source', '0' * 40), ('attempt', 2), ('run', 1), ('artifact', 1)]:
             bad = copy.deepcopy(self.value); bad['request'][key] = value
             with self.subTest(key=key), self.assertRaises((AssertionError, artifact.origin.Rejected)): self.valid(bad)
-        bad = copy.deepcopy(self.value); bad['run']['head_repository']['full_name'] = 'fork/pureTV'
+        bad = copy.deepcopy(self.value); bad['run']['head_repository']['full_name'] = 'fork/PlayLink'
         with self.assertRaises(artifact.origin.Rejected): self.valid(bad)
     def test_unsuccessful_build_sign_or_upload_cannot_be_reused(self):
         for name in ['sign', 'build (' + GAME + ')']:

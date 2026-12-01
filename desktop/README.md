@@ -2,9 +2,9 @@
 
 **PlayLink 0.10.8** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
 
-下载：[0.10.8 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
+下载：[0.10.8 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。
 
-在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 PlayLink Wi-Fi 手柄。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称，模型上的按键随按下和松开实时高亮与复位。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../puretv-joystick/README.md#网页游戏-sdk)
+在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 PlayLink Wi-Fi 手柄。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称，模型上的按键随按下和松开实时高亮与复位。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../playlink-joystick/README.md#网页游戏-sdk)
 
 **0.10.0**统一从游戏库下载后游玩。在「游戏 → 线上游戏」中点击可玩的封面，管理器会从 `apps.b14f.com/game-library/web/` 下载游戏文件，校验后从本机启动。自 0.10.2 起，若服务器尚未同步《地平线驾驶》的当前配乐版本，管理器会从自己的 GitHub 版本标签下载这款游戏。封面右下角出现「已下载」后可离线重玩，升级管理器会保留下载。尚未提供桌面游戏包的卡片会提示暂不可玩。「部署到电视」可准备 APK 并安装到已授权的电视。《Kart Rush》和《CF 运输船》首次部署时会另行下载正式电视安装包。[使用说明](../reference/docs/guide/README.md#在电脑上玩)
 
@@ -52,7 +52,7 @@
 应用对整个 `.app` 执行 ad-hoc 签名，最低系统版本为 macOS 11。**ad-hoc 签名不是 Developer ID 签名，也不代表通过 Apple 公证**；首次打开仍可能出现来源或开发者验证提示。
 
 - 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 PlayLink 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
-- 提示「已损坏，无法打开」：先从本仓库的 [0.10.8 发布页](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.8) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
+- 提示「已损坏，无法打开」：先从本仓库的 [0.10.8 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
 
   ```bash
   cd ~/Downloads
@@ -128,7 +128,7 @@
 
 版本从 `名称-1.2.3.apk` 这样的文件名解析（支持 2～4 段数字）；不同目录或不同名称的 APK 不会合并，没有可识别版本号的 APK 使用文件名作为选项，并排在已识别版本之后。刷新后保留仍在最近 5 个版本内的选择，否则回到最新版。
 
-点击市场顶部“软件上架请直接提交 PR”，可查看向 [PlayLink GitHub 仓库](https://github.com/ecojust/pureTV) 提交 PR 的上架说明。
+点击市场顶部“软件上架请直接提交 PR”，可查看向 [PlayLink GitHub 仓库](https://github.com/ecojust/PlayLink) 提交 PR 的上架说明。
 
 无需连接电视即可浏览、搜索和下载。下载完成后，影音应用进入「应用管理 → 待安装」，启动器进入「电视应用 → 启动器」的待安装区。连接电视后可用本地下载安装，也可以直接选择「下载并安装」。安装失败时保留 APK，便于重试。安装后可在同一列表中选择「设为默认桌面」。支持布局编辑的当前启动器提供「自定义桌面」。
 
@@ -146,17 +146,17 @@
 
 0.8.3、0.8.4 和 0.9.0 的安装包使用旧仓库地址获取《Kart Rush》和《CF 运输船》的电视 APK。游戏项目迁入 `reference/` 后，这两个按钮首次下载或修复损坏缓存时会失败，已校验的 APK 缓存仍可部署。可以下载对应 APK，在「应用管理 → 待安装应用 → 添加安装包」中选中它，连接电视后点击「安装所选」。升级到 0.10.0 后，可直接从游戏卡片下载。[Kart Rush 0.1.3](../reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1) · [CF 运输船 0.1.3](../reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1)
 
-旧的 46 款通用电脑播放器（`pureTV-Games-portable.zip` 和 `pureTV-Games.exe`）也将旧地址写入了下载清单。需要重新下载时，解压便携 ZIP，在其中的 `catalog.json` 将 `/refs/heads/master/` 替换为 `/03b858753eeacfd899b679152f5c788ed828590f/`，再用其中的 `launcher.py` 运行所需游戏。播放器会校验原版本的文件大小和 SHA-256。同一用户下的旧 Windows EXE 会复用该缓存。逐款发行的 macOS 和 Windows 独立安装包自带游戏内容。[46 款便携播放器原件与校验清单](https://github.com/ecojust/pureTV/tree/03b858753eeacfd899b679152f5c788ed828590f/tools/pc-games/packages)
+旧的 46 款通用电脑播放器（`pureTV-Games-portable.zip` 和 `pureTV-Games.exe`）也将旧地址写入了下载清单。需要重新下载时，解压便携 ZIP，在其中的 `catalog.json` 将 `/refs/heads/master/` 替换为 `/03b858753eeacfd899b679152f5c788ed828590f/`，再用其中的 `launcher.py` 运行所需游戏。播放器会校验原版本的文件大小和 SHA-256。同一用户下的旧 Windows EXE 会复用该缓存。逐款发行的 macOS 和 Windows 独立安装包自带游戏内容。[46 款便携播放器原件与校验清单](https://github.com/ecojust/PlayLink/tree/03b858753eeacfd899b679152f5c788ed828590f/tools/pc-games/packages)
 
 游戏站由 `gh-pages` 分支提供。维护者可在仓库根目录使用 Python 3 和 Pillow 将当前版本的网页、封面与授权说明输出到新的暂存目录，再用浏览器打开本地站点验证。
 
 ```bash
-python3 tools/pc-games/stage_web_games.py --output /tmp/puretv-site/games
-python3 tools/pc-games/web_index.py /tmp/puretv-site
-python3 -m http.server --directory /tmp/puretv-site 8080
+python3 tools/pc-games/stage_web_games.py --output /tmp/playlink-site/games
+python3 tools/pc-games/web_index.py /tmp/playlink-site
+python3 -m http.server --directory /tmp/playlink-site 8080
 ```
 
-发布时把验证过的站点内容同步到 `gh-pages` 根目录，保留根目录的 `.nojekyll`。网页游戏站的卡片来自 `game-library/web/catalog.json`。桌面客户端根据 `apps.b14f.com` 游戏清单中的 `web/<id>/tv.html` 判断能否下载游玩。桌面界面的浏览器预览可从同一游戏库预览已提供的游戏。[线上游戏目录](https://ecojust.github.io/pureTV/)
+发布时把验证过的站点内容同步到 `gh-pages` 根目录，保留根目录的 `.nojekyll`。网页游戏站的卡片来自 `game-library/web/catalog.json`。桌面客户端根据 `apps.b14f.com` 游戏清单中的 `web/<id>/tv.html` 判断能否下载游玩。桌面界面的浏览器预览可从同一游戏库预览已提供的游戏。[线上游戏目录](https://ecojust.github.io/PlayLink/)
 
 ## 论坛
 
@@ -210,7 +210,7 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 npm run test:ui
 ```
 
-界面测试需 Playwright Chromium：`npx playwright install chromium`，或设置 `CHROMIUM_PATH`。通过 `PURETV_CAPTURE_DIR` 保存界面截图。普通浏览器预览不会连接电视；`?demo=1` 为明确的模拟模式。
+界面测试需 Playwright Chromium：`npx playwright install chromium`，或设置 `CHROMIUM_PATH`。通过 `PLAYLINK_CAPTURE_DIR` 保存界面截图。普通浏览器预览不会连接电视；`?demo=1` 为明确的模拟模式。
 
 原生 MCP 联调（Linux Xvfb，使用隔离的模拟 ADB，不连接真实电视）：
 

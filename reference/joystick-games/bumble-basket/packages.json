@@ -14,7 +14,7 @@
     "targetSdk": 29,
     "sourceCommit": "df50fb1428e22868c9d5ec2190dd38c6a5065ba2",
     "buildRunId": 45517763983,
-    "workflow": "https://github.com/ecojust/pureTV/actions/runs/45517763983",
+    "workflow": "https://github.com/ecojust/PlayLink/actions/runs/45517763983",
     "payloadMatchesCurrentDist": true,
     "signatureVerified": true,
     "status": "verified",
@@ -30,7 +30,7 @@
         "bytes": 455735,
         "sha256": "47f95bf97d7947abbae63eaada03e49423b1eaffc8def0bd9bbe558d37b1f3e1",
         "assetId": 771409690,
-        "url": "https://github.com/ecojust/pureTV/raw/refs/heads/master/reference/joystick-games/bumble-basket/bumble-basket-0.1.2.apk",
+        "url": "https://github.com/ecojust/PlayLink/raw/refs/heads/master/reference/joystick-games/bumble-basket/bumble-basket-0.1.2.apk",
         "versionName": "0.1.2",
         "versionCode": 3,
         "packageName": "com.ecojust.joystick.bumblebasket",
@@ -53,18 +53,18 @@
     "sourceCommit": "df50fb1428e22868c9d5ec2190dd38c6a5065ba2",
     "buildRunId": 45517805042,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bumble-basket-macos-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bumble-basket-macos-verification.json",
     "files": [
       {
         "file": "bumble-basket-macos.dmg",
         "bytes": 3679437,
         "sha256": "9c4f61c0658b646370c55e3fccf2f749cf6a096c05dc96e7cb54b9249076b054",
         "assetId": 789433855,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bumble-basket-macos.dmg",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bumble-basket-macos.dmg",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bumble-basket/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bumble-basket/packages.json"
   },
   "windows": {
     "version": "0.1.5",
@@ -73,18 +73,18 @@
     "sourceCommit": "c8ae3375d1b7039cfa51696502f23c9a3845dc53",
     "buildRunId": 45518584141,
     "status": "verified",
-    "verification": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bumble-basket-windows-verification.json",
+    "verification": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bumble-basket-windows-verification.json",
     "files": [
       {
         "file": "bumble-basket-windows-x64-setup.exe",
         "bytes": 1313071,
         "sha256": "cc904bb162dab823b7bffa964a3368316cdd54266e7f7c5755502264ccefdbd5",
         "assetId": 789445101,
-        "url": "https://github.com/ecojust/pureTV/releases/download/games-zh-cn-2026.11.25/bumble-basket-windows-x64-setup.exe",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/bumble-basket-windows-x64-setup.exe",
         "storage": "github-release-asset"
       }
     ],
-    "previousRelease": "https://github.com/ecojust/pureTV/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bumble-basket/packages.json"
+    "previousRelease": "https://github.com/ecojust/PlayLink/blob/ad25cd0106a88de8e92d47ed04068e0b93996164/joystick-games/bumble-basket/packages.json"
   },
   "physicalTvTested": false,
   "physicalEsp32Tested": false

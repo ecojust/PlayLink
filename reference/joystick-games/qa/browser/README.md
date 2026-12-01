@@ -4,11 +4,11 @@ This suite runs the actual built game with ordinary keyboard input and a clearly
 
 The bridge fixture changes input only. Tests read `JoystickGameQA.snapshot()` and rendered DOM; they never write game state, skip checkpoints, set scores or replace clocks. Every run writes source hashes, exact executed test sources, raw snapshots, screenshots and failures into a new output directory. Existing runs are never overwritten.
 
-Use installed Playwright 1.64.1 and PNGJS 7.0.0 via `PURETV_PACKAGE`; use system Chromium with SwiftShader for the local software renderer. Output and cache must be outside source and generated assets.
+Use installed Playwright 1.64.1 and PNGJS 7.0.0 via `PLAYLINK_PACKAGE`; use system Chromium with SwiftShader for the local software renderer. Output and cache must be outside source and generated assets.
 
 ```sh
 TMPDIR=/dev/shm/joystick-qa-tmp \
-PURETV_PACKAGE=/dev/shm/joystick-qa-deps/package.json \
+PLAYLINK_PACKAGE=/dev/shm/joystick-qa-deps/package.json \
 node reference/joystick-games/qa/browser/run.mjs \
   --game cf-transport-ship --assets /path/to/dist \
   --output /path/to/new-evidence --suite controls

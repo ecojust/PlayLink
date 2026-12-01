@@ -14,13 +14,13 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
-REPO = 'ecojust/pureTV'
+REPO = 'ecojust/PlayLink'
 HERE = 'reference/joystick-games/qa/android/graphics-observer/'
 PACKAGE = 'com.ecojust.joystickgraphicsqa.backroadrally'
 TARGET = 'com.ecojust.joystick.backroadrally'
 RUNNER = 'com.ecojust.graphicsqa.GraphicsObserver'
 PIN = 'eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23'
-PIN_PATH = 'tools/puretv-release-certificate-v2.sha256'
+PIN_PATH = 'tools/playlink-release-certificate-v2.sha256'
 UNSIGNED = 'backroad-graphics-observer-unsigned.apk'
 SIGNED = 'backroad-graphics-observer.apk'
 RECEIPT = 'graphics-observer-signing-receipt.json'
@@ -37,7 +37,7 @@ SIGNER_NAMES = {SELF, WORKFLOW, PIN_PATH, 'reference/joystick-games/tools/androi
 CONTENTS = {'AndroidManifest.xml', 'resources.arsc', 'classes.dex', 'assets/graphics.js'}
 SIGNATURES = {'META-INF/MANIFEST.MF', 'META-INF/PURETV.SF', 'META-INF/PURETV.RSA'}
 ORIGINAL = {
-    'repository': REPO, 'sourceSha': '4b6cf0b8cba288eae66bcae2ef2784acc279a695',
+    'repository': 'ecojust/pureTV', 'sourceSha': '4b6cf0b8cba288eae66bcae2ef2784acc279a695',
     'runId': 44625676430, 'runAttempt': 1, 'artifactId': 14579726223,
     'artifactName': 'joystick-android-signed', 'artifactBytes': 104996375,
     'artifactSha256': 'b6690049690175943c906ddd4277705c46c5e235770aa5c1ffbd6da1ab4c94fc',
@@ -144,7 +144,7 @@ def expected_manifest():
     E: uses-permission
       A: android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.permission.INTERNET")
     E: application
-      A: android:label(0x01010001)="pureTV graphics diagnostic observer" (Raw: "pureTV graphics diagnostic observer")
+      A: android:label(0x01010001)="PlayLink graphics diagnostic observer" (Raw: "PlayLink graphics diagnostic observer")
       A: android:hasCode(0x0101000c)=(type 0x12)0xffffffff
       A: android:testOnly(0x01010272)=(type 0x12)0xffffffff
     E: instrumentation
@@ -215,8 +215,8 @@ def sign(directory, output, tools, original_origin):
     require(not output.exists() and not output.is_symlink() and
             not output.resolve().is_relative_to(ROOT.resolve()), 'new_external_output')
     # All artifact/source/manifest checks finish before consulting signing credentials.
-    encoded = os.environ.get('PURETV_KEYSTORE_BASE64')
-    require(encoded and os.environ.get('PURETV_KEYSTORE_PASSWORD'), 'existing_signing_credentials')
+    encoded = os.environ.get('PLAYLINK_KEYSTORE_BASE64')
+    require(encoded and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'existing_signing_credentials')
     require(len(encoded) <= 262144, 'key_budget')
     output.mkdir(parents=True)
     with tempfile.TemporaryDirectory(prefix='backroad-test-observer-sign-') as temporary:
@@ -226,15 +226,15 @@ def sign(directory, output, tools, original_origin):
         with os.fdopen(descriptor, 'wb') as stream:
             stream.write(base64.b64decode(encoded, validate=True))
         cert = command(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', key,
-                        '-storepass:env', 'PURETV_KEYSTORE_PASSWORD'], timeout=30).stdout
+                        '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'], timeout=30).stdout
         require(hashlib.sha256(cert).hexdigest() == PIN, 'key_certificate')
         aligned = scratch / 'observer-aligned.apk'
         command([tools / 'zipalign', '-f', '4', directory / UNSIGNED, aligned])
         command([tools / 'apksigner', 'sign', '--min-sdk-version', '26',
                  '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true',
                  '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false',
-                 '--ks', key, '--ks-key-alias', 'puretv', '--ks-pass', 'env:PURETV_KEYSTORE_PASSWORD',
-                 '--key-pass', 'env:PURETV_KEYSTORE_PASSWORD', '--out', output / SIGNED, aligned], timeout=120)
+                 '--ks', key, '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD',
+                 '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--out', output / SIGNED, aligned], timeout=120)
         require(content(output / SIGNED, True) == build['content'], 'signing_changed_payload')
         apk_identity = inspect_apk(output / SIGNED, tools, True)
     require(source_records(SOURCE_NAMES, identity['sourceSha']) == build['sourceFiles'] and

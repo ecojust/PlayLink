@@ -41,8 +41,8 @@ public class StoreUiTest {
     private static String downloadedPath;
     static List<StoreEntry> entries() {
         List<StoreEntry> entries = new ArrayList<>();
-        String[] zh = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "PureTV 桌面", "Nova 桌面", "Forma 桌面", "Moss 桌面", "Aster 桌面", "Sol 桌面", "Pixel 桌面", "Circuit 桌面", "Drift 桌面", "Mono 桌面", "示例桌面"};
-        String[] en = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "PureTV Home", "Nova Home", "Forma Home", "Moss Home", "Aster Home", "Sol Home", "Pixel Home", "Circuit Home", "Drift Home", "Mono Home", "Example Home"};
+        String[] zh = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "PlayLink 桌面", "Nova 桌面", "Forma 桌面", "Moss 桌面", "Aster 桌面", "Sol 桌面", "Pixel 桌面", "Circuit 桌面", "Drift 桌面", "Mono 桌面", "示例桌面"};
+        String[] en = {"BiliTV", "CCTV Live", "HIFINi TV", "WebTV", "ShortVideo TV", "PlayLink Home", "Nova Home", "Forma Home", "Moss Home", "Aster Home", "Sol Home", "Pixel Home", "Circuit Home", "Drift Home", "Mono Home", "Example Home"};
         for (int i = 0; i < zh.length; i++) entries.add(new StoreEntry("fixture" + i, zh[i], en[i], "为电视遥控器设计，轻松发现大屏应用。", "Designed for your remote. Discover more on your TV.", i < 5 ? "media" : "launcher", "com.example.app" + i, "0.1.0", (i < 5 ? "media" : "launcher") + "/fixture" + i + "/app-0.1.0.apk", "", "", repeat('a', 64), repeat('b', 64), repeat('c', 40), 3, 820000 + i * 31000, 19));
         entries.add(new StoreEntry("alternative", "BiliTV", "BiliTV", "", "", "media", "", "",
                 "media/fixture0/app-0.0.8.apk", "", "", "", "", "", 0, 0, 0, "", "", "North Star Media", "0.0.8"));
@@ -106,7 +106,7 @@ public class StoreUiTest {
         try (ActivityController<TestActivity> c = Robolectric.buildActivity(TestActivity.class).setup().visible().windowFocusChanged(true)) {
             TestActivity a = c.get(); flush(a); tag(a, "tab-launcher").performClick(); layout(root(a), 960, 540); assertNull(root(a).findViewWithTag("card-9"));
             tag(a, "next-page").performClick(); assertTrue(text(tag(a, "card-0")).contains("Mono")); assertTrue(tag(a, "card-0").hasFocus());
-            tag(a, "previous-page").performClick(); assertTrue(text(tag(a, "card-0")).contains("PureTV"));
+            tag(a, "previous-page").performClick(); assertTrue(text(tag(a, "card-0")).contains("PlayLink"));
             a.onBackPressed(); assertEquals("media", field(a, "category")); assertSame(tag(a, "tab-media"), root(a).findFocus()); assertTrue(text(tag(a, "card-0")).contains("BiliTV"));
         }
     }
@@ -117,8 +117,8 @@ public class StoreUiTest {
         try (ActivityController<TestActivity> c = Robolectric.buildActivity(TestActivity.class).setup(saved).visible()) {
             TestActivity a = c.get(); flush(a);
             assertEquals("launcher", field(a, "category"));
-            assertTrue(text(tag(a, "card-0")).contains("PureTV"));
-            assertTrue(text(modal(a).getWindow().getDecorView()).contains("PureTV"));
+            assertTrue(text(tag(a, "card-0")).contains("PlayLink"));
+            assertTrue(text(modal(a).getWindow().getDecorView()).contains("PlayLink"));
         }
     }
     @Test public void groupedVersionsKeepDistinctInstallStateAndCanSearchByProvider() throws Exception {

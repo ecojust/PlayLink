@@ -17,7 +17,7 @@ const assets=path.resolve(args.assets),output=path.resolve(args.output),jdk=path
 assert.ok(output!==assets&&!output.startsWith(assets+path.sep));
 await mkdir(output,{recursive:true});assert.equal((await readdir(output)).length,0,'Use a fresh evidence directory; keep failures');
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const official=path.join(root,'puretv-joystick');
+const official=path.join(root,'playlink-joystick');
 const production=path.join(root,'reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java');
 const harness=fileURLToPath(new URL('./WifiWireHarness.java',import.meta.url)),self=fileURLToPath(import.meta.url);
 const scriptFiles=[production,harness,self,fileURLToPath(new URL('./automation.mjs',import.meta.url)),...['bridge.py','joystick_sdk.py','virtual.html','README.md'].map(n=>path.join(official,n))];
@@ -79,7 +79,7 @@ try{
   let latest=null;window.__wireBridge={lastSnapshot:()=>latest};
   window.PureGameHost={getInfo(){return JSON.stringify({url:'',qr:'',addresses:['127.0.0.1'],language:'zh',wifiController:{state:'unavailable',serviceName:'Loopback SDK test; no NSD',port:tcpPort,serviceType:'_puretv._tcp',version:'1'}});},snapshot(){const r=new XMLHttpRequest();r.open('GET','/__wifi/snapshot',false);r.send();if(r.status!==200)throw Error('Test bridge snapshot failed');latest=JSON.parse(r.responseText);return r.responseText;},publish(){},exit(){}};
  },{tcpPort:ports.tcpPort});
- game=await gameContext.newPage();gameSession=session(game);await game.goto('http://127.0.0.1:'+ports.httpPort+'/',{waitUntil:'load'});await game.waitForFunction(()=>typeof PureTVQA?.snapshot==='function');
+ game=await gameContext.newPage();gameSession=session(game);await game.goto('http://127.0.0.1:'+ports.httpPort+'/',{waitUntil:'load'});await game.waitForFunction(()=>typeof PlayLinkQA?.snapshot==='function');
  padContext=await padBrowser.newContext({viewport:{width:760,height:640},locale:'zh-CN',deviceScaleFactor:1});
  await padContext.route('**/favicon.ico',route=>route.fulfill({status:204,body:''}));
  pad=await padContext.newPage();padSession=session(pad);

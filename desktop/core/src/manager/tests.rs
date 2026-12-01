@@ -149,7 +149,7 @@ impl Runner for FakeRunner {
                             }
                             let custom=if original {tv.launcher_layout.clone()}else{tv.provider_layouts.get(&uri).cloned()};
                             let layout=custom.clone().unwrap_or(defaults);
-                            let apps=tv.provider_apps.clone().unwrap_or_else(||serde_json::json!([{"packageName":"com.ecojust.puretv","label":"pureTV"}]));
+                            let apps=tv.provider_apps.clone().unwrap_or_else(||serde_json::json!([{"packageName":"com.ecojust.puretv","label":"PlayLink"}]));
                             let value=serde_json::json!({"supported":true,"version":layout["version"],"custom":custom.is_some(),"layout":layout,"apps":apps});
                             format!("Bundle[{{result={}}}]",base64::engine::general_purpose::STANDARD.encode(value.to_string()))
                         },
@@ -171,9 +171,9 @@ impl Runner for FakeRunner {
                         "sh" => {
                             let script=&a[2];
                             if let Some(names)=script.split("for p in ").nth(1).and_then(|v|v.split("; do").next()) {
-                                names.split_whitespace().map(|name|format!("@@puretv@@{name}\npackage:/data/app/{name}/base.apk\npackage:/data/app/{name}/split.apk\n")).collect::<String>()
+                                names.split_whitespace().map(|name|format!("@@playlink@@{name}\npackage:/data/app/{name}/base.apk\npackage:/data/app/{name}/split.apk\n")).collect::<String>()
                             } else {
-                                script.split("@@puretv@@").skip(1).map(|tail|{let name=tail.split('\\').next().unwrap();format!("@@puretv@@{name}\n1024\n2048\n")}).collect::<String>()
+                                script.split("@@playlink@@").skip(1).map(|tail|{let name=tail.split('\\').next().unwrap();format!("@@playlink@@{name}\n1024\n2048\n")}).collect::<String>()
                             }
                         },
                         "stat" => "1024\n2048".into(),
@@ -268,7 +268,7 @@ fn fixture() -> (Manager, Arc<Mutex<FakeTv>>) {
     static NEXT_FIXTURE: AtomicUsize = AtomicUsize::new(0);
     // Parallel tests can observe the same timestamp on a coarse system clock.
     let dir = std::env::temp_dir().join(format!(
-        "puretv-test-{}-{}-{}",
+        "playlink-test-{}-{}-{}",
         std::process::id(),
         NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed),
         SystemTime::now()
@@ -760,7 +760,7 @@ fn process_output_limit_rejects_oversized_stdout() {
 }
 #[test]
 fn real_adb_version_when_explicit_probe_path_is_supplied() {
-    let Some(path) = std::env::var_os("PURETV_TEST_ADB") else {
+    let Some(path) = std::env::var_os("PLAYLINK_TEST_ADB") else {
         return;
     };
     let mut runner = ProcessRunner;

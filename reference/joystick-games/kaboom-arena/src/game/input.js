@@ -7,7 +7,7 @@ const SCHEMES = {
 export const pads = { act: false };
 
 export const sources = { kb1: blank(), kb2: blank(), touch: blank() };
-export const SOURCE_LABEL = { kb1: "Keyboard WASD/ZQSD + Space", kb2: "Keyboard arrows + Enter", touch: "Touch", puretv: "pureTV controller / keypad" };
+export const SOURCE_LABEL = { kb1: "Keyboard WASD/ZQSD + Space", kb2: "Keyboard arrows + Enter", touch: "Touch", playlink: "PlayLink controller / keypad" };
 
 function blank() {
   return { dx: 0, dy: 0, bomb: false, act: false };

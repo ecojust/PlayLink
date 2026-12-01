@@ -110,20 +110,20 @@
     const clients=$('kit-wifi-clients'),en=info.language==='en',text=(zh,enText)=>en?enText:zh;
     // Rendering reuses the input frame already sampled above. A second native
     // snapshot here would consume short button pulses before the game sees them.
-    if(clients&&root.PureTVControllerAdapter){
+    if(clients&&root.PlayLinkControllerAdapter){
       const rush=$('rush-wifi-help');
       // The header already shows the active input. Keep device details in the
       // connection panel so a long identifier cannot cover the race.
       if(rush&&clients.parentElement!==rush)rush.appendChild(clients);
       const language=rush?(document.documentElement.lang==='en'?'en':'zh'):(en?'en':'zh');
-      root.PureTVControllerAdapter.renderClients(clients,observedControllers,{language,showPhones:true});
+      root.PlayLinkControllerAdapter.renderClients(clients,observedControllers,{language,showPhones:true});
       panel.classList.toggle('has-controller-client',!clients.hidden);
       if(rush)rush.classList.toggle('has-controller-client',!clients.hidden);
     }
     const wifi=info.wifiController;
     panel.hidden=!wifi||!!$('rush-wifi-help');if(panel.hidden)return;
     const aside=panel.parentElement;aside.classList.toggle('controller-strip',aside.clientWidth>aside.clientHeight*3);
-    panel.querySelector('strong').textContent=text('pureTV 手柄','pureTV CONTROLLER');
+    panel.querySelector('strong').textContent=text('PlayLink 手柄','PlayLink CONTROLLER');
     const connected=phoneConnected&&controllerKind==='wifi';
     $('kit-wifi-status').textContent=connected?text('已连接 · START 开始或暂停','Connected · START: play/pause'):wifi.state==='available'?text('同网，按搜索键连接','Same Wi-Fi · press Search'):wifi.port>0?(wifi.state==='registering'?text('正在发布，可用地址直连','Publishing · direct IP ready'):text('发现不可用，请用地址直连','No discovery · use IP below')):text('服务未启动，请用扫码/遥控','Offline · use QR or remote');
     const address=Array.isArray(info.addresses)?info.addresses[0]:'';
@@ -139,7 +139,7 @@
     $('message').textContent=disconnected?'手柄断开后已自动暂停，重新连接或按 P 继续。':(state.message||def.tip);
     $('best').textContent='最佳 '+Math.floor(best);$('pause-button').textContent=paused?'继续 P':'暂停 P';$('pause-button').disabled=phase!=='playing';
     const show=phase!=='playing'||paused;$('overlay').hidden=!show;
-    if(show){const won=phase==='won',lost=phase==='lost';$('dialog-kicker').textContent=paused?'休息一下':won?'任务完成':lost?'再试一次':'PURETV ORIGINALS';$('dialog-title').textContent=paused?'已暂停':won?(def.winTitle||'任务完成'):lost?(def.loseTitle||'本次任务结束'):def.title;$('dialog-copy').textContent=paused?'场景与计时已暂停。继续后从当前位置出发。':(won||lost)?def.result(state):def.description;$('primary').textContent=paused?'继续游戏 · P':(won||lost)?'再次出发 · ENTER':'开始游戏 · ENTER';$('difficulty-controls').hidden=paused;$('dialog-help').textContent=paused?'手柄 START / 遥控器播放键继续':'左右选择'+levelLabel+' · B 切换声音 · START / 确认开始';}
+    if(show){const won=phase==='won',lost=phase==='lost';$('dialog-kicker').textContent=paused?'休息一下':won?'任务完成':lost?'再试一次':'PLAYLINK ORIGINALS';$('dialog-title').textContent=paused?'已暂停':won?(def.winTitle||'任务完成'):lost?(def.loseTitle||'本次任务结束'):def.title;$('dialog-copy').textContent=paused?'场景与计时已暂停。继续后从当前位置出发。':(won||lost)?def.result(state):def.description;$('primary').textContent=paused?'继续游戏 · P':(won||lost)?'再次出发 · ENTER':'开始游戏 · ENTER';$('difficulty-controls').hidden=paused;$('dialog-help').textContent=paused?'手柄 START / 遥控器播放键继续':'左右选择'+levelLabel+' · B 切换声音 · START / 确认开始';}
     if(native){try{native.publish(JSON.stringify({title:def.title,phase:paused?'paused':phase,score:state.score||0,message:state.message||'',actions:def.actionLabels||['操作 A','操作 B']}));}catch(_){}}
     if(typeof def.afterUI==='function')def.afterUI(state,{phase,paused,level,best,phoneConnected,disconnected,controllerKind,wifiController:info.wifiController||null,wifiAddresses:Array.isArray(info.addresses)?info.addresses:[]});
     updateWifiUi();
@@ -170,7 +170,7 @@
     root.requestAnimationFrame(frame);
   }
   root.PureGame=Object.freeze({key,focus(value){if(!value&&phase==='playing')setPaused(true);else clearInput();},suspend(value){if(value){nativePauseBefore=paused;setPaused(true);}else{clearInput();if(!nativePauseBefore)setPaused(false);}},roomInfo(value){syncInfo(value);},networkChanged(value){syncInfo(value);if(phase==='playing')setPaused(true);}});
-  root.PureTVQA=Object.freeze({snapshot(){return JSON.parse(JSON.stringify({id:def.id,phase,paused,tick,elapsed,level,best,model:state,controllers:observedControllers,renderer:renderer.metrics||{},frameTimesMs:frameTimes.slice(),connection:{phoneSeen,disconnected,connected:phoneConnected,controllerKind}}));}});
+  root.PlayLinkQA=Object.freeze({snapshot(){return JSON.parse(JSON.stringify({id:def.id,phase,paused,tick,elapsed,level,best,model:state,controllers:observedControllers,renderer:renderer.metrics||{},frameTimesMs:frameTimes.slice(),connection:{phoneSeen,disconnected,connected:phoneConnected,controllerKind}}));}});
   $('game').addEventListener('webglcontextlost',()=>setPaused(true));
   root.addEventListener('pagehide',()=>{disposed=true;clearInput();if(arenaObserver)arenaObserver.disconnect();if(renderer.dispose)renderer.dispose();if(audio)audio.close().catch(()=>{});});
   updateUi();root.requestAnimationFrame(frame);

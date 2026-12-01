@@ -5,11 +5,11 @@
     "packageName": "com.ecojust.joystick.alchemistslattice",
     "version": "0.1.2",
     "versionCode": 3,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/alchemists-lattice-0.1.2.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/alchemists-lattice-0.1.2.apk",
     "apkSha256": "34df0c43f089a616a5250db4af724163ba41520d68be1e344e9796290309e3c7",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-macos-universal.dmg",
     "macosSha256": "c349531655ee8db31d0c4db80a110a6c89b85f0ca2fa82f7eaf75ed00abc8930",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-alchemists-lattice-v0.1.1/AlchemistsLattice-0.1.1-windows-x64-setup.exe",
     "windowsSha256": "db504df5eeb09cda2cc76da73fcfda09c883c4babd65e64edfdbcf91bce9a0bd"
   },
   {
@@ -18,11 +18,11 @@
     "packageName": "com.ecojust.alienshootertv",
     "version": "0.1.5",
     "versionCode": 6,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/alien-shooter/alien-shooter-0.1.5.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/alien-shooter/alien-shooter-0.1.5.apk",
     "apkSha256": "f8afa219ca247107f79dc4e4da7e024eaec7f56b0b312a0fd4eb140340a913eb",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/alien-shooter-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/alien-shooter-macos.dmg",
     "macosSha256": "3f772c45a258033e21da3abe3b40d3ca99018deec7d9ad9dd3436fb0e56705d1",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/alien-shooter-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/alien-shooter-windows-x64-setup.exe",
     "windowsSha256": "a978e31eede2fd4c34363774ab830e01b22d5833f0c12114e1afc2f0d9ca668b"
   },
   {
@@ -31,11 +31,11 @@
     "packageName": "com.ecojust.joystick.atlasofink",
     "version": "0.1.2",
     "versionCode": 3,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/atlas-of-ink-0.1.2.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/atlas-of-ink-0.1.2.apk",
     "apkSha256": "fa14e8b9f26bc8687c3aa8f51558fe188501afd36b9b7dfcbc93702f29660b0b",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-macos-universal.dmg",
     "macosSha256": "c9660f6694434a3eaf653ce00444a155e2935a042f051b87027429978842ff8e",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-atlas-of-ink-v0.1.1/AtlasOfInk-0.1.1-windows-x64-setup.exe",
     "windowsSha256": "9660bd7cd86e0e6ce1db7bddeb2e3eb81a5dddf500a10a828c1ef445da05e1dc"
   },
   {
@@ -44,11 +44,11 @@
     "packageName": "com.ecojust.joystick.backroadrally",
     "version": "0.1.7",
     "versionCode": 8,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/backroad-rally-0.1.7.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/backroad-rally-0.1.7.apk",
     "apkSha256": "f2719170ed140479cd1d2fba0725aaab03df59375332e46348c1723618e491fe",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-backroad-rally-v0.1.0/BackroadRally-0.1.0-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-backroad-rally-v0.1.0/BackroadRally-0.1.0-macos-universal.dmg",
     "macosSha256": "f1eb37f1ec24e75365f40f7c71a631a722f5657a849e984d0d7f7f515b60bd28",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-backroad-rally-windows-v0.1.0/BackroadRally-0.1.0-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-backroad-rally-windows-v0.1.0/BackroadRally-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "c707ac3df7297c8afaec4489bac93d5f668a934731911089e751f3e8da01d8bf"
   },
   {
@@ -57,11 +57,11 @@
     "packageName": "com.ecojust.joystick.bumblebasket",
     "version": "0.1.3",
     "versionCode": 4,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/bumble-basket-0.1.3.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/bumble-basket-0.1.3.apk",
     "apkSha256": "3fbeeb79afcca09f1a757ed72f60612a905323b45a53b5691880be4ca6a2a11f",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-bumble-basket-v0.1.2/BumbleBasket-0.1.2-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-bumble-basket-v0.1.2/BumbleBasket-0.1.2-macos-universal.dmg",
     "macosSha256": "57b2e639ffa3cc2af2b73ca6ae220f45b51f3a016cee7e1396e99dae31670333",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-bumble-basket-v0.1.2/BumbleBasket-0.1.2-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-bumble-basket-v0.1.2/BumbleBasket-0.1.2-windows-x64-setup.exe",
     "windowsSha256": "abffaf1e91647195eaf28b6edf3f7510f6a98a177d2704512eb6387f160f3aa6"
   },
   {
@@ -70,11 +70,11 @@
     "packageName": "com.ecojust.joystickcf",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/cf-transport-ship-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/cf-transport-ship-0.1.1.apk",
     "apkSha256": "d0fc0559891b4a12cb8bf717b1fc95c75209296bf460cc22a9a32c93ac49da54",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/cf-transport-ship/macos/CFTransportShip-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/cf-transport-ship/macos/CFTransportShip-0.1.0-macos-universal.dmg",
     "macosSha256": "f3f059189aec006ea3a139610bd0271c54006d46ce338b7bc0e15d08bbaa47ed",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/cf-transport-ship-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/cf-transport-ship-windows-x64-setup.exe",
     "windowsSha256": "5e8cc21b1af173965778ca11febee4bc7c4794fbd09cd81da246f5b7bbf41421"
   },
   {
@@ -83,11 +83,11 @@
     "packageName": "com.ecojust.joystick.clawdpop",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/clawd-pop/clawd-pop-0.1.1.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/clawd-pop/clawd-pop-0.1.1.apk",
     "apkSha256": "c1ff193c8c804a05b64e18f636d098524538816a8f0ab1b139a7bd65a8fb9a2e",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/clawd-pop-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/clawd-pop-macos.dmg",
     "macosSha256": "ffff0dc72caafad9fb9ff026b8ff09a5c97b89db83b3eac435a0cfebf09474d5",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/clawd-pop-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/clawd-pop-windows-x64-setup.exe",
     "windowsSha256": "ed6b7c4634544c86eea6819f0aaf96834802dce331674d3ae7e31e5031e795f4"
   },
   {
@@ -96,11 +96,11 @@
     "packageName": "com.ecojust.joystick.dirtcrown",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/dirt-crown-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/dirt-crown-0.1.1.apk",
     "apkSha256": "80231d821a7dec6b48cf6520d0a3f81572e680e2b4000f0dcb63b570b2b905a7",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/dirt-crown/macos/DirtCrown-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/dirt-crown/macos/DirtCrown-0.1.0-macos-universal.dmg",
     "macosSha256": "6a03fafd344257c8c621c2ff0706793734c5bc0bf272ef775135d9c52eab0f1d",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/dirt-crown/DirtCrown-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/dirt-crown/DirtCrown-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "07e5cace547fc2e54b962c3bb25aa03d0abf9489229aaa9f6fa46eb6b58c132a"
   },
   {
@@ -109,11 +109,11 @@
     "packageName": "com.ecojust.joystick.emberbrood",
     "version": "0.1.2",
     "versionCode": 3,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/emberbrood-0.1.2.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/emberbrood-0.1.2.apk",
     "apkSha256": "c25db32d6e6a021547a5925d5afbb2a403e49f8c90699f7327fce227ed258ed0",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/emberbrood/Emberbrood-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/emberbrood/Emberbrood-0.1.0-macos-universal.dmg",
     "macosSha256": "f00fc482f5038ecc272897cbd60e0f7bc6ec8c2be697ad275f60011c3c1acb48",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/emberbrood-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/emberbrood-windows-x64-setup.exe",
     "windowsSha256": "34dd40a69f91100c8f2be4935f6128d8fd78c6ad0d3a5bea44831445fec88161"
   },
   {
@@ -122,11 +122,11 @@
     "packageName": "com.ecojust.joystick.glup",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/glup-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/glup-0.1.1.apk",
     "apkSha256": "3ebd9741ecd0fc1014e53059aeef2872ecff3240e9384ea380151c143e15e459",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/glup/Glup-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/glup/Glup-0.1.0-macos-universal.dmg",
     "macosSha256": "33d88593fd3cc6ef8f84a3ee4362ea8c420612ee301e6d8bed18ca7ad586fd96",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/glup-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/glup-windows-x64-setup.exe",
     "windowsSha256": "5366d7bc97bebfeccb1308f093c8f55323c08bad7871b3ad9dfc8021744c0570"
   },
   {
@@ -135,11 +135,11 @@
     "packageName": "com.ecojust.jackaltv",
     "version": "0.5.7",
     "versionCode": 11,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/jackal/jackal-0.5.7.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/jackal/jackal-0.5.7.apk",
     "apkSha256": "88b92be1646651b40485426ef82542dba771028edc5f92c02357561dbb5cca88",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/jackal-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/jackal-macos.dmg",
     "macosSha256": "9766e4406c901e9f48a887ac5cdefb238f07048d0d40ede04652dbfa013356ce",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/jackal-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/jackal-windows-x64-setup.exe",
     "windowsSha256": "21a8c857e404ecf5c1c70eeae5d8ac930d4dc9625ea8f921c9f696028bbaec52"
   },
   {
@@ -148,11 +148,11 @@
     "packageName": "com.ecojust.jeweltv",
     "version": "0.5.7",
     "versionCode": 9,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/jewel/jewel-0.5.7.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/jewel/jewel-0.5.7.apk",
     "apkSha256": "f854f3211fd25a735c1c36ed5e925017b4ada967adb33abd2ed99a02c1fbbfd6",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/jewel-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/jewel-macos.dmg",
     "macosSha256": "0b61faf469a8cf2da90fe92fd6ffdedfe879fdebcbba82f50af66e4b096c422e",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/jewel-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/jewel-windows-x64-setup.exe",
     "windowsSha256": "a5feb4adb1bbef0c6eee4d1e480d6cbc86f46b5b279c4df3019acc7254b1c6e6"
   },
   {
@@ -161,11 +161,11 @@
     "packageName": "com.ecojust.joystick.kartroyale",
     "version": "0.1.6",
     "versionCode": 7,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/f1e41ebba5c58d6ab78a10eca07b3720bb2c5c79/joystick-games/kart-royale/kart-royale-0.1.6.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/f1e41ebba5c58d6ab78a10eca07b3720bb2c5c79/joystick-games/kart-royale/kart-royale-0.1.6.apk",
     "apkSha256": "c8185fda03e954df516bb02a83219086714ae6f3eb57c7acf84d5f4d8dd70866",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/kart-royale/macos/KartRoyale-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/kart-royale/macos/KartRoyale-0.1.0-macos-universal.dmg",
     "macosSha256": "ccc238be1aa9ac1376df8c585b375e3717261b6b1a12062755116aa9d63edb77",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/kart-royale/windows/KartRoyale-0.1.1-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/kart-royale/windows/KartRoyale-0.1.1-windows-x64-setup.exe",
     "windowsSha256": "7ce2d6006fd318f6265032dd84cbbca608e146f4a987c642f0d9ddb2a8fbd040"
   },
   {
@@ -174,11 +174,11 @@
     "packageName": "com.ecojust.joystick.kartrush",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/kart-rush-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/kart-rush-0.1.1.apk",
     "apkSha256": "05c507d59406475f2f8e46db785fef87582089599e19714d9444d01b75421151",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/kart-rush/macos/KartRush-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/kart-rush/macos/KartRush-0.1.0-macos-universal.dmg",
     "macosSha256": "1c88beeb8ac13fc1eb3c9422050702a61453e6d3cbaba6caead51dccca9e0941",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/kart-rush/KartRush-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/kart-rush/KartRush-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "5e40c2726ed6be9884a1addf6b71102e80d09e4a3731c7ca3acd021ccda30106"
   },
   {
@@ -187,11 +187,11 @@
     "packageName": "com.ecojust.joystick.lasttrack",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/last-track-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/last-track-0.1.1.apk",
     "apkSha256": "829ed5029ec724e877c7ece06e66b9583c02a0685075154e5dc0284e1858e253",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/last-track/macos/LastTrack-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/last-track/macos/LastTrack-0.1.0-macos-universal.dmg",
     "macosSha256": "6f14cc00049eca96664b9746d2084aa3b828dce3a2df939fbe7c70aa655d5225",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/last-track/LastTrack-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/last-track/LastTrack-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "21bad2362387619c0777ab7428c31a064dc742dacbe1bdae6a65f88990c6b50c"
   },
   {
@@ -200,11 +200,11 @@
     "packageName": "com.ecojust.joystick.lumenrift",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/lumenrift/lumenrift-0.1.1.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/lumenrift/lumenrift-0.1.1.apk",
     "apkSha256": "0479882e8b930287eff83f1441cbce9349eec49b4fbc1ad757f2c1adf4fd6cd8",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/lumenrift-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/lumenrift-macos.dmg",
     "macosSha256": "64e304e74dc9d2987e054f365b716e0cd79d10dc6f882404557f0a8a404c804d",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/lumenrift-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/lumenrift-windows-x64-setup.exe",
     "windowsSha256": "b77ad14b6686222b6ac171bf3530ad747ca220259619ea5697c5a6417d6e5832"
   },
   {
@@ -213,11 +213,11 @@
     "packageName": "com.ecojust.joystick.neonarcana",
     "version": "0.1.2",
     "versionCode": 3,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/neon-arcana-0.1.2.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/neon-arcana-0.1.2.apk",
     "apkSha256": "97d07339a9f8f982459a6e3e7839136ce96cc40c9b04579daa6a55b68058834d",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-neon-arcana-v0.1.1/NeonArcana-0.1.1-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-neon-arcana-v0.1.1/NeonArcana-0.1.1-macos-universal.dmg",
     "macosSha256": "97deb08e4cde8c14d47797aff98b0d0e3d77b52007e1d3835e1bc8a98aadd727",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-neon-arcana-v0.1.1/NeonArcana-0.1.1-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-neon-arcana-v0.1.1/NeonArcana-0.1.1-windows-x64-setup.exe",
     "windowsSha256": "c28083e6c71443e0cde2053c68b6d0e2af931f6de6e61373ce20e42f06cea62e"
   },
   {
@@ -226,11 +226,11 @@
     "packageName": "com.ecojust.neonrushtv",
     "version": "0.1.4",
     "versionCode": 5,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/neon-rush/neon-rush-0.1.4.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/neon-rush/neon-rush-0.1.4.apk",
     "apkSha256": "b59cc65f4dea1c3176d0ceb38885fa57143bddda26eb403c0e6a85c878d9ff47",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/neon-rush/macos/NeonRush-0.1.4-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/neon-rush/macos/NeonRush-0.1.4-macos-universal.dmg",
     "macosSha256": "353c5d146ef3c4553825a66ea7b1d89393ac9d1b1b3334f4be2c9ff3f94614aa",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/neon-rush-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/neon-rush-windows-x64-setup.exe",
     "windowsSha256": "69a673104443e92cb6a1112b8b77a210a83b4ffe228b4fca3794f2f49f2e3384"
   },
   {
@@ -239,11 +239,11 @@
     "packageName": "com.ecojust.joystick.nightracer",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/night-racer-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/night-racer-0.1.1.apk",
     "apkSha256": "8f392a4ffdcf522366d9ddc8beb69a17def780de956d6fe16c8be69b1ae53fc3",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/night-racer/macos/NightRacer-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/night-racer/macos/NightRacer-0.1.0-macos-universal.dmg",
     "macosSha256": "c6bc15d8f625b83aa2a85288153e77772fb25b27396c7255d2b5702fff98899e",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/night-racer/NightRacer-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/night-racer/NightRacer-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "59e13326112f6b5e879ab95196862bec31c982eaac4b04680e3ae5dead5a81d9"
   },
   {
@@ -252,11 +252,11 @@
     "packageName": "com.ecojust.joystick.novalancer",
     "version": "0.1.0",
     "versionCode": 1,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/joystick-nova-lancer-v0.1.0/nova-lancer-0.1.0.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/joystick-nova-lancer-v0.1.0/nova-lancer-0.1.0.apk",
     "apkSha256": "09205b65d0b7d1067996262bcbbf2ca68a682fcb65e15b1be615dc7ac37b111c",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-nova-lancer-v0.1.0/NovaLancer-0.1.0-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-nova-lancer-v0.1.0/NovaLancer-0.1.0-macos-universal.dmg",
     "macosSha256": "cadfee2e2284823fec3068445994fadcfbb44179b196ca6f7887b8a61fe95356",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-nova-lancer-v0.1.0/NovaLancer-0.1.0-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-nova-lancer-v0.1.0/NovaLancer-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "d2d9ce985e116e199ee3dc4aef49b9557c799c2f79955f3cb4694b75b3d1c352"
   },
   {
@@ -265,11 +265,11 @@
     "packageName": "com.ecojust.joystick.oathstones",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/oathstones-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/oathstones-0.1.1.apk",
     "apkSha256": "9f13edfa52dd01447388658a60288fffdfca842c54013d9927b90e4bc003e1d0",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-oathstones-v0.1.0/Oathstones-0.1.0-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-oathstones-v0.1.0/Oathstones-0.1.0-macos-universal.dmg",
     "macosSha256": "6c61d161c1787abfb11c24670830b7e6eb716eb34618cc9cb6f8489fbff16c96",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-oathstones-v0.1.0/Oathstones-0.1.0-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-oathstones-v0.1.0/Oathstones-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "de99c8e8cbc4821cd3dfe920ac2dcd09f01f4d1f272968ea2d8a39639a26e876"
   },
   {
@@ -278,11 +278,11 @@
     "packageName": "com.ecojust.joystick.operationironhold",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/operation-ironhold/operation-ironhold-0.1.1.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/operation-ironhold/operation-ironhold-0.1.1.apk",
     "apkSha256": "fbef10d1164341d4fa2ffe1a78b43a5850604875908e0ddf2ba6b4d7ec09a972",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/operation-ironhold-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/operation-ironhold-macos.dmg",
     "macosSha256": "37784d4bbb7e6b417abc9249ddde4783d0fc3c14e9571d87fa5e16187a907cad",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/operation-ironhold-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/operation-ironhold-windows-x64-setup.exe",
     "windowsSha256": "f62722e1785849bd96955e362eec155602b740ca9fd5ce5b3b58e1351e3e083d"
   },
   {
@@ -291,11 +291,11 @@
     "packageName": "com.ecojust.joystick.penguintrack",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/penguintrack-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/penguintrack-0.1.1.apk",
     "apkSha256": "bb37718c7df27c7d5da316f6ae91fe81891185c0a3b5f4b412e173e26a444ac8",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/penguintrack/macos/Penguintrack-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/penguintrack/macos/Penguintrack-0.1.0-macos-universal.dmg",
     "macosSha256": "b8337eac2dde21cadb886a5e9c5eff70f353d0c9bfd5fe2bd360296640732181",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/penguintrack/Penguintrack-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/penguintrack/Penguintrack-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "7845a4e9a9ff7f2625f1060379af8139937e3717d9ad725ca900a9141089dc98"
   },
   {
@@ -304,11 +304,11 @@
     "packageName": "com.ecojust.joystick.ponpokokart",
     "version": "0.1.6",
     "versionCode": 7,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/ponpoko-kart-0.1.6.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/ponpoko-kart-0.1.6.apk",
     "apkSha256": "23caf1f988765a8f074120046b626055e7a7cf76dbb3a12ae1c6840961baaf74",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/ponpoko-kart/macos/PonpokoKart-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/ponpoko-kart/macos/PonpokoKart-0.1.0-macos-universal.dmg",
     "macosSha256": "794b9ca9db813e9473c3be74469eec4e86245966a7124a8a9d66b506e7f485e7",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/ponpoko-kart/PonpokoKart-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/ponpoko-kart/PonpokoKart-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "825efd4fbccc3d4b3f6d5393048797a8808730b7d63311a7354a9cacafc9f84b"
   },
   {
@@ -317,11 +317,11 @@
     "packageName": "com.ecojust.joystickqqspeed",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/qq-speed-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/qq-speed-0.1.1.apk",
     "apkSha256": "1231b9afc42bb524126653893cb47300399f88bb600b9c768910ad0c22cb4573",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/qq-speed/macos/QQSpeed-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/qq-speed/macos/QQSpeed-0.1.0-macos-universal.dmg",
     "macosSha256": "d106bf7acd6ffdbef6399f64e2d5147e606c4522d8f9927f71359ad1a49a6486",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/qq-speed-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/qq-speed-windows-x64-setup.exe",
     "windowsSha256": "9ee4fdcffd73f1a8b4de2bb7dc9646c5331f9de2db7b4aabc93115aa87fc1e60"
   },
   {
@@ -330,11 +330,11 @@
     "packageName": "com.ecojust.joystick.sabermagictower",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/saber-magic-tower/saber-magic-tower-0.1.1.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/saber-magic-tower/saber-magic-tower-0.1.1.apk",
     "apkSha256": "ef9f5d08a4d186d4617cca7abbfc7ec97f301716103f54f06715d247445aaa80",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/saber-magic-tower-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/saber-magic-tower-macos.dmg",
     "macosSha256": "e7da795013ee92201dcbe3ea5db58803e4bc23f81dd61401252137c871a05edf",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/saber-magic-tower-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/saber-magic-tower-windows-x64-setup.exe",
     "windowsSha256": "39773aa5d61e179d27550c9526735fb4710cbf0b9f72b962101ed10333566421"
   },
   {
@@ -343,11 +343,11 @@
     "packageName": "com.ecojust.joystick.solderandrain",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/solder-and-rain-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/solder-and-rain-0.1.1.apk",
     "apkSha256": "9f2abd9a3d4ed7e03c6bd329e4e06a7f2055132be45f52f123c5586e48e5d9ec",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-solder-and-rain-v0.1.0/SolderAndRain-0.1.0-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-solder-and-rain-v0.1.0/SolderAndRain-0.1.0-macos-universal.dmg",
     "macosSha256": "b3071967fa9bf261c65efcf641444474b643bc340578ed2df3fed1f345768057",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-solder-and-rain-v0.1.0/SolderAndRain-0.1.0-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-solder-and-rain-v0.1.0/SolderAndRain-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "59c253041c7174cc3135ff6e3e74f90e687e9a805c70c54b136030a7b05c36f1"
   },
   {
@@ -356,11 +356,11 @@
     "packageName": "com.ecojust.joystick.starbasespooky",
     "version": "0.1.3",
     "versionCode": 4,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/starbase-spooky-0.1.3.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/starbase-spooky-0.1.3.apk",
     "apkSha256": "6949cbee24f7446ead851b1f89f853a24614e41af5b408c52eb59b4425522acc",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-macos-universal.dmg",
     "macosSha256": "dc001619840af2ec42001a55b2c7c2383cc0727b9d3b3e37a0d8a494ce3681aa",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-starbase-spooky-v0.1.2/StarbaseSpooky-0.1.2-windows-x64-setup.exe",
     "windowsSha256": "f0dcb57e007ff4f9ca3f2915adb0c310f8985f7346e9fd7276247155b9c5f90a"
   },
   {
@@ -369,11 +369,11 @@
     "packageName": "com.ecojust.joystick.starsling",
     "version": "0.1.2",
     "versionCode": 3,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/starsling-0.1.2.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/starsling-0.1.2.apk",
     "apkSha256": "a2ab958daad24266925477b6e6914324e92ba5e14ad88e4a8835cbe26abcf873",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-starsling-v0.1.1/Starsling-0.1.1-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-starsling-v0.1.1/Starsling-0.1.1-macos-universal.dmg",
     "macosSha256": "62b2b0ab6bf084a1d58e25d89164ca78bcf6fa9272ac34c2a73d71a5a455b2cb",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-starsling-v0.1.1/Starsling-0.1.1-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-starsling-v0.1.1/Starsling-0.1.1-windows-x64-setup.exe",
     "windowsSha256": "0b44686ac2e03bfee5628c180ab237d1ec2dcf6152568ef3f4ee8651cd8cd9a2"
   },
   {
@@ -382,11 +382,11 @@
     "packageName": "com.ecojust.joystick.storythief",
     "version": "0.1.2",
     "versionCode": 3,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/story-thief-0.1.2.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/story-thief-0.1.2.apk",
     "apkSha256": "a578c2f7a7ab7a58fc6caf187de52f300ad056d3763c6f30b3b246a8d77ac126",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/joystick-story-thief-v0.1.1/StoryThief-0.1.1-macos-universal.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/joystick-story-thief-v0.1.1/StoryThief-0.1.1-macos-universal.dmg",
     "macosSha256": "77b89c625614afac964f4d319113df4dd30b696b6314c73cce153c473d146f65",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/joystick-story-thief-v0.1.1/StoryThief-0.1.1-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/joystick-story-thief-v0.1.1/StoryThief-0.1.1-windows-x64-setup.exe",
     "windowsSha256": "f3c29a1bb0155cb4e75279accc3958ea3ff62c36f9420e4e489b900ed823cd4e"
   },
   {
@@ -395,11 +395,11 @@
     "packageName": "com.ecojust.joystick.sugarplumdrop",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/sugarplum-drop-0.1.1.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/sugarplum-drop-0.1.1.apk",
     "apkSha256": "61cefc121e3177dd8c36b975aa12b19fe4ebfa14fc284d77aa9c58ce99ab76da",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-macos-universal.dmg",
     "macosSha256": "afc2d33677ad313ae9cf90c3497bfe858fbebbf21bd28967a467e71f76328d94",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/joystick-games/sugarplum-drop/SugarplumDrop-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "9eb3db14cd1ca41ec1e5a0daf134ce34f9dca252d137f17d5246cecec0835e09"
   },
   {
@@ -408,11 +408,11 @@
     "packageName": "com.ecojust.supermariotv",
     "version": "0.5.7",
     "versionCode": 9,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/super-mario/super-mario-0.5.7.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/super-mario/super-mario-0.5.7.apk",
     "apkSha256": "8b04baec0bfa1d939331bc6e7fece8cb7e50caa13a79b903d881b67ba9b69fb8",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/super-mario-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/super-mario-macos.dmg",
     "macosSha256": "97730b1873254374434edb97dde34b89f068c4375762bd58958653fcb8f42705",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/super-mario-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/super-mario-windows-x64-setup.exe",
     "windowsSha256": "42e5d9e158bd767512b9d2cee9e78c590011834960ba99badd8d66c7c4b2cca0"
   },
   {
@@ -421,11 +421,11 @@
     "packageName": "com.ecojust.tanktv",
     "version": "0.5.6",
     "versionCode": 13,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/tank/tank-0.5.6.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/tank/tank-0.5.6.apk",
     "apkSha256": "547e1565bf7ad09903861293eb342ac1e106f292f8bde042efc12f200bc44667",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/tank-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/tank-macos.dmg",
     "macosSha256": "034c31092734d84cd0c78a001c78c73ab1007bb13dcad58f14a7939982d26acb",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/tank-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/tank-windows-x64-setup.exe",
     "windowsSha256": "2bf79cbba1091ab3967aa0951c7e313f12e64d7ccdd798af4288b44b9803f451"
   },
   {
@@ -434,11 +434,11 @@
     "packageName": "com.ecojust.tetristv",
     "version": "0.5.7",
     "versionCode": 9,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/tetris/tetris-0.5.7.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/tetris/tetris-0.5.7.apk",
     "apkSha256": "5d0dd8a2ecbe54047f27c0d6f1a6794cc1e57f67b3b77bdee624d455f34a04a8",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/tetris-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/tetris-macos.dmg",
     "macosSha256": "600d779a10786b837f35eb3ff54d6ef643a24dc0c2713023dc4632836ebdc511",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/tetris-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/tetris-windows-x64-setup.exe",
     "windowsSha256": "38b0d2099f474b8ac29fbc9a7ac4517cfd05e6b67b4f9d9918edad9352dd3168"
   },
   {
@@ -447,11 +447,11 @@
     "packageName": "com.ecojust.joystick.turbokartrally",
     "version": "0.1.1",
     "versionCode": 2,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/turbo-kart-rally/turbo-kart-rally-0.1.1.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/b9dbfd704e5d45e0a8849e72ea6da6855c3c54b0/joystick-games/turbo-kart-rally/turbo-kart-rally-0.1.1.apk",
     "apkSha256": "2308571ad5398719306f5e9a907def1b6c03bcec19ed78ec9c2976d82a00045a",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/turbo-kart-rally-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/turbo-kart-rally-macos.dmg",
     "macosSha256": "e48c69eb49eb00691e40dd65675a9a29741fb9895f4c02ed85a692b3dd371a3f",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/turbo-kart-rally-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/turbo-kart-rally-windows-x64-setup.exe",
     "windowsSha256": "59dd4cad92218f55af8d1803c4a99149a2105d6f287dd62b0dfbe59e4d5db852"
   },
   {
@@ -460,11 +460,11 @@
     "packageName": "com.ecojust.joystick.turbokartrush",
     "version": "0.1.2",
     "versionCode": 3,
-    "apk": "https://github.com/ecojust/pureTV/releases/download/catalog-tv-controls-v1.0.1/turbo-kart-rush-0.1.2.apk",
+    "apk": "https://github.com/ecojust/PlayLink/releases/download/catalog-tv-controls-v1.0.1/turbo-kart-rush-0.1.2.apk",
     "apkSha256": "57e40fceadcf4cb96f68c6c7489dc3ecaa4cf83eaf98d27a0fa45d07f42040b4",
-    "macos": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/turbo-kart-rush/macos/TurboKartRush-0.1.0-macos-universal.dmg",
+    "macos": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/turbo-kart-rush/macos/TurboKartRush-0.1.0-macos-universal.dmg",
     "macosSha256": "8319eed40c134fe6f0b0975a7f87cde0ca03cda261fd437200ededb15aba9152",
-    "windows": "https://raw.githubusercontent.com/ecojust/pureTV/515250931fa4203132ab658d81567682184651de/joystick-games/turbo-kart-rush/windows/TurboKartRush-0.1.0-windows-x64-setup.exe",
+    "windows": "https://raw.githubusercontent.com/ecojust/PlayLink/515250931fa4203132ab658d81567682184651de/joystick-games/turbo-kart-rush/windows/TurboKartRush-0.1.0-windows-x64-setup.exe",
     "windowsSha256": "2ce66143a60a78d9a88716413d84584ef155200f7f8c4cc4a807096910bad6ad"
   },
   {
@@ -473,11 +473,11 @@
     "packageName": "com.ecojust.usedcartv",
     "version": "0.1.7",
     "versionCode": 8,
-    "apk": "https://raw.githubusercontent.com/ecojust/pureTV/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/used-car-racing/used-car-racing-0.1.7.apk",
+    "apk": "https://raw.githubusercontent.com/ecojust/PlayLink/77970a38d100b02d023e646010671e84f947ea5b/resource/apps/used-car-racing/used-car-racing-0.1.7.apk",
     "apkSha256": "1b0879c9ae8ac10188ea34e9694dbc9527048ee76e10d735a61aa24da53bd9e7",
-    "macos": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/used-car-racing-macos.dmg",
+    "macos": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/used-car-racing-macos.dmg",
     "macosSha256": "52dd6b68da6ba18cd6c39cce5064a4fde4c57f38d45f872af0e16c75cc57424d",
-    "windows": "https://github.com/ecojust/pureTV/releases/download/standalone-games-2026.11.21/used-car-racing-windows-x64-setup.exe",
+    "windows": "https://github.com/ecojust/PlayLink/releases/download/standalone-games-2026.11.21/used-car-racing-windows-x64-setup.exe",
     "windowsSha256": "a9991e3f4e7e9daf2d9bb1dab07014f78cce8db1212f2ae3e2d80bffcc2d5b2d"
   }
 ]

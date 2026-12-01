@@ -9,9 +9,9 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const desktop = join(root, 'desktop');
-const source = join(root, 'reference/docs/branding/puretv-dragon-source.png');
+const source = join(root, 'reference/docs/branding/playlink-dragon-source.png');
 const resources = fileURLToPath(new URL('../app/src/main/res/', import.meta.url));
-const temporary = await mkdtemp(join(tmpdir(), 'puretv-android-brand-icons-'));
+const temporary = await mkdtemp(join(tmpdir(), 'playlink-android-brand-icons-'));
 const densities = [['mdpi', 48, 108], ['hdpi', 72, 162], ['xhdpi', 96, 216], ['xxhdpi', 144, 324], ['xxxhdpi', 192, 432]];
 
 function convert(input, output, extra = []) {
@@ -56,7 +56,7 @@ try {
     }
   }
   for (const [generated, target] of files) await copyFile(generated, target);
-  console.log(`Updated ${files.length} pureTV Launcher icons; existing dimensions and adaptive background are preserved.`);
+  console.log(`Updated ${files.length} PlayLink Launcher icons; existing dimensions and adaptive background are preserved.`);
 } finally {
   await rm(temporary, {recursive: true, force: true});
 }

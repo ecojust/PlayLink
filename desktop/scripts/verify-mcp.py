@@ -40,7 +40,7 @@ DEVICE_TOOLS = {
 FAKE_ADB = r'''#!/usr/bin/env python3
 import json, os, sys, time, base64, re
 from pathlib import Path
-root=Path(os.environ['PURETV_FAKE_ROOT'])
+root=Path(os.environ['PLAYLINK_FAKE_ROOT'])
 with (root/'adb-calls.jsonl').open('a') as calls:calls.write(json.dumps(sys.argv[1:])+'\n')
 p=root/'tv.json';tv=json.loads(p.read_text());args=sys.argv[1:]
 def save():
@@ -70,7 +70,7 @@ elif args[:2]==['-s','192.168.1.50:5555']:
    elif method=='reset':layouts.pop(uri,None);save()
    else:assert method=='status',method
    default=json.loads((root/defaults[uri]).read_text())
-   result={'supported':True,'version':5,'custom':uri in layouts,'layout':layouts.get(uri,default),'systemBasis':{'screen':default['screen'],'home':default['home']['system'],'apps':default['apps']['system']},'apps':[{'packageName':'com.ecojust.puretv','label':'pureTV'}]}
+   result={'supported':True,'version':5,'custom':uri in layouts,'layout':layouts.get(uri,default),'systemBasis':{'screen':default['screen'],'home':default['home']['system'],'apps':default['apps']['system']},'apps':[{'packageName':'com.ecojust.puretv','label':'PlayLink'}]}
    print('Bundle[{result='+base64.b64encode(json.dumps(result).encode()).decode()+'}]')
   elif a[0]=='cat':print('MemTotal: 4096 kB\nMemAvailable: 1024 kB' if a[1]=='/proc/meminfo' else '3600.25 20.0')
   elif a[0]=='df':print('Filesystem 1K-blocks Used Available Use% Mounted on\n/dev/data 4096 1024 3072 25% /data')
@@ -84,9 +84,9 @@ elif args[:2]==['-s','192.168.1.50:5555']:
    script=a[2]
    if 'for p in ' in script:
     names=script.split('for p in ',1)[1].split('; do',1)[0].split()
-    for name in names:print('@@puretv@@'+name+'\npackage:/data/app/'+name+'/base.apk')
+    for name in names:print('@@playlink@@'+name+'\npackage:/data/app/'+name+'/base.apk')
    else:
-    for name in re.findall(r'@@puretv@@([A-Za-z0-9_.]+)',script):print('@@puretv@@'+name+'\n1024')
+    for name in re.findall(r'@@playlink@@([A-Za-z0-9_.]+)',script):print('@@playlink@@'+name+'\n1024')
   elif a[0]=='stat':print('1024')
   elif a[:2]==['pm','path']:print('package:/data/app/example/base.apk')
   elif a[:2]==['pm','list']:
@@ -174,7 +174,7 @@ class Client:
     def rpc(self, method, params=None): return self.receive(self.send(method,params))
     def initialize(self, name):
         init = self.rpc('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {},
-                                      'clientInfo': {'name': 'puretv-smoke', 'version': '1'}})['result']
+                                      'clientInfo': {'name': 'playlink-smoke', 'version': '1'}})['result']
         assert init['protocolVersion'] == '2025-06-18' and init['serverInfo']['name'] == name, init
         assert 'tools' in init['capabilities'], init
         notification = {'jsonrpc': '2.0', 'method': 'notifications/initialized'}
@@ -302,7 +302,7 @@ def verify_local_game(client, root):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--binary',required=True)
     binary=Path(parser.parse_args().binary).resolve()
-    with tempfile.TemporaryDirectory(prefix='puretv-mcp-smoke-') as temp:
+    with tempfile.TemporaryDirectory(prefix='playlink-mcp-smoke-') as temp:
         root=Path(temp);adb=root/'adb'
         (root/'tv.json').write_text(json.dumps({'installed':['android','com.android.systemui','com.stock.home','com.ecojust.puretv','com.ecojust.novatv','com.example.launcher','com.vendor.ads'], 'system':['android','com.android.systemui','com.stock.home','com.vendor.ads','com.vendor.removed'],'disabled':[],'home':'com.stock.home/.Main'}))
         (root/'default-layout.json').write_text(Path('../tv-apps/launcher/puretv/app/src/main/assets/layout.json').read_text())
@@ -313,7 +313,7 @@ def main():
         data_dir = root / 'data/com.ecojust.puretv.manager'
         # A missing configured path also prevents fallback to a host Android SDK.
         (data_dir / 'state.json').write_text(json.dumps({'adb_path': str(adb)}))
-        env={**os.environ,'XDG_DATA_HOME':str(root/'data'),'XDG_CONFIG_HOME':str(root/'config'),'XDG_CACHE_HOME':str(root/'cache'),'PURETV_ADB':str(adb),'PURETV_FAKE_ROOT':str(root)}
+        env={**os.environ,'XDG_DATA_HOME':str(root/'data'),'XDG_CONFIG_HOME':str(root/'config'),'XDG_CACHE_HOME':str(root/'cache'),'PLAYLINK_ADB':str(adb),'PLAYLINK_FAKE_ROOT':str(root)}
         with (root/'gui.log').open('w') as log:
             gui=subprocess.Popen([str(binary)],env=env,stdout=log,stderr=log)
             client=None
@@ -431,7 +431,7 @@ def main():
                 assert cached_logo['logoSvg']==SMOKE_LOGO,cached_logo
                 print('PASS: persisted application SVG reaches launcher layout through the running MCP bridge',flush=True)
                 draft=layout['layout']
-                draft['home']['users']=[{'id':'user-puretv','name':'pureTV','text':'Open pureTV','action':'com.ecojust.puretv','frame':{'x':48,'y':220,'width':200,'height':150},'visible':True,'icon':cached_logo['logoSvg'],'textColor':'#FFFFFF','iconColor':'#C6DDCF','backgroundColor':'#374959'}]
+                draft['home']['users']=[{'id':'user-playlink','name':'PlayLink','text':'Open PlayLink','action':'com.ecojust.puretv','frame':{'x':48,'y':220,'width':200,'height':150},'visible':True,'icon':cached_logo['logoSvg'],'textColor':'#FFFFFF','iconColor':'#C6DDCF','backgroundColor':'#374959'}]
                 tampered=json.loads(json.dumps(draft));tampered['home']['system'][0]['frame']['x']+=1
                 client.call('apply_launcher_layout',{'layoutJson':json.dumps(tampered)},failure=True)
                 assert client.call('apply_launcher_layout',{'layoutJson':json.dumps(draft)})['layout']==draft
@@ -463,7 +463,7 @@ def main():
                 assert client.call('get_launcher_layout')['layout']==nova_default
                 client.call('set_home',{'component':'com.ecojust.puretv/.MainActivity'})
                 assert client.call('get_launcher_layout')['layout']==pure_default
-                print('PASS: independent Nova and pureTV providers, v5 editing, system lock, covers and reset',flush=True)
+                print('PASS: independent Nova and PlayLink providers, v5 editing, system lock, covers and reset',flush=True)
                 # No manager package registry: an unrelated installed HOME with the protocol works.
                 client.call('set_home',{'component':'com.example.launcher/.Home'})
                 discovered=client.call('get_launcher_layout');assert discovered['supported'] and discovered['layout']==third_party

@@ -75,7 +75,7 @@ def main():
         'CFBundleIconFile': 'NeonRush', 'LSMinimumSystemVersion': '11.0',
         'NSHighResolutionCapable': True, 'NSSupportsAutomaticGraphicsSwitching': True,
         'NSPrincipalClass': 'NSApplication', 'NSLocalNetworkUsageDescription':
-        'Connect your pureTV Wi-Fi controller to play Neon Rush on this Mac.',
+        'Connect your PlayLink Wi-Fi controller to play Neon Rush on this Mac.',
         'NSBonjourServices': ['_puretv._tcp'],
         'NSAppTransportSecurity': {'NSAllowsLocalNetworking': True},
         'NSHumanReadableCopyright': '© ecojust. MIT. Three.js: MIT; see bundled notices.',

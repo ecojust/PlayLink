@@ -19,7 +19,7 @@ assert.ok(catalog.some(section=>section.games.some(game=>game.resource==='refere
 const inventory=JSON.parse(await readFile(path.join(here,'baseline-inventory.json'),'utf8'));
 const entry=inventory.games.find(g=>g.slug===args.slug);assert.ok(entry,'Game must be in root README');
 const kit=entry.engine==='game-kit',output=path.resolve(args.output);await mkdir(output,{recursive:true});assert.equal((await readdir(output)).length,0,'Keep previous evidence; use empty output');
-const official=path.join(root,'puretv-joystick'),production=path.join(root,'reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java');
+const official=path.join(root,'playlink-joystick'),production=path.join(root,'reference/game-kit/android/src/main/java/com/ecojust/gamekit/WifiControllerServer.java');
 const inputs=[fileURLToPath(import.meta.url),path.join(here,'cases.mjs'),path.join(here,'client-status-dom.mjs'),path.join(here,'client-status-cases.mjs'),path.join(here,'sdk-peer.py'),path.join(here,'WifiWireHarness.java'),production,...['bridge.py','joystick_sdk.py','virtual.html'].map(n=>path.join(official,n))];
 const hashes={};for(const p of inputs){hashes[path.relative(root,p)]=sha256(await readFile(p));await copyFile(p,path.join(output,'executed-'+path.basename(p)));}
 const report={slug:args.slug,mode:args.mode,startedAt:new Date().toISOString(),status:'running',sourceHashes:hashes,physicalTvTested:false,physicalPhoneTested:false,physicalEsp32Tested:false,androidAppTested:args.mode==='android',syntheticNativeBridge:args.mode==='browser',browserVideoRequested:!!args.record,modelWrites:false,clockOverrides:false,tests:[],observations:[],wire:[],transportErrors:[],connectionEvents:[],screenshots:[],limitations:args.mode==='browser'?['Desktop JVM and Chromium; Android lifecycle/NSD not exercised.']:['Android TV emulator, not physical TV or ESP32; NSD registration is observed via host diagnostics, not ESP32 discovery.']};
@@ -30,7 +30,7 @@ const keyCodes={UP:'ArrowUp',DOWN:'ArrowDown',LEFT:'ArrowLeft',RIGHT:'ArrowRight
 async function waitFor(fn,label,timeout=15000){const end=performance.now()+timeout;let last;do{last=await fn();if(last)return last;await delay(60);}while(performance.now()<end);throw Error(label+' timed out');}
 async function read(){
  if(args.mode==='android'){const r=await fetch(args.diagnostics+'/snapshot');assert.equal(r.status,200);const value=await r.json();return {...(value.game||{phase:'loading',observerError:value.error||null}),document:value.page,nativeInfo:value.info,activityState:value.activityState};}
- const state=await game.evaluate(()=>({...window.PureTVQA.snapshot(),document:{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight},nativeInfo:window.__qaNative.getInfoObject(),receiver:window.__qaNative.last}));
+ const state=await game.evaluate(()=>({...(window.PlayLinkQA || window.PureTVQA).snapshot(),document:{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight},nativeInfo:window.__qaNative.getInfoObject(),receiver:window.__qaNative.last}));
  if(args['status-only'])state.document.controllerClients=await game.evaluate(controllerClientDom);
  return state;
 }
@@ -93,7 +93,7 @@ try {
    window.__qaNative={getInfoObject,last:null};
    for(const n of ['PureGameHost','MarioHost','BombJackHost','AdventureHost','TetrisHost','JewelHost','JackalHost','TankHost','CozyIslandHost','CoastKartHost','AlienShooterHost','UsedCarHost'])window[n]=bridge;
   },{tcpPort:ports.tcpPort,statusOnly:!!args['status-only']});
-  game=await gameContext.newPage();report.pageErrors=[];game.on('pageerror',e=>report.pageErrors.push(e.message));await game.goto('http://127.0.0.1:'+ports.httpPort+'/',{waitUntil:'load'});await game.waitForFunction(()=>window.PureTVQA?.snapshot);
+  game=await gameContext.newPage();report.pageErrors=[];game.on('pageerror',e=>report.pageErrors.push(e.message));await game.goto('http://127.0.0.1:'+ports.httpPort+'/',{waitUntil:'load'});await game.waitForFunction(()=>(window.PlayLinkQA || window.PureTVQA)?.snapshot);
  } else {assert.ok(args.diagnostics&&args['tcp-port']);ports.tcpPort=Number(args['tcp-port']);await waitFor(async()=>{try{const s=await read();return s.phase&&s.phase!=='loading'?s:false;}catch{return false;}},'actual Android game ready',60000);}
  report.ports=ports;
  proxy=net.createServer(client=>{
@@ -133,7 +133,7 @@ try {
  await new Promise(r=>proxy.listen(0,'127.0.0.1',r));ports.observerPort=proxy.address().port;
  bridge=spawn('python3',[path.join(official,'bridge.py'),'127.0.0.1','--port',String(ports.observerPort),'--web-port','0'],{cwd:official,stdio:['ignore','pipe','pipe'],env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});bridge.stdout.on('data',b=>bridgeOutput+=b);bridge.stderr.on('data',b=>bridgeError+=b);
  await waitFor(()=>{if(bridge.exitCode!==null)throw Error(bridgeError);return bridgeOutput.includes('\n');},'official bridge');const padUrl=bridgeOutput.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0];assert.ok(padUrl);
- padBrowser=await launch();padContext=await padBrowser.newContext({viewport:{width:760,height:640}});pad=await padContext.newPage();const response=await pad.goto(padUrl);assert.equal(sha256(await response.body()),hashes['puretv-joystick/virtual.html']);
+ padBrowser=await launch();padContext=await padBrowser.newContext({viewport:{width:760,height:640}});pad=await padContext.newPage();const response=await pad.goto(padUrl);assert.equal(sha256(await response.body()),hashes['playlink-joystick/virtual.html']);
  await test('menu layout and service address',async()=>{
   for(const size of args.mode==='browser'?[[960,540],[1280,720]]:[null]){
    if(size){await game.setViewportSize({width:size[0],height:size[1]});await delay(180);}

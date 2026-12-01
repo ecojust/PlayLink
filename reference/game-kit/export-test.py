@@ -40,7 +40,7 @@ def git_blob(data):
 
 
 class ExportApi:
-    def __init__(self, existing=False, race=False, repository='ecojust/pureTV', signed=True):
+    def __init__(self, existing=False, race=False, repository='ecojust/PlayLink', signed=True):
         self.existing, self.race, self.repository, self.signed = existing, race, repository, signed
         self.calls = []
 
@@ -96,7 +96,7 @@ class FetchApi:
                 result['content'] = base64.b64encode(b'x' + self.fixture.raw[1:]).decode()
             return result
         if path == 'actions/runs/' + RUN:
-            return {'repository': {'full_name': 'ecojust/pureTV'}, 'head_repository': {'full_name': 'ecojust/pureTV'},
+            return {'repository': {'full_name': 'ecojust/PlayLink'}, 'head_repository': {'full_name': 'ecojust/PlayLink'},
                     'head_sha': WORKFLOW, 'path': '.github/workflows/sign-game-kit.yml', 'event': 'workflow_dispatch',
                     'status': 'completed', 'conclusion': 'success'}
         if path == 'contents/' + self.fixture.game_dir + '/game.json?ref=' + SOURCE:
@@ -162,7 +162,7 @@ class Fixture:
 
 class ProtocolTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix='puretv-protocol-')
+        temporary = tempfile.TemporaryDirectory(prefix='playlink-protocol-')
         self.addCleanup(temporary.cleanup)
         self.fixture = Fixture(Path(temporary.name))
         for module in (exporter, fetcher):

@@ -33,10 +33,10 @@ class ExportContractTest(unittest.TestCase):
 
     def load(self, *, content=b'{}', manifest_sha=None, branch='feat/putrtv-store', size=None, duplicate=False):
         sha = 'a' * 40
-        status = {'status':'completed', 'conclusion':'success', 'repository':{'full_name':'ecojust/pureTV'},
-                  'head_repository':{'full_name':'ecojust/pureTV'}, 'head_branch':branch, 'event':'push',
+        status = {'status':'completed', 'conclusion':'success', 'repository':{'full_name':'ecojust/PlayLink'},
+                  'head_repository':{'full_name':'ecojust/PlayLink'}, 'head_branch':branch, 'event':'push',
                   'path':'.github/workflows/putrtv-store.yml', 'head_sha':sha,
-                  'html_url':'https://github.com/ecojust/pureTV/actions/runs/123'}
+                  'html_url':'https://github.com/ecojust/PlayLink/actions/runs/123'}
         record = {'path':'release/metadata.json', 'bytes':len(content) if size is None else size,
                   'sha256':hashlib.sha256(b'{}').hexdigest()}
         manifest = {'sourceSha':manifest_sha or sha, 'runId':'123', 'runUrl':status['html_url'],

@@ -31,7 +31,7 @@ const capture = params.get('capture') === '1';
 const lockstep = capture && params.get('lockstep') === '1';
 
 const config = createConfig({
-  desktop: Boolean(window.PureTVPC),
+  desktop: Boolean(window.PlayLinkPC),
   requestedQuality: params.get('q'),
   deterministic: capture,
 });

@@ -56,7 +56,7 @@
 - Moon position: the low-precision lunar series of *The Astronomical Almanac* (US Naval
   Observatory / HM Nautical Almanac Office), implemented in `src/sky.js`.
 
-## pureTV 中文移植
+## PlayLink 中文移植
 
 - 游戏源码 © 2026 Mutaaf Aziz，MIT。OpenAero DFW：https://github.com/mutaaf/openaero-dfw 。
 - 地形使用随包的 USGS 高程数据。联网卫星影像需主动开启，地图显示来源署名。
