@@ -204,12 +204,16 @@ try {
     try {
       await page.waitForFunction(() => document.getElementById('game-loading').getAttribute('data-failed') === 'true');
       assert.equal(await page.locator('#game-loading').isVisible(), true, 'Startup failure is visible');
-      assert.match(await page.locator('#loading-title').innerText(), /失败|could not|failed/i, 'Failure is not mislabeled as still loading');
+      assert.equal(await page.locator('#loading-title').innerText(), '游戏启动失败');
       assert.ok((await page.locator('#loading-detail').innerText()).trim().length > 0, 'Failure includes diagnostic detail');
       const bounds = await page.locator('#game-loading').boundingBox();
       assert.ok(bounds && bounds.width > 200 && bounds.height > 200, 'The error overlay fills the visible arena');
-      if (fault === 'draw') assert.match(await page.locator('#loading-detail').innerText(), /compat-first-frame-failure/);
-      else assert.ok(errors.some(error => /SyntaxError|Unexpected|end of input/i.test(error)), 'A real JavaScript parse error was injected');
+      if (fault === 'draw') {
+        assert.equal(await page.locator('#loading-detail').innerText(), '请重新打开游戏。如果仍无法启动，请检查安装包是否完整。');
+        assert.equal(await page.locator('#game-loading').getAttribute('data-error'), 'compat-first-frame-failure');
+      } else {
+        assert.ok(errors.some(error => /SyntaxError|Unexpected|end of input/i.test(error)), 'A real JavaScript parse error was injected');
+      }
       await connection(page, 1, true);
       await connection(page, 2, true);
       await connection(page, 1, false);
