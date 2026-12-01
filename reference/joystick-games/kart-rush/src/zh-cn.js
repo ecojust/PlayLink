@@ -1,5 +1,18 @@
+const kartRushDrivers = { Nova: '诺瓦', Rex: '雷克斯', Luna: '露娜', Bolt: '闪电', Mako: '玛科', Pip: '皮普', Koda: '科达', Hex: '赫克斯' };
+const kartRushDriver = name => kartRushDrivers[name.slice(0, 1).toUpperCase() + name.slice(1).toLowerCase()] || name;
 globalThis.PlayLinkChinese.install({
   strings: {
+    ...kartRushDrivers,
+    "How to play": "游戏玩法",
+    "Delete": "删除",
+    "Space": "空格",
+    "space": "空格",
+    "triple": "三连氮气",
+    "bullet": "喷射",
+    "Splat": "飞溅",
+    "Corner W": "西侧弯道",
+    "Corner SW": "西南弯道",
+    "已暂停 · Kart Rush": "已暂停 · 卡丁狂飙",
     "Loading…": "正在加载…",
     "Turbo": "涡轮",
     "KART": "卡丁车",
@@ -284,7 +297,6 @@ globalThis.PlayLinkChinese.install({
     "Team": "车队",
     "Blast": "爆破",
     "blast": "爆破",
-    "Bolt": "闪电",
     "bolt": "闪电",
     "Bones": "白骨",
     "Bubble": "泡泡",
@@ -313,6 +325,19 @@ globalThis.PlayLinkChinese.install({
     "★ GO! ★": "★ 出发！"
   },
   patterns: [
+    [/^([\d.]+) m\s*·\s*No record yet$/i, "$1 米 · 暂无纪录"],
+    [/^([\d.]+) m\s*·\s*Record ([\d:.]+)$/i, "$1 米 · 纪录 $2"],
+    [/^Press\s+GAS\s+on\s+["'“”‘’]?1["'“”‘’]?\s+for\s+a\s+rocket\s+start[.!]?$/i, "倒计时到 1 时踩下油门，可触发火箭起步"],
+    [/^FINISH!\s+(\d+)(?:st|nd|rd|th)$/i, "冲线！第 $1 名"],
+    [/^BLUE PUCK FROM (.+)!$/i, (_, name) => kartRushDriver(name) + "发射了蓝色冰球！"],
+    [/^(.+) BLOCKED IT!$/i, (_, name) => kartRushDriver(name) + "挡住了攻击！"],
+    [/^HIT (.+)!$/i, (_, name) => "击中" + kartRushDriver(name) + "！"],
+    [/^([+]\d+)\s*·\s*(\d+) pts$/i, "$1 · 累计 $2 分"],
+    [/^(\d+) pts$/i, "$1 分"],
+    [/^(\d+) races\s*·\s*most points wins(\s*·)?$/i, (_, count, divider) => count + " 场比赛 · 总分最高者获胜" + (divider || "")],
+    [/^(\d+) laps\s*·\s*(\d+) rivals\s*·(?:\s*you start last)?$/i, (text, laps, rivals) => laps + " 圈 · " + rivals + " 名对手 · " + (/last$/i.test(text) ? "从末位起跑" : "")],
+    [/^Best (\d+)(?:st|nd|rd|th)$/i, "最佳成绩：第 $1 名"],
+
     [/^(\d+) races$/i, "$1 场比赛"],
     [/^RACE (\d+) OF (\d+)$/i, "第 $1 场，共 $2 场"],
     [/^Record ([\d:.]+) · best lap ([\d:.]+)$/i, "纪录 $1 · 最佳圈速 $2"],
@@ -320,8 +345,8 @@ globalThis.PlayLinkChinese.install({
     [/^Hi, (.+)!$/i, "你好，$1！"],
     [/^([\d.]+) m · (\d+) laps?$/i, "$1 米 · $2 圈"],
     [/^(\d+) laps?$/i, "$1 圈"],
-    [/^(.+)'s kart$/i, "$1 的赛车"],
-    [/^(.+) WINS!?$/i, "$1 获胜！"],
+    [/^(.+)'s kart$/i, (_, name) => kartRushDriver(name) + "的赛车"],
+    [/^(.+) WINS!?$/i, (_, name) => kartRushDriver(name) + "获胜！"],
     [/^Best Grand Prix: (\d+)(?:st|nd|rd|th)$/i, "大奖赛最佳：第 $1 名"],
     [/^(\d+)(?:st|nd|rd|th)$/i, "第 $1 名"],
     [/^LAP ([\d\/ ]+)$/i, "圈数 $1"],
