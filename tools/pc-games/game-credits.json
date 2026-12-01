@@ -300,5 +300,11 @@
     "titleEn": "Underleaf",
     "author": "PlayLink",
     "source": "https://github.com/ecojust/PlayLink/tree/master/game-library/web/micro-wilds"
+  },
+  "harbor-kitchen": {
+    "title": "码头晚班",
+    "titleEn": "Harbor Kitchen",
+    "author": "PlayLink",
+    "source": "https://github.com/ecojust/PlayLink/tree/master/game-library/web/harbor-kitchen"
   }
 }

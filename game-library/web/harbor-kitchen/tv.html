@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script src="../playlink-gamepad.js"></script>
+<script type="module" src="./game.js"></script>
+<title>码头晚班 · Harbor Kitchen</title>
+</head>
+<body>
+<main>
+<header><div><b id="title">码头晚班</b><small> HARBOR KITCHEN</small></div><button id="pause" aria-label="暂停 / Pause">Ⅱ</button></header>
+<section id="stage">
+<canvas width="1100" height="680" aria-label="渡轮厨房 / Ferry kitchen"></canvas>
+<div id="overlay">
+<div class="panel">
+<p class="route" id="route">渡轮 07 · 夜间航线</p>
+<h1 id="heading">码头晚班</h1>
+<p id="summary">在靠岸前，把热汤送到乘客手中。</p>
+<div id="modes"><button id="solo">单人切换</button><button id="duo">双人同屏</button></div>
+<p class="instruction" id="instruction"></p>
+</div>
+</div>
+</section>
+<footer id="legend"></footer>
+</main>
+</body>
+</html>
