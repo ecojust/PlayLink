@@ -1,11 +1,16 @@
 diff --git a/index.html b/index.html
-index 571d426..9442642 100644
+index 571d426..38e0f52 100644
 --- a/index.html
 +++ b/index.html
-@@ -9,3 +8,0 @@
+@@ -6 +6 @@
+-<title>长风 · Long Wind</title>
++<title>长风</title>
+@@ -8,4 +8 @@
+-<meta name="description" content="A lone swordsman on a golden-hour grassland. Real-time three.js.">
 -<link rel="preconnect" href="https://fonts.googleapis.com">
 -<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 -<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
++<meta name="description" content="夕照草原上的独行剑客。">
 diff --git a/src/character/character.js b/src/character/character.js
 index abae2ff..8218402 100644
 --- a/src/character/character.js
@@ -73,3 +78,311 @@ index cf03510..bb20955 100644
 @@ -62 +63 @@ const CLOTH_ALL = typeof location !== 'undefined' && new URLSearchParams(locatio
 -const NO_MOCAP = typeof location !== 'undefined' && new URLSearchParams(location.search).get('crowdmocap') === '0';   // debug: procedural gait
 +const NO_MOCAP = !publishedAssets || typeof location !== 'undefined' && new URLSearchParams(location.search).get('crowdmocap') === '0';   // debug: procedural gait
+diff --git a/src/ui/screens.js b/src/ui/screens.js
+index 4e7130e..25a8a01 100644
+--- a/src/ui/screens.js
++++ b/src/ui/screens.js
+@@ -10,5 +10,5 @@ export const WAVES = [
+-  { tt: '风起', en: 'The wind rises' },
+-  { tt: '草动', en: 'The grass stirs' },
+-  { tt: '剑鸣', en: 'The sword sings' },
+-  { tt: '云散', en: 'The clouds part' },
+-  { tt: '雁回', en: 'The geese return' },
++  { tt: '风起', en: '长风初起' },
++  { tt: '草动', en: '草木惊动' },
++  { tt: '剑鸣', en: '长剑清鸣' },
++  { tt: '云散', en: '云开雾散' },
++  { tt: '雁回', en: '群雁归来' },
+@@ -16,2 +16,2 @@ export const WAVES = [
+-export const BOSS_WAVE = { no: '终回', tt: '长风', en: 'The long wind' };
+-export const WAVE_EN = { 风起: 'The wind rises', 草动: 'The grass stirs', 剑鸣: 'The sword sings', 云散: 'The clouds part', 长风: 'The long wind', 雁回: 'The geese return', 风定: 'The field falls still' };
++export const BOSS_WAVE = { no: '终回', tt: '长风', en: '长风万里' };
++export const WAVE_EN = { 风起: '长风初起', 草动: '草木惊动', 剑鸣: '长剑清鸣', 云散: '云开雾散', 长风: '长风万里', 雁回: '群雁归来', 风定: '天地归静' };
+@@ -21,4 +21,4 @@ export const BOSS_NAMES = {
+-  swordmaster: { name: '寒山客', sub: 'Swordmaster of Cold Mountain' },
+-  boss: { name: '寒山客', sub: 'Swordmaster of Cold Mountain' },
+-  bandit_heavy: { name: '断岳', sub: 'The Mountain-Breaker' },
+-  assassin: { name: '夜枭', sub: 'The Night Owl' },
++  swordmaster: { name: '寒山客', sub: '寒山剑客' },
++  boss: { name: '寒山客', sub: '寒山剑客' },
++  bandit_heavy: { name: '断岳', sub: '破山力士' },
++  assassin: { name: '夜枭', sub: '暗夜行者' },
+@@ -28,11 +28,11 @@ export const CONTROLS = [
+-  ['W A S D', '行', 'move'],
+-  ['Mouse', '顾', 'look'],
+-  ['LMB', '斩', 'strike'],
+-  ['Hold LMB', '劈', 'heavy'],
+-  ['RMB', '格', 'block · parry on impact'],
+-  ['Space', '闪', 'dodge'],
+-  ['Shift', '疾', 'sprint'],
+-  ['Q · Tab', '锁', 'lock on'],
+-  ['E', '气', 'sword qi'],
+-  ['F', '剑', 'draw · sheathe'],
+-  ['Esc', '歇', 'pause'],
++  ['W A S D', '行', '移动'],
++  ['鼠标', '顾', '环视'],
++  ['鼠标左键', '斩', '轻击'],
++  ['按住鼠标左键', '劈', '重击'],
++  ['鼠标右键', '格', '格挡，命中瞬间可招架'],
++  ['空格', '闪', '闪避'],
++  ['Shift', '疾', '疾跑'],
++  ['Q · Tab', '锁', '锁定目标'],
++  ['E', '气', '剑气'],
++  ['F', '剑', '拔剑／收剑'],
++  ['Esc', '歇', '暂停'],
+@@ -45,3 +45,3 @@ export const VICTORY = {
+-  en: 'Ten paces, and a man falls; a thousand li, and no trace remains.<br>The deed done, he shakes out his robe and goes, keeping his name and self unknown.',
+-  src: 'Li Bai · The Wandering Swordsman',
+-  go: ['再战', 'ride on'],
++  en: '十步杀一人，千里不留行。<br>事了拂衣去，深藏身与名。',
++  src: '李白《侠客行》',
++  go: ['再战', '再战一场'],
+@@ -51,3 +51,3 @@ export const DEFEAT = {
+-  en: 'The wind sighs, and the waters of the Yi run cold;<br>the warrior sets out, and does not return.',
+-  src: 'Song of the Yi River',
+-  go: ['再起', 'rise again'],
++  en: '风萧萧兮易水寒，<br>壮士一去兮不复还。',
++  src: '《易水歌》',
++  go: ['再起', '重新启程'],
+@@ -94,2 +94,2 @@ ${FILTERS}
+-  <div class="en"><b>LONG WIND</b><i>the wind arrives before the blade</i></div>
+-  <div class="go"><div class="ln m"></div><div class="t"><b>点击 · 启程</b><i>click to begin</i></div><div class="ln r m"></div></div>
++  <div class="en"><b>长风</b><i>风行于先，剑随其后</i></div>
++  <div class="go"><div class="ln m"></div><div class="t"><b>点击 · 启程</b><i>开始游戏</i></div><div class="ln r m"></div></div>
+@@ -101 +101 @@ ${FILTERS}
+-    <div class="hd">歇<small>PAUSED</small></div>
++    <div class="hd">歇<small>已暂停</small></div>
+@@ -103,5 +103,5 @@ ${FILTERS}
+-      <button data-act="resume"><b>继续</b><i>resume</i></button>
+-      <button data-act="restart"><b>重来</b><i>restart</i></button>
+-      <button data-act="controls"><b>招式</b><i>controls</i></button>
+-      <div class="vol"><b>声</b><div class="sl"><div class="tr m"></div><div class="fl m"></div></div><i>volume</i></div>
+-      <div class="qual"><b>画</b><span class="qo" data-q="low">流畅</span><span class="qo" data-q="med">均衡</span><span class="qo" data-q="high">极致</span><i>quality</i></div>
++      <button data-act="resume"><b>继续</b><i>继续游戏</i></button>
++      <button data-act="restart"><b>重来</b><i>重新开始</i></button>
++      <button data-act="controls"><b>招式</b><i>操作说明</i></button>
++      <div class="vol"><b>声</b><div class="sl"><div class="tr m"></div><div class="fl m"></div></div><i>音量</i></div>
++      <div class="qual"><b>画</b><span class="qo" data-q="low">流畅</span><span class="qo" data-q="med">均衡</span><span class="qo" data-q="high">极致</span><i>画质</i></div>
+@@ -111 +111 @@ ${FILTERS}
+-  <div class="ft">the grass waits · the wind does not</div>
++  <div class="ft">草木静待，长风不息</div>
+diff --git a/src/scenes/bamboo.js b/src/scenes/bamboo.js
+index e9d79df..d14429d 100644
+--- a/src/scenes/bamboo.js
++++ b/src/scenes/bamboo.js
+@@ -11 +11 @@ export default async function (app) {
+-  app.progress(0.05, '天 · sky');
++  app.progress(0.05, '天空');
+@@ -15 +15 @@ export default async function (app) {
+-  app.progress(0.2, '地 · earth');
++  app.progress(0.2, '大地');
+@@ -26 +26 @@ export default async function (app) {
+-  app.progress(0.5, '竹 · bamboo');
++  app.progress(0.5, '竹林');
+diff --git a/src/scenes/citizens.js b/src/scenes/citizens.js
+index 416a523..ed261d2 100644
+--- a/src/scenes/citizens.js
++++ b/src/scenes/citizens.js
+@@ -22 +22 @@ export default async function (app) {
+-  await step(0.05, '天 · sky');
++  await step(0.05, '天空');
+@@ -31 +31 @@ export default async function (app) {
+-  await step(0.15, '地 · earth');
++  await step(0.15, '大地');
+@@ -36 +36 @@ export default async function (app) {
+-    await step(0.4, '街 · street');
++    await step(0.4, '街道');
+diff --git a/src/scenes/combat.js b/src/scenes/combat.js
+index c9b7b58..70c32f6 100644
+--- a/src/scenes/combat.js
++++ b/src/scenes/combat.js
+@@ -37 +37 @@ export default async function (app) {
+-  await step(0.05, '天 · sky');
++  await step(0.05, '天空');
+@@ -39 +39 @@ export default async function (app) {
+-  await step(0.15, '地 · earth');
++  await step(0.15, '大地');
+@@ -42 +42 @@ export default async function (app) {
+-    await step(0.28, '山 · mountains');
++    await step(0.28, '群山');
+@@ -47 +47 @@ export default async function (app) {
+-  await step(0.42, '风 · wind');
++  await step(0.42, '风场');
+@@ -51 +51 @@ export default async function (app) {
+-    await step(0.5, '草 · grass');
++    await step(0.5, '草原');
+@@ -56 +56 @@ export default async function (app) {
+-  await step(0.7, '尘 · motes');
++  await step(0.7, '微尘');
+@@ -59 +59 @@ export default async function (app) {
+-  await step(0.8, '声 · sound');
++  await step(0.8, '音效');
+@@ -63 +63 @@ export default async function (app) {
+-  await step(0.88, '剑 · sword');
++  await step(0.88, '剑术');
+diff --git a/src/scenes/full.js b/src/scenes/full.js
+index 9a69e57..8d063b0 100644
+--- a/src/scenes/full.js
++++ b/src/scenes/full.js
+@@ -40 +40 @@ export default async function (app) {
+-  await step(0.05, '天 · sky');
++  await step(0.05, '天空');
+@@ -47 +47 @@ export default async function (app) {
+-  await step(0.14, '地 · earth');
++  await step(0.14, '大地');
+@@ -49 +49 @@ export default async function (app) {
+-  await step(0.28, '山 · mountains');
++  await step(0.28, '群山');
+@@ -51 +51 @@ export default async function (app) {
+-  await step(0.34, '石 · stone');
++  await step(0.34, '岩石');
+@@ -55 +55 @@ export default async function (app) {
+-  await step(0.44, '风 · wind');
++  await step(0.44, '风场');
+@@ -57 +57 @@ export default async function (app) {
+-  await step(0.5, '草 · grass');
++  await step(0.5, '草原');
+@@ -64 +64 @@ export default async function (app) {
+-  await step(0.6, '花 · flowers');
++  await step(0.6, '花卉');
+@@ -66 +66 @@ export default async function (app) {
+-  await step(0.66, BI.bamboo ? '竹 · bamboo' : '树 · tree');
++  await step(0.66, BI.bamboo ? '竹林' : '树木');
+@@ -82 +82 @@ export default async function (app) {
+-    await step(0.69, '街 · street');
++    await step(0.69, '街道');
+@@ -85 +85 @@ export default async function (app) {
+-  await step(0.72, '尘 · motes');
++  await step(0.72, '微尘');
+@@ -94 +94 @@ export default async function (app) {
+-  await step(0.8, '声 · sound');
++  await step(0.8, '音效');
+@@ -98 +98 @@ export default async function (app) {
+-  await step(0.86, '剑 · sword');
++  await step(0.86, '剑术');
+diff --git a/src/scenes/grass.js b/src/scenes/grass.js
+index f07d589..b22b7d8 100644
+--- a/src/scenes/grass.js
++++ b/src/scenes/grass.js
+@@ -44 +44 @@ export default async function (app) {
+-  app.progress(0.05, '天 · sky');
++  app.progress(0.05, '天空');
+@@ -47 +47 @@ export default async function (app) {
+-  app.progress(0.15, '地 · earth');
++  app.progress(0.15, '大地');
+@@ -52 +52 @@ export default async function (app) {
+-  app.progress(0.35, '风 · wind');
++  app.progress(0.35, '风场');
+@@ -55 +55 @@ export default async function (app) {
+-  app.progress(0.45, '草 · grass');
++  app.progress(0.45, '草原');
+@@ -59 +59 @@ export default async function (app) {
+-  app.progress(0.6, '花 · flowers');
++  app.progress(0.6, '花卉');
+@@ -62 +62 @@ export default async function (app) {
+-  app.progress(0.75, '树 · tree');
++  app.progress(0.75, '树木');
+diff --git a/src/scenes/post.js b/src/scenes/post.js
+index 00a0885..6a1bf3e 100644
+--- a/src/scenes/post.js
++++ b/src/scenes/post.js
+@@ -25 +25 @@ export default async function (app) {
+-  app.progress(0.05, '天 · sky');
++  app.progress(0.05, '天空');
+@@ -28 +28 @@ export default async function (app) {
+-  app.progress(0.2, '地 · earth');
++  app.progress(0.2, '大地');
+@@ -45 +45 @@ export default async function (app) {
+-  app.progress(0.4, '草 · grass');
++  app.progress(0.4, '草原');
+@@ -56 +56 @@ export default async function (app) {
+-  app.progress(0.6, '剑 · sword');
++  app.progress(0.6, '剑术');
+@@ -69 +69 @@ export default async function (app) {
+-  app.progress(0.7, '石 · stone');
++  app.progress(0.7, '岩石');
+diff --git a/src/scenes/rain.js b/src/scenes/rain.js
+index 0e0ce8e..9e1400a 100644
+--- a/src/scenes/rain.js
++++ b/src/scenes/rain.js
+@@ -23 +23 @@ export default async function (app) {
+-  await step(0.05, '天 · sky');
++  await step(0.05, '天空');
+@@ -29 +29 @@ export default async function (app) {
+-  await step(0.15, '地 · earth');
++  await step(0.15, '大地');
+@@ -33 +33 @@ export default async function (app) {
+-    await step(0.5, '草 · grass');
++    await step(0.5, '草原');
+@@ -40 +40 @@ export default async function (app) {
+-    await step(0.6, '竹 · bamboo');
++    await step(0.6, '竹林');
+diff --git a/src/scenes/sky.js b/src/scenes/sky.js
+index a32e943..dce0cd9 100644
+--- a/src/scenes/sky.js
++++ b/src/scenes/sky.js
+@@ -47 +47 @@ export default async function (app) {
+-  app.progress(0.1, '天 · sky');
++  app.progress(0.1, '天空');
+@@ -50 +50 @@ export default async function (app) {
+-  app.progress(0.25, '地 · earth');
++  app.progress(0.25, '大地');
+diff --git a/src/scenes/terrain.js b/src/scenes/terrain.js
+index 99b81e2..de04bb1 100644
+--- a/src/scenes/terrain.js
++++ b/src/scenes/terrain.js
+@@ -46 +46 @@ export default async function (app) {
+-  await step(0.05, '天 · sky');
++  await step(0.05, '天空');
+@@ -49 +49 @@ export default async function (app) {
+-  await step(0.15, '地 · earth');
++  await step(0.15, '大地');
+@@ -53 +53 @@ export default async function (app) {
+-  await step(0.55, '山 · mountains');
++  await step(0.55, '群山');
+@@ -55 +55 @@ export default async function (app) {
+-  await step(0.65, '石 · stone');
++  await step(0.65, '岩石');
+@@ -62 +62 @@ export default async function (app) {
+-    await step(0.86, '草 · grass');
++    await step(0.86, '草原');
+diff --git a/src/scenes/town.js b/src/scenes/town.js
+index 4ca3de2..c9e1915 100644
+--- a/src/scenes/town.js
++++ b/src/scenes/town.js
+@@ -32 +32 @@ export default async function (app) {
+-  app.progress(0.05, '天 · sky');
++  app.progress(0.05, '天空');
+@@ -43 +43 @@ export default async function (app) {
+-  app.progress(0.2, '地 · earth');
++  app.progress(0.2, '大地');
+diff --git a/src/scenes/ui.js b/src/scenes/ui.js
+index 6e7a632..07e70f5 100644
+--- a/src/scenes/ui.js
++++ b/src/scenes/ui.js
+@@ -41 +41 @@ export default async function (app) {
+-  app.progress(0.1, '天 · sky');
++  app.progress(0.1, '天空');
+@@ -43 +43 @@ export default async function (app) {
+-  app.progress(0.25, '地 · earth');
++  app.progress(0.25, '大地');
+@@ -47 +47 @@ export default async function (app) {
+-    app.progress(0.45, '草 · grass');
++    app.progress(0.45, '草原');
+@@ -71 +71 @@ export default async function (app) {
+-  app.progress(0.8, '声 · sound');
++  app.progress(0.8, '音效');
+diff --git a/src/ui/hud.js b/src/ui/hud.js
+index 05bff0c..d073514 100644
+--- a/src/ui/hud.js
++++ b/src/ui/hud.js
+@@ -420 +420 @@ export function createHUD(app, opts = {}) {
+-  on('wave:clear', (p) => { if (!p?.final) banner('风定', { no: '', en: 'The field falls still', seal: false, hold: 2.6 }); });
++  on('wave:clear', (p) => { if (!p?.final) banner('风定', { no: '', en: '天地归静', seal: false, hold: 2.6 }); });
+diff --git a/src/ui/touch.js b/src/ui/touch.js
+index 8008104..38c6f2e 100644
+--- a/src/ui/touch.js
++++ b/src/ui/touch.js
+@@ -72 +72 @@ export function createTouchControls(app, { game, hud } = {}) {
+-  rot.innerHTML = '<i class="ph"></i><b>横屏游玩更佳</b><em>best played sideways</em>';
++  rot.innerHTML = '<i class="ph"></i><b>横屏游玩更佳</b><em>建议横屏游玩</em>';

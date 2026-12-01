@@ -6,10 +6,7 @@
     if (failed) return;
     failed = true;
     var english = false;
-    try {
-      english = root.AlienShooterHost ? JSON.parse(root.AlienShooterHost.getInfo()).language.indexOf("en") === 0
-        : /(?:^|[?&])lang=en(?:&|$)/.test(root.location.search);
-    } catch (_) {}
+
     var panel = document.getElementById("game-loading");
     panel.hidden = false;
     panel.setAttribute("data-failed", "true");

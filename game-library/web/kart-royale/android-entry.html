@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head><script src="../playlink-gamepad.js"></script>
     <meta charset="utf-8" />
     <!-- viewport-fit=cover so env(safe-area-inset-*) reports real values on
@@ -8,7 +8,7 @@
          the `touch-action: none` below is what actually stops pinch-zoom, along
          with the gesture handlers in src/core/Input.ts. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <title>Kart Royale</title>
+    <title>海湾卡丁车</title>
 
     <!-- Add to Home Screen, which on a phone is worth more than it sounds.
          Safari's toolbar and tab strip occupy roughly the top 220px of a
@@ -65,10 +65,7 @@
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -108,9 +105,6 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -175,8 +169,8 @@ globalThis.PlayLinkChinese.install({
     "RUSH": "冲刺",
     "rush": "冲刺",
     "ROYALE": "争霸赛",
-    "Kart Royale": "Kart Royale",
-    "KART ROYALE": "Kart Royale",
+    "Kart Royale": "海湾卡丁车",
+    "KART ROYALE": "海湾卡丁车",
     "GRAND PRIX": "大奖赛",
     "Throttle": "油门",
     "GAS": "油门",
@@ -365,7 +359,7 @@ globalThis.PlayLinkChinese.install({
     "Lap 1": "第 1 圈",
     "Rotate your device": "请旋转设备",
     "rotate your device": "请旋转设备",
-    "Kart Royale plays in landscape.": "请横屏游玩Kart Royale。",
+    "Kart Royale plays in landscape.": "请横屏游玩海湾卡丁车。",
     "D-pad Focus   A Select   B Back   X / Y Previous / Next   START Back": "方向键选择 · A 确认 · B 返回 · X / Y 上一项 / 下一项 · START 返回",
     "↑ / A Gas   ↓ Brake   ← → Steer   B Drift   X Item   Y Look back   START Pause": "↑ / A 油门 · ↓ 刹车 · ← → 转向 · B 漂移 · X 道具 · Y 回看 · START 暂停",
     "Total": "总计",
@@ -476,7 +470,7 @@ globalThis.PlayLinkChinese.install({
          as a hang. -->
     <div id="boot">
       <div class="boot-in">
-        <div class="boot-mark">KART<span>ROYALE</span></div>
+        <div class="boot-mark">海湾<span>卡丁车</span></div>
         <div class="boot-bar"><i></i></div>
         <div class="boot-step">starting up</div>
       </div>

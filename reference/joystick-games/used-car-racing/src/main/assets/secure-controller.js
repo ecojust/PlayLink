@@ -19,7 +19,7 @@
     createSocket: function (url) { return new WebSocket(url); }
   };
   var $ = function (id) { return document.getElementById(id); };
-  var english = new URL(location.href).searchParams.get('lang') === 'en';
+  var english = document.documentElement.lang === 'en';
   var words = english ? {
     eyebrow: 'THIS TV ONLY · NO INTERNET REQUIRED', title: 'Set up gyroscope steering',
     intro: 'The virtual stick works now. To use your phone’s motion sensors, first trust this TV’s local certificate in your phone settings. The controller then connects directly to the TV using HTTPS.',

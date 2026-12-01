@@ -1,9 +1,9 @@
 // Bounds and landing surfaces are shared by the 3D props and movement.
 export const home = { x: -10.8, z: 1.15 };
 export const supplies = [
-  { id: 'button', x: -4.4, z: -0.45, top: 1.6, zh: '纽扣', en: 'Button' },
-  { id: 'thread', x: 1.35, z: 0.05, top: 2.7, zh: '线团', en: 'Thread' },
-  { id: 'patch', x: 9.75, z: -0.9, top: 3.95, zh: '补丁', en: 'Patch' },
+  { id: 'button', x: -4.4, z: -0.45, top: 1.6, zh: '纽扣' },
+  { id: 'thread', x: 1.35, z: 0.05, top: 2.7, zh: '线团' },
+  { id: 'patch', x: 9.75, z: -0.9, top: 3.95, zh: '补丁' },
 ];
 
 export const platforms = [

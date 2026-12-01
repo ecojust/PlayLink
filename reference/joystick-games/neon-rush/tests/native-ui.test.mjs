@@ -114,8 +114,8 @@ test('actual bundle honors the synthetic native bridge, address, panel and langu
     for(const name of ['game.js','game-model.js','rush-theme.css'])assert.equal(sourceAssetHashes[name],sha256(await readFile(new URL('../src/main/assets/'+name,import.meta.url))),'Extracted game asset matches current production output: '+name);
     for(const name of ['tv.html','tv.css','runtime.js','renderer.js'])assert.equal(sourceAssetHashes[name],sha256(await readFile(new URL('../../../game-kit/web/'+name,import.meta.url))),'Extracted shared asset matches current production source: '+name);
     browser=await launch(); report.environment.browser=await browser.version();
-    context=await browser.newContext({viewport:viewports[1],locale:'zh-CN',deviceScaleFactor:1});
-    // Deliberately use a Chinese browser locale: English must come from getInfo().
+    context=await browser.newContext({viewport:viewports[1],locale:'en-US',deviceScaleFactor:1});
+    // An English browser and native host should still open a new game in Chinese.
     await context.addInitScript(({url,qr}) => {
       Object.defineProperty(window,'PureGameHost',{value:Object.freeze({
         getInfo:()=>JSON.stringify({language:'en',url,qr}),
@@ -144,41 +144,41 @@ test('actual bundle honors the synthetic native bridge, address, panel and langu
     page.on('requestfailed',request=>network.push({url:request.url(),error:request.failure()?.errorText}));
     page.on('framenavigated',frame=>{if(frame===page.mainFrame())report.navigations.push(frame.url());});
     await page.goto(entryUrl,{waitUntil:'load'}); await ready();
-    await check('fresh native English locale retains the LAN address and supplied image',async()=>{
+    await check('fresh game starts in Chinese on an English device and retains its LAN address and QR code',async()=>{
       assert.equal((await snapshot(page)).phase,'menu');
-      assert.equal(await page.locator('html').getAttribute('lang'),'en');
-      assert.equal(await page.locator('#title').textContent(),'Neon Rush');
+      assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+      assert.equal(await page.locator('#title').textContent(),'霓虹飞车');
       assert.equal(await page.evaluate(()=>localStorage.getItem('neon-rush.language')),null,'Fresh fixture has no saved language');
       assert.equal(await page.locator('#room-address').textContent(),displayAddress,'Keep real address and remove room query');
       assert.equal(await page.locator('#qr').getAttribute('src'),qrImage);
       assert.ok(await page.locator('#qr').isVisible());assert.equal(await page.locator('#qr-empty').isVisible(),false);
-      await panel(true);verifyErrors(session);return {language:'en',address:displayAddress,phase:'menu'};
+      await panel(true);verifyErrors(session);return {language:'zh',address:displayAddress,phase:'menu'};
     });
     await check('native menu automatically shows all panel text at 960 and 1280',async()=>{
-      const results=[];for(const viewport of viewports)results.push(await layout('menu','en',viewport));return results;
+      const results=[];for(const viewport of viewports)results.push(await layout('menu','zh',viewport));return results;
     });
     await check('ordinary start hides the panel and P pause restores it without advancing the race',async()=>{
       await tap(page,'Enter');await page.waitForFunction(()=>PlayLinkQA.snapshot().phase==='playing'&&!PlayLinkQA.snapshot().paused);
-      await panel(false);await capture('en-playing-1280x720');
+      await panel(false);await capture('zh-playing-1280x720');
       await tap(page,'p');await page.waitForFunction(()=>PlayLinkQA.snapshot().paused);await panel(true);
       const before=await snapshot(page);await delay(250);const after=await snapshot(page);
       assert.equal(after.tick,before.tick);assert.deepEqual(after.model,before.model,'Pause freezes the actual model');
-      const results=[];for(const viewport of viewports)results.push(await layout('paused','en',viewport));
+      const results=[];for(const viewport of viewports)results.push(await layout('paused','zh',viewport));
       await tap(page,'p');await page.waitForFunction(()=>!PlayLinkQA.snapshot().paused);await panel(false);
       await tap(page,'p');await page.waitForFunction(()=>PlayLinkQA.snapshot().paused);await panel(true);
       return {pausedTick:before.tick,layouts:results};
     });
-    await check('clicking language reloads the exact native URL and persists Chinese over native English',async()=>{
+    await check('clicking language reloads the exact native URL and persists the player’s English preference',async()=>{
       const navigationsBefore=report.navigations.length;
       await Promise.all([page.waitForEvent('load'),page.locator('#rush-language-button').click()]);await ready();
       assert.equal(page.url(),entryUrl);assert.equal(new URL(page.url()).search,'');assert.equal(new URL(page.url()).hash,'');
       assert.equal(report.navigations.length,navigationsBefore+1,'Actual document reload occurred');
       assert.equal(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type),'reload');
-      assert.equal(await page.evaluate(()=>localStorage.getItem('neon-rush.language')),'zh');
-      assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');assert.equal(await page.locator('#title').textContent(),'霓虹飞车');
+      assert.equal(await page.evaluate(()=>localStorage.getItem('neon-rush.language')),'en');
+      assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('#title').textContent(),'Neon Rush');
       assert.equal((await snapshot(page)).phase,'menu');assert.equal(await page.locator('#room-address').textContent(),displayAddress);await panel(true);
-      const results=[];for(const viewport of viewports)results.push(await layout('menu','zh',viewport));
-      verifyErrors(session);return {url:page.url(),storedLanguage:'zh',navigationType:'reload',layouts:results};
+      const results=[];for(const viewport of viewports)results.push(await layout('menu','en',viewport));
+      verifyErrors(session);return {url:page.url(),storedLanguage:'en',navigationType:'reload',layouts:results};
     });
     assert.deepEqual(await sourceHashes(assets),sourceAssetHashes,'Tested assets are unchanged');
     assert.ok(Object.keys(report.servedAssets).includes('game.js')&&Object.keys(report.servedAssets).includes('runtime.js'),'Executed real bundled game and shared runtime');

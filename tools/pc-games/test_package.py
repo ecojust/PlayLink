@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -5,6 +6,7 @@ import zipfile
 from pathlib import Path
 
 import package
+from test_player_assets import localized_fixture
 
 
 class PortablePackageTests(unittest.TestCase):
@@ -44,7 +46,7 @@ class PortablePackageTests(unittest.TestCase):
 
     def test_windows_and_unix_text_checkouts_produce_the_same_archive(self):
         source = Path(__file__).resolve().parents[2]
-        names = ('launcher.py', 'host.py', 'pc-bridge.js', 'requirements.txt', 'catalog.json')
+        names = ('launcher.py', 'host.py', 'player_assets.py', 'pc-bridge.js', 'requirements.txt', 'catalog.json')
         paths = [Path('tools/pc-games') / name for name in names]
         paths.extend((Path('tools/readme-app-games.json'), Path('LICENSE'), Path('playlink-joystick/playlink-gamepad.js')))
         with tempfile.TemporaryDirectory() as temporary:
@@ -53,6 +55,16 @@ class PortablePackageTests(unittest.TestCase):
                 destination = root / path
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes((source / path).read_bytes().replace(b'\r\n', b'\n'))
+            catalog_file = root / 'tools/pc-games/catalog.json'
+            games = json.loads(catalog_file.read_bytes())
+            for game in games:
+                path = root / game['url'].removeprefix(package.REPOSITORY_RAW)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(path, 'w') as apk:
+                    apk.writestr('assets/tv.html', '<head></head>Play')
+                game.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), bytes=path.stat().st_size)
+                localized_fixture(root, game)
+            catalog_file.write_text(json.dumps(games))
             revision = 'a' * 40
             unix = package.build(root / 'unix', root, revision).read_bytes()
             for path in paths:
@@ -61,7 +73,8 @@ class PortablePackageTests(unittest.TestCase):
             windows = package.build(root / 'windows', root, revision)
             self.assertEqual(unix, windows.read_bytes())
             with zipfile.ZipFile(windows) as bundle:
-                self.assertEqual(set(bundle.namelist()), {*names, 'LICENSE', 'playlink-gamepad.js'})
+                self.assertEqual(set(bundle.namelist()), {*names, 'LICENSE', 'playlink-gamepad.js',
+                                                         *(f"players/{game['id']}.zip" for game in games)})
                 self.assertTrue(all(entry.create_system == 3 for entry in bundle.infolist()))
                 catalog = windows.parent / 'portable-inputs' / 'catalog.json'
                 self.assertEqual(bundle.read('catalog.json'), catalog.read_bytes())

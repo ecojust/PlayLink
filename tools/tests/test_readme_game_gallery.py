@@ -26,7 +26,7 @@ class WebGameGalleryTests(unittest.TestCase):
         catalog = {'version': 1, 'groups': groups, 'shared': [], 'games': [comet, ridge, birch]}
         for locale, count, headings, query in [
                 ('zh', '3 款游戏', ['山道（2）', '太空（1）'], ''),
-                ('en', '3 games', ['Trails (2)', 'Space (1)'], '?lang=en')]:
+                ('en', '3 games', ['Trails (2)', 'Space (1)'], '')]:
             with self.subTest(locale=locale):
                 markup = game_index(catalog, locale)
                 self.assertIn(count, markup)
@@ -39,7 +39,7 @@ class WebGameGalleryTests(unittest.TestCase):
                 for cell, game in zip(cells, [ridge, birch, comet]):
                     slug = game['id']
                     self.assertEqual(re.findall(r'<a\b[^>]*href="([^"]+)"', cell),
-                                     [game.get('playUrl', f'https://apps.b14f.com/game-library/web/{slug}/tv.html') + query])
+                                     [game.get('playUrl', f'https://ecojust.github.io/PlayLink/games/{slug}/tv.html') + query])
                     self.assertEqual(re.findall(r'<img\b[^>]*src="([^"]+)"', cell),
                                      [f'game-library/web/{slug}/thumb.png'])
                     self.assertRegex(cell, r'(?s)^<a\b[^>]*>.*?<img\b.*?</a>$')

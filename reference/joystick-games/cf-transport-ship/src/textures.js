@@ -203,14 +203,14 @@ function deckTextures() {
 
 // ============== 集装箱 ==============
 export const CONTAINER_COLORS = [
-  { name: 'blue', rgb: [38, 72, 118], text: 'GLOBAL RISK', tc: '#e8e8e2' },
-  { name: 'red', rgb: [132, 40, 32], text: 'LENSVELD', tc: '#efeae0' },
-  { name: 'green', rgb: [52, 92, 60], text: 'TRANSLINE', tc: '#e8e8e0' },
-  { name: 'rust', rgb: [128, 70, 42], text: 'ORIENT CARGO', tc: '#f0e6d8' },
-  { name: 'gray', rgb: [112, 118, 120], text: 'NORDSEE', tc: '#1d2a44' },
-  { name: 'teal', rgb: [36, 102, 104], text: 'OCEAN STAR', tc: '#f2f2ea' },
-  { name: 'orange', rgb: [184, 96, 36], text: 'KESTREL LINE', tc: '#fdf6ea' },
-  { name: 'cream', rgb: [176, 164, 132], text: 'BLACK LIST', tc: '#2a2a2a' },
+  { name: 'blue', rgb: [38, 72, 118], text: '保卫者', tc: '#e8e8e2' },
+  { name: 'red', rgb: [132, 40, 32], text: '伦斯费尔德', tc: '#efeae0' },
+  { name: 'green', rgb: [52, 92, 60], text: '泛航海运', tc: '#e8e8e0' },
+  { name: 'rust', rgb: [128, 70, 42], text: '东方货运', tc: '#f0e6d8' },
+  { name: 'gray', rgb: [112, 118, 120], text: '北海', tc: '#1d2a44' },
+  { name: 'teal', rgb: [36, 102, 104], text: '海洋之星', tc: '#f2f2ea' },
+  { name: 'orange', rgb: [184, 96, 36], text: '红隼航运', tc: '#fdf6ea' },
+  { name: 'cream', rgb: [176, 164, 132], text: '潜伏者', tc: '#2a2a2a' },
 ];
 
 function corrugationHeight(W, H, ribs, railFrac, postFrac) {
@@ -380,7 +380,7 @@ function woodCrate(seed, variant) {
     const pos = [[frame / 2, frame + s * (S - 2 * frame) / 3], [S - frame / 2, frame + s * (S - 2 * frame) / 3], [frame + s * (S - 2 * frame) / 3, frame / 2], [frame + s * (S - 2 * frame) / 3, S - frame / 2]][t];
     ctx.beginPath(); ctx.arc(pos[0], pos[1], 3, 0, 7); ctx.fill();
   }
-  const labels = ['FRAGILE', 'CF-07', 'HANDLE WITH CARE', 'NO.36', '易碎物品', 'LAGOS'];
+  const labels = ['易碎', 'CF-07', '小心轻放', '36 号', '易碎物品', '拉各斯'];
   weatheredText(ctx, labels[seed % labels.length], S / 2, S / 2 + (variant === 1 ? 0 : 60), `bold ${labels[seed % labels.length].length > 8 ? 34 : 54}px "Arial Black", Impact, sans-serif`, 'rgba(25,25,25,0.8)', rnd, 0.5);
   if (seed % 2 === 0) { // 向上箭头
     ctx.fillStyle = 'rgba(25,25,25,0.7)';
@@ -408,8 +408,8 @@ function metalCrate(seed) {
   paintNoise(ctx, S, S, n, (v, r, g, b, i) => { const k = (0.8 + v * 0.3) * (0.7 + hgt[i] * 0.4); return [r * k, g * k, b * k]; });
   ctx.fillStyle = 'rgba(30,30,30,0.8)';
   for (const x of [S * 0.25, S * 0.75]) { ctx.fillRect(x - 22, 32, 44, 26); ctx.fillRect(x - 22, S - 58, 44, 26); }
-  weatheredText(ctx, ['AMMO 7.62', 'CARTRIDGES', 'EXPLOSIVE', 'CF ARMORY'][seed % 4], S / 2, S * 0.45, 'bold 48px "Arial Black", Impact, sans-serif', 'rgba(230,200,60,0.85)', rnd, 0.4);
-  weatheredText(ctx, 'LOT ' + ((rnd() * 9000 + 1000) | 0), S / 2, S * 0.6, 'bold 26px Arial, sans-serif', 'rgba(230,220,180,0.7)', rnd, 0.3);
+  weatheredText(ctx, ['7.62 毫米弹药', '弹药箱', '爆炸品', '军需库'][seed % 4], S / 2, S * 0.45, 'bold 48px "Arial Black", Impact, sans-serif', 'rgba(230,200,60,0.85)', rnd, 0.4);
+  weatheredText(ctx, '批号 ' + ((rnd() * 9000 + 1000) | 0), S / 2, S * 0.6, 'bold 26px Arial, sans-serif', 'rgba(230,220,180,0.7)', rnd, 0.3);
   for (let i = 0; i < 60; i++) {
     ctx.strokeStyle = `rgba(150,150,140,${0.2 + rnd() * 0.3})`;
     const x = rnd() * S, y = rnd() * S;
@@ -650,33 +650,33 @@ function signAtlas() {
     lines.forEach((l, i) => { ctx.font = l[1]; ctx.fillText(l[0], x + w / 2, y + l[2]); });
     if (icon) icon(x, y, w, h);
   };
-  sign(512, 0, 256, 256, '#f2f2ec', '#c0201c', [['禁止烟火', 'bold 40px sans-serif', 200], ['NO SMOKING', 'bold 22px Arial', 236]], (x, y) => {
+  sign(512, 0, 256, 256, '#f2f2ec', '#c0201c', [['禁止烟火', 'bold 40px sans-serif', 200], ['严禁吸烟', 'bold 22px Arial', 236]], (x, y) => {
     ctx.strokeStyle = '#c0201c'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(x + 128, y + 95, 70, 0, 7); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x + 78, y + 45); ctx.lineTo(x + 178, y + 145); ctx.stroke();
     ctx.fillStyle = '#222'; ctx.fillRect(x + 90, y + 88, 70, 14);
   });
   // 2: DANGER (768,0,256,256)
-  sign(768, 0, 256, 256, '#e0b21c', '#111', [['DANGER', 'bold 50px "Arial Black"', 70], ['危险', 'bold 64px sans-serif', 150], ['高压 · 禁止攀爬', 'bold 24px sans-serif', 220]]);
+  sign(768, 0, 256, 256, '#e0b21c', '#111', [['警告', 'bold 50px "Arial Black"', 70], ['危险', 'bold 64px sans-serif', 150], ['高压 · 禁止攀爬', 'bold 24px sans-serif', 220]]);
   // 3: 舱号 (0,128,512,128)
   ctx.fillStyle = '#d9dad4'; ctx.fillRect(0, 128, 512, 128);
   ctx.fillStyle = '#1b2a4a'; ctx.font = 'bold 76px "Arial Black", Impact'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('HOLD No.3', 256, 192);
+  ctx.fillText('3 号货舱', 256, 192);
   // 4: 救生圈标识 / 集合点 (0,256,256,256)
-  sign(0, 256, 256, 256, '#1f8a3a', '#fff', [['集合点', 'bold 50px sans-serif', 190], ['MUSTER STATION', 'bold 20px Arial', 230]], (x, y) => {
+  sign(0, 256, 256, 256, '#1f8a3a', '#fff', [['集合点', 'bold 50px sans-serif', 190], ['应急集合', 'bold 20px Arial', 230]], (x, y) => {
     ctx.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(x + 70 + i * 38, y + 90, 16, 0, 7); ctx.fill(); }
   });
   // 5: 消防 (256,256,256,256)
-  sign(256, 256, 256, 256, '#c0201c', '#fff', [['消防栓', 'bold 56px sans-serif', 170], ['FIRE HYDRANT', 'bold 22px Arial', 225]], (x, y) => {
+  sign(256, 256, 256, 256, '#c0201c', '#fff', [['消防栓', 'bold 56px sans-serif', 170], ['消防设施', 'bold 22px Arial', 225]], (x, y) => {
     ctx.fillStyle = '#fff'; ctx.fillRect(x + 108, y + 40, 40, 70); ctx.fillRect(x + 90, y + 60, 76, 18);
   });
   // 6: 船名 (0,512,1024,160)
   ctx.fillStyle = '#e9ebe6'; ctx.fillRect(0, 512, 1024, 160);
-  ctx.fillStyle = '#12213f'; ctx.font = 'bold 110px "Arial Black", Impact'; ctx.fillText('KESTREL  STAR', 512, 594);
+  ctx.fillStyle = '#12213f'; ctx.font = 'bold 110px "Arial Black", Impact'; ctx.fillText('红隼之星', 512, 594);
   // 7: 集装箱喷漆 GR / BL 大字 (0,672,512,176)
   ctx.fillStyle = '#20252b'; ctx.fillRect(0, 672, 512, 176);
-  ctx.fillStyle = '#d23b2e'; ctx.font = 'bold 120px "Arial Black", Impact'; ctx.fillText('BL', 256, 762);
+  ctx.fillStyle = '#d23b2e'; ctx.font = 'bold 120px "Arial Black", Impact'; ctx.fillText('潜伏者', 256, 762);
   ctx.fillStyle = '#20252b'; ctx.fillRect(512, 672, 512, 176);
-  ctx.fillStyle = '#3a8ee0'; ctx.fillText('GR', 768, 762);
+  ctx.fillStyle = '#3a8ee0'; ctx.fillText('保卫者', 768, 762);
   // 8: 甲板箭头 (512,256,256,256)
   ctx.fillStyle = '#000'; ctx.fillRect(512, 256, 512, 256);
   ctx.fillStyle = 'rgba(235,235,225,0.9)';

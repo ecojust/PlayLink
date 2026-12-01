@@ -1,36 +1,36 @@
 // 武器数据（参考穿越火线手感：步枪首发精准，连射上跳后左右摆动；狙击枪开镜才准）
 export const WEAPONS = {
   ak47: {
-    id: 'ak47', name: 'AK-47', slot: 0, type: 'rifle', auto: true,
+    id: 'ak47', name: 'AK-47 步枪', slot: 0, type: 'rifle', auto: true,
     dmg: 36, headMul: 4.0, limbMul: 0.78, rpm: 600, mag: 30, reserve: 90, reload: 2.45, draw: 0.85,
     speed: 0.93, range: 220, falloff: 0.985, pen: 1.2, armorPen: 0.78,
     spread: { base: 0.0028, move: 0.045, air: 0.16, crouch: 0.6, perShot: 0.0055, max: 0.05, recover: 7 },
     recoil: { up: 0.0105, upMax: 0.11, side: 0.0062, sideStart: 5, recover: 6.5 },
-    sound: 'ak47', hudName: 'AK-47',
+    sound: 'ak47',
   },
   m4a1: {
-    id: 'm4a1', name: 'M4A1', slot: 0, type: 'rifle', auto: true,
+    id: 'm4a1', name: 'M4A1 步枪', slot: 0, type: 'rifle', auto: true,
     dmg: 32, headMul: 4.0, limbMul: 0.8, rpm: 700, mag: 30, reserve: 90, reload: 2.3, draw: 0.8,
     speed: 0.95, range: 220, falloff: 0.985, pen: 1.0, armorPen: 0.72,
     spread: { base: 0.0024, move: 0.04, air: 0.15, crouch: 0.6, perShot: 0.0044, max: 0.042, recover: 8 },
     recoil: { up: 0.0082, upMax: 0.085, side: 0.0048, sideStart: 6, recover: 7 },
-    sound: 'm4a1', hudName: 'M4A1',
+    sound: 'm4a1',
   },
   awm: {
-    id: 'awm', name: 'AWM', slot: 0, type: 'sniper', auto: false,
+    id: 'awm', name: 'AWM 狙击枪', slot: 0, type: 'sniper', auto: false,
     dmg: 118, headMul: 2.2, limbMul: 0.82, rpm: 41, mag: 5, reserve: 20, reload: 3.5, draw: 1.1,
     speed: 0.82, range: 400, falloff: 0.998, pen: 2.6, armorPen: 0.95, bolt: 1.35,
     spread: { base: 0.06, scoped: 0.0004, move: 0.09, air: 0.22, crouch: 0.85, perShot: 0, max: 0.2, recover: 3 },
     recoil: { up: 0.035, upMax: 0.035, side: 0.004, sideStart: 0, recover: 4 },
-    zoom: [30, 11], sound: 'awm', hudName: 'AWM',
+    zoom: [30, 11], sound: 'awm',
   },
   mp5: {
-    id: 'mp5', name: 'MP5', slot: 0, type: 'smg', auto: true,
+    id: 'mp5', name: 'MP5 冲锋枪', slot: 0, type: 'smg', auto: true,
     dmg: 25, headMul: 3.6, limbMul: 0.85, rpm: 800, mag: 30, reserve: 120, reload: 2.1, draw: 0.6,
     speed: 1.0, range: 120, falloff: 0.97, pen: 0.6, armorPen: 0.6,
     spread: { base: 0.004, move: 0.022, air: 0.12, crouch: 0.7, perShot: 0.0035, max: 0.04, recover: 9 },
     recoil: { up: 0.0058, upMax: 0.06, side: 0.004, sideStart: 5, recover: 8 },
-    sound: 'mp5', hudName: 'MP5',
+    sound: 'mp5',
   },
   deagle: {
     id: 'deagle', name: '沙漠之鹰', slot: 1, type: 'pistol', auto: false,
@@ -38,16 +38,16 @@ export const WEAPONS = {
     speed: 1.0, range: 150, falloff: 0.98, pen: 1.0, armorPen: 0.8,
     spread: { base: 0.004, move: 0.05, air: 0.18, crouch: 0.7, perShot: 0.028, max: 0.07, recover: 5 },
     recoil: { up: 0.03, upMax: 0.09, side: 0.008, sideStart: 1, recover: 5 },
-    sound: 'deagle', hudName: 'DESERT EAGLE',
+    sound: 'deagle',
   },
   knife: {
     id: 'knife', name: '军刀', slot: 2, type: 'melee', auto: true,
     dmgLight: 52, dmgHeavy: 100, rangeLight: 1.9, rangeHeavy: 1.6, rateLight: 0.42, rateHeavy: 1.05, draw: 0.4,
-    speed: 1.08, sound: 'knife', hudName: 'KNIFE', mag: 0, reserve: 0,
+    speed: 1.08, sound: 'knife', mag: 0, reserve: 0,
   },
   he: {
     id: 'he', name: '手雷', slot: 3, type: 'grenade', auto: false,
-    dmg: 115, radius: 7.5, fuse: 2.6, count: 1, draw: 0.5, speed: 1.0, sound: 'grenade', hudName: 'HE GRENADE', mag: 1, reserve: 0,
+    dmg: 115, radius: 7.5, fuse: 2.6, count: 1, draw: 0.5, speed: 1.0, sound: 'grenade', mag: 1, reserve: 0,
   },
 };
 

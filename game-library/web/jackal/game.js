@@ -1,6 +1,6 @@
 /* Jackal TV: independent game rules, original-reference data and native room. */
 startTvGame({
-  title: ["Jackal", "Jackal"],
+  title: ["赤色要塞", "JACKAL TV"],
   bridge: "JackalHost",
   api: "JackalTV",
   actions: { a: ["榴弹", "GRENADE"], b: ["机枪", "GUN"] },

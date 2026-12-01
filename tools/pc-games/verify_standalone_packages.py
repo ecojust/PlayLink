@@ -19,7 +19,7 @@ from urllib.parse import quote
 from urllib.request import ProxyHandler, build_opener
 from zipfile import ZipFile
 
-from host import controller_scripts
+from host import controller_scripts, with_controller_scripts
 
 HTTP = build_opener(ProxyHandler({}))
 INJECTION = '<script src="/__puretv/bridge.js"></script>'
@@ -92,16 +92,18 @@ def verify_server(base, game, source, log, child):
         raise RuntimeError(f"{game['id']} failed to open its page: exit {child.poll()}\n"
                            + log.read_text(encoding='utf-8', errors='replace')[-4000:])
 
-    with ZipFile(source / 'game.apk') as archive:
-        original = archive.read('assets/tv.html').decode('utf-8-sig')
-        if served.count(INJECTION) != 1 or served.replace(INJECTION, '', 1) != original:
-            raise ValueError(f"{game['id']} returned a different game's page")
-        assets = [i.filename for i in archive.infolist()
-                  if i.filename.startswith('assets/') and not i.is_dir() and i.filename != 'assets/tv.html']
-        for asset in assets:
-            with HTTP.open(base + quote(asset.removeprefix('assets')), timeout=10) as response:
-                if response.read() != archive.read(asset):
-                    raise ValueError(f"Incorrect asset in {game['id']}: {asset}")
+    companion = ZipFile(source / 'player.zh.zip') if 'player_sha256' in game else nullcontext()
+    with ZipFile(source / 'game.apk') as archive, companion as player:
+        expected = with_controller_scripts((player or archive).read('assets/tv.html').decode('utf-8-sig'), INJECTION)
+        if served != expected:
+            raise ValueError(f"{game['id']} did not serve its localized game page")
+        members = {i.filename for bundle in (archive, player) if bundle for i in bundle.infolist()
+                   if i.filename.startswith('assets/') and not i.is_dir() and i.filename != 'assets/tv.html'}
+        for member in sorted(members):
+            bundle = player if player and member in player.NameToInfo else archive
+            with HTTP.open(base + quote(member.removeprefix('assets')), timeout=10) as response:
+                if response.read() != bundle.read(member):
+                    raise ValueError(f"Incorrect asset in {game['id']}: {member}")
 
     with HTTP.open(base + '/__puretv/bridge.js', timeout=6) as response:
         config, script = response.read().split(b'\n', 1)
@@ -112,7 +114,7 @@ def verify_server(base, game, source, log, child):
     if not pad['serviceName'].startswith('PlayLink-' + game['id']):
         raise ValueError('The controller is advertising a different game')
     controller_input(base, pad['port'])
-    return len(assets)
+    return len(members)
 
 
 def browser_command(work):
@@ -177,6 +179,8 @@ def verify_game(package, source, work, system, browser):
             raise ValueError(f'Wrong installed game metadata in {package}')
         if digest(data / 'game.apk') != game['sha256']:
             raise ValueError(f'Wrong game data installed by {package}')
+        if 'player_sha256' in game and digest(data / 'player.zh.zip') != game['player_sha256']:
+            raise ValueError(f'Wrong localized game assets installed by {package}')
         slug = game['id']
         # Start the same binary and use the same defaults as the Finder/Start Menu entry.
         port = 34000 + int.from_bytes(hashlib.sha256(slug.encode()).digest()[:2], 'big') % 24000

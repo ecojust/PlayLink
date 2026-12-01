@@ -1,23 +1,10 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const english = new URLSearchParams(location.search).get('lang') === 'en';
-  document.title = english ? "Battle City · Controller" : "Battle City · 手机手柄";
-  document.querySelector(".brand strong").textContent = english ? "Battle City" : "Battle City";
-  document.querySelector(".system-keys").setAttribute("aria-label", english ? "NES menu controls" : "游戏菜单按键");
-  const messages = english ? {
-    controller: 'FIELD CONTROLLER', yourTank: 'YOUR TANK', stage: 'STAGE', lives: 'LIVES', score: 'SCORE', move: 'HOLD AND SLIDE ON THE LEFT',
-    actionA: 'FIRE', actionB: 'FIRE', hint: 'A / B fires · START begins or pauses', rotate: 'Turn your phone sideways for a better grip',
-    retry: 'Reconnect', connecting: 'Connecting', connected: 'Connected', reconnecting: 'Reconnecting', offline: 'Disconnected',
-    waiting: 'Joining the room on your TV…', ready: 'SELECT chooses the mode. START begins the game.', playing: 'Defend the base. Keep an eye on the TV.',
-    paused: 'Game paused on TV.', gameover: 'Round over. Use START on the TV title screen.', victory: 'Stage clear! Get ready for the next wave.',
-    lost: 'Connection lost. Controls released — reconnecting…', full: 'This room already has two players. Try again when a place is free.',
-    invalid: 'This room is unavailable. Scan the current QR code on your TV.', waitingPlayer: 'Waiting for a place',
-    gold: 'Yellow tank', cyan: 'Green tank', joining: 'Connecting to your TV…', expired: 'Room expired. Scan the new QR code on your TV.',
-    fullscreen: 'Full screen', leaveFullscreen: 'Exit full screen', joystick: 'Hold and slide anywhere on the left to move', actionALabel: 'A: Fire', actionBLabel: 'B: Fire',
-    select: 'Select', start: 'Start / pause', selectLabel: 'SELECT: choose mode', startLabel: 'START: begin or pause',
-    connectionError: 'Cannot reach the TV. Keep your phone and TV on the same local network.', cooling: 's',
-  } : {
+  document.title = "坦克大战 · 手机手柄";
+  document.querySelector(".brand strong").textContent = "坦克大战";
+  document.querySelector(".system-keys").setAttribute("aria-label", "游戏菜单按键");
+  const messages = {
     controller: '手机控制器', yourTank: '你的坦克', stage: '关卡', lives: '生命', score: '得分', move: '左侧按住滑动',
     actionA: '开火', actionB: '开火', hint: 'A / B 开火 · START 开始或暂停', rotate: '横屏握持，体验更好',
     retry: '重新连接', connecting: '正在连接', connected: '已连接', reconnecting: '正在重连', offline: '连接已断开',
@@ -30,9 +17,9 @@
     select: '选择', start: '开始 / 暂停', selectLabel: 'SELECT 选择模式', startLabel: 'START 开始或暂停',
     connectionError: '暂时无法连接电视，请确认手机和电视处于同一局域网。', cooling: '秒',
   };
-  messages.hint = english ? 'RIGHT THIRD: ' + messages.actionA + ' · START: play / pause' : '右侧整区：' + messages.actionA + ' · START 开始 / 暂停';
-  messages.actionALabel = english ? 'Right third: ' + messages.actionA : '右侧整区：' + messages.actionA;
-  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  messages.hint = '右侧整区：' + messages.actionA + ' · START 开始 / 暂停';
+  messages.actionALabel = '右侧整区：' + messages.actionA;
+  document.documentElement.lang = 'zh-CN';
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = messages[el.dataset.i18n]; });
   $('joystick-zone').setAttribute('aria-label', messages.joystick);
   $('button-a').setAttribute('aria-label', messages.actionALabel);

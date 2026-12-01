@@ -14,20 +14,8 @@ export type Lang = 'zh-CN' | 'en' | 'de' | 'es' | 'fr' | 'it' | 'ru' | 'uk' | 'h
 export const LANGS: Record<Lang, Dict> = { 'zh-CN': zhCN, en, de, es, fr, it, ru, uk, hy };
 export const LANG_ORDER: Lang[] = ['zh-CN', 'en', 'de', 'es', 'fr', 'it', 'ru', 'uk', 'hy'];
 
-const STORE_KEY = 'lumen.lang';
-let current: Lang = detect();
+let current: Lang = 'zh-CN';
 const listeners = new Set<() => void>();
-
-/** Keep an explicit language choice across launches. */
-function detect(): Lang {
-  try {
-    const s = localStorage.getItem(STORE_KEY) as Lang | null;
-    if (s && LANG_ORDER.includes(s)) return s;
-  } catch {
-    /* storage unavailable */
-  }
-  return 'zh-CN';
-}
 
 export function lang(): Lang {
   return current;
@@ -36,11 +24,6 @@ export function lang(): Lang {
 export function setLang(l: Lang) {
   if (!(l in LANGS) || l === current) return;
   current = l;
-  try {
-    localStorage.setItem(STORE_KEY, l);
-  } catch {
-    /* ignore */
-  }
   applyDocument();
   listeners.forEach((f) => f());
 }

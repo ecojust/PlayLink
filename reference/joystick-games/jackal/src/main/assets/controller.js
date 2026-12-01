@@ -1,20 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const english = new URLSearchParams(location.search).get('lang') === 'en';
-  const messages = english ? {
-    controller: 'FIELD CONTROLLER', yourJeep: 'YOUR JEEP', stage: 'STAGE', lives: 'LIVES', score: 'SCORE', cargo: 'ON BOARD', move: 'HOLD AND SLIDE ON THE LEFT',
-    actionA: 'GRENADE', actionB: 'MACHINE GUN', hint: 'A: grenade · B: machine gun · START: begin / pause', rotate: 'Turn your phone sideways for a better grip',
-    retry: 'Reconnect', connecting: 'Connecting', connected: 'Connected', reconnecting: 'Reconnecting', offline: 'Disconnected',
-    waiting: 'Joining the room on your TV…', ready: 'SELECT chooses the mode. START begins the game.', playing: 'Use A against huts. Rescue prisoners and reach the helicopter.',
-    paused: 'Game paused on TV.', gameover: 'Round over. Use START on the TV title screen.', victory: 'Mission complete! Use START on the TV title screen.',
-    lost: 'Connection lost. Controls released — reconnecting…', full: 'This room already has two players. Try again when a place is free.',
-    invalid: 'This room is unavailable. Scan the current QR code on your TV.', waitingPlayer: 'Waiting for a place',
-    gold: 'Green jeep', cyan: 'Brown jeep', joining: 'Connecting to your TV…', expired: 'Room expired. Scan the new QR code on your TV.',
-    fullscreen: 'Full screen', leaveFullscreen: 'Exit full screen', joystick: 'Hold and slide anywhere on the left to move', actionALabel: 'A: Grenade', actionBLabel: 'B: Machine gun',
-    select: 'Select', start: 'Start / pause', selectLabel: 'SELECT: choose mode', startLabel: 'START: begin or pause',
-    connectionError: 'Cannot reach the TV. Keep your phone and TV on the same local network.', cooling: 's',
-  } : {
+  const messages = {
     controller: '手机控制器', yourJeep: '你的吉普', stage: '关卡', lives: '生命', score: '得分', cargo: '载员', move: '左侧按住滑动',
     actionA: '榴弹', actionB: '机枪', hint: 'A 榴弹 · B 机枪 · START 开始或暂停', rotate: '横屏握持，体验更好',
     retry: '重新连接', connecting: '正在连接', connected: '已连接', reconnecting: '正在重连', offline: '连接已断开',
@@ -27,12 +14,12 @@
     select: '选择', start: '开始 / 暂停', selectLabel: 'SELECT 选择模式', startLabel: 'START 开始或暂停',
     connectionError: '暂时无法连接电视，请确认手机和电视处于同一局域网。', cooling: '秒',
   };
-  messages.hint = english ? 'TOP: ' + messages.actionB + ' · BOTTOM: ' + messages.actionA : '右上：' + messages.actionB + ' · 右下：' + messages.actionA;
-  messages.actionALabel += english ? ' (bottom right half)' : '（右下半区）';
-  messages.actionBLabel += english ? ' (top right half)' : '（右上半区）';
-  document.documentElement.lang = english ? 'en' : 'zh-CN';
-  $('game-title').textContent = english ? 'JACKAL TV' : '赤色要塞';
-  document.title = $('game-title').textContent + (english ? ' · Controller' : ' · 手机手柄');
+  messages.hint = '右上：' + messages.actionB + ' · 右下：' + messages.actionA;
+  messages.actionALabel += '（右下半区）';
+  messages.actionBLabel += '（右上半区）';
+  document.documentElement.lang = 'zh-CN';
+  $('game-title').textContent = '赤色要塞';
+  document.title = $('game-title').textContent + ' · 手机手柄';
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = messages[el.dataset.i18n]; });
   $('joystick-zone').setAttribute('aria-label', messages.joystick);
   $('button-a').setAttribute('aria-label', messages.actionALabel);

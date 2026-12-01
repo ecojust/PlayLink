@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head><script src="../playlink-gamepad.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="SOLDER &amp; RAIN: run your missing father's neon-lit repair shop on a rain-soaked space station. Open up blasters, cyborg arms and shop-bots, fix them by hand, and find out where he went.">
-    <title>Solder &amp; Rain</title>
+    <title>雨夜维修铺</title>
     <style>/* SOLDER & RAIN. Phone first: everything fits 360 px wide, every control is at least 44 px. */
 :root {
     --bg: #07070d;
@@ -425,10 +425,7 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -468,9 +465,6 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -528,6 +522,12 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
 // Simplified Chinese strings for the offline game.
 PlayLinkChinese.install({
   strings: {
+    "area at the front of the mat; they go back in the reverse order": "区就在垫子前方；装回零件时要按拆卸的相反顺序。",
+    "Orbit the camera (wheel zooms; right-drag pans; two fingers pinch)": "旋转视角；滚轮缩放，按住右键拖动可平移，也可以用双指缩放。",
+    ". On the first two days a blue": "。头两天，蓝色的",
+    "Take what you need. Wrong parts cost money; put them back by dropping them here.": "只取需要的零件。拿错零件也会扣钱，把它拖回这里即可归还。",
+    "line and an arrow tell you the next step;": "线和箭头会提示下一步；",
+    ". Burnt-out parts have to be replaced from the drawer; some failures are invisible until you check them with the meter. A tidy bench and a clean job earn more stars.": "。烧坏的零件要从抽屉里取新的替换；有些故障需要使用仪表才能发现。工作台越整洁、维修越仔细，获得的星星就越多。",
     "(on the street, very quietly) ...Oh.": "(在街上，非常安静) 哦。",
     "(whispered through the speaker) Everything goes back the way it came out.": "(低声通过演讲) 一切事情都回到了它出来的方式。",
     "*click... whirr.* Bench lamp online. Oh. Oh, it is you. Kit.": "点击... 呼号，请上网",
@@ -646,7 +646,7 @@ PlayLinkChinese.install({
     "Dr. Imre Sól": "伊姆雷·索尔博士",
     "Dr. Imre Sól. I was Meridian's chief surgeon, once. I put these governors into people.": "Imre Sól医生，我曾经是Meridian的外科医生，我把这些州长都投入到人身上。",
     "Dr. Sól: a Meridian broadcast that freezes every governed machine and limb at once. His arm froze at 3 a.m., the hour Dad vanished.": "索尔医生:一个梅里迪恩广播，它一时冻结了所有被管制的机器和肢体。他手臂在凌晨3点就冻结了，爸爸消失的小时。",
-    "Drag bare bench": "拖空长凳",
+    "Drag bare bench": "拖动工作台的空白处",
     "Driver": "驱动程序",
     "Drivers and ratchets spin 70% faster.": "驾驶员和滑轮转速快70%",
     "Dropped it in a puddle of something. Might be oil. Might not be.": "扔在水坑里了，可能是油，可能不是",
@@ -713,14 +713,14 @@ PlayLinkChinese.install({
     "High": "高",
     "Hint": "提示",
     "Hm. Several governors seem to be... missing from your recent work. That is a licensing matter. A fine, for now: fifty credits.": "几位州长似乎没参加你最近的工作，这是许可证问题，现在可以算50分",
-    "Hold on a bolt. Sockets: 8, 10, 13 mm.": "索克特:8,10,13毫米。",
-    "Hold on a part or cable to read whether it is healthy.": "坚持部分或电缆读取是否健康。",
-    "Hold on a screw": "撑着螺丝",
-    "Hold on a screw to turn it. Bits: Phillips, slotted.": "坚持螺丝转弯 菲利普斯 插槽",
-    "Hold on a screw to turn it. Drag along the panel to chain screws. Screws go into the dish by themselves.": "抓着螺丝来转动，沿着板子拖到链螺丝上，螺丝自己进入菜盘。",
-    "Hold over a stiff mechanism or a rusted bolt.": "握住坚固的装置或锈光的螺栓",
-    "Hold the iron on a joint and keep the heat in the green. Too hot and it burns.": "将铁压在关节上，把热量保持在绿色，太热而烧。",
-    "Hold the meter on a part to read it. Some failures are invisible until you do.": "拿着电表读，有些失败是隐形的",
+    "Hold on a bolt. Sockets: 8, 10, 13 mm.": "按住螺栓并选用合适的套筒：8、10 或 13 毫米。",
+    "Hold on a part or cable to read whether it is healthy.": "按住零件或电缆，检查它是否正常。",
+    "Hold on a screw": "按住螺钉",
+    "Hold on a screw to turn it. Bits: Phillips, slotted.": "按住螺钉即可旋转，按需选择十字或一字批头。",
+    "Hold on a screw to turn it. Drag along the panel to chain screws. Screws go into the dish by themselves.": "按住螺钉将它拧下。沿面板拖动可以连续拆卸，螺钉会自动放入托盘。",
+    "Hold over a stiff mechanism or a rusted bolt.": "在卡住的机构或生锈的螺栓上按住使用。",
+    "Hold the iron on a joint and keep the heat in the green. Too hot and it burns.": "将烙铁按在焊点上，把温度保持在绿色区域。过热会烧坏零件。",
+    "Hold the meter on a part to read it. Some failures are invisible until you do.": "用仪表探测零件并查看读数，有些故障只有测量后才能发现。",
     "Hook relay": "钩子继电器",
     "Hover-coil unit": "土轮油单位",
     "Hover-coil. Mind the fuse. And, boss: when something is taped to the inside of a machine, it is not a factory part.": "注意保险丝，当机器内部有东西被粘住时，它不是工厂的一部分。",
@@ -735,7 +735,7 @@ PlayLinkChinese.install({
     "I would hug you but I am wet.": "我本来想抱你，但很湿",
     "I would like it noted that this was my idea.": "我希望它注意到这是我的主意。",
     "I'll take a look.": "我来看看。",
-    "INPUT": "输入",
+    "INPUT": "操作方式",
     "If anything happened?": "如果有什么事情发生？",
     "Into the scrap bin. Good riddance.": "进入废品箱，好样的",
     "Iris servo": "爱丽丝·塞洛",
@@ -766,7 +766,7 @@ PlayLinkChinese.install({
     "Lamp eye": "灯眼",
     "Lantern": "提灯",
     "Leave it with me.": "交给我吧",
-    "Left eye": "左眼( 左眼 )",
+    "Left eye": "左眼",
     "Left side just... gone.": "左侧刚刚... 走了。",
     "Left under the soldering stand: \"Kit, keep the lamp on. Fix things properly. And don't do any work for a woman in a grey coat. Love, T.\"": "左侧的摊子下方: \"Kit, 保持灯光，正确处理事情。不要为穿灰色外套的女人做任何工作。爱，T。\"",
     "Lift cell": "抬起单元格",
@@ -844,7 +844,7 @@ PlayLinkChinese.install({
     "Or you can keep it quiet. Keep fixing, one leash at a time, the way I did. It is your decision. It was never mine.": "或者你别吵，我做的那样，一次一次地修一条绳子，这是你的决定，从来就不是我的",
     "Over the door the old neon still reads FIX ANYTHING. Beneath it, in your handwriting: \"AND THEN SOME.\"": "门上老霓虹灯还读着FIX什么的，在你笔迹里，“然后是一些”",
     "Owned": "拥有",
-    "P / Esc": "专业人员/埃斯科",
+    "P / Esc": "P／Esc",
     "PARTS": "编",
     "PASSED": "通过",
     "PCB": "多氯联苯",
@@ -879,7 +879,7 @@ PlayLinkChinese.install({
     "Resume": "继续游戏",
     "Retaining clip": "保留夹片",
     "Reverse the tool": "倒转工具",
-    "Right eye": "右眼，你给我看看",
+    "Right eye": "右眼",
     "Ring the bell": "摇铃",
     "Robot cat": "机器人猫",
     "Rook": "鲁克",
@@ -895,7 +895,7 @@ PlayLinkChinese.install({
     "Rusted solid. Oil it first.": "烂固体，先用油",
     "SCRAP": "索马里",
     "SCREWS": "尖叫声",
-    "SELECT": "自我检查",
+    "SELECT": "选择键",
     "SERVICE": "服务",
     "SOLDER": "焊锡",
     "SPANNER": "扳手",
@@ -926,7 +926,7 @@ PlayLinkChinese.install({
     "Slowly. Properly.": "慢慢来，正确",
     "Small parts: chips, capacitors, fuses.": "小型部件:芯片，电容器，引信。",
     "Smooth. Did you take out the governor?": "平稳，你干掉州长了吗？",
-    "Solder & Rain": "Solder & Rain",
+    "Solder & Rain": "雨夜维修铺",
     "Solder and Rain: the repair bench": "索德和雨:修理长凳",
     "Something alive on the shelf.": "货架上有活的",
     "Something burnt out.": "东西烧焦了。",
@@ -963,8 +963,8 @@ PlayLinkChinese.install({
     "Take the job": "接受委托",
     "Takeda is at the door before the lamp is warm. She slides a salvage slip across the bench.": "武田在灯光暖和前就到门口了 她把一条救生滑板滑过长凳",
     "Takeda opened the locker quietly: a salvage slip for BARGE LANTERN, BERTH 9, signed \"T.V.\", and a tin of old solder.": "武田静静地打开了储物柜:BARGE LANTREN的救生滑板，BERTH 9签了\"T.V.\",还有一罐旧的卖家。",
-    "Tap a part": "拍一个部分",
-    "Tap a plug": "插头",
+    "Tap a part": "点选零件",
+    "Tap a plug": "点选插头",
     "Tell the bot I said thank you.": "告诉机器人，我说谢谢。",
     "Teo is alive. He is on my barge, the Lantern, Berth Nine. Meridian ships have been circling since the fog came in.": "泰欧还活着 他在我的驳船上 灯塔号 贝思九号 水母舰从雾中飞来就一直在盘旋",
     "Teodor Vale": "特奥多尔谷",
@@ -1126,7 +1126,7 @@ PlayLinkChinese.install({
     "half turned": "半转身",
     "hint": "提示",
     "hologram DJ": "全息图 DJ",
-    "move": "步",
+    "move": "移动",
     "next": "下一步",
     "nextday": "下个日期",
     "no continuity": "无连续性",
@@ -1489,7 +1489,7 @@ PlayLinkChinese.install({
     </div>
 
     <div id="toasts"></div>
-    <noscript><p class="noscript">Solder &amp; Rain needs JavaScript.</p></noscript>
+    <noscript><p class="noscript">请启用 JavaScript 以运行《雨夜维修铺》。</p></noscript>
 
 </main>
     <script>(()=>{(function(i){"use strict";var e=["a","b","start","select"];function t(o){o=o||{};var l={},c=[];function h(u){var d=(u||[]).filter(function(f){return f&&Number(f.id)>0});return Object.keys(l).forEach(function(f){l[f].wifi&&!d.some(function(m){return Number(m.id)===Number(f)})&&d.push({id:Number(f),connected:!1,transport:"wifi"})}),c=d.map(function(f){var m=Object.assign({},f),x=Number(m.id),g=l[x],p=m.transport==="wifi",v=!!m.connected,y=v?p?"wifi:"+String(m.session||m.controllerId||x):"phone:"+String(m.session||x):"",_=Number.isSafeInteger(m.cancelSeq)?m.cancelSeq:0,E=!!g&&(g.source!==y||g.rawCancel!==_),T=!g&&p&&v||E&&(p||g.wifi),C=g||{epoch:_,blocked:{}};E&&C.epoch++;var k=T&&o.onCancel&&o.onCancel({id:x,previous:g?g.source:"",source:y,disconnected:!v})===!0;return k&&e.forEach(function(w){C.blocked[w]=!!m[w]}),e.forEach(function(w){m[w]||(C.blocked[w]=!1),m[w]=v&&!k&&!C.blocked[w]&&!!m[w]}),(!v||k)&&(m.x=m.y=m.aimX=m.aimY=0),m.id=x,m.connected=v,m.cancelSeq=C.epoch,C.source=y,C.wifi=p,C.rawCancel=_,l[x]=C,m}),c.map(function(f){return Object.assign({},f)})}return{read:h,peek:function(){return c.map(function(u){return Object.assign({},u)})}}}var n=new WeakMap;function s(o){if(!o.getElementById("ptv-client-style")){var l=o.createElement("style");l.id="ptv-client-style",l.textContent="[data-playlink-clients]{box-sizing:border-box;min-width:0}[data-playlink-clients][hidden]{display:none!important}.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}.ptv-client-card+.ptv-client-card{margin-top:6px}.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}.ptv-client-body{flex:1;min-width:0}.ptv-client-heading{display:flex;align-items:baseline;flex-wrap:wrap;font:600 12px/1.35 sans-serif;letter-spacing:normal;text-transform:none}.ptv-client-seat{font:inherit;color:inherit}.ptv-client-state{font:inherit;margin-left:6px;color:#a9f0d4}.ptv-client-id{display:block;min-width:0;margin-top:3px;font:12px/1.4 monospace;color:#effcff;white-space:normal;word-break:break-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}",(o.head||o.documentElement).appendChild(l)}}function r(o){var l="http://www.w3.org/2000/svg",c=o.createElementNS(l,"svg");c.setAttribute("class","ptv-client-icon"),c.setAttribute("viewBox","0 0 24 24"),c.setAttribute("aria-hidden","true"),c.setAttribute("focusable","false"),c.setAttribute("fill","none"),c.setAttribute("stroke","currentColor"),c.setAttribute("stroke-width","1.7"),c.setAttribute("stroke-linecap","round"),c.setAttribute("stroke-linejoin","round");var h=o.createElementNS(l,"path");h.setAttribute("d","M7.5 7h9c2.2 0 3.4 1.2 4 3.3l1.2 4.8c.5 2.1-1.7 3.6-3.2 2.1l-2.1-2.1H7.6l-2.1 2.1c-1.5 1.5-3.7 0-3.2-2.1l1.2-4.8C4.1 8.2 5.3 7 7.5 7Z"),c.appendChild(h);var u=o.createElementNS(l,"path");return u.setAttribute("d","M7 9.7v4.6M4.7 12h4.6"),c.appendChild(u),[[16,10.7],[18.8,13]].forEach(function(d){var f=o.createElementNS(l,"circle");f.setAttribute("cx",String(d[0])),f.setAttribute("cy",String(d[1])),f.setAttribute("r",".75"),f.setAttribute("fill","currentColor"),f.setAttribute("stroke","none"),c.appendChild(f)}),c}function a(o,l,c){if(!(!o||!o.ownerDocument)){var h=c&&c.language==="en"?"en":"zh",u=(Array.isArray(l)?l:[]).filter(function(m){return m&&m.connected===!0&&m.transport==="wifi"&&Number(m.id)>0}).map(function(m){return{seat:Number(m.id),identity:typeof m.controllerId=="string"?m.controllerId:""}}).sort(function(m,x){return m.seat-x.seat}),d=JSON.stringify([h,u]);if(n.get(o)!==d){n.set(o,d);var f=o.ownerDocument;for(s(f),o.setAttribute("data-playlink-clients",""),o.setAttribute("role","status"),o.setAttribute("aria-live","polite"),o.setAttribute("aria-atomic","true"),o.setAttribute("aria-label",h==="en"?"Connected PlayLink controllers":"\u5DF2\u8FDE\u63A5\u7684 PlayLink \u624B\u67C4");o.firstChild;)o.removeChild(o.firstChild);u.forEach(function(m){var x=f.createElement("div");x.className="ptv-client-card",x.setAttribute("data-playlink-controller-id",m.identity),x.setAttribute("data-player-id",String(m.seat)),x.appendChild(r(f));var g=f.createElement("div");g.className="ptv-client-body";var p=f.createElement("div");p.className="ptv-client-heading";var v=f.createElement("strong");v.className="ptv-client-seat",v.textContent=m.seat+"P";var y=f.createElement("span");y.className="ptv-client-state",y.textContent=h==="en"?"Connected":"\u5DF2\u8FDE\u63A5",p.appendChild(v),p.appendChild(y),g.appendChild(p);var _=f.createElement("span");_.className="ptv-client-id",_.setAttribute("data-playlink-controller-id-text",""),_.textContent="ID: "+(m.identity||(h==="en"?"not reported":"\u672A\u63D0\u4F9B")),g.appendChild(_),x.appendChild(g),o.appendChild(x)}),o.hidden=u.length===0}}}i.PlayLinkControllerAdapter={create:t,renderClients:a},typeof module<"u"&&module.exports&&(module.exports=i.PlayLinkControllerAdapter)})(typeof window<"u"?window:globalThis);var Io=Object.freeze(["UP","DOWN","LEFT","RIGHT","START","A","B","X","Y"]),Ln=()=>Object.fromEntries(Io.map(i=>[i,!1])),Ir=i=>JSON.parse(JSON.stringify(i)),tm={ArrowUp:"UP",ArrowDown:"DOWN",ArrowLeft:"LEFT",ArrowRight:"RIGHT",Enter:"A",Start:"START",p:"START",b:"B",A:"A",B:"B",X:"X",Y:"Y",Select:"Y"},nm={Numpad8:"UP",Numpad2:"DOWN",Numpad4:"LEFT",Numpad6:"RIGHT",Numpad5:"START",Numpad1:"A",Numpad3:"B",Numpad7:"X",Numpad9:"Y"},im={ArrowUp:"UP",ArrowDown:"DOWN",ArrowLeft:"LEFT",ArrowRight:"RIGHT",KeyP:"START",KeyZ:"A",KeyX:"B",KeyC:"X",KeyV:"Y"};function sm(i){if(i.transport==="wifi"||i.transport!=="phone"&&(i.transport||typeof i.x!="number"||typeof i.y!="number"))return i;let e={UP:i.y<-.35,DOWN:i.y>.35,LEFT:i.x<-.35,RIGHT:i.x>.35,START:i.start===!0,A:i.a===!0,B:i.b===!0,X:i.buttonX===!0,Y:i.buttonY===!0||i.select===!0};return{...i,transport:"phone",buttons:e}}function rm(){let i=Ln(),e="",t=null,n=!1,s=Ln(),r=!1;return{cancel(){r=!0},read(a={},o={}){(!a||typeof a!="object")&&(a={});let l=Array.isArray(a.players)?a.players.filter(E=>E&&Number(E.id)>0).map(sm):[],c=l.filter(E=>E.connected===!0).sort((E,T)=>Number(E.id)-Number(T.id)),h=c.find(E=>E.transport==="wifi")||c.find(E=>E.transport==="phone"),u=h?h.transport==="phone"?JSON.stringify(["phone",h.id]):JSON.stringify([h.id,h.controllerId,h.session]):"",d=h?.cancelSeq??null,f=e!==u||!!e&&t!==d,m=r||f&&!!e,x=m||f&&n&&!!u,g=Ln(),p=a.inputActive!==!1&&h?.inputActive!==!1;for(let E of Io)g[E]=!!o[E]||p&&h?.buttons?.[E]===!0;if(x)for(let E of Io)s[E]=g[E];let v=Ln(),y=Ln(),_=Ln();for(let E of Io)g[E]||(s[E]=!1),v[E]=!x&&g[E]&&!s[E],y[E]=v[E]&&!i[E],_[E]=!m&&!x&&!v[E]&&i[E];return i=v,e=u,t=d,r=!1,h&&(n=!0),{buttons:v,pressed:y,released:_,connected:!!h,transport:h?.transport||null,cancelled:m,players:Ir(l),source:e}}}}function om(i,e){let t=i.createElement("style");t.textContent=`

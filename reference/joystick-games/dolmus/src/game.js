@@ -276,7 +276,7 @@ function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch
   const s = lsGet(KEY_SET);
   if (s && typeof s === 'object') for (const k of Object.keys(settings)) if (s[k] !== undefined) settings[k] = s[k];
   if (!languages.includes(settings.lang)) settings.lang = 'zh';
-  LANG = languages.includes(Q.get('lang')) ? Q.get('lang') : settings.lang;   // URL override is not saved
+  LANG = settings.lang;
 })();
 const saveSettings = () => lsSet(KEY_SET, settings);
 // arena.dolmus.save = { best: {...}, run: {level,total,stars} | null }

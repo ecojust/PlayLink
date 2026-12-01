@@ -82,6 +82,8 @@ def build_game(source, game, players, output):
         apk = resources / "game.apk"
         shutil.copyfile(source / "game.apk", apk)
         shutil.copyfile(source / "game.json", resources / "game.json")
+        if "player_sha256" in game:
+            shutil.copyfile(source / "player.zh.zip", resources / "player.zh.zip")
         licenses(resources, apk, source / "licenses")
         from game_icons import catalog_game_dir
         from macos_game_icons import write_icns

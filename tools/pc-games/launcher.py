@@ -144,6 +144,8 @@ def main(argv=None):
         import host
         options = ['--apk', str(path), '--game', game['id'], '--language', language,
                    '--controller-port', str(args.controller_port)]
+        if 'player_sha256' in game:
+            options.extend(['--player-sha256', game['player_sha256']])
         if args.http_port is not None:
             options.extend(['--http-port', str(args.http_port)])
         if args.no_browser:

@@ -5,24 +5,19 @@
   function fail(error) {
     if (failed) return;
     failed = true;
-    var english = false;
-    try {
-      english = JSON.parse(root.TankHost.getInfo()).language.indexOf("en") === 0;
-    } catch (_) {}
     var panel = document.getElementById("game-loading");
     panel.hidden = false;
     panel.setAttribute("data-failed", "true");
     panel.setAttribute("role", "alert");
-    document.getElementById("loading-title").textContent = english
-      ? "Game could not start" : "游戏启动失败";
+    document.getElementById("loading-title").textContent = "游戏启动失败";
     document.getElementById("loading-detail").textContent = String(
-      error && error.message || error || "Unknown error"
+      error && error.message || error || "未知错误"
     );
   }
   root.TankStartup = { fail: fail };
   root.addEventListener("error", function (event) {
     if (event.target && event.target.tagName === "SCRIPT") {
-      fail("Could not load " + event.target.getAttribute("src"));
+      fail("无法载入脚本：" + event.target.getAttribute("src"));
     } else if (event.message) {
       fail(event.error || event.message);
     }

@@ -96,7 +96,6 @@ jobs:
         run: |
           test -e /dev/kvm
           sudo chmod a+rw /dev/kvm
-          command -v ffprobe >/dev/null || sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Run corrected QA against unchanged signed packages and Observers
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -139,8 +138,12 @@ jobs:
               target=out/'executed-source'/path;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)
               files[path.as_posix()]={'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
           (out/'executed-source.json').write_text(json.dumps({'qaSourceSha':os.environ['GITHUB_SHA'],'qaRunId':os.environ['GITHUB_RUN_ID'],'artifactSourceSha':os.environ['ARTIFACT_SOURCE'],'artifactExportCommit':os.environ['ARTIFACT_EXPORT'],'artifactRunId':os.environ['ARTIFACT_RUN'],'files':files},indent=2)+'\n')
-          p=subprocess.run([os.environ['ANDROID_HOME']+'/emulator/emulator','-version'],text=True,capture_output=True)
-          (out/'emulator-version.txt').write_text(p.stdout+p.stderr)
+          emulator=Path(os.environ['ANDROID_HOME'])/'emulator/emulator'
+          if emulator.is_file():
+              p=subprocess.run([emulator,'-version'],text=True,capture_output=True)
+              (out/'emulator-version.txt').write_text(p.stdout+p.stderr)
+          else:
+              (out/'emulator-version.txt').write_text('Emulator executable was not installed on this runner.\n')
           PY
       - uses: actions/upload-artifact@v4
         if: always()

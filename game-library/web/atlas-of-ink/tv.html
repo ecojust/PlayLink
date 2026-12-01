@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="Atlas of Ink — a fantasy cartographer's game: scry a hidden kingdom onto parchment for farmers, prospectors, adventurers, ship captains, pilgrims and kings, and see what happens when they trust your map.">
-    <title>Atlas of Ink</title>
+    <title>墨绘地图集</title>
     <style>/* Atlas of Ink. Phone first: everything fits 360 px wide. */
 :root {
     --bg: #1b1410;
@@ -240,10 +240,7 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -283,9 +280,6 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -344,14 +338,14 @@ body[data-playlink-playing="true"] #playlink-controller-panel[data-playing=true]
 PlayLinkChinese.install({
   strings: {
     "to cast. Standing still builds focus; moving bleeds it. A steady cast is wide and true. A rushed one is small and smudged, and it cannot see a town, ore vein or reef at all. Faded ink is ink you are unsure of, and a surer cast can redo it.": "施法。站定不动可以积蓄力量，移动则会消耗它。充分蓄力后，探查范围更广，图也更准确。匆忙施法，图上的墨迹会模糊，连城镇、矿脉和暗礁也探不出来。褪色的墨迹表示地形尚未探明，蓄足力再探一次就能重画。",
-    "Atlas of Ink needs JavaScript.": "Atlas of Ink需要启用 JavaScript。",
+    "Atlas of Ink needs JavaScript.": "墨绘地图集需要启用 JavaScript。",
     "Judged on the road he really walks: a map that sends him into water or over a peak fails; one that finds the swift, safe way earns three stars.": "按骑士实际走过的路评分。地图若把他引向河水或险峰，委托就会失败。标出快捷安全的路线可得三星。",
     "Always": "始终显示",
     "Apprentice Scribe": "见习抄绘员",
     "Arrows / WASD": "方向键／WASD",
     "Ashford": "阿什福德",
-    "Atlas of Ink": "Atlas of Ink",
-    "Atlas of Ink map table": "Atlas of Ink的绘图桌",
+    "Atlas of Ink": "墨绘地图集",
+    "Atlas of Ink map table": "墨绘地图集的绘图桌",
     "Automatic": "自动",
     "Back to the map": "返回地图",
     "Barleymow": "麦堆村",
@@ -403,7 +397,7 @@ PlayLinkChinese.install({
     "Hold Space / Z": "按住空格键／Z",
     "Hollin": "霍林",
     "How to Play": "玩法说明",
-    "INPUT": "输入",
+    "INPUT": "操作方式",
     "Ironbridge": "铁桥",
     "Ironmaw": "铁颚山",
     "Journeyman Mapmaker": "熟练制图师",
@@ -437,7 +431,7 @@ PlayLinkChinese.install({
     "Resume": "继续游戏",
     "Royal Cartographer": "皇家制图师",
     "SCRY": "探查",
-    "SELECT": "SELECT",
+    "SELECT": "选择键",
     "Saint Orrin’s Cairn": "圣奥林石冢",
     "Saltmere": "盐湖镇",
     "Save & Quit to Title": "保存并返回标题画面",
@@ -676,7 +670,7 @@ PlayLinkChinese.install({
     </div>
 
     <div id="toasts"></div>
-    <noscript><p class="noscript">Atlas of Ink needs JavaScript.</p></noscript>
+    <noscript><p class="noscript">请启用 JavaScript 以运行《墨绘地图集》。</p></noscript>
 
     </main>
     <script>(()=>{(function(o){"use strict";var e=["a","b","start","select"];function t(a){a=a||{};var l={},c=[];function h(d){var y=(d||[]).filter(function(f){return f&&Number(f.id)>0});return Object.keys(l).forEach(function(f){l[f].wifi&&!y.some(function(u){return Number(u.id)===Number(f)})&&y.push({id:Number(f),connected:!1,transport:"wifi"})}),c=y.map(function(f){var u=Object.assign({},f),b=Number(u.id),M=l[b],S=u.transport==="wifi",C=!!u.connected,p=C?S?"wifi:"+String(u.session||u.controllerId||b):"phone:"+String(u.session||b):"",I=Number.isSafeInteger(u.cancelSeq)?u.cancelSeq:0,x=!!M&&(M.source!==p||M.rawCancel!==I),q=!M&&S&&C||x&&(S||M.wifi),O=M||{epoch:I,blocked:{}};x&&O.epoch++;var R=q&&a.onCancel&&a.onCancel({id:b,previous:M?M.source:"",source:p,disconnected:!C})===!0;return R&&e.forEach(function(_){O.blocked[_]=!!u[_]}),e.forEach(function(_){u[_]||(O.blocked[_]=!1),u[_]=C&&!R&&!O.blocked[_]&&!!u[_]}),(!C||R)&&(u.x=u.y=u.aimX=u.aimY=0),u.id=b,u.connected=C,u.cancelSeq=O.epoch,O.source=p,O.wifi=S,O.rawCancel=I,l[b]=O,u}),c.map(function(f){return Object.assign({},f)})}return{read:h,peek:function(){return c.map(function(d){return Object.assign({},d)})}}}var n=new WeakMap;function s(a){if(!a.getElementById("ptv-client-style")){var l=a.createElement("style");l.id="ptv-client-style",l.textContent="[data-playlink-clients]{box-sizing:border-box;min-width:0}[data-playlink-clients][hidden]{display:none!important}.ptv-client-card{box-sizing:border-box;display:flex;align-items:flex-start;min-width:0;padding:7px 8px;border:1px solid rgba(130,222,229,.45);border-radius:9px;background:rgba(8,28,36,.96);color:#effcff;text-align:left}.ptv-client-card+.ptv-client-card{margin-top:6px}.ptv-client-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-right:8px;color:#8ae5dc}.ptv-client-body{flex:1;min-width:0}.ptv-client-heading{display:flex;align-items:baseline;flex-wrap:wrap;font:600 12px/1.35 sans-serif;letter-spacing:normal;text-transform:none}.ptv-client-seat{font:inherit;color:inherit}.ptv-client-state{font:inherit;margin-left:6px;color:#a9f0d4}.ptv-client-id{display:block;min-width:0;margin-top:3px;font:12px/1.4 monospace;color:#effcff;white-space:normal;word-break:break-all;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}",(a.head||a.documentElement).appendChild(l)}}function i(a){var l="http://www.w3.org/2000/svg",c=a.createElementNS(l,"svg");c.setAttribute("class","ptv-client-icon"),c.setAttribute("viewBox","0 0 24 24"),c.setAttribute("aria-hidden","true"),c.setAttribute("focusable","false"),c.setAttribute("fill","none"),c.setAttribute("stroke","currentColor"),c.setAttribute("stroke-width","1.7"),c.setAttribute("stroke-linecap","round"),c.setAttribute("stroke-linejoin","round");var h=a.createElementNS(l,"path");h.setAttribute("d","M7.5 7h9c2.2 0 3.4 1.2 4 3.3l1.2 4.8c.5 2.1-1.7 3.6-3.2 2.1l-2.1-2.1H7.6l-2.1 2.1c-1.5 1.5-3.7 0-3.2-2.1l1.2-4.8C4.1 8.2 5.3 7 7.5 7Z"),c.appendChild(h);var d=a.createElementNS(l,"path");return d.setAttribute("d","M7 9.7v4.6M4.7 12h4.6"),c.appendChild(d),[[16,10.7],[18.8,13]].forEach(function(y){var f=a.createElementNS(l,"circle");f.setAttribute("cx",String(y[0])),f.setAttribute("cy",String(y[1])),f.setAttribute("r",".75"),f.setAttribute("fill","currentColor"),f.setAttribute("stroke","none"),c.appendChild(f)}),c}function r(a,l,c){if(!(!a||!a.ownerDocument)){var h=c&&c.language==="en"?"en":"zh",d=(Array.isArray(l)?l:[]).filter(function(u){return u&&u.connected===!0&&u.transport==="wifi"&&Number(u.id)>0}).map(function(u){return{seat:Number(u.id),identity:typeof u.controllerId=="string"?u.controllerId:""}}).sort(function(u,b){return u.seat-b.seat}),y=JSON.stringify([h,d]);if(n.get(a)!==y){n.set(a,y);var f=a.ownerDocument;for(s(f),a.setAttribute("data-playlink-clients",""),a.setAttribute("role","status"),a.setAttribute("aria-live","polite"),a.setAttribute("aria-atomic","true"),a.setAttribute("aria-label",h==="en"?"Connected PlayLink controllers":"\u5DF2\u8FDE\u63A5\u7684 PlayLink \u624B\u67C4");a.firstChild;)a.removeChild(a.firstChild);d.forEach(function(u){var b=f.createElement("div");b.className="ptv-client-card",b.setAttribute("data-playlink-controller-id",u.identity),b.setAttribute("data-player-id",String(u.seat)),b.appendChild(i(f));var M=f.createElement("div");M.className="ptv-client-body";var S=f.createElement("div");S.className="ptv-client-heading";var C=f.createElement("strong");C.className="ptv-client-seat",C.textContent=u.seat+"P";var p=f.createElement("span");p.className="ptv-client-state",p.textContent=h==="en"?"Connected":"\u5DF2\u8FDE\u63A5",S.appendChild(C),S.appendChild(p),M.appendChild(S);var I=f.createElement("span");I.className="ptv-client-id",I.setAttribute("data-playlink-controller-id-text",""),I.textContent="ID: "+(u.identity||(h==="en"?"not reported":"\u672A\u63D0\u4F9B")),M.appendChild(I),b.appendChild(M),a.appendChild(b)}),a.hidden=d.length===0}}}o.PlayLinkControllerAdapter={create:t,renderClients:r},typeof module<"u"&&module.exports&&(module.exports=o.PlayLinkControllerAdapter)})(typeof window<"u"?window:globalThis);var De=Object.freeze(["UP","DOWN","LEFT","RIGHT","START","A","B","X","Y"]),G=()=>Object.fromEntries(De.map(o=>[o,!1])),xe=o=>JSON.parse(JSON.stringify(o)),fn={ArrowUp:"UP",ArrowDown:"DOWN",ArrowLeft:"LEFT",ArrowRight:"RIGHT",Enter:"A",Start:"START",p:"START",b:"B",A:"A",B:"B",X:"X",Y:"Y",Select:"Y"},dn={Numpad8:"UP",Numpad2:"DOWN",Numpad4:"LEFT",Numpad6:"RIGHT",Numpad5:"START",Numpad1:"A",Numpad3:"B",Numpad7:"X",Numpad9:"Y"},pn={ArrowUp:"UP",ArrowDown:"DOWN",ArrowLeft:"LEFT",ArrowRight:"RIGHT",KeyP:"START",KeyZ:"A",KeyX:"B",KeyC:"X",KeyV:"Y"};function mn(o){if(o.transport==="wifi"||o.transport!=="phone"&&(o.transport||typeof o.x!="number"||typeof o.y!="number"))return o;let e={UP:o.y<-.35,DOWN:o.y>.35,LEFT:o.x<-.35,RIGHT:o.x>.35,START:o.start===!0,A:o.a===!0,B:o.b===!0,X:o.buttonX===!0,Y:o.buttonY===!0||o.select===!0};return{...o,transport:"phone",buttons:e}}function yn(){let o=G(),e="",t=null,n=!1,s=G(),i=!1;return{cancel(){i=!0},read(r={},a={}){(!r||typeof r!="object")&&(r={});let l=Array.isArray(r.players)?r.players.filter(x=>x&&Number(x.id)>0).map(mn):[],c=l.filter(x=>x.connected===!0).sort((x,q)=>Number(x.id)-Number(q.id)),h=c.find(x=>x.transport==="wifi")||c.find(x=>x.transport==="phone"),d=h?h.transport==="phone"?JSON.stringify(["phone",h.id]):JSON.stringify([h.id,h.controllerId,h.session]):"",y=h?.cancelSeq??null,f=e!==d||!!e&&t!==y,u=i||f&&!!e,b=u||f&&n&&!!d,M=G(),S=r.inputActive!==!1&&h?.inputActive!==!1;for(let x of De)M[x]=!!a[x]||S&&h?.buttons?.[x]===!0;if(b)for(let x of De)s[x]=M[x];let C=G(),p=G(),I=G();for(let x of De)M[x]||(s[x]=!1),C[x]=!b&&M[x]&&!s[x],p[x]=C[x]&&!o[x],I[x]=!u&&!b&&!C[x]&&o[x];return o=C,e=d,t=y,i=!1,h&&(n=!0),{buttons:C,pressed:p,released:I,connected:!!h,transport:h?.transport||null,cancelled:u,players:xe(l),source:e}}}}function gn(o,e){let t=o.createElement("style");t.textContent=`

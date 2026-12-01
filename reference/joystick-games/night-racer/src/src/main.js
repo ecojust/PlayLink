@@ -488,7 +488,10 @@ document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click'
 document.querySelectorAll('[data-diff]').forEach(b => b.addEventListener('click', () => { diff = b.dataset.diff; store.set('nr-diff', diff); refreshTitle(); }));
 // the secret map never sits in the map list: the only way in is driving the wrong way (its button shows only while you're there)
 for (const id of ['dream']) document.querySelectorAll(`[data-map=${id}],[data-lbmap=${id}]`).forEach(b => { b.hidden = mapId !== id; });
-$('mapname').textContent = T(MAP.name); $('mapsub').textContent = __CG__ ? T(MAP.sub).replace(/\s*·\s*(STAGE \d+|第.+站)$/, '') : T(MAP.sub);   // the portal reorders the maps, so no stage numbers there $('blurb').textContent = T(MAP.blurb); document.title = T(MAP.name);
+const subtitle = LANG === 'zh'
+  ? MAP.sub.replace(/^[^·]+(?= · 第)/, MAP.name).replace('SECRET · SYNTHWAVE DREAM', '隐藏赛道 · 霓虹梦境')
+  : T(MAP.sub);
+$('mapname').textContent = T(MAP.name); $('mapsub').textContent = __CG__ ? subtitle.replace(/\s*·\s*(STAGE \d+|第.+站)$/, '') : subtitle;   // the portal reorders the maps, so no stage numbers there $('blurb').textContent = T(MAP.blurb); document.title = T(MAP.name);
 if (__CG__) { document.title = 'Drift Atlas'; const brand = document.createElement('div'); brand.className = 'brand'; brand.textContent = 'DRIFT ATLAS'; document.querySelector('#title .tbox').prepend(brand); }
 document.querySelectorAll('[data-map]').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.map === mapId) return;

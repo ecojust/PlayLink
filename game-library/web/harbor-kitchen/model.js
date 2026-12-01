@@ -1,7 +1,7 @@
 export const recipes = [
-  { name: ['番茄浓汤', 'Tomato bisque'], food: 'tomato', color: '#de583d' },
-  { name: ['菌菇浓汤', 'Mushroom soup'], food: 'mushroom', color: '#bb9467' },
-  { name: ['南瓜浓汤', 'Pumpkin soup'], food: 'pumpkin', color: '#ef9a3e' },
+  { name: '番茄浓汤', food: 'tomato', color: '#de583d' },
+  { name: '菌菇浓汤', food: 'mushroom', color: '#bb9467' },
+  { name: '南瓜浓汤', food: 'pumpkin', color: '#ef9a3e' },
 ];
 
 export const stations = [

@@ -5,20 +5,14 @@
   function fail(error) {
     if (failed) return;
     failed = true;
-    var english = false;
-    try {
-      english = root.JackalHost ? JSON.parse(root.JackalHost.getInfo()).language.indexOf("en") === 0
-        : /(?:^|[?&])lang=en(?:&|$)/.test(root.location.search);
-    } catch (_) {}
     var panel = document.getElementById("game-loading");
     panel.hidden = false;
     panel.setAttribute("data-failed", "true");
     panel.setAttribute("role", "alert");
-    document.getElementById("loading-title").textContent = english
-      ? "Game could not start" : "游戏启动失败";
-    var detail = String((error && error.message) || error || "Unknown error");
+    document.getElementById("loading-title").textContent = "游戏启动失败";
+    var detail = String((error && error.message) || error || "未知错误");
     panel.setAttribute("data-error", detail);
-    if (!english && !/[\u3400-\u9fff]/.test(detail)) {
+    if (!/[\u3400-\u9fff]/.test(detail)) {
       var labels = [
         ["Missing artwork: ", "缺少画面资源："],
         ["Missing game data: ", "缺少游戏数据："],
@@ -39,7 +33,7 @@
   root.JackalStartup = { fail: fail };
   root.addEventListener("error", function (event) {
     if (event.target && event.target.tagName === "SCRIPT") {
-      fail("Could not load " + event.target.getAttribute("src"));
+      fail("无法载入脚本：" + event.target.getAttribute("src"));
     } else if (event.message) {
       fail(event.error || event.message);
     }

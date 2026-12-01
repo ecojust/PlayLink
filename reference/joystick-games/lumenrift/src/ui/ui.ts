@@ -881,8 +881,12 @@ export class UI {
   private langSelect(): HTMLElement {
     const sel = el('select', 'lang-select') as HTMLSelectElement;
     sel.setAttribute('aria-label', t('settings.language'));
+    const chineseNames: Record<Lang, string> = {
+      'zh-CN': '简体中文', en: '英语', de: '德语', es: '西班牙语', fr: '法语', it: '意大利语',
+      ru: '俄语', uk: '乌克兰语', hy: '亚美尼亚语',
+    };
     for (const l of LANG_ORDER) {
-      const o = el('option', '', LANGS[l]['meta.language'] ?? l) as HTMLOptionElement;
+      const o = el('option', '', lang() === 'zh-CN' ? chineseNames[l] : LANGS[l]['meta.language'] ?? l) as HTMLOptionElement;
       o.value = l;
       o.selected = l === lang();
       sel.append(o);

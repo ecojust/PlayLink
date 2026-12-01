@@ -9334,7 +9334,7 @@ $('build').addEventListener('click', () => {
   // Developer tools cannot be enabled from the packaged client.
   perf.on = !perf.on;
   try { localStorage.setItem('kartrush.perf', perf.on ? '1' : '0'); } catch { /* storage blocked */ }
-  $('build').textContent = $('build').textContent.replace(/ · meter.*$/, '') + (perf.on ? ' · meter on' : '');
+  updateBuildLabel();
 });
 function updatePerf(ms) {
   if (!perf.on) { hud.perf.hidden = true; return; }
@@ -9344,7 +9344,7 @@ function updatePerf(ms) {
   perf.acc += ms;
   if (perf.acc >= 1000) {
     hud.perf.hidden = false;
-    hud.perf.textContent = `${Math.round(perf.frames * 1000 / perf.acc)} fps\nslow ${perf.slow}\nworst ${Math.round(perf.worst)}ms`;
+    hud.perf.textContent = `${Math.round(perf.frames * 1000 / perf.acc)} 帧/秒\n慢帧 ${perf.slow}\n最长帧 ${Math.round(perf.worst)} 毫秒`;
     perf.frames = 0;
     perf.acc = 0;
   }
@@ -9494,7 +9494,10 @@ function escapeHtml(t) { return t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0
 function wrapAngle(a) { return Math.atan2(Math.sin(a), Math.cos(a)); }
 
 // ---------- Boot ----------
-$('build').textContent = `build ${VERSION_N} · ${location.host || 'local'}${navigator.standalone ? ' · app' : ''}${perf.on ? ' · meter on' : ''}`; // bump with sw.js VERSION
+function updateBuildLabel() {
+  $('build').textContent = `版本 ${VERSION_N} · ${location.host || '本地'}${navigator.standalone ? ' · 应用' : ''}${perf.on ? ' · 性能计数已开启' : ''}`;
+}
+updateBuildLabel();
 fillIcons();
 loadTrack(savedTrack());
 castDrivers();

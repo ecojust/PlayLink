@@ -29,6 +29,8 @@ const INVALID: &str = "游戏库清单无效";
 #[derive(Debug, Deserialize, Serialize)]
 pub(crate) struct Catalog {
     version: u32,
+    #[serde(rename = "gameLanguage", skip_serializing_if = "Option::is_none")]
+    game_language: Option<String>,
     groups: Vec<Group>,
     pub(crate) shared: Vec<Asset>,
     games: Vec<Game>,
@@ -188,11 +190,16 @@ impl Catalog {
                     "web/playlink-gamepad.js" | "web/puretv-gamepad.js"
                 )
         });
+        let mirror_has_localization = self.game_language == release.game_language;
         for mut game in release.games {
             let existing = self.games.iter_mut().find(|entry| entry.id == game.id);
             let official = game.official_web_project();
             let use_release = match &existing {
-                Some(entry) => !mirror_has_sdk || (official && !entry.covers_release(&game)),
+                Some(entry) => {
+                    !mirror_has_sdk
+                        || !mirror_has_localization
+                        || (official && !entry.covers_release(&game))
+                }
                 None => official,
             };
             if use_release {
@@ -833,6 +840,19 @@ mod tests {
             assert!(index.game("tetris").is_ok());
             assert!(index.game("new-game").is_ok());
         }
+    }
+
+    #[test]
+    fn old_language_catalog_uses_the_pinned_chinese_game_and_shared_assets() {
+        let mut remote: serde_json::Value = serde_json::from_slice(ORIGINAL_INDEX).unwrap();
+        remote.as_object_mut().unwrap().remove("gameLanguage");
+        let index = Catalog::parse(&serde_json::to_vec(&remote).unwrap())
+            .unwrap()
+            .with_release_projects()
+            .unwrap();
+        let game = index.game("tetris").unwrap();
+        assert_eq!(game.release_base, Some(RELEASE_SOURCE));
+        assert!(game.release_shared.is_some());
     }
 
     #[test]

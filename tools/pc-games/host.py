@@ -19,6 +19,8 @@ import uuid
 import webbrowser
 from zipfile import BadZipFile, ZipFile
 
+from player_assets import open_player_assets
+
 KEYS = ("UP", "DOWN", "LEFT", "RIGHT", "START", "A", "B", "X", "Y")
 SAFE_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9:._-]{0,95}\Z")
 ALIASES = {
@@ -351,7 +353,10 @@ class GamePage(http.server.BaseHTTPRequestHandler):
             self.send_error(404)
             return
         try:
-            data = self.server.archive.read("assets" + path)
+            member = "assets" + path
+            player = self.server.player_assets
+            archive = player if player and member in player.NameToInfo else self.server.archive
+            data = archive.read(member)
         except KeyError:
             self.send_error(404)
             return
@@ -416,6 +421,7 @@ def main(argv=None):
     p.add_argument("--icon", type=Path)
     p.add_argument("--apk", type=Path, required=True)
     p.add_argument("--game", required=True)
+    p.add_argument("--player-sha256")
     p.add_argument("--no-browser", action="store_true")
     p.add_argument("--language", choices=["zh", "en"], default="zh")
     p.add_argument("--http-port", type=int)
@@ -431,7 +437,8 @@ def main(argv=None):
     try:
         with contextlib.ExitStack() as stack:
             archive = stack.enter_context(ZipFile(args.apk))
-            original = archive.read("assets/tv.html").decode("utf-8-sig")
+            player = open_player_assets(stack, archive, args.game, args.player_sha256)
+            original = (player or archive).read("assets/tv.html").decode("utf-8-sig")
             entry = with_controller_scripts(original, '<script src="/__puretv/bridge.js"></script>')
             room = Room(
                 2 if args.game in ALIASES and args.game != "alien-shooter" else 1
@@ -467,7 +474,7 @@ def main(argv=None):
             )
             info = dict(
                 platform="pc",
-                language=args.language,
+                language="zh",
                 url="",
                 qr="",
                 addresses=ips,
@@ -481,6 +488,7 @@ def main(argv=None):
                     inputEnabled=True,
                 ),
             )
+            web.player_assets = player
             web.game_icon = args.icon.read_bytes() if args.icon else None
             if web.game_icon:
                 info['gameIcon'] = '/__puretv/game.ico'

@@ -35,13 +35,12 @@ try{for(const [slug,bridge] of games){const row={game:slug,status:'running',asse
  await page.setViewportSize({width:1280,height:720});await page.waitForTimeout(100);await page.screenshot({path:path.join(out,slug+'-menu-1280.png')});row.layout1280=await layout();assert.ok(row.layout1280.bodyWidth<=1281&&row.layout1280.bodyHeight<=721);
  if(process.env.ARCADE_LAYOUT_ONLY==='1'){
   row.wifiStates=[];
-  const english=(process.env.ARCADE_LANGUAGE||'zh-CN').startsWith('en');
   const wifiStates=[
-   {name:'connected',state:'available',connected:true,port:63485,addresses:['192.168.1.100'],title:english?'PlayLink controller connected':'PlayLink 手柄已连接'},
-   {name:'registering',state:'registering',connected:false,port:63485,addresses:['192.168.1.100'],title:english?'Publishing controller service':'正在发布手柄服务'},
-   {name:'discovery-failed',state:'unavailable',connected:false,port:63485,addresses:['192.168.1.100'],title:english?'Controller discovery unavailable':'手柄自动发现不可用'},
-   {name:'service-failed',state:'unavailable',connected:false,port:0,addresses:[],title:english?'Controller service unavailable':'手柄服务不可用'},
-   {name:'stopped',state:'stopped',connected:false,port:0,addresses:[],title:english?'Controller service stopped':'手柄服务已停止'},
+   {name:'connected',state:'available',connected:true,port:63485,addresses:['192.168.1.100'],title:'PlayLink 手柄已连接'},
+   {name:'registering',state:'registering',connected:false,port:63485,addresses:['192.168.1.100'],title:'正在发布手柄服务'},
+   {name:'discovery-failed',state:'unavailable',connected:false,port:63485,addresses:['192.168.1.100'],title:'手柄自动发现不可用'},
+   {name:'service-failed',state:'unavailable',connected:false,port:0,addresses:[],title:'手柄服务不可用'},
+   {name:'stopped',state:'stopped',connected:false,port:0,addresses:[],title:'手柄服务已停止'},
   ];
   for(const testState of wifiStates){
    await page.evaluate(value=>Object.assign(window.__roomInfo.wifiController,value,{error:-1}),testState);

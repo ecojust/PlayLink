@@ -69,6 +69,14 @@ fn is_project(directory: &Path, id: &str) -> Result<bool, String> {
         == "project")
 }
 
+fn project_title<'a>(config: &'a serde_json::Value, fallback: &'a str) -> &'a str {
+    ["nameZh", "name"]
+        .iter()
+        .filter_map(|key| config.get(*key)?.as_str())
+        .find(|name| !name.trim().is_empty())
+        .unwrap_or(fallback)
+}
+
 fn prepare_project(
     directory: &Path,
     catalog: &crate::offline_game_library::Catalog,
@@ -91,6 +99,13 @@ fn prepare_project(
         item_id: Some(id.into()),
     })?;
     let mut output = NamedTempFile::new_in(directory).map_err(|e| e.to_string())?;
+    let config_path = format!("web/{id}/game-config.json");
+    let config: serde_json::Value = if game.files.iter().any(|file| file.path == config_path) {
+        let file = File::open(root.join(config_path)).map_err(|e| e.to_string())?;
+        serde_json::from_reader(file).map_err(|e| format!("游戏名称配置无效: {e}"))?
+    } else {
+        serde_json::Value::Null
+    };
     let files = game
         .shared_assets(&catalog.shared)
         .iter()
@@ -101,7 +116,7 @@ fn prepare_project(
         &root,
         id,
         files,
-        (&game.zh, &game.en),
+        project_title(&config, &game.zh),
         &mut output,
         cancel,
     )
@@ -364,6 +379,15 @@ mod tests {
 
     fn cancel() -> AtomicBool {
         AtomicBool::new(false)
+    }
+
+    #[test]
+    fn native_title_uses_the_game_configuration_even_when_catalog_credits_use_the_original_name() {
+        let config = serde_json::json!({"name": "Horizon Drive", "nameZh": "地平线驾驶"});
+        assert_eq!(project_title(&config, "Horizon Drive"), "地平线驾驶");
+        let config = serde_json::json!({"name": "盐线"});
+        assert_eq!(project_title(&config, "Saltline"), "盐线");
+        assert_eq!(project_title(&serde_json::Value::Null, "旧版游戏"), "旧版游戏");
     }
 
     fn seed_catalog(directory: &Path) {

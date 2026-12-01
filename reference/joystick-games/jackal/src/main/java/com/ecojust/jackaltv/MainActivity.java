@@ -306,14 +306,13 @@ public class MainActivity extends Activity {
     }
 
     private String roomInfo(String url, List<String> addresses, String error) {
-        String language = getResources().getConfiguration().getLocales().get(0).getLanguage().equals("en") ? "en" : "zh";
         try {
             return new JSONObject().put("url",url).put("qr",url.isEmpty() ? "" : qrData(url))
                 .put("addresses",new JSONArray(addresses)).put("error",error)
-                .put("language",language).toString();
+                .put("language","zh").toString();
         } catch (Exception failedQr) {
             // A readable URL still allows joining if a QR encoder ever fails.
-            try { return new JSONObject().put("url",url).put("qr","").put("addresses",new JSONArray(addresses)).put("error",error).put("language",language).toString(); }
+            try { return new JSONObject().put("url",url).put("qr","").put("addresses",new JSONArray(addresses)).put("error",error).put("language","zh").toString(); }
             catch (Exception impossible) { return "{}"; }
         }
     }

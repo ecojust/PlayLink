@@ -2,11 +2,10 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), ui = $('controller');
-  const english = new URLSearchParams(location.search).get('lang') === 'en';
-  const words = english ? {connecting:'Connecting…',connected:'Connected · watch the TV',lost:'Reconnecting…',full:'This game already has a player.',invalid:'Scan the QR code on your TV again.',start:'Start / pause',select:'Restart',retry:'Reconnect',fullscreen:'Fullscreen',direction:'Drag anywhere on the left to steer',error:'Could not connect. Check the TV and Wi-Fi.'} : {connecting:'正在连接…',connected:'已连接 · 看着电视玩',lost:'连接断开，正在重连…',full:'本游戏已有玩家，请使用原来的手机。',invalid:'请重新扫描电视上的二维码。',start:'开始 / 暂停',select:'重新开始',retry:'重新连接',fullscreen:'全屏',direction:'在左侧任意位置滑动控制方向',error:'无法连接，请检查电视和 Wi-Fi。'};
+  const words = {connecting:'正在连接…',connected:'已连接 · 看着电视玩',lost:'连接断开，正在重连…',full:'本游戏已有玩家，请使用原来的手机。',invalid:'请重新扫描电视上的二维码。',start:'开始 / 暂停',select:'重新开始',retry:'重新连接',fullscreen:'全屏',direction:'在左侧任意位置滑动控制方向',error:'无法连接，请检查电视和 Wi-Fi。'};
   for (const id of ['start','select','retry','fullscreen']) $(id).textContent = words[id];
   $('stick-caption').textContent = words.direction;
-  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  document.documentElement.lang = 'zh-CN';
   const room = new URLSearchParams(location.search).get('room') || '', storageKey = 'puretv-room:' + location.host + ':' + room;
   let session = ''; try { session = sessionStorage.getItem(storageKey) || ''; } catch (_) {}
   let ws, connected = false, terminal = false, leaving = false, reconnect = 0, helloTimer = 0, attempts = 0, seq = 0, lastSent = '', lastTime = 0;
@@ -95,12 +94,12 @@
   $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(_){}release();});
   setInterval(()=>{if(visible())send();},33);
   fetch('game-config.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('config');return response.json();}).then(config=>{
-    const title=english?config.nameEn:config.name;if(typeof title==='string'){$('game-name').textContent=title;document.title=title;}
+    const title=config.nameZh || config.name;if(typeof title==='string'){$('game-name').textContent=title;document.title=title;}
     const nineKeys=config.phoneControllerButtons===9;
     $('buttonX').hidden=$('buttonY').hidden=!nineKeys;
     $('select').hidden=nineKeys;
     ui.dataset.actions=nineKeys?'4':config.actions===1||Array.isArray(config.actions)&&config.actions.length===1?'1':'2';
-    for(const [index,name] of ['a','b'].entries()) {const label=config['action'+name.toUpperCase()+(english?'En':'')]||config['action'+name.toUpperCase()]||(Array.isArray(config.actions)?config.actions[index]:null);if(typeof label==='string')$('action-'+name).textContent=label;}
+    for(const [index,name] of ['a','b'].entries()) {const label=config['action'+name.toUpperCase()]||(Array.isArray(config.actions)?config.actions[index]:null);if(typeof label==='string')$('action-'+name).textContent=label;}
     connect();
   }).catch(()=>{terminal=true;status(words.error,true);$('retry').hidden=false;});
 })();

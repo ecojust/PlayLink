@@ -8,6 +8,8 @@ from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
+from test_player_assets import localized_fixture
+
 import prepare_standalone
 import standalone
 
@@ -47,12 +49,15 @@ class StandaloneInputsTests(unittest.TestCase):
                     game = dict(id='tetris', en='Tetris', zh='俄罗斯方块',
                                 url=prepare_standalone.REPOSITORY_RAW + apk.relative_to(root).as_posix(),
                                 bytes=apk.stat().st_size, sha256=hashlib.sha256(apk.read_bytes()).hexdigest())
+                    localized_fixture(root, game)
                     catalog.write_text(json.dumps([game]))
                     out = root / 'out'
                     args = ['prepare_standalone.py', '--output', str(out), '--game', 'tetris']
                     with patch.object(prepare_standalone, 'ROOT', root), patch('sys.argv', args):
                         prepare_standalone.main()
                     self.assertEqual((out / 'tetris/game.apk').read_bytes(), apk.read_bytes())
+                    with ZipFile(out / 'tetris/player.zh.zip') as player:
+                        self.assertIn('开始游戏', player.read('assets/tv.html').decode())
                     source = json.loads((out / 'tetris/licenses/source.json').read_text())
                     self.assertEqual(source['source_apk'], game['url'])
                     self.assertTrue(source['game_directory'].endswith('/' + project))

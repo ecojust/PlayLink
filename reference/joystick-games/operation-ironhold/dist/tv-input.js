@@ -1,5 +1,5 @@
 (() => {
-  // ../../../workspace/PlayLink/reference/joystick-games/shared/web/controller-clients.js
+  // ../shared/web/controller-clients.js
   (function(root) {
     "use strict";
     var actions = ["a", "b", "start", "select"];
@@ -146,7 +146,7 @@
     if (typeof module !== "undefined" && module.exports) module.exports = root.PlayLinkControllerAdapter;
   })(typeof window !== "undefined" ? window : globalThis);
 
-  // ../../../workspace/PlayLink/reference/joystick-games/shared/web/input.js
+  // ../shared/web/input.js
   var BUTTONS = Object.freeze(["UP", "DOWN", "LEFT", "RIGHT", "START", "A", "B", "X", "Y"]);
   var empty = () => Object.fromEntries(BUTTONS.map((key) => [key, false]));
   var copy = (value) => JSON.parse(JSON.stringify(value));

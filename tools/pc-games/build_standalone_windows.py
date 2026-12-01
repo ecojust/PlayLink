@@ -79,6 +79,7 @@ def build_game(compiler, runtime, source, output, work, icon):
     app_id = uuid.uuid5(uuid.NAMESPACE_URL, f'https://github.com/ecojust/pureTV/games/{slug}')
     if not any(p.is_file() for p in (source / 'licenses').iterdir()):
         raise ValueError(f'Missing game notices for {slug}')
+    player_asset = f'Source: "{source}\\player.zh.zip"; DestDir: "{{app}}"; Flags: ignoreversion' if 'player_sha256' in game else ''
     script = work / (slug + '.iss')
     script.write_text(f"""[Setup]
 AppId={{{{{app_id}}}
@@ -105,6 +106,7 @@ Source: "{source}\\licenses\\*"; DestDir: "{{app}}\\licenses\\game"; Flags: recu
 Source: "{icon}"; DestDir: "{{app}}"; DestName: "game.ico"; Flags: ignoreversion
 Source: "{source}\\game.json"; DestDir: "{{app}}"; Flags: ignoreversion
 Source: "{source}\\game.apk"; DestDir: "{{app}}"; Flags: ignoreversion
+{player_asset}
 
 [Icons]
 Name: "{{userprograms}}\\PlayLink\\{title}"; Filename: "{{app}}\\{slug}.exe"; WorkingDir: "{{app}}"

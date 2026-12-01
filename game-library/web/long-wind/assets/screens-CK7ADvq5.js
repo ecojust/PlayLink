@@ -1,4 +1,4 @@
-var e=[`零`,`一`,`二`,`三`,`四`,`五`,`六`,`七`,`八`,`九`,`十`],t=t=>t<=10?e[t]:t<20?`十`+e[t-10]:String(t),n=[{tt:`风起`,en:`The wind rises`},{tt:`草动`,en:`The grass stirs`},{tt:`剑鸣`,en:`The sword sings`},{tt:`云散`,en:`The clouds part`},{tt:`雁回`,en:`The geese return`}],r={no:`终回`,tt:`长风`,en:`The long wind`},i={风起:`The wind rises`,草动:`The grass stirs`,剑鸣:`The sword sings`,云散:`The clouds part`,长风:`The long wind`,雁回:`The geese return`,风定:`The field falls still`},a={swordmaster:{name:`寒山客`,sub:`Swordmaster of Cold Mountain`},boss:{name:`寒山客`,sub:`Swordmaster of Cold Mountain`},bandit_heavy:{name:`断岳`,sub:`The Mountain-Breaker`},assassin:{name:`夜枭`,sub:`The Night Owl`}},o=[[`W A S D`,`行`,`move`],[`Mouse`,`顾`,`look`],[`LMB`,`斩`,`strike`],[`Hold LMB`,`劈`,`heavy`],[`RMB`,`格`,`block · parry on impact`],[`Space`,`闪`,`dodge`],[`Shift`,`疾`,`sprint`],[`Q · Tab`,`锁`,`lock on`],[`E`,`气`,`sword qi`],[`F`,`剑`,`draw · sheathe`],[`Esc`,`歇`,`pause`]],s=[0,2,4,5,7,8],c={lines:[`十步杀一人`,`千里不留行`,`事了拂衣去`,`深藏身与名`],en:`Ten paces, and a man falls; a thousand li, and no trace remains.<br>The deed done, he shakes out his robe and goes, keeping his name and self unknown.`,src:`Li Bai · The Wandering Swordsman`,go:[`再战`,`ride on`]},l={lines:[`风萧萧兮易水寒`,`壮士一去兮不复还`],en:`The wind sighs, and the waters of the Yi run cold;<br>the warrior sets out, and does not return.`,src:`Song of the Yi River`,go:[`再起`,`rise again`]},u=e=>String(e).replace(/[&<>"]/g,e=>({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`})[e]),d=`
+var e=[`零`,`一`,`二`,`三`,`四`,`五`,`六`,`七`,`八`,`九`,`十`],t=t=>t<=10?e[t]:t<20?`十`+e[t-10]:String(t),n=[{tt:`风起`,en:`长风初起`},{tt:`草动`,en:`草木惊动`},{tt:`剑鸣`,en:`长剑清鸣`},{tt:`云散`,en:`云开雾散`},{tt:`雁回`,en:`群雁归来`}],r={no:`终回`,tt:`长风`,en:`长风万里`},i={风起:`长风初起`,草动:`草木惊动`,剑鸣:`长剑清鸣`,云散:`云开雾散`,长风:`长风万里`,雁回:`群雁归来`,风定:`天地归静`},a={swordmaster:{name:`寒山客`,sub:`寒山剑客`},boss:{name:`寒山客`,sub:`寒山剑客`},bandit_heavy:{name:`断岳`,sub:`破山力士`},assassin:{name:`夜枭`,sub:`暗夜行者`}},o=[[`W A S D`,`行`,`移动`],[`鼠标`,`顾`,`环视`],[`鼠标左键`,`斩`,`轻击`],[`按住鼠标左键`,`劈`,`重击`],[`鼠标右键`,`格`,`格挡，命中瞬间可招架`],[`空格`,`闪`,`闪避`],[`Shift`,`疾`,`疾跑`],[`Q · Tab`,`锁`,`锁定目标`],[`E`,`气`,`剑气`],[`F`,`剑`,`拔剑／收剑`],[`Esc`,`歇`,`暂停`]],s=[0,2,4,5,7,8],c={lines:[`十步杀一人`,`千里不留行`,`事了拂衣去`,`深藏身与名`],en:`十步杀一人，千里不留行。<br>事了拂衣去，深藏身与名。`,src:`李白《侠客行》`,go:[`再战`,`再战一场`]},l={lines:[`风萧萧兮易水寒`,`壮士一去兮不复还`],en:`风萧萧兮易水寒，<br>壮士一去兮不复还。`,src:`《易水歌》`,go:[`再起`,`重新启程`]},u=e=>String(e).replace(/[&<>"]/g,e=>({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`})[e]),d=`
 <svg class="defs" aria-hidden="true" focusable="false"><defs>
   <filter id="wx-ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n"/>
@@ -32,24 +32,24 @@ ${d}
 <div class="scr title">
   <div class="shade"></div>
   <div class="col"><div class="tt">长风</div><div class="tg">天苍苍 · 野茫茫</div><img class="seal" alt=""></div>
-  <div class="en"><b>LONG WIND</b><i>the wind arrives before the blade</i></div>
-  <div class="go"><div class="ln m"></div><div class="t"><b>点击 · 启程</b><i>click to begin</i></div><div class="ln r m"></div></div>
+  <div class="en"><b>长风</b><i>风行于先，剑随其后</i></div>
+  <div class="go"><div class="ln m"></div><div class="t"><b>点击 · 启程</b><i>开始游戏</i></div><div class="ln r m"></div></div>
 </div>
 
 <div class="scr pause">
   <div class="shade"></div>
   <div class="pn">
-    <div class="hd">歇<small>PAUSED</small></div>
+    <div class="hd">歇<small>已暂停</small></div>
     <div class="mn">
-      <button data-act="resume"><b>继续</b><i>resume</i></button>
-      <button data-act="restart"><b>重来</b><i>restart</i></button>
-      <button data-act="controls"><b>招式</b><i>controls</i></button>
-      <div class="vol"><b>声</b><div class="sl"><div class="tr m"></div><div class="fl m"></div></div><i>volume</i></div>
-      <div class="qual"><b>画</b><span class="qo" data-q="low">流畅</span><span class="qo" data-q="med">均衡</span><span class="qo" data-q="high">极致</span><i>quality</i></div>
+      <button data-act="resume"><b>继续</b><i>继续游戏</i></button>
+      <button data-act="restart"><b>重来</b><i>重新开始</i></button>
+      <button data-act="controls"><b>招式</b><i>操作说明</i></button>
+      <div class="vol"><b>声</b><div class="sl"><div class="tr m"></div><div class="fl m"></div></div><i>音量</i></div>
+      <div class="qual"><b>画</b><span class="qo" data-q="low">流畅</span><span class="qo" data-q="med">均衡</span><span class="qo" data-q="high">极致</span><i>画质</i></div>
       <div class="ctl">${o.map(([e,t,n])=>`<kbd>${e}</kbd><span>${t}<i>${n}</i></span>`).join(``)}</div>
     </div>
   </div>
-  <div class="ft">the grass waits · the wind does not</div>
+  <div class="ft">草木静待，长风不息</div>
 </div>
 
 <div class="scr end victory">

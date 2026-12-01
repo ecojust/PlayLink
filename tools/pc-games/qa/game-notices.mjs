@@ -21,7 +21,7 @@ const cases = [
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined,
   args:['--enable-unsafe-swiftshader']});
 try {
-  const page = await browser.newPage({viewport:{width:960, height:540}});
+  const page = await browser.newPage({locale:'en-US', viewport:{width:960, height:540}});
   await page.route(site + '/**', route => {
     const file = new URL(route.request().url()).pathname;
     return route.fulfill({path:path.join(games, file)});
@@ -31,8 +31,8 @@ try {
     await page.goto(site + '/tetris/tv.html?lang=' + lang, {waitUntil:'commit'});
     const notice = page.locator('#playlink-web-notice[role="status"]');
     await notice.waitFor();
-    assert.equal(await notice.getAttribute('lang'), lang);
-    assert.match(await notice.innerText(), lang === 'zh' ? /键盘/ : /keyboard/i);
+    assert.equal(await notice.getAttribute('lang'), 'zh-CN');
+    assert.equal(await notice.innerText(), '可使用键盘游玩。');
     assert.equal(await notice.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
     await notice.waitFor({state:'hidden', timeout:10_000});
     assert.ok(await page.locator('#battlefield').isVisible());

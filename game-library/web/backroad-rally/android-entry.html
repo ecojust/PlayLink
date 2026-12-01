@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head><script src="../playlink-gamepad.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>backroad rally</title>
+    <title>乡野拉力</title>
     <link rel="icon" href="data:," />
     <meta name="description" content="a small top-down rally game with a diorama look" />
     <!-- the loading indicator's font, fetched with the page: Inter shows nothing until it has loaded (font-display: block) -->
@@ -20,10 +20,7 @@
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -63,9 +60,6 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -278,7 +272,7 @@
       "audio:": "音频：",
       "auto": "自动",
       "back": "返回",
-      "backroad rally": "backroad rally",
+      "backroad rally": "乡野拉力",
       "best": "最佳",
       "best mono outlined": "最佳单曲",
       "black gold": "黑金",

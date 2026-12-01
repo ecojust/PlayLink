@@ -349,7 +349,7 @@ public class MainActivity extends Activity {
         try {
             return new JSONObject().put("url",url).put("qr",url.isEmpty() ? "" : qrData(url))
                 .put("addresses",new JSONArray(addresses)).put("error",error)
-                .put("language",getResources().getConfiguration().getLocales().get(0).getLanguage().equals("zh") ? "zh" : "en").toString();
+                .put("language","zh").toString();
         } catch (Exception failedQr) {
             // A readable URL still allows joining if a QR encoder ever fails.
             try { return new JSONObject().put("url",url).put("qr","").put("addresses",new JSONArray(addresses)).put("error",error).put("language","zh").toString(); }

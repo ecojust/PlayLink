@@ -16,7 +16,7 @@ from launcher import cache_directory, fetch_game
 from package import REPOSITORY_RAW
 from prepare_standalone import ROOT, tracked_file, write_notices
 from web_projects import stage_web_projects, web_projects
-from web_titles import restore_player_branding, restore_web_titles
+from web_titles import restore_player_branding
 
 sys.path.insert(0, str(ROOT / 'tools'))
 
@@ -41,6 +41,32 @@ def stage_shared_assets(output):
 def write_player_cover(directory, target):
     from game_icons import save_banner
     save_banner(ROOT / directory, target / 'thumb.png', size=(480, 270))
+
+
+def stage_localized_player(source, target, apk_sha256):
+    """Use the maintained Chinese presentation for its matching signed base game."""
+    receipt = source / 'playlink-licenses/source.json'
+    if not receipt.is_file() or not (source / 'tv.html').is_file():
+        raise ValueError(f'Missing Chinese game entry or source receipt in {source}')
+    if json.loads(receipt.read_bytes()).get('apk_sha256') != apk_sha256:
+        raise ValueError(f'Chinese game assets in {source} belong to a different signed APK')
+    android = (target / 'android-entry.html').is_file()
+    added = []
+    for path in sorted(source.rglob('*')):
+        relative = path.relative_to(source)
+        if (not path.is_file() or relative.parts[0] == 'playlink-licenses'
+                or path.suffix.lower() not in {'.html', '.js', '.mjs', '.css', '.json', '.svg', '.webmanifest'}
+                or relative.name == 'assets-index.json' or (relative.name == 'android-entry.html' and not android)):
+            continue
+        destination = target / relative
+        if not destination.is_file():
+            added.append(relative.as_posix())
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, destination)
+    index = target / 'assets-index.json'
+    if added and index.is_file():
+        assets = list(dict.fromkeys(json.loads(index.read_bytes()) + added))
+        index.write_text(json.dumps(assets, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
 
 def write_player_assets(archive, game, directory, target):
@@ -78,8 +104,8 @@ def write_player_assets(archive, game, directory, target):
             if index.exists():
                 assets = [item for item in json.loads(index.read_bytes()) if item != name]
                 index.write_text(json.dumps(assets, separators=(',', ':')) + '\n', encoding='utf-8')
-    restore_web_titles(target, game)
     restore_player_branding(target)
+    stage_localized_player(ROOT / 'game-library/web' / slug, target, game['sha256'])
     write_player_cover(directory, target)
 
 

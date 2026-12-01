@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head><script src="../playlink-gamepad.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>NERD OF DUTY</title>
+    <title>账本保卫战</title>
     <!-- Inline data-URI favicon: Void Black square, Loot Gold ledger book with a
          dark spine. Self-contained so it never 404s. -->
     <link
@@ -127,10 +127,7 @@
     if (installed) return;
     installed = true;
 
-    const originalGameTitle = document.title.toLowerCase();
-    const joinedTitle = originalGameTitle.replace(/[^\p{L}\p{N}]/gu, '');
     function lookup(text) {
-      if (text === document.title) return text;
       if (Object.prototype.hasOwnProperty.call(strings, text)) return strings[text];
       const normalized = text.replace(/\s+/g, ' ');
       if (Object.prototype.hasOwnProperty.call(strings, normalized)) return strings[normalized];
@@ -170,9 +167,6 @@
       if (lastText.get(node) === node.data) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(ignored)) return;
-      const brand = parent.closest('h1,h2,[role="heading"],.logo,[class*="wordmark"]');
-      if (brand && originalGameTitle.includes(node.data.trim().toLowerCase()) &&
-          brand.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(joinedTitle)) return;
       const result = translate(node.data);
       if (result === node.data) return;
       // With no value attribute an option uses its label as the submitted value.
@@ -229,9 +223,9 @@
 
 globalThis.PlayLinkChinese.install({
   strings: {
-    "NERD OF DUTY — A Fintech NerdCon Game": "NERD OF DUTY · 金融科技大会游戏",
+    "NERD OF DUTY — A Fintech NerdCon Game": "账本保卫战 · 金融科技大会游戏",
     "HOLD THE LEDGER": "守住账本",
-    "NERD OF DUTY": "NERD OF DUTY",
+    "NERD OF DUTY": "账本保卫战",
     "A FINTECH NERDCON GAME": "金融科技大会游戏",
     "OPENING THE BOOKS": "正在打开账本",
     "T+2 IS NOT A FEATURE.": "T+2 可不算什么卖点。",

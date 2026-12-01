@@ -476,6 +476,7 @@ globalThis.PlayLinkChinese.install({
     "JUMP · 跳跃": "跳跃",
     "WEAPON · 切换装备": "切换装备",
   },
+  patterns: [[/^⛔ .*Error creating WebGL context.*$/, "无法创建图形环境，请启用浏览器的硬件加速后重试。"]],
 });
 
 </script>
@@ -5512,7 +5513,7 @@ function bearingWord(e){
   const dx = e.obj.position.x - player.pos.x, dz = e.obj.position.z - player.pos.z;
   const a = Math.atan2(dx, -dz);                       // 0 = north (-Z)
   const i = Math.round(((a + PI*2) % (PI*2)) / (PI/4)) % 8;
-  return ['北','NORTH-EAST','东','SOUTH-EAST','南','SOUTH-WEST','西','NORTH-WEST'][i];
+  return ['北','东北','东','东南','南','西南','西','西北'][i];
 }
 /**
  * Combat director: everyone with eyes on the player keeps manoeuvring, but only

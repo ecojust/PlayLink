@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-01-010](2026-12-01-010.md) | in_progress | 游戏内改成中文 | 已核对网页与打包入口，待两款专用电视游戏最终签名验证。 |
 | [2026-12-01-009](2026-12-01-009.md) | completed | 新增合作厨房游戏 | 《码头晚班》已合入并上线，双人出餐、模拟手柄和线上资产通过核验。[试玩](https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html) · [PR #198](https://github.com/ecojust/PlayLink/pull/198) |
 | [2026-12-01-008](2026-12-01-008.md) | completed | 新增微缩生存游戏 | 《露境》已合入并上线，键盘全流程通关、模拟电视宿主、双语展区和 12 项公开资产已经核验。[试玩](https://ecojust.github.io/PlayLink/games/micro-wilds/tv.html) · [PR #194](https://github.com/ecojust/PlayLink/pull/194) |
 | [2026-12-01-007](2026-12-01-007.md) | completed | 新增布艺微缩探险游戏 | 《针脚小径》已合入并上线，实测借物、修补、重开，18 项线上资产通过校验。中英文 README 已同步游戏卡片。[试玩](https://ecojust.github.io/PlayLink/games/thread-and-thimble/tv.html) · [PR #190](https://github.com/ecojust/PlayLink/pull/190) |

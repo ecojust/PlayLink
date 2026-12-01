@@ -35,10 +35,12 @@
     config += "\nwindow.TACHYON_DEPLOY.api = ''; window.TACHYON_DEPLOY.count.key = '';\n";
     page = page.replace('<script src="config.js"></script>', () =>
       '<script id="release-config">' + config + '</script><script src="./controls.js"></script>');
+    page = page.replace('<head>', '<head><script src="./zh-cn.js"></script>');
     document.open();
     document.write(page);
     document.close();
   } catch (error) {
-    document.querySelector('main').textContent = 'Tachyon Sprint could not load. ' + error.message;
+    console.error(error);
+    document.querySelector('main').textContent = '超光速冲刺加载失败，请检查网络或已下载的游戏文件后重试。';
   }
 })();
