@@ -13,7 +13,14 @@
   };
 
   const menu = document.getElementById('menu');
+  const controlActions = {
+    Throttle: '油门', 'Brake / reverse': '刹车／倒车', 'Steer left': '向左转向',
+    'Steer right': '向右转向', Handbrake: '手刹', 'Change up': '升挡',
+    'Change down': '降挡', 'Back on the road': '重置到赛道',
+    'Change view': '切换视角', 'Sound on / off': '开启／关闭声音', 'Full screen': '全屏',
+  };
   const menuText = new Map(Object.entries({
+    ...controlActions,
     'TACHYON SPRINT': '快子冲刺', RACE: '比赛', 'TIME TRIAL': '计时赛',
     OPTIONS: '设置', CONTROLS: '操作说明', PAUSED: '已暂停', RESULT: '比赛结果',
     QUALIFIED: '排位结果', LEADERBOARD: '排行榜', SHARE: '分享', 'SOUND TEST': '声音测试',
@@ -25,7 +32,15 @@
     'Join the boards': '加入排行榜', 'Driver name': '车手名称', Country: '国家或地区',
     Pause: '暂停', Resume: '继续', Restart: '重新开始', 'Leave for the menu': '返回主菜单',
     'Put all back as they were': '恢复原设置', 'Sound test': '声音测试', Stop: '停止',
-    'Keys and buttons': '按键设置', 'To drive': '驾驶操作', 'Full screen': '全屏',
+    'Keys and buttons': '按键设置', 'To drive': '驾驶操作',
+    Driving: '驾驶', More: '更多',
+    'Press a key or a button…': '请按键盘键或手柄按钮…',
+    'Press a pad button…': '请按手柄按钮…',
+    "Escape always pauses as well. The pad's left stick always steers.":
+      'Esc 始终可暂停。手柄左摇杆始终可转向。',
+    "Escape always pauses; choose it to set the pad's button.":
+      'Esc 始终可暂停。选择此项可设置手柄的暂停键。',
+    'Every key and button as the game first had them.': '将所有键盘和手柄按键恢复为默认设置。',
     Difficulty: '难度', 'Match my pace': '匹配我的速度', 'A fixed level': '固定难度',
     Laps: '圈数', Damage: '车损', 'Marks only': '仅外观损伤',
     'Anti-lock brakes': '防抱死制动', 'Traction control': '牵引力控制',
@@ -68,6 +83,16 @@
     'Brakes a wheel to catch a slide before it becomes a spin.':
       '车辆侧滑时对单个车轮制动，防止车辆打转。',
   }));
+  const actionByNote = new Map(Object.entries(controlActions).map(([action, label]) => [action.toLowerCase(), label]));
+  const keyLabels = {
+    'Space bar': '空格', Left: '左方向键', Right: '右方向键', Up: '上方向键',
+    Down: '下方向键', Escape: 'Esc', Backspace: '退格键',
+  };
+  function bindingValue(text) {
+    const [keys, button] = text.split(' · pad ');
+    const keyboard = keys.split(' or ').map(key => keyLabels[key] ?? key).join(' 或 ');
+    return button == null ? keyboard : `${keyboard} · 手柄 ${button}`;
+  }
 
   const gridPlaces = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
   const lapReasons = {
@@ -120,6 +145,10 @@
         (_, initial, faster, next) => `本场跳过排位赛，对手以${rivalLevel(initial)}起步${faster ? '，你的速度超过了他们' : ''}。根据本场表现，下场对手设为${rivalLevel(next)}。参加排位赛可按圈速决定发车顺序。`);
   }
   const menuPatterns = [
+    [/^Press the key or the pad's button for (.+) now\. Escape keeps what it was\.$/,
+      (original, action) => actionByNote.has(action) ? `请按下「${actionByNote.get(action)}」的新按键。按 Esc 保留原设置。` : original],
+    [/^Choose it, then press the key or the pad's button for (.+)\. The new one takes the place of the keys it had\.$/,
+      (original, action) => actionByNote.has(action) ? `选择此项后，按下「${actionByNote.get(action)}」的新按键以替换原设置。` : original],
     [/^(\d+) drivers? in the world$/, '全球共有 $1 名车手'],
     [/^(\d+) drivers? in (.+)$/, '$2共有 $1 名车手'],
     [/^(\d+)(?:st|nd|rd|th) in the world$/, '全球第 $1 名'],
@@ -141,6 +170,9 @@
           !parent.closest('#result td:nth-child(3), #result td:nth-child(5), .board td[colspan], .board td:nth-child(4)')) continue;
       const label = node.data.trim();
       let translated = menuText.get(label) ?? raceText.get(label) ?? label;
+      if (translated === label && document.body.dataset.screen === 'controls' && parent?.matches('.value > span')) {
+        translated = bindingValue(label);
+      }
       if (node.previousSibling?.id === 'quali-difficulty') {
         translated = qualifyingPace(label);
       }
