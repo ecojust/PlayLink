@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-12-01-004](2026-12-01-004.md) | completed | 精简 README 游戏专栏，说明存档与手柄支持 | 两种语言均已更新，57 张游戏卡片及署名和许可表通过核对。 |
+| [2026-12-01-004](2026-12-01-004.md) | in_progress | 更正游戏专栏的手柄接入方式 | 正在核对 pureTV Wi-Fi 手柄的 Socket 协议文档。 |
 | [2026-12-01-003](2026-12-01-003.md) | completed | 未查到明令禁止分发的游戏可先上架 | 已写入规则并核实线上 57 款，Tachyon Sprint 已上架且标注授权状态。[PR #178](https://github.com/ecojust/pureTV/pull/178) |
 | [2026-12-01-002](2026-12-01-002.md) | completed | 精简手柄测试和更新面板，统一游戏手柄 SDK 并提供存档接口 | 56 款网页游戏、54 款项目 APK 和两款专用 Android 构建已验收。[PR #174](https://github.com/ecojust/pureTV/pull/174) |
 | [2026-12-01-001](2026-12-01-001.md) | completed | 发布桌面客户端新版 | [0.10.7 正式版](https://github.com/ecojust/pureTV/releases/tag/desktop-v0.10.7) 已发布，五个安装包通过公开下载校验。[发布验收](../desktop/docs/release-0.10.7-evidence/) |
