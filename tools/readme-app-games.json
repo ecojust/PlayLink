@@ -99,7 +99,7 @@
           "en": "Kart Rush"
         },
         "cover": "https://raw.githubusercontent.com/ecojust/PlayLink/624f79b3e9a439ea07ec204a564fbf6d21a7462b/joystick-games/kart-rush/docs/android-attempt-2/original/reports/joystick-android-report-runtime-kart-rush/kart-rush-normal/playing.png",
-        "apk": "reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1",
+        "apk": "reference/joystick-games/kart-rush/kart-rush-0.1.4.apk?raw=1",
         "macos": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-macos.dmg",
         "windows": "https://github.com/ecojust/PlayLink/releases/download/games-zh-cn-2026.11.25/kart-rush-windows-x64-setup.exe"
       },
