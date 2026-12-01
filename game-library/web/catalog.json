@@ -17134,8 +17134,8 @@
         },
         {
           "path": "web/nova-lancer/android-entry.html",
-          "bytes": 61785,
-          "sha256": "d43ae40f146e54ba8879bfb20cc1015743228b98fd4a6a47048b44afd5729f23"
+          "bytes": 61976,
+          "sha256": "5fac20765e523db95e14df739783abafd761ff188f28f73275db7d8c9279151a"
         },
         {
           "path": "web/nova-lancer/controller.css",
@@ -17214,8 +17214,8 @@
         },
         {
           "path": "web/nova-lancer/tv.html",
-          "bytes": 61936,
-          "sha256": "d40659609f6ff17971d83179f10ca7c10000c254a19e38c3b568a04cc05508ac"
+          "bytes": 62127,
+          "sha256": "9436cbac15d6d6b6a5381a23a1b8ff94928a7442a0901ce4295fa94d5624cb5a"
         }
       ]
     },
