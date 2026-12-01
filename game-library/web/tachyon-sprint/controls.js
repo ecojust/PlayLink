@@ -13,24 +13,82 @@
   };
 
   const menu = document.getElementById('menu');
+  const menuText = new Map(Object.entries({
+    'TACHYON SPRINT': '快子冲刺', RACE: '比赛', 'TIME TRIAL': '计时赛',
+    OPTIONS: '设置', CONTROLS: '操作说明', PAUSED: '已暂停', RESULT: '比赛结果',
+    QUALIFIED: '排位结果', LEADERBOARD: '排行榜', SHARE: '分享', 'SOUND TEST': '声音测试',
+    Race: '比赛', 'Race now': '立即比赛', Start: '开始', 'Race again': '再赛一次',
+    'Qualify, then race': '先参加排位赛', 'Skip qualifying: race now': '跳过排位，立即比赛',
+    'Qualify again': '重跑排位赛', 'To the grid': '前往发车区', 'Time trial': '计时赛',
+    Options: '设置', Leaderboard: '排行榜', Share: '分享', 'Copy link': '复制链接',
+    Copied: '已复制', 'Post on X': '发布到 X', 'More ways…': '更多分享方式…',
+    'Join the boards': '加入排行榜', 'Driver name': '车手名称', Country: '国家或地区',
+    Pause: '暂停', Resume: '继续', Restart: '重新开始', 'Leave for the menu': '返回主菜单',
+    'Put all back as they were': '恢复原设置', 'Sound test': '声音测试', Stop: '停止',
+    'Keys and buttons': '按键设置', 'To drive': '驾驶操作', 'Full screen': '全屏',
+    Difficulty: '难度', 'Match my pace': '匹配我的速度', 'A fixed level': '固定难度',
+    Laps: '圈数', Damage: '车损', 'Marks only': '仅外观损伤',
+    'Anti-lock brakes': '防抱死制动', 'Traction control': '牵引力控制',
+    'Stability control': '车身稳定控制', Gears: '挡位', Automatic: '自动', 'By hand': '手动',
+    'Racing line': '建议走线', Corners: '仅弯道', Camera: '视角', Detail: '画质',
+    'Restart with this detail': '按当前画质重新启动', 'Not needed': '无需重启',
+    'Show frame rate': '显示帧率', 'Speed in': '速度单位', 'Readout for developers': '开发调试信息',
+    'Master volume': '主音量', Car: '车辆音效', 'Effects and menus': '音效与菜单',
+    'Menu music': '菜单音乐', 'Engine sound': '引擎声',
+    On: '开启', Off: '关闭', High: '高', Medium: '中', Low: '低', Auto: '自动', Full: '完整',
+    Choose: '移动选项', Change: '调整', Select: '确定', Page: '翻页', Back: '返回',
+    'Change…': '更改…', Refresh: '刷新', Driver: '车手', Lap: '圈数', Gap: '差距',
+    Qualifying: '排位赛', 'Race time': '比赛用时', 'Fastest lap': '最快圈', Best: '最佳',
+    'One hill circuit. Seven rivals. Or the clock.': '在山地赛道挑战七名对手，或单独挑战计时。',
+    'The hill circuit · eight cars · a standing start': '山地赛道 · 八辆赛车 · 静止发车',
+    'The hill circuit · alone · against your best': '山地赛道 · 单人驾驶 · 挑战个人纪录',
+    'Straight to the grid, fifth of eight. Your rivals find your pace during the first lap.':
+      '直接从第五位发车，共八辆赛车。对手会在第一圈适应你的速度。',
+    'Flying laps alone against the ghost of your own best lap. The clock starts when you cross the line.':
+      '单独驾驶，与个人最快圈的幽灵车竞速。越过起跑线后开始计时。',
+    'Keeps the wheels turning under hard braking, so the car still steers.':
+      '急刹时防止车轮锁死，使车辆仍能转向。',
+    'Brakes a wheel to catch a slide before it becomes a spin.':
+      '车辆侧滑时对单个车轮制动，防止车辆打转。',
+  }));
+
+  function translateMenu() {
+    const walker = document.createTreeWalker(menu, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement?.closest('td, [contenteditable]')) continue;
+      const label = node.data.trim();
+      const translated = menuText.get(label);
+      if (translated) node.data = node.data.replace(label, translated);
+    }
+    for (const element of menu.querySelectorAll('[aria-label], [title]')) {
+      for (const attribute of ['aria-label', 'title']) {
+        const translated = menuText.get(element.getAttribute(attribute));
+        if (translated) element.setAttribute(attribute, translated);
+      }
+    }
+  }
+
   let launched = false;
   function quickRace() {
     if (launched) return;
     const screen = document.body.dataset.screen;
     const labels = screen === 'title' ? ['Race'] : screen === 'race' ? ['Race now', 'Start'] : [];
     if (!labels.length) return;
+    const choices = new Set(labels.flatMap(label => [label, menuText.get(label)]));
     const choice = Array.from(menu.querySelectorAll('.item:not(.off) .label'))
-      .find(label => labels.includes(label.textContent.trim()));
+      .find(label => choices.has(label.textContent.trim()));
     if (!choice) return;
     if (screen === 'race') launched = true;
     choice.closest('.item').click();
   }
   const observer = new MutationObserver(() => {
     quickRace();
-    if (launched) observer.disconnect();
+    translateMenu();
   });
-  observer.observe(menu, {childList: true, subtree: true});
+  observer.observe(menu, {childList: true, characterData: true, subtree: true});
   quickRace();
+  translateMenu();
 
   // The original standard-pad bindings include analog steering and triggers.
   // Nine-key controllers feed the same action keys as the local keyboard.
@@ -123,7 +181,7 @@
           window.raceAnyway();
         } else {
           document.getElementById('card-line').textContent =
-            '这台电视需要支持 WebGPU 的系统 WebView 才能运行。This TV needs a WebGPU-capable WebView to play.';
+            '这台电视需要支持 WebGPU 的系统 WebView 才能运行。';
         }
       }, {once: true});
     }
