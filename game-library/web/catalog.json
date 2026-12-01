@@ -7470,7 +7470,7 @@
     },
     {
       "id": "tachyon-sprint",
-      "zh": "Tachyon Sprint",
+      "zh": "超光速冲刺",
       "en": "Tachyon Sprint",
       "author": "Satyam Kumar (@_satyam_ai)",
       "category": "racing",
@@ -14125,7 +14125,7 @@
     },
     {
       "id": "saltline",
-      "zh": "Saltline",
+      "zh": "盐线",
       "en": "Saltline",
       "author": "Claude Fable 5.2 / Felix Rieseberg",
       "category": "action",
@@ -14231,8 +14231,8 @@
         },
         {
           "path": "web/saltline/saltline.js",
-          "bytes": 1391985,
-          "sha256": "8d0057dc4d6dac77e20be2ef1f2b623e19346b5803fde1b3dbabbab508d75d9d"
+          "bytes": 1392012,
+          "sha256": "290969330eec35a0caf3696b7b0ac52afbde8e9bd2658ec973b8990d8ab5fbb2"
         },
         {
           "path": "web/saltline/thumb.png",
@@ -14355,7 +14355,7 @@
     },
     {
       "id": "valle-morta",
-      "zh": "Valle Morta",
+      "zh": "死亡山谷",
       "en": "Valle Morta",
       "author": "Leonxlnx / Valle Morta contributors",
       "category": "action",
@@ -15071,8 +15071,8 @@
         },
         {
           "path": "web/valle-morta/assets/index-CaE-fSPD.js",
-          "bytes": 531926,
-          "sha256": "fbd3e913b18dd66a4bc4b02728830fdc10f78ec44823875cc5ceff4e26ed49e8"
+          "bytes": 531935,
+          "sha256": "2c5cb0e234641e6dae1062f66a99c5b1fd3afe10da18ea9bd6ed1ecb5478b1ce"
         },
         {
           "path": "web/valle-morta/assets/index-DvFC06Uc.css",

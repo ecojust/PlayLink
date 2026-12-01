@@ -139,12 +139,14 @@
     "source": "https://github.com/jbang2004/long-wind"
   },
   "saltline": {
-    "title": "Saltline",
+    "title": "盐线",
+    "titleEn": "Saltline",
     "author": "Claude Fable 5.2 / Felix Rieseberg",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/game-library/web/saltline/NOTICE.md"
   },
   "valle-morta": {
-    "title": "Valle Morta",
+    "title": "死亡山谷",
+    "titleEn": "Valle Morta",
     "author": "Leonxlnx / Valle Morta contributors",
     "source": "https://github.com/ecojust/PlayLink/blob/59ffb69/game-library/web/valle-morta/README.md"
   },
@@ -285,7 +287,8 @@
     "source": "https://github.com/zeveck/bloom-hop/tree/9642dc350515038081948a10c95394b388618c76"
   },
   "tachyon-sprint": {
-    "title": "Tachyon Sprint",
+    "title": "超光速冲刺",
+    "titleEn": "Tachyon Sprint",
     "author": "Satyam Kumar (@_satyam_ai)",
     "source": "https://github.com/satyam-fp/race/tree/48623f4acf86ca3a7e1747c94b9cb25733b4ca13/v2"
   },
