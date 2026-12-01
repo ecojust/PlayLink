@@ -19804,8 +19804,8 @@
         },
         {
           "path": "web/marti/android-entry.html",
-          "bytes": 83536,
-          "sha256": "37bb04d406874986872c7a165321ca5927d9f365da084cb4c47d48daa2140865"
+          "bytes": 83616,
+          "sha256": "ee984d68740cff77714ad63bff3026f13cdede6b35eab880e86acc5df7ad46d7"
         },
         {
           "path": "web/marti/assets/3d/marti.webp",
@@ -19914,8 +19914,8 @@
         },
         {
           "path": "web/marti/game.js",
-          "bytes": 893272,
-          "sha256": "7d71056419d77f81c36413c2d856a77f365a9b844fe565139edc361921e04d9b"
+          "bytes": 893332,
+          "sha256": "d379c5553c5b351dba83832aa24fc5cef2aa1d0bcaeb636e9f1d5befafd24207"
         },
         {
           "path": "web/marti/playlink-licenses/apk-assets_LICENSE.txt",
@@ -19979,8 +19979,8 @@
         },
         {
           "path": "web/marti/tv.html",
-          "bytes": 83687,
-          "sha256": "bb90ebbdbd2a5eb23abf38b3babd919c9472cc3e68a8707c786116b79fa5a37e"
+          "bytes": 83767,
+          "sha256": "7c29dbb9d6970ada9f0a114c94d9364f76750fc5ddda696d260a50f2672121e8"
         }
       ]
     },
