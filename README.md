@@ -84,7 +84,7 @@
 
 支持存档的游戏可将进度保存在本机，下次用同一浏览器或应用打开时即可读档。
 
-在电脑上可以使用 USB 或蓝牙手柄，也可以通过 pureTV Manager 连接 pureTV Wi-Fi 手柄。电视游戏显示配对二维码时，用同一局域网内的手机扫码即可将手机当作手柄。
+游戏手柄统一通过 pureTV Wi-Fi 手柄协议接入。自制手柄或软件客户端也可以按该协议通过 TCP Socket 发送按键。[手柄协议说明](puretv-joystick/README.md#游戏-app-接入-puretv-wi-fi-手柄)
 
 <!-- game-index:start -->
 
