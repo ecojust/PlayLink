@@ -15,3 +15,9 @@ node tools/harbor-kitchen/qa/models.mjs /tmp/harbor-models.json
 `smoke.cjs` and `recovery.cjs` serve unmodified production sources. Recovery simulates unavailable/lost WebGL at the browser API. The keyboard and pads scripts append read-only state/renderer observers to served modules; gameplay uses normal keyboard events and simulated standard gamepads through the existing SDK, with no model writes. `models.mjs` uses a stub Canvas context to inspect geometry and interfaces, not to validate pixels.
 
 `gameplay-executed.cjs` is the exact archived composite script used for the 1.2.0 evidence: its keyboard segment passed, but its short-pulse pad segment failed on slow software rendering. Do not use it as the recommended combined regression command. The maintained `gameplay.cjs` is keyboard-only; `pads.cjs` covers controllers with frame-aware holds. Evidence and retry boundaries are in `reference/docs/guide/harbor-kitchen/1.2.0/`.
+
+After deploying the existing Pages site, verify its exact published bytes with:
+
+```sh
+python3 tools/harbor-kitchen/qa/verify-public.py --output /tmp/harbor-publication.json
+```

@@ -34,3 +34,9 @@
 性能观测：本环境软件渲染约 155 次 draw call、79,220 三角形；GPU 自适应至 550×340，HUD 仍为 1100×680。SwiftShader 稳定帧间隔约 850–917ms，云端软件渲染不流畅；本次只验证功能与显示，未证明目标硬件达到实时帧率。
 
 实体电视、实体手机和实体无线手柄未测试。云端 Chromium 使用 SwiftShader 软件渲染，其耗时不能代表实体设备 GPU 帧率。
+
+## 公开版本
+
+[1.2.0 网页试玩](https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html?v=1.2.0) · [实现 PR #213](https://github.com/ecojust/PlayLink/pull/213) · [Pages 部署成功记录](https://github.com/ecojust/PlayLink/actions/runs/46925654237)
+
+发布提交 `bb9f3da685430295aa31b763694755fbdc7ee13e`。部署后重新下载 18 个公开游戏文件，全部字节数和 SHA256 与目录一致：[原始公开校验报告](reports/publication.json)。本次没有重新签发原生 APK。
