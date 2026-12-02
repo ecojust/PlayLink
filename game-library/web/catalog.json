@@ -12623,7 +12623,7 @@
       "author": "PlayLink",
       "category": "action",
       "playUrl": "https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html",
-      "versionCode": 2,
+      "versionCode": 3,
       "kind": "project",
       "files": [
         {
@@ -12638,13 +12638,13 @@
         },
         {
           "path": "web/harbor-kitchen/art.js",
-          "bytes": 8383,
-          "sha256": "93f5caa241962511c9ce15f6460ffbdf8533a1a9f8cbcfe03df9fb1bdc027bdd"
+          "bytes": 14867,
+          "sha256": "1eccd63c3d6b0fc62b5640085f96f0efa260df02fc60bd20cdf6b00bfc8aec2b"
         },
         {
           "path": "web/harbor-kitchen/game-config.json",
           "bytes": 394,
-          "sha256": "1fe79ece9e1a3f39d21891864c4627174c16429fe45b447a66d3805bc35500c5"
+          "sha256": "1662c883844eff352b642970dc2e1f39d6c890a42b5aa0272be0233845f8aac8"
         },
         {
           "path": "web/harbor-kitchen/game.js",
@@ -12663,8 +12663,8 @@
         },
         {
           "path": "web/harbor-kitchen/thumb.png",
-          "bytes": 91296,
-          "sha256": "9c1361f35d887912331a93417ede0b081798931a40e3f0bb5cf0ef9056b9a486"
+          "bytes": 192177,
+          "sha256": "afe1cbd8fee94ce80626c8f2847146457d9600aba25dd388c2be6540b0f2b52f"
         },
         {
           "path": "web/harbor-kitchen/tv.html",
