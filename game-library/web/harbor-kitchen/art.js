@@ -1,7 +1,20 @@
+import { createHullLighting } from './relight.js';
 import { blocked, recipes, target } from './model.js';
 
 export function renderer(canvas) {
   const c = canvas.getContext('2d');
+  function sprite(filename) {
+    const image = new Image();
+    image.src = new URL(filename, import.meta.url).href;
+    return image;
+  }
+  const ship = sprite('ship.webp');
+  const surface = sprite('ship-surface.png');
+  const stations = sprite('stations.webp');
+  const worktops = sprite('worktops.webp');
+  const stationTiles = {pot:0, sink:1, bowls:2, serve:3, trash:4};
+  const worktopTiles = {tomato:0, mushroom:0, pumpkin:0, board:1, counter:2};
+  let hullFrame;
   const labels = {
     tomato:'番茄', mushroom:'菌菇', pumpkin:'南瓜',
     board:'备料', bowls:'净碗', serve:'出餐',
@@ -92,8 +105,7 @@ export function renderer(canvas) {
       for(let i=0;i<5;i++) box(x-13+i*5,y+(i%2)*4,6,6,recipe.color,2);
     } else ingredient(value.food,x,y);
   }
-  function fixture(state,s,now,active) {
-    const x=px(s.x+.5), y=py(s.y+.5);
+  function fallbackFixture(s,x,y) {
     const food=recipes.find(r=>r.food===s.kind);
     const wood=s.kind==='board'||s.kind==='counter'||Boolean(food);
     ellipse(x,y+19,39,13,'#141d2d66');
@@ -103,30 +115,17 @@ export function renderer(canvas) {
       wood?'#59402f':'#294554');
     box(x-31,y+1,62,17,wood?'#68442f':'#335364',2);
     line([[x-31,y+1],[x+31,y+1]],'#c7d0bc42');
-    if(active) {
-      ellipse(x-27,y+8,3,3,active);
-      line([[x-33,y-16],[x+33,y-16]],active,2);
-    }
     if(food) {
       cabinet(x,y-22,56,22,8,'#473426','#93613b','#59402f');
-      for(const [dx,dy] of [[-16,-29],[1,-31],[16,-26],[-6,-24]]) ingredient(food.food,x+dx,y+dy);
       box(x-27,y-17,54,5,'#aa7144',1);
       for(const dx of [-23,23]) ellipse(x+dx,y-15,1.5,1.5,'#e4c193');
     }
     if(s.kind==='board') {
       cabinet(x,y-25,50,23,4,'#edbb75','#aa6c3d','#875333');
       for(const dx of [-16,-7,12]) line([[x+dx-7,y-33],[x+dx+4,y-19]],'#97583246');
-      if(!s.item) {
-        polygon([[x+4,y-23],[x+18,y-36],[x+24,y-31],[x+12,y-22]],'#e0e9db');
-        line([[x+1,y-20],[x+9,y-26]],'#49332d',5);
-      }
     }
     if(s.kind==='counter') {
       for(const dy of [-33,-28,-23,-18]) line([[x-31,y+dy],[x+31,y+dy]],'#77492f60');
-    }
-    if(s.kind==='bowls') {
-      for(let i=0;i<state.bowls;i++) item({stage:'bowl'},x-5,y-24-i*5);
-      text(state.bowls,x+22,y-25,13,'#102d37','center');
     }
     if(s.kind==='sink') {
       box(x-30,y-33,55,20,'#cadad8',5);
@@ -135,7 +134,6 @@ export function renderer(canvas) {
       ellipse(x+5,y-22,3,2,'#294c58');
       line([[x+19,y-30],[x+19,y-44],[x+13,y-48],[x+7,y-44],[x+7,y-40]],'#385668',6);
       line([[x+18,y-32],[x+18,y-44],[x+13,y-47],[x+8,y-44]],'#d1e4df',3);
-      text(state.dirty,x-15,y-24,14);
     }
     if(s.kind==='serve') {
       cabinet(x,y-25,56,19,5,'#507f6d','#234d47','#1d413c');
@@ -144,7 +142,6 @@ export function renderer(canvas) {
         ellipse(x+dx,y-54,10,4,'#c88847');
         ellipse(x+dx,y-52,7,2,'#ffe2a0');
       }
-      text('↑',x,y-31,21,'#fff1bf','center');
     }
     if(s.kind==='trash') {
       metal(x-21,y-31,42,34);
@@ -159,19 +156,71 @@ export function renderer(canvas) {
       ellipse(x,y-24,21,7,hot?'#ffce7e':'#48616c');
       metal(x-22,y-42,44,21);
       ellipse(x,y-41,23,10,'#c6d7d4');
-      const color=recipes.find(r=>r.food===s.item?.food)?.color;
-      ellipse(x,y-41,18,7,s.cook>=17?'#302821':color||'#2c454e');
+      ellipse(x,y-41,18,7,'#2c454e');
       for(const dx of [-26,26]) box(x+dx-5,y-38,10,5,'#21313d',2);
+    }
+  }
+  // Reuse a feathered contact shadow under the baked freestanding fixtures.
+  const contact=document.createElement('canvas');
+  contact.width=96;
+  contact.height=38;
+  const shadow=contact.getContext('2d');
+  shadow.scale(48,19);
+  const penumbra=shadow.createRadialGradient(1,1,0,1,1,1);
+  penumbra.addColorStop(0,'rgba(7,17,23,.64)');
+  penumbra.addColorStop(.55,'rgba(7,17,23,.37)');
+  penumbra.addColorStop(1,'rgba(7,17,23,0)');
+  shadow.fillStyle=penumbra;
+  shadow.fillRect(0,0,2,2);
+  function fixture(state,s,now,active) {
+    const x=px(s.x+.5), y=py(s.y+.5);
+    const workshop = worktopTiles[s.kind] !== undefined;
+    const atlas = workshop ? worktops : stations;
+    const tile = (workshop ? worktopTiles : stationTiles)[s.kind];
+    const baked = atlas.complete && atlas.naturalWidth>0 && tile!==undefined;
+    if(baked) {
+      c.drawImage(contact,x-45,y-6);
+      c.drawImage(atlas,tile*200,0,200,224,x-50,y-81,100,112);
+    } else fallbackFixture(s,x,y);
+    if(active) {
+      line([[x-33,y-3],[x-33,y+11],[x-25,y+11]],active,3);
+      line([[x+33,y-3],[x+33,y+11],[x+25,y+11]],active,3);
+    }
+    const food=recipes.find(r=>r.food===s.kind);
+    if(food) {
+      for(const [dx,dy] of [[-16,-30],[1,-32],[16,-27],[-6,-24]]) ingredient(food.food,x+dx,y+dy);
+    }
+    if(s.kind==='board' && !s.item) {
+      polygon([[x+4,y-23],[x+18,y-36],[x+24,y-31],[x+12,y-22]],'#e0e9db');
+      line([[x+1,y-20],[x+9,y-26]],'#49332d',5);
+    }
+    if(s.kind==='bowls') {
+      for(let i=0;i<state.bowls;i++) item({stage:'bowl'},x-5,y-24-i*5);
+      box(x+16,y-32,16,15,'#10232fde',4);
+      text(state.bowls,x+24,y-24,12,'#fff4d8','center');
+    }
+    if(s.kind==='sink') {
+      box(x-18,y-28,16,15,'#10232fde',4);
+      text(state.dirty,x-10,y-20,12,'#fff4d8','center');
+    }
+    if(s.kind==='serve') text('↑',x,y-24,17,'#ffffce','center');
+    if(s.kind==='pot') {
+      const hot=s.item && s.cook>=5;
+      const surfaceY=y-(baked?44:41);
+      if(s.item) {
+        const color=recipes.find(r=>r.food===s.item.food)?.color;
+        ellipse(x,surfaceY,baked?17.5:18,baked?12.5:7,s.cook>=17?'#302821':color||'#2c454e');
+      }
       if(s.item && s.cook<17) {
         for(let i=0;i<4;i++) {
           const phase=(now*.002+i*.23)%1;
-          ellipse(x+Math.sin(i*5)*12,y-41+Math.cos(i*5)*4,1+phase*2,1+phase,'#fff1b480');
+          ellipse(x+Math.sin(i*5)*12,surfaceY+Math.cos(i*5)*4,1+phase*2,1+phase,'#fff1b480');
         }
       }
       if (s.item) {
         for(let i=0;i<3;i++){
           const t=(now*.0008+i/3)%1;
-          ellipse(x+(i-1)*9+4*Math.sin(t*5),y-43-t*24,3+t*5,2+t*4,s.cook>=17?`rgba(56,47,38,${1-t})`:`rgba(250,234,204,${(1-t)*.66})`);
+          ellipse(x+(i-1)*9+4*Math.sin(t*5),surfaceY-2-t*24,3+t*5,2+t*4,s.cook>=17?`rgba(56,47,38,${1-t})`:`rgba(250,234,204,${(1-t)*.66})`);
         }
         box(x-26,y+10,52,5,'#263b40',2);
         box(x-26,y+10,52*Math.min(1,s.cook/(hot?17:5)),5,s.cook>=17?'#f67557':hot?'#ffcb73':'#ade8a6',2);
@@ -183,6 +232,7 @@ export function renderer(canvas) {
       box(x-25,y+10,50*Math.min(1,s.work/1.5),5,'#cbedaa',2);
     }
     if(s.kind==='sink'&&state.wash) box(x-25,y+10,50*state.wash/1.75,5,'#7ce5e7',2);
+    box(x-20,y+15,40,15,'#12252fd6',4);
     text(labels[s.kind],x,y+22,12,'#fff2d6','center');
   }
   const footsteps=[];
@@ -330,7 +380,19 @@ export function renderer(canvas) {
       line([[80,y-10],[40+spread,y],[4,y+13]],'#92c8c445',2);
       line([[1020,y-10],[1060-spread,y],[1096,y+13]],'#92c8c445',2);
     }
-    c.drawImage(deckLayer,0,0);
+    if(ship.complete && ship.naturalWidth>0) {
+      if(hullFrame===undefined && surface.complete && surface.naturalWidth>0)
+        hullFrame=createHullLighting(ship,surface);
+      // Reflect the lit gunwale in the water immediately below the hull.
+      c.save();
+      for(let i=0;i<8;i++) {
+        c.globalAlpha=.16*(1-i/8);
+        const drift=Math.sin(now*.0018+i*.9)*(1+i*.45);
+        c.drawImage(ship,0,604-i*5,1100,5,drift,602+i*2.3,1100,2.4);
+      }
+      c.restore();
+      c.drawImage(hullFrame ? hullFrame(now) : ship,0,0,1100,680);
+    } else c.drawImage(deckLayer,0,0);
     const focus=state.chefs.map(p=>target(state,p));
     const actors=[
       ...state.stations.map(s=>[s.y+.5,()=>fixture(state,s,now,palette[focus.indexOf(s)])]),

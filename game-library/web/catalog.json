@@ -12623,13 +12623,13 @@
       "author": "PlayLink",
       "category": "action",
       "playUrl": "https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html",
-      "versionCode": 3,
+      "versionCode": 4,
       "kind": "project",
       "files": [
         {
           "path": "web/harbor-kitchen/README.md",
-          "bytes": 1020,
-          "sha256": "f1c38ddfc19a80b621a654c8d1cb7c4797f1c0faa4f5a5c2cfa0a17d65a55491"
+          "bytes": 1357,
+          "sha256": "aaf9a165d25d77866b1e64427caa7dfefcc603f3140345f1d49e630f1443a889"
         },
         {
           "path": "web/harbor-kitchen/android-entry.html",
@@ -12638,13 +12638,13 @@
         },
         {
           "path": "web/harbor-kitchen/art.js",
-          "bytes": 14867,
-          "sha256": "1eccd63c3d6b0fc62b5640085f96f0efa260df02fc60bd20cdf6b00bfc8aec2b"
+          "bytes": 17402,
+          "sha256": "d53254754f14a0a1d9bb1970003e2325cfe704d6daa92b0228a90680179bc05e"
         },
         {
           "path": "web/harbor-kitchen/game-config.json",
           "bytes": 394,
-          "sha256": "1662c883844eff352b642970dc2e1f39d6c890a42b5aa0272be0233845f8aac8"
+          "sha256": "9170ae731d4c977d8142a357349a0aad37f84f42d90d9f04714f4bcc7f8ff837"
         },
         {
           "path": "web/harbor-kitchen/game.js",
@@ -12657,19 +12657,44 @@
           "sha256": "cb2d0893590db9b933790578bb8e42d04225cfff567271a2dda942ae63c04f83"
         },
         {
+          "path": "web/harbor-kitchen/relight.js",
+          "bytes": 6984,
+          "sha256": "2acd29f8c1e6fd094720570a8af8006345ec310c76f595a98803d3d05c13b2b3"
+        },
+        {
+          "path": "web/harbor-kitchen/ship-surface.png",
+          "bytes": 597763,
+          "sha256": "fb0eccade3c5295c576ff22005a0c041bf95f1ada591376f446f8b081b33d941"
+        },
+        {
+          "path": "web/harbor-kitchen/ship.webp",
+          "bytes": 67542,
+          "sha256": "9002299c7cd1c0db7f373e0fba1aeb4f631c5416720f8544bc3d5509e46de9de"
+        },
+        {
+          "path": "web/harbor-kitchen/stations.webp",
+          "bytes": 53908,
+          "sha256": "b6b34caa5f0abf5982f6d98b96b876c9e1656d8c1cae0872dbda3f3b416a3600"
+        },
+        {
           "path": "web/harbor-kitchen/style.css",
           "bytes": 1536,
           "sha256": "7a1fea0a95c60ea2318ed8ef3229ab41ab60609a293ad78d2f13f5c5cba17305"
         },
         {
           "path": "web/harbor-kitchen/thumb.png",
-          "bytes": 192177,
-          "sha256": "afe1cbd8fee94ce80626c8f2847146457d9600aba25dd388c2be6540b0f2b52f"
+          "bytes": 389661,
+          "sha256": "c9c7e31e9643912fff8da1420aceb9dbd348a84d32c347fb4dcdbe928c7b7915"
         },
         {
           "path": "web/harbor-kitchen/tv.html",
           "bytes": 966,
           "sha256": "0496694248a0ad6e2ce9b67cf51c62c530c934e69e0ce4402725e5d0c0c775d4"
+        },
+        {
+          "path": "web/harbor-kitchen/worktops.webp",
+          "bytes": 22900,
+          "sha256": "e63f260ad2a422d7bbfdd3f8fcb19327f3a53dd56ba9ebfd0f0a9b472f9ce300"
         }
       ]
     },
