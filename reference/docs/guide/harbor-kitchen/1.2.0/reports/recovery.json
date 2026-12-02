@@ -1,0 +1,17 @@
+{
+  "unmodifiedSource": true,
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "cases": [
+    {
+      "forcedNoWebGL": true,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "forcedNoWebGL": false,
+      "errors": [],
+      "failed": []
+    }
+  ]
+}

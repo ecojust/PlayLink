@@ -1,0 +1,92 @@
+{
+  "render": {
+    "gpu": {
+      "render": {
+        "frame": 65,
+        "calls": 155,
+        "triangles": 79220,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 138,
+        "textures": 9
+      },
+      "programs": 10,
+      "width": 550,
+      "height": 340
+    },
+    "frames": [
+      1059.4,
+      8675.8,
+      11409,
+      11575.7,
+      17592.2,
+      17608.8,
+      19558.8,
+      19658.7,
+      20525.4,
+      21375.3,
+      22242,
+      23091.9,
+      23941.8,
+      24858.5,
+      25758.5,
+      27375.1,
+      28575,
+      29491.7,
+      29525,
+      30375,
+      32324.9,
+      33174.8,
+      34058.1,
+      35074.8,
+      35091.4,
+      36424.7,
+      36441.3,
+      38541.3,
+      39441.2,
+      40324.5,
+      41241.2
+    ]
+  },
+  "observer": "game.js appended read-only state getter; no model writes; separate smoke suite tests unmodified assets",
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "simulatedStandardPads": {
+    "before": [
+      {
+        "x": 4,
+        "y": 1.8,
+        "dx": 0,
+        "dy": -1,
+        "item": null
+      },
+      {
+        "x": 7,
+        "y": 1.8,
+        "dx": 0,
+        "dy": -1,
+        "item": null
+      }
+    ],
+    "after": [
+      {
+        "x": 4,
+        "y": 2.2125000000000004,
+        "dx": 0,
+        "dy": 1,
+        "item": null
+      },
+      {
+        "x": 7.4125000000000005,
+        "y": 1.8,
+        "dx": 1,
+        "dy": 0,
+        "item": null
+      }
+    ],
+    "pause": true
+  },
+  "errors": []
+}
