@@ -1,0 +1,103 @@
+Started real game
+Frames [
+    842.6,  7725.7,
+   9908.9, 10042.2,
+  12208.8, 14892.1,
+    17042, 21391.8,
+  21425.1
+]
+GPU undefined
+Move x 1.5 4 1.8
+Arrived { x: 1.5249999999999977, y: 1.8, dx: -1, dy: 0, item: null }
+Move y 1.35 1.5249999999999977 1.8
+Arrived {
+  x: 1.5249999999999977,
+  y: 1.3875000000000002,
+  dx: 0,
+  dy: -1,
+  item: null
+}
+Move x 5.5 1.5249999999999977 1.3875000000000002
+Arrived {
+  x: 5.466850000000005,
+  y: 1.3875000000000002,
+  dx: 1,
+  dy: 0,
+  item: { food: 'tomato', stage: 'raw' }
+}
+Move y 2.55 5.466850000000005 1.2500000000000002
+Arrived {
+  x: 5.466850000000005,
+  y: 2.4875000000000007,
+  dx: 0,
+  dy: 1,
+  item: { food: 'tomato', stage: 'cut' }
+}
+Move x 2.5 5.466850000000005 2.4875000000000007
+Arrived {
+  x: 2.5793500000000016,
+  y: 2.4875000000000007,
+  dx: -1,
+  dy: 0,
+  item: { food: 'tomato', stage: 'cut' }
+}
+Move x 8.5 2.5793500000000016 2.625000000000001
+Arrived {
+  x: 8.491850000000007,
+  y: 2.625000000000001,
+  dx: 1,
+  dy: 0,
+  item: null
+}
+Move y 1.35 8.491850000000007 2.625000000000001
+Arrived {
+  x: 8.491850000000007,
+  y: 1.3875000000000004,
+  dx: 0,
+  dy: -1,
+  item: null
+}
+Move y 2.55 8.491850000000007 1.3875000000000004
+Arrived {
+  x: 8.491850000000007,
+  y: 2.4875000000000007,
+  dx: 0,
+  dy: 1,
+  item: { stage: 'bowl' }
+}
+Move x 2.5 8.491850000000007 2.4875000000000007
+Arrived {
+  x: 2.487775000000034,
+  y: 2.4875000000000007,
+  dx: -1,
+  dy: 0,
+  item: { stage: 'bowl' }
+}
+Move x 10.5 2.487775000000034 2.625000000000001
+Arrived {
+  x: 10.462775000000029,
+  y: 2.625000000000001,
+  dx: 1,
+  dy: 0,
+  item: { food: 'tomato', stage: 'soup' }
+}
+Move y 1.35 10.462775000000029 2.625000000000001
+Arrived {
+  x: 10.462775000000029,
+  y: 1.3875000000000004,
+  dx: 0,
+  dy: -1,
+  item: { food: 'tomato', stage: 'soup' }
+}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'menu' !== 'play'
+
+    at /workspace/scratch/harbor-qa/gameplay.cjs:64:56 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'menu',
+  expected: 'play',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

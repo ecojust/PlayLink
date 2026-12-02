@@ -1,0 +1,20 @@
+Started real game
+Frames [
+   1082.2,  7698.7,
+  10748.5, 10781.9,
+  12865.1, 14898.4,
+    17115, 19398.1,
+  21564.8, 23731.4
+]
+Move x 1.5 4 1.8
+Arrived { x: 1.5249999999999977, y: 1.8, dx: -1, dy: 0, item: null }
+Move y 1.35 1.5249999999999977 1.8
+Arrived {
+  x: 1.5249999999999977,
+  y: 1.3875000000000002,
+  dx: 0,
+  dy: -1,
+  item: null
+}
+TypeError: Cannot read properties of null (reading 'food')
+    at /workspace/scratch/harbor-qa/gameplay.cjs:39:118

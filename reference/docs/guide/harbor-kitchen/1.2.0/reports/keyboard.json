@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "e6f6bc0",
+  "script": "gameplay-executed.cjs",
+  "scope": "Keyboard segment passed; later short-snapshot gamepad segment failed and is retested separately",
+  "observer": "Read-only JSON-copy getter appended to game.js; all gameplay driven by keyboard, no model writes",
+  "served": 1,
+  "scoreVisibleInScreenshot": 68,
+  "remainingTimeVisibleInScreenshot": "2:15",
+  "assertionsPassed": ["tomato pickup", "board raw placement", "hold F until cut", "cut ingredient pickup", "pot placement", "clean bowl pickup", "soup ladling", "served === 1", "pause freezes game timer"],
+  "evidence": ["start-3d.png", "cooking.png", "served.png"],
+  "pageErrorsObserved": [],
+  "physicalTvTested": false,
+  "physicalPhoneTested": false
+}

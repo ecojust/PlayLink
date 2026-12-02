@@ -17,3 +17,11 @@ h1{font-size:clamp(23px,6vw,65px);line-height:1.05;margin:.18em 0}
 .panel p{margin:.65em 0}
 #modes{display:flex;justify-content:center;gap:.7em}
 .instruction,footer{font-size:clamp(9px,1.35vw,13px);color:#b7c8c9;line-height:1.55}
+/* The transparent HUD retains a readable fixed layout over the real-time scene. */
+canvas.world{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+canvas.world[hidden]{display:none}
+canvas.hud{position:relative;pointer-events:none}
+#stage{border-color:#3f4e53;border-radius:5px}
+.panel{background:#152229f2;border-color:#7f8581;border-radius:5px}
+button{border-radius:4px;background:#c6af88;border-color:#d5c3a5}
+body{background:radial-gradient(ellipse at 50% 20%,#28353b,#0b1219 75%)}

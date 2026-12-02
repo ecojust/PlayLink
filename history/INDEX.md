@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-02-001](2026-12-02-001.md) | in_progress | 码头晚班参考仓库死亡山谷，改为写实建模 | 1.2.0 实时三维、出餐、双模拟手柄与回退验证完成；PR #213 待合并并同步网页版。 |
 | [2026-12-01-012](2026-12-01-012.md) | completed | 重做《码头晚班》建模与金属材质 | 1.1.0 已上线，船体实时高光、厨具 PBR 材质和双人操作通过验证。[试玩](https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html?v=1.1.0) · [PR #212](https://github.com/ecojust/PlayLink/pull/212) |
 | [2026-12-01-011](2026-12-01-011.md) | in-progress | 补充校对游戏简体中文 | 已在最新主分支基础上同步《幽灵空间站》的 34 条译文。 |
 | [2026-12-01-010](2026-12-01-010.md) | completed | 游戏内改成中文 | 60 款游戏已提供简体中文；两款专用电视包 0.1.4 已签名并通过模拟器验证。[游戏站](https://ecojust.github.io/PlayLink/) · [PR #193](https://github.com/ecojust/PlayLink/pull/193) |

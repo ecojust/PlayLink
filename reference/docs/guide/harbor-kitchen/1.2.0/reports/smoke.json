@@ -1,0 +1,85 @@
+{
+  "browser": "156.0.8078.79",
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "cases": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "renderer": "realtime-3d",
+      "metrics": {
+        "document": {
+          "w": 1280,
+          "sw": 1280,
+          "h": 720,
+          "sh": 720
+        },
+        "stage": {
+          "x": 150.671875,
+          "y": 65.65625,
+          "w": 978.640625,
+          "h": 605.734375
+        },
+        "canvas": [
+          {
+            "width": 550,
+            "height": 340,
+            "displayW": 977,
+            "displayH": 604
+          },
+          {
+            "width": 1100,
+            "height": 680,
+            "displayW": 977,
+            "displayH": 604
+          }
+        ],
+        "heading": "码头晚班",
+        "legend": "蓝队 WASD · E 拿放 · F 操作 · G 冲刺　｜　橙队方向键 · / 拿放 · . 操作 · , 冲刺　｜　手柄 A/B/X · 单人 Tab 或 Y 换人"
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "renderer": "realtime-3d",
+      "metrics": {
+        "document": {
+          "w": 960,
+          "sw": 960,
+          "h": 540,
+          "sh": 540
+        },
+        "stage": {
+          "x": 136.265625,
+          "y": 65.6875,
+          "w": 687.46875,
+          "h": 425.734375
+        },
+        "canvas": [
+          {
+            "width": 550,
+            "height": 340,
+            "displayW": 685,
+            "displayH": 424
+          },
+          {
+            "width": 1100,
+            "height": 680,
+            "displayW": 685,
+            "displayH": 424
+          }
+        ],
+        "heading": "码头晚班",
+        "legend": "蓝队 WASD · E 拿放 · F 操作 · G 冲刺　｜　橙队方向键 · / 拿放 · . 操作 · , 冲刺　｜　手柄 A/B/X · 单人 Tab 或 Y 换人"
+      },
+      "errors": [],
+      "failed": []
+    }
+  ]
+}
