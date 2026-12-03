@@ -22,3 +22,10 @@
 本阶段不含订单、倒计时、切煮、洗盘、火灾或动态障碍；不把摆放工位等同于这些机制已完成。规则单测中的直接造状态只用于模型边界验证，浏览器用正常输入推进。
 
 `physicalTvTested:false`，`physicalPhoneTested:false`；没有实体手柄测试、APK、原生签名包，也未登记正式游戏目录。
+
+## 线上核验
+
+- [基础试玩](https://ecojust.github.io/PlayLink/games/cozy-kitchen/tv.html) 已部署至 gh-pages 的独立路径，未加入正式目录或首页。
+- Pages 提交 `ed54a036bd212ca96eda76ebc038f0e1ee4d63bc`；[部署工作流](https://github.com/ecojust/PlayLink/actions/runs/47001498027) 通过。
+- `node tests/published.cjs` 核验 10 个运行文件 SHA-256，和本地 assets.json 完全一致；正常键盘驱动线上角色移动，Esc 暂停成功，无页面错误。原始报告 [publication.json](publication.json)，画面 [published-1280.png](published-1280.png)。
+- 线上验证首尝试使用 Node fetch 时因环境代理连接 ECONNREFUSED 未完成网络请求；改为环境支持的 curl 下载并为 Chromium 配置环境代理后通过。该环境问题未改动运行资产。
