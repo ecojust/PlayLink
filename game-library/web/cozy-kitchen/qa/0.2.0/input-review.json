@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Ready toolbar buttons honor Enter without starting the round",
+    "Paused held movement does not reactivate from OS repeats; fresh press moves",
+    "Blur clears movement; subsequent repeat after resume stays inactive"
+  ],
+  "errors": [],
+  "timing": "Regular key events and real time for toolbar/pause/blur; terminal focus is covered separately by root tests/round-end.cjs"
+}

@@ -1,0 +1,49 @@
+
+> playlink-cozy-kitchen@0.2.0 test
+> node --test tests/*.test.js
+
+✔ initial chefs are inside the kitchen and clear of fixtures and each other (4.12202ms)
+✔ movement reaches a worktop and stops at its solid edge (21.633306ms)
+✔ ingredient counters block movement from the aisle (43.805009ms)
+✔ a moving chef pushes an idle chef instead of passing through (40.372848ms)
+✔ head-on movement stays separated and centered (7.111158ms)
+✔ pushing a chef against a wall cannot overlap chefs or cross the wall (58.396428ms)
+✔ pushing a chef against a worktop cannot force it into the worktop (21.546545ms)
+✔ diagonal movement covers the same distance as cardinal movement (0.375939ms)
+✔ movement is independent of normal browser frame rate (1.151647ms)
+✔ a long stalled frame is bounded and cannot tunnel through a counter (0.765192ms)
+✔ zero and negative elapsed time do not move chefs or advance tasks (5.01717ms)
+✔ interaction requires both proximity and facing the worktop (4.03861ms)
+✔ a source item can be carried, placed, and picked back up with one owner (0.93236ms)
+✔ two chefs requesting the same item in one frame cannot duplicate it (0.286347ms)
+✔ an occupied worktop refuses an implicit swap and preserves both items (0.278649ms)
+✔ a source refuses pickup while hands are occupied (0.136279ms)
+✔ garbage bin discards a held item and remains safe with empty hands (0.170094ms)
+✔ practice tasks follow actual movement, pickup and placement (0.736836ms)
+✔ creating a new session restores tasks, players and worktops without shared state (0.368685ms)
+✔ a round starts ready and advances only after start, with all cooking resources initialized (6.117567ms)
+✔ a complete tomato order goes through chopping, cooking, plating, service, return and washing (79.7962ms)
+✔ onion soup uses its matching order and produces the matching plated dish (20.916569ms)
+✔ a raw ingredient cannot skip chopping or be submitted as a dish (0.552672ms)
+✔ a pot requires two chopped ingredients of the same recipe and full cooking time (37.030756ms)
+✔ ready soup requires a clean plate and cannot be taken empty-handed or with a dirty plate (13.066407ms)
+✔ two chefs chopping the same ingredient work at one shared speed (7.85201ms)
+✔ releasing the work key pauses chopping; taking the item resets partial progress (16.165217ms)
+✔ moving away, facing away or holding an item prevents station work (63.006851ms)
+✔ cleaning requires a dirty plate and partial washing cannot transfer to another plate (22.53547ms)
+✔ an unmatched or expired order refuses service without losing the dish (0.438993ms)
+✔ order expiration penalizes once, preserves the other cards and appends a fresh order (0.510046ms)
+✔ service tips are bounded at 40 and reward remaining patience (0.24976ms)
+✔ both plates can be consumed and the third soup stays blocked until a returned plate is washed (100.551503ms)
+✔ simultaneous attempts at the final plate cannot duplicate it (0.543782ms)
+✔ a discarded dish leaves a dirty plate and neither kind of empty plate can be thrown away (0.19947ms)
+✔ the 180-second deadline freezes movement, work, orders, returns and interactions (124.094412ms)
+✔ completion events fire once and a fresh round resets all cooking resources (12.552756ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1324.295832

@@ -54,6 +54,45 @@ function plate(g, x, y, scale = 1) {
   ellipse(g, x, y, 18 * scale, 11 * scale, 0xe8efe0);
 }
 
+function chopped(g, recipe) {
+  const isTomato = recipe === 'tomato';
+  const base = isTomato ? 0xd96547 : 0xc7a4b0;
+  const flesh = isTomato ? 0xf69264 : 0xffedce;
+  // Separate little cubes remain recognizable when held at reduced scale.
+  [[-10, -6], [0, -10], [10, -4], [-7, 5], [4, 4]].forEach(([x, y], i) => {
+    rounded(g, x - 5, y - 4, 10, 9, 2, base);
+    rounded(g, x - 4, y - 5, 8, 7, 2, flesh);
+    if (isTomato) ellipse(g, x + 1, y - 2, 2, 3, 0xffdc96);
+    else line(g, [[x - 2, y - 4], [x - 2, y]], 0xe0c7bd, 1.2);
+    if (i === 1) line(g, [[x - 3, y - 4], [x + 2, y - 4]], 0xffefc8, 1);
+  });
+}
+
+function soupDish(g, recipe) {
+  const isTomato = recipe === 'tomato';
+  plate(g, 0, 7, 1.12);
+  rounded(g, -14, -7, 28, 18, 8, 0xc9d2ba);
+  rounded(g, -13, -9, 26, 18, 8, 0xfff6dd);
+  ellipse(g, 0, -7, 32, 20, 0xfffdf1);
+  ellipse(g, 0, -7, 26, 15, isTomato ? 0xb84e36 : 0xb28a43);
+  ellipse(g, 0, -8, 23, 12, isTomato ? 0xe67e4f : 0xe4bd69);
+  ellipse(g, -6, -10, 6, 2, isTomato ? 0xffb079 : 0xffe4a1);
+  ellipse(g, 5, -7, 6, 3, 0x638b51);
+  ellipse(g, 1, -9, 3, 5, 0x7f9b5a);
+  line(g, [[-8, 2], [-6, 5]], 0xffffff, 2, .8);
+}
+
+function dirtyPlate(g) {
+  plate(g, 0, 0, 1);
+  ellipse(g, -1, 0, 18, 12, 0xb6976b, .7);
+  ellipse(g, 2, -1, 12, 7, 0x9d794e, .55);
+  ellipse(g, -6, -2, 5, 4, 0xc7774f);
+  ellipse(g, 6, 3, 4, 3, 0x9d794e);
+  ellipse(g, -10, 5, 3, 2, 0xc3a16e);
+  line(g, [[-1, -3], [3, -1]], 0x7d8c56, 2);
+  line(g, [[8, -4], [10, -3]], 0xcba06d, 2);
+}
+
 function extinguisher(g) {
   rounded(g, -9, -17, 18, 34, 6, 0xb74f3c);
   rounded(g, -8, -18, 16, 29, 6, 0xe57b54);
@@ -149,7 +188,13 @@ function workstation(scene, station) {
     line(g, [[-25, -27], [-25, 16]], 0xdfba85, 3);
     line(g, [[25, -27], [25, 16]], 0xdfba85, 3);
   } else if (type === 'plates') {
-    plate(g, 0, 4, 1.3); plate(g, 0, 0, 1.3); plate(g, 0, -5, 1.3);
+    // The rack stays empty in the static artwork. Actual clean plates are
+    // rendered from inventory by the scene so an empty supply is unambiguous.
+    rounded(g, -29, -26, 58, 43, 5, 0x8ba08b);
+    rounded(g, -26, -23, 52, 36, 4, 0xd5dec8);
+    [-18, -6, 6, 18].forEach(dx => line(g, [[dx, -18], [dx, 8]], 0xaabca2, 2));
+    line(g, [[-28, -24], [-28, 13], [28, 13], [28, -24]], 0x708b74, 3);
+    line(g, [[-28, -24], [28, -24]], 0xe0e7ce, 2);
   } else if (type === 'board') {
     rounded(g, -29, -26, 58, 42, 5, 0xa97c4b);
     rounded(g, -28, -29, 56, 42, 5, 0xdbb47e);
@@ -179,17 +224,28 @@ function workstation(scene, station) {
     rounded(g, left + 7, -29, w - 14, 47, 6, 0xc1cdb6);
     rounded(g, left + 10, -27, w - 20, 41, 5, 0xdce3cd);
     for (let dx = left + 20; dx < w / 2 - 14; dx += 11) line(g, [[dx, -22], [dx, 10]], 0xb9c5ad, 1);
-    ellipse(g, 38, -8, 33, 12, 0xa1ab8d);
-    g.fillStyle(0xf3cf81).fillCircle(38, -12, 11);
-    rounded(g, 24, -10, 28, 5, 2, 0xb18c49);
-    ellipse(g, 38, -23, 5, 5, 0x886e39);
-    line(g, [[-43, -21], [-29, -11], [-43, 0]], 0x648570, 3);
+    const bellX = w * .23, arrowX = -w * .25;
+    ellipse(g, bellX, -8, 29, 11, 0xa1ab8d);
+    g.fillStyle(0xf3cf81).fillCircle(bellX, -12, 10);
+    rounded(g, bellX - 13, -10, 26, 5, 2, 0xb18c49);
+    ellipse(g, bellX, -23, 5, 5, 0x886e39);
+    line(g, [[arrowX - 4, -21], [arrowX + 8, -11], [arrowX - 4, 0]], 0x648570, 3);
+  } else if (type === 'returns') {
+    // A distinct return tray, with no baked-in dishes or invented plate count.
+    rounded(g, -32, -30, 64, 49, 6, 0xa58d72);
+    rounded(g, -29, -28, 58, 43, 5, 0xd3bea0);
+    rounded(g, -24, -23, 48, 32, 5, 0xbea789);
+    line(g, [[-27, -25], [27, -25]], 0xead8b6, 2);
+    line(g, [[-27, 14], [27, 14]], 0x987e61, 3);
+    // Return symbol rather than a plate silhouette: the tray can really be empty.
+    line(g, [[11, -15], [16, -9], [16, 0], [-9, 0], [-9, -13]], 0x7b8061, 3);
+    line(g, [[-16, -6], [-9, -14], [-2, -6]], 0x7b8061, 3);
   } else {
     line(g, [[-22, -17], [17, -17]], 0xdcb789, 1, .7);
     line(g, [[-12, -4], [24, -4]], 0xdcb789, 1, .5);
   }
 
-  const names = { tomato: '番茄', onion: '洋葱', plates: '餐盘', board: '切菜台', stove: '炉灶', sink: '水槽', serve: '出餐口', counter: '空台面' };
+  const names = { tomato: '番茄', onion: '洋葱', plates: '净盘架', board: '切菜台', stove: '炉灶', sink: '水槽', serve: '出餐口', returns: '脏盘回收', counter: '空台面' };
   label(scene, group, names[type] || station.label, 0, h / 2 + 22, '#5f6c53', 11);
   return group;
 }
@@ -323,7 +379,35 @@ export function drawItem(scene, kind) {
   ellipse(g, 0, 8, 29, 11, C.ink, .15);
   if (kind === 'tomato') tomato(g, 0, 0, 1);
   else if (kind === 'onion') onion(g, 0, 0, 1);
+  else if (kind === 'chopped-tomato') chopped(g, 'tomato');
+  else if (kind === 'chopped-onion') chopped(g, 'onion');
+  else if (kind === 'dish-tomato') soupDish(g, 'tomato');
+  else if (kind === 'dish-onion') soupDish(g, 'onion');
+  else if (kind === 'dirty-plate') dirtyPlate(g);
   else if (kind === 'plate' || kind === 'plates') plate(g, 0, 0, 1);
   else if (kind === 'extinguisher') extinguisher(g);
+  return group;
+}
+
+// Position the returned container at the pot's liquid surface (station.y - 16).
+// Count zero intentionally draws nothing; the static pot underneath is empty.
+export function drawPotContents(scene, recipe, count, ready) {
+  const group = scene.add.container(0, 0);
+  if (!(count > 0)) return group;
+  const g = scene.add.graphics(); group.add(g);
+  const isTomato = recipe === 'tomato';
+  ellipse(g, 0, 0, 21, 11, isTomato ? 0xbf6845 : 0xc6a159);
+  ellipse(g, 0, -.8, 19, 8.5, isTomato ? 0xe58c56 : 0xe1c47f);
+  const pieces = [[-5, -1], [3, -3], [6, 1], [-1, 2], [-7, 1], [0, -2]];
+  pieces.slice(0, Math.min(6, Math.max(1, Math.ceil(count) * 2))).forEach(([x, y]) => {
+    rounded(g, x - 1.7, y - 1.2, 3.5, 2.5, 1, isTomato ? 0xffbb7c : 0xffeaca);
+  });
+  if (ready) {
+    ellipse(g, -4, -2, 2, 1.5, 0xfff5c9, .9);
+    ellipse(g, 6, 1, 2, 1.5, 0xfff5c9, .9);
+    [[-7, -7], [1, -10], [8, -5]].forEach(([x, y]) => {
+      line(g, [[x, y], [x + 2, y - 5], [x - 1, y - 10], [x + 1, y - 15]], 0xfffcee, 1.8, .85);
+    });
+  }
   return group;
 }
