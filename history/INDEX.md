@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-12-03-001](2026-12-03-001.md) | in_progress | Phaser 3 合作厨房，已确认基础并加入逻辑 | 基础阶段已上线；开始订单、倒计时、烹饪与洗盘闭环，混乱机制后续加入。 |
+| [2026-12-03-001](2026-12-03-001.md) | completed | Phaser 3 合作厨房，确认基础并加入逻辑 | [烹饪试玩0.2.0](https://ecojust.github.io/PlayLink/games/cozy-kitchen/tv.html?v=0.2.0)已更新：订单计时、完整烹饪洗盘、2盘耗尽；37模型/12浏览器检查通过。[PR #216](https://github.com/ecojust/PlayLink/pull/216)。混乱机制下一阶段。 |
 | [2026-12-02-001](2026-12-02-001.md) | completed | 码头晚班参考仓库死亡山谷，改为写实建模 | 1.2.0 实时三维已上线；出餐、双模拟手柄、回退及 18 个公开资源校验通过。[试玩](https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html?v=1.2.0) · [PR #213](https://github.com/ecojust/PlayLink/pull/213) |
 | [2026-12-01-012](2026-12-01-012.md) | completed | 重做《码头晚班》建模与金属材质 | 1.1.0 已上线，船体实时高光、厨具 PBR 材质和双人操作通过验证。[试玩](https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html?v=1.1.0) · [PR #212](https://github.com/ecojust/PlayLink/pull/212) |
 | [2026-12-01-011](2026-12-01-011.md) | in-progress | 补充校对游戏简体中文 | 已在最新主分支基础上同步《幽灵空间站》的 34 条译文。 |
