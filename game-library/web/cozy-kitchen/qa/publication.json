@@ -1,0 +1,64 @@
+{
+  "url": "https://ecojust.github.io/PlayLink/games/cozy-kitchen/tv.html",
+  "checkedAt": "2026-12-03T00:15:25.964Z",
+  "assets": [
+    {
+      "path": "tv.html",
+      "bytes": 6178,
+      "sha256": "be09ca111dc63dbba978b5668e4d25220e949d76aaaeb34c23bf4394fd50c489"
+    },
+    {
+      "path": "index.html",
+      "bytes": 253,
+      "sha256": "8fefed97c14fe3d7d1962da11fb5dd3284de6a016c8a2f003cb5bb9f0c4afc44"
+    },
+    {
+      "path": "style.css",
+      "bytes": 11056,
+      "sha256": "19965eee533763bf9de809cd0f93f2beb37123a8c1eafc98a8b8868dc00414d2"
+    },
+    {
+      "path": "game.js",
+      "bytes": 7587,
+      "sha256": "50be4de5913134dbe3c07ce65d33adb0d3906fec3687f95d43a0f479aa48e251"
+    },
+    {
+      "path": "model.js",
+      "bytes": 6433,
+      "sha256": "046d282be588d226fa96c5db0d0369e2d244eac2e5b7576cb3ae074f6730ed1d"
+    },
+    {
+      "path": "art.js",
+      "bytes": 15499,
+      "sha256": "dbf6e8e0d72af3b01f5b523314ccbb465ef32d28c59e29a013bd6a6bfd296cc3"
+    },
+    {
+      "path": "icon.svg",
+      "bytes": 264,
+      "sha256": "c30b2cfe3dd76836c810ab7f817deb56eedfc2f60a5dc59257198b0a8f2bf136"
+    },
+    {
+      "path": "vendor/phaser.min.js",
+      "bytes": 1196122,
+      "sha256": "e92ddef111ba42e92d316979c732311757093688ea1810591cb7aa2858eba7a7"
+    },
+    {
+      "path": "vendor/PHASER-LICENSE.md",
+      "bytes": 1120,
+      "sha256": "080f3d5539e766bb556df5b8e86c4f5d581ece35c692b80956ca352b84d29134"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1121,
+      "sha256": "93a8777f8776e6aa280f486fb84a5a12b64fcb00d9b58086ee1cc203e7311a15"
+    }
+  ],
+  "keyboard": {
+    "before": 430,
+    "after": 388.7351333333336
+  },
+  "paused": true,
+  "errors": [],
+  "physicalTvTested": false,
+  "physicalPhoneTested": false
+}

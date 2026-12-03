@@ -1,0 +1,7 @@
+{
+  "name": "playlink-cozy-kitchen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/*.test.js", "start": "python3 -m http.server 5173 --bind 0.0.0.0", "check": "node --check game.js && node --check model.js && node --check art.js" }
+}

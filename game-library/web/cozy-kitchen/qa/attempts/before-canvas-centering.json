@@ -1,0 +1,102 @@
+{
+  "checks": [
+    "P1 actual keyboard ingredient pickup",
+    "P1 placement/retrieval and three practice tasks",
+    "P2 arrows/Space and independent held items",
+    "Esc pause freezes positions and resumes",
+    "Blur pauses and clears held movement keys",
+    "Reset and actual keyboard pushing",
+    "Fullscreen enters/exits",
+    "English system/legacy lang=en remain Chinese; four viewport layouts"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "scrollHeight": 1158,
+      "sidebarScroll": 724,
+      "sidebarClient": 724,
+      "canvas": {
+        "x": 61.46875,
+        "y": 145.328125,
+        "width": 1015.03125,
+        "height": 649.625,
+        "top": 145.328125,
+        "right": 1076.5,
+        "bottom": 794.953125,
+        "left": 61.46875
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "scrollHeight": 864,
+      "sidebarScroll": 570,
+      "sidebarClient": 570,
+      "canvas": {
+        "x": 54.75,
+        "y": 21.796875,
+        "width": 781.25,
+        "height": 500,
+        "top": 21.796875,
+        "right": 836,
+        "bottom": 521.796875,
+        "left": 54.75
+      }
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "scrollWidth": 960,
+      "viewport": 960,
+      "scrollHeight": 820,
+      "sidebarScroll": 564,
+      "sidebarClient": 564,
+      "canvas": {
+        "x": 29.796875,
+        "y": 21.796875,
+        "width": 500,
+        "height": 320,
+        "top": 21.796875,
+        "right": 529.796875,
+        "bottom": 341.796875,
+        "left": 29.796875
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "scrollHeight": 1303,
+      "sidebarScroll": 603,
+      "sidebarClient": 603,
+      "canvas": {
+        "x": 12.6875,
+        "y": 101.796875,
+        "width": 364.609375,
+        "height": 233.359375,
+        "top": 101.796875,
+        "right": 377.296875,
+        "bottom": 335.15625,
+        "left": 12.6875
+      }
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:5173/tv.html?lang=en",
+    "http://127.0.0.1:5173/style.css",
+    "http://127.0.0.1:5173/vendor/phaser.min.js",
+    "http://127.0.0.1:5173/game.js",
+    "http://127.0.0.1:5173/model.js",
+    "http://127.0.0.1:5173/art.js",
+    "http://127.0.0.1:5173/icon.svg"
+  ],
+  "physicalTvTested": false,
+  "physicalPhoneTested": false
+}
