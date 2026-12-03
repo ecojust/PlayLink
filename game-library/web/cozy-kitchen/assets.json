@@ -1,14 +1,14 @@
 {
   "id": "cozy-kitchen",
-  "version": "0.1.0",
-  "stage": "foundation-prototype",
+  "version": "0.2.0",
+  "stage": "cooking-loop-prototype",
   "entry": "tv.html",
   "engine": "Phaser 3.90.0 (Canvas renderer)",
   "files": [
     {
       "path": "tv.html",
-      "bytes": 6178,
-      "sha256": "be09ca111dc63dbba978b5668e4d25220e949d76aaaeb34c23bf4394fd50c489"
+      "bytes": 9265,
+      "sha256": "dc81a2e33b4b7c01d6d8fbcc49a8a721ab011135b8e9bb15c6b6cdc3de205e88"
     },
     {
       "path": "index.html",
@@ -17,23 +17,23 @@
     },
     {
       "path": "style.css",
-      "bytes": 11056,
-      "sha256": "19965eee533763bf9de809cd0f93f2beb37123a8c1eafc98a8b8868dc00414d2"
+      "bytes": 21104,
+      "sha256": "3789d7da555efc577ca186c392dc65752baec2c8c2b0f384af39087827ca1b59"
     },
     {
       "path": "game.js",
-      "bytes": 7587,
-      "sha256": "50be4de5913134dbe3c07ce65d33adb0d3906fec3687f95d43a0f479aa48e251"
+      "bytes": 14309,
+      "sha256": "febded34ebc5d9523fea89239d21066c55f3d9eae7e4a51e598d17896facbdef"
     },
     {
       "path": "model.js",
-      "bytes": 6433,
-      "sha256": "046d282be588d226fa96c5db0d0369e2d244eac2e5b7576cb3ae074f6730ed1d"
+      "bytes": 16165,
+      "sha256": "f781f7da0dfb5b183eb8267121f43076318722cff0e4ab0efed09993449427cc"
     },
     {
       "path": "art.js",
-      "bytes": 15499,
-      "sha256": "dbf6e8e0d72af3b01f5b523314ccbb465ef32d28c59e29a013bd6a6bfd296cc3"
+      "bytes": 19377,
+      "sha256": "894c13da08275b8489b539297acc88d56e672c19660f18582c6755877f34d18a"
     },
     {
       "path": "icon.svg",

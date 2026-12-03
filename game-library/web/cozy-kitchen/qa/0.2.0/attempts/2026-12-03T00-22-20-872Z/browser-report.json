@@ -1,0 +1,1648 @@
+{
+  "startedAt": "2026-12-03T00:22:20.872Z",
+  "base": "http://127.0.0.1:5173",
+  "checks": [
+    "Ready screen waits for explicit start; English system and lang=en retain Chinese",
+    "Releasing work key pauses chopping progress",
+    "Esc freezes round, orders and chopping progress",
+    "Esc freezes automatic cooking as well as order and round timers",
+    "Actual P1 keyboard completes raw ingredient → chopping → two-portion pot → boiling → clean plate → matching delivery",
+    "Two successful deliveries exhaust both clean plates; empty shelf refuses pickup",
+    "Returned dirty plate is collected, washed by held work key, retrieved and returned to clean shelf",
+    "P2 arrows, Space and held right Shift independently pick up, place, chop and retrieve onion",
+    "Synthetic window blur freezes simulation and clears held input; explicit resume has no stuck movement",
+    "Fullscreen enters and exits",
+    "Reset restores ready state, full clock, initial orders, two clean plates, empty worktops and pots",
+    "Four viewport widths retain canvas and have no horizontal overflow; 1280×720/960×540 show full play area"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "scrollHeight": 1953,
+      "sidebarScroll": 1561,
+      "sidebarClient": 1561,
+      "canvas": {
+        "x": 61.46875,
+        "y": 303.328125,
+        "width": 1015.03125,
+        "height": 649.625,
+        "top": 303.328125,
+        "right": 1076.5,
+        "bottom": 952.953125,
+        "left": 61.46875
+      },
+      "stage": {
+        "x": 61.46875,
+        "y": 303.328125,
+        "width": 1015.0625,
+        "height": 649.625,
+        "top": 303.328125,
+        "right": 1076.53125,
+        "bottom": 952.953125,
+        "left": 61.46875
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "scrollHeight": 1668,
+      "sidebarScroll": 1405,
+      "sidebarClient": 1405,
+      "canvas": {
+        "x": 97.75,
+        "y": 165.796875,
+        "width": 781.25,
+        "height": 500,
+        "top": 165.796875,
+        "right": 879,
+        "bottom": 665.796875,
+        "left": 97.75
+      },
+      "stage": {
+        "x": 54.75,
+        "y": 165.796875,
+        "width": 868.5,
+        "height": 500,
+        "top": 165.796875,
+        "right": 923.25,
+        "bottom": 665.796875,
+        "left": 54.75
+      }
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "scrollWidth": 960,
+      "viewport": 960,
+      "scrollHeight": 1724,
+      "sidebarScroll": 1469,
+      "sidebarClient": 1469,
+      "canvas": {
+        "x": 97.796875,
+        "y": 165.796875,
+        "width": 500,
+        "height": 320,
+        "top": 165.796875,
+        "right": 597.796875,
+        "bottom": 485.796875,
+        "left": 97.796875
+      },
+      "stage": {
+        "x": 29.796875,
+        "y": 165.796875,
+        "width": 636.40625,
+        "height": 320,
+        "top": 165.796875,
+        "right": 666.203125,
+        "bottom": 485.796875,
+        "left": 29.796875
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "scrollHeight": 2001,
+      "sidebarScroll": 1301,
+      "sidebarClient": 1301,
+      "canvas": {
+        "x": 12.6875,
+        "y": 245.796875,
+        "width": 364.609375,
+        "height": 233.359375,
+        "top": 245.796875,
+        "right": 377.296875,
+        "bottom": 479.15625,
+        "left": 12.6875
+      },
+      "stage": {
+        "x": 12.6875,
+        "y": 245.796875,
+        "width": 364.625,
+        "height": 233.359375,
+        "top": 245.796875,
+        "right": 377.3125,
+        "bottom": 479.15625,
+        "left": 12.6875
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "first-serving",
+      "state": {
+        "status": "playing",
+        "timeLeft": 156.23669666664307,
+        "score": 127,
+        "served": 1,
+        "missed": 0,
+        "cleanPlates": 1,
+        "dirtyPlates": 0,
+        "plateReturns": [
+          4
+        ],
+        "orders": [
+          {
+            "id": 2,
+            "recipe": "onion",
+            "remaining": 86.23669666667122,
+            "total": 110
+          },
+          {
+            "id": 3,
+            "recipe": "tomato",
+            "remaining": 116.23669666665776,
+            "total": 140
+          },
+          {
+            "id": 4,
+            "recipe": "onion",
+            "remaining": 110,
+            "total": 110
+          }
+        ],
+        "nextOrderId": 5,
+        "event": "成功出餐！+127 分（小费 27），盘子将在 4 秒后返回。",
+        "eventId": 6,
+        "players": [
+          {
+            "x": 741.8014666666647,
+            "y": 228.63233333333352,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 2434.38540000006
+          },
+          {
+            "x": 570,
+            "y": 478,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 0
+          }
+        ],
+        "stations": [
+          {
+            "id": "tomatoes",
+            "type": "tomato",
+            "label": "番茄箱",
+            "x": 180,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "onions",
+            "type": "onion",
+            "label": "洋葱箱",
+            "x": 260,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "plates",
+            "type": "plates",
+            "label": "盘子架",
+            "x": 340,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "top-counter",
+            "type": "counter",
+            "label": "备餐台",
+            "x": 420,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "stove-a",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 500,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "stove-b",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 580,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "sink",
+            "type": "sink",
+            "label": "水槽",
+            "x": 660,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "serve",
+            "type": "serve",
+            "label": "出餐口",
+            "x": 740,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "returns",
+            "type": "returns",
+            "label": "回收口",
+            "x": 820,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-a",
+            "type": "board",
+            "label": "切菜台",
+            "x": 350,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-a",
+            "type": "counter",
+            "label": "工作台",
+            "x": 430,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-b",
+            "type": "counter",
+            "label": "工作台",
+            "x": 570,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-b",
+            "type": "board",
+            "label": "切菜台",
+            "x": 650,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "trash",
+            "type": "trash",
+            "label": "垃圾桶",
+            "x": 106,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "extinguisher",
+            "type": "extinguisher",
+            "label": "灭火器",
+            "x": 894,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          }
+        ],
+        "tasks": {
+          "move": true,
+          "pickup": true,
+          "place": true
+        },
+        "paused": false,
+        "targets": [
+          "serve",
+          null
+        ]
+      }
+    },
+    {
+      "name": "second-serving",
+      "state": {
+        "status": "playing",
+        "timeLeft": 132.08765666661944,
+        "score": 253,
+        "served": 2,
+        "missed": 0,
+        "cleanPlates": 0,
+        "dirtyPlates": 1,
+        "plateReturns": [
+          4
+        ],
+        "orders": [
+          {
+            "id": 2,
+            "recipe": "onion",
+            "remaining": 62.08765666667509,
+            "total": 110
+          },
+          {
+            "id": 4,
+            "recipe": "onion",
+            "remaining": 85.85096000000387,
+            "total": 110
+          },
+          {
+            "id": 5,
+            "recipe": "tomato",
+            "remaining": 110,
+            "total": 110
+          }
+        ],
+        "nextOrderId": 6,
+        "event": "成功出餐！+126 分（小费 26），盘子将在 4 秒后返回。",
+        "eventId": 12,
+        "players": [
+          {
+            "x": 740.2622666666691,
+            "y": 228.0051833333339,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 4999.301250000024
+          },
+          {
+            "x": 570,
+            "y": 478,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 0
+          }
+        ],
+        "stations": [
+          {
+            "id": "tomatoes",
+            "type": "tomato",
+            "label": "番茄箱",
+            "x": 180,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "onions",
+            "type": "onion",
+            "label": "洋葱箱",
+            "x": 260,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "plates",
+            "type": "plates",
+            "label": "盘子架",
+            "x": 340,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "top-counter",
+            "type": "counter",
+            "label": "备餐台",
+            "x": 420,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "stove-a",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 500,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "stove-b",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 580,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "sink",
+            "type": "sink",
+            "label": "水槽",
+            "x": 660,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "serve",
+            "type": "serve",
+            "label": "出餐口",
+            "x": 740,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "returns",
+            "type": "returns",
+            "label": "回收口",
+            "x": 820,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-a",
+            "type": "board",
+            "label": "切菜台",
+            "x": 350,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-a",
+            "type": "counter",
+            "label": "工作台",
+            "x": 430,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-b",
+            "type": "counter",
+            "label": "工作台",
+            "x": 570,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-b",
+            "type": "board",
+            "label": "切菜台",
+            "x": 650,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "trash",
+            "type": "trash",
+            "label": "垃圾桶",
+            "x": 106,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "extinguisher",
+            "type": "extinguisher",
+            "label": "灭火器",
+            "x": 894,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          }
+        ],
+        "tasks": {
+          "move": true,
+          "pickup": true,
+          "place": true
+        },
+        "paused": false,
+        "targets": [
+          "serve",
+          null
+        ]
+      }
+    },
+    {
+      "name": "clean-plates-exhausted",
+      "state": {
+        "status": "playing",
+        "timeLeft": 129.60444666661672,
+        "score": 253,
+        "served": 2,
+        "missed": 0,
+        "cleanPlates": 0,
+        "dirtyPlates": 1,
+        "plateReturns": [
+          1.5167899999999963
+        ],
+        "orders": [
+          {
+            "id": 2,
+            "recipe": "onion",
+            "remaining": 59.60444666667564,
+            "total": 110
+          },
+          {
+            "id": 4,
+            "recipe": "onion",
+            "remaining": 83.36775000000442,
+            "total": 110
+          },
+          {
+            "id": 5,
+            "recipe": "tomato",
+            "remaining": 107.51679000000055,
+            "total": 110
+          }
+        ],
+        "nextOrderId": 6,
+        "event": "成功出餐！+126 分（小费 26），盘子将在 4 秒后返回。",
+        "eventId": 12,
+        "players": [
+          {
+            "x": 339.4523666666679,
+            "y": 228.00703333333402,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 5449.441400000007
+          },
+          {
+            "x": 570,
+            "y": 478,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 0
+          }
+        ],
+        "stations": [
+          {
+            "id": "tomatoes",
+            "type": "tomato",
+            "label": "番茄箱",
+            "x": 180,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "onions",
+            "type": "onion",
+            "label": "洋葱箱",
+            "x": 260,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "plates",
+            "type": "plates",
+            "label": "盘子架",
+            "x": 340,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "top-counter",
+            "type": "counter",
+            "label": "备餐台",
+            "x": 420,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "stove-a",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 500,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "stove-b",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 580,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "sink",
+            "type": "sink",
+            "label": "水槽",
+            "x": 660,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "serve",
+            "type": "serve",
+            "label": "出餐口",
+            "x": 740,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "returns",
+            "type": "returns",
+            "label": "回收口",
+            "x": 820,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-a",
+            "type": "board",
+            "label": "切菜台",
+            "x": 350,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-a",
+            "type": "counter",
+            "label": "工作台",
+            "x": 430,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-b",
+            "type": "counter",
+            "label": "工作台",
+            "x": 570,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-b",
+            "type": "board",
+            "label": "切菜台",
+            "x": 650,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "trash",
+            "type": "trash",
+            "label": "垃圾桶",
+            "x": 106,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "extinguisher",
+            "type": "extinguisher",
+            "label": "灭火器",
+            "x": 894,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          }
+        ],
+        "tasks": {
+          "move": true,
+          "pickup": true,
+          "place": true
+        },
+        "paused": false,
+        "targets": [
+          "plates",
+          null
+        ]
+      }
+    },
+    {
+      "name": "washed-and-returned",
+      "state": {
+        "status": "playing",
+        "timeLeft": 118.95482666661707,
+        "score": 253,
+        "served": 2,
+        "missed": 0,
+        "cleanPlates": 1,
+        "dirtyPlates": 1,
+        "plateReturns": [],
+        "orders": [
+          {
+            "id": 2,
+            "recipe": "onion",
+            "remaining": 48.954826666678095,
+            "total": 110
+          },
+          {
+            "id": 4,
+            "recipe": "onion",
+            "remaining": 72.71813000000702,
+            "total": 110
+          },
+          {
+            "id": 5,
+            "recipe": "tomato",
+            "remaining": 96.86717000000316,
+            "total": 110
+          }
+        ],
+        "nextOrderId": 6,
+        "event": "盘子洗好了！拿起后可以直接装汤或放回盘子架。",
+        "eventId": 14,
+        "players": [
+          {
+            "x": 339.45976666666763,
+            "y": 227.99778333333373,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 6559.395149999971
+          },
+          {
+            "x": 570,
+            "y": 478,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 0
+          }
+        ],
+        "stations": [
+          {
+            "id": "tomatoes",
+            "type": "tomato",
+            "label": "番茄箱",
+            "x": 180,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "onions",
+            "type": "onion",
+            "label": "洋葱箱",
+            "x": 260,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "plates",
+            "type": "plates",
+            "label": "盘子架",
+            "x": 340,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "top-counter",
+            "type": "counter",
+            "label": "备餐台",
+            "x": 420,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "stove-a",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 500,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "stove-b",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 580,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "sink",
+            "type": "sink",
+            "label": "水槽",
+            "x": 660,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "serve",
+            "type": "serve",
+            "label": "出餐口",
+            "x": 740,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "returns",
+            "type": "returns",
+            "label": "回收口",
+            "x": 820,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-a",
+            "type": "board",
+            "label": "切菜台",
+            "x": 350,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-a",
+            "type": "counter",
+            "label": "工作台",
+            "x": 430,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-b",
+            "type": "counter",
+            "label": "工作台",
+            "x": 570,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-b",
+            "type": "board",
+            "label": "切菜台",
+            "x": 650,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "trash",
+            "type": "trash",
+            "label": "垃圾桶",
+            "x": 106,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "extinguisher",
+            "type": "extinguisher",
+            "label": "灭火器",
+            "x": 894,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          }
+        ],
+        "tasks": {
+          "move": true,
+          "pickup": true,
+          "place": true
+        },
+        "paused": false,
+        "targets": [
+          "plates",
+          null
+        ]
+      }
+    },
+    {
+      "name": "second-chef-chopped-onion",
+      "state": {
+        "status": "playing",
+        "timeLeft": 108.05527666661969,
+        "score": 253,
+        "served": 2,
+        "missed": 0,
+        "cleanPlates": 1,
+        "dirtyPlates": 1,
+        "plateReturns": [],
+        "orders": [
+          {
+            "id": 2,
+            "recipe": "onion",
+            "remaining": 38.05527666668072,
+            "total": 110
+          },
+          {
+            "id": 4,
+            "recipe": "onion",
+            "remaining": 61.818580000009646,
+            "total": 110
+          },
+          {
+            "id": 5,
+            "recipe": "tomato",
+            "remaining": 85.96762000000578,
+            "total": 110
+          }
+        ],
+        "nextOrderId": 6,
+        "event": "切好的洋葱准备好了，拿去下锅吧。",
+        "eventId": 15,
+        "players": [
+          {
+            "x": 334.51411393943454,
+            "y": 216.84212250180775,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 6559.395149999971
+          },
+          {
+            "x": 652.0166527272356,
+            "y": 282.59391083152667,
+            "facing": {
+              "x": 0,
+              "y": 1
+            },
+            "held": "chopped-onion",
+            "distance": 1449.1068500000151
+          }
+        ],
+        "stations": [
+          {
+            "id": "tomatoes",
+            "type": "tomato",
+            "label": "番茄箱",
+            "x": 180,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "onions",
+            "type": "onion",
+            "label": "洋葱箱",
+            "x": 260,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "plates",
+            "type": "plates",
+            "label": "盘子架",
+            "x": 340,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "top-counter",
+            "type": "counter",
+            "label": "备餐台",
+            "x": 420,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "stove-a",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 500,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "stove-b",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 580,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "sink",
+            "type": "sink",
+            "label": "水槽",
+            "x": 660,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "serve",
+            "type": "serve",
+            "label": "出餐口",
+            "x": 740,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "returns",
+            "type": "returns",
+            "label": "回收口",
+            "x": 820,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-a",
+            "type": "board",
+            "label": "切菜台",
+            "x": 350,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-a",
+            "type": "counter",
+            "label": "工作台",
+            "x": 430,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-b",
+            "type": "counter",
+            "label": "工作台",
+            "x": 570,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-b",
+            "type": "board",
+            "label": "切菜台",
+            "x": 650,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "trash",
+            "type": "trash",
+            "label": "垃圾桶",
+            "x": 106,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "extinguisher",
+            "type": "extinguisher",
+            "label": "灭火器",
+            "x": 894,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          }
+        ],
+        "tasks": {
+          "move": true,
+          "pickup": true,
+          "place": true
+        },
+        "paused": false,
+        "targets": [
+          "plates",
+          "board-b"
+        ]
+      }
+    },
+    {
+      "name": "reset",
+      "state": {
+        "status": "ready",
+        "timeLeft": 180,
+        "score": 0,
+        "served": 0,
+        "missed": 0,
+        "cleanPlates": 2,
+        "dirtyPlates": 0,
+        "plateReturns": [],
+        "orders": [
+          {
+            "id": 1,
+            "recipe": "tomato",
+            "remaining": 75,
+            "total": 75
+          },
+          {
+            "id": 2,
+            "recipe": "onion",
+            "remaining": 110,
+            "total": 110
+          },
+          {
+            "id": 3,
+            "recipe": "tomato",
+            "remaining": 140,
+            "total": 140
+          }
+        ],
+        "nextOrderId": 4,
+        "event": "",
+        "eventId": 0,
+        "players": [
+          {
+            "x": 430,
+            "y": 478,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 0
+          },
+          {
+            "x": 570,
+            "y": 478,
+            "facing": {
+              "x": 0,
+              "y": -1
+            },
+            "held": null,
+            "distance": 0
+          }
+        ],
+        "stations": [
+          {
+            "id": "tomatoes",
+            "type": "tomato",
+            "label": "番茄箱",
+            "x": 180,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "onions",
+            "type": "onion",
+            "label": "洋葱箱",
+            "x": 260,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "plates",
+            "type": "plates",
+            "label": "盘子架",
+            "x": 340,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "top-counter",
+            "type": "counter",
+            "label": "备餐台",
+            "x": 420,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "stove-a",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 500,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "stove-b",
+            "type": "stove",
+            "label": "炉灶",
+            "x": 580,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0,
+            "pot": {
+              "recipe": null,
+              "count": 0,
+              "progress": 0,
+              "ready": false
+            }
+          },
+          {
+            "id": "sink",
+            "type": "sink",
+            "label": "水槽",
+            "x": 660,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "serve",
+            "type": "serve",
+            "label": "出餐口",
+            "x": 740,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "returns",
+            "type": "returns",
+            "label": "回收口",
+            "x": 820,
+            "y": 156,
+            "w": 80,
+            "h": 72,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-a",
+            "type": "board",
+            "label": "切菜台",
+            "x": 350,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-a",
+            "type": "counter",
+            "label": "工作台",
+            "x": 430,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "island-b",
+            "type": "counter",
+            "label": "工作台",
+            "x": 570,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "board-b",
+            "type": "board",
+            "label": "切菜台",
+            "x": 650,
+            "y": 352,
+            "w": 80,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "trash",
+            "type": "trash",
+            "label": "垃圾桶",
+            "x": 106,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          },
+          {
+            "id": "extinguisher",
+            "type": "extinguisher",
+            "label": "灭火器",
+            "x": 894,
+            "y": 352,
+            "w": 64,
+            "h": 68,
+            "item": null,
+            "progress": 0
+          }
+        ],
+        "tasks": {
+          "move": false,
+          "pickup": false,
+          "place": false
+        },
+        "paused": false,
+        "targets": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "requests": [
+    "http://127.0.0.1:5173/tv.html?lang=en",
+    "http://127.0.0.1:5173/style.css",
+    "http://127.0.0.1:5173/vendor/phaser.min.js",
+    "http://127.0.0.1:5173/game.js",
+    "http://127.0.0.1:5173/model.js",
+    "http://127.0.0.1:5173/art.js",
+    "http://127.0.0.1:5173/icon.svg"
+  ],
+  "completedAt": "2026-12-03T00:23:38.529Z",
+  "passed": true,
+  "sourceHashes": {
+    "game.js": "f99340001ea02ed0a25f7e790807798fce8bffccd489ce21284fb67e3963d32c",
+    "model.js": "f781f7da0dfb5b183eb8267121f43076318722cff0e4ab0efed09993449427cc",
+    "art.js": "894c13da08275b8489b539297acc88d56e672c19660f18582c6755877f34d18a",
+    "tv.html": "dc81a2e33b4b7c01d6d8fbcc49a8a721ab011135b8e9bb15c6b6cdc3de205e88",
+    "style.css": "3789d7da555efc577ca186c392dc65752baec2c8c2b0f384af39087827ca1b59",
+    "tests/browser.cjs": "c9f25efee9a2c5855bee2f59cd6bf36adde8ca8e36b11dd34cc4ab97506a90b6"
+  }
+}

@@ -4,37 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#244c40">
-  <meta name="description" content="小小忙厨，一间属于两个人的厨房。Phaser 3 双人合作厨房基础试玩。">
+  <meta name="description" content="小小忙厨，双人合作的三分钟厨房。接单、切菜、煮汤、装盘、出餐，再一起洗好盘子。">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=0.2.0">
   <title>小小忙厨 · 双人厨房</title>
   <script src="./vendor/phaser.min.js" defer></script>
-  <script type="module" src="./game.js"></script>
+  <script type="module" src="./game.js?v=0.2.0"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="./tv.html" aria-label="小小忙厨首页"><span class="brand-mark"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M10 8v10m5-10v10m-10-10v10c0 4 10 4 10 0M10 22v9M25 8v23M25 8c8 3 8 13 0 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>小小忙厨<small>COZY KITCHEN</small></span></a>
-    <nav aria-label="当前模式"><span class="mode-dot"></span><span>双人同屏</span><span class="divider"></span><span class="version-tag">基础试玩 01</span></nav>
+    <nav aria-label="当前模式"><span class="mode-dot"></span><span>双人同屏</span><span class="divider"></span><span class="version-tag">烹饪试玩 02</span></nav>
   </header>
   <main>
-    <section class="page-heading"><div><p class="eyebrow">一间厨房，两位主厨</p><h1>默契，从第一颗番茄开始。</h1><p class="intro">叫上你的搭档，先来厨房里走走。</p></div><div class="heading-stamp"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 24h14v-9c7-3 2-11-3-7-2-7-11-5-10 1-7-1-8 8-1 8v7Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 21h14" stroke="currentColor" stroke-width="1.8"/></svg><span>今日营业<br><b>练习中</b></span></div></section>
+    <section class="page-heading">
+      <div><p class="eyebrow">一间厨房，两位主厨</p><h1>三分钟，把默契煮成热汤。</h1><p class="intro">你来切菜，我来煮汤。别忘了，盘子也要有人洗。</p></div>
+      <div class="heading-stamp"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 24h14v-9c7-3 2-11-3-7-2-7-11-5-10 1-7-1-8 8-1 8v7Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 21h14" stroke="currentColor" stroke-width="1.8"/></svg><span>今日营业<br><b>浓汤日</b></span></div>
+    </section>
     <div class="workspace">
-      <section class="game-card" aria-label="厨房练习区">
-        <div class="game-toolbar"><div class="room-title"><span class="room-number">01</span><div><h2>阳光小厨房</h2><span>自由练习 · 不计时</span></div></div><div class="toolbar-actions"><button id="restart" title="重置厨房" aria-label="重置厨房"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9a8 8 0 1 1 0 6M5 4v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="pause" title="暂停（Esc）" aria-label="暂停游戏"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button><button id="fullscreen" title="全屏厨房" aria-label="全屏厨房"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>
-        <div id="stage" tabindex="0" role="application" aria-label="双人厨房。玩家一 WASD 移动、E 拿放；玩家二方向键移动、空格拿放；Esc 暂停。">
+      <section class="game-card" aria-label="双人烹饪厨房">
+        <div class="game-toolbar">
+          <div class="room-title"><span class="room-number">02</span><div><h2>阳光小厨房</h2><span>双人合作 · 三分钟营业</span></div></div>
+          <div class="round-hud" aria-label="营业状态"><div class="hud-time"><small>剩余时间</small><strong id="timer" role="timer" aria-label="剩余时间">03:00</strong></div><div><small>得分</small><strong id="score">0</strong></div><div><small>已出餐</small><strong id="served">0</strong></div></div>
+          <div class="toolbar-actions">
+            <button id="restart" title="重新开始" aria-label="重置厨房"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9a8 8 0 1 1 0 6M5 4v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button id="pause" title="暂停（Esc）" aria-label="暂停游戏"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+            <button id="fullscreen" title="全屏厨房" aria-label="全屏厨房"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+        <div id="stage" tabindex="0" role="application" aria-label="双人厨房。玩家一 WASD 移动、E 拿放、长按 F 切菜或洗盘；玩家二方向键移动、空格拿放、长按右 Shift 切菜或洗盘；Esc 暂停。">
           <div id="game"></div>
           <div id="loading">正在打开厨房…</div>
-          <div id="pause-overlay" hidden><div class="pause-panel"><span class="eyebrow">喝口水，歇一下</span><h2>厨房暂停营业</h2><p id="pause-reason">你的食材和搭档都在原地等你。</p><button id="resume" class="primary-button">继续练习 <span>↗</span></button><p class="subtle">也可以按 Esc 继续</p></div></div>
+          <div id="round-overlay">
+            <div class="round-panel">
+              <p id="round-kicker" class="eyebrow">搭档就位，准备开门</p>
+              <h2 id="round-title">今天，一起煮好这锅汤。</h2>
+              <p id="round-copy">营业时间 3 分钟。照着订单，把 2 份同种切好的食材放进锅，煮熟后拿净盘装汤出餐。</p>
+              <div id="round-stats" class="round-stats"><span>每锅原料<b>2 份同种</b></span><span>厨房净盘<b>只有 2 个</b></span><span>出餐后<b>4 秒返脏盘</b></span></div>
+              <button id="round-button" class="primary-button">开门营业 <span>↗</span></button>
+              <p class="subtle">脏盘在回收处领取，放进水槽后空手长按洗净。</p>
+            </div>
+          </div>
+          <div id="pause-overlay" hidden>
+            <div class="pause-panel"><span class="eyebrow">喝口水，歇一下</span><h2>厨房暂停营业</h2><p id="pause-reason">计时已停下，你的搭档也在等你。</p><button id="resume" class="primary-button">继续营业 <span>↗</span></button><p class="subtle">也可以按 Esc 继续</p></div>
+          </div>
         </div>
-        <div class="game-status"><span class="status-icon">i</span><p id="message" role="status" aria-live="polite">先用 WASD 或方向键移动，靠近食材箱试试看。</p><span class="engine-label">PHASER 3</span></div>
+        <div class="game-status"><span class="status-icon">i</span><p id="message" role="status" aria-live="polite">先看清订单：每锅需要 2 份同种切好的原料，净盘用完要及时洗。</p><span class="engine-label">PHASER 3</span></div>
       </section>
       <aside class="sidebar">
-        <section class="practice panel"><div class="panel-heading"><h2>主厨热身</h2><span id="progress-count">0 / 3</span></div><p class="panel-description">小小三步，熟悉你的厨房。</p><ol class="tasks"><li id="task-move"><span class="task-check">1</span><div><b>在厨房走一走</b><small>熟悉走位，也小心撞到搭档</small></div></li><li id="task-pickup"><span class="task-check">2</span><div><b>拿起一份食材</b><small>靠近并面向上方的食材箱</small></div></li><li id="task-place"><span class="task-check">3</span><div><b>放到空台面上</b><small>再按一次交互键，就能放下</small></div></li></ol><div class="practice-note" id="practice-note"><span>✦</span> 慢慢来，这一轮没有倒计时。</div></section>
-        <section class="controls panel"><div class="panel-heading"><h2>搭档操作指南</h2><span class="keyboard-label">同一键盘</span></div><div class="player-control mint"><div class="player-top"><span class="player-avatar">1</span><b>薄荷主厨</b><span id="held-0">空手</span></div><div class="key-row"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><small>移动</small><kbd>E</kbd><small>拿 / 放</small></div></div><div class="player-control coral"><div class="player-top"><span class="player-avatar">2</span><b>蜜桃主厨</b><span id="held-1">空手</span></div><div class="key-row"><span class="keys arrows"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><small>移动</small><kbd class="wide-key">空格</kbd><small>拿 / 放</small></div></div><p class="controls-note"><kbd>Esc</kbd> 暂停 / 继续 <span>·</span> 靠近工位显示交互提示</p></section>
-        <div class="next-note"><span class="sprout">↗</span><p><b>美味，下一步开始</b><span>切菜、烹饪和出餐将在后续开放。<br>这次先找找合作的感觉。</span></p></div>
+        <section class="orders panel" aria-label="待做订单">
+          <div class="panel-heading"><h2>出餐小票</h2><span class="live-label"><i></i> 现点现做</span></div>
+          <p class="panel-description" id="order-summary">开门后接单，留意每张小票的等待时间。</p>
+          <div id="order-list"><p class="orders-empty">锅已就位，等你开门。</p></div>
+        </section>
+        <section class="dish-panel panel" aria-label="盘子循环">
+          <div class="panel-heading"><h2>盘子周转</h2><span>一共 2 个</span></div>
+          <div class="dish-counts"><div><span class="dish-symbol clean" aria-hidden="true"></span><strong id="clean-count">2</strong><small>盘架净盘</small></div><div><span class="dish-symbol dirty" aria-hidden="true"></span><strong id="dirty-count">0</strong><small>待收脏盘</small></div><div><span class="return-symbol" aria-hidden="true">↻</span><strong id="returning-count">0</strong><small>用餐中</small></div></div>
+          <p class="dish-note">出餐 <b>4 秒后</b>返脏盘。去回收处领取，再放进水槽洗净。</p>
+        </section>
+        <section class="controls panel">
+          <div class="panel-heading"><h2>搭档操作指南</h2><span class="keyboard-label">同一键盘</span></div>
+          <div class="player-control mint"><div class="player-top"><span class="player-avatar">1</span><b>薄荷主厨</b><span id="held-0">空手</span></div><div class="key-row"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><small>移动</small><kbd>E</kbd><small>拿 / 放</small></div><div class="work-key"><kbd>F</kbd><span><b>空手长按</b>切菜 / 洗盘</span></div></div>
+          <div class="player-control coral"><div class="player-top"><span class="player-avatar">2</span><b>蜜桃主厨</b><span id="held-1">空手</span></div><div class="key-row"><span class="keys arrows"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><small>移动</small><kbd class="wide-key">空格</kbd><small>拿 / 放</small></div><div class="work-key"><kbd class="wide-key">右 Shift</kbd><span><b>空手长按</b>切菜 / 洗盘</span></div></div>
+          <p class="controls-note"><kbd>Esc</kbd> 暂停 / 继续 <span>·</span> 靠近并面向工位操作</p>
+          <p class="mobile-note">移动设备可查看画面，游玩需连接实体键盘。</p>
+        </section>
+        <section class="recipe-guide panel">
+          <div class="panel-heading"><h2>第一碗汤，怎么做？</h2><span>主厨备忘</span></div>
+          <div class="recipe-tags"><span class="tomato-recipe">番茄浓汤 · 番茄 × 2</span><span class="onion-recipe">洋葱浓汤 · 洋葱 × 2</span></div>
+          <ol class="cook-steps">
+            <li><b>取食材，放切菜台</b><span>按拿放键放下，空手长按工作键切好，再拿起。</span></li>
+            <li><b>同种两份，入锅自动煮</b><span>重复切菜，向同一锅放入 2 份切好的番茄或洋葱。</span></li>
+            <li><b>拿净盘装汤，送出餐口</b><span>在盘架取净盘，靠近煮好的锅按拿放键装盘。</span></li>
+            <li><b>取回脏盘，放水槽洗</b><span>出餐 4 秒后到回收处取脏盘；放入水槽，空手长按洗净，再拿净盘归还盘架。</span></li>
+          </ol>
+        </section>
+        <div class="next-note"><span class="sprout">↗</span><p><b>忙碌，才刚刚开始</b><span>订单、烹饪和洗盘已启用。<br>动态障碍与火灾将在后续加入。</span></p></div>
       </aside>
     </div>
-    <section class="journey"><div class="journey-label"><span>我们的厨房日常</span><small>完整玩法 · 后续开放</small></div><div class="journey-steps"><span>接订单</span><i>→</i><span class="current">取食材</span><i>→</i><span>切菜</span><i>→</i><span>烹煮</span><i>→</i><span>装盘</span><i>→</i><span>出餐</span><i>→</i><span>洗盘子</span><i>↻</i></div></section>
+    <section class="journey"><div class="journey-label"><span>我们的厨房日常</span><small>盘子洗好，又是一轮</small></div><div class="journey-steps"><span>接订单</span><i>→</i><span>取食材</span><i>→</i><span>切菜</span><i>→</i><span class="current">烹煮</span><i>→</i><span>装盘</span><i>→</i><span>出餐</span><i>→</i><span>洗盘子</span><i>↻</i></div></section>
     <footer><span>把小小的厨房，变成我们的默契现场。</span><span>原创卡通美术 <i>·</i> 本地双人合作</span></footer>
   </main>
 </body>

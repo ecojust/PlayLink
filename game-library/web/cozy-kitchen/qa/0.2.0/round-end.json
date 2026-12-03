@@ -1,0 +1,9 @@
+{
+  "clock": "Playwright virtual clock; normal start/replay input; no state writes",
+  "endedStatus": "ended",
+  "timeLeft": 0,
+  "missed": 3,
+  "terminalFrozen": true,
+  "replay": true,
+  "errors": []
+}
