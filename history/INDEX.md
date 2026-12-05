@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-05-003](2026-12-05-003.md) | in_progress | 激斗四驱车 3D | 已登记；调查指定原作并制作 web 3D 游戏。 |
 | [2026-12-05-002](2026-12-05-002.md) | blocked | 新增 btoy 手柄游戏库 | [PR #220](https://github.com/ecojust/PlayLink/pull/220) 提供 btoy 来源目录、5,839 个作品及同步工具，19 项回归通过；可玩清单为空，实际收录待平台授权与逐款适配。 |
 | [2026-12-05-001](2026-12-05-001.md) | completed | 提供安卓手机游戏客户端 | [安卓 0.1.0 测试版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.0) 已发布并核验；[PR #217](https://github.com/ecojust/PlayLink/pull/217)、[PR #218](https://github.com/ecojust/PlayLink/pull/218) 已合并。联网游玩与触控已实现，真机与逐款适配待后续验证。 |
 | [2026-12-03-001](2026-12-03-001.md) | completed | Phaser 3 合作厨房，确认基础并加入逻辑 | [烹饪试玩0.2.0](https://ecojust.github.io/PlayLink/games/cozy-kitchen/tv.html?v=0.2.0)已更新：订单计时、完整烹饪洗盘、2盘耗尽；37模型/12浏览器检查通过。[PR #216](https://github.com/ecojust/PlayLink/pull/216)。混乱机制下一阶段。 |
