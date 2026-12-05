@@ -1,0 +1,948 @@
+{
+  "version": 1,
+  "gameLanguage": "zh-CN",
+  "groups": [
+    {
+      "id": "racing",
+      "zh": "竞速与体育",
+      "en": "Racing and sports"
+    },
+    {
+      "id": "action",
+      "zh": "动作、角色扮演与探索",
+      "en": "Action, RPGs and exploration"
+    },
+    {
+      "id": "flight",
+      "zh": "飞行模拟",
+      "en": "Flight simulation"
+    },
+    {
+      "id": "arcade",
+      "zh": "平台、弹幕与街机",
+      "en": "Platformers, bullet hell and arcade"
+    },
+    {
+      "id": "strategy",
+      "zh": "策略、塔防与卡牌",
+      "en": "Strategy, tower defense and card games"
+    },
+    {
+      "id": "puzzle",
+      "zh": "解谜与益智",
+      "en": "Puzzles and brainteasers"
+    }
+  ],
+  "retiredIds": [
+    "desert-bike-rally",
+    "opus-2k",
+    "stadium-football",
+    "saber-magic-tower",
+    "sandline",
+    "zof-duty",
+    "silent-meridian",
+    "frontline-warfare-deathmatch"
+  ],
+  "games": [
+    {
+      "id": "neon-rush",
+      "zh": "霓虹飞车",
+      "en": "Neon Rush TV",
+      "author": "ecojust / 桔子桑",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/neon-rush/tv.html",
+          "bytes": 3503,
+          "sha256": "ec2ab3203474043e26d639a31f9524bd1efeb96354f142cf5009832701d01476"
+        }
+      ]
+    },
+    {
+      "id": "used-car-racing",
+      "zh": "极品二手车",
+      "en": "Used Car Racing TV",
+      "author": "ecojust / 桔子桑",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/used-car-racing/tv.html",
+          "bytes": 6546,
+          "sha256": "577633d38b6f1e191589c7bc33e56535d3c38b0d32f31cda561e963bc41e6655"
+        }
+      ]
+    },
+    {
+      "id": "backroad-rally",
+      "zh": "乡野拉力",
+      "en": "backroad rally",
+      "author": "jason-c-dev",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/backroad-rally/tv.html",
+          "bytes": 27319,
+          "sha256": "6e9134e36a336aeee90b691493ba305e3bd517c4f8bd1b708c68ee8368d8c4ce"
+        }
+      ]
+    },
+    {
+      "id": "ponpoko-kart",
+      "zh": "狸猫卡丁车",
+      "en": "ぽんぽこカート",
+      "author": "たぬ",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/ponpoko-kart/tv.html",
+          "bytes": 480,
+          "sha256": "e4f536d1b52865265d46acabd0d360ccaedfd7bd77b46a9231a3cf2598e09411"
+        }
+      ]
+    },
+    {
+      "id": "night-racer",
+      "zh": "夜行赛车 Night Racer",
+      "en": "夜行赛车 Night Racer",
+      "author": "zhuqipaopao",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/night-racer/tv.html",
+          "bytes": 1250257,
+          "sha256": "166d01625f21070784a2ac209adfbbca8cb43472326efeabf5454d3895bb7d51"
+        }
+      ]
+    },
+    {
+      "id": "penguintrack",
+      "zh": "企鹅雪道",
+      "en": "Penguintrack",
+      "author": "SilverNinja71",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/penguintrack/tv.html",
+          "bytes": 120322,
+          "sha256": "bd0d1dff34651358d5c7ee48257977e3fc0466d60783beb1a5ea610fd4f3bfcd"
+        }
+      ]
+    },
+    {
+      "id": "last-track",
+      "zh": "末路战车",
+      "en": "Last Track",
+      "author": "Alexander Uspenskiy",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/last-track/tv.html",
+          "bytes": 43633,
+          "sha256": "db01095ae28502286bc900852f55da131d0694d2fa4e19c158cdabefe3d007f4"
+        }
+      ]
+    },
+    {
+      "id": "dirt-crown",
+      "zh": "尘土王冠",
+      "en": "Dirt Crown",
+      "author": "Andrew Wooldridge",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/dirt-crown/tv.html",
+          "bytes": 60937,
+          "sha256": "353008881961d8e5483f4b408db9cda6f24eb93052ee1486e3f1dd015df103b8"
+        }
+      ]
+    },
+    {
+      "id": "turbo-kart-rush",
+      "zh": "涡轮卡丁车冲刺",
+      "en": "Turbo Kart Rush",
+      "author": "BridgeMind",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/turbo-kart-rush/tv.html",
+          "bytes": 15877,
+          "sha256": "95df8979165f34391a9b62382abe26dfd6fd1126816d457522f2794af81cadeb"
+        }
+      ]
+    },
+    {
+      "id": "kart-rush",
+      "zh": "卡丁狂飙",
+      "en": "Kart Rush",
+      "author": "stevkazt",
+      "category": "racing",
+      "kind": "online",
+      "files": [
+        {
+          "path": "web/kart-rush/tv.html",
+          "bytes": 33283,
+          "sha256": "0e49fd595e3bba4732c5614233e94b98659275a9bfe90ae11db0bed4894cbb8f"
+        }
+      ]
+    },
+    {
+      "id": "kart-royale",
+      "zh": "海湾卡丁车",
+      "en": "Kart Royale",
+      "author": "Ryan Campbell",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/kart-royale/tv.html",
+          "bytes": 20262,
+          "sha256": "c2b30af58cbfcae635225e7348c18788c8caa4a0fe328ca3921773a058b400fc"
+        }
+      ]
+    },
+    {
+      "id": "qq-speed",
+      "zh": "QQ 飞车",
+      "en": "QQ 飞车",
+      "author": "riba2534",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/qq-speed/tv.html",
+          "bytes": 740244,
+          "sha256": "b8948357592e9fa991e85a73fe30c8d3bd28731ee56b3e7df030ec5759f095ab"
+        }
+      ]
+    },
+    {
+      "id": "turbo-kart-rally",
+      "zh": "涡轮卡丁拉力赛",
+      "en": "Turbo Kart Rally",
+      "author": "BridgeMind",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/turbo-kart-rally/tv.html",
+          "bytes": 10577,
+          "sha256": "29564fd6fb5cdbce8c3cad3777559d75d0fafabb0bba9eae1117c6a25c55e3b2"
+        }
+      ]
+    },
+    {
+      "id": "dolmus",
+      "zh": "伊斯坦布尔小巴",
+      "en": "Dolmuş",
+      "author": "Furkiozknn",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/dolmus/tv.html",
+          "bytes": 114892,
+          "sha256": "f2cb4eb89faced6e85ac14ced0a1ee6292476106f18faabcbc08efb011a764c8"
+        }
+      ]
+    },
+    {
+      "id": "horizon-drive",
+      "zh": "地平线驾驶",
+      "en": "Horizon Drive",
+      "author": "vuyp",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/horizon-drive/tv.html",
+          "bytes": 841,
+          "sha256": "45814284e3d73376c4bd9203f7d3924b71b8f86acb51f1fee3fac46949a585e4"
+        }
+      ]
+    },
+    {
+      "id": "lujiazui-drive",
+      "zh": "陆家嘴驾驶",
+      "en": "Lujiazui Drive",
+      "author": "vuyp / PlayLink",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/lujiazui-drive/tv.html",
+          "bytes": 897,
+          "sha256": "863f8e6be2f869bd56af4ab80356b5b73c5d07aa98a34d34f24ad6d4815a6332"
+        }
+      ]
+    },
+    {
+      "id": "maad-maxxing",
+      "zh": "狂野追逐",
+      "en": "MAAD MAXXING",
+      "author": "Andrew Blumson",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/maad-maxxing/tv.html",
+          "bytes": 3566,
+          "sha256": "5706b409bb5ae55318557ef161544372533baa4f056c934742296b878967cba3"
+        }
+      ]
+    },
+    {
+      "id": "starry-nightrider",
+      "zh": "星夜骑行",
+      "en": "Starry Nightrider",
+      "author": "@ebbyamir",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/starry-nightrider/tv.html",
+          "bytes": 8722,
+          "sha256": "bde0960b9f17c24517e9b9128efb6f095c84bf69932ee89fbc17d3ec7755daab"
+        }
+      ]
+    },
+    {
+      "id": "tachyon-sprint",
+      "zh": "超光速冲刺",
+      "en": "Tachyon Sprint",
+      "author": "Satyam Kumar (@_satyam_ai)",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/tachyon-sprint/tv.html",
+          "bytes": 534,
+          "sha256": "cdd348950f60730bb73f2ec363bdfc2b8829f2b87933c1ff955bdd25e8d2aab1"
+        }
+      ]
+    },
+    {
+      "id": "alien-shooter",
+      "zh": "孤胆枪手 TV",
+      "en": "Alien Shooter TV",
+      "author": "ecojust / 桔子桑",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/alien-shooter/tv.html",
+          "bytes": 4315,
+          "sha256": "7452f1f70a0f259d02ce610ab3d48ea973d15b2e9b887491b61a59a82fd6f76c"
+        }
+      ]
+    },
+    {
+      "id": "cf-transport-ship",
+      "zh": "运输船 · 穿越火线 3D",
+      "en": "运输船 · 穿越火线 3D",
+      "author": "riba2534",
+      "category": "action",
+      "kind": "online",
+      "files": [
+        {
+          "path": "web/cf-transport-ship/tv.html",
+          "bytes": 885123,
+          "sha256": "af301be62c9355361a6f13fc669806a1dcbadfb2e73e4e2f3fe4603470dba55a"
+        }
+      ]
+    },
+    {
+      "id": "clawd-pop",
+      "zh": "爆裂实验室 3D",
+      "en": "Clawd Pop 3D",
+      "author": "VibezZzCoder / Clawd Pop 3D contributors",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/clawd-pop/tv.html",
+          "bytes": 223397,
+          "sha256": "37e8a9d61d54288172963cef3de14e39b71287aa133835bae3cb6c7e3898a279"
+        }
+      ]
+    },
+    {
+      "id": "operation-ironhold",
+      "zh": "铁垒行动",
+      "en": "Operation Ironhold",
+      "author": "StarKnightt",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/operation-ironhold/tv.html",
+          "bytes": 307722,
+          "sha256": "ddcf7bdeb5ae6c38f55c8776d76266efa213dca9596c10614889e9a9fa76b335"
+        }
+      ]
+    },
+    {
+      "id": "kindle",
+      "zh": "星球点灯人",
+      "en": "KINDLE",
+      "author": "Tony Downey",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/kindle/tv.html",
+          "bytes": 284672,
+          "sha256": "31d5682075f9882ee34c33ad346a9959ee7e196d834f84b2348d37684d21d511"
+        }
+      ]
+    },
+    {
+      "id": "nerd-of-duty",
+      "zh": "账本保卫战",
+      "en": "NERD OF DUTY",
+      "author": "Fintech NerdCon / Matt Shumer",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/nerd-of-duty/tv.html",
+          "bytes": 22788,
+          "sha256": "327c673475655aa03918ed5f384a24fed92bfb2125e0351aa99ec87ec22aead2"
+        }
+      ]
+    },
+    {
+      "id": "gogh-strike",
+      "zh": "梵高突击",
+      "en": "Gogh Strike",
+      "author": "Peter and Gogh Strike contributors",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/gogh-strike/tv.html",
+          "bytes": 33670,
+          "sha256": "915b12d9479c6f98eff8d4a54cd8448c0ffc6d6c77c111c766065733d122f41f"
+        }
+      ]
+    },
+    {
+      "id": "claude-of-tanks",
+      "zh": "克劳德坦克",
+      "en": "Claude of Tanks",
+      "author": "Kevin B. Liu",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/claude-of-tanks/tv.html",
+          "bytes": 1353,
+          "sha256": "c3344f9004f3f9264e25e619f7b6434b4e4be24fe3d870549270c223b0f9b9ab"
+        }
+      ]
+    },
+    {
+      "id": "harbor-kitchen",
+      "zh": "码头晚班",
+      "en": "Harbor Kitchen",
+      "author": "PlayLink",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/harbor-kitchen/tv.html",
+          "bytes": 966,
+          "sha256": "0496694248a0ad6e2ce9b67cf51c62c530c934e69e0ce4402725e5d0c0c775d4"
+        }
+      ]
+    },
+    {
+      "id": "long-wind",
+      "zh": "长风 · Long Wind",
+      "en": "长风 · Long Wind",
+      "author": "jbang2004",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/long-wind/tv.html",
+          "bytes": 4502,
+          "sha256": "3d329f21fb0f4d18025ea5a80b7a4c3438109253e16c065c572c7f66926598a6"
+        }
+      ]
+    },
+    {
+      "id": "micro-wilds",
+      "zh": "露境",
+      "en": "Underleaf",
+      "author": "PlayLink",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/micro-wilds/tv.html",
+          "bytes": 1368,
+          "sha256": "51956cc105b1818f5b5c12414db222f20c3b8e89fcbe54deab5a935b6f8cbb79"
+        }
+      ]
+    },
+    {
+      "id": "saltline",
+      "zh": "盐线",
+      "en": "Saltline",
+      "author": "Claude Fable 5.2 / Felix Rieseberg",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/saltline/tv.html",
+          "bytes": 987,
+          "sha256": "5c9fd84838025895df1cd9947142dd25d970d27106e2046905aae226173744a5"
+        }
+      ]
+    },
+    {
+      "id": "thread-and-thimble",
+      "zh": "针脚小径",
+      "en": "Thread & Thimble",
+      "author": "PlayLink",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/thread-and-thimble/tv.html",
+          "bytes": 1941,
+          "sha256": "a93ac81ce428ae4e00a347eb4908da22f5cb2259ac153d62c9295092f3a3be00"
+        }
+      ]
+    },
+    {
+      "id": "valle-morta",
+      "zh": "死亡山谷",
+      "en": "Valle Morta",
+      "author": "Leonxlnx / Valle Morta contributors",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/valle-morta/tv.html",
+          "bytes": 1843,
+          "sha256": "fb0dd75002fcda2229edbea4eafb7dcd6cbca3431c1bb91e4bed83bc9c8a1558"
+        }
+      ]
+    },
+    {
+      "id": "wildbrush",
+      "zh": "荒野之笔",
+      "en": "Wildbrush",
+      "author": "Orb",
+      "category": "action",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/wildbrush/tv.html",
+          "bytes": 4164,
+          "sha256": "54cc377ee5eec48933b1dc3401db45abf41b4bc681d624a92a4c6659d02aaf7b"
+        }
+      ]
+    },
+    {
+      "id": "openaero-dfw",
+      "zh": "达拉斯飞行模拟",
+      "en": "OpenAero DFW",
+      "author": "Mutaaf Aziz",
+      "category": "flight",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/openaero-dfw/tv.html",
+          "bytes": 48202,
+          "sha256": "f92da31002ba076605b9c8411354b4abd49c641cdae6b723a7677d55a2252dd9"
+        }
+      ]
+    },
+    {
+      "id": "nova-lancer",
+      "zh": "新星枪骑兵",
+      "en": "NOVA LANCER",
+      "author": "たぬ",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/nova-lancer/tv.html",
+          "bytes": 62127,
+          "sha256": "9436cbac15d6d6b6a5381a23a1b8ff94928a7442a0901ce4295fa94d5624cb5a"
+        }
+      ]
+    },
+    {
+      "id": "super-mario",
+      "zh": "超级马里奥兄弟",
+      "en": "Super Mario Bros.",
+      "author": "Nintendo",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/super-mario/tv.html",
+          "bytes": 3959,
+          "sha256": "429035038aba698e053870e46ef12585d6586e0b3284b3d5d1e7fb4de4fbdce0"
+        }
+      ]
+    },
+    {
+      "id": "jackal",
+      "zh": "赤色要塞",
+      "en": "Jackal",
+      "author": "Konami",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/jackal/tv.html",
+          "bytes": 3951,
+          "sha256": "48caa872d4286a5cd744f1ccc6ea69c41fd669993834755ffd4c434ad9400e69"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "zh": "坦克大战",
+      "en": "Battle City",
+      "author": "Namco",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/tank/tv.html",
+          "bytes": 3912,
+          "sha256": "5329f32b5387ee1ff94b0608c8e8fa4b4f6135c4b1ed3a9b6843bf2933f6919a"
+        }
+      ]
+    },
+    {
+      "id": "glup",
+      "zh": "沼泽猫鱼",
+      "en": "GLUP — Nila y el pez gato",
+      "author": "gavilanbe",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/glup/tv.html",
+          "bytes": 1548199,
+          "sha256": "370c809237aeb47ffe60e61543e67a76c0433aa4cad62ed3d1931a768532e1f6"
+        }
+      ]
+    },
+    {
+      "id": "kaboom-arena",
+      "zh": "爆破竞技场",
+      "en": "Kaboom Arena",
+      "author": "Jan Roudaut",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/kaboom-arena/tv.html",
+          "bytes": 118410,
+          "sha256": "85511c75b499784d2c1ae2c2f8c28bd1406ea44c02d7fd3180125eb3e0b2dba4"
+        }
+      ]
+    },
+    {
+      "id": "mechapede",
+      "zh": "机甲蜈蚣",
+      "en": "Mechapede",
+      "author": "David Bachman",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/mechapede/tv.html",
+          "bytes": 20094,
+          "sha256": "c7aad90204aba74824b97633c2cc401f0db6342987c2ad2d6ba47d69362863f4"
+        }
+      ]
+    },
+    {
+      "id": "marti",
+      "zh": "博斯普鲁斯海鸥",
+      "en": "Martı · Seagull Run",
+      "author": "Furkiozknn",
+      "category": "arcade",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/marti/tv.html",
+          "bytes": 83731,
+          "sha256": "f93a982467e85882bb6298d95c7a414437e923a78712a1e9817ecbedd4b79286"
+        }
+      ]
+    },
+    {
+      "id": "emberbrood",
+      "zh": "余烬龙裔",
+      "en": "Emberbrood",
+      "author": "Andrew Wooldridge",
+      "category": "strategy",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/emberbrood/tv.html",
+          "bytes": 366383,
+          "sha256": "5e004cbbb5a40246672924b9b9ed5d0df6ba8d3b9b95623e20a580b0c395f1ad"
+        }
+      ]
+    },
+    {
+      "id": "lumenrift",
+      "zh": "光隙守望",
+      "en": "LUMENRIFT",
+      "author": "WhiteBlackGoose / Claude",
+      "category": "strategy",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/lumenrift/tv.html",
+          "bytes": 1302,
+          "sha256": "00a603a23c82042f57b9ca0a1574c848bef395c0d82856fe0aac604702bbc0b8"
+        }
+      ]
+    },
+    {
+      "id": "starfall",
+      "zh": "星落舰队",
+      "en": "Starfall",
+      "author": "Mike Luan",
+      "category": "strategy",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/starfall/tv.html",
+          "bytes": 1687,
+          "sha256": "1df040ce21e13dc7f2e3d45c4be107f3531daada1a48691d8653fb4c833a3590"
+        }
+      ]
+    },
+    {
+      "id": "emberwake",
+      "zh": "长夜薪火",
+      "en": "Emberwake",
+      "author": "Dylan",
+      "category": "strategy",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/emberwake/tv.html",
+          "bytes": 1557,
+          "sha256": "0227f1cd55515a86c90f48fafdc2cfbc19ba116fbc1551631c9b06aeeb691464"
+        }
+      ]
+    },
+    {
+      "id": "tetris",
+      "zh": "俄罗斯方块",
+      "en": "Tetris",
+      "author": "Alexey Pajitnov",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/tetris/tv.html",
+          "bytes": 3824,
+          "sha256": "0f3db06da5c17b3aaf84b8c546d2c1d571663213b62c5797b1ca6c3e2d29ca18"
+        }
+      ]
+    },
+    {
+      "id": "jewel",
+      "zh": "钻石方块",
+      "en": "Magic Jewelry",
+      "author": "Hwang Shinwei",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/jewel/tv.html",
+          "bytes": 3917,
+          "sha256": "8843703f971f32a25b8a093ecbb288a3cca1919a2033a709218c945d811aaade"
+        }
+      ]
+    },
+    {
+      "id": "alchemists-lattice",
+      "zh": "炼金方阵",
+      "en": "Alchemist's Lattice",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/alchemists-lattice/tv.html",
+          "bytes": 3121925,
+          "sha256": "69206ad276cfe6ca1d79c75f810cd118f41c15865faf2dc26b3437641a5485d0"
+        }
+      ]
+    },
+    {
+      "id": "story-thief",
+      "zh": "灰斗篷山的故事大盗",
+      "en": "The Story Thief of Greymantle",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/story-thief/tv.html",
+          "bytes": 384427,
+          "sha256": "d49ce2ad593209ea12d34e36d38a12cb3b9682571e6a68edf280503548279716"
+        }
+      ]
+    },
+    {
+      "id": "bumble-basket",
+      "zh": "蜜蜂果篮",
+      "en": "Bumble Basket",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/bumble-basket/tv.html",
+          "bytes": 677037,
+          "sha256": "5e56f9631492da6d1f364786ed03f997d643ab39f9ac8b46ce2a4cb42b0f85c2"
+        }
+      ]
+    },
+    {
+      "id": "starsling",
+      "zh": "星际弹弓",
+      "en": "STARSLING",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/starsling/tv.html",
+          "bytes": 598029,
+          "sha256": "5b37d70f7201251a64ce1c30b363dabbba7a2166777cc1cf16271733a55476e3"
+        }
+      ]
+    },
+    {
+      "id": "solder-and-rain",
+      "zh": "雨夜维修铺",
+      "en": "Solder & Rain",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/solder-and-rain/tv.html",
+          "bytes": 957386,
+          "sha256": "691cd27e65e91d2f03625cdb3737c0536fb6b50a8fe76bc1ee32119abbf6ebdb"
+        }
+      ]
+    },
+    {
+      "id": "oathstones",
+      "zh": "誓约宝石",
+      "en": "Oathstones",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/oathstones/tv.html",
+          "bytes": 767091,
+          "sha256": "1b096f6735b39cd317c2996d75da97a97b35f5a2498c7c3fa35f1fef852c7713"
+        }
+      ]
+    },
+    {
+      "id": "neon-arcana",
+      "zh": "霓虹秘仪",
+      "en": "NEON ARCANA",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/neon-arcana/tv.html",
+          "bytes": 722630,
+          "sha256": "7a6eea969fe31eab3f41c5750849061db8fbab996b4476904025f4976262f347"
+        }
+      ]
+    },
+    {
+      "id": "atlas-of-ink",
+      "zh": "墨绘地图集",
+      "en": "Atlas of Ink",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/atlas-of-ink/tv.html",
+          "bytes": 471889,
+          "sha256": "30cf729867388d9c6eb06dc59e0e0600e522fe4ace2de440c418f3c8d71a590e"
+        }
+      ]
+    },
+    {
+      "id": "starbase-spooky",
+      "zh": "幽灵空间站",
+      "en": "Starbase Spooky",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/starbase-spooky/tv.html",
+          "bytes": 201753,
+          "sha256": "5171cee52e8394c51a6f87bf218f377cbc5af17ebcef24f11c094125a13d8f91"
+        }
+      ]
+    },
+    {
+      "id": "sugarplum-drop",
+      "zh": "糖梅落落",
+      "en": "Sugarplum Drop",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/sugarplum-drop/tv.html",
+          "bytes": 85478,
+          "sha256": "8b047411608c70757e51de27e3019712ebdb627a7258d5cdfd14b41f3588cb88"
+        }
+      ]
+    },
+    {
+      "id": "bloom-hop",
+      "zh": "莲池跃蛙",
+      "en": "Bloom Hop",
+      "author": "zeveck",
+      "category": "puzzle",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/bloom-hop/tv.html",
+          "bytes": 225637,
+          "sha256": "0273929719bfb3e5de5d44ddb44954f4f93943490786eea51b0479b4e376874c"
+        }
+      ]
+    }
+  ]
+}

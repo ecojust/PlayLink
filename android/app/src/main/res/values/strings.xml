@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PlayLink</string>
+    <string name="renderer_stopped">游戏页面已停止运行，请重新进入游戏。</string>
+    <string name="return_to_library">返回游戏库</string>
+</resources>
