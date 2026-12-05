@@ -88,9 +88,11 @@ try {
   checks.push('exit messages require both exact iframe source and expected origin');
 
   ready = false;
+  const failedNavigation = page.waitForEvent('framenavigated', {
+    predicate: frame => frame.url().includes('/tetris/tv.html')
+  });
   await page.locator('.game-card').click();
-  await page.waitForFunction(() => document.querySelector('iframe')?.contentWindow !== null);
-  frame = page.frames().find(frame => frame.url().includes('/tetris/tv.html'));
+  frame = await failedNavigation;
   await frame.waitForLoadState();
   await page.clock.fastForward(31000);
   assert.equal(await page.locator('#game-error').isVisible(), true);
