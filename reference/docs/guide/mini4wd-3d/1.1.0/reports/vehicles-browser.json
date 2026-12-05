@@ -1,0 +1,2518 @@
+{
+  "startedAt": "2026-12-05T16:55:39.155Z",
+  "passed": false,
+  "script": {
+    "path": "tools/mini4wd-3d/vehicle-browser.mjs",
+    "sha256": "b17c6c46317120a192df967398efd32899d2868b490f0ade71ba3e1b4dfa2c07"
+  },
+  "sourceAssets": {
+    "tv.html": {
+      "bytes": 4470,
+      "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a"
+    },
+    "android-entry.html": {
+      "bytes": 4470,
+      "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a"
+    },
+    "game.js": {
+      "bytes": 23236,
+      "sha256": "5732f76d64ed4e51b2d2fc7bd35b12a25b3d5c7450d5ba2654cd53a25a5fd811"
+    },
+    "renderer.js": {
+      "bytes": 17991,
+      "sha256": "d5ab7522325b52e14703316894710878ae57a785dc79d7883d113b5d0cece0a0"
+    },
+    "vehicle-models.js": {
+      "bytes": 24843,
+      "sha256": "e8e8d7ae622f2fbeea5192dd423e04cfecf5d9f3080f00bc534ec6a29cb4664d"
+    },
+    "simulation.js": {
+      "bytes": 19242,
+      "sha256": "53888962f32332b4f5ff838b12ea4b1a7fd83a11242d6d4dfab80b4b28c5ba20"
+    },
+    "audio.js": {
+      "bytes": 4512,
+      "sha256": "bb03b4b921568cb8c212f624bc4c118b6df6d8daee3cca71f70e8e6cb4187681"
+    },
+    "style.css": {
+      "bytes": 10919,
+      "sha256": "3f1fcc682b2c7447bc251e61be9dd386c6759f6b20dcc7d07c33f742b74bf9cd"
+    },
+    "game-config.json": {
+      "bytes": 559,
+      "sha256": "a2ddaf1c6a519330105f2ee47d06f16e9eaab36da3414f752174711dc39994f4"
+    },
+    "vendor/three.module.js": {
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    }
+  },
+  "captures": [
+    {
+      "file": "boomerang-1280.png",
+      "metrics": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "horizontalOverflow": false,
+        "canvases": [
+          {
+            "x": 0,
+            "y": 68,
+            "width": 1280,
+            "height": 618,
+            "bufferWidth": 1280,
+            "bufferHeight": 618
+          }
+        ],
+        "hud": [
+          {
+            "text": "耐久 74　200 分　1 击破",
+            "x": 28,
+            "y": 127,
+            "width": 260,
+            "height": 18.59375
+          },
+          {
+            "text": "春日公园",
+            "x": 486,
+            "y": 92,
+            "width": 308,
+            "height": 21
+          },
+          {
+            "text": "对战 · 率先 10 次击破",
+            "x": 486,
+            "y": 116,
+            "width": 308,
+            "height": 18
+          },
+          {
+            "text": "00:04",
+            "x": 624.65625,
+            "y": 138,
+            "width": 30.6875,
+            "height": 17
+          }
+        ]
+      },
+      "snapshot": {
+        "screen": "play",
+        "paused": false,
+        "pauseReason": "",
+        "playerCount": 1,
+        "options": {
+          "mode": "versus",
+          "players": 1,
+          "models": [
+            0,
+            0
+          ]
+        },
+        "cameras": [
+          "follow",
+          "follow"
+        ],
+        "world": {
+          "protocol": 4,
+          "rev": 243,
+          "stage": 1,
+          "mode": "versus",
+          "phase": "playing",
+          "time": 4.049999999999991,
+          "kills": 0,
+          "goal": 10,
+          "spawned": 4,
+          "cars": [
+            {
+              "id": "player-1",
+              "name": "玩家1",
+              "bot": false,
+              "x": 7.31517538804404,
+              "z": 25.606214657756208,
+              "vx": -0.12387020476726657,
+              "vz": 0.1795738334176472,
+              "angle": 0.0037979524736363375,
+              "hp": 74,
+              "score": 200,
+              "kills": 1,
+              "paint": "#42b9ef",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-2"
+            },
+            {
+              "id": "cpu-1",
+              "name": "敌车 1",
+              "bot": true,
+              "x": 9.03631628951346,
+              "z": 21.663462422733247,
+              "vx": 11.273423735916776,
+              "vz": -0.6572775123945543,
+              "angle": -11.912086418978298,
+              "hp": 33,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-2"
+            },
+            {
+              "id": "cpu-2",
+              "name": "敌车 2",
+              "bot": true,
+              "x": 8.468072950951747,
+              "z": 23.935656005752517,
+              "vx": -2.396174269830932,
+              "vz": -2.797996981498014,
+              "angle": 3.5769739039923696,
+              "hp": 0,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 2,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0.2966666666666667,
+              "dead": 2.8166666666666673,
+              "attacker": "player-1"
+            },
+            {
+              "id": "cpu-3",
+              "name": "敌车 3",
+              "bot": true,
+              "x": 6.873464027423365,
+              "z": 14.864596231054811,
+              "vx": -4.3053304452669865,
+              "vz": 10.350304349801407,
+              "angle": -4.581518902475981,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            },
+            {
+              "id": "cpu-4",
+              "name": "敌车 4",
+              "bot": true,
+              "x": 10.459221845908216,
+              "z": 46.524215658005446,
+              "vx": -8.021960414125543,
+              "vz": -3.4817566537708022,
+              "angle": -3.1286118006504973,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 1.8166666666666673,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            }
+          ],
+          "pickups": [
+            {
+              "id": "item-0",
+              "x": 20,
+              "z": 35,
+              "kind": "fuel"
+            },
+            {
+              "id": "item-1",
+              "x": 59,
+              "z": 22,
+              "kind": "turbo"
+            },
+            {
+              "id": "item-2",
+              "x": 9,
+              "z": 48,
+              "kind": "suspension"
+            },
+            {
+              "id": "item-3",
+              "x": 68,
+              "z": 48,
+              "kind": "star"
+            },
+            {
+              "id": "item-4",
+              "x": 40,
+              "z": 34,
+              "kind": "flag"
+            },
+            {
+              "id": "supply-1580",
+              "x": 89,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-1620",
+              "x": 169,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3628",
+              "x": 89,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3648",
+              "x": 129,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3668",
+              "x": 169,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3688",
+              "x": 209,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5676",
+              "x": 89,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5716",
+              "x": 169,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5736",
+              "x": 209,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7724",
+              "x": 89,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7744",
+              "x": 129,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7764",
+              "x": 169,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7784",
+              "x": 209,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9772",
+              "x": 89,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9792",
+              "x": 129,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9812",
+              "x": 169,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11820",
+              "x": 89,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11840",
+              "x": 129,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11860",
+              "x": 169,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11880",
+              "x": 209,
+              "z": 185,
+              "kind": "fuel"
+            }
+          ],
+          "broken": [],
+          "sparks": [
+            {
+              "id": 23200,
+              "x": 8.468072950951747,
+              "z": 23.935656005752517,
+              "age": 0.18333333333333332,
+              "big": true
+            }
+          ],
+          "winner": ""
+        },
+        "inputs": [
+          {
+            "id": "player-1",
+            "x": 0,
+            "z": 0,
+            "gas": false,
+            "brake": true
+          }
+        ],
+        "players": [
+          {
+            "seat": 1,
+            "device": null
+          },
+          {
+            "seat": 2,
+            "device": null
+          }
+        ],
+        "renderError": "",
+        "contextLost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "file": "boomerang-960.png",
+      "metrics": {
+        "viewport": {
+          "width": 960,
+          "height": 540
+        },
+        "horizontalOverflow": false,
+        "canvases": [
+          {
+            "x": 0,
+            "y": 50,
+            "width": 960,
+            "height": 462,
+            "bufferWidth": 960,
+            "bufferHeight": 462
+          }
+        ],
+        "hud": [
+          {
+            "text": "耐久 100　200 分　1 击破 · 无敌",
+            "x": 21.109375,
+            "y": 96,
+            "width": 260,
+            "height": 17.046875
+          },
+          {
+            "text": "春日公园",
+            "x": 320,
+            "y": 66,
+            "width": 320,
+            "height": 19
+          },
+          {
+            "text": "对战 · 率先 10 次击破",
+            "x": 320,
+            "y": 88,
+            "width": 320,
+            "height": 16
+          },
+          {
+            "text": "00:09",
+            "x": 465.9375,
+            "y": 109,
+            "width": 28.125,
+            "height": 15
+          }
+        ]
+      },
+      "snapshot": {
+        "screen": "play",
+        "paused": false,
+        "pauseReason": "",
+        "playerCount": 1,
+        "options": {
+          "mode": "versus",
+          "players": 1,
+          "models": [
+            0,
+            0
+          ]
+        },
+        "cameras": [
+          "follow",
+          "follow"
+        ],
+        "world": {
+          "protocol": 4,
+          "rev": 585,
+          "stage": 1,
+          "mode": "versus",
+          "phase": "playing",
+          "time": 9.750000000000064,
+          "kills": 0,
+          "goal": 10,
+          "spawned": 5,
+          "cars": [
+            {
+              "id": "player-1",
+              "name": "玩家1",
+              "bot": false,
+              "x": 9,
+              "z": 9,
+              "vx": 0,
+              "vz": 0,
+              "angle": 1.5707963267948966,
+              "hp": 100,
+              "score": 200,
+              "kills": 1,
+              "paint": "#42b9ef",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 2.9333333333333336,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            },
+            {
+              "id": "cpu-3",
+              "name": "敌车 3",
+              "bot": true,
+              "x": 6.401301277238648,
+              "z": 29.291843251509494,
+              "vx": -1.323051059083407,
+              "vz": -1.8905633896264777,
+              "angle": 6.138776149954362,
+              "hp": 4,
+              "score": 200,
+              "kills": 1,
+              "paint": "#ef5058",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0.4633333333333333,
+              "dead": 0,
+              "attacker": "cpu-4"
+            },
+            {
+              "id": "cpu-4",
+              "name": "敌车 4",
+              "bot": true,
+              "x": 8.285061037849388,
+              "z": 29.549496950736692,
+              "vx": 1.3026843988252113,
+              "vz": 2.041599940371203,
+              "angle": 15.696617874546813,
+              "hp": 29,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0.4633333333333333,
+              "dead": 0,
+              "attacker": "cpu-3"
+            },
+            {
+              "id": "cpu-5",
+              "name": "敌车 5",
+              "bot": true,
+              "x": 51.44900623538009,
+              "z": 191.08957147486706,
+              "vx": -5.241093546105926,
+              "vz": -0.45843516662495215,
+              "angle": -3.0856673063624322,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 2,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0.35000000000000203,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            }
+          ],
+          "pickups": [
+            {
+              "id": "item-0",
+              "x": 20,
+              "z": 35,
+              "kind": "fuel"
+            },
+            {
+              "id": "item-1",
+              "x": 59,
+              "z": 22,
+              "kind": "turbo"
+            },
+            {
+              "id": "item-2",
+              "x": 9,
+              "z": 48,
+              "kind": "suspension"
+            },
+            {
+              "id": "item-3",
+              "x": 68,
+              "z": 48,
+              "kind": "star"
+            },
+            {
+              "id": "item-4",
+              "x": 40,
+              "z": 34,
+              "kind": "flag"
+            },
+            {
+              "id": "supply-1580",
+              "x": 89,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-1620",
+              "x": 169,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3628",
+              "x": 89,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3648",
+              "x": 129,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3668",
+              "x": 169,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3688",
+              "x": 209,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5676",
+              "x": 89,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5716",
+              "x": 169,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5736",
+              "x": 209,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7724",
+              "x": 89,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7744",
+              "x": 129,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7764",
+              "x": 169,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7784",
+              "x": 209,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9772",
+              "x": 89,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9792",
+              "x": 129,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9812",
+              "x": 169,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11820",
+              "x": 89,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11840",
+              "x": 129,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11860",
+              "x": 169,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11880",
+              "x": 209,
+              "z": 185,
+              "kind": "fuel"
+            }
+          ],
+          "broken": [],
+          "sparks": [
+            {
+              "id": 55400,
+              "x": 7.896875726532825,
+              "z": 28.405135977179604,
+              "age": 0.5166666666666666,
+              "big": false
+            },
+            {
+              "id": 55401,
+              "x": 6.782806556730275,
+              "z": 29.88207534116699,
+              "age": 0.5166666666666666,
+              "big": false
+            },
+            {
+              "id": 58402,
+              "x": 8.263349631202301,
+              "z": 29.515470285063838,
+              "age": 0.016666666666666666,
+              "big": false
+            },
+            {
+              "id": 58403,
+              "x": 6.423352128223372,
+              "z": 29.3233526413366,
+              "age": 0.016666666666666666,
+              "big": false
+            }
+          ],
+          "winner": ""
+        },
+        "inputs": [
+          {
+            "id": "player-1",
+            "x": 0,
+            "z": 0,
+            "gas": false,
+            "brake": true
+          }
+        ],
+        "players": [
+          {
+            "seat": 1,
+            "device": null
+          },
+          {
+            "seat": 2,
+            "device": null
+          }
+        ],
+        "renderError": "",
+        "contextLost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "file": "flying-fox-1280.png",
+      "metrics": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "horizontalOverflow": false,
+        "canvases": [
+          {
+            "x": 0,
+            "y": 68,
+            "width": 1280,
+            "height": 618,
+            "bufferWidth": 1280,
+            "bufferHeight": 618
+          }
+        ],
+        "hud": [
+          {
+            "text": "耐久 41　0 分　0 击破",
+            "x": 28,
+            "y": 127,
+            "width": 260,
+            "height": 18.59375
+          },
+          {
+            "text": "春日公园",
+            "x": 486,
+            "y": 92,
+            "width": 308,
+            "height": 21
+          },
+          {
+            "text": "对战 · 率先 10 次击破",
+            "x": 486,
+            "y": 116,
+            "width": 308,
+            "height": 18
+          },
+          {
+            "text": "00:05",
+            "x": 624.65625,
+            "y": 138,
+            "width": 30.6875,
+            "height": 17
+          }
+        ]
+      },
+      "snapshot": {
+        "screen": "play",
+        "paused": false,
+        "pauseReason": "",
+        "playerCount": 1,
+        "options": {
+          "mode": "versus",
+          "players": 1,
+          "models": [
+            1,
+            0
+          ]
+        },
+        "cameras": [
+          "follow",
+          "follow"
+        ],
+        "world": {
+          "protocol": 4,
+          "rev": 324,
+          "stage": 1,
+          "mode": "versus",
+          "phase": "playing",
+          "time": 5.399999999999986,
+          "kills": 0,
+          "goal": 10,
+          "spawned": 4,
+          "cars": [
+            {
+              "id": "player-1",
+              "name": "玩家1",
+              "bot": false,
+              "x": 11.428546330670907,
+              "z": 26.077751951722423,
+              "vx": 0.8886346332602911,
+              "vz": -0.06942193126054874,
+              "angle": 0.0037979524736363375,
+              "hp": 41,
+              "score": 0,
+              "kills": 0,
+              "paint": "#42b9ef",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-3"
+            },
+            {
+              "id": "cpu-1",
+              "name": "敌车 1",
+              "bot": true,
+              "x": 7.945666036687176,
+              "z": 25.408316825255945,
+              "vx": 8.404137207085752,
+              "vz": 7.661416413794514,
+              "angle": -18.319560681810003,
+              "hp": 26,
+              "score": 200,
+              "kills": 1,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-3"
+            },
+            {
+              "id": "cpu-3",
+              "name": "敌车 3",
+              "bot": true,
+              "x": 9.709686793229142,
+              "z": 25.965749126516926,
+              "vx": 1.2633321618550508,
+              "vz": -8.06368034231629,
+              "angle": -8.07303545261864,
+              "hp": 28,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0.18000000000000005,
+              "dead": 0,
+              "attacker": "player-1"
+            },
+            {
+              "id": "cpu-4",
+              "name": "敌车 4",
+              "bot": true,
+              "x": 6.931136855584347,
+              "z": 37.971540546195016,
+              "vx": 3.500822650917878,
+              "vz": -15.323274414796924,
+              "angle": 4.892307777882865,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            }
+          ],
+          "pickups": [
+            {
+              "id": "item-0",
+              "x": 20,
+              "z": 35,
+              "kind": "fuel"
+            },
+            {
+              "id": "item-1",
+              "x": 59,
+              "z": 22,
+              "kind": "turbo"
+            },
+            {
+              "id": "item-2",
+              "x": 9,
+              "z": 48,
+              "kind": "suspension"
+            },
+            {
+              "id": "item-3",
+              "x": 68,
+              "z": 48,
+              "kind": "star"
+            },
+            {
+              "id": "item-4",
+              "x": 40,
+              "z": 34,
+              "kind": "flag"
+            },
+            {
+              "id": "supply-1580",
+              "x": 89,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-1620",
+              "x": 169,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3628",
+              "x": 89,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3648",
+              "x": 129,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3668",
+              "x": 169,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3688",
+              "x": 209,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5676",
+              "x": 89,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5716",
+              "x": 169,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5736",
+              "x": 209,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7724",
+              "x": 89,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7744",
+              "x": 129,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7764",
+              "x": 169,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7784",
+              "x": 209,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9772",
+              "x": 89,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9792",
+              "x": 129,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9812",
+              "x": 169,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11820",
+              "x": 89,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11840",
+              "x": 129,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11860",
+              "x": 169,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11880",
+              "x": 209,
+              "z": 185,
+              "kind": "fuel"
+            }
+          ],
+          "broken": [],
+          "sparks": [
+            {
+              "id": 29201,
+              "x": 9.98103218300617,
+              "z": 24.16007870361509,
+              "age": 0.5333333333333333,
+              "big": false
+            },
+            {
+              "id": 29202,
+              "x": 8.921722927828192,
+              "z": 25.67677376258188,
+              "age": 0.5333333333333333,
+              "big": false
+            },
+            {
+              "id": 30602,
+              "x": 8.0698632318847,
+              "z": 25.9720689139105,
+              "age": 0.3,
+              "big": false
+            }
+          ],
+          "winner": ""
+        },
+        "inputs": [
+          {
+            "id": "player-1",
+            "x": 0,
+            "z": 0,
+            "gas": false,
+            "brake": true
+          }
+        ],
+        "players": [
+          {
+            "seat": 1,
+            "device": null
+          },
+          {
+            "seat": 2,
+            "device": null
+          }
+        ],
+        "renderError": "",
+        "contextLost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "file": "flying-fox-960.png",
+      "metrics": {
+        "viewport": {
+          "width": 960,
+          "height": 540
+        },
+        "horizontalOverflow": false,
+        "canvases": [
+          {
+            "x": 0,
+            "y": 50,
+            "width": 960,
+            "height": 462,
+            "bufferWidth": 960,
+            "bufferHeight": 462
+          }
+        ],
+        "hud": [
+          {
+            "text": "耐久 100　0 分　0 击破 · 无敌",
+            "x": 21.109375,
+            "y": 96,
+            "width": 260,
+            "height": 17.046875
+          },
+          {
+            "text": "春日公园",
+            "x": 320,
+            "y": 66,
+            "width": 320,
+            "height": 19
+          },
+          {
+            "text": "对战 · 率先 10 次击破",
+            "x": 320,
+            "y": 88,
+            "width": 320,
+            "height": 16
+          },
+          {
+            "text": "00:09",
+            "x": 465.9375,
+            "y": 109,
+            "width": 28.125,
+            "height": 15
+          }
+        ]
+      },
+      "snapshot": {
+        "screen": "play",
+        "paused": false,
+        "pauseReason": "",
+        "playerCount": 1,
+        "options": {
+          "mode": "versus",
+          "players": 1,
+          "models": [
+            1,
+            0
+          ]
+        },
+        "cameras": [
+          "follow",
+          "follow"
+        ],
+        "world": {
+          "protocol": 4,
+          "rev": 549,
+          "stage": 1,
+          "mode": "versus",
+          "phase": "playing",
+          "time": 9.150000000000034,
+          "kills": 0,
+          "goal": 10,
+          "spawned": 5,
+          "cars": [
+            {
+              "id": "player-1",
+              "name": "玩家1",
+              "bot": false,
+              "x": 9,
+              "z": 9,
+              "vx": 0,
+              "vz": 0,
+              "angle": 1.5707963267948966,
+              "hp": 100,
+              "score": 0,
+              "kills": 0,
+              "paint": "#42b9ef",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 3,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            },
+            {
+              "id": "cpu-1",
+              "name": "敌车 1",
+              "bot": true,
+              "x": 14.019672793300026,
+              "z": 34.13375121099042,
+              "vx": -4.328601485313685,
+              "vz": -1.9031383424384578,
+              "angle": -26.855656550566962,
+              "hp": 18,
+              "score": 400,
+              "kills": 2,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-4"
+            },
+            {
+              "id": "cpu-3",
+              "name": "敌车 3",
+              "bot": true,
+              "x": 13.035759217580889,
+              "z": 30.19419200735012,
+              "vx": -0.9721013016981281,
+              "vz": -9.851238708807438,
+              "angle": -26.172263648544032,
+              "hp": 0,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0.046666666666666745,
+              "dead": 2.566666666666668,
+              "attacker": "cpu-4"
+            },
+            {
+              "id": "cpu-4",
+              "name": "敌车 4",
+              "bot": true,
+              "x": 13.400618037523028,
+              "z": 28.370099695576158,
+              "vx": -3.7775176539498077,
+              "vz": -2.9574858290672132,
+              "angle": 7.721844839949937,
+              "hp": 39,
+              "score": 200,
+              "kills": 1,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-3"
+            },
+            {
+              "id": "cpu-5",
+              "name": "敌车 5",
+              "bot": true,
+              "x": 62.584677637143194,
+              "z": 190.34833475553424,
+              "vx": -6.480956414442135,
+              "vz": 0.08455923451015923,
+              "angle": -3.442035260711593,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 2,
+              "turbo": 0,
+              "suspension": false,
+              "star": 1.5666666666666682,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            }
+          ],
+          "pickups": [
+            {
+              "id": "item-0",
+              "x": 20,
+              "z": 35,
+              "kind": "fuel"
+            },
+            {
+              "id": "item-1",
+              "x": 59,
+              "z": 22,
+              "kind": "turbo"
+            },
+            {
+              "id": "item-2",
+              "x": 9,
+              "z": 48,
+              "kind": "suspension"
+            },
+            {
+              "id": "item-3",
+              "x": 68,
+              "z": 48,
+              "kind": "star"
+            },
+            {
+              "id": "item-4",
+              "x": 40,
+              "z": 34,
+              "kind": "flag"
+            },
+            {
+              "id": "supply-1580",
+              "x": 89,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-1620",
+              "x": 169,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3628",
+              "x": 89,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3648",
+              "x": 129,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3668",
+              "x": 169,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3688",
+              "x": 209,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5676",
+              "x": 89,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5716",
+              "x": 169,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5736",
+              "x": 209,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7724",
+              "x": 89,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7744",
+              "x": 129,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7764",
+              "x": 169,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7784",
+              "x": 209,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9772",
+              "x": 89,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9792",
+              "x": 129,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9812",
+              "x": 169,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11820",
+              "x": 89,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11840",
+              "x": 129,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11860",
+              "x": 169,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11880",
+              "x": 209,
+              "z": 185,
+              "kind": "fuel"
+            }
+          ],
+          "broken": [],
+          "sparks": [
+            {
+              "id": 52300,
+              "x": 13.035759217580889,
+              "z": 30.19419200735012,
+              "age": 0.4333333333333333,
+              "big": true
+            }
+          ],
+          "winner": ""
+        },
+        "inputs": [
+          {
+            "id": "player-1",
+            "x": 0,
+            "z": 0,
+            "gas": false,
+            "brake": true
+          }
+        ],
+        "players": [
+          {
+            "seat": 1,
+            "device": null
+          },
+          {
+            "seat": 2,
+            "device": null
+          }
+        ],
+        "renderError": "",
+        "contextLost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "file": "battle-dragon-1280.png",
+      "metrics": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "horizontalOverflow": false,
+        "canvases": [
+          {
+            "x": 0,
+            "y": 68,
+            "width": 1280,
+            "height": 618,
+            "bufferWidth": 1280,
+            "bufferHeight": 618
+          }
+        ],
+        "hud": [
+          {
+            "text": "耐久 7　0 分　0 击破",
+            "x": 28,
+            "y": 127,
+            "width": 260,
+            "height": 18.59375
+          },
+          {
+            "text": "春日公园",
+            "x": 486,
+            "y": 92,
+            "width": 308,
+            "height": 21
+          },
+          {
+            "text": "对战 · 率先 10 次击破",
+            "x": 486,
+            "y": 116,
+            "width": 308,
+            "height": 18
+          },
+          {
+            "text": "00:07",
+            "x": 624.65625,
+            "y": 138,
+            "width": 30.6875,
+            "height": 17
+          }
+        ]
+      },
+      "snapshot": {
+        "screen": "play",
+        "paused": false,
+        "pauseReason": "",
+        "playerCount": 1,
+        "options": {
+          "mode": "versus",
+          "players": 1,
+          "models": [
+            2,
+            0
+          ]
+        },
+        "cameras": [
+          "follow",
+          "follow"
+        ],
+        "world": {
+          "protocol": 4,
+          "rev": 414,
+          "stage": 1,
+          "mode": "versus",
+          "phase": "playing",
+          "time": 6.899999999999981,
+          "kills": 0,
+          "goal": 10,
+          "spawned": 4,
+          "cars": [
+            {
+              "id": "player-1",
+              "name": "玩家1",
+              "bot": false,
+              "x": 6.659501575955196,
+              "z": 21.85375491913516,
+              "vx": -0.00528710940793903,
+              "vz": -0.03689736348448551,
+              "angle": 0.0037979524736363375,
+              "hp": 25,
+              "score": 0,
+              "kills": 0,
+              "paint": "#42b9ef",
+              "model": 2,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-1"
+            },
+            {
+              "id": "cpu-1",
+              "name": "敌车 1",
+              "bot": true,
+              "x": 6.389680626665261,
+              "z": 23.52952321281621,
+              "vx": -6.354661999540413,
+              "vz": -7.05830823787124,
+              "angle": -20.363074623059294,
+              "hp": 0,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0.4633333333333333,
+              "dead": 2.9833333333333334,
+              "attacker": "cpu-3"
+            },
+            {
+              "id": "cpu-2",
+              "name": "敌车 2",
+              "bot": true,
+              "x": 7.150053027216361,
+              "z": 20.06997823085112,
+              "vx": -1.4716505980923724,
+              "vz": 6.743596365184026,
+              "angle": -4.644677025016429,
+              "hp": 3,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 2,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "player-1"
+            },
+            {
+              "id": "cpu-3",
+              "name": "敌车 3",
+              "bot": true,
+              "x": 8.189356534650038,
+              "z": 23.477483919438512,
+              "vx": -2.966069999032936,
+              "vz": 0.3195193432996828,
+              "angle": -9.286956562028056,
+              "hp": 31,
+              "score": 200,
+              "kills": 1,
+              "paint": "#ef5058",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": "cpu-1"
+            },
+            {
+              "id": "cpu-4",
+              "name": "敌车 4",
+              "bot": true,
+              "x": 10.47824359705439,
+              "z": 43.447381490286034,
+              "vx": -0.29810378406815663,
+              "vz": -1.1520564803533924,
+              "angle": -1.8240006388483556,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 1.9833333333333334,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            }
+          ],
+          "pickups": [
+            {
+              "id": "item-0",
+              "x": 20,
+              "z": 35,
+              "kind": "fuel"
+            },
+            {
+              "id": "item-1",
+              "x": 59,
+              "z": 22,
+              "kind": "turbo"
+            },
+            {
+              "id": "item-2",
+              "x": 9,
+              "z": 48,
+              "kind": "suspension"
+            },
+            {
+              "id": "item-3",
+              "x": 68,
+              "z": 48,
+              "kind": "star"
+            },
+            {
+              "id": "item-4",
+              "x": 40,
+              "z": 34,
+              "kind": "flag"
+            },
+            {
+              "id": "supply-1580",
+              "x": 89,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-1620",
+              "x": 169,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3628",
+              "x": 89,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3648",
+              "x": 129,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3668",
+              "x": 169,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3688",
+              "x": 209,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5676",
+              "x": 89,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5716",
+              "x": 169,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5736",
+              "x": 209,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7724",
+              "x": 89,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7744",
+              "x": 129,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7764",
+              "x": 169,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7784",
+              "x": 209,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9772",
+              "x": 89,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9792",
+              "x": 129,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9812",
+              "x": 169,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11820",
+              "x": 89,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11840",
+              "x": 129,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11860",
+              "x": 169,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11880",
+              "x": 209,
+              "z": 185,
+              "kind": "fuel"
+            }
+          ],
+          "broken": [],
+          "sparks": [
+            {
+              "id": 38204,
+              "x": 8.039645014894285,
+              "z": 23.600199040512607,
+              "age": 0.5333333333333333,
+              "big": false
+            },
+            {
+              "id": 38505,
+              "x": 7.1594588909087955,
+              "z": 21.921222076251283,
+              "age": 0.4833333333333333,
+              "big": false
+            },
+            {
+              "id": 41302,
+              "x": 6.389680626665261,
+              "z": 23.52952321281621,
+              "age": 0.016666666666666666,
+              "big": true
+            }
+          ],
+          "winner": ""
+        },
+        "inputs": [
+          {
+            "id": "player-1",
+            "x": 0,
+            "z": 0,
+            "gas": false,
+            "brake": true
+          }
+        ],
+        "players": [
+          {
+            "seat": 1,
+            "device": null
+          },
+          {
+            "seat": 2,
+            "device": null
+          }
+        ],
+        "renderError": "",
+        "contextLost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "file": "battle-dragon-960.png",
+      "metrics": {
+        "viewport": {
+          "width": 960,
+          "height": 540
+        },
+        "horizontalOverflow": false,
+        "canvases": [
+          {
+            "x": 0,
+            "y": 50,
+            "width": 960,
+            "height": 462,
+            "bufferWidth": 960,
+            "bufferHeight": 462
+          }
+        ],
+        "hud": [
+          {
+            "text": "耐久 100　0 分　0 击破 · 无敌",
+            "x": 21.109375,
+            "y": 96,
+            "width": 260,
+            "height": 17.046875
+          },
+          {
+            "text": "春日公园",
+            "x": 320,
+            "y": 66,
+            "width": 320,
+            "height": 19
+          },
+          {
+            "text": "对战 · 率先 10 次击破",
+            "x": 320,
+            "y": 88,
+            "width": 320,
+            "height": 16
+          },
+          {
+            "text": "00:10",
+            "x": 465.9375,
+            "y": 109,
+            "width": 28.125,
+            "height": 15
+          }
+        ]
+      },
+      "snapshot": {
+        "screen": "play",
+        "paused": false,
+        "pauseReason": "",
+        "playerCount": 1,
+        "options": {
+          "mode": "versus",
+          "players": 1,
+          "models": [
+            2,
+            0
+          ]
+        },
+        "cameras": [
+          "follow",
+          "follow"
+        ],
+        "world": {
+          "protocol": 4,
+          "rev": 630,
+          "stage": 1,
+          "mode": "versus",
+          "phase": "playing",
+          "time": 10.500000000000101,
+          "kills": 0,
+          "goal": 10,
+          "spawned": 6,
+          "cars": [
+            {
+              "id": "player-1",
+              "name": "玩家1",
+              "bot": false,
+              "x": 9,
+              "z": 9,
+              "vx": 0,
+              "vz": 0,
+              "angle": 1.5707963267948966,
+              "hp": 100,
+              "score": 0,
+              "kills": 0,
+              "paint": "#42b9ef",
+              "model": 2,
+              "turbo": 0,
+              "suspension": false,
+              "star": 3,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            },
+            {
+              "id": "cpu-4",
+              "name": "敌车 4",
+              "bot": true,
+              "x": 7.761091772607024,
+              "z": 27.833977619501944,
+              "vx": -8.94780580159071,
+              "vz": -3.6785663363758196,
+              "angle": -3.399495838540667,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 1,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            },
+            {
+              "id": "cpu-5",
+              "name": "敌车 5",
+              "bot": true,
+              "x": 3.3345893326342613,
+              "z": 27.758049827363525,
+              "vx": 0.17551748725418181,
+              "vz": 10.358049361436606,
+              "angle": 8.01323960738134,
+              "hp": 23,
+              "score": 200,
+              "kills": 1,
+              "paint": "#ef5058",
+              "model": 2,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0.18000000000000005,
+              "dead": 0,
+              "attacker": "cpu-3"
+            },
+            {
+              "id": "cpu-6",
+              "name": "敌车 6",
+              "bot": true,
+              "x": 3.7327721066863324,
+              "z": 190.88973584156298,
+              "vx": -14.428729348151682,
+              "vz": -0.6879591168145645,
+              "angle": -2.8475337569730685,
+              "hp": 39,
+              "score": 0,
+              "kills": 0,
+              "paint": "#ef5058",
+              "model": 0,
+              "turbo": 0,
+              "suspension": false,
+              "star": 0,
+              "spin": 0,
+              "hurt": 0,
+              "dead": 0,
+              "attacker": ""
+            }
+          ],
+          "pickups": [
+            {
+              "id": "item-0",
+              "x": 20,
+              "z": 35,
+              "kind": "fuel"
+            },
+            {
+              "id": "item-1",
+              "x": 59,
+              "z": 22,
+              "kind": "turbo"
+            },
+            {
+              "id": "item-2",
+              "x": 9,
+              "z": 48,
+              "kind": "suspension"
+            },
+            {
+              "id": "item-3",
+              "x": 68,
+              "z": 48,
+              "kind": "star"
+            },
+            {
+              "id": "item-4",
+              "x": 40,
+              "z": 34,
+              "kind": "flag"
+            },
+            {
+              "id": "supply-1580",
+              "x": 89,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-1620",
+              "x": 169,
+              "z": 25,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3628",
+              "x": 89,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3648",
+              "x": 129,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3668",
+              "x": 169,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-3688",
+              "x": 209,
+              "z": 57,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5676",
+              "x": 89,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5716",
+              "x": 169,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-5736",
+              "x": 209,
+              "z": 89,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7724",
+              "x": 89,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7744",
+              "x": 129,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7764",
+              "x": 169,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-7784",
+              "x": 209,
+              "z": 121,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9772",
+              "x": 89,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9792",
+              "x": 129,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-9812",
+              "x": 169,
+              "z": 153,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11820",
+              "x": 89,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11840",
+              "x": 129,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11860",
+              "x": 169,
+              "z": 185,
+              "kind": "fuel"
+            },
+            {
+              "id": "supply-11880",
+              "x": 209,
+              "z": 185,
+              "kind": "fuel"
+            }
+          ],
+          "broken": [],
+          "sparks": [
+            {
+              "id": 61200,
+              "x": 2.801332743393106,
+              "z": 25.34877099983095,
+              "age": 0.3,
+              "big": false
+            }
+          ],
+          "winner": ""
+        },
+        "inputs": [
+          {
+            "id": "player-1",
+            "x": 0,
+            "z": 0,
+            "gas": false,
+            "brake": true
+          }
+        ],
+        "players": [
+          {
+            "seat": 1,
+            "device": null
+          },
+          {
+            "seat": 2,
+            "device": null
+          }
+        ],
+        "renderError": "",
+        "contextLost": [
+          false,
+          false
+        ]
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Normal menu selects and drives boomerang",
+      "passed": true,
+      "durationMs": 40067,
+      "detail": {
+        "before": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 9,
+          "z": 12.414850062347549,
+          "vx": 3.000799285221675e-16,
+          "vz": 4.900677137785277,
+          "angle": 1.5707963267948966,
+          "hp": 100,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 0,
+          "turbo": 0,
+          "suspension": false,
+          "star": 1.1000000000000032,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": ""
+        },
+        "after": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 7.665572869578914,
+          "z": 23.1546566221964,
+          "vx": -0.00034981743861055954,
+          "vz": 0.03656059891503278,
+          "angle": 1.5707963267948966,
+          "hp": 94,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 0,
+          "turbo": 0,
+          "suspension": false,
+          "star": 0,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": "cpu-2"
+        }
+      }
+    },
+    {
+      "name": "Normal menu selects and drives flying-fox",
+      "passed": true,
+      "durationMs": 35515,
+      "detail": {
+        "before": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 9,
+          "z": 12.414850062347549,
+          "vx": 3.000799285221675e-16,
+          "vz": 4.900677137785277,
+          "angle": 1.5707963267948966,
+          "hp": 100,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 1,
+          "turbo": 0,
+          "suspension": false,
+          "star": 1.1000000000000032,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": ""
+        },
+        "after": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 7.570959573127185,
+          "z": 24.812744541676576,
+          "vx": 0.016141079900895628,
+          "vz": 0.12462687584669402,
+          "angle": 1.5707963267948966,
+          "hp": 75,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 1,
+          "turbo": 0,
+          "suspension": false,
+          "star": 0,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": "cpu-2"
+        }
+      }
+    },
+    {
+      "name": "Normal menu selects and drives battle-dragon",
+      "passed": true,
+      "durationMs": 37823,
+      "detail": {
+        "before": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 9,
+          "z": 12.414850062347549,
+          "vx": 3.000799285221675e-16,
+          "vz": 4.900677137785277,
+          "angle": 1.5707963267948966,
+          "hp": 100,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 2,
+          "turbo": 0,
+          "suspension": false,
+          "star": 1.1000000000000032,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": ""
+        },
+        "after": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 8.033682944799123,
+          "z": 22.164752602128527,
+          "vx": -0.012415849148059465,
+          "vz": 0.1781393434907627,
+          "angle": 1.5707963267948966,
+          "hp": 94,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 2,
+          "turbo": 0,
+          "suspension": false,
+          "star": 0,
+          "spin": 0,
+          "hurt": 0.1966666666666667,
+          "dead": 0,
+          "attacker": "cpu-2"
+        }
+      }
+    },
+    {
+      "name": "Two different cars drive independently in split-screen",
+      "passed": false,
+      "durationMs": 89511,
+      "error": "page.waitForFunction: Timeout 60000ms exceeded."
+    }
+  ],
+  "errors": [
+    "response.body: Response body is unavailable for redirect responses",
+    "response.body: Response body is unavailable for redirect responses",
+    "response.body: Response body is unavailable for redirect responses",
+    "response.body: Response body is unavailable for redirect responses",
+    "response.body: Response body is unavailable for redirect responses",
+    "response.body: Response body is unavailable for redirect responses",
+    "response.body: Response body is unavailable for redirect responses",
+    "response.body: Response body is unavailable for redirect responses"
+  ],
+  "httpErrors": [],
+  "loadedAssets": {
+    "tv.html": {
+      "bytes": 4470,
+      "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a"
+    },
+    "style.css": {
+      "bytes": 10919,
+      "sha256": "3f1fcc682b2c7447bc251e61be9dd386c6759f6b20dcc7d07c33f742b74bf9cd"
+    },
+    "game.js": {
+      "bytes": 23236,
+      "sha256": "5732f76d64ed4e51b2d2fc7bd35b12a25b3d5c7450d5ba2654cd53a25a5fd811"
+    },
+    "audio.js": {
+      "bytes": 4512,
+      "sha256": "bb03b4b921568cb8c212f624bc4c118b6df6d8daee3cca71f70e8e6cb4187681"
+    },
+    "simulation.js": {
+      "bytes": 19242,
+      "sha256": "53888962f32332b4f5ff838b12ea4b1a7fd83a11242d6d4dfab80b4b28c5ba20"
+    },
+    "renderer.js": {
+      "bytes": 17991,
+      "sha256": "d5ab7522325b52e14703316894710878ae57a785dc79d7883d113b5d0cece0a0"
+    },
+    "vehicle-models.js": {
+      "bytes": 24843,
+      "sha256": "e8e8d7ae622f2fbeea5192dd423e04cfecf5d9f3080f00bc534ec6a29cb4664d"
+    },
+    "vendor/three.module.js": {
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    }
+  },
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "physicalControllerTested": false,
+  "inputMethod": "Playwright ordinary select, click and keyboard events; read-only game snapshots",
+  "performanceScope": "Linux headless Chromium software WebGL; observed frame intervals are not target device performance.",
+  "visualReview": "Screenshots require a separate human visual review; this script does not rate appearance.",
+  "browserVersion": "156.0.8078.79",
+  "failure": "page.waitForFunction: Timeout 60000ms exceeded.",
+  "finishedAt": "2026-12-05T16:59:05.660Z"
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "unchangedOtherGames": 60,
+  "sharedUnchanged": true,
+  "gameFiles": 15,
+  "versionCode": 2,
+  "managedLibraryCheck": true,
+  "fullLibraryCheck": false,
+  "existingExcludedUnmanagedDirectory": "cozy-kitchen"
+}

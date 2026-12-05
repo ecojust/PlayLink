@@ -6608,7 +6608,7 @@
       "category": "racing",
       "upstream": "https://github.com/ecojust/gamelink_web",
       "playUrl": "https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html",
-      "versionCode": 1,
+      "versionCode": 2,
       "kind": "project",
       "files": [
         {
@@ -6618,8 +6618,8 @@
         },
         {
           "path": "web/mini4wd-3d/README.md",
-          "bytes": 3499,
-          "sha256": "0aacf26a9e12a0463dc6dfb8ef4ade48a0dd39314a30efd0050202c0e6401e35"
+          "bytes": 4050,
+          "sha256": "038a420b68b58011fa96eda557014c67613797849442e6323f6480018805c327"
         },
         {
           "path": "web/mini4wd-3d/android-entry.html",
@@ -6634,7 +6634,7 @@
         {
           "path": "web/mini4wd-3d/game-config.json",
           "bytes": 559,
-          "sha256": "82f2cf896a96350afbb4ad218d47858559ed65c5bd4ed5b15efa4230cf4a0318"
+          "sha256": "a2ddaf1c6a519330105f2ee47d06f16e9eaab36da3414f752174711dc39994f4"
         },
         {
           "path": "web/mini4wd-3d/game.js",
@@ -6643,8 +6643,8 @@
         },
         {
           "path": "web/mini4wd-3d/renderer.js",
-          "bytes": 20555,
-          "sha256": "fc062bc27d9830dce5edff73f134b391d1109e49b240bfa0064a24f2e32fef6a"
+          "bytes": 17991,
+          "sha256": "d5ab7522325b52e14703316894710878ae57a785dc79d7883d113b5d0cece0a0"
         },
         {
           "path": "web/mini4wd-3d/simulation.js",
@@ -6653,8 +6653,8 @@
         },
         {
           "path": "web/mini4wd-3d/source.json",
-          "bytes": 1096,
-          "sha256": "9632e8b7dad9b5987a85436bba5db67d072d90262e1837797110e32324697af6"
+          "bytes": 1970,
+          "sha256": "aeb756a80fa63813172cf0339515f3207d3daaeff94efef6d8045cb340632abe"
         },
         {
           "path": "web/mini4wd-3d/style.css",
@@ -6663,13 +6663,18 @@
         },
         {
           "path": "web/mini4wd-3d/thumb.png",
-          "bytes": 145476,
-          "sha256": "c887cc56d1fd2de79082803d9834141117a288701a6c1716cb6922ac7d1ee8cd"
+          "bytes": 130683,
+          "sha256": "45665f5792e35b7511fb19921d31f48d1d085010dfb4c87d42ec783e6c0d163d"
         },
         {
           "path": "web/mini4wd-3d/tv.html",
           "bytes": 4470,
           "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a"
+        },
+        {
+          "path": "web/mini4wd-3d/vehicle-models.js",
+          "bytes": 24843,
+          "sha256": "e8e8d7ae622f2fbeea5192dd423e04cfecf5d9f3080f00bc534ec6a29cb4664d"
         },
         {
           "path": "web/mini4wd-3d/vendor/THREE-LICENSE.txt",
