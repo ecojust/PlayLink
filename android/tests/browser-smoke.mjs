@@ -1,0 +1,78 @@
+import {chromium} from '../../desktop/node_modules/playwright/index.mjs';
+import {createServer} from 'node:http';
+import {readFile, mkdir, writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const assets = new URL('../app/src/main/assets/', import.meta.url);
+const output = process.env.MOBILE_QA_OUTPUT || '/workspace/scratch/mobile-qa';
+await mkdir(output, {recursive:true});
+const server = createServer(async (req,res) => {
+  try {
+    const name = new URL(req.url,'http://localhost').pathname.slice(1) || 'index.html';
+    if (!['index.html','app.js','controls.js','styles.css','catalog.json'].includes(name)) throw Error();
+    res.setHeader('Content-Type',name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':name.endsWith('.json')?'application/json':'text/html');
+    res.end(await readFile(new URL(name, assets)));
+  } catch {res.writeHead(404);res.end();}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+const context = await browser.newContext({viewport:{width:412,height:915},hasTouch:true,isMobile:true});
+const page = await context.newPage();
+const errors=[],checks=[];
+page.on('pageerror',e=>errors.push(e.message));
+const check=(name)=>checks.push(name);
+try {
+  // A failed remote update must leave the bundled library functional.
+  await page.route('https://raw.githubusercontent.com/**',route=>route.abort());
+  await page.goto(`http://localhost:${server.address().port}`);
+  await page.waitForFunction(()=>document.querySelectorAll('.game-card').length===60);
+  check('bundled 60-game catalog survives update outage');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:output+'/library-phone.png',fullPage:false});
+  await page.locator('#search').fill('no-such-game-123');
+  assert.equal(await page.locator('#no-results').isVisible(),true);check('search empty state');
+  await page.locator('#search').fill('Tetris');
+  assert.equal(await page.locator('.game-card').count(),1);check('English-name search');
+  await page.setViewportSize({width:915,height:412});
+  await page.locator('.game-card').click();
+  await page.waitForFunction(()=>document.querySelector('#loading').hidden && document.querySelector('#game-error').hidden,{},{timeout:45000});
+  const frame=page.frames().find(f=>f.url().includes('/tetris/tv.html'));
+  assert.ok(frame);
+  await frame.waitForFunction(()=>window.PureGameHost && JSON.parse(PureGameHost.snapshot()).connections===1);
+  check('real Tetris page handshake and phone controller connection');
+  const button=page.locator('[data-key="A"]');
+  const rect=await button.boundingBox();
+  await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
+  await page.mouse.down();
+  await frame.waitForFunction(()=>JSON.parse(PureGameHost.snapshot()).players.some(p=>p.buttons.A));
+  await page.mouse.up();
+  await frame.waitForFunction(()=>JSON.parse(PureGameHost.snapshot()).players.every(p=>!p.buttons.A));
+  check('A press/release reaches actual game bridge with iframe focus');
+  await page.locator('[data-key="START"]').tap();
+  await page.screenshot({path:output+'/tetris-phone.png'});
+  await page.mouse.down();
+  await page.evaluate(()=>PlayLinkMobile.pause());
+  await page.mouse.up();
+  await page.evaluate(()=>PlayLinkMobile.resume());
+  await frame.waitForFunction(()=>JSON.parse(PureGameHost.snapshot()).players.every(p=>!Object.values(p.buttons).some(Boolean)));
+  check('pause/resume clears held input');
+  await page.locator('#toggle-controls').click();
+  await frame.waitForFunction(()=>JSON.parse(PureGameHost.snapshot()).connections===0);
+  check('hide touch controls frees physical-controller seat');
+  await page.locator('#exit-game').click();
+  assert.equal(await page.locator('iframe').count(),0);check('exit tears down game');
+  await page.locator('#search').fill('霓虹飞车');
+  await page.locator('.game-card').click();
+  await page.waitForFunction(()=>document.querySelector('#loading').hidden && document.querySelector('#game-error').hidden,{},{timeout:45000});
+  const racing=page.frames().find(f=>f.url().includes('/neon-rush/tv.html'));
+  await racing.waitForFunction(()=>window.PureGameHost && JSON.parse(PureGameHost.snapshot()).connections===1);
+  await page.locator('[data-key="START"]').tap();
+  await page.screenshot({path:output+'/neon-rush-phone.png'});
+  check('real Neon Rush page handshake and start touch');
+  assert.equal(await page.evaluate(()=>PlayLinkMobile.back()),true);
+  assert.equal(await page.evaluate(()=>PlayLinkMobile.back()),false);
+  check('Android back callback consumes game exit only');
+  assert.deepEqual(errors,[]);
+  await writeFile(output+'/browser-report.json',JSON.stringify({checks,errors,physicalPhoneTested:false},null,2)+'\n');
+  console.log(JSON.stringify({checks,errors},null,2));
+} finally {await browser.close();await new Promise(resolve=>server.close(resolve));}

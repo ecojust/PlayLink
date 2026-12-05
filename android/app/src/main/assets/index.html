@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://ecojust.github.io; connect-src 'self' https://raw.githubusercontent.com; frame-src https://ecojust.github.io; object-src 'none'; base-uri 'none'">
+  <title>PlayLink</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="controls.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="library">
+    <header class="library-header"><div class="brand">P<span>PlayLink</span></div><span class="platform">安卓游戏库</span></header>
+    <section class="intro"><p class="eyebrow">随时开启一局</p><h1>把游戏装进口袋</h1><p>打开游戏，用屏幕手柄开始游玩。也可连接蓝牙或 USB 手柄。</p></section>
+    <label class="search"><span>搜索游戏</span><input id="search" type="search" placeholder="游戏名称或作者" autocomplete="off"></label>
+    <nav id="categories" aria-label="游戏分类"></nav>
+    <div class="library-summary"><span id="count" role="status">正在加载游戏库…</span><span>游戏需要网络</span></div>
+    <section id="catalog-error" class="empty" hidden><h2>暂时无法读取游戏库</h2><p>请重新打开游戏列表。</p><button id="retry-catalog">重试</button></section>
+    <section id="games" aria-label="游戏列表"></section>
+    <p id="no-results" class="empty" hidden>没有找到匹配的游戏，试试其他关键词。</p>
+    <footer>游戏运行表现取决于手机性能与 Android System WebView 版本。部分游戏可能需要实体手柄。</footer>
+  </main>
+  <section id="player" hidden aria-label="游戏播放器">
+    <div id="frame-container"></div>
+    <header class="player-toolbar"><button id="exit-game" aria-label="返回游戏库">‹ 游戏库</button><span id="game-title"></span><button id="toggle-controls" aria-pressed="true">隐藏手柄</button><button id="reload-game" aria-label="重新加载游戏">重载</button></header>
+    <div id="loading" class="player-message" role="status"><h2>正在打开游戏…</h2><p>首次加载可能需要一些时间。</p></div>
+    <div id="game-error" class="player-message" hidden><h2>游戏暂未就绪</h2><p>请检查网络后重试，也可以返回选择其他游戏。</p><button id="retry-game">重试</button><button id="return-library">返回游戏库</button></div>
+    <div id="touch-controls" aria-label="屏幕手柄">
+      <div id="stick" role="group" aria-label="方向摇杆"><span class="stick-arrows">↑<br>←　→<br>↓</span><span id="stick-thumb"></span></div>
+      <button class="start-key" data-key="START" aria-label="开始或暂停">START</button>
+      <div class="action-keys"><button data-key="Y" class="key-y">Y</button><button data-key="X" class="key-x">X</button><button data-key="B" class="key-b">B</button><button data-key="A" class="key-a">A</button></div>
+    </div>
+    <p id="control-hint">拖动左侧方向盘移动，右侧按键操作；START 开始或暂停。</p>
+  </section>
+</body>
+</html>

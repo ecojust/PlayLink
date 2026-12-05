@@ -1,0 +1,149 @@
+name: PlayLink Android phone
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'android/**'
+      - 'game-library/web/catalog.json'
+      - 'desktop/src/retired-web-games.json'
+      - 'tools/playlink-release-certificate-v2.sha256'
+      - '.github/workflows/android-phone.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'game-library/web/catalog.json'
+      - 'desktop/src/retired-web-games.json'
+      - '.github/workflows/android-phone.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-phone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            android
+            desktop/package.json
+            desktop/package-lock.json
+            game-library/web/catalog.json
+            desktop/src/retired-web-games.json
+            tools/playlink-release-certificate-v2.sha256
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
+      - name: Verify catalog and touch protocol
+        run: |
+          python3 android/tools/sync-catalog.py --check
+          node --test android/tests/*.test.cjs
+      - name: Build and check Android app
+        working-directory: android
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+      - name: Verify multi-touch and game transport in Chromium
+        env:
+          MOBILE_QA_OUTPUT: ${{ runner.temp }}/mobile-qa
+        run: |
+          npm ci --prefix desktop --ignore-scripts --no-audit --no-fund
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          node android/tests/browser-controls.mjs
+      - name: Upload debug APK and validation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: playlink-android-debug
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/reports/
+            ${{ runner.temp }}/mobile-qa/
+          if-no-files-found: error
+      - name: Upload unsigned release for the signing job
+        uses: actions/upload-artifact@v4
+        with:
+          name: playlink-android-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+
+  sign:
+    needs: build
+    if: github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/playlink-release-certificate-v2.sha256
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: build-tools;34.0.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: playlink-android-unsigned
+          path: unsigned
+      - name: Sign and verify with the existing release certificate
+        env:
+          PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
+          PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, re, subprocess, tempfile
+          from pathlib import Path
+          tools = Path(os.environ['ANDROID_HOME']) / 'build-tools/34.0.0'
+          source = Path('unsigned/app-release-unsigned.apk')
+          expected = Path('tools/playlink-release-certificate-v2.sha256').read_text().strip().lower()
+          assert re.fullmatch(r'[0-9a-f]{64}', expected)
+          badging = subprocess.check_output([str(tools/'aapt'), 'dump', 'badging', str(source)], text=True)
+          package = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging)
+          assert package and package.group(1) == 'com.ecojust.playlink.mobile', 'Unexpected application ID'
+          version = package.group(3)
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version)
+          output = Path('signed'); output.mkdir()
+          target = output / f'playlink-android-{version}.apk'
+          assert os.environ.get('PLAYLINK_KEYSTORE_BASE64') and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing release signing secrets are required'
+          with tempfile.TemporaryDirectory() as temporary:
+              key = Path(temporary) / 'release.jks'
+              key.write_bytes(base64.b64decode(os.environ['PLAYLINK_KEYSTORE_BASE64'], validate=True))
+              key.chmod(0o600)
+              certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
+              assert hashlib.sha256(certificate).hexdigest() == expected, 'Unexpected release key'
+              aligned = Path(temporary) / 'aligned.apk'
+              subprocess.run([str(tools/'zipalign'), '-p', '-f', '4', str(source), str(aligned)], check=True)
+              subprocess.run([str(tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--v4-signing-enabled', 'false', '--out', str(target), str(aligned)], check=True)
+          verified = subprocess.check_output([str(tools/'apksigner'), 'verify', '--verbose', '--print-certs', str(target)], text=True)
+          actual = re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)', verified)
+          assert actual and actual.group(1) == expected, 'Signed certificate mismatch'
+          subprocess.run([str(tools/'zipalign'), '-c', '-p', '4', str(target)], check=True)
+          digest = hashlib.sha256(target.read_bytes()).hexdigest()
+          (output/'SHA256SUMS.txt').write_text(f'{digest}  {target.name}\n')
+          (output/'build-info.json').write_text(json.dumps({'sourceSha': os.environ['SOURCE_SHA'], 'packageName': package.group(1), 'versionCode': int(package.group(2)), 'versionName': version, 'certificateSha256': expected, 'sha256': digest, 'bytes': target.stat().st_size, 'physicalPhoneTested': False}, indent=2)+'\n')
+          print(f'Verified {target.name}: {digest}')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playlink-android-signed
+          path: signed/
+          if-no-files-found: error

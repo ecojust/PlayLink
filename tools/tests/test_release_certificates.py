@@ -13,6 +13,12 @@ import resource_catalog
 
 
 class ReleaseCertificatesTest(unittest.TestCase):
+    def test_android_phone_client_uses_exact_new_certificate_pin(self):
+        self.assertEqual(resource_catalog.expected_release_certificate(
+            self.root, self.identity('com.ecojust.playlink.mobile', 1, '0.1.0')), self.new)
+        self.assertEqual(resource_catalog.expected_release_certificate(
+            self.root, self.identity('com.ecojust.playlink.mobile.clone', 1, '0.1.0')), self.old)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
