@@ -33,6 +33,8 @@ jobs:
         with:
           sparse-checkout: |
             android
+            desktop/package.json
+            desktop/package-lock.json
             game-library/web/catalog.json
             desktop/src/retired-web-games.json
             tools/playlink-release-certificate-v2.sha256
@@ -57,6 +59,13 @@ jobs:
       - name: Build and check Android app
         working-directory: android
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+      - name: Verify multi-touch and game transport in Chromium
+        env:
+          MOBILE_QA_OUTPUT: ${{ runner.temp }}/mobile-qa
+        run: |
+          npm ci --prefix desktop --ignore-scripts --no-audit --no-fund
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          node android/tests/browser-controls.mjs
       - name: Upload debug APK and validation reports
         uses: actions/upload-artifact@v4
         with:
@@ -64,6 +73,7 @@ jobs:
           path: |
             android/app/build/outputs/apk/debug/*.apk
             android/app/build/reports/
+            ${{ runner.temp }}/mobile-qa/
           if-no-files-found: error
       - name: Upload unsigned release for the signing job
         uses: actions/upload-artifact@v4
