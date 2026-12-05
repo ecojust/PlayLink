@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-12-05-001](2026-12-05-001.md) | in_progress | 提供安卓手机游戏客户端 | [PR #217](https://github.com/ecojust/PlayLink/pull/217) 已合并，CI 与固定证书签名通过；补齐 Release 发布并核验公开安装包。 |
+| [2026-12-05-001](2026-12-05-001.md) | completed | 提供安卓手机游戏客户端 | [安卓 0.1.0 测试版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.0) 已发布并核验；[PR #217](https://github.com/ecojust/PlayLink/pull/217)、[PR #218](https://github.com/ecojust/PlayLink/pull/218) 已合并。联网游玩与触控已实现，真机与逐款适配待后续验证。 |
 | [2026-12-03-001](2026-12-03-001.md) | completed | Phaser 3 合作厨房，确认基础并加入逻辑 | [烹饪试玩0.2.0](https://ecojust.github.io/PlayLink/games/cozy-kitchen/tv.html?v=0.2.0)已更新：订单计时、完整烹饪洗盘、2盘耗尽；37模型/12浏览器检查通过。[PR #216](https://github.com/ecojust/PlayLink/pull/216)。混乱机制下一阶段。 |
 | [2026-12-02-001](2026-12-02-001.md) | completed | 码头晚班参考仓库死亡山谷，改为写实建模 | 1.2.0 实时三维已上线；出餐、双模拟手柄、回退及 18 个公开资源校验通过。[试玩](https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html?v=1.2.0) · [PR #213](https://github.com/ecojust/PlayLink/pull/213) |
 | [2026-12-01-012](2026-12-01-012.md) | completed | 重做《码头晚班》建模与金属材质 | 1.1.0 已上线，船体实时高光、厨具 PBR 材质和双人操作通过验证。[试玩](https://ecojust.github.io/PlayLink/games/harbor-kitchen/tv.html?v=1.1.0) · [PR #212](https://github.com/ecojust/PlayLink/pull/212) |
