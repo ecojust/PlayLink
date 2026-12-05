@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111c27">
+<title>激斗四驱车 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script src="../playlink-gamepad.js"></script>
+<script type="module" src="./game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div class="brand"><span>3D 冲撞对战</span><h1>激斗四驱车</h1></div>
+    <div class="top-actions"><button id="camera-button" type="button">切换镜头</button><button id="sound-button" type="button" aria-pressed="true">声音：开</button><button id="pause-button" type="button" disabled>暂停</button></div>
+  </header>
+  <section id="arena" data-players="1" aria-label="三维四驱车赛场">
+    <article class="viewport" id="view-1" aria-label="玩家一视角">
+      <canvas id="canvas-1" aria-label="玩家一三维赛场"></canvas>
+      <div class="player-hud"><b class="player-label" id="label-1">1P · 回旋镖</b><div class="health-track" role="progressbar" aria-label="玩家一耐久" aria-valuemin="0" aria-valuemax="100" id="health-1"><i></i></div><span class="player-stats" id="stats-1"></span></div>
+      <canvas class="minimap" id="map-1" width="128" height="100" aria-label="玩家一小地图"></canvas>
+    </article>
+    <article class="viewport" id="view-2" aria-label="玩家二视角" hidden>
+      <canvas id="canvas-2" aria-label="玩家二三维赛场"></canvas>
+      <div class="player-hud"><b class="player-label" id="label-2">2P · 回旋镖</b><div class="health-track" role="progressbar" aria-label="玩家二耐久" aria-valuemin="0" aria-valuemax="100" id="health-2"><i></i></div><span class="player-stats" id="stats-2"></span></div>
+      <canvas class="minimap" id="map-2" width="128" height="100" aria-label="玩家二小地图"></canvas>
+    </article>
+    <div id="race-hud"><b class="race-title" id="stage-title">春日公园</b><span class="race-progress" id="progress">第 1 / 8 关</span><span id="timer">00:00</span><span id="status"></span></div>
+    <div id="connection-status" aria-live="polite"></div>
+    <div id="menu" class="overlay">
+      <section class="menu-panel" aria-labelledby="menu-title">
+        <p class="pretitle">碰撞 · 追逐 · 突围</p>
+        <h2 id="menu-title">激斗四驱车</h2>
+        <p id="menu-description">驾驶迷你赛车，用车头撞击敌车侧面。收集补给，在八座赛场一路突围。</p>
+        <div id="menu-controls">
+          <label class="field"><span>比赛模式</span><select id="mode"><option value="coop">合作闯关 · 八关战役</option><option value="versus">对战 · 率先十次击破</option></select></label>
+          <label class="field"><span>本地玩家</span><select id="players"><option value="1">单人</option><option value="2">双人分屏</option></select></label>
+          <label class="field"><span>玩家一赛车</span><select id="car-1"><option value="0">回旋镖 · 均衡</option><option value="1">飞狐 · 高速</option><option value="2">战龙 · 稳健</option></select></label>
+          <label class="field" id="car-2-field" hidden><span>玩家二赛车</span><select id="car-2"><option value="0">回旋镖 · 均衡</option><option value="1">飞狐 · 高速</option><option value="2">战龙 · 稳健</option></select></label>
+        </div>
+        <p id="result-line"></p>
+        <div class="actions"><button type="button" id="start-button" class="primary">开始比赛</button><button type="button" id="continue-button" class="secondary" hidden>继续闯关</button><button type="button" id="restart-button" class="secondary" hidden>重新挑战</button></div>
+        <div id="instructions"><p>1P：WASD 转向 · J / 空格加速 · K / X 刹车<br>2P：方向键转向 · 回车加速 · 右 Shift 刹车</p><p>手柄：方向转向 · A 加速 · B 刹车 · START 暂停<br>菜单：↑↓ 选项 · ←→ 调整 · A 确认 · START 开始</p><p>松开油门仍会缓行；按住刹车停车。Y / C 切换镜头。</p></div>
+        <div class="connection-room" id="room" hidden></div>
+        <p id="notice" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </section>
+  <footer id="legend">车头撞侧面伤害更高 · 油污会打滑 · 油桶修复 · 星星暂时无敌 · Esc 暂停</footer>
+</main>
+</body>
+</html>
