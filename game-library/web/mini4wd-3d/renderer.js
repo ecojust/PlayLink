@@ -1,6 +1,7 @@
 // 3D presentation for GameLink's four-wheel combat rules.
 // Original game: Copyright (c) 2026 桔子桑, MIT. Rendering adaptation: PlayLink.
 import * as THREE from './vendor/three.module.js';
+import { buildCombatKart } from './vehicle-models.js';
 import { COLS, ROWS, TILE, WIDTH, HEIGHT, makeMap, clamp, angleDelta } from './simulation.js';
 
 const ITEM_COLORS = { fuel: '#f66b5e', turbo: '#42bcff', suspension: '#63df95', star: '#ffe168', flag: '#f3a34b', crown: '#ffd45b' };
@@ -104,23 +105,6 @@ export class BattleRenderer {
 
   box(parent, x, y, z, sx, sy, sz, color, style) {
     return this.mesh(parent, 'box', x, y, z, sx, sy, sz, color, style);
-  }
-
-  batchStaticParts(group) {
-    const batches = new Map();
-    for (const mesh of [...group.children]) {
-      if (!mesh.isMesh || mesh.userData.ownMaterial) continue;
-      const key = `${mesh.geometry.id}:${mesh.material.id}`;
-      if (!batches.has(key)) batches.set(key, []);
-      batches.get(key).push(mesh);
-    }
-    for (const parts of batches.values()) {
-      if (parts.length < 2) continue;
-      const batch = new THREE.InstancedMesh(parts[0].geometry, parts[0].material, parts.length);
-      parts.forEach((mesh, i) => { mesh.updateMatrix(); batch.setMatrixAt(i, mesh.matrix); group.remove(mesh); });
-      batch.computeBoundingSphere(); batch.castShadow = true; batch.receiveShadow = true;
-      group.add(batch);
-    }
   }
 
   resize() {
@@ -228,53 +212,13 @@ export class BattleRenderer {
   }
 
   carMesh(car, mine) {
-    const group = new THREE.Group();
+    const group = buildCombatKart(car);
     group.userData.design = `${car.paint}-${car.model}-${mine}`;
-    group.userData.wheels = [];
-    const paint = car.paint, isFast = car.model === 1, isHeavy = car.model === 2;
-    this.box(group, 0, 0.28, 0, 2.18, 0.2, 1.07, '#253c49', 'metal');
-    this.box(group, 0, 0.48, 0, 1.95, 0.27, isFast ? 0.77 : 0.94, paint, 'paint');
-    const nose = this.box(group, 0.64, 0.59, 0, 0.7, 0.22, isFast ? 0.58 : 0.78, paint, 'paint');
-    nose.rotation.z = -0.11;
-    this.box(group, 0.08, 0.67, 0, 0.7, 0.18, 0.69, paint, 'paint');
-    const cockpit = this.box(group, -0.26, 0.77, 0, 0.6, 0.28, 0.59, '#234c64', 'glass');
-    cockpit.rotation.z = 0.13;
-    this.box(group, -0.29, 0.927, 0, 0.42, 0.02, 0.42, '#91cedc', 'glass');
-    this.box(group, 0.55, 0.718, 0, 0.82, 0.018, 0.11, '#f5f1dc', 'paint');
-    this.box(group, -0.02, 0.78, -0.35, 0.85, 0.05, 0.07, '#f4f5df', 'paint');
-    this.box(group, -0.02, 0.78, 0.35, 0.85, 0.05, 0.07, '#f4f5df', 'paint');
-    // Cylinders use local Z axles; the parent spins around local Z as the car travels.
-    for (const x of [-0.69, 0.69]) for (const z of [-0.67, 0.67]) {
-      const wheel = new THREE.Group();
-      wheel.position.set(x, 0.35, z);
-      const tire = this.mesh(wheel, 'cylinder', 0, 0, 0, 0.68, 0.33, 0.68, '#1d2b33', 'rubber');
-      tire.rotation.x = Math.PI / 2;
-      const hub = this.mesh(wheel, 'cylinder', 0, 0, Math.sign(z) * 0.18, 0.4, 0.025, 0.4, '#c6d0cb', 'metal');
-      hub.rotation.x = Math.PI / 2;
-      const hubFace = Math.sign(z) * 0.197;
-      this.box(wheel, 0, 0, hubFace, 0.3, 0.05, 0.02, '#487988', 'metal');
-      this.box(wheel, 0, 0, hubFace, 0.05, 0.3, 0.02, '#487988', 'metal');
-      this.batchStaticParts(wheel);
-      group.add(wheel); group.userData.wheels.push(wheel);
-    }
-    for (const x of [-1.14, 1.15]) {
-      this.box(group, x, 0.34, 0, 0.14, 0.12, 1.84, '#a9bfc3', 'metal');
-      for (const z of [-0.9, 0.9]) {
-        this.mesh(group, 'cylinder', x, 0.48, z, 0.28, 0.15, 0.28, '#46c5d3', 'metal');
-        this.mesh(group, 'cylinder', x, 0.57, z, 0.13, 0.035, 0.13, '#e4ede5', 'metal');
-      }
-    }
-    for (const z of [-0.44, 0.44]) this.box(group, -0.87, 0.76, z, 0.09, 0.52, 0.07, '#3d505b', 'metal');
-    const wing = this.box(group, -0.92, 1.04, 0, isHeavy ? 0.34 : 0.26, 0.12, isHeavy ? 1.72 : 1.46, paint, 'paint');
-    wing.rotation.z = 0.1;
-    for (const z of [-0.3, 0.3]) this.box(group, 1.0, 0.52, z, 0.03, 0.1, 0.18, '#e8ffff', 'glow');
-    for (const z of [-0.31, 0.31]) this.box(group, -1.0, 0.53, z, 0.03, 0.09, 0.13, '#fd6c58', 'glow');
     const ringMaterial = new THREE.MeshBasicMaterial({ color: mine ? '#ffdb69' : '#e8f7fc', transparent: true, opacity: mine ? 0.9 : 0.22, depthWrite: false });
     const ring = new THREE.Mesh(this.geometries.ring, ringMaterial);
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.025;
     ring.userData.ownMaterial = true;
     group.add(ring);
-    this.batchStaticParts(group);
     this.scene.add(group);
     return group;
   }
@@ -326,7 +270,15 @@ export class BattleRenderer {
       mesh.visible = car.hp > 0 && !(car.hurt > 0 && Math.floor(world.time * 20) % 2);
       mesh.position.y = car.star > 0 ? 0.03 + Math.sin(world.time * 12) * 0.035 : 0;
       const speed = car.vx * Math.cos(car.angle) + car.vz * Math.sin(car.angle);
-      for (const wheel of mesh.userData.wheels) wheel.rotation.z -= speed * dt / 0.34;
+      const parts = mesh.userData;
+      parts.wheels.forEach((wheel, index) => { wheel.rotation.x -= speed * dt / parts.wheelRadii[index]; });
+      const turnRate = dt > 0 ? angleDelta(parts.previousAngle, car.angle) / dt : 0;
+      const steer = clamp(-turnRate * 0.065, -0.42, 0.42);
+      for (const pivot of parts.frontWheels) pivot.rotation.y += (steer - pivot.rotation.y) * Math.min(1, dt * 14);
+      parts.steeringWheel.rotation.z = -steer * 1.7;
+      parts.driver.rotation.z += (steer * 0.16 - parts.driver.rotation.z) * Math.min(1, dt * 8);
+      parts.exhaustGlow.emissiveIntensity = car.turbo > 0 ? 1.5 + Math.sin(world.time * 25) * 0.4 : 0;
+      parts.previousAngle = car.angle;
     }
     for (const [id, mesh] of this.items) if (!world.pickups.some(item => item.id === id)) {
       this.clearGroup(mesh); this.scene.remove(mesh); this.items.delete(id);
@@ -375,6 +327,7 @@ export class BattleRenderer {
   }
 
   clearGroup(group) {
+    group.userData.disposeVehicle?.();
     group.traverse(object => {
       if (object.isInstancedMesh) object.dispose();
       if (object.userData.ownMaterial) {

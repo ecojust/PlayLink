@@ -1,0 +1,32 @@
+[
+  {
+    "path": "game-library/web/mini4wd-3d/simulation.js",
+    "sha256": "53888962f32332b4f5ff838b12ea4b1a7fd83a11242d6d4dfab80b4b28c5ba20",
+    "unchangedFrom": "017c29905eeee354b59c5580e3f87e1cc46e1f36"
+  },
+  {
+    "path": "game-library/web/mini4wd-3d/game.js",
+    "sha256": "5732f76d64ed4e51b2d2fc7bd35b12a25b3d5c7450d5ba2654cd53a25a5fd811",
+    "unchangedFrom": "017c29905eeee354b59c5580e3f87e1cc46e1f36"
+  },
+  {
+    "path": "game-library/web/playlink-gamepad.js",
+    "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d",
+    "unchangedFrom": "017c29905eeee354b59c5580e3f87e1cc46e1f36"
+  },
+  {
+    "path": "game-library/web/mini4wd-3d/style.css",
+    "sha256": "3f1fcc682b2c7447bc251e61be9dd386c6759f6b20dcc7d07c33f742b74bf9cd",
+    "unchangedFrom": "017c29905eeee354b59c5580e3f87e1cc46e1f36"
+  },
+  {
+    "path": "game-library/web/mini4wd-3d/tv.html",
+    "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a",
+    "unchangedFrom": "017c29905eeee354b59c5580e3f87e1cc46e1f36"
+  },
+  {
+    "path": "game-library/web/mini4wd-3d/android-entry.html",
+    "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a",
+    "unchangedFrom": "017c29905eeee354b59c5580e3f87e1cc46e1f36"
+  }
+]

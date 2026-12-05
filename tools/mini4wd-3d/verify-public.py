@@ -3,11 +3,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORTS = ROOT / 'reference/docs/guide/mini4wd-3d/reports'
+REPORTS = Path(os.environ.get('MINI4WD_QA_OUTPUT', ROOT / 'reference/docs/guide/mini4wd-3d/reports')).resolve()
 manifest = json.loads((REPORTS / 'assets.json').read_text())
 assets = manifest['files'] + [f for f in manifest['shared'] if f['path'] == 'web/playlink-gamepad.js']
 
@@ -25,6 +26,6 @@ with ThreadPoolExecutor(max_workers=4) as pool:
 with urlopen('https://ecojust.github.io/PlayLink/', timeout=45) as response:
     index = response.read().decode('utf-8')
 assert 'href="games/mini4wd-3d/tv.html"' in index
-report = {'verifiedAt': datetime.now(timezone.utc).isoformat(), 'version': '1.0.0', 'indexContainsGame': True, 'files': results}
+report = {'verifiedAt': datetime.now(timezone.utc).isoformat(), 'version': manifest['version'], 'indexContainsGame': True, 'files': results}
 (REPORTS / 'publication.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 print(f'Verified {len(results)} published files and the public game card.')

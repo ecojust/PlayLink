@@ -1,0 +1,67 @@
+{
+  "purpose": "Isolated procedural vehicle art review; these images are NOT evidence of gameplay, controller input or device performance.",
+  "sourceReference": "BridgeMind Turbo Kart Rush src/kart/KartModel.ts @ 6c0456c7642447eae29e0832e7e542fec07ec07d (MIT)",
+  "sources": {
+    "game-library/web/mini4wd-3d/vehicle-models.js": "e8e8d7ae622f2fbeea5192dd423e04cfecf5d9f3080f00bc534ec6a29cb4664d",
+    "game-library/web/mini4wd-3d/renderer.js": "d5ab7522325b52e14703316894710878ae57a785dc79d7883d113b5d0cece0a0",
+    "game-library/web/mini4wd-3d/vendor/three.module.js": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+    "tools/mini4wd-3d/art-review.mjs": "9c0f0b4ef3692b6ccd679364e4e53b81b0927c3778a25e6d8d106f1a445ea49a"
+  },
+  "viewport": {
+    "width": 1200,
+    "height": 650
+  },
+  "errors": [],
+  "checks": [
+    "Three silhouettes remain within combat footprint and per-car geometry budget.",
+    "Disposing all three models twice returns geometry and texture counts to the scene baseline."
+  ],
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "physicalControllerTested": false,
+  "model": {
+    "counts": [
+      {
+        "triangles": 6434,
+        "meshes": 23,
+        "dimensionsXYZ": [
+          2.3451535515420607,
+          1.42591999130249,
+          1.8303999328613285
+        ]
+      },
+      {
+        "triangles": 6434,
+        "meshes": 23,
+        "dimensionsXYZ": [
+          2.3451535515420607,
+          1.42591999130249,
+          1.8303999328613285
+        ]
+      },
+      {
+        "triangles": 6434,
+        "meshes": 23,
+        "dimensionsXYZ": [
+          2.3451535515420607,
+          1.42591999130249,
+          1.8303999328613285
+        ]
+      }
+    ],
+    "baseline": {
+      "geometries": 1,
+      "textures": 1
+    },
+    "allocated": {
+      "geometries": 52,
+      "textures": 4
+    },
+    "drawCalls": 70
+  },
+  "disposed": {
+    "geometries": 1,
+    "textures": 1
+  },
+  "passed": true
+}

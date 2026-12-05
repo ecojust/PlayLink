@@ -31,5 +31,26 @@
       "sha256": "f052be1aa40aa25d301218c00ca4fc563ba9942fb3d41915acb81177e7955482",
       "bytes": 4422
     }
-  ]
+  ],
+  "vehicleModelReference": {
+    "project": "Turbo Kart Rush",
+    "author": "BridgeMind",
+    "website": "https://ecojust.github.io/PlayLink/games/turbo-kart-rush/tv.html",
+    "repository": "https://github.com/bridge-mind/turbo-kart-rush",
+    "revision": "6c0456c7642447eae29e0832e7e542fec07ec07d",
+    "license": "MIT",
+    "adaptation": "Procedural kart model adapted for three Mini 4WD designs, +X forward axis, existing combat scale and Three.js 0.160.1. Original copyright and MIT license retained in vehicle-models.js.",
+    "files": [
+      {
+        "path": "src/kart/KartModel.ts",
+        "sha256": "10eb238abda0453554d4602bf59916e5a48fc5f8992b382093bc2f03f8989a68",
+        "bytes": 20929
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "49965a4d83a2412eb7cd2ec46fb1d42b0a4b9bce92d9ab6cbbddcd023472eda6",
+        "bytes": 1067
+      }
+    ]
+  }
 }

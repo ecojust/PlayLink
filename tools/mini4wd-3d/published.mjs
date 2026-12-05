@@ -7,7 +7,7 @@ const output=resolve(process.env.MINI4WD_QA_OUTPUT||'reference/docs/guide/mini4w
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:1280,height:720},locale:'en-US'});page.setDefaultTimeout(45000);
 const errors=[],httpErrors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)httpErrors.push([r.status(),r.url()]);});
-const url='https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.0.0';
+const url=process.env.MINI4WD_PUBLIC_URL||'https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.0.0';
 try{
  await page.goto(url);await page.waitForFunction(()=>window.__mini4wd&&!__mini4wd.renderError);
  await page.keyboard.press('Tab');await page.keyboard.press('Tab');await page.keyboard.press('Tab');await page.keyboard.press('Enter');await page.waitForFunction(()=>__mini4wd.screen==='play');

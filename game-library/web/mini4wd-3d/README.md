@@ -2,7 +2,7 @@
 
 将 [GameLink《激斗四驱车》](https://games.b14f.com/four-wheel/index.html)移植到 PlayLink，并把原先的垂直俯视、无光照画面改为有光照和体积的实时三维场景。游戏使用本地资源，可独立运行，不要求先加入原站房间。
 
-原作与作者：**激斗四驱车 / 桔子桑**。原代码来自 `ecojust/gamelink_web` 的 `bf1d1771a2a6c56eef6d76991a0758dbab0f8de5`，采用 MIT 许可证；保留 [LICENSE.txt](LICENSE.txt)。原始来源文件的大小和 SHA256 见 [source.json](source.json)。Three.js 的许可证见 `vendor/THREE-LICENSE.txt`。车辆、场景与声音使用程序化模型、纹理和合成音频，没有另外下载商业游戏的素材。
+原作与作者：**激斗四驱车 / 桔子桑**。原代码来自 `ecojust/gamelink_web` 的 `bf1d1771a2a6c56eef6d76991a0758dbab0f8de5`，采用 MIT 许可证；保留 [LICENSE.txt](LICENSE.txt)。原始来源文件的大小和 SHA256 见 [source.json](source.json)。1.1.0 车辆建模参考用户指定的 [Turbo Kart Rush](https://ecojust.github.io/PlayLink/games/turbo-kart-rush/tv.html)，移植并适配 BridgeMind 的 MIT 许可程序化卡丁车模型，原版权及完整许可保留于 `vehicle-models.js`。Three.js 的许可证见 `vendor/THREE-LICENSE.txt`。车辆、场景与声音使用程序化模型、纹理和合成音频，没有另外下载商业游戏的素材。
 
 ## 玩法
 
@@ -34,6 +34,7 @@
 
 - `simulation.js`：沿用原作的碰撞、地形、电脑寻路、道具、关卡和胜负模拟。
 - `renderer.js`：实体车辆与地形、光照、阴影、倾斜镜头；本地 Three.js，不依赖 CDN。
+- `vehicle-models.js`：圆润车壳、胎面与五辐轮毂、座椅/方向盘/头盔车手、尾翼、发动机和双排气；三车型沿用各自性能，静态零件按材质合并。
 - `game.js`：本地单/双人会话、输入、菜单、HUD 与连接信息。
 - `audio.js`：原作合成音乐与引擎声。
 - `tv.html` / `android-entry.html`：电脑/网页及电视打包入口。
@@ -45,4 +46,4 @@
 node --test tools/mini4wd-3d/model.test.mjs
 ```
 
-浏览器验收与设备限制见 [验证记录](../../../reference/docs/guide/mini4wd-3d/README.md)。本项目交付网页工程，电视 APK 由 PlayLink 管理器准备；没有将网页测试冒充正式签名 APK 或实体设备测试。
+车辆更新的浏览器验收与设备限制见 [1.1.0 验证记录](../../../reference/docs/guide/mini4wd-3d/1.1.0/README.md)；初版记录见 [1.0.0 验证](../../../reference/docs/guide/mini4wd-3d/README.md)。本项目交付网页工程，电视 APK 由 PlayLink 管理器准备；没有将网页测试冒充正式签名 APK 或实体设备测试。

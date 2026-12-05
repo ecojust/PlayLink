@@ -1,0 +1,20 @@
+✔ side impact damages victim and repeated contact is not counted every frame (5.079294ms)
+✔ front wall collision is protected; sideways wall collision costs life (0.315986ms)
+✔ suspension removes grass slowdown and oil causes spin (0.308425ms)
+✔ fuel is collected only once and restores life (0.306202ms)
+✔ co-op clear and final clear advance; continue restores current stage (2.683239ms)
+✔ later joins preserve ongoing combat and replicas preserve world state (0.441051ms)
+✔ invalid input rejected and finite axes are bounded (0.883324ms)
+✔ terminal state is frozen, including timers and inputs (0.240514ms)
+✔ versus ends at ten eliminations and names the winner (0.229829ms)
+✔ powerups have distinct effects and flags cannot exceed stage goal (2.386881ms)
+✔ all eight arenas enclose cars with walls and start on passable terrain (7.856491ms)
+✔ same input stream produces identical results (7.242525ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.873346
