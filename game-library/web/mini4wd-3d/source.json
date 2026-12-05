@@ -1,0 +1,35 @@
+{
+  "project": "激斗四驱车",
+  "author": "桔子桑",
+  "website": "https://games.b14f.com/four-wheel/index.html",
+  "repository": "https://github.com/ecojust/gamelink_web",
+  "revision": "bf1d1771a2a6c56eef6d76991a0758dbab0f8de5",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "src/gamesource/four-wheel/simulation.ts",
+      "sha256": "73e73c3e92e8112ae77ae92359a2ba75ecc7db9260703af4c8d0ed1e33c9d127",
+      "bytes": 16907
+    },
+    {
+      "path": "src/gamesource/four-wheel/renderer.ts",
+      "sha256": "25317990c20450cc9bb7393f15293b7494a62a79301f472f9310c969e1859918",
+      "bytes": 13600
+    },
+    {
+      "path": "src/gamesource/four-wheel/audio.ts",
+      "sha256": "e94ad343529218a89c0cab46409ed6c899c767cfd6cf8d85964ad9042217aa8d",
+      "bytes": 3630
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1877e621fd1f3208fe8412093f6a608066ad260c0d060113af0c70cb85d26089",
+      "bytes": 1066
+    },
+    {
+      "path": "scripts/test-four-wheel.mjs",
+      "sha256": "f052be1aa40aa25d301218c00ca4fc563ba9942fb3d41915acb81177e7955482",
+      "bytes": 4422
+    }
+  ]
+}

@@ -300,6 +300,21 @@
       ]
     },
     {
+      "id": "mini4wd-3d",
+      "zh": "激斗四驱车",
+      "en": "Mini 4WD Battle 3D",
+      "author": "桔子桑",
+      "category": "racing",
+      "kind": "project",
+      "files": [
+        {
+          "path": "web/mini4wd-3d/tv.html",
+          "bytes": 4470,
+          "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a"
+        }
+      ]
+    },
+    {
       "id": "starry-nightrider",
       "zh": "星夜骑行",
       "en": "Starry Nightrider",

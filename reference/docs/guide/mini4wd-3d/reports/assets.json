@@ -1,0 +1,98 @@
+{
+  "id": "mini4wd-3d",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "web/mini4wd-3d/LICENSE.txt",
+      "bytes": 1066,
+      "sha256": "1877e621fd1f3208fe8412093f6a608066ad260c0d060113af0c70cb85d26089"
+    },
+    {
+      "path": "web/mini4wd-3d/README.md",
+      "bytes": 3499,
+      "sha256": "0aacf26a9e12a0463dc6dfb8ef4ade48a0dd39314a30efd0050202c0e6401e35"
+    },
+    {
+      "path": "web/mini4wd-3d/android-entry.html",
+      "bytes": 4470,
+      "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a"
+    },
+    {
+      "path": "web/mini4wd-3d/audio.js",
+      "bytes": 4512,
+      "sha256": "bb03b4b921568cb8c212f624bc4c118b6df6d8daee3cca71f70e8e6cb4187681"
+    },
+    {
+      "path": "web/mini4wd-3d/game-config.json",
+      "bytes": 559,
+      "sha256": "82f2cf896a96350afbb4ad218d47858559ed65c5bd4ed5b15efa4230cf4a0318"
+    },
+    {
+      "path": "web/mini4wd-3d/game.js",
+      "bytes": 23236,
+      "sha256": "5732f76d64ed4e51b2d2fc7bd35b12a25b3d5c7450d5ba2654cd53a25a5fd811"
+    },
+    {
+      "path": "web/mini4wd-3d/renderer.js",
+      "bytes": 20555,
+      "sha256": "fc062bc27d9830dce5edff73f134b391d1109e49b240bfa0064a24f2e32fef6a"
+    },
+    {
+      "path": "web/mini4wd-3d/simulation.js",
+      "bytes": 19242,
+      "sha256": "53888962f32332b4f5ff838b12ea4b1a7fd83a11242d6d4dfab80b4b28c5ba20"
+    },
+    {
+      "path": "web/mini4wd-3d/source.json",
+      "bytes": 1096,
+      "sha256": "9632e8b7dad9b5987a85436bba5db67d072d90262e1837797110e32324697af6"
+    },
+    {
+      "path": "web/mini4wd-3d/style.css",
+      "bytes": 10919,
+      "sha256": "3f1fcc682b2c7447bc251e61be9dd386c6759f6b20dcc7d07c33f742b74bf9cd"
+    },
+    {
+      "path": "web/mini4wd-3d/thumb.png",
+      "bytes": 145476,
+      "sha256": "c887cc56d1fd2de79082803d9834141117a288701a6c1716cb6922ac7d1ee8cd"
+    },
+    {
+      "path": "web/mini4wd-3d/tv.html",
+      "bytes": 4470,
+      "sha256": "6c4f7ac5bdb9836924fc009beb256ebec4fd0cfc46da4b1442476e134718f18a"
+    },
+    {
+      "path": "web/mini4wd-3d/vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "web/mini4wd-3d/vendor/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    }
+  ],
+  "shared": [
+    {
+      "path": "web/pc-bridge.js",
+      "bytes": 6137,
+      "sha256": "c0e7336f4b3dabdbe7cfb338d78c3f11a711e548053761b75a172db00b499a70"
+    },
+    {
+      "path": "web/playlink-gamepad.js",
+      "bytes": 17102,
+      "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d"
+    },
+    {
+      "path": "web/web-host.css",
+      "bytes": 4970,
+      "sha256": "5097f52bf4656e1832f333739589e1a153b1c3396aab7e6175b405cda7a29127"
+    },
+    {
+      "path": "web/web-host.js",
+      "bytes": 3039,
+      "sha256": "e1a0eeeaff4267385784052d52ebf7e824b6bd6809838079858cd421fe4641f8"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "metrics": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "bodyOverflow": false,
+      "panel": {
+        "x": 320,
+        "y": 86,
+        "width": 640,
+        "height": 582,
+        "scrollHeight": 580,
+        "clientHeight": 578
+      },
+      "noticeInNormalFlow": true,
+      "roomNoticeOverlap": false
+    },
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "bodyOverflow": false,
+      "panel": {
+        "x": 170,
+        "y": 60,
+        "width": 620,
+        "height": 442,
+        "scrollHeight": 455,
+        "clientHeight": 438
+      },
+      "noticeInNormalFlow": true,
+      "roomNoticeOverlap": false
+    },
+    {
+      "viewport": [
+        720,
+        480
+      ],
+      "bodyOverflow": false,
+      "panel": {
+        "x": 50,
+        "y": 60,
+        "width": 620,
+        "height": 382,
+        "scrollHeight": 455,
+        "clientHeight": 378
+      },
+      "noticeInNormalFlow": true,
+      "roomNoticeOverlap": false
+    }
+  ],
+  "errors": []
+}

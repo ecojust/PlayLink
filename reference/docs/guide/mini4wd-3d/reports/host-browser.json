@@ -1,0 +1,54 @@
+{
+  "tests": [
+    {
+      "name": "Android entry accepts native room info and nondefault Wi-Fi port",
+      "passed": true,
+      "detail": {
+        "roomUIOnly": true,
+        "qrFixtureIsNotScannable": true
+      }
+    },
+    {
+      "name": "Wi-Fi host snapshots start and drive through the real shared SDK",
+      "passed": true,
+      "detail": [
+        {
+          "id": "player-1",
+          "x": 0,
+          "z": 0,
+          "gas": false,
+          "brake": false
+        }
+      ]
+    },
+    {
+      "name": "Native system suspend clears input and explicit continue is required",
+      "passed": true
+    },
+    {
+      "name": "Host transport change to phone cancels old inputs and updates identity",
+      "passed": true
+    },
+    {
+      "name": "Network callback pauses and refreshes room address",
+      "passed": true
+    },
+    {
+      "name": "GPU context loss pauses and restoration does not auto-resume",
+      "passed": true
+    },
+    {
+      "name": "A USB START forwarded by both native host and Gamepad API acts once",
+      "passed": true
+    },
+    {
+      "name": "Host checks produce no JavaScript failures",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "physicalControllerTested": false,
+  "qrScanned": false
+}

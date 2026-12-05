@@ -100,13 +100,13 @@
 
 <!-- game-index:start -->
 
-**60 款游戏**
+**61 款游戏**
 
-[竞速与体育（19）](#controller-racing) · [动作、角色扮演与探索（15）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
+[竞速与体育（20）](#controller-racing) · [动作、角色扮演与探索（15）](#controller-action) · [飞行模拟（1）](#controller-flight) · [平台、弹幕与街机（8）](#controller-arcade) · [策略、塔防与卡牌（4）](#controller-strategy) · [解谜与益智（13）](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### 竞速与体育（19）
+### 竞速与体育（20）
 
 <table>
   <tr>
@@ -135,9 +135,9 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>狂野追逐</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html"><img src="game-library/web/mini4wd-3d/thumb.png" width="180" alt=""><br>激斗四驱车</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starry-nightrider/tv.html"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>星夜骑行</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/tachyon-sprint/tv.html"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>超光速冲刺</a></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 
