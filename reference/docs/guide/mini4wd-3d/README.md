@@ -57,3 +57,12 @@ python3 tools/pc-games/update-library-catalog.py --library /absolute/path/to/tem
 ```
 
 复制回仓库前必须核对其他游戏清单不变；不能删除真实源目录或静默省略已经登记的游戏。
+
+## 公开发布
+
+- [在线试玩](https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.0.0)
+- 实现 [PR #221](https://github.com/ecojust/PlayLink/pull/221) 已合入 master；冻结游戏实现 `6c5b345c3d5ab6b35b3ea83689f430d1c574e7bc`。
+- Pages 发布提交 `9803c77bd02a63ec47e160e2367148cd7bd5a08a`；[部署任务 47543935568](https://github.com/ecojust/PlayLink/actions/runs/47543935568) 成功。
+- 重新下载游戏的 14 个文件及共享手柄 SDK，15 个文件的大小和 SHA256 全部符合冻结收据，公开首页已包含游戏卡片：[资源核验](reports/publication.json)。
+- 从公开入口以正常键盘开局和驾驶，无 JavaScript/HTTP 错误：[线上检查](reports/published-browser.json)、[线上画面](reports/published-1280.png)。
+- 复查命令：`python3 tools/mini4wd-3d/verify-public.py`、`node tools/mini4wd-3d/published.mjs`。线上哈希检查成功不替代实体设备验收。
