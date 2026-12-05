@@ -1,0 +1,165 @@
+name: Publish PlayLink Android phone preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Successful Android phone build run from a master push
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: publish-android-phone
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'ecojust/PlayLink' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Verify build provenance
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN_ID: ${{ inputs.build_run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          repository = os.environ['REPOSITORY']
+          run_id = os.environ['BUILD_RUN_ID']
+          assert repository == 'ecojust/PlayLink'
+          assert re.fullmatch(r'[1-9][0-9]{0,19}', run_id), 'Expected a numeric build run ID'
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repository}/{path}'], text=True))
+          workflow = api('actions/workflows/android-phone.yml')
+          run = api(f'actions/runs/{run_id}')
+          assert run['workflow_id'] == workflow['id'], 'Not an Android phone workflow run'
+          assert run['path'] == '.github/workflows/android-phone.yml', 'Unexpected workflow path'
+          assert run['status'] == 'completed' and run['conclusion'] == 'success', 'Build must have succeeded'
+          assert run['event'] == 'push' and run['head_branch'] == 'master', 'Only master push builds can be published'
+          assert run['head_repository']['full_name'] == repository, 'Unexpected source repository'
+          source = run['head_sha']
+          assert re.fullmatch(r'[0-9a-f]{40}', source), 'Invalid source SHA'
+          comparison = api(f'compare/{source}...master')
+          assert comparison['status'] in ('ahead', 'identical'), 'Build source is no longer in master history'
+          artifacts = api(f'actions/runs/{run_id}/artifacts?per_page=100')
+          signed = [item for item in artifacts['artifacts'] if item['name'] == 'playlink-android-signed']
+          assert len(signed) == 1 and not signed[0]['expired'], 'Expected one available signed artifact'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'run_id={run_id}\nsource_sha={source}\nartifact_id={signed[0]["id"]}\n')
+          print(f'Validated Android phone build {run_id} at {source}')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ steps.build.outputs.artifact_id }}
+          merge-multiple: true
+          run-id: ${{ steps.build.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: signed
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: build-tools;34.0.0
+      - name: Verify signed APK and publish a preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SOURCE_SHA: ${{ steps.build.outputs.source_sha }}
+          BUILD_RUN_ID: ${{ steps.build.outputs.run_id }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess, sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from resource_catalog import apk_info, expected_release_certificate
+          repository = os.environ['REPOSITORY']
+          source = os.environ['SOURCE_SHA']
+          folder = Path('signed')
+          files = list(folder.rglob('*'))
+          assert len(files) == 3 and all(p.is_file() and not p.is_symlink() and p.parent == folder for p in files), 'Unexpected artifact contents'
+          receipt = json.loads((folder/'build-info.json').read_text())
+          assert receipt['sourceSha'] == source, 'Artifact source does not match the validated build'
+          version = receipt['versionName']
+          assert isinstance(version, str) and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), 'Invalid app version'
+          apk = folder / f'playlink-android-{version}.apk'
+          assert set(p.name for p in files) == {apk.name, 'build-info.json', 'SHA256SUMS.txt'}
+          tools = Path(os.environ['ANDROID_HOME']) / 'build-tools/34.0.0'
+          identity = apk_info(apk, tools)
+          assert identity['packageName'] == 'com.ecojust.playlink.mobile', 'Unexpected package'
+          assert identity['versionCode'] > 0 and identity['versionName'] == version
+          for field, actual in identity.items():
+              assert receipt.get(field) == actual, f'APK receipt mismatch: {field}'
+          assert identity['certificateSha256'] == expected_release_certificate(Path.cwd(), identity), 'Unexpected release certificate'
+          assert receipt.get('physicalPhoneTested') is False, 'Review physical-device claims before publishing'
+          assert (folder/'SHA256SUMS.txt').read_text() == f'{identity["sha256"]}  {apk.name}\n', 'Checksum manifest mismatch'
+          subprocess.run([str(tools/'zipalign'), '-c', '-p', '4', str(apk)], check=True)
+          tag = f'android-phone-v{version}'
+          def gh(*args):
+              return subprocess.check_output(['gh', *args], text=True)
+          def require_absent(endpoint):
+              result = subprocess.run(['gh', 'api', endpoint], capture_output=True, text=True)
+              assert result.returncode != 0, f'Already exists; refusing to overwrite: {endpoint}'
+              assert 'HTTP 404' in result.stderr, f'Could not check existing release/tag: {result.stderr}'
+          def releases_for_tag():
+              lines = gh('api', '--paginate', f'repos/{repository}/releases?per_page=100', '--jq', '.[] | @json')
+              releases = [json.loads(line) for line in lines.splitlines() if line.strip()]
+              return [item for item in releases if item['tag_name'] == tag]
+          # The releases/tags endpoint cannot reliably find draft releases.
+          assert not releases_for_tag(), 'Release or draft already exists; refusing to overwrite'
+          require_absent(f'repos/{repository}/git/ref/tags/{tag}')
+          notes = Path(os.environ['RUNNER_TEMP']) / 'android-phone-release-notes.md'
+          notes.write_text(f'''PlayLink 安卓手机版 {version} 预览版，支持 Android 8.0 及以上。
+
+          - 在手机上浏览游戏库、搜索游戏并直接联网游玩，无需电脑或电视。
+          - 提供屏幕方向摇杆、A/B/X/Y/START 按键，支持横屏与游戏自身的蓝牙／USB 手柄输入。
+          - APK 使用 PlayLink 固定发布证书签名；下载 `{apk.name}` 后安装。
+
+          首版需要联网加载游戏，不提供完整离线下载。请保持 Android System WebView 更新。已通过构建、原生导航规则、触控协议及浏览器回归；尚未完成实体手机和全部游戏的逐款兼容性验收，复杂 3D 游戏性能因机型而异。卸载或清除应用数据会删除本机存档。
+
+          源码：`{source}` · [构建与签名记录](https://github.com/{repository}/actions/runs/{os.environ['BUILD_RUN_ID']})
+          APK SHA-256：`{identity['sha256']}`
+          ''')
+          # Create a new lightweight tag explicitly; never reuse or move an existing tag.
+          created_tag = json.loads(subprocess.check_output(
+              ['gh', 'api', f'repos/{repository}/git/refs', '--method', 'POST', '--input', '-'],
+              input=json.dumps({'ref': f'refs/tags/{tag}', 'sha': source}), text=True))
+          assert created_tag['object']['type'] == 'commit' and created_tag['object']['sha'] == source
+          gh('release', 'create', tag, '--repo', repository, '--target', source, '--verify-tag',
+             '--title', f'PlayLink Android {version} Preview', '--notes-file', str(notes),
+             '--draft', '--prerelease', '--latest=false')
+          # No --clobber: previously uploaded assets must never be silently replaced.
+          gh('release', 'upload', tag, *[str(p) for p in sorted(files)], '--repo', repository)
+          matches = releases_for_tag()
+          assert len(matches) == 1, 'Expected exactly one draft release'
+          release = matches[0]
+          assert release['draft'] and release['prerelease']
+          tag_ref = json.loads(gh('api', f'repos/{repository}/git/ref/tags/{tag}'))
+          assert tag_ref['object']['type'] == 'commit' and tag_ref['object']['sha'] == source
+          assert {asset['name'] for asset in release['assets']} == {p.name for p in files}, 'Release assets mismatch'
+          # Verify bytes served by GitHub before exposing the draft release publicly.
+          with tempfile.TemporaryDirectory() as temporary:
+              gh('release', 'download', tag, '--repo', repository, '--dir', temporary)
+              for item in files:
+                  downloaded = Path(temporary) / item.name
+                  assert downloaded.is_file() and hashlib.sha256(downloaded.read_bytes()).digest() == hashlib.sha256(item.read_bytes()).digest(), f'Uploaded bytes mismatch: {item.name}'
+          gh('release', 'edit', tag, '--repo', repository, '--draft=false', '--prerelease', '--latest=false')
+          published = json.loads(gh('api', f'repos/{repository}/releases/{release["id"]}'))
+          assert not published['draft'] and published['prerelease']
+          tag_ref = json.loads(gh('api', f'repos/{repository}/git/ref/tags/{tag}'))
+          assert tag_ref['object']['type'] == 'commit' and tag_ref['object']['sha'] == source, 'Published tag source mismatch'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write(f'Published [{tag}]({published["html_url"]})\n\nAPK SHA-256: `{identity["sha256"]}`\n')
+          print(published['html_url'])
+          PY
