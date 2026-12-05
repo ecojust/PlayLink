@@ -113,8 +113,9 @@ jobs:
               assert result.returncode != 0, f'Already exists; refusing to overwrite: {endpoint}'
               assert 'HTTP 404' in result.stderr, f'Could not check existing release/tag: {result.stderr}'
           def releases_for_tag():
-              pages = json.loads(gh('api', '--paginate', '--slurp', f'repos/{repository}/releases?per_page=100'))
-              return [item for page in pages for item in page if item['tag_name'] == tag]
+              lines = gh('api', '--paginate', f'repos/{repository}/releases?per_page=100', '--jq', '.[] | @json')
+              releases = [json.loads(line) for line in lines.splitlines() if line.strip()]
+              return [item for item in releases if item['tag_name'] == tag]
           # The releases/tags endpoint cannot reliably find draft releases.
           assert not releases_for_tag(), 'Release or draft already exists; refusing to overwrite'
           require_absent(f'repos/{repository}/git/ref/tags/{tag}')
@@ -143,7 +144,9 @@ jobs:
           matches = releases_for_tag()
           assert len(matches) == 1, 'Expected exactly one draft release'
           release = matches[0]
-          assert release['draft'] and release['prerelease'] and release['target_commitish'] == source
+          assert release['draft'] and release['prerelease']
+          tag_ref = json.loads(gh('api', f'repos/{repository}/git/ref/tags/{tag}'))
+          assert tag_ref['object']['type'] == 'commit' and tag_ref['object']['sha'] == source
           assert {asset['name'] for asset in release['assets']} == {p.name for p in files}, 'Release assets mismatch'
           # Verify bytes served by GitHub before exposing the draft release publicly.
           with tempfile.TemporaryDirectory() as temporary:
