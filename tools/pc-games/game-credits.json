@@ -354,5 +354,11 @@
     "titleEn": "Harbor Kitchen",
     "author": "PlayLink",
     "source": "https://github.com/ecojust/PlayLink/tree/master/game-library/web/harbor-kitchen"
+  },
+  "mini4wd-3d": {
+    "title": "激斗四驱车",
+    "titleEn": "Mini 4WD Battle 3D",
+    "author": "桔子桑",
+    "source": "https://games.b14f.com/four-wheel/index.html"
   }
 }

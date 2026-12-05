@@ -100,13 +100,13 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
 
 <!-- game-index:start -->
 
-**60 games**
+**61 games**
 
-[Racing and sports (19)](#controller-racing) · [Action, RPGs and exploration (15)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
+[Racing and sports (20)](#controller-racing) · [Action, RPGs and exploration (15)](#controller-action) · [Flight simulation (1)](#controller-flight) · [Platformers, bullet hell and arcade (8)](#controller-arcade) · [Strategy, tower defense and card games (4)](#controller-strategy) · [Puzzles and brainteasers (13)](#controller-puzzle)
 
 <a id="controller-racing"></a>
 
-### Racing and sports (19)
+### Racing and sports (20)
 
 <table>
   <tr>
@@ -135,9 +135,9 @@ Game controllers connect through the PlayLink Wi-Fi controller protocol. Custom 
   </tr>
   <tr>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/maad-maxxing/tv.html"><img src="game-library/web/maad-maxxing/thumb.png" width="180" alt=""><br>MAAD MAXXING</a></td>
+    <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html"><img src="game-library/web/mini4wd-3d/thumb.png" width="180" alt=""><br>Mini 4WD Battle 3D</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/starry-nightrider/tv.html"><img src="game-library/web/starry-nightrider/thumb.png" width="180" alt=""><br>Starry Nightrider</a></td>
     <td align="center" valign="top" width="207"><a href="https://ecojust.github.io/PlayLink/games/tachyon-sprint/tv.html"><img src="game-library/web/tachyon-sprint/thumb.png" width="180" alt=""><br>Tachyon Sprint</a></td>
-    <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
 

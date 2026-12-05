@@ -1,0 +1,211 @@
+{
+  "tests": [
+    {
+      "name": "English system and legacy language query keep Chinese game UI",
+      "passed": true,
+      "durationMs": 8211,
+      "detail": {
+        "width": 1280,
+        "height": 720,
+        "documentOverflow": false,
+        "arena": {
+          "x": 0,
+          "y": 68,
+          "width": 1280,
+          "height": 618
+        },
+        "menu": {
+          "scrollHeight": 540,
+          "clientHeight": 540
+        }
+      }
+    },
+    {
+      "name": "Keyboard selects and starts from the normal menu",
+      "passed": true,
+      "durationMs": 4413
+    },
+    {
+      "name": "Keyboard steering and acceleration move the actual car",
+      "passed": true,
+      "durationMs": 3603,
+      "detail": {
+        "before": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 9,
+          "z": 11.685117809874665,
+          "vx": 2.9447522449168143e-16,
+          "vz": 4.80914537475959,
+          "angle": 1.5707963267948966,
+          "hp": 100,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 0,
+          "turbo": 0,
+          "suspension": false,
+          "star": 1.2500000000000027,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": ""
+        },
+        "after": {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 8.996015979520834,
+          "z": 23.972832438112754,
+          "vx": -0.6189889598413866,
+          "vz": 0.3873081484750518,
+          "angle": 1.5707963267948966,
+          "hp": 100,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 0,
+          "turbo": 0,
+          "suspension": false,
+          "star": 0.0500000000000021,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": "cpu-1"
+        }
+      }
+    },
+    {
+      "name": "Brake slows the car and pause freezes the simulation",
+      "passed": true,
+      "durationMs": 6478
+    },
+    {
+      "name": "Camera switching and actual gameplay capture",
+      "passed": true,
+      "durationMs": 6170
+    },
+    {
+      "name": "Blur pauses without retaining throttle; user explicitly resumes",
+      "passed": true,
+      "durationMs": 4140
+    },
+    {
+      "name": "Campaign checkpoint survives a reload",
+      "passed": true,
+      "durationMs": 4878
+    },
+    {
+      "name": "Two standard controllers navigate menu and start without mouse",
+      "passed": true,
+      "durationMs": 21456
+    },
+    {
+      "name": "Split-screen controllers independently accelerate and steer",
+      "passed": true,
+      "durationMs": 16232,
+      "detail": [
+        {
+          "id": "player-1",
+          "name": "玩家1",
+          "bot": false,
+          "x": 11.75064391461278,
+          "z": 70.12657823130503,
+          "vx": 4.6496077419754127e-7,
+          "vz": 6.69129910069717,
+          "angle": 1.5707963267948966,
+          "hp": 90,
+          "score": 0,
+          "kills": 0,
+          "paint": "#42b9ef",
+          "model": 1,
+          "turbo": 0,
+          "suspension": false,
+          "star": 0,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": "cpu-4"
+        },
+        {
+          "id": "player-2",
+          "name": "玩家2",
+          "bot": false,
+          "x": 38.74324533875931,
+          "z": 13.059536678201889,
+          "vx": 10.094156193312195,
+          "vz": -0.00001598041883374809,
+          "angle": 2.3382335453098526e-15,
+          "hp": 100,
+          "score": 0,
+          "kills": 0,
+          "paint": "#f3c44d",
+          "model": 0,
+          "turbo": 0,
+          "suspension": false,
+          "star": 0,
+          "spin": 0,
+          "hurt": 0,
+          "dead": 0,
+          "attacker": "cpu-3"
+        }
+      ]
+    },
+    {
+      "name": "Disconnect keeps the other controller in its original seat and freezes play",
+      "passed": true,
+      "durationMs": 8827
+    },
+    {
+      "name": "960x540 split gameplay and menu have no page overflow",
+      "passed": true,
+      "durationMs": 9261,
+      "detail": {
+        "width": 960,
+        "height": 540,
+        "documentOverflow": false,
+        "arena": {
+          "x": 0,
+          "y": 50,
+          "width": 960,
+          "height": 462
+        },
+        "menu": {
+          "scrollHeight": 0,
+          "clientHeight": 0
+        }
+      }
+    },
+    {
+      "name": "720x480 connection layout remains bounded",
+      "passed": true,
+      "durationMs": 3410,
+      "detail": {
+        "width": 720,
+        "height": 480,
+        "documentOverflow": false,
+        "arena": {
+          "x": 0,
+          "y": 50,
+          "width": 720,
+          "height": 402
+        },
+        "menu": {
+          "scrollHeight": 336,
+          "clientHeight": 336
+        }
+      }
+    },
+    {
+      "name": "No page or HTTP failures during desktop input checks",
+      "passed": true,
+      "durationMs": 0
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "physicalControllerTested": false
+}

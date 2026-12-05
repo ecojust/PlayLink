@@ -1,0 +1,20 @@
+{
+  "id": "mini4wd-3d",
+  "name": "激斗四驱车",
+  "nameEn": "Mini 4WD Battle 3D",
+  "category": "racing",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "players": 2,
+  "actions": 2,
+  "actionA": "加速 / 确认",
+  "actionAEn": "加速 / 确认",
+  "actionB": "刹车",
+  "actionBEn": "刹车",
+  "actionY": "切换镜头",
+  "actionYEn": "切换镜头",
+  "phoneControllerButtons": 9,
+  "upstream": "https://github.com/ecojust/gamelink_web",
+  "upstreamCommit": "bf1d1771a2a6c56eef6d76991a0758dbab0f8de5",
+  "upstreamPath": "src/gamesource/four-wheel"
+}
