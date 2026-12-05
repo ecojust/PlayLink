@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.putrtvstore.CatalogRepositoryTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:45:57" hostname="runnervmdxvd2" time="2.642">
+  <properties/>
+  <testcase name="sameFileReceivesSnapshotIdentityButChangedFilesStayUnverified" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="1.231"/>
+  <testcase name="marketUrlsKeepNamesEncodedAndRedirectsInsideSource" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="1.037"/>
+  <testcase name="freshUnknownPackagesAndLaunchersHaveTheirOwnFileIdentity" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.038"/>
+  <testcase name="cancellationNeverOpensNetworkOrPretendsRefreshSucceeded" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.029"/>
+  <testcase name="getMustMatchTheValidatorUsedForConditionalDownload" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.031"/>
+  <testcase name="oldCacheKeepsNonGameAppsForFreshAndOfflineLoads" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.071"/>
+  <testcase name="firstOfflineLaunchUsesInspectedMarketPackages" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.043"/>
+  <testcase name="offlineUsesLastCompleteListingAndOnlineRemovalsReplaceIt" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.076"/>
+  <testcase name="rejectsInvalidValidatorsSizesPathsAndCrossFolderCovers" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.033"/>
+  <testcase name="optionalLogosCannotSuppressAnOtherwiseUsablePackage" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.026"/>
+  <testcase name="releasedMarketFilenamesUseCurrentDisplayNames" classname="com.ecojust.putrtvstore.CatalogRepositoryTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

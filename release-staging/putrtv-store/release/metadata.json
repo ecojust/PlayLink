@@ -1,0 +1,15 @@
+{
+  "packageName": "com.ecojust.putrtvstore",
+  "versionCode": 4,
+  "versionName": "0.1.3",
+  "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+  "bytes": 62213,
+  "sha256": "83dac7529fc49540ad0acc5a313fc36131dea28ca3b24a827d905a18d72970bc",
+  "sourceSha": "2afd17415c07ce9c60f1482884dea7af93cc48ec",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/47515733426",
+  "minSdk": 19,
+  "targetSdk": 29,
+  "signatureVerified": true,
+  "physicalTvTested": false,
+  "previewData": "simulated"
+}

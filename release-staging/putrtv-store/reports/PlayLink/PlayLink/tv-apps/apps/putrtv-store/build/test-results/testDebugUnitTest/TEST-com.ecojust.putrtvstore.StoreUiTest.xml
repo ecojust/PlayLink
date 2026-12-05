@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.putrtvstore.StoreUiTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:46:11" hostname="runnervmdxvd2" time="7.592">
+  <properties/>
+  <testcase name="addToHomeRemainsAvailableAndOldHomeHelpPointsToLaunchers" classname="com.ecojust.putrtvstore.StoreUiTest" time="4.121"/>
+  <testcase name="unavailableCatalogOffersRefreshWithoutFalseSuccess" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.172"/>
+  <testcase name="groupedVersionsKeepDistinctInstallStateAndCanSearchByProvider" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.226"/>
+  <testcase name="leavingDuringDownloadCancelsItAndReturnsToActionableDetails" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.256"/>
+  <testcase name="largePreviewsAndRemoteFocus" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.375"/>
+  <testcase name="pagingKeepsEveryAppReachableWithoutLoadingEntireCatalog" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.272"/>
+  <testcase name="chinesePreviewsAndRemoteFocus" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.268"/>
+  <testcase name="android44CanBrowseAndOpenDetails" classname="com.ecojust.putrtvstore.StoreUiTest" time="1.09"/>
+  <testcase name="offlineCatalogNeverClaimsApplicationsAreCurrentAndCanRecover" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.197"/>
+  <testcase name="sourcePermissionRequiresExplicitSettingsAndNeverStartsDownload" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.132"/>
+  <testcase name="remoteSearchUpdatesAndInstallStateRefresh" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.174"/>
+  <testcase name="launcherTabAndRestoredFileIdOpenTheMarketEntry" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.132"/>
+  <testcase name="englishPreviewsAndRemoteFocus" classname="com.ecojust.putrtvstore.StoreUiTest" time="0.175"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,176 @@
+{
+  "sourceSha": "2afd17415c07ce9c60f1482884dea7af93cc48ec",
+  "runId": "47515733426",
+  "runUrl": "https://github.com/ecojust/PlayLink/actions/runs/47515733426",
+  "buildResult": "success",
+  "signResult": "success",
+  "reportDownload": "success",
+  "files": [
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/reports/lint-results-debug.xml",
+      "bytes": 7762,
+      "sha256": "4c53d9de7468e33f6620689417f5460ea0cdf360360d72e32d2883cc5eaa2953"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.ApkInstallerTest.xml",
+      "bytes": 3134,
+      "sha256": "8091811a9990a1acf3bc94e5b79cfa38bec9f0b4eb9d3151d3858d95cd099b2b"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.ApkProviderTest.xml",
+      "bytes": 1483,
+      "sha256": "74027963ce2bfe5a1d0fc055112656f836f98cf5b033379d9fe71e232fc2a0a7"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.CatalogRepositoryTest.xml",
+      "bytes": 1923,
+      "sha256": "a6a0b898e5e8bb872160065805980a03ad7d6c7b3a863e0b4874b2f46a4f537d"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.InstalledAppsTest.xml",
+      "bytes": 3803,
+      "sha256": "bb3f8ce4b19ba058e17a1adc02c15475b2ce14c72fe0f433ddd0015eb0e63fed"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.LauncherIntegrationTest.xml",
+      "bytes": 760,
+      "sha256": "0221f3d80f924d0965c7f17d50f9a2ce6d37f4e8078e1819435d5ed6b0ca3eec"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.MarketDirectoryTest.xml",
+      "bytes": 2108,
+      "sha256": "153ed77b6093791d695d695b1aae1f2289b7d27e2413b3920360cdfa453c502c"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.StoreCatalogTest.xml",
+      "bytes": 457,
+      "sha256": "0d9ffde9db7edd9664e08ddb118473f218d21256dd4cc0320fa8863606673539"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.StoreDownloaderTest.xml",
+      "bytes": 2216,
+      "sha256": "a06efff30f88f804bbcaea6a5afb9eecc82fb3b400fe9fc99c968dd1e030a2ec"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.StoreNetworkTlsTest.xml",
+      "bytes": 1421,
+      "sha256": "869fe4db4a43328ec876af649355d3c937037d9cc5ff7660504f5d134ca490e9"
+    },
+    {
+      "path": "reports/PlayLink/PlayLink/tv-apps/apps/putrtv-store/build/test-results/testDebugUnitTest/TEST-com.ecojust.putrtvstore.StoreUiTest.xml",
+      "bytes": 2005,
+      "sha256": "e6492908426d16880813a6eee8c388d9366b367877b6e589a29a06bc3c0ecbfe"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-build.log",
+      "bytes": 7649,
+      "sha256": "de244ba2a7a74fbfa23adace98d24304567a68c424f352679556750d201c7e02"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store-1280.png",
+      "bytes": 56793,
+      "sha256": "7bc18cd81c0c713fe1c3fe94e6c05b4c66afb9e9fdd61d4f11492bbb054bf1ce"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store-detail-1280.png",
+      "bytes": 27197,
+      "sha256": "a129749f1c9e5198d535733f01fcbbf3058901e7ed20e829b950392e4a583549"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store-detail.en.png",
+      "bytes": 23028,
+      "sha256": "7ddd793828f667aabfb4683a58ceae3898f86a4e98d63c5027be59ff0cf74fcc"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store-detail.png",
+      "bytes": 27197,
+      "sha256": "a129749f1c9e5198d535733f01fcbbf3058901e7ed20e829b950392e4a583549"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store-updates-1280.png",
+      "bytes": 43386,
+      "sha256": "89af338563e707090950bbe892bd0a234699acbe54389b877dc5928a0360b533"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store-updates.en.png",
+      "bytes": 34904,
+      "sha256": "e4acfed70a2f67e3ef51642065ed7eb6ad83437e549e20297fc9e3f2f86e13ea"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store-updates.png",
+      "bytes": 40469,
+      "sha256": "29d5992aa1d0a9bfd3d83fcdcd62a016bce8f847237321f8f1c26cc643c545d7"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store.en.png",
+      "bytes": 50770,
+      "sha256": "859ee509bcf3c47bcbd28defead75636afb682bac149da8eed4f7b7cb4f19a5d"
+    },
+    {
+      "path": "reports/_temp/putrtv-store-previews/putrtv-store.png",
+      "bytes": 53657,
+      "sha256": "bd22c9b4288b623ab7eb537a964814010c5a186d0c8d3b1d48042bf287375dea"
+    },
+    {
+      "path": "release/putrtv-store-0.1.3.apk",
+      "bytes": 62213,
+      "sha256": "83dac7529fc49540ad0acc5a313fc36131dea28ca3b24a827d905a18d72970bc"
+    },
+    {
+      "path": "release/metadata.json",
+      "bytes": 542,
+      "sha256": "2c0b7b46602d7750addf7f92bb04eacd8aaf78cb1ecb10210d15585d2eb8788d"
+    },
+    {
+      "path": "release/SHA256SUMS.txt",
+      "bytes": 89,
+      "sha256": "38fae66587d027d16df01c4fbe2f73e398761cdebde62f613f3b26e9b9e9de33"
+    },
+    {
+      "path": "release/previews/putrtv-store-1280.png",
+      "bytes": 56793,
+      "sha256": "7bc18cd81c0c713fe1c3fe94e6c05b4c66afb9e9fdd61d4f11492bbb054bf1ce"
+    },
+    {
+      "path": "release/previews/putrtv-store-detail-1280.png",
+      "bytes": 27197,
+      "sha256": "a129749f1c9e5198d535733f01fcbbf3058901e7ed20e829b950392e4a583549"
+    },
+    {
+      "path": "release/previews/putrtv-store-detail.en.png",
+      "bytes": 23028,
+      "sha256": "7ddd793828f667aabfb4683a58ceae3898f86a4e98d63c5027be59ff0cf74fcc"
+    },
+    {
+      "path": "release/previews/putrtv-store-detail.png",
+      "bytes": 27197,
+      "sha256": "a129749f1c9e5198d535733f01fcbbf3058901e7ed20e829b950392e4a583549"
+    },
+    {
+      "path": "release/previews/putrtv-store-updates-1280.png",
+      "bytes": 43386,
+      "sha256": "89af338563e707090950bbe892bd0a234699acbe54389b877dc5928a0360b533"
+    },
+    {
+      "path": "release/previews/putrtv-store-updates.en.png",
+      "bytes": 34904,
+      "sha256": "e4acfed70a2f67e3ef51642065ed7eb6ad83437e549e20297fc9e3f2f86e13ea"
+    },
+    {
+      "path": "release/previews/putrtv-store-updates.png",
+      "bytes": 40469,
+      "sha256": "29d5992aa1d0a9bfd3d83fcdcd62a016bce8f847237321f8f1c26cc643c545d7"
+    },
+    {
+      "path": "release/previews/putrtv-store.en.png",
+      "bytes": 50770,
+      "sha256": "859ee509bcf3c47bcbd28defead75636afb682bac149da8eed4f7b7cb4f19a5d"
+    },
+    {
+      "path": "release/previews/putrtv-store.png",
+      "bytes": 53657,
+      "sha256": "bd22c9b4288b623ab7eb537a964814010c5a186d0c8d3b1d48042bf287375dea"
+    }
+  ],
+  "skipped": []
+}
