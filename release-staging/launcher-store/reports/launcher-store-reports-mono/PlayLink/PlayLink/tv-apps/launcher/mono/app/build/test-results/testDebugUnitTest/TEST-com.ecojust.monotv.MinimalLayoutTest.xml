@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.monotv.MinimalLayoutTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:44:32" hostname="ip-10-0-128-178" time="4.265">
+  <properties/>
+  <testcase name="homeCardsFitSmallTelevision" classname="com.ecojust.monotv.MinimalLayoutTest" time="3.737"/>
+  <testcase name="applicationPageRendersEightPlaceholders" classname="com.ecojust.monotv.MinimalLayoutTest" time="0.288"/>
+  <testcase name="homeRendersSixCardsAndCompactNavigation" classname="com.ecojust.monotv.MinimalLayoutTest" time="0.24"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.pixeltv.SvgRenderingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:45:03" hostname="runnervmdxvd2" time="5.586">
+  <properties/>
+  <testcase name="compactCommandsRemainVisibleAndNamed" classname="com.ecojust.pixeltv.SvgRenderingTest" time="5.101"/>
+  <testcase name="shippedAppVectorsHaveVisibleInk" classname="com.ecojust.pixeltv.SvgRenderingTest" time="0.087"/>
+  <testcase name="iconOnlyCommandSurfacesStayStableAcrossRepeatedLayouts" classname="com.ecojust.pixeltv.SvgRenderingTest" time="0.357"/>
+  <testcase name="currentColorSvgProducesPixelsIndependentOfLabelColor" classname="com.ecojust.pixeltv.SvgRenderingTest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

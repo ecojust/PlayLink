@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.novatv.LauncherLayoutTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:45:03" hostname="ip-10-0-135-101" time="4.375">
+  <properties/>
+  <testcase name="systemCoordinatesReturnToCanonicalBasisAfterScreenRoundTrip" classname="com.ecojust.novatv.LauncherLayoutTest" time="1.966"/>
+  <testcase name="providerAppliesAndResetsUserLayoutWithoutChangingSystem" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.382"/>
+  <testcase name="hundredApplicationsWithLongChineseLabelsRemainWithinProtocolBudget" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.297"/>
+  <testcase name="downAndUpPageSwitchesFollowNavigationJson" classname="com.ecojust.novatv.LauncherLayoutTest" time="1.105"/>
+  <testcase name="userActionsRequireInstalledLaunchableNonSystemAppsAndSvgIsBounded" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.083"/>
+  <testcase name="providerIsShellProtectedAndReturnsV5" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.055"/>
+  <testcase name="defaultsExposeUniformUsersAndSystemAndEveryComponentHasAction" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.053"/>
+  <testcase name="previousV4UserLayoutMigratesWithoutMovingUserCards" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.032"/>
+  <testcase name="pageBackgroundsAreIndependentAndLegacyUserBlocksMigrate" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.064"/>
+  <testcase name="upgradesPreviousV5SystemAndPreservesCustomUsersAndBackground" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.117"/>
+  <testcase name="userPositionScreenAndSvgDriveRealViewsAndSystemCannotMove" classname="com.ecojust.novatv.LauncherLayoutTest" time="0.22"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>
