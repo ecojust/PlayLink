@@ -26,7 +26,7 @@
 
 首轮三车型检查的双人部分让 2P 从起点一直向下，正常撞上树体，未达到预期位移而超时。保留 [原脚本](../../../../../tools/mini4wd-3d/archive/vehicle-browser-attempt1.mjs)、原报告和 [失败画面](reports/vehicles-failure.png)；仅把 2P 路线改成向右驶过空旷地带，未改游戏或内部状态。首轮 `battle-dragon-1280.png` 在截图时车辆正常损坏，不能作为可见模型证据；`battle-dragon-960.png` 中车辆已正常复位，外观结合独立美术图及双人重测核对。详见 [独立审查](review.md)。
 
-双人路线重测未复跑已通过的三款单人流程，生产资产 SHA256 与首轮一致。独立车模近景用于检查车尾排气等细节；实际游戏中树冠会按正常遮挡关系覆盖车辆，例如双人重测的 2P 停车位置。宿主/GPU 检查全部通过。合并及网页部署完成后补记公开核验信息。
+双人路线重测未复跑已通过的三款单人流程，生产资产 SHA256 与首轮一致。独立车模近景用于检查车尾排气等细节；实际游戏中树冠会按正常遮挡关系覆盖车辆，例如双人重测的 2P 停车位置。宿主/GPU 检查全部通过。[PR #223](https://github.com/ecojust/PlayLink/pull/223) 已合并；冻结实现 `fa9fbdc4f5873a74c02ff6a24acde18e381fa6b9`，已核对 master `9e11b613f7915e6d59c19b43073d931085a13d67` 中的游戏、工具及证据一致。
 
 浏览器运行于 Linux Chromium 软件 WebGL。`physicalTvTested: false`、`physicalPhoneTested: false`、`physicalControllerTested: false`；软件结果不代表真实设备帧率或实体扫码。此次没有构建或发布正式签名 APK。
 
@@ -44,3 +44,12 @@ MINI4WD_VEHICLE_SCOPE=split MINI4WD_QA_OUTPUT=/absolute/new/split-dir node tools
 浏览器检查通过正常菜单、键盘、标准 Gamepad API 模拟器或原生输入快照操作，不写入战斗状态。近景美术检视若单独构建车模，会明确标注，不能代替正常游玩证据。
 
 受管目录生成沿用 [1.0.0 已记录的临时库步骤](../README.md#失败记录与复验边界)，仅排除基线中没有游戏配置且未登记的 `cozy-kitchen`，不改该目录或全库工具；复制目录前比较其余游戏与共享资源完全不变。
+
+## 公开发布
+
+- [1.1.0 试玩](https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.1.0)。
+- Pages 发布提交：`8970c7cd073e4cb45d2348de346e110947ff9c23`，仅更新本款的六个新增/变更文件，共享 SDK 与其他游戏保持原样。
+- [部署任务 47545642941](https://github.com/ecojust/PlayLink/actions/runs/47545642941) 成功；[任务收据](reports/deployment.json)。
+- [16 个公开资源核验](reports/publication.json)全部通过：15 个游戏文件及共享 SDK 的大小/SHA256 与冻结收据完全一致，公开游戏卡片存在。
+- 从 [公开入口](https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.1.0)正常键盘开局、加速和驾驶通过，无 JavaScript/HTTP 错误；[线上报告](reports/published-browser.json)、[线上实玩画面](reports/published-1280.png)。
+- 复核公开文件：`MINI4WD_QA_OUTPUT=reference/docs/guide/mini4wd-3d/1.1.0/reports python3 tools/mini4wd-3d/verify-public.py`；复测浏览器时用新输出目录，并设置 `MINI4WD_PUBLIC_URL=https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.1.0`。
