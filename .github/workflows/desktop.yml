@@ -190,7 +190,9 @@ jobs:
       - name: Check and build frontend
         run: npm run build
       - name: Test game input bridge
-        run: node --test ../tools/pc-games/test_bridge.cjs ../tools/pc-games/test_horizon_engine.cjs
+        run: |
+          node --test ../tools/pc-games/test_bridge.cjs ../tools/pc-games/test_horizon_engine.cjs ../playlink-joystick/test-gamepad.cjs
+          node --experimental-strip-types --test tests/physical-gamepads.mjs
       - name: Test subnet comparison
         run: npm run test:network
       - name: Test read-only TV compatibility probe

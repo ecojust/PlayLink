@@ -20,6 +20,8 @@ const controls = PlayLinkGamepad.connect({
 
 管理器的游戏卡片通过父窗口转发输入，导入的本地游戏通过 `puretvSocket` 接收输入。使用 Android Game Kit 宿主的游戏从原生房间接收 Wi-Fi 和扫码手机手柄输入；已有游戏也可以通过 `PureGameHost.snapshot()` 获取 SDK 保留的移动、瞄准双摇杆值和短按。电脑上的标准 USB／蓝牙手柄也由 SDK 读取，十字键和左摇杆都能控制方向。需要双摇杆、模拟扳机或扩展按钮的游戏可在每帧调用 `PlayLinkGamepad.getGamepads()` 获取原始设备数组，沿用自己的键位映射。使用 `puretvSocket` 的电视 APK 通过原生宿主转发 USB／蓝牙手柄。
 
+新版桌面源码由客户端统一采集 USB／蓝牙输入并送入同一个手柄房间，游戏继续使用上述接口。宿主状态中的 `systemGamepads:true` 表示客户端负责实体手柄；SDK 不再重复读取同一设备。`getGamepads()` 返回宿主标准化的按钮和模拟轴，断开或失焦时清空输入。未使用新版客户端的独立网页仍保留原生 Gamepad API 读取。非标准映射设备需先在客户端「手柄测试」完成九键设置；只有操作系统／WebView 能识别的设备才能配置。
+
 示例中的 `setMovingLeft`、`addPoints` 和 `showPlayers` 由游戏实现。仓库附带两个可以从管理器直接打开的游戏示例。[果园贪吃蛇](../desktop/docs/examples/snake/) · [五步冲线](../desktop/docs/examples/button-race/)
 
 | 接口 | 用法 |

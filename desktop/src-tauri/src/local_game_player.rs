@@ -1,11 +1,21 @@
 //! Serve catalog downloads and user-selected folders on separate loopback origins.
+use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::fs::File;
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{Cursor, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, RwLock};
 use tauri::Manager;
 use tiny_http::{Header, Method, Request, Response, Server};
+
+const GAMEPAD_SDK: &[u8] = include_bytes!("../../../playlink-joystick/playlink-gamepad.js");
+const PC_BRIDGE: &[u8] = include_bytes!("../../../tools/pc-games/pc-bridge.js");
+// SDK shipped by 998a3fc (desktop 0.10.9). Upgrade this exact imported SDK only;
+// a project's modified or independently implemented same-name script is its own asset.
+const LEGACY_SDK_SHA256: &str = "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d";
+
+trait GameAsset: Read + Seek + Send {}
+impl<T: Read + Seek + Send> GameAsset for T {}
 #[derive(Clone, Copy, PartialEq)]
 enum Source {
     Downloaded,
@@ -239,6 +249,33 @@ fn asset(game: &MountedGame, relative: &str, source: Source) -> Option<File> {
     File::open(file).ok()
 }
 
+fn served_asset(
+    game: &MountedGame,
+    relative: &str,
+    source: Source,
+) -> Option<(Box<dyn GameAsset>, u64)> {
+    // Validate the mount and its existing path before considering bundled runtimes.
+    // The verified download stays unchanged on disk; only the desktop response uses
+    // the runtime matching the client's input protocol.
+    let mut file = asset(game, relative, source)?;
+    let len = file.metadata().ok()?.len();
+    let bundled = match (source, relative) {
+        (Source::Downloaded, "playlink-gamepad.js") => Some(GAMEPAD_SDK),
+        (Source::Downloaded, "pc-bridge.js") => Some(PC_BRIDGE),
+        (Source::UserFolder, "playlink-gamepad.js") if len <= 131_072 => {
+            let mut bytes = Vec::new();
+            file.read_to_end(&mut bytes).ok()?;
+            file.seek(SeekFrom::Start(0)).ok()?;
+            (format!("{:x}", Sha256::digest(&bytes)) == LEGACY_SDK_SHA256).then_some(GAMEPAD_SDK)
+        }
+        _ => None,
+    };
+    match bundled {
+        Some(bytes) => Some((Box::new(Cursor::new(bytes)), bytes.len() as u64)),
+        None => Some((Box::new(file), len)),
+    }
+}
+
 fn mime(path: &str) -> &'static str {
     let decoded = percent_encoding::percent_decode_str(path).decode_utf8_lossy();
     let extension = decoded
@@ -327,15 +364,10 @@ fn serve(
         .read()
         .ok()
         .and_then(|mounts| mounts.get(token).cloned());
-    let Some(mut file) = game.and_then(|game| asset(&game, relative, source)) else {
+    let Some((mut file, len)) = game.and_then(|game| served_asset(&game, relative, source)) else {
         let _ = request.respond(Response::empty(404));
         return;
     };
-    let Ok(metadata) = file.metadata() else {
-        let _ = request.respond(Response::empty(404));
-        return;
-    };
-    let len = metadata.len();
     let mut response =
         if let Some(range) = request.headers().iter().find(|h| h.field.equiv("Range")) {
             let Some((start, end)) = byte_range(range.value.as_str(), len) else {
@@ -394,6 +426,113 @@ fn serve(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn downloaded_games_receive_client_runtimes_without_mutating_the_download() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path();
+        std::fs::create_dir_all(root.join("web/example")).unwrap();
+        for name in ["playlink-gamepad.js", "pc-bridge.js"] {
+            std::fs::write(root.join("web").join(name), "old shared runtime").unwrap();
+            std::fs::write(root.join("web/example").join(name), "game-specific script").unwrap();
+        }
+        let player = Player::default();
+        let base = player
+            .mount(
+                "example".into(),
+                root.into(),
+                &root.join("port"),
+                Source::Downloaded,
+            )
+            .unwrap();
+        let client = reqwest::blocking::Client::builder()
+            .no_proxy()
+            .build()
+            .unwrap();
+        for (name, expected) in [
+            ("playlink-gamepad.js", GAMEPAD_SDK),
+            ("pc-bridge.js", PC_BRIDGE),
+        ] {
+            let url = format!("{base}{name}");
+            let response = client.get(&url).send().unwrap();
+            assert_eq!(response.status(), 200);
+            assert_eq!(response.headers()["Content-Type"], "application/javascript");
+            assert_eq!(response.bytes().unwrap().as_ref(), expected);
+            let response = client.head(&url).send().unwrap();
+            assert_eq!(
+                response.headers()["Content-Length"],
+                expected.len().to_string()
+            );
+            assert!(response.bytes().unwrap().is_empty());
+            let response = client
+                .get(&url)
+                .header("Range", "bytes=1-8")
+                .send()
+                .unwrap();
+            assert_eq!(response.status(), 206);
+            assert_eq!(response.bytes().unwrap().as_ref(), &expected[1..9]);
+            assert_eq!(
+                std::fs::read(root.join("web").join(name)).unwrap(),
+                b"old shared runtime"
+            );
+            assert_eq!(
+                client
+                    .get(format!("{base}example/{name}"))
+                    .send()
+                    .unwrap()
+                    .text()
+                    .unwrap(),
+                "game-specific script"
+            );
+        }
+        assert_eq!(
+            client
+                .get(format!("{base}other/playlink-gamepad.js"))
+                .send()
+                .unwrap()
+                .status(),
+            404
+        );
+        assert_eq!(
+            client
+                .get(format!("{base}playlink-gamepad.js"))
+                .header("Host", "elsewhere.invalid")
+                .send()
+                .unwrap()
+                .status(),
+            403
+        );
+        let origin = base.split("/games/").next().unwrap();
+        assert_eq!(
+            client
+                .get(format!("{origin}/games/unknown/playlink-gamepad.js"))
+                .send()
+                .unwrap()
+                .status(),
+            404
+        );
+    }
+
+    #[test]
+    fn imported_custom_runtimes_are_preserved_and_missing_assets_stay_missing() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().canonicalize().unwrap();
+        let game = MountedGame {
+            id: "example".into(),
+            root: root.clone(),
+        };
+        for name in ["playlink-gamepad.js", "pc-bridge.js"] {
+            assert!(served_asset(&game, name, Source::UserFolder).is_none());
+            std::fs::write(root.join(name), "custom project runtime").unwrap();
+            let (mut content, len) = served_asset(&game, name, Source::UserFolder).unwrap();
+            let mut bytes = Vec::new();
+            content.read_to_end(&mut bytes).unwrap();
+            assert_eq!(len, bytes.len() as u64);
+            assert_eq!(bytes, b"custom project runtime");
+            assert!(served_asset(&game, &format!("../{name}"), Source::UserFolder).is_none());
+        }
+    }
+
     #[test]
     fn project_http_streams_files_and_releases_only_the_matching_session() {
         let temp = tempfile::tempdir().unwrap();

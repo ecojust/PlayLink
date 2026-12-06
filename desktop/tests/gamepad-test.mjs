@@ -16,6 +16,94 @@ async function expectPressed(dialog, label, pressed) {
 }
 
 export async function checkGamepadTest(check, withoutAdb) {
+  await check('gamepad tester calibrates an unknown controller and saves only a complete released sequence', async page => {
+    await page.evaluate(() => {
+      window.pads = [{index:0, id:'Hello Kitty Wireless Controller', connected:true, mapping:'',
+        buttons:Array.from({length:12}, () => ({pressed:false, value:0})), axes:[0, 0]}];
+      Object.defineProperty(navigator, 'getGamepads', {value:() => window.pads});
+    });
+    await openTester(page);
+    const dialog = tester(page);
+    const status = dialog.locator('[data-mapping-status]');
+    await status.filter({hasText:'这个手柄需要先设置按键'}).waitFor();
+    assert.equal(await dialog.locator('[data-mapping-device]').isVisible(), false, 'One device needs no selector');
+    const savedProfiles = () => page.evaluate(() => Object.entries(localStorage).filter(([,value]) => {
+      try { return !!JSON.parse(value).bindings; } catch { return false; }
+    }));
+    await dialog.locator('[data-mapping-setup]').click();
+    await page.evaluate(() => { window.pads[0].buttons[0] = {pressed:true, value:1}; });
+    await dialog.locator('[data-mapping-begin]').click();
+    // A held action cannot be accepted as the neutral starting point.
+    assert.equal(await dialog.locator('[data-mapping-begin]').isVisible(), true);
+    await page.evaluate(() => { window.pads[0].buttons[0] = {pressed:false, value:0}; });
+    await dialog.locator('[data-mapping-begin]').click();
+    const keys = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'START', 'A', 'B', 'X', 'Y'];
+    for (let index = 0; index < keys.length; index++) {
+      await status.filter({hasText:`${keys[index]} · ${index + 1}/9`}).waitFor();
+      await page.evaluate(index => { window.pads[0].buttons[index] = {pressed:true, value:1}; }, index);
+      await status.filter({hasText:'松开按键，并让摇杆回到原位。'}).waitFor();
+      assert.equal((await savedProfiles()).length, 0, 'Do not save an incomplete or still-held mapping');
+      await page.evaluate(index => { window.pads[0].buttons[index] = {pressed:false, value:0}; }, index);
+    }
+    await status.filter({hasText:'按键已保存，进入游戏即可使用。'}).waitFor();
+    assert.equal((await savedProfiles()).length, 1);
+    const latestPhysical = () => window.__gameCommands.filter(call => call.command === 'update_system_gamepads').at(-1);
+    await page.waitForFunction(() => window.__gameCommands.some(call => call.command === 'update_system_gamepads' &&
+      call.pads[0]?.id === 'Hello Kitty Wireless Controller' && call.pads[0].buttons[0] === 0));
+    // Raw button 5 was learned as A; the client forwards the standard A slot through its host bridge.
+    await page.evaluate(() => { window.pads[0].buttons[5] = {pressed:true, value:1}; });
+    await page.waitForFunction(() => window.__gameCommands.filter(call => call.command === 'update_system_gamepads').at(-1)?.pads[0]?.buttons[0] === 1);
+    await page.evaluate(() => window.__emitMcp('tauri://blur', null));
+    await page.waitForFunction(() => window.__gameCommands.filter(call => call.command === 'update_system_gamepads').at(-1)?.pads.length === 0);
+    await page.evaluate(() => window.__emitMcp('tauri://focus', null));
+    await page.waitForFunction(() => window.__gameCommands.filter(call => call.command === 'update_system_gamepads').at(-1)?.pads[0]?.buttons[0] === 0);
+    await page.evaluate(() => { window.pads[0].buttons[5] = {pressed:false, value:0}; });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await page.evaluate(() => { window.pads[0].buttons[5] = {pressed:true, value:1}; });
+    await page.waitForFunction(() => window.__gameCommands.filter(call => call.command === 'update_system_gamepads').at(-1)?.pads[0]?.buttons[0] === 1);
+    await dialog.locator('[data-close-gamepad]').click();
+    await page.waitForFunction(() => window.__gameCommands.some(call => call.command === 'stop_game_controllers' && call.session === '1'));
+    assert.deepEqual((await page.evaluate(latestPhysical)).pads, [], 'Closing the tester releases a held button');
+    await page.evaluate(() => { window.pads[0].buttons[5] = {pressed:false, value:0}; });
+    // Reopening preserves the completed mapping.
+    await trigger(page).click();
+    await status.filter({hasText:'按键已保存，进入游戏即可使用。'}).waitFor();
+    await dialog.locator('[data-mapping-reset]').click();
+    await status.filter({hasText:'这个手柄需要先设置按键'}).waitFor();
+    assert.equal((await savedProfiles()).length, 0);
+  }, withoutAdb());
+
+  await check('gamepad tester cancels partial calibration when a selected controller disconnects', async page => {
+    await page.evaluate(() => {
+      const pad = (index,id) => ({index,id,connected:true,mapping:'',
+        buttons:Array.from({length:10}, () => ({pressed:false,value:0})),axes:[0,0]});
+      window.pads = [pad(0,'First controller'), pad(1,'Second controller')];
+      Object.defineProperty(navigator, 'getGamepads', {value:() => window.pads});
+    });
+    await openTester(page);
+    const dialog = tester(page), select = dialog.locator('[data-mapping-device]');
+    await select.waitFor();
+    await select.selectOption({label:'#2 · Second controller'});
+    await dialog.locator('[data-mapping-setup]').click();
+    await dialog.locator('[data-mapping-begin]').click();
+    assert.equal(await select.isDisabled(), true);
+    await page.evaluate(() => { window.pads[0].buttons[0] = {pressed:true,value:1}; });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await dialog.locator('[data-mapping-status]').filter({hasText:'UP · 1/9'}).waitFor();
+    await page.evaluate(() => { window.pads[1] = null; });
+    await dialog.locator('[data-mapping-status]').filter({hasText:'手柄已断开，未保存本次设置。'}).waitFor();
+    assert.equal(await dialog.locator('[data-mapping-cancel]').isVisible(), false);
+    // The remaining controller can start over; cancel never creates a partial profile.
+    await page.evaluate(() => { window.pads[0].buttons[0] = {pressed:false,value:0}; });
+    await dialog.locator('[data-mapping-setup]').click();
+    await dialog.locator('[data-mapping-begin]').click();
+    await dialog.locator('[data-mapping-cancel]').click();
+    await dialog.locator('[data-mapping-status]').filter({hasText:'这个手柄需要先设置按键'}).waitFor();
+    assert.equal(await page.evaluate(() => Object.values(localStorage).some(value => {
+      try { return !!JSON.parse(value).bindings; } catch { return false; }
+    })), false);
+  }, null);
+
   await check('gamepad tester follows live buttons, axes and disconnection on the games page', async page => {
     await page.evaluate(() => {
       window.pads = [null, null];

@@ -81,7 +81,12 @@
           (!!seat.player.buttons[key] || seat.pending[key]);
       }
       seat.pending = neutral();
-      players.push(mappedPlayer(seat.player, buttons, seat.epoch));
+      // Snapshot-only ports recognize the existing nine-key "wifi" family.
+      // Raw-input ports keep "gamepad" and read normalized sticks/triggers via
+      // PlayLinkGamepad.getGamepads(), preserving their original analog controls.
+      const player = readSystem && seat.player.transport === 'gamepad'
+        ? {...seat.player, transport: 'wifi'} : seat.player;
+      players.push(mappedPlayer(player, buttons, seat.epoch));
     }
     if (readSystem) {
       const taken = new Set(players.filter(p => p.connected).map(p => p.id));

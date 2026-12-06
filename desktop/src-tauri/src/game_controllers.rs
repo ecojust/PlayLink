@@ -15,6 +15,109 @@ const PORT: u16 = 63485;
 pub const KEYS: [&str; 9] = ["UP", "DOWN", "LEFT", "RIGHT", "START", "A", "B", "X", "Y"];
 const MAX_LINE: usize = 1024;
 const IDLE_LIMIT: Duration = Duration::from_secs(15);
+const SYSTEM_IDLE_LIMIT: Duration = Duration::from_secs(2);
+
+/// Canonical browser Gamepad values, supplied only by the local client command.
+/// The TCP protocol intentionally cannot impersonate this source.
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct SystemGamepad {
+    pub id: String,
+    pub index: u32,
+    pub buttons: Vec<f64>,
+    pub axes: Vec<f64>,
+}
+
+impl SystemGamepad {
+    fn validate(&self) -> bool {
+        !self.id.is_empty()
+            && self.id.len() <= 512
+            && !self.id.chars().any(char::is_control)
+            && self.index <= 31
+            && self.buttons.len() <= 64
+            && self.axes.len() <= 8
+            && self
+                .buttons
+                .iter()
+                .all(|v| v.is_finite() && (0.0..=1.0).contains(v))
+            && self
+                .axes
+                .iter()
+                .all(|v| v.is_finite() && (-1.0..=1.0).contains(v))
+    }
+}
+
+struct SystemInput {
+    pad: SystemGamepad,
+    connected: bool,
+    blocked_buttons: Vec<bool>,
+    blocked_axes: Vec<bool>,
+}
+
+impl SystemInput {
+    fn new(pad: SystemGamepad) -> Self {
+        Self {
+            blocked_buttons: pad.buttons.iter().map(|v| *v > 0.5).collect(),
+            blocked_axes: pad.axes.iter().map(|v| v.abs() > 0.2).collect(),
+            pad,
+            connected: true,
+        }
+    }
+
+    fn update(&mut self, pad: SystemGamepad) {
+        self.blocked_buttons.resize(pad.buttons.len(), false);
+        self.blocked_axes.resize(pad.axes.len(), false);
+        for (blocked, value) in self.blocked_buttons.iter_mut().zip(&pad.buttons) {
+            *blocked &= *value > 0.5;
+        }
+        for (blocked, value) in self.blocked_axes.iter_mut().zip(&pad.axes) {
+            *blocked &= value.abs() > 0.2;
+        }
+        self.pad = pad;
+    }
+
+    fn button(&self, index: usize) -> f64 {
+        if self.connected && !self.blocked_buttons.get(index).copied().unwrap_or(false) {
+            self.pad.buttons.get(index).copied().unwrap_or(0.0)
+        } else {
+            0.0
+        }
+    }
+
+    fn axis(&self, index: usize) -> f64 {
+        if self.connected && !self.blocked_axes.get(index).copied().unwrap_or(false) {
+            self.pad.axes.get(index).copied().unwrap_or(0.0)
+        } else {
+            0.0
+        }
+    }
+
+    fn keys(&self) -> [bool; 9] {
+        let pressed = |index| self.button(index) > 0.5;
+        [
+            pressed(12) || self.axis(1) < -0.5,
+            pressed(13) || self.axis(1) > 0.5,
+            pressed(14) || self.axis(0) < -0.5,
+            pressed(15) || self.axis(0) > 0.5,
+            pressed(9),
+            pressed(0),
+            pressed(1),
+            pressed(2),
+            pressed(3),
+        ]
+    }
+
+    fn snapshot(&self) -> Value {
+        let buttons: Vec<_> = (0..self.pad.buttons.len())
+            .map(|i| {
+                let value = self.button(i);
+                json!({"value":value,"pressed":value > 0.5})
+            })
+            .collect();
+        let axes: Vec<_> = (0..self.pad.axes.len()).map(|i| self.axis(i)).collect();
+        json!({"id":self.pad.id,"index":self.pad.index,"connected":self.connected,
+            "mapping":"standard","buttons":buttons,"axes":axes})
+    }
+}
 
 #[derive(Deserialize)]
 struct Message {
@@ -38,9 +141,37 @@ struct Seat {
     held: [bool; 9],
     blocked: [bool; 9],
     counts: [u64; 9],
+    system: Option<SystemInput>,
 }
 
 impl Seat {
+    fn connected(&self) -> bool {
+        self.owner.is_some() || self.system.as_ref().is_some_and(|input| input.connected)
+    }
+
+    fn update_system(&mut self, pad: SystemGamepad) -> bool {
+        let input = self.system.as_mut().expect("system seat");
+        if input.pad == pad {
+            return false;
+        }
+        input.update(pad);
+        let held = input.keys();
+        for (index, pressed) in held.iter().enumerate() {
+            if *pressed && !self.held[index] {
+                self.counts[index] += 1;
+            }
+        }
+        self.held = held;
+        true
+    }
+
+    fn disconnect_system(&mut self) {
+        self.system.as_mut().expect("system seat").connected = false;
+        self.held.fill(false);
+        self.blocked.fill(false);
+        self.epoch += 1;
+    }
+
     fn button(&mut self, msg: &Message) -> Result<bool, &'static str> {
         let key = KEYS
             .iter()
@@ -73,11 +204,16 @@ impl Seat {
             buttons.insert(key.to_string(), json!(self.held[i] && !self.blocked[i]));
             counters.insert(key.to_string(), json!(self.counts[i]));
         }
-        json!({
-            "id": number, "connected": self.owner.is_some(), "controllerId": self.controller,
-            "session": self.epoch.to_string(), "transport": "wifi", "inputActive": true,
-            "cancelSeq": self.epoch, "buttons": buttons, "buttonCounters": counters
-        })
+        let mut state = json!({
+            "id": number, "connected": self.connected(), "controllerId": self.controller,
+            "session": self.epoch.to_string(), "transport": if self.system.is_some() {"gamepad"} else {"wifi"},
+            "inputActive": true, "cancelSeq": self.epoch, "buttons": buttons, "buttonCounters": counters
+        });
+        if let Some(ref input) = self.system {
+            state["source"] = json!("gamepad");
+            state["gamepad"] = input.snapshot();
+        }
+        state
     }
 }
 
@@ -85,9 +221,81 @@ struct Room {
     session: String,
     revision: u64,
     seats: Vec<Seat>,
+    system_gamepads: bool,
+    system_updated: Option<Instant>,
 }
 
 impl Room {
+    fn update_system_gamepads(&mut self, pads: Vec<SystemGamepad>) -> Result<(), String> {
+        // Validate the whole batch before changing any seat or extending its lease.
+        if pads.len() > 8
+            || pads.iter().any(|pad| !pad.validate())
+            || pads
+                .iter()
+                .enumerate()
+                .any(|(i, pad)| pads[..i].iter().any(|p| p.index == pad.index))
+        {
+            return Err("Invalid system gamepad state".into());
+        }
+        self.system_updated = Some(Instant::now());
+        if !self.system_gamepads {
+            self.system_gamepads = true;
+            self.revision += 1;
+        }
+        for seat in &mut self.seats {
+            if seat.system.as_ref().is_some_and(|input| {
+                input.connected
+                    && !pads
+                        .iter()
+                        .any(|pad| pad.index == input.pad.index && pad.id == input.pad.id)
+            }) {
+                seat.disconnect_system();
+                self.revision += 1;
+            }
+        }
+        for pad in pads {
+            let existing = self.seats.iter().position(|seat| {
+                seat.system
+                    .as_ref()
+                    .is_some_and(|input| input.pad.index == pad.index && input.pad.id == pad.id)
+            });
+            let Some(index) =
+                existing.or_else(|| self.seats.iter().position(|seat| !seat.connected()))
+            else {
+                // A connected Wi-Fi or physical player owns the seat until it leaves.
+                continue;
+            };
+            let seat = &mut self.seats[index];
+            if seat.connected() {
+                self.revision += u64::from(seat.update_system(pad));
+            } else {
+                *seat = Seat {
+                    controller: format!("gamepad-{}", pad.index),
+                    epoch: seat.epoch + 1,
+                    system: Some(SystemInput::new(pad)),
+                    ..Seat::default()
+                };
+                self.revision += 1;
+            }
+        }
+        Ok(())
+    }
+
+    fn expire_system_gamepads(&mut self, now: Instant) {
+        if self
+            .system_updated
+            .is_some_and(|last| now.saturating_duration_since(last) >= SYSTEM_IDLE_LIMIT)
+        {
+            for seat in &mut self.seats {
+                if seat.system.as_ref().is_some_and(|input| input.connected) {
+                    seat.disconnect_system();
+                    self.revision += 1;
+                }
+            }
+            self.system_updated = None;
+        }
+    }
+
     fn handle(&mut self, connection: u64, msg: &Message) -> Result<(), &'static str> {
         let id = &msg.controller_id;
         if id.is_empty()
@@ -111,8 +319,8 @@ impl Room {
                 let index = self
                     .seats
                     .iter()
-                    .position(|seat| seat.controller == *id)
-                    .or_else(|| self.seats.iter().position(|seat| seat.owner.is_none()))
+                    .position(|seat| seat.system.is_none() && seat.controller == *id)
+                    .or_else(|| self.seats.iter().position(|seat| !seat.connected()))
                     .ok_or("controller_busy")?;
                 let seat = &mut self.seats[index];
                 *seat = Seat {
@@ -161,7 +369,8 @@ impl Room {
             .map(|(i, s)| s.snapshot(i + 1))
             .collect();
         json!({"session": self.session, "revision": self.revision, "inputEnabled": true,
-            "connections": self.seats.iter().filter(|s| s.owner.is_some()).count(), "players": players})
+            "systemGamepads": self.system_gamepads,
+            "connections": self.seats.iter().filter(|s| s.connected()).count(), "players": players})
     }
 }
 
@@ -332,6 +541,8 @@ impl Server {
             session,
             revision: 0,
             seats: (0..players).map(|_| Seat::default()).collect(),
+            system_gamepads: false,
+            system_updated: None,
         }));
         let browser = local_game
             .map(|(_, origin)| {
@@ -348,6 +559,7 @@ impl Server {
             .spawn(move || {
                 let mut peers: Vec<Peer> = Vec::new();
                 let mut next_id: u64 = 0;
+                let mut published_revision = 0;
                 loop {
                     if let Ok((socket, _)) = listener.accept() {
                         if peers.len() < 8 && socket.set_nonblocking(true).is_ok() {
@@ -364,7 +576,7 @@ impl Server {
                     }
                     let changed = {
                         let mut room = state.lock().unwrap();
-                        let revision = room.revision;
+                        room.expire_system_gamepads(Instant::now());
                         peers.retain_mut(|peer| {
                             if peer.poll(&mut room).is_ok() {
                                 return true;
@@ -372,7 +584,12 @@ impl Server {
                             room.leave(peer.id);
                             false
                         });
-                        (revision != room.revision).then(|| room.snapshot())
+                        if published_revision != room.revision {
+                            published_revision = room.revision;
+                            Some(room.snapshot())
+                        } else {
+                            None
+                        }
                     };
                     if let Some(ref subscribers) = subscribers {
                         let mut subscribers = subscribers.lock().unwrap();
@@ -401,6 +618,13 @@ impl Server {
             worker: Some(worker),
             _discovery: discovery,
         })
+    }
+
+    pub fn update_system_gamepads(&self, pads: Vec<SystemGamepad>) -> Result<(), String> {
+        self.room
+            .lock()
+            .map_err(|_| "Controller state unavailable".to_string())?
+            .update_system_gamepads(pads)
     }
 
     pub fn snapshot(&self) -> Value {
@@ -602,6 +826,202 @@ mod tests {
             "controller_busy"
         );
         assert_eq!(server.snapshot()["players"][0]["controllerId"], "physical");
+    }
+
+    fn system_pad(index: u32) -> SystemGamepad {
+        SystemGamepad {
+            id: format!("Kitty controller {index}"),
+            index,
+            buttons: vec![0.0; 17],
+            axes: vec![0.0; 4],
+        }
+    }
+
+    fn room(players: usize) -> Room {
+        Room {
+            session: "test".into(),
+            revision: 0,
+            seats: (0..players).map(|_| Seat::default()).collect(),
+            system_gamepads: false,
+            system_updated: None,
+        }
+    }
+
+    #[test]
+    fn physical_inputs_keep_seats_counters_analog_and_release_on_disconnect() {
+        let mut room = room(2);
+        let mut pad = system_pad(4);
+        // A pressed attach is a baseline, including analog values read by advanced games.
+        pad.buttons[0] = 1.0;
+        pad.axes[0] = -0.9;
+        room.update_system_gamepads(vec![pad.clone()]).unwrap();
+        let state = room.snapshot();
+        assert_eq!(state["systemGamepads"], true);
+        assert_eq!(state["connections"], 1);
+        assert_eq!(state["players"][0]["transport"], "gamepad");
+        assert_eq!(state["players"][0]["buttons"]["A"], false);
+        assert_eq!(state["players"][0]["gamepad"]["buttons"][0]["value"], 0.0);
+        assert_eq!(state["players"][0]["gamepad"]["axes"][0], 0.0);
+        pad.buttons[0] = 0.0;
+        pad.axes[0] = 0.0;
+        room.update_system_gamepads(vec![pad.clone()]).unwrap();
+        for _ in 0..2 {
+            pad.buttons[0] = 1.0;
+            room.update_system_gamepads(vec![pad.clone()]).unwrap();
+            pad.buttons[0] = 0.0;
+            room.update_system_gamepads(vec![pad.clone()]).unwrap();
+        }
+        pad.axes = vec![0.75, -0.8, 0.3, -0.4];
+        pad.buttons[7] = 0.6;
+        room.update_system_gamepads(vec![pad.clone(), system_pad(1)])
+            .unwrap();
+        // Reordering browser enumeration must not move players.
+        room.update_system_gamepads(vec![system_pad(1), pad.clone()])
+            .unwrap();
+        let state = room.snapshot();
+        let p = &state["players"][0];
+        assert_eq!(p["controllerId"], "gamepad-4");
+        assert_eq!(p["gamepad"]["id"], "Kitty controller 4");
+        assert_eq!(p["buttonCounters"]["A"], 2);
+        assert_eq!(p["buttons"]["A"], false);
+        assert_eq!(p["buttons"]["RIGHT"], true);
+        assert_eq!(p["buttons"]["UP"], true);
+        assert_eq!(p["gamepad"]["axes"], json!([0.75, -0.8, 0.3, -0.4]));
+        assert_eq!(p["gamepad"]["buttons"][7]["value"], 0.6);
+        room.update_system_gamepads(vec![system_pad(1)]).unwrap();
+        let state = room.snapshot();
+        assert_eq!(state["players"][0]["connected"], false);
+        assert_eq!(state["players"][0]["buttons"]["RIGHT"], false);
+        assert_eq!(state["players"][0]["gamepad"]["connected"], false);
+        assert_eq!(
+            state["players"][0]["gamepad"]["axes"],
+            json!([0.0, 0.0, 0.0, 0.0])
+        );
+        assert_eq!(state["players"][1]["connected"], true);
+        let old_session = state["players"][0]["session"].clone();
+        room.update_system_gamepads(vec![pad, system_pad(1)])
+            .unwrap();
+        let state = room.snapshot();
+        assert_ne!(state["players"][0]["session"], old_session);
+        assert_eq!(state["players"][0]["buttons"]["RIGHT"], false);
+        assert_eq!(state["players"][0]["buttonCounters"]["A"], 0);
+    }
+
+    #[test]
+    fn physical_batches_validate_atomically_and_expire_without_renderer_heartbeat() {
+        let mut room = room(2);
+        room.update_system_gamepads(vec![system_pad(0)]).unwrap();
+        let mut pad = system_pad(0);
+        pad.buttons[0] = 1.0;
+        room.update_system_gamepads(vec![pad.clone()]).unwrap();
+        let before = room.snapshot();
+        let lease = room.system_updated;
+        for value in [f64::NAN, f64::INFINITY, -1.1, 1.1] {
+            let mut invalid = pad.clone();
+            invalid.axes[0] = value;
+            assert!(room.update_system_gamepads(vec![invalid]).is_err());
+        }
+        let mut invalid = pad.clone();
+        invalid.buttons[0] = 1.1;
+        assert!(room.update_system_gamepads(vec![invalid]).is_err());
+        let mut invalid = pad.clone();
+        invalid.id = "x".repeat(513);
+        assert!(room.update_system_gamepads(vec![invalid]).is_err());
+        let mut invalid = pad.clone();
+        invalid.index = 32;
+        assert!(room.update_system_gamepads(vec![invalid]).is_err());
+        assert!(room.update_system_gamepads(vec![pad.clone(), pad]).is_err());
+        assert_eq!(room.snapshot(), before);
+        assert_eq!(room.system_updated, lease);
+        room.expire_system_gamepads(lease.unwrap() + SYSTEM_IDLE_LIMIT);
+        let state = room.snapshot();
+        assert_eq!(state["systemGamepads"], true);
+        assert_eq!(state["connections"], 0);
+        assert_eq!(state["players"][0]["buttons"]["A"], false);
+        assert_eq!(
+            state["players"][0]["gamepad"]["buttons"][0]["pressed"],
+            false
+        );
+    }
+
+    #[test]
+    fn physical_and_wifi_share_seats_without_network_takeover() {
+        let mut room = room(2);
+        room.update_system_gamepads(vec![system_pad(0)]).unwrap();
+        let hello = |id: &str| Message {
+            kind: "hello".into(),
+            seq: 1,
+            controller_id: id.into(),
+            key: None,
+            pressed: None,
+            action: None,
+            _duration: 0,
+        };
+        room.handle(1, &hello("wireless")).unwrap();
+        assert_eq!(room.snapshot()["connections"], 2);
+        assert_eq!(room.handle(2, &hello("gamepad-0")), Err("controller_busy"));
+        room.update_system_gamepads(vec![system_pad(0), system_pad(1)])
+            .unwrap();
+        assert_eq!(room.snapshot()["players"][1]["controllerId"], "wireless");
+        room.leave(1);
+        room.update_system_gamepads(vec![system_pad(0), system_pad(1)])
+            .unwrap();
+        assert_eq!(room.snapshot()["players"][1]["controllerId"], "gamepad-1");
+    }
+
+    #[test]
+    fn physical_command_broadcasts_through_existing_websocket_and_event_channel() {
+        use tungstenite::client::IntoClientRequest;
+        let (tx, events) = std::sync::mpsc::channel();
+        let origin = "http://127.0.0.1:48735";
+        let server = Server::listen(1, vec![], 0, Some(("custom", origin)), move |state| {
+            let _ = tx.send(state);
+        })
+        .unwrap();
+        let mut request = server
+            .info
+            .web_socket_url
+            .as_deref()
+            .unwrap()
+            .into_client_request()
+            .unwrap();
+        request
+            .headers_mut()
+            .insert("Origin", origin.parse().unwrap());
+        let stream = TcpStream::connect(request.uri().authority().unwrap().as_str()).unwrap();
+        stream
+            .set_read_timeout(Some(Duration::from_secs(3)))
+            .unwrap();
+        let (mut ws, _) = tungstenite::client(request, stream).unwrap();
+        let mut read = || {
+            let message: Value =
+                serde_json::from_str(ws.read().unwrap().to_text().unwrap()).unwrap();
+            message["state"].clone()
+        };
+        assert_eq!(read()["connections"], 0);
+        server.update_system_gamepads(vec![system_pad(0)]).unwrap();
+        assert_eq!(read()["players"][0]["transport"], "gamepad");
+        assert_eq!(
+            events.recv_timeout(Duration::from_secs(3)).unwrap()["systemGamepads"],
+            true
+        );
+        let mut pad = system_pad(0);
+        pad.buttons[0] = 1.0;
+        pad.axes[2] = 0.4;
+        server.update_system_gamepads(vec![pad]).unwrap();
+        let state = read();
+        assert_eq!(state["players"][0]["buttons"]["A"], true);
+        assert_eq!(state["players"][0]["gamepad"]["axes"][2], 0.4);
+        assert_eq!(
+            events.recv_timeout(Duration::from_secs(3)).unwrap()["players"][0]["buttons"]["A"],
+            true
+        );
+        server.update_system_gamepads(vec![]).unwrap();
+        assert_eq!(read()["players"][0]["connected"], false);
+        assert_eq!(
+            events.recv_timeout(Duration::from_secs(3)).unwrap()["connections"],
+            0
+        );
     }
 
     #[test]

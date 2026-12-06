@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod app_logos;
 mod android_game_host;
+mod app_logos;
 mod app_store;
 mod client_install;
 mod client_updates;
@@ -1470,6 +1470,22 @@ fn stop_game_controllers(
 }
 
 #[tauri::command]
+fn update_system_gamepads(
+    session: String,
+    pads: Vec<game_controllers::SystemGamepad>,
+    controllers: tauri::State<'_, GameControllers>,
+) -> Result<(), String> {
+    controllers
+        .0
+        .lock()
+        .map_err(|_| "手柄服务不可用")?
+        .as_ref()
+        .filter(|server| server.info.session == session)
+        .ok_or_else(|| "手柄服务已关闭".to_string())?
+        .update_system_gamepads(pads)
+}
+
+#[tauri::command]
 fn game_controller_state(
     session: String,
     controllers: tauri::State<'_, GameControllers>,
@@ -1628,6 +1644,7 @@ fn main() {
             start_game_controllers,
             stop_game_controllers,
             game_controller_state,
+            update_system_gamepads,
             mcp_info,
             game_mcp_info
         ])
