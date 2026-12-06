@@ -1,0 +1,89 @@
+{
+  "testedCommit": "7cf8776ff168290e1fafdfe0f953c4c076add1a5",
+  "mergedCommit": "0304375a30bb6d6d741e593e4a0206c031a0fdd9",
+  "physicalPhoneTested": false,
+  "physicalTvTested": false,
+  "physicalControllerTested": false,
+  "formalReleasePublished": false,
+  "runs": [
+    {
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395",
+      "headSha": "7cf8776ff168290e1fafdfe0f953c4c076add1a5",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "linux-x64",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146162740583"
+        },
+        {
+          "name": "windows-x64",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146162740843"
+        },
+        {
+          "name": "macos-x64",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146162740871"
+        },
+        {
+          "name": "macos-arm64",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146162740904"
+        },
+        {
+          "name": "Verify unified release contract",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146162740923"
+        },
+        {
+          "name": "Android phone / build",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146162740926"
+        },
+        {
+          "name": "Android phone / sign",
+          "conclusion": "skipped",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146163379021"
+        },
+        {
+          "name": "offline-tv / offline",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146166773293"
+        },
+        {
+          "name": "Publish complete client release",
+          "conclusion": "skipped",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007395/job/146168062930"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007374",
+      "headSha": "7cf8776ff168290e1fafdfe0f953c4c076add1a5",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "build",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007374/job/146162718196"
+        },
+        {
+          "name": "Local HTTPS with Android 35 Keystore",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007374/job/146170426187"
+        },
+        {
+          "name": "Local HTTPS with Android 26 Keystore",
+          "conclusion": "success",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007374/job/146170426223"
+        },
+        {
+          "name": "Stage verified launcher and app resource inputs",
+          "conclusion": "skipped",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47675007374/job/146171508693"
+        }
+      ]
+    }
+  ]
+}
