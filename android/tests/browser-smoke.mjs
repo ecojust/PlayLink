@@ -56,7 +56,7 @@ try {
   // test, not an Android WebView or physical-device acceptance test.
   await page.route('https://localhost/**', async route => {
     const name = new URL(route.request().url()).pathname.slice(1);
-    if (!['index.html', 'app.js', 'controls.js', 'styles.css', 'catalog.json'].includes(name)) {
+    if (!['index.html', 'app.js', 'controls.js', 'styles.css', 'catalog.json', 'gamepad-settings.js', 'gamepad-settings.css'].includes(name)) {
       await route.fulfill({status:404, body:''});
       return;
     }

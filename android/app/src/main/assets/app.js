@@ -1,3 +1,4 @@
+import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-settings.js';
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -8,6 +9,9 @@
   let catalog, selectedCategory = '', current, sequence = 0, paused = false, catalogTimer;
   let nativeControllers = [];
   let stickPointer = null;
+
+  sensitivityShortcut(() => !current);
+  $('stick-settings-open').addEventListener('click', () => openSensitivity());
 
   function validCatalog(value) {
     const named = item => item && typeof item.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) &&
@@ -304,7 +308,7 @@
     frame.allow = "autoplay; gamepad; fullscreen 'none'";
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
     current.frame = frame;
-    current.url = `${url}?lang=zh&playlinkAttempt=${current.requestId}`;
+    current.url = sensitivityURL(`${url}?lang=zh&playlinkAttempt=${current.requestId}`);
     const active = current;
     frame.addEventListener('load', () => {
       if (current !== active || current.failed || current.loaded) return;

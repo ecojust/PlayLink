@@ -44,6 +44,7 @@ export async function checkGamepadTest(check, withoutAdb) {
     await page.evaluate(() => { window.padReadFails = true; });
     await dialog.getByText('当前环境无法读取 USB 或蓝牙手柄。').waitFor();
     await dialog.locator('[data-close-gamepad]').click();
+    await page.locator('[data-page=connect]').click(); // Library Start shortcut has its own polling.
     const polls = await page.evaluate(() => window.polls);
     await page.waitForTimeout(650);
     assert.equal(await page.evaluate(() => window.polls), polls, 'Closing cancels the pending retry');
@@ -196,6 +197,7 @@ export async function checkGamepadTest(check, withoutAdb) {
     await page.keyboard.press('Escape');
     await dialog.waitFor({state:'hidden'});
     await page.waitForFunction(() => document.activeElement?.matches('[data-test-gamepad]'));
+    await page.locator('[data-page=connect]').click();
     const stoppedAt = await page.evaluate(() => window.polls);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.equal(await page.evaluate(() => window.polls), stoppedAt);
@@ -204,6 +206,7 @@ export async function checkGamepadTest(check, withoutAdb) {
       window.pads[1] = {index:1, id:'Arcade stick', connected:true, mapping:'',
         buttons:[{value:1, pressed:true, touched:true}], axes:[]};
     });
+    await page.locator('[data-page=games]').click();
     await trigger(page).press('Enter');
     await dialog.waitFor();
     await page.waitForFunction(previous => window.polls > previous, stoppedAt);

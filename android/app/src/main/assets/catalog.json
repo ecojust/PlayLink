@@ -36,13 +36,13 @@
   "shared": [
     {
       "path": "web/pc-bridge.js",
-      "bytes": 6553,
-      "sha256": "ccdc79afa08e99b9ac8ae32c7c97e7f426c5149e8e5ff9ae86a9d75b5ef5cdff"
+      "bytes": 6850,
+      "sha256": "c62e7cf3f939f3704a1f3b7ee9923842a7b06c0a8de8194987e8f939664ed057"
     },
     {
       "path": "web/playlink-gamepad.js",
-      "bytes": 33853,
-      "sha256": "210829ad16b332c4f6e465742b1b625799eae395294e8e0d82b3b08a303f0684"
+      "bytes": 35654,
+      "sha256": "9a0912b74b12ec4cb7ebe8c16f6900b6680342d73ae849331f5b41f6bff798f0"
     },
     {
       "path": "web/web-host.css",
@@ -82,7 +82,7 @@
         {
           "path": "web/neon-rush/build-info.json",
           "bytes": 173,
-          "sha256": "a724e3ce29052958afdd7a972b789b87e4699664e8b4eed9ff7778870fae5b65"
+          "sha256": "cb98738eeb7e60c8b455c908481a3e9ec50dd50fbef16e3cb6d9fffb957320b4"
         },
         {
           "path": "web/neon-rush/controller.css",
@@ -195,7 +195,7 @@
           "sha256": "ec2ab3203474043e26d639a31f9524bd1efeb96354f142cf5009832701d01476"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "used-car-racing",
@@ -228,7 +228,7 @@
         {
           "path": "web/used-car-racing/build-info.json",
           "bytes": 179,
-          "sha256": "1341e8fcaea8ecc3ae8e884aeaaf0c87a42964579386e14828ea8d6f78347508"
+          "sha256": "1eeb3aaeca38bb831d40add156cb138dcf218728b39ccf67e625ad340d895bc1"
         },
         {
           "path": "web/used-car-racing/controller.css",
@@ -441,7 +441,7 @@
           "sha256": "7c3a59cccdfff97b1deb12343be4b3d812d8e3853afc582e62580599cb6b1e86"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "backroad-rally",
@@ -1874,7 +1874,7 @@
         {
           "path": "web/backroad-rally/build-info.json",
           "bytes": 178,
-          "sha256": "91b3f189e50d23dbb28fce67f080ffef0660bbf27ddfd6757f869305bf145ac2"
+          "sha256": "a4714db4ef56ac6fc09adfe896c9181ae3daa58d1f7b5bc56051a5121e1344c2"
         },
         {
           "path": "web/backroad-rally/controller.css",
@@ -2192,7 +2192,7 @@
           "sha256": "6e9134e36a336aeee90b691493ba305e3bd517c4f8bd1b708c68ee8368d8c4ce"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "ponpoko-kart",
@@ -2215,7 +2215,7 @@
         {
           "path": "web/ponpoko-kart/build-info.json",
           "bytes": 176,
-          "sha256": "b1eab03c971866b7bac4289495a91397dae6e3df33c4f0a2b38419c37c411ae8"
+          "sha256": "f84d582472ebc33ca6ca0c07d16031f3f0f42ea5eb4479e6e549e65701e471c4"
         },
         {
           "path": "web/ponpoko-kart/controller.css",
@@ -2333,7 +2333,7 @@
           "sha256": "e4f536d1b52865265d46acabd0d360ccaedfd7bd77b46a9231a3cf2598e09411"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "night-racer",
@@ -2361,7 +2361,7 @@
         {
           "path": "web/night-racer/build-info.json",
           "bytes": 175,
-          "sha256": "9d91ff516a1dab7a5bf94b9d15009a46203fe300237239066601ee3a5f27b040"
+          "sha256": "d3544a25e73549848bccdd489a8e3ca6964e96804bfb92dcecef618c0a85756a"
         },
         {
           "path": "web/night-racer/controller.css",
@@ -2559,7 +2559,7 @@
           "sha256": "17bf9810a4115bf6c380d3c57ace8982e64e5ccc0f881cd713896221f068d5d8"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "penguintrack",
@@ -2582,7 +2582,7 @@
         {
           "path": "web/penguintrack/build-info.json",
           "bytes": 176,
-          "sha256": "65a4e15c9b4730ae01f09051358c47d8f0c91c23d5c6470666434303a5499cbe"
+          "sha256": "fdb3b8868a11121829c1757fa28ee63929885e8fd0d3f4348ec4eb091015e8c2"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -3405,7 +3405,7 @@
           "sha256": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "last-track",
@@ -3523,7 +3523,7 @@
         {
           "path": "web/last-track/build-info.json",
           "bytes": 174,
-          "sha256": "29b03096a3c15d9e50f7720c7a29665b3d85fe0bc79b394a2b9ab556c6ebb03a"
+          "sha256": "a38ba83e2d7c587a5ad5e7f4af54a3943cb7db52bbefbc51e62cfff4a1cb429d"
         },
         {
           "path": "web/last-track/controller.css",
@@ -4231,7 +4231,7 @@
           "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "dirt-crown",
@@ -4264,7 +4264,7 @@
         {
           "path": "web/dirt-crown/build-info.json",
           "bytes": 174,
-          "sha256": "efc59a54f6522d87c568f892baa5595a564d2e18e458d9e3e4734ea65a3c43ed"
+          "sha256": "c127dbbc076aa5a6af0c6be0d50b2a44fb4bdcc80fc4de2c685a53ec348ed19a"
         },
         {
           "path": "web/dirt-crown/controller.css",
@@ -4647,7 +4647,7 @@
           "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "turbo-kart-rush",
@@ -4670,7 +4670,7 @@
         {
           "path": "web/turbo-kart-rush/build-info.json",
           "bytes": 179,
-          "sha256": "a6af5fab575ced73128d5d4891c12a56135fd6da61369a030e3dc0302668e267"
+          "sha256": "0244b4d26fe6b25ba1acba2a43b60444361913383a94140f1e67bd0a9607ca62"
         },
         {
           "path": "web/turbo-kart-rush/controller.css",
@@ -4758,7 +4758,7 @@
           "sha256": "95df8979165f34391a9b62382abe26dfd6fd1126816d457522f2794af81cadeb"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "kart-rush",
@@ -4796,7 +4796,7 @@
         {
           "path": "web/kart-rush/build-info.json",
           "bytes": 173,
-          "sha256": "119b254ecf9d8fe414fe09f9cbc9fc5188198b7213ae60f839d95d2cc11d91e0"
+          "sha256": "356fbb0b987c15f7834565e5ed79f5079a3d579e5bd876b41a57a0d3ea674078"
         },
         {
           "path": "web/kart-rush/controller.css",
@@ -4974,7 +4974,7 @@
           "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "kart-royale",
@@ -4997,7 +4997,7 @@
         {
           "path": "web/kart-royale/build-info.json",
           "bytes": 175,
-          "sha256": "a0f5a57a2f536d492d220ed14f740153c16977ad19157f1204d5635fc7cbb1c2"
+          "sha256": "5f3306c48f544ccd1aec05abead26679acbdb34870f56906db8e6da1a6bfb174"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -5090,7 +5090,7 @@
           "sha256": "c2b30af58cbfcae635225e7348c18788c8caa4a0fe328ca3921773a058b400fc"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "qq-speed",
@@ -5113,7 +5113,7 @@
         {
           "path": "web/qq-speed/build-info.json",
           "bytes": 172,
-          "sha256": "431e4bcf6478c7ed8e13bd87f88d0fc920314a8e1b785606feb8df78a4a3c4b3"
+          "sha256": "9571a364f3835d6156af0fae0ab4652fabcd067ab042aa25fa9822b9485d3308"
         },
         {
           "path": "web/qq-speed/controller.css",
@@ -5181,7 +5181,7 @@
           "sha256": "b8948357592e9fa991e85a73fe30c8d3bd28731ee56b3e7df030ec5759f095ab"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "turbo-kart-rally",
@@ -5204,7 +5204,7 @@
         {
           "path": "web/turbo-kart-rally/build-info.json",
           "bytes": 180,
-          "sha256": "cbb8b1150d37ecd2362f724ffad3da83c6495ba5e952d237ecd38b9c47002f33"
+          "sha256": "5a82a57cebcac9522e50704f60db17e2d8eda045c88b2ed7746ed1c9d4b5adf9"
         },
         {
           "path": "web/turbo-kart-rally/controller.css",
@@ -5292,7 +5292,7 @@
           "sha256": "29564fd6fb5cdbce8c3cad3777559d75d0fafabb0bba9eae1117c6a25c55e3b2"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "dolmus",
@@ -5495,7 +5495,7 @@
         {
           "path": "web/dolmus/build-info.json",
           "bytes": 170,
-          "sha256": "14c5c47d1f45c9914ff48e603e022f23ee61db5a6b646572226d58d761fde920"
+          "sha256": "a565e717a6a448a009770338486ee69ecdadca5779e96405254e73865b1b61d6"
         },
         {
           "path": "web/dolmus/controller.css",
@@ -5588,7 +5588,7 @@
           "sha256": "f2cb4eb89faced6e85ac14ced0a1ee6292476106f18faabcbc08efb011a764c8"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "horizon-drive",
@@ -5614,7 +5614,7 @@
         {
           "path": "web/horizon-drive/build-info.json",
           "bytes": 177,
-          "sha256": "cadbd1dad9386ec3cfda53823a52277b040437fa38bcc5e843f3c4f432797430"
+          "sha256": "4c5aa8cdea2f0fc3e3799be544263ba216c69f9baa6c46eaadcd1b95ef425e02"
         },
         {
           "path": "web/horizon-drive/controller-clients.js",
@@ -5692,7 +5692,7 @@
           "sha256": "5c07b90836261e5815c65752421f5b6282f52c21bf9d88b26eb4a9bce2cc852c"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "lujiazui-drive",
@@ -5718,7 +5718,7 @@
         {
           "path": "web/lujiazui-drive/build-info.json",
           "bytes": 178,
-          "sha256": "ce2e51aaa5a616ce22af5f0e5e0b9e4d20b21512bb9ec2d65d4e2a2cd179042c"
+          "sha256": "74c172664032e9bb913d558eeaa811f9b488819be17326c770ad530cd1e37268"
         },
         {
           "path": "web/lujiazui-drive/city-aurora.js",
@@ -5866,7 +5866,7 @@
           "sha256": "5c07b90836261e5815c65752421f5b6282f52c21bf9d88b26eb4a9bce2cc852c"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "maad-maxxing",
@@ -6642,7 +6642,7 @@
         {
           "path": "web/maad-maxxing/build-info.json",
           "bytes": 176,
-          "sha256": "0903d3078b47f7d608784c7a24c55fc93b9c0043898e1c77ae8079774e77cebb"
+          "sha256": "34780340626053be5b93f280f106234412ca8811a421df5f165ee8a74c10161b"
         },
         {
           "path": "web/maad-maxxing/controller.css",
@@ -6700,7 +6700,7 @@
           "sha256": "7e2b7790ec52153d3dc5d16c7a4b7ab9c780a9307f562e3fccf05acc7b1435ea"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "mini4wd-3d",
@@ -6736,7 +6736,7 @@
         {
           "path": "web/mini4wd-3d/build-info.json",
           "bytes": 174,
-          "sha256": "5dee0859ecd830c95e0bc2af021bba0452ade3e1a2833649679e654e8f14de0e"
+          "sha256": "0c179d71540404ef164152506e46cbc7b1926c8a46deacd97c1e88e307ee594e"
         },
         {
           "path": "web/mini4wd-3d/game-config.json",
@@ -6794,7 +6794,7 @@
           "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "starry-nightrider",
@@ -6875,7 +6875,7 @@
         {
           "path": "web/starry-nightrider/build-info.json",
           "bytes": 181,
-          "sha256": "47cbb592393b2523be9ce3a172bce778bec4a0dfe55e590e22b8747de5bcbaf4"
+          "sha256": "6274ee399d98f95f400107bbd3caf2ddea14bea9beeb006b1043bd513ae09494"
         },
         {
           "path": "web/starry-nightrider/controller-clients.js",
@@ -7668,7 +7668,7 @@
           "sha256": "74e639ff5bdf7c0626581fb0586f117524a56294f4bbdd5592d0f80060f1316f"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "tachyon-sprint",
@@ -7694,7 +7694,7 @@
         {
           "path": "web/tachyon-sprint/build-info.json",
           "bytes": 178,
-          "sha256": "e5b4140e52db95665e6fabebbdc5f93e86b03fc04bec303f317bdf5c6b6b6e7e"
+          "sha256": "f224ded9fbbb5bd1d8d2e30dcccda25228481075edabe4feee9adc7e1d636237"
         },
         {
           "path": "web/tachyon-sprint/controller.css",
@@ -9272,7 +9272,7 @@
           "sha256": "61e9d58084a7cb8c522fee08245ff9004d188e8ddfde6b52e0d3312ef7f9fd76"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "alien-shooter",
@@ -9345,7 +9345,7 @@
         {
           "path": "web/alien-shooter/build-info.json",
           "bytes": 177,
-          "sha256": "18c9d19fa084485ff2b4ffebe5a66b95bdb36dbb4986366f5e6bad9090486e19"
+          "sha256": "afe8bde3b36def29140a85f4d7ebbbe1b73240c9a6334279bf163d873b781274"
         },
         {
           "path": "web/alien-shooter/controller.css",
@@ -9438,7 +9438,7 @@
           "sha256": "6a70865f161055e35eb289df1f94bae0229945ee4aca59939b77b9253811e292"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "cf-transport-ship",
@@ -9460,13 +9460,13 @@
         },
         {
           "path": "web/cf-transport-ship/android-entry.html",
-          "bytes": 884972,
-          "sha256": "babc632992fbec649224256697a75ddc9c9072004cc1dc96cab261475d46abef"
+          "bytes": 885175,
+          "sha256": "51cab7306ab9107b0eae6a5d511302a8f3bf5aeed570a921474ff14a0d1b7b2f"
         },
         {
           "path": "web/cf-transport-ship/build-info.json",
           "bytes": 181,
-          "sha256": "d5f463c249ebb78b6cf2ef2b7c3aa8e937255123f640920422cd9b03f2becc29"
+          "sha256": "f6a01b3df9f22bcffc141acca00798319299174ce119666da9bb5137eb0ddca9"
         },
         {
           "path": "web/cf-transport-ship/controller.css",
@@ -9530,11 +9530,11 @@
         },
         {
           "path": "web/cf-transport-ship/tv.html",
-          "bytes": 885123,
-          "sha256": "af301be62c9355361a6f13fc669806a1dcbadfb2e73e4e2f3fe4603470dba55a"
+          "bytes": 885326,
+          "sha256": "43c615d8e3d0f78dc13cabf8e609bfece68b73221fa7dcd44cf8e39417f43ce6"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "clawd-pop",
@@ -9551,13 +9551,13 @@
         },
         {
           "path": "web/clawd-pop/android-entry.html",
-          "bytes": 223246,
-          "sha256": "3f140c6e4e490e76ac4d720e61acc7ead5aafc5a996b65352ab6d0dd2562b363"
+          "bytes": 223569,
+          "sha256": "182f421d7442758c21e9e5c09597bac02cd66086a3e45d93724383ab59bc6698"
         },
         {
           "path": "web/clawd-pop/build-info.json",
           "bytes": 173,
-          "sha256": "29b3d5b52833afd3a369ab68ed50acf35a5dc62b998330eb5062ac44309f433c"
+          "sha256": "e8fe9d32f6a023a1867df4bcb2761c6fac5adcfcb95d91292ba713e9b91be32f"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9631,8 +9631,8 @@
         },
         {
           "path": "web/clawd-pop/tv.html",
-          "bytes": 223397,
-          "sha256": "37e8a9d61d54288172963cef3de14e39b71287aa133835bae3cb6c7e3898a279"
+          "bytes": 223774,
+          "sha256": "b723498092c1daf6b3fecaeac13a6f6cd4168f0060d4862e2e80de8c93f8a6fa"
         },
         {
           "path": "web/clawd-pop/webgl.js",
@@ -9645,7 +9645,7 @@
           "sha256": "09323ec707dca6ff23cce06da89026510cb7ceec85fbd37539ce7e4439ccaf12"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "operation-ironhold",
@@ -9662,13 +9662,13 @@
         },
         {
           "path": "web/operation-ironhold/android-entry.html",
-          "bytes": 307571,
-          "sha256": "0e58cb28ded0eb50cc05c4edc169d675deffa84fa1cdbd1eed271d1572b3b382"
+          "bytes": 307747,
+          "sha256": "cb6158bf4bb323afc74bbb38d36eaefefd01e71d07c276d8995f15b2cadd7e85"
         },
         {
           "path": "web/operation-ironhold/build-info.json",
           "bytes": 182,
-          "sha256": "548f113827a98a34e8dd3a1ff567db094bc8dac4bdc3a5c17bd75048830ea028"
+          "sha256": "7f79af1b3b27a7551b0d7c1aeb10f248d5612d4e2db142b7c7445a86c54a5ec0"
         },
         {
           "path": "web/operation-ironhold/controller.css",
@@ -9742,16 +9742,16 @@
         },
         {
           "path": "web/operation-ironhold/tv-input.js",
-          "bytes": 22752,
-          "sha256": "934af89f27cefa69f0c3613fad8a56cb1d417185980003d8bd2bd3c0ae12fddf"
+          "bytes": 22988,
+          "sha256": "8a887a6e045303d6ca1a3a2504f8589bd5ea3dd6559d9d9bdb7862f07527e1d3"
         },
         {
           "path": "web/operation-ironhold/tv.html",
-          "bytes": 307722,
-          "sha256": "ddcf7bdeb5ae6c38f55c8776d76266efa213dca9596c10614889e9a9fa76b335"
+          "bytes": 307898,
+          "sha256": "12fe44242019ca6a08d6ba1177cfd1be78de8e5243f5d154b670f69d338b04c7"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:25:13Z"
     },
     {
       "id": "kindle",
@@ -9779,7 +9779,7 @@
         {
           "path": "web/kindle/build-info.json",
           "bytes": 170,
-          "sha256": "5516597f9f4352d047987afeb9302dbbc2521db77b3423565daf5d8d740088cc"
+          "sha256": "ce69c428bc45da3cf6675585559556dd757692315d0e19282c9bea4d9f24b150"
         },
         {
           "path": "web/kindle/controller.css",
@@ -9862,7 +9862,7 @@
           "sha256": "a28a6eb2dee85191b28df8fee0815c5271ed733deb2e81f95c7cd4391e3ab109"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "nerd-of-duty",
@@ -9885,7 +9885,7 @@
         {
           "path": "web/nerd-of-duty/build-info.json",
           "bytes": 176,
-          "sha256": "c7e8fee0e8539a55120971411d371dd780de1a01e916902ca0e671abbeac4403"
+          "sha256": "0898d2e97ce8f454b1b42e29b3c5c9d5aee4d50e77a2b09da84313c907949554"
         },
         {
           "path": "web/nerd-of-duty/controller.css",
@@ -9973,7 +9973,7 @@
           "sha256": "1cacf13f38fe5bdff662362b990095e9ecdcd03661a83954c3c6c84f4c4e259d"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "gogh-strike",
@@ -10231,7 +10231,7 @@
         {
           "path": "web/gogh-strike/build-info.json",
           "bytes": 175,
-          "sha256": "59c5a2f8f709631f38b94209861276fac39bc146642e819274b7bd3d77105b6e"
+          "sha256": "c7a11c8170dd5c93381a6d93136fb8fecb92689b9e62d16400fecea5fcae3460"
         },
         {
           "path": "web/gogh-strike/character-inspector.css",
@@ -10329,7 +10329,7 @@
           "sha256": "915b12d9479c6f98eff8d4a54cd8448c0ffc6d6c77c111c766065733d122f41f"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "claude-of-tanks",
@@ -10907,7 +10907,7 @@
         {
           "path": "web/claude-of-tanks/build-info.json",
           "bytes": 179,
-          "sha256": "14367f8d7b7769efae491556e4d15fa29ac71587447873692910eeb1f2a59b5b"
+          "sha256": "403b186425f45d2ff6f2e59dc29e055a21c4466fb118e9a1e0d0a087008a83e5"
         },
         {
           "path": "web/claude-of-tanks/claude-of-tanks.js",
@@ -12870,7 +12870,7 @@
           "sha256": "a7b9ab9232cae42ab40cd332f4771af8306f462db600bf73921d7585dfc3825f"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "harbor-kitchen",
@@ -12905,7 +12905,7 @@
         {
           "path": "web/harbor-kitchen/build-info.json",
           "bytes": 178,
-          "sha256": "e47d364a9d79ca8a7f342492cedf525e9a5b955956e481cdf5811e66f5804ecd"
+          "sha256": "88bf009c37373926e8d2b4b55594db4e917611149bce1ba4101d4087fb84871e"
         },
         {
           "path": "web/harbor-kitchen/game-config.json",
@@ -12978,7 +12978,7 @@
           "sha256": "e63f260ad2a422d7bbfdd3f8fcb19327f3a53dd56ba9ebfd0f0a9b472f9ce300"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "long-wind",
@@ -14269,7 +14269,7 @@
         {
           "path": "web/long-wind/build-info.json",
           "bytes": 173,
-          "sha256": "f7eb75b105d1c3638c0bc590176113b830f5385bd220c7b1a3395aa6d93cec7d"
+          "sha256": "6fd879ee91c20cf60c07b6c6cc4a94c776d41d34e47a6c5413ebfc0d8f60c92c"
         },
         {
           "path": "web/long-wind/checkpoint.js",
@@ -14367,7 +14367,7 @@
           "sha256": "3d329f21fb0f4d18025ea5a80b7a4c3438109253e16c065c572c7f66926598a6"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "micro-wilds",
@@ -14397,7 +14397,7 @@
         {
           "path": "web/micro-wilds/build-info.json",
           "bytes": 175,
-          "sha256": "ae16108bee9d8c9d6274b0ffe175e9c4fd8efcbf05d470f91253fd29ea27bf7b"
+          "sha256": "6a50e166e7d9563665274f2413a48eee54635738cdfa5f8bb34a255ede514ff3"
         },
         {
           "path": "web/micro-wilds/game-config.json",
@@ -14450,7 +14450,7 @@
           "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "saltline",
@@ -14481,7 +14481,7 @@
         {
           "path": "web/saltline/build-info.json",
           "bytes": 172,
-          "sha256": "a63bc7c322291525cf854ea275f2937e2085a9f19ad792e205f2cbe2273f6ebc"
+          "sha256": "329989fbb0a0cdc81c44170df668ced419357124d173e8bfbbaa67c3b69e0b50"
         },
         {
           "path": "web/saltline/controller.css",
@@ -14584,7 +14584,7 @@
           "sha256": "b453d831e36eeedf3e47333e3d7419426758a3303a1f1b813f74fe94064cfe63"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "thread-and-thimble",
@@ -14619,7 +14619,7 @@
         {
           "path": "web/thread-and-thimble/build-info.json",
           "bytes": 182,
-          "sha256": "0f1abdb76f0770a0f4eb5ef64e1e0cad11792813d77867fc85c5f53262958f98"
+          "sha256": "1a017d6d04a09a1ffc8d6048ac2a87b5353c27b58148b0a595518e7ae7e28677"
         },
         {
           "path": "web/thread-and-thimble/cloth/fabric.js",
@@ -14692,7 +14692,7 @@
           "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "valle-morta",
@@ -16413,7 +16413,7 @@
         {
           "path": "web/valle-morta/build-info.json",
           "bytes": 175,
-          "sha256": "abe3b462a071a78fd74d862a9c4f7f618b20345a2f136c69a1845a1f1266095c"
+          "sha256": "026c29b1f7d96b657dedf38c27f0cb25d83e1c21a0000633473743aaefcddf43"
         },
         {
           "path": "web/valle-morta/controller.css",
@@ -16496,7 +16496,7 @@
           "sha256": "ce1aada763d4faa4c425541d800b444681e1e6806a7c7370727a928a0c5cfd4c"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "wildbrush",
@@ -16767,7 +16767,7 @@
         {
           "path": "web/wildbrush/build-info.json",
           "bytes": 173,
-          "sha256": "b23d5b87976f720c1b45290a536310f9187b0da65a8f27896742dfc4d090674b"
+          "sha256": "85b54023ee28d7a2c6d667c771743ed4a7b9cc3ef65f39bf19186d477e2f8c8a"
         },
         {
           "path": "web/wildbrush/game-config.json",
@@ -16845,7 +16845,7 @@
           "sha256": "3acb9ef65040cb0ace77df0d71d64ba4dba62705567509b218a7179e094f20ca"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "openaero-dfw",
@@ -17283,7 +17283,7 @@
         {
           "path": "web/openaero-dfw/build-info.json",
           "bytes": 176,
-          "sha256": "1812ecbf992b92e7a1d8da3648f598f10d9e7c6b50acbc61309fbaea5abe3a27"
+          "sha256": "9a9d089c7d0ae71a25311ff4de5922ace3c88f7ef76350d05070c128704557e4"
         },
         {
           "path": "web/openaero-dfw/controller.css",
@@ -17486,7 +17486,7 @@
           "sha256": "c74e0296370cb67d14b6971d0dab6f6986d1b9865f7d00c37d36592dc69c0327"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "nova-lancer",
@@ -17509,7 +17509,7 @@
         {
           "path": "web/nova-lancer/build-info.json",
           "bytes": 175,
-          "sha256": "c475d74a6bc3841511ca0b7f291d2b25c22a7e917d47337c012510cbd976c712"
+          "sha256": "a8feb6f620c4b85d46742c78aaee7d0bdcf0076a14752f02a5e59f9f5ea3be9d"
         },
         {
           "path": "web/nova-lancer/controller.css",
@@ -17592,7 +17592,7 @@
           "sha256": "9436cbac15d6d6b6a5381a23a1b8ff94928a7442a0901ce4295fa94d5624cb5a"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "super-mario",
@@ -17620,7 +17620,7 @@
         {
           "path": "web/super-mario/build-info.json",
           "bytes": 175,
-          "sha256": "20d1274968f4be6cc27a4f2eedf1d74e8d7f842866e4143e37059ade3d93d61c"
+          "sha256": "72bfde9d18662773b66821cdb6b145a4e28bb014c569a28f901e979d85f7bbbb"
         },
         {
           "path": "web/super-mario/controller.css",
@@ -17693,7 +17693,7 @@
           "sha256": "429035038aba698e053870e46ef12585d6586e0b3284b3d5d1e7fb4de4fbdce0"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "jackal",
@@ -19566,7 +19566,7 @@
         {
           "path": "web/jackal/build-info.json",
           "bytes": 170,
-          "sha256": "1f7b196387bbc180896830409609ebf3d5ef1f02550891c438934df5b4acea4c"
+          "sha256": "24aa4993dd6967041c5e56bb3916111584f885c34e73141d2fd2836b12c53e02"
         },
         {
           "path": "web/jackal/controller.css",
@@ -19729,7 +19729,7 @@
           "sha256": "48caa872d4286a5cd744f1ccc6ea69c41fd669993834755ffd4c434ad9400e69"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "tank",
@@ -19812,7 +19812,7 @@
         {
           "path": "web/tank/build-info.json",
           "bytes": 168,
-          "sha256": "b521e45c493544fa5903fda09f2bba05471716f78cc463beb8dccf98e923511e"
+          "sha256": "d1433f53c9462c5c09e368d9502df1802f36f219b995041921ca668daff02d69"
         },
         {
           "path": "web/tank/controller.css",
@@ -19910,7 +19910,7 @@
           "sha256": "5329f32b5387ee1ff94b0608c8e8fa4b4f6135c4b1ed3a9b6843bf2933f6919a"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "glup",
@@ -19933,7 +19933,7 @@
         {
           "path": "web/glup/build-info.json",
           "bytes": 168,
-          "sha256": "07e78b128c4165c308341c55405069e3d30779f31922486ffe66477e6af07620"
+          "sha256": "3322a8571a6797f2d0b267b70891bc05aeebd8c082ef003c146b1c99a9672b74"
         },
         {
           "path": "web/glup/controller.css",
@@ -20011,7 +20011,7 @@
           "sha256": "141a93e345b4391a25c5fd453450a6882c010ed791c04ee3608bc1a172509ada"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "kaboom-arena",
@@ -20064,7 +20064,7 @@
         {
           "path": "web/kaboom-arena/build-info.json",
           "bytes": 176,
-          "sha256": "c030ced666ed7c1467767b0bff6575869352dbe28ebbec726a06e972b3de048e"
+          "sha256": "b31fdde735a4b6440a9d22ca3cf0a6ada6cfa38d13297c3e8ccce873042aece3"
         },
         {
           "path": "web/kaboom-arena/controller.css",
@@ -20217,7 +20217,7 @@
           "sha256": "85511c75b499784d2c1ae2c2f8c28bd1406ea44c02d7fd3180125eb3e0b2dba4"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "mechapede",
@@ -20240,7 +20240,7 @@
         {
           "path": "web/mechapede/build-info.json",
           "bytes": 173,
-          "sha256": "6dc21123075ed7cdd053111bc20f9419dfdd8cafe8e960f0bce4f4f8e6e83c0e"
+          "sha256": "6358be1cb217edd14d6d22fdfdf1f29e08bb62746eb27b45a2d4ac8292a99f8a"
         },
         {
           "path": "web/mechapede/controller.css",
@@ -20338,7 +20338,7 @@
           "sha256": "c7aad90204aba74824b97633c2cc401f0db6342987c2ad2d6ba47d69362863f4"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "marti",
@@ -20471,7 +20471,7 @@
         {
           "path": "web/marti/build-info.json",
           "bytes": 169,
-          "sha256": "7ec9f47378ffc133c4c0fe8dbe9c553868ed30df5d12d2bc59e7f72ff57f2729"
+          "sha256": "c19943314ac1c788183d96c85f985f19d79f64d296c7d9b51770f1a1607d8b8e"
         },
         {
           "path": "web/marti/controller.css",
@@ -20564,7 +20564,7 @@
           "sha256": "f93a982467e85882bb6298d95c7a414437e923a78712a1e9817ecbedd4b79286"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "emberbrood",
@@ -20587,7 +20587,7 @@
         {
           "path": "web/emberbrood/build-info.json",
           "bytes": 174,
-          "sha256": "ef825e7061c9b8dc18f3e6e7c50a6886afd5c030e69f5019ad97de500e971cc8"
+          "sha256": "ad8c5f6a78cd4384c1670532b9f293a5e2d3f1dd302821012c017644915fbc53"
         },
         {
           "path": "web/emberbrood/controller.css",
@@ -20665,7 +20665,7 @@
           "sha256": "c8251f4e942f7bdd8e1cbf5279df74795c6fc09222dd5738de74324e85879bc8"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "lumenrift",
@@ -20688,7 +20688,7 @@
         {
           "path": "web/lumenrift/build-info.json",
           "bytes": 173,
-          "sha256": "140de1c0bb8ef210669ebce9f5945c7c74fa8af0526edaa649e9fc24b0bd0dd2"
+          "sha256": "d47a7365d41b6200e57c36e8f0427eb7111e2b1e072d457be8eec6b2878f718f"
         },
         {
           "path": "web/lumenrift/controller.css",
@@ -20776,7 +20776,7 @@
           "sha256": "00a603a23c82042f57b9ca0a1574c848bef395c0d82856fe0aac604702bbc0b8"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "starfall",
@@ -21064,7 +21064,7 @@
         {
           "path": "web/starfall/build-info.json",
           "bytes": 172,
-          "sha256": "c8810bf880eb72c05afc320d8699ebf5da218283ba9cf8b36dfaad937bf7ff90"
+          "sha256": "861540bcca4829cb76321cb44506116fe12aecdbea1288e5a2cdf5df318a1677"
         },
         {
           "path": "web/starfall/controller.css",
@@ -21172,7 +21172,7 @@
           "sha256": "1df040ce21e13dc7f2e3d45c4be107f3531daada1a48691d8653fb4c833a3590"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "emberwake",
@@ -21198,7 +21198,7 @@
         {
           "path": "web/emberwake/build-info.json",
           "bytes": 173,
-          "sha256": "7525a4b6b4bb74bb0c14666506e67e3e4bbdf330d50bc4def65bbf8dd938907c"
+          "sha256": "5e1f342380bedf203c04c269a96fe5dc7e3c28164984e995df3c2f6bd916ac4a"
         },
         {
           "path": "web/emberwake/controller.css",
@@ -23006,7 +23006,7 @@
           "sha256": "0227f1cd55515a86c90f48fafdc2cfbc19ba116fbc1551631c9b06aeeb691464"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "tetris",
@@ -23034,7 +23034,7 @@
         {
           "path": "web/tetris/build-info.json",
           "bytes": 170,
-          "sha256": "6d6ce8393cf9588ac2e57a5e741bfa594cb5ba8253890e3cf7bcabc0621ce0fd"
+          "sha256": "851bffbd63eb134d1c2549138338ac9b4b4cb6e3fb2350885027f25d79c4ac97"
         },
         {
           "path": "web/tetris/controller.css",
@@ -23107,7 +23107,7 @@
           "sha256": "0f3db06da5c17b3aaf84b8c546d2c1d571663213b62c5797b1ca6c3e2d29ca18"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "jewel",
@@ -23135,7 +23135,7 @@
         {
           "path": "web/jewel/build-info.json",
           "bytes": 169,
-          "sha256": "3cb14261f3ca4467d21e2a963f49ed453ea219c9ec436add8d0b1f4db4cacb9a"
+          "sha256": "91801d7a9c95c4d35c6e23923de7759568a2e88be9b29d3c7f234c0b016b200c"
         },
         {
           "path": "web/jewel/controller.css",
@@ -23208,7 +23208,7 @@
           "sha256": "8843703f971f32a25b8a093ecbb288a3cca1919a2033a709218c945d811aaade"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "alchemists-lattice",
@@ -23231,7 +23231,7 @@
         {
           "path": "web/alchemists-lattice/build-info.json",
           "bytes": 182,
-          "sha256": "1beba91fb615e1a1fed34a5689821c9d8db5b6311e57935fa246b544b586da0d"
+          "sha256": "219ecc6aaf26eb41423dc0c45a61ab2c606654aea2ee1714bdfce697ce4eeab8"
         },
         {
           "path": "web/alchemists-lattice/controller.css",
@@ -23309,7 +23309,7 @@
           "sha256": "5783ee1cd5fcebef90e959c12978fa13fb7c159c843de736b12b11184e57c3c2"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "story-thief",
@@ -23332,7 +23332,7 @@
         {
           "path": "web/story-thief/build-info.json",
           "bytes": 175,
-          "sha256": "9d648df4b05f959809921e4bc78e684429e6eb315285e7a0801f0d2ba108bb11"
+          "sha256": "efd1f31cedfc10b93e90371899c9daab97a2073b75b7061d7f28181159644c8a"
         },
         {
           "path": "web/story-thief/controller.css",
@@ -23410,7 +23410,7 @@
           "sha256": "c5b61df669de03114a4ad0a6ca063e3c04338609cbc48b2babb76b0cdd6e8bac"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "bumble-basket",
@@ -23433,7 +23433,7 @@
         {
           "path": "web/bumble-basket/build-info.json",
           "bytes": 177,
-          "sha256": "646a737ac1f3cd7b6dc8e1911998ec63876da9638bd0a0341f8c58aa889554a0"
+          "sha256": "4e551a0d3c6f0863e3cbee0389cf43c4ebe5274227a7eb7f6ed364bfd307d166"
         },
         {
           "path": "web/bumble-basket/controller.css",
@@ -23511,7 +23511,7 @@
           "sha256": "c3b9ed6107c164631d9b5e101626bd35538514cc339a0190a38100fe44aac2bc"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "starsling",
@@ -23534,7 +23534,7 @@
         {
           "path": "web/starsling/build-info.json",
           "bytes": 173,
-          "sha256": "9c7a3eae68691fd940a51457303e91031e97d99a4c1a66811a06f5c6a4d5b23b"
+          "sha256": "6b21b336f7a0765e2b0cdb64e433a9b2fe90b3ff794d05e5d00e24f0751fd090"
         },
         {
           "path": "web/starsling/controller.css",
@@ -23612,7 +23612,7 @@
           "sha256": "219702356d7c9b2c28cf5c35fa4ef0df84421a35e3a84d8590319c56e7efddbe"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "solder-and-rain",
@@ -23635,7 +23635,7 @@
         {
           "path": "web/solder-and-rain/build-info.json",
           "bytes": 179,
-          "sha256": "0e9e5f6e64d2e69309b775e715aa63d55347db83e505da287268b0177838a8bd"
+          "sha256": "10de141fcf09b8179ae856c9314b18d8811661adac4f02ca288b5aaac64cfea4"
         },
         {
           "path": "web/solder-and-rain/controller.css",
@@ -23713,7 +23713,7 @@
           "sha256": "0c8d2ab8c9df517c02b39326b509148590d65759998fd8532b68a0d4fd125e11"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "oathstones",
@@ -23736,7 +23736,7 @@
         {
           "path": "web/oathstones/build-info.json",
           "bytes": 174,
-          "sha256": "c75c476dea57045db8d1c0fdd568d3f5ffcee77ce93929fb7e296fb0e5055d74"
+          "sha256": "cca46c6884854a9bf197bee28ac2d7ecd0a9d1f7dd79bf952e4e98e9876a602b"
         },
         {
           "path": "web/oathstones/controller.css",
@@ -23814,7 +23814,7 @@
           "sha256": "921819dd9f13a9f48d2bd48fb3b3bd4dc8b3e9ac378624161e5663a301b6dc69"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "neon-arcana",
@@ -23837,7 +23837,7 @@
         {
           "path": "web/neon-arcana/build-info.json",
           "bytes": 175,
-          "sha256": "4115dc7d8b18c33647aceff7852e68405b96cd01dc21ad17458847f8cb618359"
+          "sha256": "0c6a74b74bcf8667e51e402626a24dd707ba5a0c799b9202e8380b60ee3c42b6"
         },
         {
           "path": "web/neon-arcana/controller.css",
@@ -23915,7 +23915,7 @@
           "sha256": "095a4acd3dccb2b22c72a9f0d5af18ca773568a7a9df111409bb24ff3c43327b"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "atlas-of-ink",
@@ -23938,7 +23938,7 @@
         {
           "path": "web/atlas-of-ink/build-info.json",
           "bytes": 176,
-          "sha256": "7714b4b655e1a869a9dfe15d2f61b5f4cfb13c6b5fa67f08792bd1c24a9258fa"
+          "sha256": "bc0080c39246b7e8c75bad65ab2d8b9be05a8b9160dfad73ad1dc19e03c6a1b2"
         },
         {
           "path": "web/atlas-of-ink/controller.css",
@@ -24016,7 +24016,7 @@
           "sha256": "54682c750ef1dad897c4dafcdce7841cfa8d31f765a8abd59808c4d528a63154"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "starbase-spooky",
@@ -25019,7 +25019,7 @@
         {
           "path": "web/starbase-spooky/build-info.json",
           "bytes": 179,
-          "sha256": "5d5dce1e83b2df57cd6f64729033caa267cd739ab48dce2b5d8b0738bbdf5a98"
+          "sha256": "6e85b691b87aee53f4d74b68240b89b440215b107153b1ff5ed4c3c0b71ea09d"
         },
         {
           "path": "web/starbase-spooky/controller.css",
@@ -25097,7 +25097,7 @@
           "sha256": "8d2045fc7af2d5524695cca8f356e3ceecfb9e3f7d985bd8d8df35cf723d8bc6"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "sugarplum-drop",
@@ -25120,7 +25120,7 @@
         {
           "path": "web/sugarplum-drop/build-info.json",
           "bytes": 178,
-          "sha256": "73d64f33c88a256873c1ab657e552c140e1eae82de393e7295573fed4cbabf00"
+          "sha256": "2a2557325431aa85c7b8ff14452544cc9f1abff9da120bf274909b031161a3be"
         },
         {
           "path": "web/sugarplum-drop/controller.css",
@@ -25193,7 +25193,7 @@
           "sha256": "e3b2755a905f1108e0a79cb38834d9005b89f4d1efa9481d196744ed7dabb43b"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     },
     {
       "id": "bloom-hop",
@@ -25246,7 +25246,7 @@
         {
           "path": "web/bloom-hop/build-info.json",
           "bytes": 173,
-          "sha256": "f95c0cd0c11514ca4c2b522e18ad8986305d40d942bc455e1318be9e52323365"
+          "sha256": "6f126328f0b4c0145f51c398c27543114a6ca1bebe1369e4edc6725a85bbc0aa"
         },
         {
           "path": "web/bloom-hop/controller.css",
@@ -25444,7 +25444,7 @@
           "sha256": "0273929719bfb3e5de5d44ddb44954f4f93943490786eea51b0479b4e376874c"
         }
       ],
-      "builtAt": "2026-12-06T14:30:10Z"
+      "builtAt": "2026-12-06T16:23:21Z"
     }
   ],
   "retiredIds": [

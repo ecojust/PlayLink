@@ -1,0 +1,41 @@
+[
+  {
+    "id": "cf-transport-ship",
+    "status": "passed",
+    "checks": [
+      "start with controller",
+      "scaled right-stick yaw",
+      "pause/resume with controller",
+      "keyboard movement with idle controller",
+      "disconnect"
+    ],
+    "physicalHardware": false,
+    "renderingTested": false
+  },
+  {
+    "id": "clawd-pop",
+    "status": "passed",
+    "checks": [
+      "start with controller",
+      "scaled right-stick yaw",
+      "pause/resume with controller",
+      "keyboard movement with idle controller",
+      "disconnect"
+    ],
+    "physicalHardware": false,
+    "renderingTested": false
+  },
+  {
+    "id": "operation-ironhold",
+    "status": "passed",
+    "checks": [
+      "start with controller",
+      "scaled right-stick yaw",
+      "pause/resume with controller",
+      "keyboard movement with idle controller",
+      "disconnect"
+    ],
+    "physicalHardware": false,
+    "renderingTested": false
+  }
+]

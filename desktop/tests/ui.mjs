@@ -1,3 +1,4 @@
+import {checkSensitivity} from '../../android/tests/sensitivity-ui.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -773,6 +774,10 @@ try {
     assert.deepEqual((await requests(p)).filter(r => r.action === 'install').map(r => r.paths), [['/cache/games/tetris-0.1.0.apk']]);
   }, snapshot(), {gameApkError:'下载失败'});
   await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation, snapshot(), {gameCatalog:legacyCatalog});
+  await check('stick sensitivity opens and saves entirely with gamepad and retains keyboard controls', async p => {
+    await p.locator('[data-page="games"]').click();
+    await checkSensitivity(p, '[data-stick-settings]');
+  }, withoutAdb());
   await checkGamepadTest(check, withoutAdb);
   await checkGameDeployment(check, snapshot, withoutAdb);
   await checkHorizonPlayer(check, withoutAdb);

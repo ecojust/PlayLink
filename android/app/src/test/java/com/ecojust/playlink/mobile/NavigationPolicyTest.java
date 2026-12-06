@@ -76,4 +76,11 @@ public class NavigationPolicyTest {
         assertFalse(NavigationPolicy.allowNavigation("intent://test", false));
         assertFalse(NavigationPolicy.allowNavigation("https://games.playlink.local:444/tetris/web/tetris/tv.html", false));
     }
+    @Test public void servesSensitivityModuleAndStylesOnlyFromShellOrigin() {
+        for (String name : new String[]{"gamepad-settings.js", "gamepad-settings.css"}) {
+            assertEquals(name, NavigationPolicy.assetPath("https://localhost/" + name));
+            assertNull(NavigationPolicy.assetPath("https://evil.test/" + name));
+        }
+        assertNull(NavigationPolicy.assetPath("https://localhost/gamepad-settings.d.ts"));
+    }
 }

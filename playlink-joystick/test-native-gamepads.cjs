@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const test = require('node:test');
 const code = fs.readFileSync(__dirname + '/playlink-gamepad.js', 'utf8');
 
-function game({locked = false} = {}) {
+function game({locked = false, search = ''} = {}) {
   const window = new EventTarget();
   window.parent = {postMessage() {}};
   const document = Object.assign(new EventTarget(), {hidden: false});
@@ -13,7 +13,7 @@ function game({locked = false} = {}) {
   const original = function() { assert.equal(this, navigator); reads++; return pads; };
   const navigator = {};
   Object.defineProperty(navigator, 'getGamepads', {value: original, configurable: !locked, writable: !locked});
-  vm.runInNewContext(code, {window, document, navigator, URLSearchParams, location: {search: ''}});
+  vm.runInNewContext(code, {window, document, navigator, URLSearchParams, location: {search}});
   window.PlayLinkGamepad.subscribeHost();
   let revision = 0;
   const send = (players, extra = {}, origin = 'tauri://localhost') => window.dispatchEvent(Object.assign(new Event('message'), {
@@ -86,4 +86,28 @@ test('hybrid menu filtering preserves shoulder buttons and analog trigger travel
   assert.equal(pad.buttons[5].pressed, true);
   assert.equal(pad.buttons[6].value, .42);
   assert.equal(pad.buttons[7].value, .63);
+});
+
+
+test('sensitivity shapes analog input once without changing menu thresholds, buttons or source samples', () => {
+  const g = game({search: '?playlinkMoveSensitivity=.5&playlinkAimSensitivity=2'});
+  g.pads[0] = {id: 'standard', index: 0, connected: true, mapping: 'standard', axes: [.6, -1, .25, 0], buttons: []};
+  const raw = g.pads[0];
+  const pad = g.navigator.getGamepads()[0];
+  assert.deepEqual(Array.from(pad.axes), [.36, -1, .5, 0]);
+  assert.equal(pad.buttons, raw.buttons);
+  assert.deepEqual(raw.axes, [.6, -1, .25, 0]);
+  const reader = g.api.createMenuReader();
+  assert.equal(reader.sample({buttons: {}, pressed: {}}, true).pressed.RIGHT, true);
+  g.send([physical], {systemGamepads: true});
+  assert.equal(g.api.getGamepads()[0].axes[0], .0625);
+  assert.equal(g.api.getGamepads()[0].axes[2], Math.sqrt(.6));
+  assert.equal(g.navigator.getGamepads()[0].axes[2], Math.sqrt(.6));
+});
+
+test('sensitivity bounds invalid settings and preserves default input identity', () => {
+  const g = game({search: '?playlinkMoveSensitivity=NaN&playlinkAimSensitivity=Infinity'});
+  assert.equal(g.api.getSensitivity().move, 1);
+  assert.equal(g.api.getSensitivity().aim, 1);
+  assert.equal(g.api.getGamepads()[0], g.pads[0]);
 });

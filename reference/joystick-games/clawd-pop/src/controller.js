@@ -66,9 +66,11 @@ function gameplay(game, frame, dt) {
     game.input.syncMovement();
     game.input.syncFire();
   }
-  padWasDriving = Object.values(buttons).some(Boolean);
+  padWasDriving = Object.values(buttons).some(Boolean) || Math.hypot(frame.aimX || 0, frame.aimY || 0) > .04;
   if (!padWasDriving) return;
   const actions = game.actions;
+  if (Math.abs(frame.aimX || 0) > .04) actions.yaw -= frame.aimX * dt * 2;
+  if (Math.abs(frame.aimY || 0) > .04) actions.pitch = Math.max(-1.15, Math.min(1.15, actions.pitch - frame.aimY * dt * 1.35));
   const horizontal = Number(buttons.RIGHT) - Number(buttons.LEFT);
   const vertical = Number(buttons.UP) - Number(buttons.DOWN);
   if (buttons.X) {

@@ -1,0 +1,1124 @@
+{
+  "catalog_games": 61,
+  "entries": [
+    {
+      "id": "neon-rush",
+      "title": "霓虹飞车",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Steer, gas/brake, action buttons, start/pause; title/settings focus",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/neon-rush/runtime.js",
+          "sha256": "c4af58b99a0f291e62d20d94caa3d55754f2cb09f6ea804c3ab54877626c88ff"
+        },
+        {
+          "path": "game-library/web/neon-rush/runtime.js",
+          "sha256": "c4af58b99a0f291e62d20d94caa3d55754f2cb09f6ea804c3ab54877626c88ff"
+        },
+        {
+          "path": "game-library/web/neon-rush/game.js",
+          "sha256": "e6398239a1b073182ad8075f29a13531a8ff73dd2e7580bdfa9404902769b92e"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "used-car-racing",
+      "title": "极品二手车",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Two seats, steer/throttle/brake; track/garage choices; start/pause/resume; select reroll/camera",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/used-car-racing/game.js",
+          "sha256": "ede4e2d684c97c40820b37c3274b9cd32b79afa46e1b0d1e9ffa88f64b6f4889"
+        },
+        {
+          "path": "game-library/web/used-car-racing/game.js",
+          "sha256": "ede4e2d684c97c40820b37c3274b9cd32b79afa46e1b0d1e9ffa88f64b6f4889"
+        },
+        {
+          "path": "game-library/web/used-car-racing/game.js",
+          "sha256": "ede4e2d684c97c40820b37c3274b9cd32b79afa46e1b0d1e9ffa88f64b6f4889"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "backroad-rally",
+      "title": "乡野拉力",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Analog steer/RT/LT; handbrake, recover, camera, pause; d-pad/stick menus A/B/START",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/backroad-rally/assets/index-DnCJbUI6.js",
+          "sha256": "397bd9847377fcb5cf8b26bba05bffb4569d348ab95fbc03e785f6b9ff6c38f3"
+        },
+        {
+          "path": "game-library/web/backroad-rally/assets/index-DnCJbUI6.js",
+          "sha256": "397bd9847377fcb5cf8b26bba05bffb4569d348ab95fbc03e785f6b9ff6c38f3"
+        },
+        {
+          "path": "game-library/web/backroad-rally/assets/index-DnCJbUI6.js",
+          "sha256": "397bd9847377fcb5cf8b26bba05bffb4569d348ab95fbc03e785f6b9ff6c38f3"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "ponpoko-kart",
+      "title": "狸猫卡丁车",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Analog steering and triggers; drift/jump, item, look; full menu directional/confirm/back/start",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/ponpoko-kart/game.js",
+          "sha256": "adfb59d47fb3039be11cc7e8cd4916561573b98ea80478cee7173281a88d10a3"
+        },
+        {
+          "path": "game-library/web/ponpoko-kart/game.js",
+          "sha256": "adfb59d47fb3039be11cc7e8cd4916561573b98ea80478cee7173281a88d10a3"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "night-racer",
+      "title": "夜行赛车 Night Racer",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Steer/gas/brake; A drift/B nitro/X reset/Y camera; spatial menus/ranges/text keyboard",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/night-racer/android-entry.html",
+          "sha256": "15596523f0c13703d30aa4237e310320f9753c59455589423f77ce714321a6c1"
+        },
+        {
+          "path": "game-library/web/night-racer/tv.html",
+          "sha256": "17bf9810a4115bf6c380d3c57ace8982e64e5ccc0f881cd713896221f068d5d8"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "penguintrack",
+      "title": "企鹅雪道",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Analog racing/split-screen; native menu directions and accept/back; TV editor grid/place/rotate",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/penguintrack/penguintrack.js",
+          "sha256": "b422c8f03673faba363e10fbfe2af34dd75f85b1b8d986cafcb4b82d5c3b70a2"
+        },
+        {
+          "path": "game-library/web/penguintrack/penguintrack.js",
+          "sha256": "b422c8f03673faba363e10fbfe2af34dd75f85b1b8d986cafcb4b82d5c3b70a2"
+        },
+        {
+          "path": "game-library/web/penguintrack/penguintrack.js",
+          "sha256": "b422c8f03673faba363e10fbfe2af34dd75f85b1b8d986cafcb4b82d5c3b70a2"
+        },
+        {
+          "path": "game-library/web/penguintrack/penguintrack.js",
+          "sha256": "b422c8f03673faba363e10fbfe2af34dd75f85b1b8d986cafcb4b82d5c3b70a2"
+        },
+        {
+          "path": "game-library/web/penguintrack/penguintrack.js",
+          "sha256": "b422c8f03673faba363e10fbfe2af34dd75f85b1b8d986cafcb4b82d5c3b70a2"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "last-track",
+      "title": "末路战车",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Directions drive/menu, A fire/confirm, B drift/back, X weapon, Y nitro, START pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/last-track/src/ui/dom.js",
+          "sha256": "3dfc7afa6102f711e28e7df6485cbc2d6c3f1b5109eaea7ff1e2693de523f25a"
+        },
+        {
+          "path": "game-library/web/last-track/src/core/storage.js",
+          "sha256": "b8a3fff00ae44fde4dc2e42cd3202c04d0cb3b3583c5ca96f4436acd7ebbfb53"
+        },
+        {
+          "path": "game-library/web/last-track/src/core/storage.js",
+          "sha256": "b8a3fff00ae44fde4dc2e42cd3202c04d0cb3b3583c5ca96f4436acd7ebbfb53"
+        },
+        {
+          "path": "game-library/web/last-track/src/game/game.js",
+          "sha256": "009f861d1bd48b8e5d1d52066ef4618fced6c4e66233564182bcdb74a17e0784"
+        },
+        {
+          "path": "game-library/web/last-track/src/game/game.js",
+          "sha256": "009f861d1bd48b8e5d1d52066ef4618fced6c4e66233564182bcdb74a17e0784"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "dirt-crown",
+      "title": "尘土王冠",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Analog steering/RT/LT; drift/nitro/reset/camera; TV menus/settings/editor",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/dirt-crown/js/input.js",
+          "sha256": "9da07ef7564317151a2df2a77515623cf60d22a7504372c38f16a169f0491529"
+        },
+        {
+          "path": "game-library/web/dirt-crown/js/save.js",
+          "sha256": "e4fb81b6008f70ffab3f05eaf00e30d74ec378a9969312b51297f9fd80b69209"
+        },
+        {
+          "path": "game-library/web/dirt-crown/js/save.js",
+          "sha256": "e4fb81b6008f70ffab3f05eaf00e30d74ec378a9969312b51297f9fd80b69209"
+        },
+        {
+          "path": "game-library/web/dirt-crown/js/save.js",
+          "sha256": "e4fb81b6008f70ffab3f05eaf00e30d74ec378a9969312b51297f9fd80b69209"
+        },
+        {
+          "path": "game-library/web/dirt-crown/js/save.js",
+          "sha256": "e4fb81b6008f70ffab3f05eaf00e30d74ec378a9969312b51297f9fd80b69209"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "turbo-kart-rush",
+      "title": "涡轮卡丁车冲刺",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Analog drive/brake; drift/item/look; menus confirm/back and directional edges",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/turbo-kart-rush/game.js",
+          "sha256": "b8300f9302e52615934d154a637d15c0c2f76d54eead8d95d8be27c04ecba882"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "kart-rush",
+      "title": "卡丁狂飙",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Drive, item/alternate item/reset/help/pause; spatial menus, settings, names keyboard",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/kart-rush/main.js",
+          "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
+        },
+        {
+          "path": "game-library/web/kart-rush/main.js",
+          "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
+        },
+        {
+          "path": "game-library/web/kart-rush/main.js",
+          "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
+        },
+        {
+          "path": "game-library/web/kart-rush/main.js",
+          "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
+        },
+        {
+          "path": "game-library/web/kart-rush/main.js",
+          "sha256": "912c7fa91c9f6e549027fca8047825851ec4010729d5d6c8b4fc24513d7e2172"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "kart-royale",
+      "title": "海湾卡丁车",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Analog steering/triggers, shoulder drift/item/look; TV menu selection/back",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/kart-royale/kart-royale.js",
+          "sha256": "46a567c16dd91ff99c5abecc04599ab1f9da7d1d03cc6fb1d91c49220c7454c0"
+        },
+        {
+          "path": "game-library/web/kart-royale/kart-royale.js",
+          "sha256": "46a567c16dd91ff99c5abecc04599ab1f9da7d1d03cc6fb1d91c49220c7454c0"
+        },
+        {
+          "path": "game-library/web/kart-royale/kart-royale.js",
+          "sha256": "46a567c16dd91ff99c5abecc04599ab1f9da7d1d03cc6fb1d91c49220c7454c0"
+        },
+        {
+          "path": "game-library/web/kart-royale/kart-royale.js",
+          "sha256": "46a567c16dd91ff99c5abecc04599ab1f9da7d1d03cc6fb1d91c49220c7454c0"
+        },
+        {
+          "path": "game-library/web/kart-royale/kart-royale.js",
+          "sha256": "46a567c16dd91ff99c5abecc04599ab1f9da7d1d03cc6fb1d91c49220c7454c0"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "qq-speed",
+      "title": "QQ 飞车",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Drive/drift/nitro/item/reset; title/settings/pause/results selection",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/qq-speed/android-entry.html",
+          "sha256": "6e3e756b16dc42c2ebd73ea6e317d9bc6b5d02b4956e0148a652ad530e1dff22"
+        },
+        {
+          "path": "game-library/web/qq-speed/tv.html",
+          "sha256": "b8948357592e9fa991e85a73fe30c8d3bd28731ee56b3e7df030ec5759f095ab"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "turbo-kart-rally",
+      "title": "涡轮卡丁拉力赛",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Steer/gas/brake, drift/item/look, pause; native menu directions/confirm/back",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/turbo-kart-rally/game.js",
+          "sha256": "0e0cdd2925959786034b556cf6a201a987043c89dfeeaf1b761086cbf1a936e8"
+        },
+        {
+          "path": "game-library/web/turbo-kart-rally/game.js",
+          "sha256": "0e0cdd2925959786034b556cf6a201a987043c89dfeeaf1b761086cbf1a936e8"
+        },
+        {
+          "path": "game-library/web/turbo-kart-rally/game.js",
+          "sha256": "0e0cdd2925959786034b556cf6a201a987043c89dfeeaf1b761086cbf1a936e8"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "dolmus",
+      "title": "伊斯坦布尔小巴",
+      "route": "native_standard_and_host",
+      "existing_control_trace": "Directional drive, door interaction, horn/map/pause; menu/range/route/countdown controls",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/dolmus/android-entry.html",
+          "sha256": "bfd910d224b890e0e260b784dae3b3307e36925911bb49d87dd2d719a3e63d6d"
+        },
+        {
+          "path": "game-library/web/dolmus/android-entry.html",
+          "sha256": "bfd910d224b890e0e260b784dae3b3307e36925911bb49d87dd2d719a3e63d6d"
+        },
+        {
+          "path": "game-library/web/dolmus/android-entry.html",
+          "sha256": "bfd910d224b890e0e260b784dae3b3307e36925911bb49d87dd2d719a3e63d6d"
+        },
+        {
+          "path": "game-library/web/dolmus/android-entry.html",
+          "sha256": "bfd910d224b890e0e260b784dae3b3307e36925911bb49d87dd2d719a3e63d6d"
+        },
+        {
+          "path": "game-library/web/dolmus/tv.html",
+          "sha256": "f2cb4eb89faced6e85ac14ced0a1ee6292476106f18faabcbc08efb011a764c8"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "horizon-drive",
+      "title": "地平线驾驶",
+      "route": "sdk_analog_and_host",
+      "existing_control_trace": "Analog steering and triggers; handbrake/reset/autopilot/camera/pause; all exposed menu controls",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/horizon-drive/tv-controls.js",
+          "sha256": "ac6d7f3e12b3f000c85242969dca531da66510e46da9cfc5cbe67dddb5a4c3ff"
+        },
+        {
+          "path": "game-library/web/horizon-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        },
+        {
+          "path": "game-library/web/horizon-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        },
+        {
+          "path": "game-library/web/horizon-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        },
+        {
+          "path": "game-library/web/horizon-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "lujiazui-drive",
+      "title": "陆家嘴驾驶",
+      "route": "sdk_analog_and_host",
+      "existing_control_trace": "Analog steer/triggers, vehicle/camera actions; city-map/pause controls",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/lujiazui-drive/tv-controls.js",
+          "sha256": "ac6d7f3e12b3f000c85242969dca531da66510e46da9cfc5cbe67dddb5a4c3ff"
+        },
+        {
+          "path": "game-library/web/lujiazui-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        },
+        {
+          "path": "game-library/web/lujiazui-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        },
+        {
+          "path": "game-library/web/lujiazui-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        },
+        {
+          "path": "game-library/web/lujiazui-drive/horizon-drive.js",
+          "sha256": "9a2fab6bf17fd69c8652760e1bf2983adddc5bbe48d85c47e10d2a094581c163"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "maad-maxxing",
+      "title": "狂野追逐",
+      "route": "native_analog_and_host",
+      "existing_control_trace": "Analog steer/pitch; slam/boost/restart/pause and confirm/back/up/down menu actions",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/maad-maxxing/assets/game-B3OLvnbT.js",
+          "sha256": "0aef81fe746ae7e8c3daf0b78002082e1ca11aa0da535976b42c2c68146fc2ec"
+        },
+        {
+          "path": "game-library/web/maad-maxxing/assets/camera-COXT-kVA.js",
+          "sha256": "dd2de9c23c28e9b96b4d6a3733eca96f3e2adbe66ee3e1135dbcc5b4544ff373"
+        },
+        {
+          "path": "game-library/web/maad-maxxing/assets/index-BxE7969Q.js",
+          "sha256": "048ed22621b2e5df6ea144f139948ad9ae846cdb5f059f37d7dbb4b245971c99"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "mini4wd-3d",
+      "title": "激斗四驱车",
+      "route": "sdk_events",
+      "existing_control_trace": "Two seats drive/gas/brake/camera; full select/button menu navigation/start/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/mini4wd-3d/game.js",
+          "sha256": "17b8ae669e39789fc7a241a60eaac644749b4062bd9637c55e17d8d3ca1fe33d"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "starry-nightrider",
+      "title": "星夜骑行",
+      "route": "sdk_analog_and_host",
+      "existing_control_trace": "Analog riding/camera/shoulders; title/board/portal/finish/pause button navigation",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/starry-nightrider/controls.js",
+          "sha256": "43cee990a2671bffddbd5ab3cec6d7c0d2f8988718dfd6da004968190026782c"
+        },
+        {
+          "path": "game-library/web/starry-nightrider/scoreboard.js",
+          "sha256": "fca210a940291fe00223f5aba74623f425f2fb9b9710b38a8800d38afe87b677"
+        },
+        {
+          "path": "game-library/web/starry-nightrider/scoreboard.js",
+          "sha256": "fca210a940291fe00223f5aba74623f425f2fb9b9710b38a8800d38afe87b677"
+        },
+        {
+          "path": "game-library/web/starry-nightrider/standard-gamepad.js",
+          "sha256": "71977f36dfffa1a46c8af0e1802054f9ca38773cc444992afd982899def324fa"
+        },
+        {
+          "path": "game-library/web/starry-nightrider/assets/index-CQrjeIkV.js",
+          "sha256": "19ee98505c3ad9ea3e77042fe607fa9af6db529db1862540e65135f755eb90f0"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "tachyon-sprint",
+      "title": "超光速冲刺",
+      "route": "sdk_analog_and_events",
+      "existing_control_trace": "Native analog steering/triggers; menu directional/enter/escape; remote drive action keys",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/tachyon-sprint/controls.js",
+          "sha256": "7e428653b7395415f045e93417ffce4acf0abf974960a589860c0ca965a6123c"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "alien-shooter",
+      "title": "孤胆枪手 TV",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Movement/aim/fire and action buttons; title/shop/pause/results navigation",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/alien-shooter/runtime.js",
+          "sha256": "4f4da85da38aa1d8bf9cf28e82ddf6a7efafe571c9e4a44bb12ccec499495384"
+        },
+        {
+          "path": "game-library/web/alien-shooter/runtime.js",
+          "sha256": "4f4da85da38aa1d8bf9cf28e82ddf6a7efafe571c9e4a44bb12ccec499495384"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "cf-transport-ship",
+      "title": "运输船 · 穿越火线 3D",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Movement/turn/aim/fire/reload/jump/cycle/scope; spatial menus/ranges/loadout/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/cf-transport-ship/android-entry.html",
+          "sha256": "51cab7306ab9107b0eae6a5d511302a8f3bf5aeed570a921474ff14a0d1b7b2f"
+        },
+        {
+          "path": "game-library/web/cf-transport-ship/tv.html",
+          "sha256": "43c615d8e3d0f78dc13cabf8e609bfece68b73221fa7dcd44cf8e39417f43ce6"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "clawd-pop",
+      "title": "爆裂实验室 3D",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Movement/turn, X aim modifier, A fire/B dash/Y sprint; full menu/range/pause/end handling",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/clawd-pop/android-entry.html",
+          "sha256": "182f421d7442758c21e9e5c09597bac02cd66086a3e45d93724383ab59bc6698"
+        },
+        {
+          "path": "game-library/web/clawd-pop/webgpu.js",
+          "sha256": "09323ec707dca6ff23cce06da89026510cb7ceec85fbd37539ce7e4439ccaf12"
+        },
+        {
+          "path": "game-library/web/clawd-pop/webgl.js",
+          "sha256": "58f910a02328e4ce346e323c74cba206609442ad517da24767d2d87268e683e9"
+        },
+        {
+          "path": "game-library/web/clawd-pop/tv.html",
+          "sha256": "b723498092c1daf6b3fecaeac13a6f6cd4168f0060d4862e2e80de8c93f8a6fa"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "operation-ironhold",
+      "title": "铁垒行动",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Movement/aim/fire, B ADS, X jump, Y weapon, START start/pause/redeploy",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/operation-ironhold/tv.html",
+          "sha256": "12fe44242019ca6a08d6ba1177cfd1be78de8e5243f5d154b670f69d338b04c7"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "kindle",
+      "title": "星球点灯人",
+      "route": "snapshot_actions",
+      "existing_control_trace": "Move/turn, A jump/B kindle/X call/Y run; START title/pause/end restart",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/kindle/tv.html",
+          "sha256": "a28a6eb2dee85191b28df8fee0815c5271ed733deb2e81f95c7cd4391e3ab109"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "nerd-of-duty",
+      "title": "账本保卫战",
+      "route": "native_dualstick_and_host",
+      "existing_control_trace": "Dual-stick movement/aim and combat bindings; menu buttons/ranges and pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/nerd-of-duty/nerd-of-duty.js",
+          "sha256": "224c328e727cf57691bb9c9743f05ba0c5677b5570f5c4561a057c508866119c"
+        },
+        {
+          "path": "game-library/web/nerd-of-duty/nerd-of-duty.js",
+          "sha256": "224c328e727cf57691bb9c9743f05ba0c5677b5570f5c4561a057c508866119c"
+        },
+        {
+          "path": "game-library/web/nerd-of-duty/nerd-of-duty.js",
+          "sha256": "224c328e727cf57691bb9c9743f05ba0c5677b5570f5c4561a057c508866119c"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "gogh-strike",
+      "title": "梵高突击",
+      "route": "native_standard_and_host",
+      "existing_control_trace": "Directional movement/modifier aiming, fire/jump/reload/weapons/grenades; settings/title/pause menus",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/gogh-strike/game.js",
+          "sha256": "f2c39a8106069be0b67107bdb61aa3961778653d129208646c2f3e3cc9296f07"
+        },
+        {
+          "path": "game-library/web/gogh-strike/game.js",
+          "sha256": "f2c39a8106069be0b67107bdb61aa3961778653d129208646c2f3e3cc9296f07"
+        },
+        {
+          "path": "game-library/web/gogh-strike/game.js",
+          "sha256": "f2c39a8106069be0b67107bdb61aa3961778653d129208646c2f3e3cc9296f07"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "claude-of-tanks",
+      "title": "克劳德坦克",
+      "route": "native_dualstick_and_host",
+      "existing_control_trace": "Dual-stick tank drive/turret + native action bindings; TV garage/settings/result menus",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/claude-of-tanks/claude-of-tanks.js",
+          "sha256": "bc20dac538ae1b8537b58639d0f46263584d144099bdc3de4675ad4098713f28"
+        },
+        {
+          "path": "game-library/web/claude-of-tanks/claude-of-tanks.js",
+          "sha256": "bc20dac538ae1b8537b58639d0f46263584d144099bdc3de4675ad4098713f28"
+        },
+        {
+          "path": "game-library/web/claude-of-tanks/claude-of-tanks.js",
+          "sha256": "bc20dac538ae1b8537b58639d0f46263584d144099bdc3de4675ad4098713f28"
+        },
+        {
+          "path": "game-library/web/claude-of-tanks/claude-of-tanks.js",
+          "sha256": "bc20dac538ae1b8537b58639d0f46263584d144099bdc3de4675ad4098713f28"
+        },
+        {
+          "path": "game-library/web/claude-of-tanks/claude-of-tanks.js",
+          "sha256": "bc20dac538ae1b8537b58639d0f46263584d144099bdc3de4675ad4098713f28"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "harbor-kitchen",
+      "title": "码头晚班",
+      "route": "sdk_events",
+      "existing_control_trace": "Two chefs directions, A pick/B work/X rush/Y solo chef switch; START start/pause/restart",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/harbor-kitchen/tv.html",
+          "sha256": "0496694248a0ad6e2ce9b67cf51c62c530c934e69e0ce4402725e5d0c0c775d4"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "long-wind",
+      "title": "长风 · Long Wind",
+      "route": "sdk_analog_and_host",
+      "existing_control_trace": "Both analog sticks preserved; action/chord maps; title/end confirm and pause DOM menu controls",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/long-wind/assets/hud-DioxLCyf.js",
+          "sha256": "3e520fb2faf77f7f02e468d70e24d6846c321b6bef90bf2dfc13e3856db8c11f"
+        },
+        {
+          "path": "game-library/web/long-wind/assets/input-Ca3U4Mq_.js",
+          "sha256": "9cf7f441c49c850c608874867202b22fb2546f1d78763e5a4793b67eb487e731"
+        },
+        {
+          "path": "game-library/web/long-wind/assets/levels-CVRJG1Og.js",
+          "sha256": "1b3ec609b0af822d486d0a1aea5e9032066b19d370876198ca4bc33291874799"
+        },
+        {
+          "path": "game-library/web/long-wind/assets/quality-CtuRFTEn.js",
+          "sha256": "e98cc75dda1fabdf6cefd3cc683ce930c5338761d9d4f033e74d98288db63e4d"
+        },
+        {
+          "path": "game-library/web/long-wind/assets/audio-CiObIGxu.js",
+          "sha256": "6069899d7185ec1764a49cbafaa35f4384fdf663f06e8eb9c33d3e497593067c"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "micro-wilds",
+      "title": "露境",
+      "route": "sdk_events",
+      "existing_control_trace": "Movement, A attack/B interact/X craft/Y ride; craft directions/confirm/back; title/pause/restart",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/micro-wilds/tv.html",
+          "sha256": "51956cc105b1818f5b5c12414db222f20c3b8e89fcbe54deab5a935b6f8cbb79"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "saltline",
+      "title": "盐线",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "left move/right look; jump/crouch/reload/interact/fire/ADS/melee/sprint; DOM menu focus/confirm/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/saltline/tv.html",
+          "sha256": "5c9fd84838025895df1cd9947142dd25d970d27106e2046905aae226173744a5"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "thread-and-thimble",
+      "title": "针脚小径",
+      "route": "sdk_connect",
+      "existing_control_trace": "direction move,A jump,B interact,START pause/start; native and SDK players selected by identity",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/thread-and-thimble/tv.html",
+          "sha256": "a93ac81ce428ae4e00a347eb4908da22f5cb2259ac153d62c9295092f3a3be00"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "valle-morta",
+      "title": "死亡山谷",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "movement/aim,shoot,reload,roll/weapon; host standard menu navigation",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/valle-morta/tv.html",
+          "sha256": "fb0dd75002fcda2229edbea4eafb7dcd6cbca3431c1bb91e4bed83bc9c8a1558"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "wildbrush",
+      "title": "荒野之笔",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "two sticks movement/look; actions paint/art/dash/interact and menu navigation",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/wildbrush/tv.html",
+          "sha256": "3acb9ef65040cb0ace77df0d71d64ba4dba62705567509b218a7179e094f20ca"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "openaero-dfw",
+      "title": "达拉斯飞行模拟",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "native flight sticks/triggers,flaps/gear/brake/camera/pause; host onboarding focus/start",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/openaero-dfw/tv.html",
+          "sha256": "c74e0296370cb67d14b6971d0dab6f6986d1b9865f7d00c37d36592dc69c0327"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "nova-lancer",
+      "title": "新星枪骑兵",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "move,fire,bomb,boost,brake,roll; menu confirm/navigation/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/nova-lancer/tv.html",
+          "sha256": "9436cbac15d6d6b6a5381a23a1b8ff94928a7442a0901ce4295fa94d5624cb5a"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "super-mario",
+      "title": "超级马里奥兄弟",
+      "route": "snapshot_actions",
+      "existing_control_trace": "direction,jump/run,start/select; title/start/pause via runtime",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/super-mario/tv.html",
+          "sha256": "429035038aba698e053870e46ef12585d6586e0b3284b3d5d1e7fb4de4fbdce0"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "jackal",
+      "title": "赤色要塞",
+      "route": "snapshot_actions",
+      "existing_control_trace": "direction,shoot/grenade,start/select andtwo players",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/jackal/tv.html",
+          "sha256": "48caa872d4286a5cd744f1ccc6ea69c41fd669993834755ffd4c434ad9400e69"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "tank",
+      "title": "坦克大战",
+      "route": "snapshot_actions",
+      "existing_control_trace": "direction,fire/start/select andtwo players",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/tank/tv.html",
+          "sha256": "5329f32b5387ee1ff94b0608c8e8fa4b4f6135c4b1ed3a9b6843bf2933f6919a"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "glup",
+      "title": "沼泽猫鱼",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "move,jump,fish,puff,pause,confirm; levelmap navigation",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/glup/tv.html",
+          "sha256": "141a93e345b4391a25c5fd453450a6882c010ed791c04ee3608bc1a172509ada"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "kaboom-arena",
+      "title": "爆破竞技场",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "move,bomb,action,pause,localjoin andstory menu",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/kaboom-arena/tv.html",
+          "sha256": "85511c75b499784d2c1ae2c2f8c28bd1406ea44c02d7fd3180125eb3e0b2dba4"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "mechapede",
+      "title": "机甲蜈蚣",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "move shooter,fire andmenu/start/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/mechapede/tv.html",
+          "sha256": "c7aad90204aba74824b97633c2cc401f0db6342987c2ad2d6ba47d69362863f4"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "marti",
+      "title": "博斯普鲁斯海鸥",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "flight direction/action andmenu/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/marti/tv.html",
+          "sha256": "f93a982467e85882bb6298d95c7a414437e923a78712a1e9817ecbedd4b79286"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "emberbrood",
+      "title": "余烬龙裔",
+      "route": "snapshot_actions",
+      "existing_control_trace": "DOM cardtarget navigation,confirm/back/tabs/actions andpause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/emberbrood/tv.html",
+          "sha256": "c8251f4e942f7bdd8e1cbf5279df74795c6fc09222dd5738de74324e85879bc8"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "lumenrift",
+      "title": "光隙守望",
+      "route": "snapshot_actions",
+      "existing_control_trace": "spatialgrid cursor,buildbar/select/place,cancel,wave,pause; menu/input navigation",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/lumenrift/tv.html",
+          "sha256": "00a603a23c82042f57b9ca0a1574c848bef395c0d82856fe0aac604702bbc0b8"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "starfall",
+      "title": "星落舰队",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "strategy cursor move,select/order/build/action andmenu/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/starfall/tv.html",
+          "sha256": "1df040ce21e13dc7f2e3d45c4be107f3531daada1a48691d8653fb4c833a3590"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "emberwake",
+      "title": "长夜薪火",
+      "route": "keyboard_mouse_adapter",
+      "existing_control_trace": "movement,aim/actions,menu,pause/save via adapter",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/emberwake/tv.html",
+          "sha256": "0227f1cd55515a86c90f48fafdc2cfbc19ba116fbc1551631c9b06aeeb691464"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "tetris",
+      "title": "俄罗斯方块",
+      "route": "snapshot_actions",
+      "existing_control_trace": "move,rotate,drop,pause/start",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/tetris/tv.html",
+          "sha256": "0f3db06da5c17b3aaf84b8c546d2c1d571663213b62c5797b1ca6c3e2d29ca18"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "jewel",
+      "title": "钻石方块",
+      "route": "snapshot_actions",
+      "existing_control_trace": "move,rotate,drop,pause/start",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/jewel/tv.html",
+          "sha256": "8843703f971f32a25b8a093ecbb288a3cca1919a2033a709218c945d811aaade"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "alchemists-lattice",
+      "title": "炼金方阵",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "gridcursor,selecthand,rotate,place,tool,map,dialogue,confirm/back/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/alchemists-lattice/tv.html",
+          "sha256": "5783ee1cd5fcebef90e959c12978fa13fb7c159c843de736b12b11184e57c3c2"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "story-thief",
+      "title": "灰斗篷山的故事大盗",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "hotspotnavigation,walk/interact/inventory/verb/menu/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/story-thief/tv.html",
+          "sha256": "c5b61df669de03114a4ad0a6ca063e3c04338609cbc48b2babb76b0cdd6e8bac"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "bumble-basket",
+      "title": "蜜蜂果篮",
+      "route": "snapshot_actions",
+      "existing_control_trace": "gridcursor,chainadd,harvest,hint,itemjar; fullmenu focus",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/bumble-basket/tv.html",
+          "sha256": "c3b9ed6107c164631d9b5e101626bd35538514cc339a0190a38100fe44aac2bc"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "starsling",
+      "title": "星际弹弓",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "twoaxes angle/power,A fire/inflightability,Bflightability; pause/menu",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/starsling/tv.html",
+          "sha256": "219702356d7c9b2c28cf5c35fa4ef0df84421a35e3a84d8590319c56e7efddbe"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "solder-and-rain",
+      "title": "雨夜维修铺",
+      "route": "snapshot_actions",
+      "existing_control_trace": "host fullbench spatialcursor,hold/release,Atool,Bcycle,Xtest,Yguide;rawpad onlymenu/up/down",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/solder-and-rain/tv.html",
+          "sha256": "0c8d2ab8c9df517c02b39326b509148590d65759998fd8532b68a0d4fd125e11"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "oathstones",
+      "title": "誓约宝石",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "matchgrid cursor,swap,heroabilities,hint; fullcampmenu",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/oathstones/tv.html",
+          "sha256": "921819dd9f13a9f48d2bd48fb3b3bd4dc8b3e9ac378624161e5663a301b6dc69"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "neon-arcana",
+      "title": "霓虹秘仪",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "boardcursor,handcycle,rotate,place,tarotpowers,menu/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/neon-arcana/tv.html",
+          "sha256": "095a4acd3dccb2b22c72a9f0d5af18ca773568a7a9df111409bb24ff3c43327b"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "atlas-of-ink",
+      "title": "墨绘地图集",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "analog/dpadmove,Ahold/release drawing/tool,menus/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/atlas-of-ink/tv.html",
+          "sha256": "54682c750ef1dad897c4dafcdce7841cfa8d31f765a8abd59808c4d528a63154"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "starbase-spooky",
+      "title": "幽灵空间站",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "D-pad targetcycle/Aactivate,Bback,Xhint,Ymap,LB/RBactions;menu/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/starbase-spooky/tv.html",
+          "sha256": "8d2045fc7af2d5524695cca8f356e3ceecfb9e3f7d985bd8d8df35cf723d8bc6"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "sugarplum-drop",
+      "title": "糖梅落落",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "horizontalaim/leftstick,A drop,menu confirm/back/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/sugarplum-drop/tv.html",
+          "sha256": "e3b2755a905f1108e0a79cb38834d9005b89f4d1efa9481d196744ed7dabb43b"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    },
+    {
+      "id": "bloom-hop",
+      "title": "莲池跃蛙",
+      "route": "native_gamepad_and_host_adapter",
+      "existing_control_trace": "grid/hopdirection,confirm,power,undo,hint; menu/pause",
+      "current_source_receipts": [
+        {
+          "path": "game-library/web/bloom-hop/tv.html",
+          "sha256": "0273929719bfb3e5de5d44ddb44954f4f93943490786eea51b0479b4e376874c"
+        }
+      ],
+      "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",
+      "full_playthrough": false
+    }
+  ],
+  "physicalHardwareTested": false
+}

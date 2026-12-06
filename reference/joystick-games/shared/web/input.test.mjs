@@ -120,3 +120,13 @@ test('older phone screens can still use Select, and phone cancellation suppresse
   assert.equal(cancelled.pressed.A, false);
   assert.equal(reducer.read(sample(phone({cancelSeq: 2, a: true}))).buttons.A, false);
 });
+
+test('analog aim preserves precision and cancels for inactive, disconnected or changed sources', () => {
+  const reducer = createInputReducer();
+  const aim = player({}, {aimX:.125, aimY:-.5});
+  assert.equal(reducer.read(sample(aim)).aimX, .125);
+  assert.equal(reducer.read({...sample(aim), inputActive:false}).aimY, 0);
+  assert.equal(reducer.read(sample()).aimX, 0);
+  assert.equal(reducer.read(sample(aim)).aimX, 0);
+  assert.equal(reducer.read(sample(player({}, {aimX:NaN, aimY:Infinity}))).aimX, 0);
+});
