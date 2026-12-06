@@ -6,13 +6,13 @@ import {desktop} from './bridge';
 import {locale, message, t} from './i18n';
 import type {MarketProgress} from './types';
 import type {TestedGamepad} from './gamepad-test';
+import {createPhysicalGamepadReader} from './physical-gamepads';
 import {gameDownloadMeter, updateGameDownloadMeter} from './game-download-progress';
 import {WebGamePackaging, type GameKind, type GameDeployment} from './web-game-packaging';
 import retiredWebGames from './retired-web-games.json';
 import gameCredits from '../../tools/pc-games/game-credits.json';
 
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
-const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
 const firstFrameVersions = new Map([['horizon-drive', 4], ['lujiazui-drive', 1]]);
 const pagesWeb = 'https://ecojust.github.io/PlayLink/games/';
 const libraryWeb = 'https://apps.b14f.com/game-library/web/';
@@ -81,12 +81,16 @@ type GameCard = {
 };
 type GameSource = 'online' | 'local';
 type ControllerSession = {webSocketUrl?:string; session:string; port:number; addresses:string[]; discovery:boolean};
-type ControllerPlayer = {id:number; connected:boolean; controllerId:string; buttons:Record<string, boolean>};
+type ControllerPlayer = {id:number; connected:boolean; controllerId:string; transport?:string; buttons:Record<string, boolean>};
 type ControllerState = {session:string; revision:number; connections:number; players:ControllerPlayer[]};
 type ControllerConnection = {
   controller?:ControllerSession;
   snapshot?:ControllerState;
   unlisten?:UnlistenFn;
+  physical?:ReturnType<typeof createPhysicalGamepadReader>;
+  physicalFrame?:number;
+  physicalActive?:boolean;
+  physicalError?:boolean;
 };
 type ActiveGame = ControllerConnection & {
   id:string;
@@ -128,6 +132,8 @@ export class Games {
 
   private windowWork = Promise.resolve();
   private focusRevision = 0;
+  private windowFocused = true;
+  private physicalConnection?:ControllerConnection;
 
   private readonly packaging:WebGamePackaging;
 
@@ -154,10 +160,13 @@ export class Games {
     document.addEventListener('webkitfullscreenchange', () => this.syncBrowserFullscreen());
     const syncActivity = () => this.syncActivity();
     document.addEventListener('visibilitychange', syncActivity);
+    document.addEventListener('visibilitychange', () => this.syncPhysicalActivity());
     if (desktop) {
       const win = getCurrentWindow();
       const resyncWindow = () => this.scheduleWindowSync();
       void win.onFocusChanged(({payload}) => {
+        this.windowFocused = payload;
+        this.syncPhysicalActivity();
         ++this.focusRevision;
         this.sendActivity(payload);
         resyncWindow();
@@ -596,7 +605,7 @@ export class Games {
       connection, {players:2}, () => open, () => {
         onStatus(this.controllerStatus(connection));
         const players = connection.snapshot?.players ?? [];
-        onState(players.filter(player => player.connected).map(player => ({
+        onState(players.filter(player => player.connected && player.transport !== 'gamepad').map(player => ({
           key:`wifi-${player.id}`, name:`Wi-Fi · P${player.id} · ${player.controllerId}`,
           buttons:Object.entries(player.buttons).map(([label, pressed]) => ({label, pressed, value:Number(pressed)})),
           axes:[]
@@ -612,7 +621,8 @@ export class Games {
   }
 
   private startControllers(active:ActiveGame, gameOrigin?:string):Promise<void> {
-    const options = gameOrigin ? {players:2, gameOrigin, localGameId:active.id} : {players:twoPlayerGames.has(active.id) ? 2 : 1};
+    // Physical pads now share these seats too; leave both available for games with local co-op.
+    const options = gameOrigin ? {players:2, gameOrigin, localGameId:active.id} : {players:2};
     return this.connectControllers(active, options, () => this.active === active, () => {
       this.forward(active);
       this.status('[data-socket-status]', this.controllerStatus(active));
@@ -634,16 +644,72 @@ export class Games {
     const controller = await invoke<ControllerSession>('start_game_controllers', options);
     if (!isCurrent()) { await invoke('stop_game_controllers', {session:controller.session}); return; }
     connection.controller = controller;
+    if (typeof navigator.getGamepads === 'function') {
+      try {
+        // Establish authority before publishing a snapshot so games do not also read the same pad.
+        await invoke('update_system_gamepads', {session:controller.session, pads:[]});
+        if (!isCurrent()) return;
+        const reader = createPhysicalGamepadReader({
+          send:async pads => {
+            await invoke('update_system_gamepads', {session:controller.session, pads});
+            if (pads.length && connection.physicalError) {
+              connection.physicalError = false;
+              if (isCurrent()) changed();
+            }
+          },
+          onError:() => {
+            connection.physicalError = true;
+            if (isCurrent()) changed();
+          }
+        });
+        connection.physical = reader;
+        this.physicalConnection = connection;
+        this.syncPhysicalActivity();
+        // Native focus does not blur when focus moves into the game iframe.
+        void getCurrentWindow().isFocused().then(focused => {
+          if (this.physicalConnection === connection) {
+            this.windowFocused = focused;
+            this.syncPhysicalActivity();
+          }
+        }).catch(() => {});
+        const poll = () => {
+          if (!isCurrent() || connection.physical !== reader) return;
+          reader.sample();
+          connection.physicalFrame = requestAnimationFrame(poll);
+        };
+        poll();
+      } catch {
+        connection.physicalError = true;
+      }
+    }
+    if (!isCurrent()) return;
     changed();
     update(await invoke<ControllerState>('game_controller_state', {session:controller.session}));
   }
 
   private stopControllers(connection:ControllerConnection):void {
+    if (connection.physicalFrame !== undefined) cancelAnimationFrame(connection.physicalFrame);
+    const release = connection.physical?.close();
+    connection.physical = undefined;
+    if (this.physicalConnection === connection) this.physicalConnection = undefined;
     connection.unlisten?.();
     connection.unlisten = undefined;
     const session = connection.controller?.session;
     connection.controller = undefined;
-    if (session) this.socketWork = this.socketWork.then(() => invoke<void>('stop_game_controllers', {session})).catch(() => {});
+    if (session) this.socketWork = this.socketWork.then(async () => {
+      await release;
+      await invoke<void>('stop_game_controllers', {session});
+    }).catch(() => {});
+  }
+
+  private syncPhysicalActivity():void {
+    const connection = this.physicalConnection;
+    if (!connection?.physical) return;
+    const active = this.windowFocused && !document.hidden;
+    if (connection.physicalActive === active) return;
+    connection.physicalActive = active;
+    if (active) connection.physical.resume();
+    else connection.physical.suspend();
   }
 
   private controllerStatus(connection:ControllerConnection):string {
@@ -656,7 +722,7 @@ export class Games {
         .map(player => [`P${player.id}`, player.controllerId].filter(Boolean).join(' '));
       hint = [t('已连接无线手柄'), snapshot.connections, ...seats].join(' · ');
     }
-    return `${hint} · ${endpoints || `TCP ${info.port}`}`;
+    return `${hint} · ${endpoints || `TCP ${info.port}`}${connection.physicalError ? ' · ' + t('当前环境无法读取 USB 或蓝牙手柄。') : ''}`;
   }
 
   private forward(active:ActiveGame):void {

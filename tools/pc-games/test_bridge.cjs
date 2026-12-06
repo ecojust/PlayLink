@@ -18,7 +18,10 @@ function desktop(family, gameId, pads = []) {
       info: { language: 'en', wifiController: {} }
     },
     document: { hidden: false, hasFocus: () => true, addEventListener() {} },
-    addEventListener(name, fn) { listeners[name] = fn; },
+    addEventListener(name, fn) {
+      const previous = listeners[name];
+      listeners[name] = (...args) => { previous?.(...args); fn(...args); };
+    },
     EventSource: class {
       constructor() { stream = this; }
       close() { this.closed = true; }
@@ -28,7 +31,8 @@ function desktop(family, gameId, pads = []) {
   vm.runInNewContext(sdk, sandbox);
   vm.runInNewContext(code, sandbox);
   return {
-    event: (revision, players) => stream.onmessage({data: JSON.stringify({revision, players})}),
+    event: (revision, players, extra = {}) => stream.onmessage({data: JSON.stringify({revision, players, ...extra})}),
+    gamepads: () => sandbox.PlayLinkGamepad.getGamepads(),
     snapshot: () => JSON.parse(sandbox.PureGameHost.snapshot()),
     info: () => JSON.parse(sandbox.PureGameHost.getInfo()),
     listeners,
@@ -152,4 +156,37 @@ test('snapshot-only ports share independent system and host seats, suppressing o
   assert.equal(pc.snapshot().players[1].x, 0);
   pads.pop();
   assert.equal(pc.snapshot().connections, 1);
+});
+
+
+test('client physical seats reach snapshot-only games once alongside Wi-Fi controllers', () => {
+  const raw = {index: 0, id: 'Mapped pad', mapping: 'standard', connected: true,
+    axes: [.25, -.35, .75, -.1], buttons: [{pressed: true, value: .8}]};
+  const pc = desktop('legacy', 'tetris', [raw]);
+  const physical = {...player(1), transport: 'gamepad', gamepad: raw};
+  pc.event(0, [physical, {...player(2), transport: 'wifi'}], {systemGamepads: true});
+  pc.event(1, [{...physical, buttons: {A: true}, buttonCounters: {A: 1}},
+    {...player(2, {RIGHT: true}, {RIGHT: 1}), transport: 'wifi'}], {systemGamepads: true});
+  const state = pc.snapshot();
+  assert.equal(state.connections, 2);
+  assert.deepEqual(state.players.map(p => [p.id, p.transport, p.a, p.x]),
+    [[1, 'wifi', true, 0], [2, 'wifi', false, 1]]);
+  assert.equal(pc.snapshot().players.length, 2);
+  pc.event(2, [], {systemGamepads: true});
+  assert.equal(pc.snapshot().connections, 0);
+});
+
+test('raw-input ports retain gamepad identity and analog controls instead of forcing digital steering', () => {
+  const raw = {index: 1, id: 'Mapped pad', mapping: 'standard', connected: true,
+    axes: [.25, -.35, .75, -.1], buttons: [{pressed: true, value: .8}]};
+  const pc = desktop('standalone', 'horizon-drive', []);
+  pc.event(0, [{...player(1), transport: 'gamepad', gamepad: raw}], {systemGamepads: true});
+  assert.equal(pc.snapshot().players[0].transport, 'gamepad');
+  assert.deepEqual(Array.from(pc.gamepads()[1].axes), raw.axes);
+  assert.equal(pc.gamepads()[1].buttons[0].value, .8);
+  pc.listeners.blur();
+  assert.deepEqual(Array.from(pc.gamepads()[1].axes), [0, 0, 0, 0]);
+  assert.equal(pc.gamepads()[1].buttons[0].value, 0);
+  pc.stream().onerror();
+  assert.equal(pc.gamepads().length, 0);
 });

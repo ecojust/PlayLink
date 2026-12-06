@@ -1,10 +1,17 @@
 button[data-test-gamepad] { width: 40px; padding: 8px; flex: none; }
 .gamepad-test { width: min(580px, calc(100vw - 32px)); padding: 0; }
 .gamepad-test[open] { display: flex; flex-direction: column; overflow: hidden; }
+.gamepad-test [hidden] { display: none; }
 .gamepad-test .modal-heading { flex: none; margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .gamepad-test h2 { margin: 0; font-size: 19px; }
 .gamepad-test-body { min-height: 0; overflow: auto; padding: 0 20px 18px; }
 .gamepad-test-body p { margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.gamepad-mapping { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.gamepad-mapping > select { display: block; width: 100%; max-width: 100%; }
+.gamepad-mapping > select[hidden] { display: none; }
+.gamepad-mapping p { margin-top: 0; }
+.gamepad-mapping > select:not([hidden]) + p { margin-top: 12px; }
+.gamepad-mapping-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .gamepad-scene {
   perspective: 700px;
   max-width: 396px;

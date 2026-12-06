@@ -57,6 +57,6 @@ PLAYLINK_OFFLINE_RECEIPT="$PWD/android/app/build/offline-smoke/receipt.json" \
   node android/tests/browser-smoke.mjs
 ```
 
-Java 探针先按目录的大小和 SHA-256 下载完整包，再重新创建下载器并禁止所有网络请求，检查两个游戏仍能从缓存打开。它输出的 `receipt.json` 把游戏标识映射到已验证的版本目录，浏览器脚本据此读取真实下载文件，并拦截远程游戏请求。浏览器脚本需要先在 `desktop/` 执行 `npm ci`，并安装 Chromium（可用 `CHROMIUM_PATH` 指定路径）。这些 JVM 和 Chromium 检查均不代表 Android 真机验收。
+Java 探针对未指定 `sourceCommit` 的目录使用当前构建的 Git 提交作为下载回退来源，与正式客户端一致；显式指定来源提交的自定义目录保持原值。它先按目录的大小和 SHA-256 下载完整包，再重新创建下载器并禁止所有网络请求，检查两个游戏仍能从缓存打开。它输出的 `receipt.json` 把游戏标识映射到已验证的版本目录，浏览器脚本据此读取真实下载文件，并拦截远程游戏请求。浏览器脚本需要先在 `desktop/` 执行 `npm ci`，并安装 Chromium（可用 `CHROMIUM_PATH` 指定路径）。这些 JVM 和 Chromium 检查均不代表 Android 真机验收。
 
 可用 `-PofflineSmokeCatalog=/absolute/catalog.json`、`-PofflineSmokeStore=/absolute/store`、`-PofflineSmokeReceipt=/absolute/receipt.json` 指定独立输入和输出。需要代理时可向 Gradle 传入仅主机和端口的 `-Dhttps.proxyHost=… -Dhttps.proxyPort=…`；不在命令或记录中放代理凭据。探针源码为 `tests/OfflineDownloadSmoke.java`，只加入测试源码集，不打入 APK。

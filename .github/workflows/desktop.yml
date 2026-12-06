@@ -118,6 +118,13 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: git config --global core.longpaths true
       - uses: actions/checkout@v4
+        with:
+          # Archived QA reports are large and are not build inputs; keep all sources and test fixtures.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/reference/docs/
+            !/reference/joystick-games/*/docs/
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -190,7 +197,9 @@ jobs:
       - name: Check and build frontend
         run: npm run build
       - name: Test game input bridge
-        run: node --test ../tools/pc-games/test_bridge.cjs ../tools/pc-games/test_horizon_engine.cjs
+        run: |
+          node --test ../tools/pc-games/test_bridge.cjs ../tools/pc-games/test_horizon_engine.cjs ../playlink-joystick/test-gamepad.cjs
+          node --experimental-strip-types --test tests/physical-gamepads.mjs
       - name: Test subnet comparison
         run: npm run test:network
       - name: Test read-only TV compatibility probe

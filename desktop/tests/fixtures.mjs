@@ -238,7 +238,7 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
           if (command === 'local_game_base') return options.localGameBase || 'http://127.0.0.1:48731/games/';
           return;
         }
-        if (['start_game_controllers', 'game_controller_state', 'stop_game_controllers'].includes(command)) {
+        if (['start_game_controllers', 'game_controller_state', 'stop_game_controllers', 'update_system_gamepads'].includes(command)) {
           window.__gameCommands.push({command, ...args});
           if (command === 'start_game_controllers') {
             if (options.gameControllerError) throw new Error(options.gameControllerError);

@@ -27,7 +27,7 @@ function openGame(search = '', embedded = false) {
     onPlayers: list => rosters.push(Array.from(list, p => [p.id, p.controllerId, p.transport])),
     onStatus: s => statuses.push(s),
   });
-  return {window, sockets, signals, statuses, rosters, events, controller, send(revision, players, extra = {}) {
+  return {window, document, sockets, signals, statuses, rosters, events, controller, send(revision, players, extra = {}) {
     sockets.at(-1).onmessage({data: JSON.stringify({
       type: 'puretv:controller-state', state: {revision, players, ...extra},
     })});
@@ -219,4 +219,100 @@ test('Android Game Kit shares consuming snapshots with legacy games and SDK subs
   assert.equal(legacy.getInfo(), 'room'); legacy.publish('hi'); legacy.exit();
   assert.deepEqual(published, ['hi', 'exit']);
   subscription.close(); assert.equal(frame, null);
+});
+
+
+const physical = (id = 1, extra = {}) => seat(id, {}, {}, {
+  transport: 'gamepad', controllerId: 'physical-2',
+  gamepad: {id: 'Mapped controller', index: 2, mapping: 'standard', connected: true,
+    axes: [.37, -.18, .72, -.44],
+    buttons: Array.from({length: 17}, (_, index) => ({pressed: index === 7, value: index === 7 ? .61 : 0}))},
+  ...extra,
+});
+
+test('managed physical input uses one host seat and preserves normalized analog samples', () => {
+  const game = openGame(address);
+  const native = {mapping: 'standard', connected: true, index: 2, id: 'Native controller',
+    buttons: Array.from({length: 16}, () => ({pressed: false})), axes: [0, 0]};
+  game.poll([native]);
+  assert.deepEqual(game.rosters.at(-1), [[1, 'Native controller', 'gamepad']]);
+  game.send(0, [physical(), seat(2)], {systemGamepads: true});
+  game.poll([native]);
+  assert.deepEqual(game.rosters.at(-1), [[1, 'physical-2', 'gamepad'], [2, 'guest-2', 'wifi']]);
+  game.send(1, [physical(1, {buttons: {A: true}, buttonCounters: {A: 1}}), seat(2)], {systemGamepads: true});
+  game.poll([native]);
+  assert.deepEqual(game.events, [[1, 'A', true, 1]]);
+  const api = game.window.PlayLinkGamepad;
+  const pads = api.getGamepads();
+  assert.deepEqual(Array.from(pads, p => p?.id ?? null), [null, null, 'Mapped controller']);
+  assert.deepEqual(Array.from(pads[2].axes), [.37, -.18, .72, -.44]);
+  assert.equal(pads[2].buttons[7].value, .61);
+  assert.equal(pads[2].buttons.length, 17);
+  pads[2].axes[0] = 1;
+  pads[2].buttons[7].value = 1;
+  assert.equal(api.getGamepads()[2].axes[0], .37);
+  assert.equal(api.getGamepads()[2].buttons[7].value, .61);
+  assert.equal(api.createSystemReader()(new Set([1, 2]), true).length, 0);
+});
+
+test('managed raw input clears on blur, host disable and disconnect without native fallback', () => {
+  const game = openGame(address);
+  const native = {mapping: 'standard', connected: true, index: 0, id: 'Native controller',
+    buttons: [{pressed: true, value: 1}], axes: [1, 1]};
+  game.poll([native]);
+  game.send(0, [physical()], {systemGamepads: true});
+  const api = game.window.PlayLinkGamepad;
+  game.window.dispatchEvent(new Event('blur'));
+  assert.deepEqual(Array.from(api.getGamepads()[2].axes), [0, 0, 0, 0]);
+  assert.equal(api.getGamepads()[2].buttons[7].value, 0);
+  assert.equal(api.getGamepads()[2].buttons[7].pressed, false);
+  game.window.dispatchEvent(new Event('focus'));
+  game.send(1, [physical(1, {inputActive: false})], {systemGamepads: true});
+  assert.equal(api.getGamepads()[2].axes[0], 0);
+  game.send(2, [physical()], {systemGamepads: true});
+  assert.equal(api.getGamepads()[2].axes[0], .37);
+  game.document.hidden = true;
+  assert.equal(api.getGamepads()[2].axes[0], 0);
+  game.document.hidden = false;
+  game.sockets[0].onclose();
+  game.poll([native]);
+  assert.equal(api.getGamepads().length, 0);
+  assert.deepEqual(game.rosters.at(-1), []);
+});
+
+test('empty authoritative snapshots suppress native devices; legacy host snapshots retain fallback', () => {
+  const game = openGame(address);
+  const native = {mapping: 'standard', connected: true, index: 0, id: 'Native controller',
+    buttons: [], axes: [0, 0]};
+  game.send(0, [], {systemGamepads: true});
+  game.poll([native]);
+  assert.deepEqual(game.rosters.at(-1), []);
+  assert.equal(game.window.PlayLinkGamepad.getGamepads().length, 0);
+  game.send(1, []);
+  game.poll([native]);
+  assert.deepEqual(game.rosters.at(-1), [[1, 'Native controller', 'gamepad']]);
+  assert.equal(game.window.PlayLinkGamepad.getGamepads()[0], native);
+});
+
+
+test('managed raw samples honor trusted activity messages and reject forged or stale snapshots', () => {
+  const game = openGame('', true);
+  const api = game.window.PlayLinkGamepad;
+  const send = (data, origin = 'tauri://localhost', source = game.window.parent) =>
+    game.window.dispatchEvent(Object.assign(new Event('message'), {source, origin, data}));
+  const state = {revision: 4, systemGamepads: true, players: [physical()]};
+  send({type: 'puretv:controller-state', state}, 'https://untrusted.example');
+  assert.equal(api.getGamepads().length, 0);
+  send({type: 'puretv:controller-state', state});
+  assert.equal(api.getGamepads()[2].axes[0], .37);
+  send({type: 'puretv:controller-state', state: {...state, revision: 3, players: []}});
+  assert.equal(api.getGamepads()[2].axes[0], .37);
+  send({type: 'puretv:game-activity', active: false}, 'https://untrusted.example');
+  assert.equal(api.getGamepads()[2].axes[0], .37);
+  send({type: 'puretv:game-activity', active: false});
+  assert.equal(api.getGamepads()[2].axes[0], 0);
+  send({type: 'puretv:game-activity', active: true});
+  assert.equal(api.getGamepads()[2].axes[0], .37);
+  game.window.dispatchEvent(new Event('blur'));
+  assert.equal(api.getGamepads()[2].axes[0], 0);
 });

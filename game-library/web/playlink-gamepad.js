@@ -138,9 +138,35 @@ SOFTWARE.
       /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/.test(origin);
   }
 
-  // Preserve native indexes, analog axes and extended buttons for game-specific mappings.
+  // A managed game gets one authoritative sample from the client. Keep its analog
+  // axes and extended buttons available to ports with their own driving/aiming maps.
   const nativePads = typeof navigator !== 'undefined' && navigator.getGamepads?.bind(navigator);
+  let managedGamepads = false, managedPads = [], rawFocused = true, managerInputActive;
+  window.addEventListener?.('blur', () => { rawFocused = false; });
+  window.addEventListener?.('focus', () => { rawFocused = true; });
+
+  function rememberGamepads(state) {
+    managedGamepads = state.systemGamepads === true;
+    managedPads = managedGamepads ? state.players.filter(p => p.connected && p.transport === 'gamepad' &&
+      p.gamepad?.mapping === 'standard' && Number.isSafeInteger(p.gamepad.index) &&
+      p.gamepad.index >= 0 && p.gamepad.index < 32 && Array.isArray(p.gamepad.buttons) &&
+      Array.isArray(p.gamepad.axes)).map(p => ({...p.gamepad, connected: true,
+        inputActive: state.inputEnabled !== false && p.inputActive !== false})) : [];
+  }
+
   function getGamepads() {
+    if (managedGamepads) {
+      const pads = [];
+      const active = rawFocused && managerInputActive !== false && !(typeof document !== 'undefined' && document.hidden);
+      for (const pad of managedPads) {
+        const enabled = active && pad.inputActive;
+        pads[pad.index] = {...pad, axes: pad.axes.map(value => enabled ? value : 0),
+          buttons: pad.buttons.map(button => ({...button,
+            pressed: enabled && button.pressed === true, touched: enabled && button.touched === true,
+            value: enabled ? button.value : 0}))};
+      }
+      return Array.from(pads, pad => pad || null);
+    }
     try { return nativePads ? Array.from(nativePads()) : []; }
     catch { return []; }
   }
@@ -150,6 +176,7 @@ SOFTWARE.
     const seats = new Map();
     let session = 0;
     return function sample(reserved, active) {
+      if (managedGamepads) { seats.clear(); return []; }
       const devices = getGamepads().filter(p => p && p.connected && p.mapping === 'standard');
       for (const [index, seat] of seats) {
         if (reserved.has(seat.id) || !devices.some(d => d.index === index && d.id === seat.controllerId)) {
@@ -194,8 +221,16 @@ SOFTWARE.
       if (session === state.session && state.revision <= revision) return;
       session = state.session;
       revision = state.revision;
+      rememberGamepads(state);
       onState?.(state, origin);
       onStatus?.('ready');
+    }
+
+    function disconnected() {
+      // Stay authoritative after a lost host connection: falling back to the same
+      // native device could replay held buttons or assign it to another player.
+      managedPads = [];
+      onDisconnect?.();
     }
 
     if (subscribeGameKit) return subscribeGameKit(accept);
@@ -206,7 +241,7 @@ SOFTWARE.
         try { state = JSON.parse(data); } catch { return; }
         accept(state);
       };
-      stream.onerror = () => { revision = -1; onDisconnect?.(); };
+      stream.onerror = () => { revision = -1; disconnected(); };
       return () => stream.close();
     }
 
@@ -224,7 +259,7 @@ SOFTWARE.
           if (message?.type === 'puretv:controller-state') accept(message.state);
         };
         socket.onerror = () => { failed = true; onStatus?.('error'); };
-        socket.onclose = () => { onDisconnect?.(); if (!failed) onStatus?.('closed'); };
+        socket.onclose = () => { disconnected(); if (!failed) onStatus?.('closed'); };
         return () => {
           socket.onmessage = socket.onerror = socket.onclose = null;
           socket.close();
@@ -236,6 +271,7 @@ SOFTWARE.
         const message = event.data;
         if (message?.type === 'puretv:controller-state') accept(message.state, event.origin);
         else if (message?.type === 'puretv:game-activity' && typeof message.active === 'boolean') {
+          managerInputActive = message.active;
           onActivity?.(message.active);
         }
       }
@@ -319,6 +355,7 @@ SOFTWARE.
     }
 
     function receive(state) {
+      if (managedGamepads) forget(system);
       if (state.session !== room) {
         forget(host);
         revision = -1;

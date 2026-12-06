@@ -207,11 +207,13 @@ try {
     await closeGamePlayer(dialog);
     await p.waitForFunction(() => !window.__windowFullscreen);
     await p.waitForFunction(() => window.__gameCommands.some(entry => entry.command === 'stop_game_controllers'));
-    assert.deepEqual(await p.evaluate(() => window.__gameCommands), [
+    assert.deepEqual(await p.evaluate(() => window.__gameCommands.filter(entry => entry.command !== 'update_system_gamepads')), [
       {command:'start_game_controllers', players:2},
       {command:'game_controller_state', session:'1'},
       {command:'stop_game_controllers', session:'1'}
     ]);
+    assert.deepEqual(await p.evaluate(() => window.__gameCommands.filter(entry => entry.command === 'update_system_gamepads').at(-1)),
+      {command:'update_system_gamepads', session:'1', pads:[]});
     assert.equal(frame.isDetached(), true);
     assert.equal(await play.evaluate(button => document.activeElement === button), true);
     await p.setViewportSize({width:1440, height:1000});
