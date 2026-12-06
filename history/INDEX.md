@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-06-010](2026-12-06-010.md) | in_progress | 全游戏手柄接管与灵敏度 | 开始核查键鼠兼容、全流程手柄与桌面/安卓设置。 |
 | [2026-12-06-009](2026-12-06-009.md) | blocked | macOS Hello Kitty 手柄已连接但按键无效 | 已修复可复现的异常后永久停读；13项输入/11项UI通过；[PR #240](https://github.com/ecojust/PlayLink/pull/240)已合并，跨平台CI仍在运行，未发布；待用户确认测试页表现以定位实体根因。 |
 | [2026-12-06-008](2026-12-06-008.md) | completed | 正式发布 PlayLink 0.11.0 | [0.11.0 正式版](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0) 已公开为Latest；全部门禁及八份公开资产核验通过，[验收](../desktop/docs/release-0.11.0-evidence/README.md)保留首次离线失败/原样复验记录。服务器由用户同步。 |
 | [2026-12-06-007](2026-12-06-007.md) | completed | 游戏内页显示当前游戏构建时间 | [PR #236](https://github.com/ecojust/PlayLink/pull/236) 已合并；61款逐包时间，相关UI/网页/完整Linux原生回归通过。 |
