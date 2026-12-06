@@ -436,6 +436,12 @@ SOFTWARE.
     for (const [index, gain] of [[0, sensitivity.move], [2, sensitivity.aim]]) {
       if (gain === 1 || index >= axes.length) continue;
       const length = Math.hypot(axes[index] || 0, axes[index + 1] || 0);
+      // Do not amplify small resting-stick noise when increasing sensitivity.
+      if (length <= .15) {
+        axes[index] = 0;
+        if (index + 1 < axes.length) axes[index + 1] = 0;
+        continue;
+      }
       // Shape travel radially so absolute-aim games retain the stick's direction.
       // Diagonal full travel stays at its original maximum, including square gates.
       const scale = length > 0 && length < 1 ? Math.pow(length, 1 / gain) / length : 1;

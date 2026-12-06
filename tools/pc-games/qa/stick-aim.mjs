@@ -4,6 +4,7 @@ import {chromium} from '../../../desktop/node_modules/playwright/index.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 import {resolve, extname} from 'node:path';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 const root = resolve('game-library/web'), origin = 'https://playlink-input.test';
 const results = [];
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',
@@ -11,6 +12,7 @@ const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH 
 try {
  for (const id of process.env.GAME_ID ? [process.env.GAME_ID] : ['cf-transport-ship','clawd-pop','operation-ironhold','gogh-strike']) {
   const page = await browser.newPage({viewport:{width:960,height:540}});
+  const loadedCode = {};
   const errors = []; page.on('pageerror', err => errors.push(err.message));
   page.on('console', message => { if(message.type()==='error') console.log(id, message.text().slice(0,1000)); });
   await page.addInitScript(() => {
@@ -27,7 +29,9 @@ try {
     if (url.origin !== origin) return route.abort();
     const path = resolve(root,'.'+decodeURIComponent(url.pathname));
     if (!path.startsWith(root+'/')) return route.fulfill({status:403,body:''});
-    try { await route.fulfill({body:await readFile(path),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'})[extname(path)] || 'application/octet-stream'}); }
+    try { const body=await readFile(path);
+      if (['.html','.js'].includes(extname(path))) loadedCode[url.pathname]=createHash('sha256').update(body).digest('hex');
+      await route.fulfill({body,contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'})[extname(path)] || 'application/octet-stream'}); }
     catch { await route.fulfill({status:404,body:''}); }
   });
   const wait = async fn => {for(let i=0;i<240;i++){if(await page.evaluate(fn)) return; const fatal=await page.evaluate(()=>document.querySelector('#fatal-error:not([hidden])')?.innerText); if(fatal) throw Error(fatal); await page.waitForTimeout(250);} throw Error('Timeout: '+await page.evaluate(()=>JSON.stringify(window.JoystickGameQA?.snapshot())));};
@@ -58,7 +62,7 @@ try {
     await page.evaluate(()=>{testPad.connected=false;});
     await page.waitForTimeout(250);
     assert.equal(errors.length,0,errors.join('\n'));
-    results.push({id,status:'passed',checks:['start with controller','scaled right-stick yaw','pause/resume with controller','keyboard movement with idle controller','disconnect'],physicalHardware:false,renderingTested:false});
+    results.push({id,status:'passed',loadedCode,checks:['start with controller','scaled right-stick yaw','pause/resume with controller','keyboard movement with idle controller','disconnect'],physicalHardware:false,renderingTested:false});
     console.log('PASS',id);
   } catch(error) {results.push({id,status:'failed',error:String(error),errors});console.error(id,error);}
   await page.close();

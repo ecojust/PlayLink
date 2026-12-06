@@ -124,3 +124,10 @@ test('radial sensitivity preserves diagonal aim direction, neutral and full trav
   g.pads[0].axes = [0,0,0,0];
   assert.deepEqual(Array.from(g.api.getGamepads()[0].axes),[0,0,0,0]);
 });
+
+
+test('high sensitivity does not amplify idle-stick noise into camera motion', () => {
+  const g = game({search:'?playlinkAimSensitivity=2'});
+  g.pads[0].axes = [0,0,.04,-.03];
+  assert.deepEqual(Array.from(g.api.getGamepads()[0].axes),[0,0,0,0]);
+});
