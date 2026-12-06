@@ -32,7 +32,7 @@ android {
             assets.srcDirs = ['../app/src/main/assets']
             res.srcDirs = ['src/main/res', '../app/src/main/res']
         }
-        test.java.srcDirs = ['../app/src/test/java']
+        test.java.srcDirs = ['../app/src/test/java', '../tests']
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
