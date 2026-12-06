@@ -10,8 +10,10 @@ export function readSensitivity() {
 }
 export function sensitivityURL(value) {
   const url = new URL(value, location.href), settings = readSensitivity();
-  url.searchParams.set('playlinkMoveSensitivity', String(settings.move));
-  url.searchParams.set('playlinkAimSensitivity', String(settings.aim));
+  for (const [name, value] of [['playlinkMoveSensitivity', settings.move], ['playlinkAimSensitivity', settings.aim]]) {
+    if (value === 1) url.searchParams.delete(name);
+    else url.searchParams.set(name, String(value));
+  }
   return url.href;
 }
 export function openSensitivity(t = text => text) {
@@ -46,7 +48,8 @@ export function openSensitivity(t = text => text) {
   });
   button('取消', () => dialog.close());
   const hint = document.createElement('p'); hint.textContent = t('手柄：上下选择，左右调整，A 确认，B 取消。');
-  dialog.append(actions, status, hint); document.body.append(dialog);
+  const exitHint = document.createElement('p'); exitHint.textContent = t('游戏中按住 BACK + START 返回游戏库。');
+  dialog.append(actions, status, hint, exitHint); document.body.append(dialog);
   let frame, previous = {}, nextRepeat = 0;
   const controls = [...inputs, ...actions.querySelectorAll('button')];
   function poll(time) {
@@ -78,14 +81,25 @@ export function openSensitivity(t = text => text) {
   dialog.showModal(); inputs[0].focus(); frame = requestAnimationFrame(poll);
 }
 
-// Start opens settings directly on the library, including Android without touch.
-export function sensitivityShortcut(canOpen, t) {
-  let held = true;
-  function poll() {
-    if (document.hidden || !canOpen() || document.querySelector('dialog[open]')) { held = true; requestAnimationFrame(poll); return; }
-    let start = false;
-    try { start = Array.from(navigator.getGamepads?.() || []).some(pad => pad?.connected && pad.mapping === 'standard' && pad.buttons[9]?.pressed); } catch { /* Retry transient failures. */ }
-    if (!document.hidden && canOpen() && !document.querySelector('dialog[open]') && start && !held) openSensitivity(t);
+// Host shortcut works even when the game iframe owns focus or is still loading.
+export function sensitivityShortcut(canOpen, t, game) {
+  let held = true, exitBlocked = true, exitSince;
+  function poll(time) {
+    const inGame = game?.playing() === true;
+    if (document.hidden || (!canOpen() && !inGame) || (!inGame && document.querySelector('dialog[open]'))) {
+      held = true; exitBlocked = true; exitSince = undefined; requestAnimationFrame(poll); return;
+    }
+    let pads = [];
+    try { pads = Array.from(navigator.getGamepads?.() || []).filter(pad => pad?.connected && pad.mapping === 'standard'); } catch { /* Retry transient failures. */ }
+    const down = (pad, index) => pad.buttons[index]?.pressed || pad.buttons[index]?.value > .5;
+    const start = pads.some(pad => down(pad, 9));
+    const exit = pads.some(pad => down(pad, 8) && down(pad, 9));
+    if (!exit) { exitBlocked = false; exitSince = undefined; }
+    if (inGame && exit && !exitBlocked) {
+      exitSince ??= time;
+      if (time - exitSince >= 600) { exitBlocked = true; game.exit(); }
+    }
+    if (!inGame && canOpen() && start && !held) openSensitivity(t);
     held = start; requestAnimationFrame(poll);
   }
   requestAnimationFrame(poll);

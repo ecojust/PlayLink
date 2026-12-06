@@ -311,6 +311,20 @@ try {
   assert.equal(await page.locator('#touch-controls').isVisible(), true);
   await page.locator('#exit-game').click();
   checks.push('native and standard controller connection status updates in the library and player without removing the manual touch toggle');
+  await page.locator('.game-card').click();
+  await page.waitForFunction(() => document.querySelector('#loading').hidden);
+  await page.evaluate(() => {
+    window.exitPad = {id:'Exit pad', connected:true, mapping:'standard', axes:[0,0,0,0], buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
+    Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[exitPad]});
+  });
+  await page.clock.runFor(100);
+  await page.evaluate(() => { exitPad.buttons[8].pressed = exitPad.buttons[9].pressed = true; });
+  await page.clock.runFor(400);
+  assert.equal(await page.locator('#player').isVisible(), true, 'A short chord must not exit');
+  await page.clock.runFor(400);
+  assert.equal(await page.locator('#library').isVisible(), true, 'Holding BACK+START exits without touch');
+  assert.equal(await page.locator('#stick-settings').count(),0, 'Held START cannot reopen settings on exit');
+  checks.push('held BACK+START returns to library without touch and does not reopen settings');
   assert.deepEqual(errors, []);
   await writeFile(output + '/browser-controls-report.json', JSON.stringify({simulatedTransport:true, physicalPhoneTested:false, checks, errors}, null, 2) + '\n');
   console.log(JSON.stringify({simulatedTransport:true, checks, errors}, null, 2));

@@ -10,7 +10,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   let nativeControllers = [];
   let stickPointer = null;
 
-  sensitivityShortcut(() => !current);
+  sensitivityShortcut(() => !current, undefined, {playing:() => !!current, exit:closeGame});
   $('stick-settings-open').addEventListener('click', () => openSensitivity());
 
   function validCatalog(value) {

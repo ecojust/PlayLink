@@ -534,6 +534,23 @@ try {
       Array.from({length:3}, () => ({command:'local_game_base', gameId:'tetris'})));
     assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
   }, withoutAdb());
+  await check('game player exits with a held controller chord without reopening settings', async p => {
+    await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
+    await nav(p, 'games');
+    await p.evaluate(() => {
+      window.exitPad = {id:'Exit pad', index:0, mapping:'standard', connected:true, axes:[0,0,0,0], buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
+      Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[exitPad]});
+    });
+    await p.locator('[data-play-game="tetris"]').click();
+    const player = p.locator('dialog.game-player[open]');
+    await player.locator('iframe').waitFor();
+    await p.waitForTimeout(100);
+    await p.evaluate(() => {exitPad.buttons[8].pressed = exitPad.buttons[9].pressed = true;});
+    await p.waitForTimeout(300);
+    assert.equal(await player.count(),1);
+    await player.waitFor({state:'hidden'});
+    assert.equal(await p.locator('#stick-settings').count(),0);
+  }, withoutAdb());
   await check('game player reports only connected controller names and updates physical and socket devices live', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');

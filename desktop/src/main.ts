@@ -167,7 +167,7 @@ function matchesDeploymentTarget(target:DeviceTarget):boolean {
   return current?.serial === target.serial && current.userId === target.userId;
 }
 const gamepadTest = new GamepadTest();
-sensitivityShortcut(() => page === 'games' && !games.playing, t);
+sensitivityShortcut(() => page === 'games' && !games.playing, t, {playing:() => games.playing, exit:() => games.close()});
 window.addEventListener('pagehide', () => gamepadTest.close());
 const games = new Games({
   target: deploymentTarget,
