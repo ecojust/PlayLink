@@ -1,0 +1,17 @@
+{
+  "packageName": "com.ecojust.astertv",
+  "versionCode": 4,
+  "versionName": "0.5.1",
+  "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+  "bytes": 458416,
+  "sha256": "242e11370fde9f4267093f8bca1d40f8941259838f7ed2319dc0b9cbc2d47ac7",
+  "launcher": "aster",
+  "apk": "AsterTV-0.5.1.apk",
+  "sourceSha": "28bf05f7e59ddc8f32d688a9f5a9417026015b97",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/47684011544",
+  "minSdk": 26,
+  "targetSdk": 29,
+  "signatureVerified": true,
+  "physicalTvTested": false,
+  "previewData": "simulated"
+}

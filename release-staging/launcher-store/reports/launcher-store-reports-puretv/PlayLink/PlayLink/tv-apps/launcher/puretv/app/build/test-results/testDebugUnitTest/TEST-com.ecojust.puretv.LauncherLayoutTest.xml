@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.puretv.LauncherLayoutTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:16:59" hostname="runnervmdxvd2" time="0.549">
+  <properties/>
+  <testcase name="systemCoordinatesReturnToCanonicalBasisAfterScreenRoundTrip" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.039"/>
+  <testcase name="downAndUpPageSwitchesFollowNavigationJson" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.216"/>
+  <testcase name="userActionsRequireInstalledLaunchableNonSystemAppsAndSvgIsBounded" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.037"/>
+  <testcase name="providerIsShellProtectedAndReturnsV4" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.04"/>
+  <testcase name="defaultsExposeUniformUsersAndSystemAndEveryComponentHasAction" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.027"/>
+  <testcase name="previousV4UserLayoutMigratesWithoutMovingUserCards" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.015"/>
+  <testcase name="pageBackgroundsAreIndependentAndLegacyUserBlocksMigrate" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.056"/>
+  <testcase name="userPositionScreenAndSvgDriveRealViewsAndSystemCannotMove" classname="com.ecojust.puretv.LauncherLayoutTest" time="0.119"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

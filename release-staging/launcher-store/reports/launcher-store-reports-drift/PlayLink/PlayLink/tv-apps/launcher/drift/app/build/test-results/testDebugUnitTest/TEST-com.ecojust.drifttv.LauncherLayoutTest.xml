@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.drifttv.LauncherLayoutTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:17:47" hostname="ip-10-0-134-183" time="4.22">
+  <properties/>
+  <testcase name="systemCoordinatesReturnToCanonicalBasisAfterScreenRoundTrip" classname="com.ecojust.drifttv.LauncherLayoutTest" time="1.839"/>
+  <testcase name="providerAppliesAndResetsUserLayoutWithoutChangingSystem" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.439"/>
+  <testcase name="hundredApplicationsWithLongChineseLabelsRemainWithinProtocolBudget" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.325"/>
+  <testcase name="downAndUpPageSwitchesFollowNavigationJson" classname="com.ecojust.drifttv.LauncherLayoutTest" time="1.052"/>
+  <testcase name="userActionsRequireInstalledLaunchableNonSystemAppsAndSvgIsBounded" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.074"/>
+  <testcase name="providerIsShellProtectedAndReturnsV5" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.046"/>
+  <testcase name="defaultsExposeUniformUsersAndSystemAndEveryComponentHasAction" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.033"/>
+  <testcase name="previousV4UserLayoutMigratesWithoutMovingUserCards" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.021"/>
+  <testcase name="pageBackgroundsAreIndependentAndLegacyUserBlocksMigrate" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.066"/>
+  <testcase name="upgradesPreviousV5SystemAndPreservesCustomUsersAndBackground" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.117"/>
+  <testcase name="userPositionScreenAndSvgDriveRealViewsAndSystemCannotMove" classname="com.ecojust.drifttv.LauncherLayoutTest" time="0.204"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

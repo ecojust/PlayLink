@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.monotv.ExternalShortcutsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:17:37" hostname="runnervmdxvd2" time="5.542">
+  <properties/>
+  <testcase name="fallsBackToSystemDocumentPicker" classname="com.ecojust.monotv.ExternalShortcutsTest" time="4.317"/>
+  <testcase name="missingFileManagerAndPickerShowsClearMessage" classname="com.ecojust.monotv.ExternalShortcutsTest" time="0.235"/>
+  <testcase name="missingStoreAndBrowserShowsClearMessage" classname="com.ecojust.monotv.ExternalShortcutsTest" time="0.251"/>
+  <testcase name="selectedDocumentOpensWithReadPermission" classname="com.ecojust.monotv.ExternalShortcutsTest" time="0.191"/>
+  <testcase name="opensVendorStoreThroughStandardCategory" classname="com.ecojust.monotv.ExternalShortcutsTest" time="0.174"/>
+  <testcase name="opensInstalledDangbeiStore" classname="com.ecojust.monotv.ExternalShortcutsTest" time="0.156"/>
+  <testcase name="opensInstalledFileManager" classname="com.ecojust.monotv.ExternalShortcutsTest" time="0.217"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

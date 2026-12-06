@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.pixeltv.MinimalLayoutTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:17:50" hostname="ip-10-0-130-202" time="4.437">
+  <properties/>
+  <testcase name="homeCardsFitSmallTelevision" classname="com.ecojust.pixeltv.MinimalLayoutTest" time="3.896"/>
+  <testcase name="applicationPageRendersEightPlaceholders" classname="com.ecojust.pixeltv.MinimalLayoutTest" time="0.267"/>
+  <testcase name="homeRendersSixCardsAndCompactNavigation" classname="com.ecojust.pixeltv.MinimalLayoutTest" time="0.274"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

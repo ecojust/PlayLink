@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.formatv.NavigationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:17:56" hostname="ip-10-0-137-197" time="4.185">
+  <properties/>
+  <testcase name="musicCardPrefersInstalledNativePlayer" classname="com.ecojust.formatv.NavigationTest" time="2.529"/>
+  <testcase name="compactControlCenterKeepsEveryHiddenCommandAccessible" classname="com.ecojust.formatv.NavigationTest" time="0.332"/>
+  <testcase name="remoteDownOpensAppsAndUpReachesNavigation" classname="com.ecojust.formatv.NavigationTest" time="0.172"/>
+  <testcase name="musicCardExplainsMissingBrowser" classname="com.ecojust.formatv.NavigationTest" time="0.188"/>
+  <testcase name="shortVideoEntryLaunchesInstalledCompanion" classname="com.ecojust.formatv.NavigationTest" time="0.152"/>
+  <testcase name="webTvEntryExplainsMissingPackage" classname="com.ecojust.formatv.NavigationTest" time="0.143"/>
+  <testcase name="remoteOnAppsPageCanReachBackAndLastRow" classname="com.ecojust.formatv.NavigationTest" time="0.161"/>
+  <testcase name="applicationsCardOpensStoreWebsiteWhenNoStoreIsInstalled" classname="com.ecojust.formatv.NavigationTest" time="0.186"/>
+  <testcase name="applicationPageExplainsMissingShortVideoAndBackFinishes" classname="com.ecojust.formatv.NavigationTest" time="0.093"/>
+  <testcase name="webTvEntryLaunchesInstalledCompanion" classname="com.ecojust.formatv.NavigationTest" time="0.119"/>
+  <testcase name="musicCardOpensFreeMusicWebsiteInBrowser" classname="com.ecojust.formatv.NavigationTest" time="0.107"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.soltv.LauncherLayoutTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:17:23" hostname="ip-10-0-130-169" time="4.089">
+  <properties/>
+  <testcase name="systemCoordinatesReturnToCanonicalBasisAfterScreenRoundTrip" classname="com.ecojust.soltv.LauncherLayoutTest" time="1.807"/>
+  <testcase name="providerAppliesAndResetsUserLayoutWithoutChangingSystem" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.324"/>
+  <testcase name="hundredApplicationsWithLongChineseLabelsRemainWithinProtocolBudget" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.3"/>
+  <testcase name="downAndUpPageSwitchesFollowNavigationJson" classname="com.ecojust.soltv.LauncherLayoutTest" time="1.047"/>
+  <testcase name="userActionsRequireInstalledLaunchableNonSystemAppsAndSvgIsBounded" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.06"/>
+  <testcase name="providerIsShellProtectedAndReturnsV5" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.057"/>
+  <testcase name="defaultsExposeUniformUsersAndSystemAndEveryComponentHasAction" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.052"/>
+  <testcase name="previousV4UserLayoutMigratesWithoutMovingUserCards" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.03"/>
+  <testcase name="pageBackgroundsAreIndependentAndLegacyUserBlocksMigrate" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.053"/>
+  <testcase name="upgradesPreviousV5SystemAndPreservesCustomUsersAndBackground" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.104"/>
+  <testcase name="userPositionScreenAndSvgDriveRealViewsAndSystemCannotMove" classname="com.ecojust.soltv.LauncherLayoutTest" time="0.252"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

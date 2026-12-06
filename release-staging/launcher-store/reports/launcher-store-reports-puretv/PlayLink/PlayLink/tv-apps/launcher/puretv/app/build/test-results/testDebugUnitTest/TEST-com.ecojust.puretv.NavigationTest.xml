@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.puretv.NavigationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:17:01" hostname="runnervmdxvd2" time="0.846">
+  <properties/>
+  <testcase name="musicCardPrefersInstalledNativePlayer" classname="com.ecojust.puretv.NavigationTest" time="0.1"/>
+  <testcase name="remoteDownOpensAppsAndUpReachesNavigation" classname="com.ecojust.puretv.NavigationTest" time="0.105"/>
+  <testcase name="musicCardExplainsMissingBrowser" classname="com.ecojust.puretv.NavigationTest" time="0.101"/>
+  <testcase name="shortVideoEntryLaunchesInstalledCompanion" classname="com.ecojust.puretv.NavigationTest" time="0.081"/>
+  <testcase name="webTvEntryExplainsMissingPackage" classname="com.ecojust.puretv.NavigationTest" time="0.078"/>
+  <testcase name="remoteOnAppsPageCanReachBackAndLastRow" classname="com.ecojust.puretv.NavigationTest" time="0.086"/>
+  <testcase name="applicationsCardOpensStoreWebsiteWhenNoStoreIsInstalled" classname="com.ecojust.puretv.NavigationTest" time="0.083"/>
+  <testcase name="applicationPageExplainsMissingShortVideoAndBackFinishes" classname="com.ecojust.puretv.NavigationTest" time="0.079"/>
+  <testcase name="webTvEntryLaunchesInstalledCompanion" classname="com.ecojust.puretv.NavigationTest" time="0.078"/>
+  <testcase name="musicCardOpensFreeMusicWebsiteInBrowser" classname="com.ecojust.puretv.NavigationTest" time="0.055"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

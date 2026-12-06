@@ -1,0 +1,17 @@
+{
+  "packageName": "com.ecojust.mosstv",
+  "versionCode": 4,
+  "versionName": "0.5.1",
+  "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+  "bytes": 503542,
+  "sha256": "3beb9deb081a1d3fdd022ece2ba4dabc87917a5ed6415b28e76197053f443d12",
+  "launcher": "moss",
+  "apk": "MossTV-0.5.1.apk",
+  "sourceSha": "28bf05f7e59ddc8f32d688a9f5a9417026015b97",
+  "buildRun": "https://github.com/ecojust/PlayLink/actions/runs/47684011544",
+  "minSdk": 26,
+  "targetSdk": 29,
+  "signatureVerified": true,
+  "physicalTvTested": false,
+  "previewData": "simulated"
+}
