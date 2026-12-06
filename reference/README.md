@@ -5,6 +5,7 @@
 | [docs/](docs/) | [使用指南](docs/guide/README.md)、[开发与 MCP 文档](docs/guide/development.md)、品牌素材及测试记录。 |
 | [fork/](fork/) | 第三方电视 APK 归档，包含原包、来源和校验记录。 |
 | [joystick-games/](joystick-games/) | 手柄游戏的逐款开发工程、平台安装包及验证记录。 |
+| [gamepad-monitor/](gamepad-monitor/) | 连接真实手柄，查看按钮编号、按下时长和摇杆轴值。 |
 | [game-kit/](game-kit/) | 网页游戏使用的 Android 宿主、手柄运行时、构建与验证工具。 |
 | [hosted-games/](hosted-games/) | 旧版作者托管游戏电视合集的源码、安装包和验收记录。 |
 | [启动器与电视应用开发说明](README-development.md) | 应用资源格式、布局协议及构建说明。 |
