@@ -76,6 +76,16 @@ class WebProjectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, retired):
             catalog.build(self.library)
 
+    def test_catalog_check_reconstructs_matching_build_metadata_without_writing(self):
+        expected = catalog.build(self.library)
+        records = {game['id']: (self.web / game['id'] / 'build-info.json').read_bytes()
+                   for game in expected['games']}
+        self.assertEqual(catalog.build(self.library, check=True), expected)
+        self.assertEqual({ident: (self.web / ident / 'build-info.json').read_bytes() for ident in records}, records)
+        (self.web / 'alpine/tv.html').write_text('a different actual entry')
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            catalog.build(self.library, check=True)
+
     def test_every_card_requires_an_original_credit(self):
         self.write_json(catalog.TOOLS / 'game-credits.json', {'legacy': self.credits['legacy']})
         with self.assertRaisesRegex(ValueError, 'author or source: alpine'):

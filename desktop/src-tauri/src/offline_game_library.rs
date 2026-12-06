@@ -60,6 +60,13 @@ pub(crate) struct Game {
     #[serde(rename = "versionCode", skip_serializing_if = "Option::is_none")]
     version_code: Option<u32>,
     #[serde(
+        rename = "builtAt",
+        default,
+        deserialize_with = "deserialize_built_at",
+        skip_serializing_if = "Option::is_none"
+    )]
+    built_at: Option<String>,
+    #[serde(
         rename = "releaseBase",
         skip_deserializing,
         skip_serializing_if = "Option::is_none"
@@ -99,7 +106,10 @@ impl Game {
     }
 
     fn official_web_project(&self) -> bool {
-        let page = format!("https://ecojust.github.io/PlayLink/games/{}/tv.html", self.id);
+        let page = format!(
+            "https://ecojust.github.io/PlayLink/games/{}/tv.html",
+            self.id
+        );
         self.kind == "project" && self.play_url.as_deref() == Some(page.as_str())
     }
 
@@ -126,6 +136,55 @@ impl Game {
             .iter()
             .any(|file| file.path == entry && file.bytes > 0)
     }
+
+    fn has_build_metadata(&self) -> bool {
+        let receipt = format!("web/{}/build-info.json", self.id);
+        self.built_at.is_some()
+            && self
+                .files
+                .iter()
+                .any(|file| file.path == receipt && file.bytes > 0)
+    }
+}
+
+// The published format is UTC to whole seconds. Check the calendar explicitly:
+// some date parsers silently normalize impossible dates such as February 30.
+pub(crate) fn build_time(value: &str) -> Option<String> {
+    let bytes = value.as_bytes();
+    if bytes.len() != 20
+        || bytes.iter().enumerate().any(|(i, byte)| match i {
+            4 | 7 => *byte != b'-',
+            10 => *byte != b'T',
+            13 | 16 => *byte != b':',
+            19 => *byte != b'Z',
+            _ => !byte.is_ascii_digit(),
+        })
+    {
+        return None;
+    }
+    let year: u32 = value[..4].parse().ok()?;
+    let month: u32 = value[5..7].parse().ok()?;
+    let day: u32 = value[8..10].parse().ok()?;
+    let hour: u32 = value[11..13].parse().ok()?;
+    let minute: u32 = value[14..16].parse().ok()?;
+    let second: u32 = value[17..19].parse().ok()?;
+    let days = match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) => 29,
+        2 => 28,
+        _ => return None,
+    };
+    (year > 0 && day > 0 && day <= days && hour < 24 && minute < 60 && second < 60)
+        .then(|| value.to_owned())
+}
+
+fn deserialize_built_at<'de, D>(deserializer: D) -> Result<Option<String>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    let value = serde_json::Value::deserialize(deserializer)?;
+    Ok(value.as_str().and_then(build_time))
 }
 
 fn safe_id(id: &str) -> bool {
@@ -165,9 +224,13 @@ impl Catalog {
             .ok_or_else(|| "游戏不在目录中".into())
     }
 
-    fn with_release_projects(mut self) -> Result<Self, String> {
-        let release = Self::parse(ORIGINAL_INDEX)?;
-        // Upgrade display metadata in old mirrors and cache files independently of asset versions.
+    fn with_release_projects(self) -> Result<Self, String> {
+        Ok(self.with_release(Self::parse(ORIGINAL_INDEX)?))
+    }
+
+    fn with_release(mut self, release: Self) -> Self {
+        // Attribution may be backfilled independently; build time must follow the
+        // matching asset receipts and is only changed by whole-record replacement.
         for entry in &mut self.games {
             if entry
                 .author
@@ -199,6 +262,7 @@ impl Catalog {
                     !mirror_has_sdk
                         || !mirror_has_localization
                         || (official && !entry.covers_release(&game))
+                        || (game.has_build_metadata() && !entry.has_build_metadata())
                 }
                 None => official,
             };
@@ -219,7 +283,7 @@ impl Catalog {
                 self.groups.push(group);
             }
         }
-        Ok(self)
+        self
     }
 
     fn parse(bytes: &[u8]) -> Result<Self, String> {
@@ -687,6 +751,129 @@ pub(crate) fn ensure_with_catalog(
 mod tests {
     use super::*;
     use std::io::Cursor;
+
+    #[test]
+    fn build_time_accepts_only_real_calendar_dates_in_canonical_utc() {
+        for value in [
+            "2026-12-06T14:15:16Z",
+            "2000-02-29T00:00:00Z",
+            "2024-02-29T23:59:59Z",
+        ] {
+            assert_eq!(build_time(value).as_deref(), Some(value));
+        }
+        for value in [
+            "",
+            "2026-12-06",
+            "2026-12-06T14:15:16.000Z",
+            "2026-12-06T14:15:16+00:00",
+            "2026-12-06t14:15:16z",
+            "2026-02-29T00:00:00Z",
+            "1900-02-29T00:00:00Z",
+            "2026-04-31T00:00:00Z",
+            "2026-00-01T00:00:00Z",
+            "2026-13-01T00:00:00Z",
+            "2026-01-00T00:00:00Z",
+            "0000-01-01T00:00:00Z",
+            "2026-01-01T24:00:00Z",
+            "2026-01-01T00:60:00Z",
+            "2026-01-01T00:00:60Z",
+            "２０２６-12-06T00:00:00Z",
+        ] {
+            assert!(build_time(value).is_none(), "{value}");
+        }
+    }
+
+    #[test]
+    fn optional_catalog_build_time_does_not_break_legacy_or_malformed_metadata() {
+        let fixture = from_listing(br#"<a href="tetris/">T</a>"#).unwrap();
+        let mut raw = serde_json::to_value(fixture).unwrap();
+        for value in [
+            serde_json::Value::Null,
+            serde_json::json!(123),
+            serde_json::json!({}),
+            serde_json::json!("2026-02-30T00:00:00Z"),
+        ] {
+            raw["games"][0]["builtAt"] = value;
+            let catalog = Catalog::parse(&serde_json::to_vec(&raw).unwrap()).unwrap();
+            assert!(catalog.games[0].built_at.is_none());
+            assert!(serde_json::to_value(&catalog.games[0])
+                .unwrap()
+                .get("builtAt")
+                .is_none());
+        }
+        raw["games"][0].as_object_mut().unwrap().remove("builtAt");
+        assert!(Catalog::parse(&serde_json::to_vec(&raw).unwrap())
+            .unwrap()
+            .games[0]
+            .built_at
+            .is_none());
+        raw["games"][0]["builtAt"] = "2026-12-06T14:15:16Z".into();
+        let catalog = Catalog::parse(&serde_json::to_vec(&raw).unwrap()).unwrap();
+        assert_eq!(
+            serde_json::to_value(&catalog.games[0]).unwrap()["builtAt"],
+            "2026-12-06T14:15:16Z"
+        );
+    }
+
+    #[test]
+    fn build_metadata_fallback_pins_time_and_receipts_as_one_revision() {
+        let mut release = Catalog::parse(ORIGINAL_INDEX).unwrap();
+        release.games.retain(|game| game.id == "tetris");
+        let game = &mut release.games[0];
+        game.built_at = Some("2026-12-06T14:15:16Z".into());
+        game.files
+            .retain(|file| !file.path.ends_with("/build-info.json"));
+        game.files.push(Asset {
+            path: "web/tetris/build-info.json".into(),
+            bytes: 120,
+            sha256: "a".repeat(64),
+        });
+        let release_bytes = serde_json::to_vec(&release).unwrap();
+        for (time, receipt, replace) in [
+            (false, false, true),
+            (true, false, true),
+            (false, true, true),
+            (true, true, false),
+        ] {
+            let mut mirror = Catalog::parse(&release_bytes).unwrap();
+            let game = &mut mirror.games[0];
+            game.built_at = time.then(|| "2027-01-02T03:04:05Z".into());
+            game.author = None; // Attribution backfill must not backfill time.
+            game.files[0].sha256 = "b".repeat(64);
+            if !receipt {
+                game.files
+                    .retain(|file| !file.path.ends_with("/build-info.json"));
+            }
+            let mirror_bytes = serde_json::to_vec(&mirror).unwrap();
+            // Both live mirrors and the same JSON read back from a saved catalog.
+            for source in [mirror, Catalog::parse(&mirror_bytes).unwrap()] {
+                let index = source.with_release(Catalog::parse(&release_bytes).unwrap());
+                let game = &index.games[0];
+                assert_eq!(game.release_base.is_some(), replace);
+                assert_eq!(
+                    game.built_at.as_deref(),
+                    Some(if replace {
+                        "2026-12-06T14:15:16Z"
+                    } else {
+                        "2027-01-02T03:04:05Z"
+                    })
+                );
+                if replace {
+                    assert_eq!(
+                        serde_json::to_value(&game.files).unwrap(),
+                        serde_json::to_value(&release.games[0].files).unwrap()
+                    );
+                    assert_eq!(
+                        serde_json::to_value(game.release_shared.as_ref().unwrap()).unwrap(),
+                        serde_json::to_value(&release.shared).unwrap()
+                    );
+                } else {
+                    assert_eq!(game.files[0].sha256, "b".repeat(64));
+                    assert!(game.release_shared.is_none());
+                }
+            }
+        }
+    }
 
     #[test]
     fn emberwake_downloads_only_its_original_files_from_the_author() {

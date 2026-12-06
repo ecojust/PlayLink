@@ -10,6 +10,7 @@ const pagesGames = catalog.games.filter(game =>
     id, zh, en, category, kind, author,
     files: files.filter(file => file.path === `web/${id}/tv.html`),
     versionCode: 'versionCode' in rest ? rest.versionCode : undefined,
+    builtAt: 'builtAt' in rest ? rest.builtAt : undefined,
   }));
 const pagesGroups = catalog.groups.filter(group => pagesGames.some(game => game.category === group.id));
 

@@ -80,6 +80,14 @@
   height: var(--status-height, 38px);
   max-height: 120px;
 }
+.game-build-time {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .game-player-instructions {
   grid-column: 1 / -1;
   margin: 0;

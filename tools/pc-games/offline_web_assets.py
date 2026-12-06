@@ -10,7 +10,8 @@ from host import ALIASES, with_controller_scripts
 from launcher import matching_file
 from prepare_standalone import source_revision
 from stage_web_games import SDK_TAG, stage_shared_assets, write_player_assets
-from web_projects import stage_web_projects, web_projects
+from web_projects import original_assets, stage_web_projects, web_projects
+from game_build_info import stage_build_info
 
 
 def android_bridge(slug):
@@ -72,6 +73,14 @@ def stage(apks, output):
             write_player_assets(archive, pinned, directory, target)
 
     stage_web_projects(output, projects)
+    declared = {}
+    for game in projects:
+        if game['id'] in ('emberwake', 'tachyon-sprint'):
+            manifest = Path(__file__).with_name(f"{game['id']}-original.json")
+            declared[game['id']] = [{**item, 'path': 'original/' + item['path']}
+                                    for item in original_assets(manifest, include_entry=game['id'] != 'emberwake')]
+    stage_build_info(output, [game['id'] for game in catalog] + [game['id'] for game in projects],
+                     declared_files=declared)
 
 
 if __name__ == '__main__':

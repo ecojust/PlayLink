@@ -1,4 +1,5 @@
 //! Serve catalog downloads and user-selected folders on separate loopback origins.
+use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::fs::File;
@@ -36,6 +37,14 @@ const GAME_CSP: &str = "default-src 'self' data: blob:; script-src 'self' 'unsaf
 #[derive(Default)]
 pub struct Player(Mutex<Option<GameServer>>);
 
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GameLaunch {
+    pub url: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub built_at: Option<String>,
+}
+
 struct MountedGame {
     id: String,
     root: PathBuf,
@@ -53,7 +62,7 @@ pub async fn local_game_base(
     webview: tauri::Webview,
     on_progress: Option<tauri::ipc::JavaScriptChannelId>,
     player: tauri::State<'_, Player>,
-) -> Result<String, String> {
+) -> Result<GameLaunch, String> {
     let directory = app.path().app_data_dir().map_err(|e| e.to_string())?;
     let preference = directory.join("game-player-port");
     let id = game_id.clone();
@@ -63,7 +72,34 @@ pub async fn local_game_base(
     })
     .await
     .map_err(|e| e.to_string())??;
-    player.mount(game_id, root, &preference, Source::Downloaded)
+    player.mount_downloaded(game_id, root, &preference)
+}
+
+fn downloaded_build_time(root: &Path, game_id: &str) -> Option<String> {
+    const LIMIT: u64 = 64 * 1024;
+    let game = MountedGame {
+        id: game_id.to_owned(),
+        root: root.to_owned(),
+    };
+    // Read exactly the metadata asset served by this mounted revision. The
+    // catalog may have been refreshed since the caller selected the game.
+    let file = asset(
+        &game,
+        &format!("{game_id}/build-info.json"),
+        Source::Downloaded,
+    )?;
+    let mut bytes = Vec::new();
+    file.take(LIMIT + 1).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64 > LIMIT {
+        return None;
+    }
+    let value: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
+    if value["schemaVersion"].as_u64() != Some(1) || value["gameId"].as_str() != Some(game_id) {
+        return None;
+    }
+    value["builtAt"]
+        .as_str()
+        .and_then(crate::offline_game_library::build_time)
 }
 
 pub(super) fn random_token() -> Result<String, String> {
@@ -73,6 +109,17 @@ pub(super) fn random_token() -> Result<String, String> {
 }
 
 impl Player {
+    fn mount_downloaded(
+        &self,
+        game_id: String,
+        root: PathBuf,
+        preference: &Path,
+    ) -> Result<GameLaunch, String> {
+        let built_at = downloaded_build_time(&root, &game_id);
+        let url = self.mount(game_id, root, preference, Source::Downloaded)?;
+        Ok(GameLaunch { url, built_at })
+    }
+
     pub(super) fn mount_project(
         &self,
         game_id: String,
@@ -426,6 +473,91 @@ fn serve(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn downloaded_launch_uses_the_mounted_revision_build_metadata() {
+        let temp = tempfile::tempdir().unwrap();
+        let player = Player::default();
+        let preference = temp.path().join("port");
+        let mut previous_url = None;
+        for (revision, built_at) in [
+            ("older", "2024-01-02T03:04:05Z"),
+            ("newer", "2026-12-06T14:15:16Z"),
+        ] {
+            let root = temp.path().join(revision);
+            std::fs::create_dir_all(root.join("web/test-game")).unwrap();
+            let metadata =
+                serde_json::json!({"schemaVersion":1,"gameId":"test-game","builtAt":built_at});
+            std::fs::write(
+                root.join("web/test-game/build-info.json"),
+                serde_json::to_vec(&metadata).unwrap(),
+            )
+            .unwrap();
+            let launch = player
+                .mount_downloaded("test-game".into(), root.clone(), &preference)
+                .unwrap();
+            assert_eq!(launch.built_at.as_deref(), Some(built_at));
+            assert_ne!(previous_url.as_ref(), Some(&launch.url));
+            let served: serde_json::Value = serde_json::from_str(
+                &reqwest::blocking::Client::builder()
+                    .no_proxy()
+                    .build()
+                    .unwrap()
+                    .get(format!("{}test-game/build-info.json", launch.url))
+                    .send()
+                    .unwrap()
+                    .text()
+                    .unwrap(),
+            )
+            .unwrap();
+            assert_eq!(
+                served["builtAt"],
+                serde_json::to_value(&launch).unwrap()["builtAt"]
+            );
+            assert_eq!(
+                player
+                    .mount_downloaded("test-game".into(), root, &preference)
+                    .unwrap()
+                    .url,
+                launch.url
+            );
+            previous_url = Some(launch.url);
+        }
+        let root = temp.path().join("legacy");
+        std::fs::create_dir_all(&root).unwrap();
+        let launch = player
+            .mount_downloaded("test-game".into(), root, &preference)
+            .unwrap();
+        assert!(launch.built_at.is_none());
+        assert!(serde_json::to_value(launch)
+            .unwrap()
+            .get("builtAt")
+            .is_none());
+    }
+
+    #[test]
+    fn downloaded_build_metadata_is_optional_bounded_and_specific_to_the_game() {
+        let temp = tempfile::tempdir().unwrap();
+        let folder = temp.path().join("web/test-game");
+        std::fs::create_dir_all(&folder).unwrap();
+        let file = folder.join("build-info.json");
+        for value in [
+            serde_json::json!({"schemaVersion":2,"gameId":"test-game","builtAt":"2026-12-06T00:00:00Z"}),
+            serde_json::json!({"schemaVersion":1,"gameId":"other-game","builtAt":"2026-12-06T00:00:00Z"}),
+            serde_json::json!({"schemaVersion":1,"gameId":"test-game","builtAt":"2026-02-30T00:00:00Z"}),
+            serde_json::json!({"schemaVersion":1,"gameId":"test-game","builtAt":123}),
+            serde_json::json!({"schemaVersion":1,"gameId":"test-game"}),
+        ] {
+            std::fs::write(&file, serde_json::to_vec(&value).unwrap()).unwrap();
+            assert!(downloaded_build_time(temp.path(), "test-game").is_none());
+        }
+        for content in [b"{".to_vec(), vec![b' '; 64 * 1024 + 1]] {
+            std::fs::write(&file, content).unwrap();
+            assert!(downloaded_build_time(temp.path(), "test-game").is_none());
+        }
+        std::fs::remove_file(file).unwrap();
+        assert!(downloaded_build_time(temp.path(), "test-game").is_none());
+    }
 
     #[test]
     fn downloaded_games_receive_client_runtimes_without_mutating_the_download() {

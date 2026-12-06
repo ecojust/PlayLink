@@ -46,13 +46,13 @@
     },
     {
       "path": "web/web-host.css",
-      "bytes": 7582,
-      "sha256": "a6e6d017271024d342febe1284431deef0c0355567a234273d02572a360defa8"
+      "bytes": 7753,
+      "sha256": "f5f65244b55fc0123f056761288e5226cc6f0398671f73721b41d890e0c29515"
     },
     {
       "path": "web/web-host.js",
-      "bytes": 9331,
-      "sha256": "a892554fd684d5ec820bd4060c5a4320566da831328f15ff3f21e94e5bc860db"
+      "bytes": 11548,
+      "sha256": "b279b05c33ba242fbbc666df9bcad58b70d231a3e69c061e5ae08df7cc96621d"
     }
   ],
   "games": [
@@ -78,6 +78,11 @@
           "path": "web/neon-rush/android-entry.html",
           "bytes": 3353,
           "sha256": "8981ef3e9cb646830bc69bef0aea23c4b4073d87af9f9ef50a3ae9cc1fbbc274"
+        },
+        {
+          "path": "web/neon-rush/build-info.json",
+          "bytes": 173,
+          "sha256": "a724e3ce29052958afdd7a972b789b87e4699664e8b4eed9ff7778870fae5b65"
         },
         {
           "path": "web/neon-rush/controller.css",
@@ -189,7 +194,8 @@
           "bytes": 3503,
           "sha256": "ec2ab3203474043e26d639a31f9524bd1efeb96354f142cf5009832701d01476"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "used-car-racing",
@@ -218,6 +224,11 @@
           "path": "web/used-car-racing/audio.js",
           "bytes": 3608,
           "sha256": "3d1497474c0f7b1133d4a88d93323ddc7f831d9e641aa9aec39f790e8461bbef"
+        },
+        {
+          "path": "web/used-car-racing/build-info.json",
+          "bytes": 179,
+          "sha256": "1341e8fcaea8ecc3ae8e884aeaaf0c87a42964579386e14828ea8d6f78347508"
         },
         {
           "path": "web/used-car-racing/controller.css",
@@ -429,7 +440,8 @@
           "bytes": 37768,
           "sha256": "7c3a59cccdfff97b1deb12343be4b3d812d8e3853afc582e62580599cb6b1e86"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "backroad-rally",
@@ -1860,6 +1872,11 @@
           "sha256": "63fc6509402c62324686a8ee585cd625aa5b8d244a70abbaf04f0e5234ff40e2"
         },
         {
+          "path": "web/backroad-rally/build-info.json",
+          "bytes": 178,
+          "sha256": "91b3f189e50d23dbb28fce67f080ffef0660bbf27ddfd6757f869305bf145ac2"
+        },
+        {
           "path": "web/backroad-rally/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -2174,7 +2191,8 @@
           "bytes": 27319,
           "sha256": "6e9134e36a336aeee90b691493ba305e3bd517c4f8bd1b708c68ee8368d8c4ce"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "ponpoko-kart",
@@ -2193,6 +2211,11 @@
           "path": "web/ponpoko-kart/android-entry.html",
           "bytes": 329,
           "sha256": "fdb30b444d8b581d7d4ea079d29d09e7c91a80f95c8d69161d44ea7d4c998d20"
+        },
+        {
+          "path": "web/ponpoko-kart/build-info.json",
+          "bytes": 176,
+          "sha256": "b1eab03c971866b7bac4289495a91397dae6e3df33c4f0a2b38419c37c411ae8"
         },
         {
           "path": "web/ponpoko-kart/controller.css",
@@ -2309,7 +2332,8 @@
           "bytes": 480,
           "sha256": "e4f536d1b52865265d46acabd0d360ccaedfd7bd77b46a9231a3cf2598e09411"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "night-racer",
@@ -2333,6 +2357,11 @@
           "path": "web/night-racer/android-entry.html",
           "bytes": 1250374,
           "sha256": "15596523f0c13703d30aa4237e310320f9753c59455589423f77ce714321a6c1"
+        },
+        {
+          "path": "web/night-racer/build-info.json",
+          "bytes": 175,
+          "sha256": "9d91ff516a1dab7a5bf94b9d15009a46203fe300237239066601ee3a5f27b040"
         },
         {
           "path": "web/night-racer/controller.css",
@@ -2383,6 +2412,11 @@
           "path": "web/night-racer/models/film.glb",
           "bytes": 2558572,
           "sha256": "c63192655a55570784cc488b16ec4363ed857003e1c2be10e5b97cedd201f6bf"
+        },
+        {
+          "path": "web/night-racer/models/forest.glb",
+          "bytes": 4074232,
+          "sha256": "8e811f45feb6fbea66041dce5b335ed5cae2de22844c2698f65a73f0e7a9177a"
         },
         {
           "path": "web/night-racer/models/forest/LICENSE-textures.txt",
@@ -2438,11 +2472,6 @@
           "path": "web/night-racer/models/forest/young_pine.webp",
           "bytes": 93686,
           "sha256": "d7dd0bfbc5125446227c6505a0823bb03d6d49e58307922996426e9d57ad94a6"
-        },
-        {
-          "path": "web/night-racer/models/forest.glb",
-          "bytes": 4074232,
-          "sha256": "8e811f45feb6fbea66041dce5b335ed5cae2de22844c2698f65a73f0e7a9177a"
         },
         {
           "path": "web/night-racer/models/gt.glb",
@@ -2529,7 +2558,8 @@
           "bytes": 1250525,
           "sha256": "17bf9810a4115bf6c380d3c57ace8982e64e5ccc0f881cd713896221f068d5d8"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "penguintrack",
@@ -2548,6 +2578,11 @@
           "path": "web/penguintrack/android-entry.html",
           "bytes": 120171,
           "sha256": "fb46fa40c5a953fdf2b3bffd732e13d0739c0f8fe8a3b9b72da3a129dc13fddc"
+        },
+        {
+          "path": "web/penguintrack/build-info.json",
+          "bytes": 176,
+          "sha256": "65a4e15c9b4730ae01f09051358c47d8f0c91c23d5c6470666434303a5499cbe"
         },
         {
           "path": "web/penguintrack/controller.css",
@@ -3369,7 +3404,8 @@
           "bytes": 365552,
           "sha256": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "last-track",
@@ -3483,6 +3519,11 @@
           "path": "web/last-track/assets/music/trailer.ogg",
           "bytes": 757957,
           "sha256": "949142e3ffda44afeecccb8311078f9e41c66394c739d91d9eaa64a9d49c809b"
+        },
+        {
+          "path": "web/last-track/build-info.json",
+          "bytes": 174,
+          "sha256": "29b03096a3c15d9e50f7720c7a29665b3d85fe0bc79b394a2b9ab556c6ebb03a"
         },
         {
           "path": "web/last-track/controller.css",
@@ -4189,7 +4230,8 @@
           "bytes": 1314681,
           "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "dirt-crown",
@@ -4218,6 +4260,11 @@
           "path": "web/dirt-crown/asset-provenance.json",
           "bytes": 9195,
           "sha256": "3fdc7ef39fd6d0c05a08243f4d1f2754ae4cbae681cbdaf4a09e02b58b4d92e2"
+        },
+        {
+          "path": "web/dirt-crown/build-info.json",
+          "bytes": 174,
+          "sha256": "efc59a54f6522d87c568f892baa5595a564d2e18e458d9e3e4734ea65a3c43ed"
         },
         {
           "path": "web/dirt-crown/controller.css",
@@ -4599,7 +4646,8 @@
           "bytes": 31768,
           "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "turbo-kart-rush",
@@ -4618,6 +4666,11 @@
           "path": "web/turbo-kart-rush/android-entry.html",
           "bytes": 15726,
           "sha256": "8f2b835421e22cde740d4d9a4c48a213d876027458fffbc81535863013d0f915"
+        },
+        {
+          "path": "web/turbo-kart-rush/build-info.json",
+          "bytes": 179,
+          "sha256": "a6af5fab575ced73128d5d4891c12a56135fd6da61369a030e3dc0302668e267"
         },
         {
           "path": "web/turbo-kart-rush/controller.css",
@@ -4704,7 +4757,8 @@
           "bytes": 15877,
           "sha256": "95df8979165f34391a9b62382abe26dfd6fd1126816d457522f2794af81cadeb"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "kart-rush",
@@ -4738,6 +4792,11 @@
           "path": "web/kart-rush/asset-provenance.json",
           "bytes": 2950,
           "sha256": "832a4ca214518d5437082a11504eab1cae6b1441b64749dff1ff66cf31b75692"
+        },
+        {
+          "path": "web/kart-rush/build-info.json",
+          "bytes": 173,
+          "sha256": "119b254ecf9d8fe414fe09f9cbc9fc5188198b7213ae60f839d95d2cc11d91e0"
         },
         {
           "path": "web/kart-rush/controller.css",
@@ -4914,7 +4973,8 @@
           "bytes": 1272972,
           "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "kart-royale",
@@ -4933,6 +4993,11 @@
           "path": "web/kart-royale/android-entry.html",
           "bytes": 20111,
           "sha256": "2fa98743fdf3001c051507a83227dc864322ce19c6fdbb98f493ea47329c5c86"
+        },
+        {
+          "path": "web/kart-royale/build-info.json",
+          "bytes": 175,
+          "sha256": "a0f5a57a2f536d492d220ed14f740153c16977ad19157f1204d5635fc7cbb1c2"
         },
         {
           "path": "web/kart-royale/controller.css",
@@ -5024,7 +5089,8 @@
           "bytes": 20262,
           "sha256": "c2b30af58cbfcae635225e7348c18788c8caa4a0fe328ca3921773a058b400fc"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "qq-speed",
@@ -5043,6 +5109,11 @@
           "path": "web/qq-speed/android-entry.html",
           "bytes": 740093,
           "sha256": "6e3e756b16dc42c2ebd73ea6e317d9bc6b5d02b4956e0148a652ad530e1dff22"
+        },
+        {
+          "path": "web/qq-speed/build-info.json",
+          "bytes": 172,
+          "sha256": "431e4bcf6478c7ed8e13bd87f88d0fc920314a8e1b785606feb8df78a4a3c4b3"
         },
         {
           "path": "web/qq-speed/controller.css",
@@ -5109,7 +5180,8 @@
           "bytes": 740244,
           "sha256": "b8948357592e9fa991e85a73fe30c8d3bd28731ee56b3e7df030ec5759f095ab"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "turbo-kart-rally",
@@ -5128,6 +5200,11 @@
           "path": "web/turbo-kart-rally/android-entry.html",
           "bytes": 10426,
           "sha256": "5c67e79aab34e345769f07fe829e044716a402e5b4f6c990d551bab4f601f4ff"
+        },
+        {
+          "path": "web/turbo-kart-rally/build-info.json",
+          "bytes": 180,
+          "sha256": "cbb8b1150d37ecd2362f724ffad3da83c6495ba5e952d237ecd38b9c47002f33"
         },
         {
           "path": "web/turbo-kart-rally/controller.css",
@@ -5214,7 +5291,8 @@
           "bytes": 10577,
           "sha256": "29564fd6fb5cdbce8c3cad3777559d75d0fafabb0bba9eae1117c6a25c55e3b2"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "dolmus",
@@ -5415,6 +5493,11 @@
           "sha256": "1fd43c794b7f09e0a6f1954488a819c158d4557e5c0122502f7526c309bff472"
         },
         {
+          "path": "web/dolmus/build-info.json",
+          "bytes": 170,
+          "sha256": "14c5c47d1f45c9914ff48e603e022f23ee61db5a6b646572226d58d761fde920"
+        },
+        {
           "path": "web/dolmus/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -5504,7 +5587,8 @@
           "bytes": 114892,
           "sha256": "f2cb4eb89faced6e85ac14ced0a1ee6292476106f18faabcbc08efb011a764c8"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "horizon-drive",
@@ -5526,6 +5610,11 @@
           "path": "web/horizon-drive/android-entry.html",
           "bytes": 704,
           "sha256": "e32c8ed572d61501369dedb886e7375447f32aa6864aee61f148ef08e1c8579f"
+        },
+        {
+          "path": "web/horizon-drive/build-info.json",
+          "bytes": 177,
+          "sha256": "cadbd1dad9386ec3cfda53823a52277b040437fa38bcc5e843f3c4f432797430"
         },
         {
           "path": "web/horizon-drive/controller-clients.js",
@@ -5602,7 +5691,8 @@
           "bytes": 11883,
           "sha256": "5c07b90836261e5815c65752421f5b6282f52c21bf9d88b26eb4a9bce2cc852c"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "lujiazui-drive",
@@ -5624,6 +5714,11 @@
           "path": "web/lujiazui-drive/android-entry.html",
           "bytes": 760,
           "sha256": "8ee16056a2b73a512cadbcfcbffb1a04986e5369c4f231c8bab8e529e031e46b"
+        },
+        {
+          "path": "web/lujiazui-drive/build-info.json",
+          "bytes": 178,
+          "sha256": "ce2e51aaa5a616ce22af5f0e5e0b9e4d20b21512bb9ec2d65d4e2a2cd179042c"
         },
         {
           "path": "web/lujiazui-drive/city-aurora.js",
@@ -5770,7 +5865,8 @@
           "bytes": 11883,
           "sha256": "5c07b90836261e5815c65752421f5b6282f52c21bf9d88b26eb4a9bce2cc852c"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "maad-maxxing",
@@ -6544,6 +6640,11 @@
           "sha256": "d81f83586601b098e1dccec67ef6ffbb16385de13dcfc428fdecb97ece45390e"
         },
         {
+          "path": "web/maad-maxxing/build-info.json",
+          "bytes": 176,
+          "sha256": "0903d3078b47f7d608784c7a24c55fc93b9c0043898e1c77ae8079774e77cebb"
+        },
+        {
           "path": "web/maad-maxxing/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -6598,7 +6699,8 @@
           "bytes": 7893,
           "sha256": "7e2b7790ec52153d3dc5d16c7a4b7ab9c780a9307f562e3fccf05acc7b1435ea"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "mini4wd-3d",
@@ -6630,6 +6732,11 @@
           "path": "web/mini4wd-3d/audio.js",
           "bytes": 4512,
           "sha256": "bb03b4b921568cb8c212f624bc4c118b6df6d8daee3cca71f70e8e6cb4187681"
+        },
+        {
+          "path": "web/mini4wd-3d/build-info.json",
+          "bytes": 174,
+          "sha256": "5dee0859ecd830c95e0bc2af021bba0452ade3e1a2833649679e654e8f14de0e"
         },
         {
           "path": "web/mini4wd-3d/game-config.json",
@@ -6686,7 +6793,8 @@
           "bytes": 1272972,
           "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "starry-nightrider",
@@ -6763,6 +6871,11 @@
           "path": "web/starry-nightrider/assets/xr-zUFpdOti.js",
           "bytes": 27601,
           "sha256": "6f7850d93e96fda0e67a66c7901258992296404cc30a557d71b9b3ad1cd60e86"
+        },
+        {
+          "path": "web/starry-nightrider/build-info.json",
+          "bytes": 181,
+          "sha256": "47cbb592393b2523be9ce3a172bce778bec4a0dfe55e590e22b8747de5bcbaf4"
         },
         {
           "path": "web/starry-nightrider/controller-clients.js",
@@ -7554,7 +7667,8 @@
           "bytes": 28575,
           "sha256": "74e639ff5bdf7c0626581fb0586f117524a56294f4bbdd5592d0f80060f1316f"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "tachyon-sprint",
@@ -7576,6 +7690,11 @@
           "path": "web/tachyon-sprint/android-entry.html",
           "bytes": 534,
           "sha256": "cdd348950f60730bb73f2ec363bdfc2b8829f2b87933c1ff955bdd25e8d2aab1"
+        },
+        {
+          "path": "web/tachyon-sprint/build-info.json",
+          "bytes": 178,
+          "sha256": "e5b4140e52db95665e6fabebbdc5f93e86b03fc04bec303f317bdf5c6b6b6e7e"
         },
         {
           "path": "web/tachyon-sprint/controller.css",
@@ -9152,7 +9271,8 @@
           "bytes": 41694,
           "sha256": "61e9d58084a7cb8c522fee08245ff9004d188e8ddfde6b52e0d3312ef7f9fd76"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "alien-shooter",
@@ -9221,6 +9341,11 @@
           "path": "web/alien-shooter/bootstrap.js",
           "bytes": 2266,
           "sha256": "30160f1d7a28450d7e172691c4d80873054a4143c4a0bd264c759f7826283213"
+        },
+        {
+          "path": "web/alien-shooter/build-info.json",
+          "bytes": 177,
+          "sha256": "18c9d19fa084485ff2b4ffebe5a66b95bdb36dbb4986366f5e6bad9090486e19"
         },
         {
           "path": "web/alien-shooter/controller.css",
@@ -9312,7 +9437,8 @@
           "bytes": 8758,
           "sha256": "6a70865f161055e35eb289df1f94bae0229945ee4aca59939b77b9253811e292"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "cf-transport-ship",
@@ -9336,6 +9462,11 @@
           "path": "web/cf-transport-ship/android-entry.html",
           "bytes": 884972,
           "sha256": "babc632992fbec649224256697a75ddc9c9072004cc1dc96cab261475d46abef"
+        },
+        {
+          "path": "web/cf-transport-ship/build-info.json",
+          "bytes": 181,
+          "sha256": "d5f463c249ebb78b6cf2ef2b7c3aa8e937255123f640920422cd9b03f2becc29"
         },
         {
           "path": "web/cf-transport-ship/controller.css",
@@ -9402,7 +9533,8 @@
           "bytes": 885123,
           "sha256": "af301be62c9355361a6f13fc669806a1dcbadfb2e73e4e2f3fe4603470dba55a"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "clawd-pop",
@@ -9421,6 +9553,11 @@
           "path": "web/clawd-pop/android-entry.html",
           "bytes": 223246,
           "sha256": "3f140c6e4e490e76ac4d720e61acc7ead5aafc5a996b65352ab6d0dd2562b363"
+        },
+        {
+          "path": "web/clawd-pop/build-info.json",
+          "bytes": 173,
+          "sha256": "29b3d5b52833afd3a369ab68ed50acf35a5dc62b998330eb5062ac44309f433c"
         },
         {
           "path": "web/clawd-pop/controller.css",
@@ -9507,7 +9644,8 @@
           "bytes": 1369995,
           "sha256": "09323ec707dca6ff23cce06da89026510cb7ceec85fbd37539ce7e4439ccaf12"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "operation-ironhold",
@@ -9526,6 +9664,11 @@
           "path": "web/operation-ironhold/android-entry.html",
           "bytes": 307571,
           "sha256": "0e58cb28ded0eb50cc05c4edc169d675deffa84fa1cdbd1eed271d1572b3b382"
+        },
+        {
+          "path": "web/operation-ironhold/build-info.json",
+          "bytes": 182,
+          "sha256": "548f113827a98a34e8dd3a1ff567db094bc8dac4bdc3a5c17bd75048830ea028"
         },
         {
           "path": "web/operation-ironhold/controller.css",
@@ -9607,7 +9750,8 @@
           "bytes": 307722,
           "sha256": "ddcf7bdeb5ae6c38f55c8776d76266efa213dca9596c10614889e9a9fa76b335"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "kindle",
@@ -9631,6 +9775,11 @@
           "path": "web/kindle/android-entry.html",
           "bytes": 289076,
           "sha256": "6de60fdeb47d60245912d7ca0473bd0f6a2165ec88c38f37662b6286cd24e07a"
+        },
+        {
+          "path": "web/kindle/build-info.json",
+          "bytes": 170,
+          "sha256": "5516597f9f4352d047987afeb9302dbbc2521db77b3423565daf5d8d740088cc"
         },
         {
           "path": "web/kindle/controller.css",
@@ -9712,7 +9861,8 @@
           "bytes": 289227,
           "sha256": "a28a6eb2dee85191b28df8fee0815c5271ed733deb2e81f95c7cd4391e3ab109"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "nerd-of-duty",
@@ -9731,6 +9881,11 @@
           "path": "web/nerd-of-duty/android-entry.html",
           "bytes": 22592,
           "sha256": "98721b81b60f45f8e612c1ce0b7056a53db4dc41c56178cbe95c261bf954b83b"
+        },
+        {
+          "path": "web/nerd-of-duty/build-info.json",
+          "bytes": 176,
+          "sha256": "c7e8fee0e8539a55120971411d371dd780de1a01e916902ca0e671abbeac4403"
         },
         {
           "path": "web/nerd-of-duty/controller.css",
@@ -9817,7 +9972,8 @@
           "bytes": 1118,
           "sha256": "1cacf13f38fe5bdff662362b990095e9ecdcd03661a83954c3c6c84f4c4e259d"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "gogh-strike",
@@ -10073,6 +10229,11 @@
           "sha256": "a8e0d2b1809a10495283e7ae9f05bd8a1c3d6dc5b8511042c0f066b213679ad8"
         },
         {
+          "path": "web/gogh-strike/build-info.json",
+          "bytes": 175,
+          "sha256": "59c5a2f8f709631f38b94209861276fac39bc146642e819274b7bd3d77105b6e"
+        },
+        {
           "path": "web/gogh-strike/character-inspector.css",
           "bytes": 7135,
           "sha256": "d03d2ae85333a0a4ecfdc9dcd19926080bc5050e45bef5d7a6771da7565d1884"
@@ -10167,7 +10328,8 @@
           "bytes": 33670,
           "sha256": "915b12d9479c6f98eff8d4a54cd8448c0ffc6d6c77c111c766065733d122f41f"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "claude-of-tanks",
@@ -10741,6 +10903,11 @@
           "path": "web/claude-of-tanks/audio/voice/were_hit_c.ogg",
           "bytes": 4612,
           "sha256": "465de5418cee0192f19c21ff0cf64dc9c8e136c8e5d6951562a51f2c4e577b6a"
+        },
+        {
+          "path": "web/claude-of-tanks/build-info.json",
+          "bytes": 179,
+          "sha256": "14367f8d7b7769efae491556e4d15fa29ac71587447873692910eeb1f2a59b5b"
         },
         {
           "path": "web/claude-of-tanks/claude-of-tanks.js",
@@ -12702,7 +12869,8 @@
           "bytes": 11200,
           "sha256": "a7b9ab9232cae42ab40cd332f4771af8306f462db600bf73921d7585dfc3825f"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "harbor-kitchen",
@@ -12733,6 +12901,11 @@
           "path": "web/harbor-kitchen/art.js",
           "bytes": 14042,
           "sha256": "63cd0a2b96b31a7aadf99923b5cbfb641d04a513c04f1599dfd7faee145ad5fa"
+        },
+        {
+          "path": "web/harbor-kitchen/build-info.json",
+          "bytes": 178,
+          "sha256": "e47d364a9d79ca8a7f342492cedf525e9a5b955956e481cdf5811e66f5804ecd"
         },
         {
           "path": "web/harbor-kitchen/game-config.json",
@@ -12804,7 +12977,8 @@
           "bytes": 22900,
           "sha256": "e63f260ad2a422d7bbfdd3f8fcb19327f3a53dd56ba9ebfd0f0a9b472f9ce300"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "long-wind",
@@ -14093,6 +14267,11 @@
           "sha256": "65b0087661026b9f9721a2dd93e8729e108efab11e066ecc9834e68bb8dea559"
         },
         {
+          "path": "web/long-wind/build-info.json",
+          "bytes": 173,
+          "sha256": "f7eb75b105d1c3638c0bc590176113b830f5385bd220c7b1a3395aa6d93cec7d"
+        },
+        {
           "path": "web/long-wind/checkpoint.js",
           "bytes": 5969,
           "sha256": "f30507ce4b2e3f314ac777b55c5ada0f4cd933876959607762b38fbf0fbb8d51"
@@ -14187,7 +14366,8 @@
           "bytes": 4502,
           "sha256": "3d329f21fb0f4d18025ea5a80b7a4c3438109253e16c065c572c7f66926598a6"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "micro-wilds",
@@ -14213,6 +14393,11 @@
           "path": "web/micro-wilds/android-entry.html",
           "bytes": 1368,
           "sha256": "51956cc105b1818f5b5c12414db222f20c3b8e89fcbe54deab5a935b6f8cbb79"
+        },
+        {
+          "path": "web/micro-wilds/build-info.json",
+          "bytes": 175,
+          "sha256": "ae16108bee9d8c9d6274b0ffe175e9c4fd8efcbf05d470f91253fd29ea27bf7b"
         },
         {
           "path": "web/micro-wilds/game-config.json",
@@ -14264,7 +14449,8 @@
           "bytes": 662772,
           "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "saltline",
@@ -14291,6 +14477,11 @@
           "path": "web/saltline/android-entry.html",
           "bytes": 770,
           "sha256": "30f455c2dc8f21925114595dfd3d722568dc03e8fb0c835bea19c66685544824"
+        },
+        {
+          "path": "web/saltline/build-info.json",
+          "bytes": 172,
+          "sha256": "a63bc7c322291525cf854ea275f2937e2085a9f19ad792e205f2cbe2273f6ebc"
         },
         {
           "path": "web/saltline/controller.css",
@@ -14392,7 +14583,8 @@
           "bytes": 16155,
           "sha256": "b453d831e36eeedf3e47333e3d7419426758a3303a1f1b813f74fe94064cfe63"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "thread-and-thimble",
@@ -14423,6 +14615,11 @@
           "path": "web/thread-and-thimble/android-entry.html",
           "bytes": 1941,
           "sha256": "a93ac81ce428ae4e00a347eb4908da22f5cb2259ac153d62c9295092f3a3be00"
+        },
+        {
+          "path": "web/thread-and-thimble/build-info.json",
+          "bytes": 182,
+          "sha256": "0f1abdb76f0770a0f4eb5ef64e1e0cad11792813d77867fc85c5f53262958f98"
         },
         {
           "path": "web/thread-and-thimble/cloth/fabric.js",
@@ -14494,7 +14691,8 @@
           "bytes": 662772,
           "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "valle-morta",
@@ -16213,6 +16411,11 @@
           "sha256": "1c362407f317b335102b727d778f88ad34049d0f9af00495c448561841147bbb"
         },
         {
+          "path": "web/valle-morta/build-info.json",
+          "bytes": 175,
+          "sha256": "abe3b462a071a78fd74d862a9c4f7f618b20345a2f136c69a1845a1f1266095c"
+        },
+        {
           "path": "web/valle-morta/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -16292,7 +16495,8 @@
           "bytes": 24341,
           "sha256": "ce1aada763d4faa4c425541d800b444681e1e6806a7c7370727a928a0c5cfd4c"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "wildbrush",
@@ -16561,6 +16765,11 @@
           "sha256": "1c3d76472638a445dc1d3c480721a35c9faeb8fba5abd0783f3583dfb7a39c7c"
         },
         {
+          "path": "web/wildbrush/build-info.json",
+          "bytes": 173,
+          "sha256": "b23d5b87976f720c1b45290a536310f9187b0da65a8f27896742dfc4d090674b"
+        },
+        {
           "path": "web/wildbrush/game-config.json",
           "bytes": 711,
           "sha256": "29ec728d2fd9f65f2f5c3947da95c6425ccc6b838999655c4f4a487c57ca54a8"
@@ -16635,7 +16844,8 @@
           "bytes": 4211,
           "sha256": "3acb9ef65040cb0ace77df0d71d64ba4dba62705567509b218a7179e094f20ca"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "openaero-dfw",
@@ -17071,6 +17281,11 @@
           "sha256": "1974830500ca480c8c81daf95b049441927f18061fff040be607467c6b42bc39"
         },
         {
+          "path": "web/openaero-dfw/build-info.json",
+          "bytes": 176,
+          "sha256": "1812ecbf992b92e7a1d8da3648f598f10d9e7c6b50acbc61309fbaea5abe3a27"
+        },
+        {
           "path": "web/openaero-dfw/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -17270,7 +17485,8 @@
           "bytes": 48246,
           "sha256": "c74e0296370cb67d14b6971d0dab6f6986d1b9865f7d00c37d36592dc69c0327"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "nova-lancer",
@@ -17289,6 +17505,11 @@
           "path": "web/nova-lancer/android-entry.html",
           "bytes": 61976,
           "sha256": "5fac20765e523db95e14df739783abafd761ff188f28f73275db7d8c9279151a"
+        },
+        {
+          "path": "web/nova-lancer/build-info.json",
+          "bytes": 175,
+          "sha256": "c475d74a6bc3841511ca0b7f291d2b25c22a7e917d47337c012510cbd976c712"
         },
         {
           "path": "web/nova-lancer/controller.css",
@@ -17370,7 +17591,8 @@
           "bytes": 62127,
           "sha256": "9436cbac15d6d6b6a5381a23a1b8ff94928a7442a0901ce4295fa94d5624cb5a"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "super-mario",
@@ -17394,6 +17616,11 @@
           "path": "web/super-mario/bootstrap.js",
           "bytes": 1049,
           "sha256": "cb3c9230400fb308aee5aee35b686b3e285dc87cbc7321a7c58e8e13777a498a"
+        },
+        {
+          "path": "web/super-mario/build-info.json",
+          "bytes": 175,
+          "sha256": "20d1274968f4be6cc27a4f2eedf1d74e8d7f842866e4143e37059ade3d93d61c"
         },
         {
           "path": "web/super-mario/controller.css",
@@ -17465,7 +17692,8 @@
           "bytes": 3959,
           "sha256": "429035038aba698e053870e46ef12585d6586e0b3284b3d5d1e7fb4de4fbdce0"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "jackal",
@@ -19336,6 +19564,11 @@
           "sha256": "82f067c49c1ab53c348d2d4bba6fa4473f96fba5e010b461aeff9c33e322c2ed"
         },
         {
+          "path": "web/jackal/build-info.json",
+          "bytes": 170,
+          "sha256": "1f7b196387bbc180896830409609ebf3d5ef1f02550891c438934df5b4acea4c"
+        },
+        {
           "path": "web/jackal/controller.css",
           "bytes": 9674,
           "sha256": "a8bac051eb660edf9ea5b9417491ee4febb83b042fbe04bfc83164ba35e80020"
@@ -19495,7 +19728,8 @@
           "bytes": 3951,
           "sha256": "48caa872d4286a5cd744f1ccc6ea69c41fd669993834755ffd4c434ad9400e69"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "tank",
@@ -19574,6 +19808,11 @@
           "path": "web/tank/bootstrap.js",
           "bytes": 1016,
           "sha256": "5acf33898cf45516f1e13fbd4a19e2ede862e43bfaa70965cdc9a4c915fe5ffd"
+        },
+        {
+          "path": "web/tank/build-info.json",
+          "bytes": 168,
+          "sha256": "b521e45c493544fa5903fda09f2bba05471716f78cc463beb8dccf98e923511e"
         },
         {
           "path": "web/tank/controller.css",
@@ -19670,7 +19909,8 @@
           "bytes": 3912,
           "sha256": "5329f32b5387ee1ff94b0608c8e8fa4b4f6135c4b1ed3a9b6843bf2933f6919a"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "glup",
@@ -19689,6 +19929,11 @@
           "path": "web/glup/android-entry.html",
           "bytes": 1548808,
           "sha256": "55b3d69c020665beb350c3f32a5170882df12d9abae015b34a2f48508ba2c0c8"
+        },
+        {
+          "path": "web/glup/build-info.json",
+          "bytes": 168,
+          "sha256": "07e78b128c4165c308341c55405069e3d30779f31922486ffe66477e6af07620"
         },
         {
           "path": "web/glup/controller.css",
@@ -19765,7 +20010,8 @@
           "bytes": 1548959,
           "sha256": "141a93e345b4391a25c5fd453450a6882c010ed791c04ee3608bc1a172509ada"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "kaboom-arena",
@@ -19814,6 +20060,11 @@
           "path": "web/kaboom-arena/arena.js",
           "bytes": 890868,
           "sha256": "6b229aa1c2af8ef03468c77a14e4ebdf465a8a5bbe3a284f3edd13be88d5a0e9"
+        },
+        {
+          "path": "web/kaboom-arena/build-info.json",
+          "bytes": 176,
+          "sha256": "c030ced666ed7c1467767b0bff6575869352dbe28ebbec726a06e972b3de048e"
         },
         {
           "path": "web/kaboom-arena/controller.css",
@@ -19965,7 +20216,8 @@
           "bytes": 118410,
           "sha256": "85511c75b499784d2c1ae2c2f8c28bd1406ea44c02d7fd3180125eb3e0b2dba4"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "mechapede",
@@ -19984,6 +20236,11 @@
           "path": "web/mechapede/android-entry.html",
           "bytes": 19943,
           "sha256": "55f32530fea912b9125424ceea6191af437cdb289bb216e6fe10304cb220803a"
+        },
+        {
+          "path": "web/mechapede/build-info.json",
+          "bytes": 173,
+          "sha256": "6dc21123075ed7cdd053111bc20f9419dfdd8cafe8e960f0bce4f4f8e6e83c0e"
         },
         {
           "path": "web/mechapede/controller.css",
@@ -20080,7 +20337,8 @@
           "bytes": 20094,
           "sha256": "c7aad90204aba74824b97633c2cc401f0db6342987c2ad2d6ba47d69362863f4"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "marti",
@@ -20211,6 +20469,11 @@
           "sha256": "f80abc02c31b3ce5f62d8455cf16022182f7ed0b27dad0e7cc7c39038c960926"
         },
         {
+          "path": "web/marti/build-info.json",
+          "bytes": 169,
+          "sha256": "7ec9f47378ffc133c4c0fe8dbe9c553868ed30df5d12d2bc59e7f72ff57f2729"
+        },
+        {
           "path": "web/marti/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -20300,7 +20563,8 @@
           "bytes": 83731,
           "sha256": "f93a982467e85882bb6298d95c7a414437e923a78712a1e9817ecbedd4b79286"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "emberbrood",
@@ -20319,6 +20583,11 @@
           "path": "web/emberbrood/android-entry.html",
           "bytes": 366686,
           "sha256": "c730e922fd7c9a890052e7f3955331457c0dc65fbc231584a964a5f0c7bccb28"
+        },
+        {
+          "path": "web/emberbrood/build-info.json",
+          "bytes": 174,
+          "sha256": "ef825e7061c9b8dc18f3e6e7c50a6886afd5c030e69f5019ad97de500e971cc8"
         },
         {
           "path": "web/emberbrood/controller.css",
@@ -20395,7 +20664,8 @@
           "bytes": 366837,
           "sha256": "c8251f4e942f7bdd8e1cbf5279df74795c6fc09222dd5738de74324e85879bc8"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "lumenrift",
@@ -20414,6 +20684,11 @@
           "path": "web/lumenrift/android-entry.html",
           "bytes": 1151,
           "sha256": "73afd394695318757be77c2fc7243b5e8586036e0649e4ae0c3d0c98123baf29"
+        },
+        {
+          "path": "web/lumenrift/build-info.json",
+          "bytes": 173,
+          "sha256": "140de1c0bb8ef210669ebce9f5945c7c74fa8af0526edaa649e9fc24b0bd0dd2"
         },
         {
           "path": "web/lumenrift/controller.css",
@@ -20500,7 +20775,8 @@
           "bytes": 1302,
           "sha256": "00a603a23c82042f57b9ca0a1574c848bef395c0d82856fe0aac604702bbc0b8"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "starfall",
@@ -20786,6 +21062,11 @@
           "sha256": "869442f54214be902ec7437f79e400dc91c1bfd90d18a6dd2d5b7e41ffbf457b"
         },
         {
+          "path": "web/starfall/build-info.json",
+          "bytes": 172,
+          "sha256": "c8810bf880eb72c05afc320d8699ebf5da218283ba9cf8b36dfaad937bf7ff90"
+        },
+        {
           "path": "web/starfall/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -20890,7 +21171,8 @@
           "bytes": 1687,
           "sha256": "1df040ce21e13dc7f2e3d45c4be107f3531daada1a48691d8653fb4c833a3590"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "emberwake",
@@ -20912,6 +21194,11 @@
           "path": "web/emberwake/android-entry.html",
           "bytes": 1202,
           "sha256": "62485636a204f74a1034b7e967045c638ba5396716453b9c67cfe1738ad8d73e"
+        },
+        {
+          "path": "web/emberwake/build-info.json",
+          "bytes": 173,
+          "sha256": "7525a4b6b4bb74bb0c14666506e67e3e4bbdf330d50bc4def65bbf8dd938907c"
         },
         {
           "path": "web/emberwake/controller.css",
@@ -22718,7 +23005,8 @@
           "bytes": 1557,
           "sha256": "0227f1cd55515a86c90f48fafdc2cfbc19ba116fbc1551631c9b06aeeb691464"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "tetris",
@@ -22742,6 +23030,11 @@
           "path": "web/tetris/bootstrap.js",
           "bytes": 1018,
           "sha256": "974c0ee9a0d9c2697c3801117d610f049e79a2eea4183e11c277195b2ae46fbf"
+        },
+        {
+          "path": "web/tetris/build-info.json",
+          "bytes": 170,
+          "sha256": "6d6ce8393cf9588ac2e57a5e741bfa594cb5ba8253890e3cf7bcabc0621ce0fd"
         },
         {
           "path": "web/tetris/controller.css",
@@ -22813,7 +23106,8 @@
           "bytes": 3824,
           "sha256": "0f3db06da5c17b3aaf84b8c546d2c1d571663213b62c5797b1ca6c3e2d29ca18"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "jewel",
@@ -22837,6 +23131,11 @@
           "path": "web/jewel/bootstrap.js",
           "bytes": 1017,
           "sha256": "3480c075ad2a66c5038df6f855662ab193ddec81f8850ab943666ac811ba0de4"
+        },
+        {
+          "path": "web/jewel/build-info.json",
+          "bytes": 169,
+          "sha256": "3cb14261f3ca4467d21e2a963f49ed453ea219c9ec436add8d0b1f4db4cacb9a"
         },
         {
           "path": "web/jewel/controller.css",
@@ -22908,7 +23207,8 @@
           "bytes": 3917,
           "sha256": "8843703f971f32a25b8a093ecbb288a3cca1919a2033a709218c945d811aaade"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "alchemists-lattice",
@@ -22927,6 +23227,11 @@
           "path": "web/alchemists-lattice/android-entry.html",
           "bytes": 3122080,
           "sha256": "25e8896750bf363fcab6f7a3671976c2a17312ba44edbf9fcfa28a17b3eea8d3"
+        },
+        {
+          "path": "web/alchemists-lattice/build-info.json",
+          "bytes": 182,
+          "sha256": "1beba91fb615e1a1fed34a5689821c9d8db5b6311e57935fa246b544b586da0d"
         },
         {
           "path": "web/alchemists-lattice/controller.css",
@@ -23003,7 +23308,8 @@
           "bytes": 3122231,
           "sha256": "5783ee1cd5fcebef90e959c12978fa13fb7c159c843de736b12b11184e57c3c2"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "story-thief",
@@ -23022,6 +23328,11 @@
           "path": "web/story-thief/android-entry.html",
           "bytes": 384642,
           "sha256": "3538814f45afa231d0d88de58093a76d569bd17dcb8ae1f3e55ed68a7f88d2b6"
+        },
+        {
+          "path": "web/story-thief/build-info.json",
+          "bytes": 175,
+          "sha256": "9d648df4b05f959809921e4bc78e684429e6eb315285e7a0801f0d2ba108bb11"
         },
         {
           "path": "web/story-thief/controller.css",
@@ -23098,7 +23409,8 @@
           "bytes": 384793,
           "sha256": "c5b61df669de03114a4ad0a6ca063e3c04338609cbc48b2babb76b0cdd6e8bac"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "bumble-basket",
@@ -23117,6 +23429,11 @@
           "path": "web/bumble-basket/android-entry.html",
           "bytes": 677446,
           "sha256": "3f60324dc1272591aa025afa49554ac12d6109131d6aa203afac1cbbc7aefcc9"
+        },
+        {
+          "path": "web/bumble-basket/build-info.json",
+          "bytes": 177,
+          "sha256": "646a737ac1f3cd7b6dc8e1911998ec63876da9638bd0a0341f8c58aa889554a0"
         },
         {
           "path": "web/bumble-basket/controller.css",
@@ -23193,7 +23510,8 @@
           "bytes": 677597,
           "sha256": "c3b9ed6107c164631d9b5e101626bd35538514cc339a0190a38100fe44aac2bc"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "starsling",
@@ -23212,6 +23530,11 @@
           "path": "web/starsling/android-entry.html",
           "bytes": 598155,
           "sha256": "dbfee32fe0ec51c830ea40df822525b5df87706a413fd750bd92d75705d09693"
+        },
+        {
+          "path": "web/starsling/build-info.json",
+          "bytes": 173,
+          "sha256": "9c7a3eae68691fd940a51457303e91031e97d99a4c1a66811a06f5c6a4d5b23b"
         },
         {
           "path": "web/starsling/controller.css",
@@ -23288,7 +23611,8 @@
           "bytes": 598306,
           "sha256": "219702356d7c9b2c28cf5c35fa4ef0df84421a35e3a84d8590319c56e7efddbe"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "solder-and-rain",
@@ -23307,6 +23631,11 @@
           "path": "web/solder-and-rain/android-entry.html",
           "bytes": 957550,
           "sha256": "229f66b178bd4692799b8e32bb39ad5d8411a17fab85f16749ca3e2087c9dc0c"
+        },
+        {
+          "path": "web/solder-and-rain/build-info.json",
+          "bytes": 179,
+          "sha256": "0e9e5f6e64d2e69309b775e715aa63d55347db83e505da287268b0177838a8bd"
         },
         {
           "path": "web/solder-and-rain/controller.css",
@@ -23383,7 +23712,8 @@
           "bytes": 957701,
           "sha256": "0c8d2ab8c9df517c02b39326b509148590d65759998fd8532b68a0d4fd125e11"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "oathstones",
@@ -23402,6 +23732,11 @@
           "path": "web/oathstones/android-entry.html",
           "bytes": 767293,
           "sha256": "b6f8fbe495cf22f7002806f35fa35f57150f2d39153e950a2acbb266ee43186c"
+        },
+        {
+          "path": "web/oathstones/build-info.json",
+          "bytes": 174,
+          "sha256": "c75c476dea57045db8d1c0fdd568d3f5ffcee77ce93929fb7e296fb0e5055d74"
         },
         {
           "path": "web/oathstones/controller.css",
@@ -23478,7 +23813,8 @@
           "bytes": 767444,
           "sha256": "921819dd9f13a9f48d2bd48fb3b3bd4dc8b3e9ac378624161e5663a301b6dc69"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "neon-arcana",
@@ -23497,6 +23833,11 @@
           "path": "web/neon-arcana/android-entry.html",
           "bytes": 722778,
           "sha256": "986fbff36c04d6f439200820497d350c4f7f92e377c48eecad6a5a8704c47fc5"
+        },
+        {
+          "path": "web/neon-arcana/build-info.json",
+          "bytes": 175,
+          "sha256": "4115dc7d8b18c33647aceff7852e68405b96cd01dc21ad17458847f8cb618359"
         },
         {
           "path": "web/neon-arcana/controller.css",
@@ -23573,7 +23914,8 @@
           "bytes": 722929,
           "sha256": "095a4acd3dccb2b22c72a9f0d5af18ca773568a7a9df111409bb24ff3c43327b"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "atlas-of-ink",
@@ -23592,6 +23934,11 @@
           "path": "web/atlas-of-ink/android-entry.html",
           "bytes": 472024,
           "sha256": "cc8feaf8b83a15b5a891000c245fccb667d4bcde0b53b4e88de5f726bd3543bf"
+        },
+        {
+          "path": "web/atlas-of-ink/build-info.json",
+          "bytes": 176,
+          "sha256": "7714b4b655e1a869a9dfe15d2f61b5f4cfb13c6b5fa67f08792bd1c24a9258fa"
         },
         {
           "path": "web/atlas-of-ink/controller.css",
@@ -23668,7 +24015,8 @@
           "bytes": 472175,
           "sha256": "54682c750ef1dad897c4dafcdce7841cfa8d31f765a8abd59808c4d528a63154"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "starbase-spooky",
@@ -24669,6 +25017,11 @@
           "sha256": "4c29265c5093a9e2a7e2e2ef1ddb6f9db6d7c746eb5af28bbb9db046370f57bf"
         },
         {
+          "path": "web/starbase-spooky/build-info.json",
+          "bytes": 179,
+          "sha256": "5d5dce1e83b2df57cd6f64729033caa267cd739ab48dce2b5d8b0738bbdf5a98"
+        },
+        {
           "path": "web/starbase-spooky/controller.css",
           "bytes": 3504,
           "sha256": "0ac28ebce6105e8353f1c1b8699abc592b3f077909eeed8f99718a0eb56fb4f7"
@@ -24743,7 +25096,8 @@
           "bytes": 202052,
           "sha256": "8d2045fc7af2d5524695cca8f356e3ceecfb9e3f7d985bd8d8df35cf723d8bc6"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "sugarplum-drop",
@@ -24762,6 +25116,11 @@
           "path": "web/sugarplum-drop/android-entry.html",
           "bytes": 85606,
           "sha256": "3d16a9105b3505e84a8a60d85169c9abd67191fdc7cda46eb480fcd23723cee1"
+        },
+        {
+          "path": "web/sugarplum-drop/build-info.json",
+          "bytes": 178,
+          "sha256": "73d64f33c88a256873c1ab657e552c140e1eae82de393e7295573fed4cbabf00"
         },
         {
           "path": "web/sugarplum-drop/controller.css",
@@ -24833,7 +25192,8 @@
           "bytes": 85757,
           "sha256": "e3b2755a905f1108e0a79cb38834d9005b89f4d1efa9481d196744ed7dabb43b"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     },
     {
       "id": "bloom-hop",
@@ -24882,6 +25242,11 @@
           "path": "web/bloom-hop/bloom-hop.js",
           "bytes": 124382,
           "sha256": "93b4faf9363cf3d4d2db8ba52cbb05fe59ba7dc8f621881603b0ed8e7ecc235a"
+        },
+        {
+          "path": "web/bloom-hop/build-info.json",
+          "bytes": 173,
+          "sha256": "f95c0cd0c11514ca4c2b522e18ad8986305d40d942bc455e1318be9e52323365"
         },
         {
           "path": "web/bloom-hop/controller.css",
@@ -25078,7 +25443,8 @@
           "bytes": 225637,
           "sha256": "0273929719bfb3e5de5d44ddb44954f4f93943490786eea51b0479b4e376874c"
         }
-      ]
+      ],
+      "builtAt": "2026-12-06T14:30:10Z"
     }
   ]
 }

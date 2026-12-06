@@ -2,7 +2,7 @@
 //! web assets take effect the next time the page requests them.
 mod metadata;
 
-use crate::local_game_player::Player;
+use crate::local_game_player::{GameLaunch, Player};
 use base64::Engine;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -32,6 +32,8 @@ pub struct GameCard {
     #[serde(flatten)]
     game: LocalGame,
     author: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    built_at: Option<String>,
     cover_url: Option<String>,
 }
 
@@ -159,9 +161,13 @@ fn card(mut game: LocalGame) -> GameCard {
     let author = registered_root(&game)
         .ok()
         .and_then(|root| metadata::author(&root));
+    let built_at = registered_root(&game)
+        .ok()
+        .and_then(|root| metadata::built_at(&root));
     GameCard {
         game,
         author,
+        built_at,
         cover_url,
     }
 }
@@ -234,15 +240,24 @@ pub async fn choose_local_game(app: tauri::AppHandle) -> Result<Option<GameCard>
 }
 
 #[tauri::command]
-pub fn play_local_game(id: String, app: tauri::AppHandle) -> Result<String, String> {
+pub fn play_local_game(id: String, app: tauri::AppHandle) -> Result<GameLaunch, String> {
     let game = find(&app, &id)?;
-    let root = registered_root(&game)?;
     let preference = registry_path(&app)?.with_file_name("local-project-player-port");
-    let base = app
-        .state::<Library>()
-        .player
-        .mount_project(game.id, root, &preference)?;
-    Ok(format!("{base}index.html"))
+    launch_project(game, &app.state::<Library>().player, &preference)
+}
+
+fn launch_project(
+    game: LocalGame,
+    player: &Player,
+    preference: &Path,
+) -> Result<GameLaunch, String> {
+    let root = registered_root(&game)?;
+    let built_at = metadata::built_at(&root);
+    let base = player.mount_project(game.id, root, preference)?;
+    Ok(GameLaunch {
+        url: format!("{base}index.html"),
+        built_at,
+    })
 }
 
 #[tauri::command]
@@ -349,6 +364,80 @@ mod tests {
         image::RgbImage::from_pixel(32, 18, image::Rgb([10, 32, 80]))
             .save(path.join("art/cover.png"))
             .unwrap();
+    }
+
+    #[test]
+    fn cards_read_live_optional_build_time_without_changing_the_registry() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().join("project");
+        let registry = temp.path().join("local-games.json");
+        write_game(&root, "Game");
+        let game = register_folder(&registry, &root, None, None).unwrap();
+        assert!(card(game.clone()).built_at.is_none());
+        let registered = fs::read(&registry).unwrap();
+        for value in [
+            serde_json::json!("2024-02-29T12:30:00Z"),
+            serde_json::json!("2026-12-06T00:00:00Z"),
+            serde_json::json!("2026-02-30T00:00:00Z"),
+            serde_json::json!(123),
+            serde_json::Value::Null,
+        ] {
+            fs::write(
+                root.join("game.json"),
+                serde_json::to_vec(
+                    &serde_json::json!({"title":"Game", "cover":"art/cover.png", "builtAt":value}),
+                )
+                .unwrap(),
+            )
+            .unwrap();
+            let expected = value
+                .as_str()
+                .and_then(crate::offline_game_library::build_time);
+            let card = card(game.clone());
+            assert_eq!(card.built_at, expected);
+            assert!(card.game.metadata_error.is_none());
+            assert!(card.cover_url.is_some());
+            assert_eq!(
+                serde_json::to_value(card).unwrap()["builtAt"],
+                serde_json::to_value(expected).unwrap()
+            );
+            assert!(register_folder(&registry, &root, None, None).is_ok());
+            assert_eq!(fs::read(&registry).unwrap(), registered);
+        }
+        fs::remove_file(root.join("game.json")).unwrap();
+        assert!(card(game).built_at.is_none());
+    }
+
+    #[test]
+    fn local_launch_reads_current_manifest_instead_of_an_earlier_card() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().join("project");
+        let registry = temp.path().join("local-games.json");
+        write_game(&root, "Game");
+        let game = register_folder(&registry, &root, None, None).unwrap();
+        let write = |built_at: serde_json::Value| {
+            fs::write(
+                root.join("game.json"),
+                serde_json::to_vec(
+                    &serde_json::json!({"title":"Game","cover":"art/cover.png","builtAt":built_at}),
+                )
+                .unwrap(),
+            )
+            .unwrap();
+        };
+        write(serde_json::json!("2024-01-02T03:04:05Z"));
+        let prior_card = card(game.clone());
+        write(serde_json::json!("2026-12-06T14:15:16Z"));
+        let player = Player::default();
+        let launch = launch_project(game.clone(), &player, &temp.path().join("port")).unwrap();
+        assert_eq!(prior_card.built_at.as_deref(), Some("2024-01-02T03:04:05Z"));
+        assert_eq!(launch.built_at.as_deref(), Some("2026-12-06T14:15:16Z"));
+        assert!(launch.url.ends_with("/index.html"));
+        write(serde_json::json!("invalid"));
+        assert!(launch_project(game, &player, &temp.path().join("port"))
+            .unwrap()
+            .built_at
+            .is_none());
     }
 
     #[test]

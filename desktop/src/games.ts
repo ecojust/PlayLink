@@ -19,7 +19,7 @@ const libraryWeb = 'https://apps.b14f.com/game-library/web/';
 
 type Group = {id:string; zh:string; en:string};
 type Asset = {path:string; bytes:number; sha256:string};
-type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; downloaded?:boolean; previewPages?:boolean; releaseBase?:string; releaseShared?:Asset[]; controls?:{zh:string; en:string}};
+type Game = Group & {author?:string; category:string; kind:Exclude<GameKind, 'local'>; files:Asset[]; versionCode?:number; builtAt?:string; downloaded?:boolean; previewPages?:boolean; releaseBase?:string; releaseShared?:Asset[]; controls?:{zh:string; en:string}};
 type Catalog = {version:number; gameLanguage?:string; groups:Group[]; shared:Asset[]; games:Game[]};
 
 declare const __PLAYLINK_BROWSER_GAMES__: Pick<Catalog, 'games' | 'groups'> & {localizedIds:string[]};
@@ -55,7 +55,8 @@ async function browserCatalog():Promise<Catalog> {
       if (!validCatalog(mirror)) return mirror;
       const published = __PLAYLINK_BROWSER_GAMES__;
       for (const game of mirror.games) {
-        game.previewPages = mirror.gameLanguage !== 'zh-CN' && published.localizedIds.includes(game.id);
+        // Emberwake's mirror entry redirects to Pages even in the Chinese catalog.
+        game.previewPages = game.id === 'emberwake' || mirror.gameLanguage !== 'zh-CN' && published.localizedIds.includes(game.id);
       }
       for (const game of published.games) {
         if (retiredWebGames.includes(game.id)) continue;
@@ -73,13 +74,14 @@ async function browserCatalog():Promise<Catalog> {
 }
 
 type LocalGame = {
-  id:string; title:string; author?:string; directory:string; cover:string | null; coverUrl:string | null; metadataError:string | null;
+  id:string; title:string; author?:string; builtAt?:string; directory:string; cover:string | null; coverUrl:string | null; metadataError:string | null;
 };
 type GameCard = {
   id:string; title:string; author?:string; cover:string | null; source:GameSource; playable:boolean; deployable:boolean;
   details?:string; downloaded?:boolean;
 };
 type GameSource = 'online' | 'local';
+type GameLaunch = {url:string; builtAt?:string | null};
 type ControllerSession = {webSocketUrl?:string; session:string; port:number; addresses:string[]; discovery:boolean};
 type ControllerPlayer = {id:number; connected:boolean; controllerId:string; transport?:string;
   gamepad?:{id?:string; index?:number}; buttons:Record<string, boolean>};
@@ -111,6 +113,14 @@ function gameLanguage() { return locale() === 'en' ? 'en' : 'zh'; }
 function gameName(game:Game) { return gameLanguage() === 'en' ? game.en : game.zh; }
 function gameUrl(base:string, id:string) { return base + encodeURIComponent(id) + '/tv.html?lang=zh'; }
 const escape = (value:string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
+function gameBuildTime(value:unknown):string {
+  // Date.parse accepts timezone-less strings and normalizes invalid calendar dates.
+  if (typeof value !== 'string' || !/^(?!0000)\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)) return t('未提供');
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime()) || date.toISOString() !== value.replace('Z', '.000Z')) return t('未提供');
+  const label = new Intl.DateTimeFormat(locale(), {dateStyle:'medium', timeStyle:'long'}).format(date);
+  return `<time datetime="${escape(value)}" title="${escape(value)}">${escape(label)}</time>`;
+}
 function gameplayInstructions(text = ''):string {
   return (text.match(/[^。！？.!?\r\n]+[。！？.!?]*\s*/gu) ?? [])
     .filter(sentence => !/wi[\s-]?fi|\bTCP\b|无线手柄|同一局域网|搜索键|controller.*(?:search|same network)/i.test(sentence))
@@ -193,6 +203,9 @@ export class Games {
     window.addEventListener('message', event => {
       const active = this.active;
       if (!active || event.origin !== active.origin || event.source !== active.frame.contentWindow) return;
+      if (!desktop && event.data?.type === 'playlink:build-info' && event.data.gameId === active.id) {
+        this.buildTime(event.data.builtAt);
+      }
       if (event.data?.type === 'playlink:save-status') this.receiveSaveStatus(active, event.data);
       if (event.data?.type === 'puretv:game-exit') this.close();
       if (event.data?.type === 'puretv:game-ready') {
@@ -494,7 +507,7 @@ export class Games {
     this.syncActivity();
   }
 
-  private createPlayer(id:string, title:string, loading:string, hint:string, versionCode = 0):ActiveGame {
+  private createPlayer(id:string, title:string, loading:string, hint:string, versionCode = 0, builtAt?:string):ActiveGame {
     const firstFrameVersion = this.source === 'online' ? firstFrameVersions.get(id) : undefined;
     const keepWindow = firstFrameVersion !== undefined;
     const hostSplash = keepWindow && versionCode >= firstFrameVersion;
@@ -506,6 +519,7 @@ export class Games {
       <div class="game-status" role="status" aria-label="${t('游戏状态')}" tabindex="0">
         <p><span data-frame-status></span> <span data-socket-status></span></p>
       </div>
+      <p class="game-build-time" data-game-build-time>${t('构建时间：')}${gameBuildTime(desktop ? undefined : builtAt)}</p>
       <p class="game-player-instructions" data-game-instructions hidden></p>
     </div>
     <button type="button" class="game-player-handle" data-reveal-game-controls aria-label="${t('显示游戏工具栏')}"></button></div>
@@ -548,10 +562,12 @@ export class Games {
 
   async openLocal(id:string, title = this.localGames.find(entry => entry.id === id)?.title):Promise<void> {
     if (!desktop || !title || this.active || this.source !== 'local') return;
-    const active = this.createPlayer(id, title, t('正在加载游戏…'), t('正在读取手柄状态…'));
+    const active = this.createPlayer(id, title, t('正在加载游戏…'), t('正在读取手柄状态…'), 0,
+      this.localGames.find(entry => entry.id === id)?.builtAt);
     this.socketWork = this.socketWork.then(async () => {
       if (this.active !== active) return;
-      const mount = await invoke<string>('play_local_game', {id});
+      const launch = await invoke<GameLaunch>('play_local_game', {id});
+      const mount = launch.url;
       if (this.active !== active) {
         await invoke('release_local_game', {url:mount});
         return;
@@ -561,6 +577,7 @@ export class Games {
       if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1' || !['48735','48736','48737','48738'].includes(url.port) ||
           !/^\/games\/[a-f0-9]{32}\/index\.html$/.test(url.pathname)) throw new Error(t('本地游戏资源暂不可用。'));
       active.origin = url.origin;
+      this.buildTime(launch.builtAt);
       try {
         await this.startControllers(active, url.origin);
         if (active.controller?.webSocketUrl) url.searchParams.set('puretvSocket', active.controller.webSocketUrl);
@@ -592,7 +609,8 @@ export class Games {
     if (!game || this.active || !hasWebPackage(game)) return;
     const loading = desktop && !game.downloaded ? t('正在准备本地游戏，首次使用需要下载…') : t('正在加载游戏…');
     const hint = desktop && game.kind !== 'hosted' ? t('正在读取手柄状态…') : t('手柄状态不可用。');
-    const active = this.createPlayer(id, gameName(game), loading, hint, game.versionCode);
+    const active = this.createPlayer(id, gameName(game), loading, hint, game.versionCode,
+      game.previewPages ? undefined : game.builtAt);
     if (!desktop || game.kind === 'hosted') this.readBrowserControllerStatus(active);
     const instructions = this.player.querySelector<HTMLElement>('[data-game-instructions]')!;
     instructions.textContent = gameplayInstructions(game.controls?.[gameLanguage()]);
@@ -616,7 +634,8 @@ export class Games {
         updateGameDownloadMeter(transfer, event);
         this.status('[data-frame-status]', event.stage === 'verifying' ? t('正在校验游戏文件…') : t('正在下载游戏资源…'));
       });
-      void invoke<string>('local_game_base', {gameId:id, onProgress}).then(base => {
+      void invoke<GameLaunch>('local_game_base', {gameId:id, onProgress}).then(launch => {
+        const base = launch.url;
         const url = new URL(base);
         if (!localOrigins.has(url.origin) || !url.pathname.startsWith('/games/') || !url.pathname.endsWith('/')) {
           throw new Error(t('本地游戏资源暂不可用。'));
@@ -624,6 +643,7 @@ export class Games {
         this.markDownloaded(game, revision);
         if (this.active === active) {
           active.origin = url.origin;
+          this.buildTime(launch.builtAt);
           this.status('[data-frame-status]', t('正在加载游戏…'));
           navigate(base);
         }
@@ -812,6 +832,11 @@ export class Games {
       const {session:_, ...state} = active.snapshot;
       active.frame.contentWindow?.postMessage({type:'puretv:controller-state', state}, active.origin);
     }
+  }
+
+  private buildTime(value:unknown):void {
+    const target = this.player.querySelector('[data-game-build-time]');
+    if (target) target.innerHTML = t('构建时间：') + gameBuildTime(value);
   }
 
   private status(selector:string, text:string):void {

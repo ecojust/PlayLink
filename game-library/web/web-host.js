@@ -33,14 +33,18 @@
       reveal.className = 'playlink-web-reveal';
       reveal.setAttribute('aria-label', '显示返回游戏列表按钮');
       reveal.setAttribute('aria-expanded', 'false');
-      reveal.setAttribute('aria-controls', 'playlink-web-return');
+      reveal.setAttribute('aria-controls', 'playlink-web-return playlink-web-build');
       reveal.textContent = '›';
       const back = document.createElement('button');
       back.id = 'playlink-web-return';
       back.type = 'button';
       back.textContent = '← 返回游戏列表';
       back.addEventListener('click', () => playLinkPCConfig.exit());
-      controls.append(reveal, back);
+      const build = document.createElement('p');
+      build.id = 'playlink-web-build';
+      build.textContent = '构建时间：未提供';
+      controls.append(reveal, back, build);
+      void loadBuildTime(build);
       const open = active => {
         controls.toggleAttribute('data-open', active);
         reveal.setAttribute('aria-expanded', String(active));
@@ -79,6 +83,44 @@
       renderSave(latestSave);
       startControllerStatus();
     }, {once: true});
+  } else {
+    document.addEventListener('DOMContentLoaded', () => { void loadBuildTime(); }, {once: true});
+  }
+
+  async function loadBuildTime(element) {
+    let builtAt = null;
+    try {
+      const response = await fetch(new URL('./build-info.json', location.href), {cache: 'no-cache'});
+      if (!response.ok) return;
+      const info = await response.json();
+      if (info?.schemaVersion !== 1 || info.gameId !== document.documentElement.dataset.playlinkGame ||
+          typeof info.builtAt !== 'string' ||
+          !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(info.builtAt) ||
+          Number(info.builtAt.slice(0, 4)) === 0) return;
+      const date = new Date(info.builtAt);
+      const canonical = info.builtAt.replace('Z', '.000Z');
+      // Date parsing normalizes values such as February 30; reject those too.
+      if (!Number.isFinite(date.getTime()) || date.toISOString() !== canonical) return;
+      builtAt = info.builtAt;
+      if (!element) return;
+      const time = document.createElement('time');
+      time.dateTime = info.builtAt;
+      time.textContent = new Intl.DateTimeFormat('zh-CN', {
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+        second: '2-digit', hourCycle: 'h23', timeZoneName: 'short'
+      }).format(date);
+      time.title = date.toISOString().replace('T', ' ').replace('.000Z', 'Z').replace('Z', ' UTC');
+      element.replaceChildren(document.createTextNode('构建时间：'), time);
+    } catch { /* Older or offline packages may not provide build metadata. */ }
+    finally {
+      if (embedded) {
+        // The browser preview may serve a differently staged build than its
+        // catalog mirror. Report only this entry's public identity and time.
+        try { parent.postMessage({type: 'playlink:build-info',
+          gameId: document.documentElement.dataset.playlinkGame, builtAt}, parentOrigin || '*'); }
+        catch { /* The parent may have navigated away during this request. */ }
+      }
+    }
   }
 
   function renderControllers() {
