@@ -36,3 +36,5 @@ Android 原生资源白名单已加入设置脚本及样式；网页模拟不替
 
 
 最终补查梵高突击：原16项游戏测试和新增模拟轴在内的5项标准手柄测试通过，实际入口手柄开始、瞄准、暂停/继续和键盘移动通过。首次固定200毫秒按键在重初始化帧间未被采样，现使用跨两帧的真实按住/松开流程；[首次结果](gogh-first-attempt.json)与[当时脚本](gogh-first-attempt-script.mjs)保留。径向曲线更新后38项SDK/桥接回归通过，保证绝对瞄准游戏的方向不被曲线改变。
+
+最终交付：实现已通过 [PR #242](https://github.com/ecojust/PlayLink/pull/242) 合并。Windows、Linux、macOS Intel/ARM、Android手机与全量原生CI、Android 26/35模拟器及离线电视模拟部署全部通过，详见 [CI记录](ci-results.json)。最终入口报告的`loadedCode`记录实际HTML/JS哈希并已与冻结资源核对。高灵敏度下的静止噪声专项8项SDK回归通过。未进行实体设备测试，未发布正式新版APK。
