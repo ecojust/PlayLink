@@ -465,14 +465,17 @@ mod tests {
     struct Temporary(PathBuf);
     impl Temporary {
         fn new() -> Self {
+            // Wall-clock precision does not guarantee uniqueness across parallel tests.
+            static NEXT_DIRECTORY: AtomicUsize = AtomicUsize::new(0);
             Self(std::env::temp_dir().join(format!(
-                    "playlink-insight-{}-{}",
-                    std::process::id(),
-                    SystemTime::now()
-                        .duration_since(UNIX_EPOCH)
-                        .unwrap()
-                        .as_nanos()
-                )))
+                "playlink-insight-{}-{}-{}",
+                std::process::id(),
+                SystemTime::now()
+                    .duration_since(UNIX_EPOCH)
+                    .unwrap()
+                    .as_nanos(),
+                NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed)
+            )))
         }
     }
     impl Drop for Temporary {
