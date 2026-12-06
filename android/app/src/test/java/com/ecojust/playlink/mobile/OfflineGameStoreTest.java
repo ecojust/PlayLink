@@ -105,7 +105,7 @@ public class OfflineGameStoreTest {
     @Test public void liveProbeUsesBuildRevisionWhenPublishedSourcesAreStale() throws Exception {
         Fixture fixture = new Fixture("entry from the current branch");
         File catalogFile = temporary.newFile("catalog.json");
-        Files.writeString(catalogFile.toPath(), fixture.catalog.toString(), StandardCharsets.UTF_8);
+        Files.write(catalogFile.toPath(), fixture.catalog.toString().getBytes(StandardCharsets.UTF_8));
         JSONObject catalog = OfflineDownloadSmoke.readCatalog(catalogFile);
         List<String> urls = new ArrayList<>();
         OfflineGameStore.Source good = fixture.source(new AtomicInteger());
@@ -134,7 +134,7 @@ public class OfflineGameStoreTest {
         String revision = "0123456789abcdef0123456789abcdef01234567";
         fixture.catalog.put("sourceCommit", revision);
         File catalogFile = temporary.newFile("custom-catalog.json");
-        Files.writeString(catalogFile.toPath(), fixture.catalog.toString(), StandardCharsets.UTF_8);
+        Files.write(catalogFile.toPath(), fixture.catalog.toString().getBytes(StandardCharsets.UTF_8));
         assertEquals(revision, OfflineDownloadSmoke.readCatalog(catalogFile).getString("sourceCommit"));
     }
 
