@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 import { createTV, menuInput } from '../../../shared/triptych/tv.js';
 // Atlas of Ink — entry point. Boots the view, runs the fixed-step simulation, routes input and
 // events, and moves between the title, a season of commissions, pause and the end.
@@ -36,7 +37,6 @@ let mode = 'title';                  // title | play | over
 let acc = 0;
 let time = 0;
 let last = performance.now();
-let saveT = 0;
 let bot = null;                      // set by ?debug autoplay: the bot plays the real game
 let wasRunning = false;
 let wasScreen = true;                // was a screen open on the previous frame?
@@ -235,8 +235,6 @@ function frame(now) {
             acc -= STEP;
             n++;
         }
-        saveT += dt;
-        if (saveT > 20) { saveT = 0; saveGame(G); }
     } else {
         acc = 0;
         if (mode === 'title') attractStep(dt);
@@ -342,3 +340,11 @@ if (DEBUG) {
         hasSave,
     };
 }
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'atlas-of-ink',
+    ready: () => !document.hidden && !!(mode === 'play' && G && G.phase !== 'over'),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

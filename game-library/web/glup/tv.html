@@ -16783,7 +16783,23 @@ const Save = {
   has(p) { return !!Save.data.powers[p]; },
   load() {
     Save.data = Save.fresh();
-    try { const s = localStorage.getItem('glup.v1'); if (s) { const d = JSON.parse(s); Object.assign(Save.data, d.version >= 2 ? d : Save.migrate(d)); } } catch (e) { }
+    Save.autosaveReady = false;
+    try { const s = localStorage.getItem('glup.v1'); if (s) { const d = JSON.parse(s); Object.assign(Save.data, d.version >= 2 ? d : Save.migrate(d)); } Save.autosaveReady = true; } catch (e) { }
+    Save.autosave?.stop();
+    /* PlayLink progress autosave: keep the existing save key, schema and event saves. */
+    Save.autosave = globalThis.window?.PlayLinkGamepad?.createAutosave?.({
+      gameId: 'glup', slot: 'progress', intervalMs: 30_000,
+      ready: () => Save.autosaveReady && !!Save.data &&
+        !['escena', 'trucos', 'gramola'].some(key => new URLSearchParams(location.search).has(key)),
+      capture: () => Save.data,
+      persist: () => {
+        // Read the current progress at commit so a newer event save is never replaced.
+        localStorage.setItem('glup.v1', JSON.stringify(Save.data));
+        return true;
+      },
+    });
+    /* End PlayLink progress autosave. */
+
   },
   // The first saves counted by position in a list of five levels: move them over to ids.
   migrate(old) {

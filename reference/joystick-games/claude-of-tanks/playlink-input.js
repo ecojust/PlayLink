@@ -2,6 +2,7 @@
 import { createController } from 'playlink-input-bridge';
 
 export function attachPlayLink({ game, input, settings, renderer, boot, battleLoad }) {
+  input.menuGamepadReader = window.PlayLinkGamepad?.createMenuReader();
   let frames = 0;
   let driving = false;
   let previousStage = '';
@@ -96,12 +97,13 @@ export function attachPlayLink({ game, input, settings, renderer, boot, battleLo
 
   return function updatePlayLink(dt) {
     frames++;
-    const { buttons, pressed, cancelled } = controller.poll();
+    const sourceFrame = controller.poll();
     if (pauseAfterLoad && !battleStarting()) {
       pauseAfterLoad = false;
       if (stage() === 'playing') settings.open();
     }
     const current = stage();
+    const { buttons, pressed, cancelled } = input.menuGamepadReader?.sample(sourceFrame, current !== 'playing') || sourceFrame;
     if (current !== previousStage) {
       clearControls();
       for (const key of Object.keys(buttons)) if (buttons[key] && !pressed[key]) blocked.add(key);

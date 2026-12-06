@@ -87,7 +87,19 @@ export function setSavingEnabled(v) { enabled = v; }
 /** Walking about marks the save dirty; milestones write immediately. */
 const throttledSave = throttle(() => saveTo('auto'), TIMING.autosaveMs);
 
-export function wireAutosave() {
+export function wireAutosave(canSave = () => true) {
+  window.PlayLinkGamepad?.createAutosave({
+    gameId: 'emberbrood',
+    ready: () => live && canSave() && !document.hidden,
+    capture: () => JSON.parse(JSON.stringify(serialize())),
+    persist(blob) {
+      blob.slot = 'auto';
+      localStorage.setItem(keyFor('auto'), JSON.stringify(blob));
+      bus.emit('save:written', { slot: 'auto', at: blob.savedAt });
+      return true;
+    },
+  });
+
   bus.on('game:begun', () => { live = true; });
   bus.on('state:loaded', () => { live = true; });
   for (const ev of ['battle:ended', 'dragon:captured', 'egg:hatched', 'quest:completed',

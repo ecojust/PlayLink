@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 import { createTV, menuInput } from '../../../shared/triptych/tv.js';
 // Sugarplum Drop — entry point. Boots the view, runs the fixed-step simulation, routes input and
 // events, and moves between the title (with the bot playing a demo behind it), play, pause and
@@ -37,7 +38,6 @@ let demoBot = null;
 let acc = 0;
 let time = 0;
 let last = performance.now();
-let saveT = 0;
 let bot = null;
 let wasRunning = false;
 const seen = {};             // a count of every sim event drained, for the tests
@@ -186,8 +186,6 @@ function frame(now) {
         }
         if (mode === 'title' && G.over) newDemo();
         if (playing) {
-            saveT += dt;
-            if (saveT > 15) { saveT = 0; saveGame(G); }
         }
     } else acc = 0;
     flushEvents();
@@ -225,3 +223,11 @@ function pollTV() {
 
 requestAnimationFrame((t) => { last = t; frame(t); });
 
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'sugarplum-drop',
+    ready: () => !document.hidden && !!(mode === 'play' && G && !G.over),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

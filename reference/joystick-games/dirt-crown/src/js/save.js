@@ -43,3 +43,14 @@ export function loadProfile() {
 }
 export function saveProfile(p) { return put(K.profile, JSON.stringify(p)); }
 export function clearProfile() { del(K.profile); }
+
+
+/** Periodically save career progression; the active race is not a resumable scene. */
+export function installCareerAutosave(app, sdk = globalThis.PlayLinkGamepad) {
+    return sdk?.createAutosave({
+        gameId: 'dirt-crown', slot: 'career',
+        ready: () => !!app.profile && !app.profile.guest && !['loading', 'title'].includes(app.mode),
+        capture: () => app.profile,
+        persist: saveProfile,
+    });
+}

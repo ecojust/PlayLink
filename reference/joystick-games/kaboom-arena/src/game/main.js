@@ -223,6 +223,7 @@ function toMenu(msg = "") {
 
 const pickFlag = new URLSearchParams(location.search).get("pick");
 const storyUi = createStoryUI({
+  active: () => mode === "story",
   root: $("story"), show: () => show("story"), fight: startStory, home: () => toMenu(), reduced: () => reduced(settings, motion.matches), blip: (id) => snd.blip(id), sfx: (n) => snd.ui(n),
   coopOk: () => !matchMedia("(pointer: coarse)").matches || [...(navigator.getGamepads?.() || [])].some((g) => g?.connected), label: labelOf,
   auto: new URLSearchParams(location.search).get("story") && pickFlag !== null && Number.isInteger(+pickFlag) ? Math.max(0, +pickFlag) : null,

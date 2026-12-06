@@ -65,7 +65,7 @@ export function newSessionId(): string {
   return sessions[sessions.length - 1].id;
 }
 
-export function saveSession(id: string, g: Game, created: number, checkpoints: SaveData[], fallenNight?: number): void {
+export function captureSession(id: string, g: Game, created: number, checkpoints: SaveData[], fallenNight?: number) {
   const meta: SessionMeta = {
     id,
     difficulty: g.difficulty,
@@ -81,31 +81,28 @@ export function saveSession(id: string, g: Game, created: number, checkpoints: S
     created,
     updated: Date.now(),
   };
-  let list = readIndex().filter((s) => s.id !== id);
-  list.unshift(meta);
-  // keep the newest few; drop the data of anything pushed out
-  list.sort((a, b) => b.updated - a.updated);
-  for (const old of list.slice(MAX)) removeData(old.id);
-  list = list.slice(0, MAX);
   const data: SessionBlob = { v: 2, game: g.toSave(), checkpoints, fallenNight };
-  const blob = JSON.stringify(data);
+  return JSON.parse(JSON.stringify({ meta, data })) as { meta: SessionMeta; data: SessionBlob };
+}
+
+export function persistSession(snapshot: { meta: SessionMeta; data: SessionBlob }): boolean {
+  const { meta, data } = snapshot;
+  let list = readIndex().filter(s => s.id !== meta.id);
+  list.unshift(meta);
+  list.sort((a, b) => b.updated - a.updated);
+  const removed = list.slice(MAX);
+  list = list.slice(0, MAX);
   try {
-    localStorage.setItem(DATA + id, blob);
-  } catch {
-    // quota: evict the oldest other sessions until it fits
-    for (const old of [...list].reverse()) {
-      if (old.id === id) continue;
-      removeData(old.id);
-      list = list.filter((s) => s.id !== old.id);
-      try {
-        localStorage.setItem(DATA + id, blob);
-        break;
-      } catch {
-        /* keep evicting */
-      }
-    }
-  }
-  writeIndex(list);
+    localStorage.setItem(DATA + meta.id, JSON.stringify(data));
+    localStorage.setItem(INDEX, JSON.stringify(list));
+  } catch { return false; }
+  // Evict old slots only after both the new data and its index are committed.
+  for (const old of removed) removeData(old.id);
+  return true;
+}
+
+export function saveSession(id: string, g: Game, created: number, checkpoints: SaveData[], fallenNight?: number): boolean {
+  return persistSession(captureSession(id, g, created, checkpoints, fallenNight));
 }
 
 export function loadSession(id: string): SessionBlob | null {

@@ -27,7 +27,7 @@ import './ui/journal.js';
 wireQuests();
 wireScenes();
 wireSceneUI();
-wireAutosave();
+wireAutosave(() => !['title', 'battle'].includes(currentScreenName()));
 
 // ---- chrome ----
 for (const btn of $$('#tabbar button')) {

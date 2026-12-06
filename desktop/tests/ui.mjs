@@ -17,7 +17,7 @@ let browser, passed = 0;
 const testMatch=process.env.PLAYLINK_TEST_MATCH?new RegExp(process.env.PLAYLINK_TEST_MATCH):null;
 const feedback = p => p.locator('dialog.operation-feedback[open]');
 const act = (p, action) => p.locator(action==='cancel' ? 'dialog.operation-feedback[open][data-phase="loading"] [data-feedback-cancel], body:not(:has(dialog.operation-feedback[open][data-phase="loading"])) [data-act="cancel"]' : `[data-act="${action}"]`).first();
-const nav = async (p, page) => {if(page==='install'){await p.locator('[data-page="apps"]').click();await p.locator('[data-act="go-install"]').first().click();}else if(page==='launchers'){await p.locator('[data-page="market"]').click();await p.locator('[data-market-category="launcher"]').click();}else await p.locator(`[data-page="${page}"]`).click();};
+const nav = async (p, page) => {if(page==='install'){await p.locator('[data-page="apps"]').click();await p.locator('[data-act="go-install"]').first().click();}else if(page==='launchers'){await p.locator('[data-page="market"]').click();const tab=p.locator('[data-market-category="launcher"]');if(await tab.getAttribute('aria-selected')!=='true')await tab.click();}else await p.locator(`[data-page="${page}"]`).click();};
 const requests = p => p.evaluate(() => window.__requests);
 const box = (p, pkg) => p.locator(`input[data-select-package="${pkg}"]`);
 async function acknowledge(p) {
@@ -178,15 +178,18 @@ try {
       [{command:'local_game_base', gameId:'tetris'}]);
     const status = dialog.getByRole('status', {name:'游戏状态'});
     assert.equal(await dialog.getByRole('status').count(), 1);
-    assert.match(await status.innerText(), /搜索键.*192\.168\.0\.2:63485/);
+    assert.equal(await status.innerText(), '未连接手柄');
     await p.setViewportSize({width:600, height:480});
-    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().bottom <= 1);
+    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().right <= 1);
     const before = await dialog.locator('iframe').boundingBox();
     assert.deepEqual(before, {x:0,y:0,...p.viewportSize()});
-    await p.mouse.move(25,1);
-    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().top >= -1);
-    await p.mouse.move(300,230);
-    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().bottom <= 1);
+    await p.mouse.move(300, 1);
+    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.ok((await dialog.locator('.game-player-toolbar').boundingBox()).x < 0, 'The top edge must not reveal controls');
+    await p.mouse.move(1, 240);
+    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().left >= -1);
+    await p.mouse.move(590, 230);
+    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().right <= 1);
     const emit = (session, revision, connected=true, controllerId='pad-one') => p.evaluate(state =>
       window.__emitMcp('game-controller-state', state), {
         session, revision, connections:connected ? 1 : 0, players:[{id:1, connected, controllerId}]
@@ -196,13 +199,13 @@ try {
     await emit('1', 1);
     await frame.waitForFunction(() => received.some(state => state.revision === 2));
     assert.deepEqual(await frame.evaluate(() => received.map(state => state.revision)), [0, 2]);
-    assert.match(await status.innerText(), /已连接无线手柄 · 1 · P1 pad-one/);
+    assert.equal(await status.innerText(), '已连接手柄 · P1 pad-one');
     assert.deepEqual(await dialog.locator('iframe').boundingBox(), before);
     await emit('1', 3, true, 'replacement');
     assert.match(await status.innerText(), /P1 replacement/);
     assert.doesNotMatch(await status.innerText(), /pad-one/);
     await emit('1', 4, false);
-    assert.match(await status.innerText(), /搜索键/);
+    assert.equal(await status.innerText(), '未连接手柄');
     assert.deepEqual(await dialog.locator('iframe').boundingBox(), before);
     await closeGamePlayer(dialog);
     await p.waitForFunction(() => !window.__windowFullscreen);
@@ -529,6 +532,107 @@ try {
       Array.from({length:3}, () => ({command:'local_game_base', gameId:'tetris'})));
     assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
   }, withoutAdb());
+  await check('game player reports only connected controller names and updates physical and socket devices live', async p => {
+    await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
+    await nav(p, 'games');
+    await p.locator('[data-play-game="tetris"]').click();
+    const status = p.locator('dialog.game-player [data-socket-status]');
+    await status.getByText('未连接手柄', {exact:true}).waitFor();
+    const emit = (revision, players) => p.evaluate(({revision, players}) => window.__emitMcp('game-controller-state', {
+      session:'1', revision, connections:99, players
+    }), {revision, players});
+    await emit(1, [
+      {id:1, connected:true, controllerId:'gamepad-0', transport:'gamepad', gamepad:{id:'Hello Kitty Wireless Controller'}},
+      {id:2, connected:true, controllerId:'living-room-pad', transport:'wifi'},
+      {id:3, connected:false, controllerId:'old-device'},
+    ]);
+    assert.equal(await status.innerText(), '已连接手柄 · P1 Hello Kitty Wireless Controller · P2 living-room-pad');
+    assert.doesNotMatch(await status.innerText(), /Wi-Fi|无线|TCP|gamepad-0|old-device|99/);
+    await emit(2, [{id:1, connected:true, controllerId:'gamepad-0', transport:'gamepad', gamepad:{id:'Kitty USB'}}]);
+    assert.equal(await status.innerText(), '已连接手柄 · P1 Kitty USB');
+    await emit(3, [{id:1, connected:false, controllerId:'gamepad-0', gamepad:{id:'Kitty USB'}}]);
+    assert.equal(await status.innerText(), '未连接手柄');
+  }, withoutAdb());
+  await check('game player lists uncalibrated physical devices without inventing a playable seat', async p => {
+    await p.evaluate(() => {
+      window.rawPads = [{id:'Hello Kitty Unmapped',index:3,connected:true,mapping:'',buttons:[],axes:[]}];
+      Object.defineProperty(navigator, 'getGamepads', {value:() => window.rawPads});
+    });
+    await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
+    await nav(p, 'games');
+    await p.locator('[data-play-game="tetris"]').click();
+    const status = p.locator('dialog.game-player [data-socket-status]');
+    await status.getByText('已连接手柄 · Hello Kitty Unmapped', {exact:true}).waitFor();
+    assert.doesNotMatch(await status.innerText(), /P1|未连接/);
+    assert.ok(await p.evaluate(() => window.__gameCommands.filter(call => call.command === 'update_system_gamepads').every(call => !call.pads.length)),
+      'Showing an uncalibrated device must not bypass input mapping');
+    await p.evaluate(() => window.__emitMcp('game-controller-state', {session:'1',revision:1,connections:1,
+      players:[{id:1,connected:true,controllerId:'gamepad-3',transport:'gamepad',gamepad:{id:'Hello Kitty Unmapped',index:3},buttons:{}}]}));
+    await status.getByText('已连接手柄 · P1 Hello Kitty Unmapped', {exact:true}).waitFor();
+    assert.equal((await status.innerText()).match(/Hello Kitty Unmapped/g).length, 1, 'Admitted input and physical enumeration are one device');
+    await p.evaluate(() => {
+      window.rawPads = [];
+      window.__emitMcp('game-controller-state', {session:'1',revision:2,connections:0,players:[]});
+    });
+    await status.getByText('未连接手柄', {exact:true}).waitFor();
+  }, withoutAdb());
+  await check('game save indicator follows pending operations, reports failures and ignores stale frames', async p => {
+    const html = gameFrameHtml.replace('</script>', `
+      window.operations = {};
+      window.saveStatus = data => parent.postMessage({type:'playlink:save-status',gameId:'tetris',slot:'main',reason:'manual',...data}, '*');
+      window.startOperation = (operationId, operation='save') => {
+        saveStatus({operationId, operation, status:operation==='save'?'saving':'loading'});
+        new Promise(resolve => operations[operationId] = resolve).then(status =>
+          saveStatus({operationId,operation,status,error:'<img src=x onerror=alert(1)>'}));
+      };
+    </script>`);
+    await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:html}));
+    await nav(p, 'games');
+    await p.locator('[data-play-game="tetris"]').click();
+    const dialog = p.locator('dialog.game-player[open]');
+    const indicator = dialog.locator('[data-game-save-status]');
+    const frame = p.frame({url:u => u.href.startsWith(gamePage)}) || await p.waitForEvent('framenavigated', {predicate:f => f.url().startsWith(gamePage)});
+    await frame.waitForFunction(() => !!window.startOperation);
+    assert.equal(await indicator.isVisible(), false);
+    await p.evaluate(() => window.dispatchEvent(new MessageEvent('message', {source:window, origin:'http://127.0.0.1:48731',
+      data:{type:'playlink:save-status',gameId:'tetris',operationId:'spoof',operation:'save',status:'saving'}})));
+    await frame.evaluate(() => saveStatus({gameId:'another-game',operationId:'wrong-game',operation:'save',status:'saving'}));
+    assert.equal(await indicator.isVisible(), false);
+    await frame.evaluate(() => startOperation('one'));
+    await indicator.getByText('正在保存进度…', {exact:true}).waitFor();
+    assert.equal(await indicator.getAttribute('data-busy'), 'true');
+    assert.equal(await indicator.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+    await p.mouse.move(p.viewportSize().width / 2, 1);
+    assert.ok((await dialog.locator('.game-player-toolbar').boundingBox()).x < 0);
+    await frame.evaluate(() => operations.one('saved'));
+    await indicator.getByText('进度已保存', {exact:true}).waitFor();
+    assert.equal(await indicator.getAttribute('data-busy'), 'false');
+    await frame.evaluate(() => { startOperation('two'); startOperation('three'); operations.two('saved'); });
+    await indicator.getByText('正在保存进度…', {exact:true}).waitFor();
+    await frame.evaluate(() => operations.three('error'));
+    await indicator.getByText('保存进度失败', {exact:true}).waitFor();
+    assert.equal(await indicator.locator('img').count(), 0);
+    await frame.evaluate(() => startOperation('load', 'load'));
+    await indicator.getByText('正在读取存档…', {exact:true}).waitFor();
+    await frame.evaluate(() => operations.load('empty'));
+    await indicator.waitFor({state:'hidden'});
+    await frame.evaluate(() => { startOperation('skip'); operations.skip('skipped'); });
+    await indicator.waitFor({state:'hidden'});
+    await frame.evaluate(() => startOperation('late'));
+    await indicator.getByText('正在保存进度…', {exact:true}).waitFor();
+    await p.evaluate(() => { window.previousGameWindow = document.querySelector('dialog.game-player iframe').contentWindow; });
+    await closeGamePlayer(dialog);
+    await p.locator('[data-play-game="tetris"]').click();
+    const nextFrame = p.frame({url:u => u.href.startsWith(gamePage)}) || await p.waitForEvent('framenavigated', {predicate:f => f.url().startsWith(gamePage)});
+    await nextFrame.waitForFunction(() => !!window.startOperation);
+    await nextFrame.evaluate(() => startOperation('current'));
+    await p.evaluate(() => window.dispatchEvent(new MessageEvent('message', {source:window.previousGameWindow,
+      origin:'http://127.0.0.1:48731',data:{type:'playlink:save-status',gameId:'tetris',operationId:'late',operation:'save',status:'saved'}})));
+    await nextFrame.evaluate(() => saveStatus({operationId:'never-started',operation:'save',status:'saved'}));
+    await indicator.getByText('正在保存进度…', {exact:true}).waitFor();
+    await nextFrame.evaluate(() => operations.current('cancelled'));
+    await indicator.waitFor({state:'hidden'});
+  }, withoutAdb());
   await check('game download progress from a closed player cannot overwrite a new session', async p => {
     const dialog = p.locator('dialog.game-player[open]');
     const meter = dialog.locator('[data-game-download-progress] progress');
@@ -551,20 +655,21 @@ try {
     await release(p, 'local_game_base', {error:'游戏连接中断'});
     await dialog.locator('[data-frame-status]').getByText(/游戏连接中断/).waitFor();
   }, withoutAdb());
-  await check('games show the actual controller port when discovery is unavailable', async p => {
+  await check('games show connection state without network instructions when discovery is unavailable', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');
     await p.locator('[data-play-game="tetris"]').click();
     const status = p.locator('dialog.game-player').getByRole('status');
-    await status.getByText(/自动发现不可用.*192\.168\.0\.2:54821/).waitFor();
-    assert.doesNotMatch(await status.innerText(), /63485/);
+    await status.getByText('未连接手柄', {exact:true}).waitFor();
+    assert.doesNotMatch(await status.innerText(), /Wi-Fi|无线|TCP|192\.168|63485|54821|发现|搜索/);
   }, withoutAdb(), {gameControllerInfo:{port:54821, discovery:false}});
-  await check('games show keyboard fallback in the same panel if the controller listener fails', async p => {
+  await check('games show unavailable controller state without connection instructions if the listener fails', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');
     await p.locator('[data-play-game="tetris"]').click();
     const dialog = p.locator('dialog.game-player');
-    await dialog.getByRole('status').getByText(/无线手柄服务不可用，仍可使用键盘游玩/).waitFor();
+    await dialog.getByRole('status').getByText('手柄状态不可用。', {exact:true}).waitFor();
+    assert.doesNotMatch(await dialog.innerText(), /Wi-Fi|无线|TCP|63485/);
     assert.equal(await dialog.locator('iframe').isVisible(), true);
   }, withoutAdb(), {gameControllerError:'TCP 63485: bind failed'});
   await check('games with online Android APKs download the web package and play locally with wireless controllers', async p => {
@@ -611,13 +716,18 @@ try {
     assert.equal(await p.locator('dialog.game-player[open]').count(), 0);
     assert.deepEqual(await p.evaluate(() => window.__gameLibraryRequests), [{command:'game_library_catalog'}]);
   }, withoutAdb(), {gameCatalog:legacyCatalog});
-  await check('hosted games with a published web entry use the local player and retain their controls', async p => {
+  await check('hosted games with a published web entry omit legacy connection instructions', async p => {
     const game = hosted.find(game => game.id === 'bandit');
+    await p.evaluate(() => {
+      window.hostedPads = [{connected:true,id:'Kitty USB'}];
+      Object.defineProperty(navigator, 'getGamepads', {value:() => window.hostedPads});
+    });
     await p.evaluate(id => {
       const catalog = window.__gameCatalog;
       const target = catalog.games.find(game => game.id === id);
       const source = catalog.games.find(game => game.id === 'tetris');
       target.files = source.files.map(file => ({...file, path:file.path.replace('/tetris/', '/' + id + '/')}));
+      target.controls.zh += ' 请在同一局域网内连接 Wi-Fi 手柄。';
     }, game.id);
     const target = `http://127.0.0.1:48731/games/${game.id}/tv.html?lang=zh`;
     const nestedGame = gameFrameHtml.replace("type:'puretv:game-ready'", "type:'puretv:game-ready',keepFocus:true");
@@ -631,8 +741,12 @@ try {
     await dialog.locator('iframe[src]').waitFor();
     assert.equal(await dialog.locator('iframe').getAttribute('src'), target);
     await p.waitForFunction(() => window.__windowFullscreen && !document.querySelector('[data-frame-status]').textContent);
-    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().bottom <= 1);
-    assert.equal(await dialog.locator('[data-socket-status]').innerText(), game.controls.zh);
+    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().right <= 1);
+    assert.equal(await dialog.locator('[data-socket-status]').innerText(), '已连接手柄 · Kitty USB');
+    assert.equal(await dialog.locator('[data-game-instructions]').innerText(), game.controls.zh);
+    assert.doesNotMatch(await dialog.innerText(), /Wi-Fi|同一局域网/);
+    await p.evaluate(() => { window.hostedPads = []; });
+    await dialog.locator('[data-socket-status]').getByText('未连接手柄', {exact:true}).waitFor();
     await closeGamePlayer(dialog);
     await p.waitForFunction(() => !window.__windowFullscreen);
     assert.equal(await group.inputValue(), game.category);
@@ -670,11 +784,11 @@ try {
     await play.click();
     await p.waitForFunction(() => !!document.fullscreenElement?.querySelector('iframe'));
     const frame = p.frameLocator('dialog.game-player iframe');
-    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().bottom <= 1);
+    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().right <= 1);
     assert.equal((await p.locator('dialog.game-player iframe').boundingBox()).y,0);
     await p.keyboard.press('Shift+Tab');
     await p.waitForFunction(() => !!document.activeElement?.closest('.game-player-controls') &&
-      document.querySelector('.game-player-toolbar').getBoundingClientRect().top >= -1);
+      document.querySelector('.game-player-toolbar').getBoundingClientRect().left >= -1);
     await frame.locator('body').evaluate(() => parent.postMessage({type:'puretv:game-exit'}, '*'));
     await p.waitForFunction(() => !document.fullscreenElement && !document.querySelector('dialog.game-player[open]'));
     assert.equal(p.context().pages().length, 1);
@@ -688,10 +802,10 @@ try {
     const dialog=p.locator('dialog.game-player[open]');
     const bar=dialog.locator('.game-player-toolbar');
     const handle=dialog.locator('[data-reveal-game-controls]');
-    await p.waitForFunction(() => document.querySelector('.game-player-toolbar')?.getBoundingClientRect().bottom <= 1);
+    await p.waitForFunction(() => document.querySelector('.game-player-toolbar')?.getBoundingClientRect().right <= 1);
     // A touch user can reveal the exit button without moving the cross-origin playfield.
     await handle.tap();
-    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().top >= -1);
+    await p.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().left >= -1);
     assert.equal((await dialog.locator('iframe').boundingBox()).y,0);
     await p.evaluate(() => { window.__windowFullscreen=false; window.dispatchEvent(new Event('resize')); });
     await handle.waitFor({state:'hidden'});
@@ -720,7 +834,7 @@ try {
     assert.deepEqual(bounds, {x:0, y:0, ...p.viewportSize()});
     const status = dialog.getByRole('status', {name:'游戏状态'});
     assert.match(await status.innerText(), /正在加载游戏/);
-    assert.match(await status.innerText(), /可使用键盘游玩/);
+    assert.match(await status.innerText(), /未连接手柄/);
     await p.clock.fastForward(26000);
     assert.match(await status.innerText(), /检查网络/);
     assert.doesNotMatch(await dialog.innerText(), /浏览器/);
@@ -2194,12 +2308,12 @@ try {
     await nav(p,'launchers');await settled(p);await act(p,'open-layout').click();await p.locator('[data-unified-editor]').waitFor();await shot(p,'layout-v5-home');await p.locator('[data-u-page="apps"]').click();await shot(p,'layout-v5-apps');await p.locator('[data-u-act="json"]').click();assert.deepEqual(JSON.parse(await p.locator('.layout-json-viewer pre').innerText()),protocolExample);
   },unifiedState,{layoutSupported:true,layout:protocolExample,layoutApps:unifiedApps});
   await check('scan disables competing actions and exposes cancellation', async p => {
-    await nav(p,'apps'); await act(p,'scan').click(); await p.locator('.busy-bar').waitFor();
+    await nav(p,'apps'); await act(p,'scan').click(); await held(p,'scan');
     assert.equal(await act(p,'scan').isDisabled(),true);
     assert.equal(await box(p,'com.vendor.recommendations').isDisabled(),true);
-    await act(p,'cancel').click(); await settled(p);
+    await act(p,'cancel').click(); await release(p,'scan',{error:'操作已取消'}); await settled(p);
     assert.deepEqual(await requests(p),[{action:'scan'},{action:'cancel'}]);
-  },snapshot(),{slowScan:true});
+  },snapshot(),{holdActions:['scan']});
   const injected = snapshot(); injected.device.model = '<img src=x onerror="window.__xss=true">'; injected.packages[0].label = injected.device.model;
   await check('device and application metadata render as text',async p => {
     await nav(p,'apps'); assert.equal(await p.locator('.apps-table img, .device-badge img').count(),0); assert.equal(await p.evaluate(()=>window.__xss),false);

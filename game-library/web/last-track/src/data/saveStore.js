@@ -128,6 +128,12 @@ export function createSaveStore(storage = getDefaultStorage()) {
       try { storage.setItem(SAVE_KEY, JSON.stringify(clean)); } catch { /* ignore */ }
       return clean;
     },
+    /** Durable native checkpoint; memory-only sessions intentionally do not persist. */
+    persist(s) {
+      if (storage.isMemory) return false;
+      storage.setItem(SAVE_KEY, JSON.stringify(normalizeSave(s)));
+      return storage.writeFailed !== true;
+    },
     reset() {
       try { storage.removeItem(SAVE_KEY); } catch { /* ignore */ }
       return defaultSave();

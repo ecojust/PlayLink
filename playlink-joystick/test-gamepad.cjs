@@ -168,6 +168,293 @@ test('failed saves preserve the previous value, and unavailable or corrupt saves
   assert.equal(disabled.readSave('snake', 'auto'), null);
 });
 
+function autosaveGame(storage, document) {
+  const data = new Map(), timers = new Map(), statuses = [];
+  let now = 0, nextTimer = 0;
+  const window = new EventTarget();
+  window.localStorage = storage || {
+    getItem:key => data.get(key) ?? null,
+    setItem:(key, value) => data.set(key, value),
+  };
+  class SaveEvent extends Event {
+    constructor(type, {detail, cancelable}) { super(type, {cancelable}); this.detail = detail; }
+  }
+  window.addEventListener('playlink:save-status', event => statuses.push(event.detail));
+  vm.runInNewContext(code, {window, document, CustomEvent:SaveEvent,
+    setTimeout:(callback, delay) => { const id = ++nextTimer; timers.set(id, {callback, due:now + delay}); return id; },
+    clearTimeout:id => timers.delete(id),
+  });
+  const settle = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
+  return {api:window.PlayLinkGamepad, window, data, timers, statuses, settle,
+    async advance(ms) {
+      const target = now + ms;
+      for (;;) {
+        const next = [...timers].filter(([, timer]) => timer.due <= target).sort((a, b) => a[1].due - b[1].due)[0];
+        if (!next) break;
+        const [id, timer] = next;
+        now = timer.due;
+        timers.delete(id);
+        timer.callback();
+        await settle();
+      }
+      now = target;
+      await settle();
+    }
+  };
+}
+
+test('autosave waits 30 seconds, reports real persistence and restores after reopening independently of input', async () => {
+  const game = autosaveGame(), calls = [], callbackStates = [];
+  const save = game.api.createAutosave({gameId:'campaign', capture:() => {
+    calls.push('capture');
+    assert.equal(game.statuses.at(-1).status, 'saving');
+    return {level:4, inventory:['key'], paused:true};
+  }, onStatus:status => callbackStates.push(status)});
+  await game.advance(29999);
+  assert.equal(game.data.size, 0);
+  await game.advance(1);
+  assert.deepEqual(calls, ['capture']);
+  assert.deepEqual(game.statuses.map(s => s.status), ['saving', 'saved']);
+  assert.equal(game.statuses[0].operationId, game.statuses[1].operationId);
+  assert.equal(game.statuses[0].reason, 'timer');
+  assert.equal(callbackStates[1].status, 'saved');
+  assert.equal(game.api.readSave('campaign', 'auto').level, 4);
+  save.stop();
+  const reopened = autosaveGame(game.window.localStorage);
+  let restored;
+  const load = reopened.api.createAutosave({gameId:'campaign', capture:() => null, restore:value => { restored = value; }});
+  assert.equal(await load.load(), true);
+  assert.equal(restored.inventory[0], 'key');
+  assert.equal(restored.paused, true);
+  assert.deepEqual(reopened.statuses.map(s => s.status), ['loading', 'loaded']);
+  load.stop();
+});
+
+test('unready and empty snapshots never replace valid saves or report success', async () => {
+  const game = autosaveGame();
+  game.api.writeSave('campaign', 'auto', {level:9});
+  let ready = false, snapshot = null, captured = 0;
+  const save = game.api.createAutosave({gameId:'campaign', ready:() => ready, capture:() => { captured++; return snapshot; }});
+  await game.advance(30000);
+  assert.equal(captured, 0);
+  assert.deepEqual(game.statuses, []);
+  ready = true;
+  assert.equal(await save.saveNow(), null);
+  assert.deepEqual(game.statuses.map(s => s.status), ['saving', 'skipped']);
+  assert.equal(game.api.readSave('campaign', 'auto').level, 9);
+  snapshot = NaN;
+  assert.equal(await save.saveNow(), false);
+  assert.equal(game.statuses.at(-1).status, 'error');
+  assert.equal(game.api.readSave('campaign', 'auto').level, 9);
+  save.stop();
+});
+
+test('overlapping autosaves share one capture and commit; custom persistence preserves structured data', async () => {
+  const game = autosaveGame();
+  let resolveCapture, resolveCommit, captures = 0, writes = 0;
+  const snapshot = {inventory:new Map([['key', 2]]), bytes:new Uint8Array([1, 2])};
+  snapshot.self = snapshot;
+  const save = game.api.createAutosave({gameId:'structured', capture:() => {
+    captures++;
+    return new Promise(resolve => { resolveCapture = resolve; });
+  }, persist:value => {
+    assert.equal(value, snapshot);
+    writes++;
+    return new Promise(resolve => { resolveCommit = resolve; });
+  }});
+  const first = save.saveNow(), second = save.saveNow();
+  assert.equal(first, second);
+  await game.settle();
+  await game.advance(60000);
+  assert.equal(captures, 1);
+  assert.equal(writes, 0);
+  assert.equal(await save.load(), null);
+  resolveCapture(snapshot); await game.settle();
+  assert.equal(writes, 1);
+  assert.deepEqual(game.statuses.map(s => s.status), ['saving']);
+  resolveCommit(true);
+  assert.equal(await first, true);
+  assert.deepEqual(game.statuses.map(s => s.status), ['saving', 'saved']);
+  assert.equal(game.data.size, 0);
+  save.stop();
+});
+
+test('quota, serialization, capture and failed custom commits report errors and preserve previous data', async () => {
+  let stored = '{"level":7}';
+  const game = autosaveGame({getItem:() => stored, setItem:() => { throw new Error('Quota exceeded'); }});
+  const save = game.api.createAutosave({gameId:'campaign', capture:() => ({level:8})});
+  assert.equal(await save.saveNow(), false);
+  assert.equal(game.statuses.at(-1).status, 'error');
+  assert.equal(game.api.readSave('campaign', 'auto').level, 7);
+  save.stop();
+  const circular = {}; circular.self = circular;
+  for (const options of [
+    {capture:() => circular},
+    {capture:() => { throw new Error('Not initialized'); }},
+    {capture:() => ({level:8}), persist:async () => false},
+    {capture:() => ({level:8}), persist:async () => undefined},
+    {capture:() => ({level:8}), persist:async () => { throw new Error('Transaction aborted'); }},
+  ]) {
+    const failed = game.api.createAutosave({gameId:'campaign', ...options});
+    assert.equal(await failed.saveNow(), false);
+    assert.equal(game.statuses.at(-1).status, 'error');
+    failed.stop();
+  }
+  const load = game.api.createAutosave({gameId:'campaign', capture:() => null, restore:() => false});
+  assert.equal(await load.load(), false);
+  stored = '{broken';
+  assert.equal(await load.load(), false);
+  assert.equal(game.statuses.at(-1).status, 'error');
+  load.stop();
+});
+
+test('pause and page lifecycle suspend timers, resume after a full interval, and stop removes all future work', async () => {
+  const game = autosaveGame();
+  let captures = 0;
+  const save = game.api.createAutosave({gameId:'campaign', capture:() => ({level:++captures})});
+  save.pause();
+  await game.advance(90000);
+  assert.equal(captures, 0);
+  assert.equal(await save.saveNow(), true); // Explicit pause stops periodic work, not a manual save.
+  game.window.dispatchEvent(new Event('pagehide'));
+  game.window.dispatchEvent(new Event('pageshow'));
+  await game.advance(60000);
+  assert.equal(captures, 1);
+  save.resume();
+  await game.advance(29999); assert.equal(captures, 1);
+  await game.advance(1); assert.equal(captures, 2);
+  game.window.dispatchEvent(new Event('pagehide'));
+  await game.advance(60000); assert.equal(captures, 2);
+  game.window.dispatchEvent(new Event('pageshow'));
+  await game.advance(29999); assert.equal(captures, 2);
+  await game.advance(1); assert.equal(captures, 3);
+  save.stop(); save.resume();
+  game.window.dispatchEvent(new Event('pageshow'));
+  await game.advance(90000);
+  assert.equal(captures, 3);
+  assert.equal(game.timers.size, 0);
+  assert.equal(await save.saveNow(), null);
+});
+
+test('stopping or leaving during capture prevents late writes and cancels only its own status operation', async () => {
+  const game = autosaveGame();
+  let resolveCapture;
+  const save = game.api.createAutosave({gameId:'campaign', capture:() => new Promise(resolve => { resolveCapture = resolve; })});
+  const pending = save.saveNow(); await game.settle();
+  save.stop();
+  resolveCapture({level:8});
+  assert.equal(await pending, null);
+  assert.equal(game.data.size, 0);
+  assert.deepEqual(game.statuses.map(s => s.status), ['saving', 'cancelled']);
+  assert.equal(game.statuses[0].operationId, game.statuses[1].operationId);
+
+  let resolveRead, restored = false;
+  const load = game.api.createAutosave({gameId:'campaign', capture:() => null,
+    read:() => new Promise(resolve => { resolveRead = resolve; }), restore:() => { restored = true; }});
+  const reading = load.load(); await game.settle();
+  game.window.dispatchEvent(new Event('pagehide'));
+  resolveRead({level:9});
+  assert.equal(await reading, null);
+  assert.equal(restored, false);
+  assert.equal(game.statuses.at(-1).status, 'cancelled');
+  assert.notEqual(game.statuses[0].operationId, game.statuses.at(-1).operationId);
+  load.stop();
+});
+
+test('autosave observers cannot corrupt persistence and malformed options fail before creating a timer', async () => {
+  const game = autosaveGame();
+  for (const options of [{}, {gameId:'g'}, {gameId:'g', capture:() => 1, intervalMs:NaN},
+    {gameId:'g', capture:() => 1, persist:true}]) {
+    assert.throws(() => game.api.createAutosave(options));
+  }
+  assert.equal(game.timers.size, 0);
+  const save = game.api.createAutosave({gameId:'g', capture:() => 0, onStatus:() => { throw new Error('UI failed'); }});
+  assert.equal(await save.saveNow(), true);
+  assert.equal(game.api.readSave('g', 'auto'), 0);
+  assert.equal(game.statuses.at(-1).status, 'saved');
+  save.stop();
+  const missing = game.api.createAutosave({gameId:'missing', capture:() => null, restore:() => { throw new Error('Must not restore empty'); }});
+  assert.equal(await missing.load(), null);
+  assert.equal(game.statuses.at(-1).status, 'empty');
+  missing.stop();
+});
+
+test('a status callback can stop capture without a late busy event or erase a completed save', async () => {
+  const game = autosaveGame();
+  let captured = false, save;
+  save = game.api.createAutosave({gameId:'g', capture:() => { captured = true; return 1; },
+    onStatus:status => { if (status.status === 'saving') save.stop(); }});
+  assert.equal(await save.saveNow(), null);
+  assert.equal(captured, false);
+  assert.deepEqual(game.statuses.map(s => s.status), ['cancelled']);
+  let completed;
+  completed = game.api.createAutosave({gameId:'g', capture:() => 1,
+    onStatus:status => { if (status.status === 'saved') completed.stop(); }});
+  assert.equal(await completed.saveNow(), true);
+  assert.equal(game.statuses.at(-1).status, 'saved');
+  assert.equal(game.api.readSave('g', 'auto'), 1);
+});
+
+function saveDocument() {
+  class Element {
+    constructor(tag) { this.tagName = tag; this.attributes = {}; this.style = {}; this.children = []; this.hidden = false; }
+    setAttribute(key, value) { this.attributes[key] = value; }
+    getAttribute(key) { return this.attributes[key]; }
+    append(...children) { this.children.push(...children); }
+  }
+  const document = Object.assign(new EventTarget(), {body:new Element('body'), documentElement:{lang:'zh-CN'},
+    createElement:tag => new Element(tag)});
+  function find(attribute, root = document.body) {
+    if (Object.hasOwn(root.attributes, attribute)) return root;
+    for (const child of root.children) { const found = find(attribute, child); if (found) return found; }
+  }
+  return {document, find};
+}
+
+test('standalone SDK shows accessible top persistence status and a shell can claim rendering without duplicates', async () => {
+  const dom = saveDocument(), game = autosaveGame(undefined, dom.document);
+  let finish;
+  const save = game.api.createAutosave({gameId:'standalone', capture:() => ({level:1}),
+    persist:() => new Promise(resolve => { finish = resolve; })});
+  const saving = save.saveNow(); await game.settle();
+  const indicator = dom.find('data-playlink-save-status');
+  assert.equal(indicator.getAttribute('role'), 'status');
+  assert.equal(indicator.getAttribute('aria-live'), 'polite');
+  assert.equal(indicator.getAttribute('aria-busy'), 'true');
+  assert.match(indicator.style.cssText, /position:fixed;top:/);
+  assert.equal(dom.find('data-playlink-save-label').textContent, '正在保存…');
+  finish(true); assert.equal(await saving, true);
+  assert.equal(dom.find('data-playlink-save-spinner').hidden, true);
+  assert.equal(dom.find('data-playlink-save-label').textContent, '已保存');
+  await game.advance(1500);
+  assert.equal(indicator.hidden, true);
+  game.window.addEventListener('playlink:save-status', event => event.preventDefault());
+  const claimed = save.saveNow(); await game.settle();
+  assert.equal(indicator.hidden, true);
+  finish(true); await claimed;
+  assert.equal(indicator.hidden, true);
+  save.stop();
+});
+
+test('fallback terminal events release only their operation and cannot hide another active save', async () => {
+  const dom = saveDocument(), game = autosaveGame(undefined, dom.document);
+  let firstCapture, secondCommit;
+  const first = game.api.createAutosave({gameId:'g', slot:'one', capture:() => new Promise(resolve => { firstCapture = resolve; })});
+  const second = game.api.createAutosave({gameId:'g', slot:'two', capture:() => 2,
+    persist:() => new Promise(resolve => { secondCommit = resolve; })});
+  const a = first.saveNow(); await game.settle();
+  const b = second.saveNow(); await game.settle();
+  first.stop();
+  assert.equal(dom.find('data-playlink-save-status').hidden, false);
+  assert.equal(dom.find('data-playlink-save-label').textContent, '正在保存…');
+  firstCapture(1); await a;
+  secondCommit(false);
+  assert.equal(await b, false);
+  assert.equal(dom.find('data-playlink-save-label').textContent, '保存失败');
+  assert.equal(dom.find('data-playlink-save-status').getAttribute('aria-busy'), 'false');
+  second.stop();
+});
+
 test('Android Game Kit shares consuming snapshots with legacy games and SDK subscribers', () => {
   let players = [], frame, reads = 0;
   const published = [], events = [], rosters = [];

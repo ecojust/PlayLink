@@ -316,6 +316,12 @@ const validateRunSave = r => {
 let runSave = validateRunSave(SAVED.run);
 const writeSave = () => lsSet(KEY_SAVE, { best, run: runSave });
 const saveBest = writeSave;
+globalThis.PlayLinkGamepad?.createAutosave({
+  gameId: 'dolmus',
+  ready: () => !document.hidden && !!(runSave || best.total || best.endless || best.stars.some(Boolean)) && !['auto', 'nosave', 'capture'].some(key => Q.has(key)),
+  capture: () => JSON.parse(JSON.stringify({ best, run: runSave })),
+  persist: snapshot => { localStorage.setItem(KEY_SAVE, JSON.stringify(snapshot)); return true; },
+});
 
 // ---------------------------------------------------------------- audio (everything synthesised with Web Audio)
 settings.musicOn = settings.musicOn !== false; settings.sfxOn = settings.sfxOn !== false; settings.mute = !!settings.mute;

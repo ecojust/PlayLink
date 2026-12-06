@@ -5874,6 +5874,45 @@ void main() {
   K.UI = { create };
 })(window.K = window.K || {});
 
+/* PlayLink Kindle exploration save: versioned world seed, player and beacon progress. */
+window.PlayLinkKindleSave = (() => {
+  const vectors = ['pos','vel','up','dir','nrm','face'];
+  const numbers = ['coyote','glideT','speed','airTime','strideAcc','landed','wading','distance','leaps'];
+  const cameraVectors = ['fwd','right','pos','target','look','up'];
+  const finite = x => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= 1e9;
+  const vector = a => Array.isArray(a) && a.length === 3 && a.every(finite);
+  function valid(s) {
+    return !!s && s.version === 1 && Number.isInteger(s.seed) && s.seed >= 0 && s.seed <= 0xffffffff &&
+      finite(s.time) && s.time >= 0 && s.player && vectors.every(k => vector(s.player[k])) &&
+      numbers.every(k => finite(s.player[k])) && ['grounded','gliding'].every(k => typeof s.player[k] === 'boolean') &&
+      Math.hypot(...s.player.pos) >= 80 && Math.hypot(...s.player.pos) < 256 && Math.hypot(...s.player.vel) < 150 && s.cam && cameraVectors.every(k => vector(s.cam[k])) && finite(s.cam.pitch) &&
+      Array.isArray(s.beacons) && s.beacons.length === 9 && s.beacons.every(b => b && typeof b.kindled === 'boolean' && typeof b.seen === 'boolean');
+  }
+  function capture({seed, time, player, cam, beacons}) {
+    const s = {version:1, seed, time, player:{}, cam:{pitch:cam.pitch},
+      beacons:beacons.map(b => ({kindled:!!b.kindled, seen:!!b.seen}))};
+    for (const k of vectors) s.player[k] = Array.from(player[k]);
+    for (const k of numbers) s.player[k] = Number(player[k]) || 0;
+    for (const k of ['grounded','gliding']) s.player[k] = !!player[k];
+    for (const k of cameraVectors) s.cam[k] = Array.from(cam[k]);
+    if (!valid(s)) throw new Error('Invalid exploration snapshot');
+    return s;
+  }
+  function restore({seed, player, cam, beacons}, s) {
+    if (!valid(s) || seed !== s.seed || beacons.length !== s.beacons.length) throw new Error('Incompatible exploration save');
+    for (const k of vectors) player[k].splice(0,3,...s.player[k]);
+    for (const k of numbers) player[k] = s.player[k];
+    for (const k of ['grounded','gliding']) player[k] = s.player[k];
+    player.stepped = player.jumped = false;
+    for (const k of cameraVectors) cam[k].splice(0,3,...s.cam[k]);
+    cam.pitch = s.cam.pitch; cam.shake = 0;
+    beacons.forEach((b,i) => Object.assign(b, s.beacons[i], {lit:s.beacons[i].kindled ? 1 : 0, litT:s.beacons[i].kindled ? 99 : 0, echo:0}));
+    return s.time;
+  }
+  return Object.freeze({valid,capture,restore});
+})();
+/* End PlayLink Kindle exploration save. */
+
 /* ── js/main.js ──────────────────────────────────────────────── */
 /* ══════════════════════════════════════════════════════════════
    main.js — the loop, and the rules.
@@ -5927,7 +5966,10 @@ void main() {
     }
 
     const params = new URLSearchParams(location.search);
-    const seed = (params.get('seed') ? parseInt(params.get('seed'), 10) : (Math.random() * 1e9) | 0) >>> 0;
+    const saveCodec = window.PlayLinkKindleSave;
+    let pendingSave = window.PlayLinkGamepad?.readSave('kindle', 'exploration');
+    if (!saveCodec.valid(pendingSave) || (params.has('seed') && (Number(params.get('seed')) >>> 0) !== pendingSave.seed)) pendingSave = null;
+    const seed = pendingSave ? pendingSave.seed : (params.get('seed') ? parseInt(params.get('seed'), 10) : (Math.random() * 1e9) | 0) >>> 0;
     const rnd = K.rng(seed ^ 0x9e3779b9);
     console.log('KINDLE — planet seed', seed, '(add ?seed=' + seed + ' to the URL to walk this one again)');
 
@@ -6062,7 +6104,17 @@ void main() {
         beacons.length, 'beacons');
       setTimeout(() => ui.bootDone(), 240);
       ui.onBegin = begin;
-      ui.onAgain = () => { location.href = location.pathname; };
+      ui.onAgain = () => {
+        window.PlayLinkGamepad?.writeSave('kindle', 'exploration', null);
+        location.href = location.pathname;
+      };
+      if (pendingSave) {
+        document.getElementById('go').textContent = '继续探索';
+        const fresh = document.createElement('button');
+        fresh.className = 'go'; fresh.textContent = '重新开始 · X';
+        fresh.addEventListener('click', startFresh);
+        document.getElementById('go').after(fresh);
+      }
       /* Start the loop before the title card lifts, so the card is
          blurring a live world rather than a black rectangle. */
       resize();
@@ -6104,11 +6156,25 @@ void main() {
     addEventListener('resize', resize);
     resize();
 
-    function begin() {
+    function startFresh() {
+      if (phase !== 'title') return;
+      pendingSave = null;
+      window.PlayLinkGamepad?.writeSave('kindle', 'exploration', null);
+      begin();
+    }
+
+    async function begin() {
+      if (phase !== 'title') return;
+      if (pendingSave) {
+        phase = 'loading-save';
+        const restored = await autosave.load();
+        if (!restored) { phase = 'title'; return; }
+        pendingSave = null;
+        paused = true;
+      } else cam.pitch = 0.20;
       phase = 'play';
       ui.begin();
       audio.resume();
-      cam.pitch = 0.20;
       last = performance.now();
     }
 
@@ -6125,6 +6191,19 @@ void main() {
     }
 
     let paused = false;
+    const autosave = window.PlayLinkGamepad?.createAutosave({
+      gameId:'kindle', slot:'exploration',
+      ready:() => phase === 'play' && !!player && !paused,
+      capture:() => saveCodec.capture({seed,time:sinceStart,player,cam,beacons}),
+      read:() => pendingSave,
+      restore:snapshot => {
+        sinceStart = saveCodec.restore({seed,player,cam,beacons}, snapshot);
+        litCount = beacons.filter(b => b.kindled).length;
+        for (let i=0;i<beacons.length;i++) pipState[i] = beacons[i].kindled ? 2 : beacons[i].seen ? 1 : 0;
+        ui.tally(litCount,pipState);
+        return true;
+      }
+    });
     let frames = 0;
     window.JoystickGameQA = { snapshot() {
       return {game:'kindle', renderer:'webgl2', webglVersion:gl.getParameter(gl.VERSION),
@@ -6176,7 +6255,8 @@ void main() {
       const input = ui.input;
       const pad = window.kindlePad;
       const { pressed, buttons, cancelled } = pad.poll();
-      if (phase === 'title' && (pressed.START || pressed.A)) begin();
+      if (phase === 'title' && pressed.X && pendingSave) startFresh();
+      else if (phase === 'title' && (pressed.START || pressed.A)) begin();
       else if (phase === 'end' && (pressed.START || pressed.A)) ui.onAgain();
       else if (phase === 'play' && (pressed.START || cancelled)) paused = cancelled || !paused;
       pauseLabel.hidden = !paused;
@@ -6390,6 +6470,7 @@ void main() {
        ══════════════════════════════════════════════════════════════ */
     let dawnAxis = null;
     function startDawn() {
+      window.PlayLinkGamepad?.writeSave('kindle','exploration',saveCodec.capture({seed,time:sinceStart,player,cam,beacons}));
       phase = 'dawn';
       dawnT = 0;
       ui.prompt(null);

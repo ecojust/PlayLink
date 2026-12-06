@@ -33,6 +33,7 @@ function desktop(family, gameId, pads = []) {
   return {
     event: (revision, players, extra = {}) => stream.onmessage({data: JSON.stringify({revision, players, ...extra})}),
     gamepads: () => sandbox.PlayLinkGamepad.getGamepads(),
+    nativeGamepads: () => sandbox.navigator.getGamepads(),
     snapshot: () => JSON.parse(sandbox.PureGameHost.snapshot()),
     info: () => JSON.parse(sandbox.PureGameHost.getInfo()),
     listeners,
@@ -189,4 +190,23 @@ test('raw-input ports retain gamepad identity and analog controls instead of for
   assert.equal(pc.gamepads()[1].buttons[0].value, 0);
   pc.stream().onerror();
   assert.equal(pc.gamepads().length, 0);
+});
+
+
+test('last-track driving and solder-and-rain cursor receive exclusive mapped host actions', () => {
+  for (const gameId of ['last-track', 'solder-and-rain']) {
+    const raw = {index: 0, id: 'Mapped pad', mapping: 'standard', connected: true,
+      axes: [1, 0, 0, 0], buttons: [{pressed: true, value: 1}]};
+    const pc = desktop('standalone', gameId, [raw]);
+    const physical = {...player(1), transport: 'gamepad', gamepad: raw};
+    pc.event(0, [physical], {systemGamepads: true});
+    pc.event(1, [{...physical, buttons: {RIGHT: true, A: true}, buttonCounters: {RIGHT: 1, A: 1}}], {systemGamepads: true});
+    const state = pc.snapshot();
+    assert.equal(state.players.length, 1, gameId);
+    assert.equal(state.players[0].transport, 'wifi', gameId);
+    assert.equal(state.players[0].x, 1, gameId);
+    assert.equal(state.players[0].a, true, gameId);
+    assert.equal(pc.nativeGamepads().length, 0, gameId + ': no duplicate native menu click');
+    assert.equal(pc.gamepads()[0].id, 'Mapped pad');
+  }
 });

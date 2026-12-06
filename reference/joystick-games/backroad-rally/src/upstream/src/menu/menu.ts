@@ -6,7 +6,7 @@
 // The backdrop is the live diorama (src/menu/diorama.ts); this file only builds the panels and asks the
 // diorama for the car, the view, the lock look, the time of day and the location.
 import { formatTime } from '../game/stageRun';
-import { bestKey, isCarUnlocked, isLiveryUnlocked, writeSave, type SaveData } from '../game/save';
+import { bestKey, isCarUnlocked, isLiveryUnlocked, writeSave, watchAutosave, type SaveData } from '../game/save';
 import { formatGap, isRev, ordinal, type CareerRules, type CareerState } from '../game/career';
 import { saveRunSettings, loadRunSettings, readSection, type RunSettings } from '../settings';
 import { CAR_IDS, careerRules, garageCar, groupName, km, lockLine, locationOf, stageCondition, stageMeta, stageWeather, type MenuData } from './data';
@@ -84,6 +84,7 @@ export class Menu {
     this.ctl.onSong = (dir) => this.music?.skip(dir);
     this.rules = careerRules(data);
     this.career = this.rules.load(save.career);
+    watchAutosave(() => ({ ...this.save, career: this.career as unknown as SaveData['career'] }));
     this.pending = state?.pending?.filter((x) => ['rallyresults', 'standings', 'unlock'].includes(x)) ?? [];
     this.fromRally = this.pending.length > 0;
     setScale(this.root);

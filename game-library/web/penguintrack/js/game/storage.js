@@ -60,3 +60,16 @@ export function remove(key) {
 }
 
 export default { get, set, update, remove };
+
+// PlayLink autosave: retry a native medal checkpoint retained after a failed event save.
+globalThis.PlayLinkGamepad?.createAutosave({
+  gameId: 'penguintrack', ready: () => !document.hidden,
+  capture: () => memory.get('records') ?? null,
+  persist: raw => {
+    const ls = backend();
+    if (!ls) throw new Error('Local storage is unavailable');
+    ls.setItem(PREFIX + 'records', raw);
+    if (memory.get('records') === raw) memory.delete('records');
+    return true;
+  },
+});

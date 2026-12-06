@@ -135,6 +135,14 @@ export function createGame({ root, canvas, storage, onError = () => {}, quality 
     get victory() { return victory; },   // the running winning lap (null outside the win and final stats screens)
   };
 
+  // Native career checkpoint: race position stays governed by the existing reload flow.
+  const autosave = globalThis.PlayLinkGamepad?.createAutosave({
+    gameId: 'last-track',
+    ready: () => !disposed && !document.hidden && !storage.isMemory && flow.state !== 'title',
+    capture: () => JSON.parse(JSON.stringify(saveData)),
+    persist: snapshot => store.persist(snapshot),
+  });
+
   // ---------- save helpers ----------
   const commit = (s) => { saveData = store.save(s); bus.emit('save:changed', saveData); try { storage.setItem('lasttrack.started', '1'); } catch { /* ignore */ } return saveData; };
   Object.assign(game, {
@@ -490,6 +498,7 @@ export function createGame({ root, canvas, storage, onError = () => {}, quality 
     },
     dispose() {
       disposed = true;
+      autosave?.stop();
       cancelAnimationFrame(rafId);
       cleanups.forEach((c) => c());
       input.dispose(); touch.dispose();

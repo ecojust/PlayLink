@@ -1,3 +1,4 @@
+import { checkpointMenu } from './checkpoint.js';
 import { createController } from './host/standard-gamepad.js';
 
 // Long Wind samples this adapter once per input frame. The upstream game still
@@ -117,6 +118,7 @@ window.longWindControls = {
       chooseMenu(frame.pressed);
       return gamepad();
     }
+    if (state === 'title' && checkpointMenu(frame.pressed)) return gamepad();
     if (state === 'title' || state === 'victory' || state === 'defeat') {
       // Upstream starts on dodge/light, retries defeats on light and advances
       // victorious chapters on any edge. START and confirm work on all three.

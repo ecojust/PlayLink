@@ -31,6 +31,23 @@ const controls = PlayLinkGamepad.connect({
 | `onStatus(status)` | 接收 `connecting`、`ready`、`error` 和 `closed`，显示输入服务状态。已连接的设备见 `onPlayers`。 |
 | `controls.close()` | 在同一网页切换或退出游戏时调用，会清理本次订阅。 |
 
+### 原生摇杆驾驶与手柄菜单
+
+已经直接读取摇杆／扳机的游戏，可以保留原来的驾驶或瞄准输入，用 `createMenuReader()` 补齐菜单操作。每帧把已有宿主输入帧及菜单是否可见传给 `sample(frame, menuVisible)`；菜单中会合并实体手柄的九键边沿，正常游戏时返回原宿主帧。帧中的 `buttons` 和 `pressed` 使用上表的九个按键名，取消输入时设置 `cancelled:true`。
+
+```js
+const menuReader = PlayLinkGamepad.createMenuReader();
+function update() {
+  const hostFrame = controller.poll(); // 游戏已有的宿主输入适配器
+  const menuFrame = menuReader.sample(hostFrame, isMenuVisible());
+  updateMenu(menuFrame.pressed);
+  const pads = PlayLinkGamepad.getGamepads().map(pad => menuReader.filterGamepad(pad));
+  updateDriving(hostFrame, pads); // 沿用原始模拟摇杆／扳机规则
+}
+```
+
+`sample` 在菜单关闭时仍需每帧调用，以观察按键释放。`filterGamepad` 保留模拟轴，并屏蔽已经用于菜单的按住按钮，直到用户松开，避免确认键进入游戏后又触发漂移、开火或暂停。游戏应只用合并帧处理菜单，驾驶仍使用原宿主帧与经过过滤的原始手柄，避免重复执行同一输入。
+
 ### 游戏存档
 
 游戏可以直接调用 SDK 读写本机存档。第一个参数使用游戏清单中的固定 ID，第二个参数是游戏自定的槽位名。两者均为非空字符串。使用相同的 ID 和槽位再次写入，即可更新进度。
@@ -48,6 +65,53 @@ if (!saved) showSaveError();
 `writeSave(gameId, slot, value)` 接受 JSON 数据。写入成功返回 `true`，参数无效、数据无法序列化或本地存储不可写时返回 `false`。`readSave(gameId, slot)` 返回解析后的数据；槽位为空、参数无效、存档损坏或本地存储不可读时返回 `null`。游戏自行选择存档时机，并负责识别和升级自己的数据格式。
 
 存档按游戏 ID 与槽位保存于当前浏览器或 WebView 的 `localStorage`，在同一来源重新打开游戏后可以继续读取。独立桌面播放器默认按游戏 ID 使用固定端口。端口被占用或手动改用其他端口时，浏览器将使用该端口对应的存储。恢复原端口即可继续读取原存档。清理站点或应用数据会删除存档。读写接口在加载 SDK 后即可使用，无需先连接手柄。
+
+#### 每 30 秒自动保存
+
+有完整存档格式的游戏可以选择接入 `createAutosave`。SDK 负责定时与状态通知，游戏负责生成能够恢复的快照、校验格式和执行恢复；它不会自动保存任意 JavaScript 对象或自动覆盖当前游戏。
+
+```js
+const autosave = PlayLinkGamepad.createAutosave({
+  gameId: 'my-game',
+  slot: 'auto',
+  intervalMs: 30000, // 默认值；最短 1000 ms
+  ready: () => game.started && !game.dead && !game.loading,
+  capture: () => ({version: 1, level: game.level, inventory: [...game.inventory]}),
+  restore: saved => {
+    if (saved.version !== 1) return false;
+    restoreGame(saved);
+  }
+});
+
+// 用户选择“继续游戏”时才读取并恢复。游戏自己决定是否允许此时读档。
+const loaded = await autosave.load();
+// 手动保存与定时保存共享同一条队列。
+const saved = await autosave.saveNow('manual');
+// 离开此局／销毁游戏实例时停止定时器与页面监听。
+autosave.stop();
+```
+
+`ready()` 必须返回布尔值，返回 `false` 时不会显示保存提示或调用 `capture()`。`capture()` 可以异步返回快照；`null`／`undefined` 表示当前没有可保存进度，会跳过且保留原档。默认使用与 `readSave`／`writeSave` 相同的 JSON 槽位，无法序列化、存储不可用或配额不足都会返回失败，不显示成功。游戏暂停时，只要 `ready()` 仍为 `true`，定时保存仍可继续；`pause()` 停止定时保存但允许 `saveNow()`，`resume()` 重新等待完整的 30 秒周期。
+
+已有 IndexedDB 或自定义存档格式的游戏可提供 `persist(snapshot)` 与可选的 `read()`。此时 SDK 不会对快照做 JSON 转换，因此 Map、类型化数组和带引用的结构可沿用原来的序列化方案。**`persist` 必须在实际持久化完成后返回或 resolve `true`**；返回 `false`／`undefined` 或抛出异常都视为失败。IndexedDB 应等待事务的 `oncomplete`，不能仅凭单次请求的 `onsuccess` 报告成功。旧保存函数如果吞掉异常，需要先改为可靠的布尔返回值。
+
+```js
+const autosave = PlayLinkGamepad.createAutosave({
+  gameId: 'existing-game',
+  ready: () => currentRun !== null,
+  capture: () => serializeRun(currentRun),
+  persist: async snapshot => {
+    await commitExistingSaveTransaction(snapshot);
+    return true;
+  },
+  read: () => readExistingSaveTransaction(),
+  restore: snapshot => restoreExistingRun(snapshot)
+});
+```
+
+`saveNow()` 返回 Promise：`true` 为已提交，`false` 为失败，`null` 为尚未就绪、跳过或取消。`load()` 仅在显式调用且提供 `restore` 时读档；读取／解析错误、恢复抛错或返回 `false` 均为失败，空槽返回 `null`。同一实例的保存／读取不会并发；重复保存共用正在执行的 Promise，相反类型的操作在忙碌时返回 `null`。`stop()` 会阻止尚未完成的快照在稍后写入；已经交给自定义持久化函数的事务不能被 SDK 回滚。页面离开时清除定时器并取消未提交工作，恢复页面后重新计时，不依赖不可靠的异步卸载保存。
+
+保存状态通过 `onStatus(detail)` 和当前窗口的 `playlink:save-status` CustomEvent 通知。`detail` 包含 `type:'playlink:save-status'`、`gameId`、`slot`、`operation`（`save`／`load`）、`operationId`、`status` 与 `reason`。`status` 为 `saving`、`saved`、`loading`、`loaded`、`skipped`、`empty`、`error` 或 `cancelled`；出错时还含 `error` 简短说明。SDK 默认在顶部显示可访问的保存／读取提示，适用于没有网页外壳的 Android 或本地入口。只有实际提交／恢复成功后显示成功，跳过、空槽和取消会收起对应提示。多个槽位按 `operationId` 区分，旧操作取消不会清除另一个正在执行的保存。拥有自己提示栏的游戏宿主应在这个可取消事件中调用 `event.preventDefault()` 接管显示，避免重复提示。跨 iframe 转发时，宿主必须核对来源窗口、origin 和游戏 ID。SDK 不等待提示动画，也不会因为 UI 回调异常影响存档结果。
 
 在仓库根目录运行 `node --test playlink-joystick/test-gamepad.cjs`，可检查 SDK 输入、存档读写及示例中脚本的一致性。
 

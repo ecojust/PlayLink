@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Emberwake · PlayLink controller
 // @namespace    https://github.com/ecojust/PlayLink
-// @version      1.2.0
-// @description  Controller support and manual checkpoints for the original Emberwake.
+// @version      1.3.0
+// @description  Controller support and automatic/manual checkpoints for the original Emberwake.
 // @match        https://dylanslife.com/games/emberwake/*
 // @inject-into  page
 // @sandbox      raw
@@ -19,9 +19,21 @@
   async function attachCheckpoints() {
     // The author and the packaged entries load the same versioned ES modules.
     // Reuse their Game class so the original loop still owns every run.
-    const main = [...document.querySelectorAll('script[type="module"][src]')]
+    let main = [...document.querySelectorAll('script[type="module"][src]')]
       .map(script => new URL(script.src))
       .find(url => url.origin === location.origin && url.pathname.endsWith('/4243102677/src/main.js'));
+    // The Chinese packaged entry imports main.js inline after selecting its language.
+    // Its versioned import map identifies the same original modules without injecting
+    // a second main script (which would start another game loop).
+    if (!main) {
+      try {
+        const map = JSON.parse(document.querySelector('script[type="importmap"]').textContent);
+        const three = new URL(map.imports.three, document.baseURI);
+        if (three.origin === location.origin && three.pathname.endsWith('/4243102677/lib/three.module.min.js')) {
+          main = new URL('../src/main.js', three);
+        }
+      } catch { /* Author entries without this import map use their module script above. */ }
+    }
     if (!main) return;
     const [{ Game }, { WorldView }, { DIFFICULTIES, PLAYER_HEROES }] = await Promise.all([
       import(new URL('./game/game.js', main).href),
@@ -43,7 +55,7 @@
   }
 
   function createCheckpointUI({ capture, restore, difficulties, heroes, resetControls }) {
-    let game, checkpoint, continueFrom, dialog, deaths = 0;
+    let game, checkpoint, continueFrom, dialog, autosave, deaths = 0;
     let saveButton, saveStatus;
     const label = (zh, en) => document.documentElement.lang.startsWith('en') ? en : zh;
     let titleButton, titleObserver, savedSlot, backdrop;
@@ -148,23 +160,54 @@
       deaths = game.sim.stats.deaths;
     }
 
-    function save() {
-      let record;
+    function readyToSave(owner = game) {
+      return game === owner && !!owner?.sim && checkpointRuns.has(owner.sim) &&
+        !owner.over && !owner.sim.over && owner.sim.world.player.alive && !dialog &&
+        document.getElementById('ui')?.dataset.screen !== 'title';
+    }
+
+    function captureCheckpoint(owner = game) {
+      if (!readyToSave(owner)) return null;
+      const record = { data: capture(owner) };
+      if (!valid(record)) throw new Error('Invalid checkpoint');
+      return record;
+    }
+
+    async function persistCheckpoint(record, owner = game) {
+      // Preserve the existing in-run recovery checkpoint even if local storage fails.
+      if (game === owner) checkpoint = record;
+      await slot(record); // Only transaction completion means the full graph was persisted.
+      savedSlot = record;
+      addResumeButton();
+      return true;
+    }
+
+    function startAutosave(owner) {
+      autosave?.stop();
+      autosave = window.PlayLinkGamepad?.createAutosave?.({
+        gameId: 'emberwake', slot: 'latest', intervalMs: 30_000,
+        ready: () => readyToSave(owner),
+        capture: () => captureCheckpoint(owner),
+        persist: record => persistCheckpoint(record, owner),
+      });
+    }
+
+    async function save() {
       try {
-        record = { data: capture(game) };
-        if (!valid(record)) throw new Error('Invalid checkpoint');
+        if (autosave) {
+          const result = await autosave.saveNow('manual');
+          if (result === true) notify('已存档', 'Game saved.');
+          else if (result === false) notify('存档失败，请重试', 'Could not save. Please try again.', 'error');
+        } else {
+          // Older SDKs on the author's userscript entry keep manual saving available.
+          const record = captureCheckpoint();
+          if (!record) throw new Error('No active run');
+          await persistCheckpoint(record);
+          notify('已存档', 'Game saved.');
+        }
       } catch {
         notify('存档失败', 'Could not save.', 'error');
-        return;
       }
-      checkpoint = record;
-      slot(record).then(() => {
-        savedSlot = record;
-        addResumeButton();
-        if (checkpoint === record) notify('已存档', 'Game saved.');
-      }).catch(() => {
-        if (checkpoint === record) notify('无法写入本地存储，存档仅在本局有效', 'Local storage is unavailable. This save lasts for this run.', 'warn');
-      });
     }
 
     function closePrompt(confirm) {
@@ -267,6 +310,7 @@
             continueFrom = null;
             restoreCheckpoint(pending);
           }
+          startAutosave(game);
         }
         if (game.paused && saveButton) saveButton.disabled = !game.sim.world.player.alive;
         if (!game.paused && saveStatus && !saveStatus.hidden) {

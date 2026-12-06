@@ -11,8 +11,8 @@
   // These ports consume only the native snapshot. Other ports map raw sticks and buttons themselves.
   const snapshotGames = ['neon-rush', 'used-car-racing', 'night-racer', 'kart-rush', 'qq-speed',
     'alien-shooter', 'cf-transport-ship', 'clawd-pop', 'operation-ironhold', 'kindle', 'super-mario',
-    'jackal', 'tank', 'emberbrood', 'lumenrift', 'tetris', 'jewel', 'bumble-basket'];
-  const readSystem = snapshotGames.includes(playLinkPCConfig.gameId) ? PlayLinkGamepad.createSystemReader() : null;
+    'jackal', 'tank', 'emberbrood', 'lumenrift', 'tetris', 'jewel', 'bumble-basket', 'last-track', 'solder-and-rain'];
+  const readSystem = snapshotGames.includes(playLinkPCConfig.gameId) ? PlayLinkGamepad.createSystemReader({exclusive: true}) : null;
   const keys = PlayLinkGamepad.keys;
   const neutral = () => Object.fromEntries(keys.map(key => [key, false]));
   const seats = new Map();

@@ -48,3 +48,12 @@ export function recordResult(level, stars, score) {
 /** A sector is open once the one before it has been cleared. */
 export function unlocked(progress, level) { return level === 0 || (progress.stars[level - 1] || 0) > 0; }
 export function clearProgress() { try { localStorage.removeItem(PROGRESS_KEY); } catch { /* blocked */ } }
+
+// Keep autosave and Continue on the same native save format.
+export function captureSave(G) {
+    const data = serialize(G);
+    return data;
+}
+export function persistSave(data) {
+    return write(SAVE_KEY, { savedAt: Date.now(), data });
+}

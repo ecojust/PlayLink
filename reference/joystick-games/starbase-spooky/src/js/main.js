@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 // Starbase Spooky — entry point. Boots the view, runs the fixed-step simulation, routes pointer, touch, keyboard
 // and gamepad input onto the sim's commands, and moves between the title, play and the screens.
 //
@@ -513,3 +514,11 @@ function frame(now) {
 document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') { saveGame(G); pause(); } });
 window.addEventListener('pagehide', () => { if (mode === 'play') saveGame(G); });
 requestAnimationFrame((t) => { last = t; frame(t); });
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'starbase-spooky',
+    ready: () => !document.hidden && !!(mode === 'play' && G && !G.over),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

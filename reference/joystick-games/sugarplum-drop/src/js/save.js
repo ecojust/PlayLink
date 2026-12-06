@@ -36,3 +36,12 @@ export function loadGame() {
     try { return deserialize(s.data); } catch (err) { console.warn('[save] unreadable', err); return null; }
 }
 export function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch { /* blocked */ } }
+
+// Keep autosave and Continue on the same native save format.
+export function captureSave(G) {
+    const data = serialize(G);
+    return data;
+}
+export function persistSave(data) {
+    return write(SAVE_KEY, { savedAt: Date.now(), data });
+}

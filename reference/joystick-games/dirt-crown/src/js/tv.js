@@ -1,9 +1,10 @@
 import { createController, BUTTONS } from '../shared/web/input.js';
-import { drivingHeld, edges, createMenuGate } from './tv-input.js';
+import { drivingHeld, edges, createMenuGate, createPhysicalMenuReader } from './tv-input.js';
 
 export function installDirtTV({app,input,UI,pause,renderer,unlock,setLifecyclePaused}) {
  let frozen=false, focus=null, focusKey='', frames=0, local={}, localPulse={}, previous={}, editing=null;
  const gate=createMenuGate();
+ const physicalMenu=createPhysicalMenuReader();
  const errors=[];
  window.addEventListener('error',e=>errors.push(String(e.error?.message||e.message)));
  window.addEventListener('unhandledrejection',e=>errors.push(String(e.reason?.message||e.reason)));
@@ -38,9 +39,15 @@ export function installDirtTV({app,input,UI,pause,renderer,unlock,setLifecyclePa
   frames++;
   const frame=controller.poll();
   const menu=frozen||UI.modalOpen()||UI.storyActive()||app.mode!=='race'||app.paused;
+  const physicalPressed=physicalMenu(window.PlayLinkGamepad?.getGamepads?.() || navigator.getGamepads?.() || []);
+  input.padActionsSuppressed=menu;
+  // Race transitions fade asynchronously, and the driving loop does not poll
+  // title/hub input. Observe menu holds now so they remain quarantined after that fade.
+  if(menu)input.pollPads();
   const buttons=gate(menu,Object.fromEntries(BUTTONS.map(k=>[k,!!frame.buttons[k]||!!local[k]||!!localPulse[k]])));
   localPulse={};
   const pressed=edges(buttons,previous);previous=buttons;
+  if(menu)for(const key of BUTTONS)pressed[key] ||= physicalPressed[key];
   controller.setPlaying(!menu);help.hidden=!menu;
   document.body.classList.toggle('tv-menu',menu);
   if(frame.cancelled){input.clear();return;}
