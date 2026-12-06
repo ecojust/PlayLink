@@ -1,4 +1,4 @@
-name: Desktop build
+name: Client build and release
 
 on:
   push:
@@ -14,6 +14,9 @@ on:
       - 'tools/pc-games/web-host.*'
       - 'tools/readme-app-games.json'
       - '.github/workflows/desktop.yml'
+      - '.github/workflows/android-phone.yml'
+      - 'tools/client_release.py'
+      - 'tools/tests/test_client_release*.py'
       - '.github/workflows/desktop-offline-tv.yml'
       - 'tools/desktop-offline-qa/**'
       - 'tv-apps/launcher/puretv/app/src/main/assets/layout.json'
@@ -28,6 +31,9 @@ on:
       - 'tools/pc-games/web-host.*'
       - 'tools/readme-app-games.json'
       - '.github/workflows/desktop.yml'
+      - '.github/workflows/android-phone.yml'
+      - 'tools/client_release.py'
+      - 'tools/tests/test_client_release*.py'
       - '.github/workflows/desktop-offline-tv.yml'
       - 'tools/desktop-offline-qa/**'
       - 'tv-apps/launcher/puretv/app/src/main/assets/layout.json'
@@ -41,6 +47,35 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
+  release-checks:
+    name: Verify unified release contract
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+            /tools/client_release.py
+            /tools/resource_catalog.py
+            /tools/tests/test_client_release*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test complete platform assembly and workflow gates
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python -m unittest discover -s tools/tests -p 'test_client_release*.py' -v
+
+  android-phone:
+    name: Android phone
+    permissions:
+      contents: read
+    uses: ./.github/workflows/android-phone.yml
+    with:
+      sign_release: ${{ startsWith(github.ref, 'refs/tags/desktop-v') }}
+    secrets: inherit
+
   build:
     name: ${{ matrix.platform }}
     strategy:
@@ -255,12 +290,13 @@ jobs:
       build_run: ${{ format('{0}', github.run_id) }}
 
   publish:
-    name: Publish desktop release
-    needs: [build, offline-tv]
+    name: Publish complete client release
+    needs: [build, offline-tv, android-phone, release-checks]
     if: startsWith(github.ref, 'refs/tags/desktop-v')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -268,57 +304,86 @@ jobs:
           sparse-checkout: |
             /desktop/src-tauri/tauri.conf.json
             /desktop/docs/release-notes.md
+            /tools/client_release.py
+            /tools/resource_catalog.py
+            /tools/playlink-release-certificate-v2.sha256
       - uses: actions/download-artifact@v4
         with:
-          pattern: playlink-*
-          path: release
-          merge-multiple: true
+          name: playlink-windows-x64
+          path: desktop-artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: playlink-macos-arm64
+          path: desktop-artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: playlink-macos-x64
+          path: desktop-artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: playlink-linux-x64
+          path: desktop-artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: playlink-android-signed
+          path: android-artifacts
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: build-tools;34.0.0
       - name: Verify complete artifact set and publish
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
         run: |
           python - <<'PYTHON'
-          import hashlib, json, os
+          import json, os, subprocess
           from pathlib import Path
           version = json.loads(Path('desktop/src-tauri/tauri.conf.json').read_text())['version']
           assert os.environ['RELEASE_TAG'] == f'desktop-v{version}'
-          root = Path('release')
-          expected = {
-              f'PlayLink-{version}-windows-x64-setup.exe',
-              f'PlayLink-{version}-windows-x64-portable.exe',
-              f'PlayLink-{version}-macos-arm64.dmg',
-              f'PlayLink-{version}-macos-x64.dmg',
-              f'PlayLink-{version}-linux-x64.deb',
-          }
-          verified = {}
-          for platform in ('windows-x64', 'macos-arm64', 'macos-x64', 'linux-x64'):
-              manifest = root / f'SHA256SUMS-{platform}.txt'
-              for line in manifest.read_text().splitlines():
-                  digest, name = line.split('  ', 1)
-                  assert name in expected and name not in verified, f'Unexpected artifact: {name}'
-                  file = root / name
-                  actual = hashlib.file_digest(file.open('rb'), 'sha256').hexdigest()
-                  assert actual == digest, f'Checksum mismatch: {name}'
-                  verified[name] = actual
-          assert set(verified) == expected, 'Incomplete platform artifacts'
-          (root / 'SHA256SUMS.txt').write_text(''.join(f'{verified[name]}  {name}\n' for name in sorted(verified)))
+          tag_sha = subprocess.check_output(['gh', 'api', f'repos/{os.environ["GH_REPO"]}/commits/{os.environ["RELEASE_TAG"]}', '--jq', '.sha'], text=True).strip()
+          assert tag_sha == os.environ['SOURCE_SHA'], 'Release tag moved after the build started'
+          subprocess.run(['python', 'tools/client_release.py',
+              '--desktop-dir', 'desktop-artifacts', '--android-dir', 'android-artifacts',
+              '--output', 'release', '--version', version, '--source-sha', os.environ['SOURCE_SHA'],
+              '--build-tools', str(Path(os.environ['ANDROID_HOME']) / 'build-tools/34.0.0'),
+              '--certificate-file', 'tools/playlink-release-certificate-v2.sha256'], check=True)
           notes = Path('desktop/docs/release-notes.md')
-          if notes.exists():
-              body = notes.read_text()
-          else:
-              body = '''PlayLink 在电脑上通过 ADB 连接 Android TV / Google TV，扫描应用，停用／启用、为当前用户卸载／恢复、安装 APK 和切换启动器。
-
-          分别提供 Windows x64 安装版与便携版、macOS Apple Silicon（ARM64）与 Intel（x86_64）DMG、Linux x64 DEB。电脑需要可用的 Android Platform Tools；Windows 使用系统 WebView2。安装包尚未进行商业代码签名／Apple 公证，构建通过不代表电视实机兼容性已验证。
-
-          电视端 APK 从仓库 tv-apps/launcher 和 tv-apps/apps 下载；系统应用卸载仅针对当前用户，不删除系统分区 APK。校验值见 SHA256SUMS.txt。'''
+          body = notes.read_text() if notes.exists() else f'PlayLink {version}: Windows, macOS, Linux and Android.'
+          body += f"\n\n## Android 手机 / Android phones\n\n`PlayLink-{version}-android.apk`：Android 8.0+，完整下载游戏后可离线游玩，提供屏幕及蓝牙／USB 手柄连接提示。沿用固定发布证书，可覆盖升级。\n\nAndroid 8.0+: download complete games for offline play with on-screen and Bluetooth/USB controller status. Signed with the existing PlayLink release certificate.\n\n所有安装包的校验值见 `SHA256SUMS.txt`；安卓来源与签名信息见 `android-build-info.json`。\n"
           Path('release-notes.txt').write_text(body)
           PYTHON
           if gh release view "$RELEASE_TAG" --json isDraft >/dev/null 2>&1; then
             test "$(gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft')" = true
+            gh release edit "$RELEASE_TAG" --title "PlayLink ${RELEASE_TAG#desktop-v}" --notes-file release-notes.txt
           else
             gh release create "$RELEASE_TAG" --verify-tag --draft --title "PlayLink ${RELEASE_TAG#desktop-v}" --notes-file release-notes.txt
           fi
-          gh release upload "$RELEASE_TAG" release/*.exe release/*.dmg release/*.deb release/SHA256SUMS.txt --clobber
+          gh release upload "$RELEASE_TAG" release/* --clobber
+          python - <<'PYTHON'
+          import hashlib, json, os, subprocess, tempfile
+          from pathlib import Path
+          tag = os.environ['RELEASE_TAG']
+          files = sorted(Path('release').iterdir())
+          release = json.loads(subprocess.check_output(['gh', 'release', 'view', tag, '--json', 'isDraft,assets'], text=True))
+          expected = {file.name for file in files}
+          assert release['isDraft'], 'Release must remain a draft until verification succeeds'
+          assert len(release['assets']) == len(expected) and {asset['name'] for asset in release['assets']} == expected, 'Unexpected or missing release assets'
+          def sha(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+          with tempfile.TemporaryDirectory() as temporary:
+              subprocess.run(['gh', 'release', 'download', tag, '--dir', temporary], check=True)
+              downloaded = Path(temporary)
+              assert {file.name for file in downloaded.iterdir()} == expected
+              for file in files:
+                  assert sha(downloaded / file.name) == sha(file), f'Uploaded bytes mismatch: {file.name}'
+          current_sha = subprocess.check_output(['gh', 'api', f'repos/{os.environ["GH_REPO"]}/commits/{tag}', '--jq', '.sha'], text=True).strip()
+          assert current_sha == os.environ['SOURCE_SHA'], 'Release tag moved during upload'
+          PYTHON
           gh release edit "$RELEASE_TAG" --draft=false --latest

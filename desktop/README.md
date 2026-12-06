@@ -233,3 +233,12 @@ xvfb-run -a python scripts/verify-mcp.py --binary src-tauri/target/x86_64-unknow
 布局编辑器选中卡片后显示实际打开的应用、包名或内置功能，可从已安装且可启动的用户应用中更换目标。自定义显示名称不会改变真实目标。切换默认启动器通常无需重启电视，按遥控器 Home 键进入即可。
 
 所有页面、列表与布局弹窗关闭滚动回弹，采用统一细圆角滚动条。新版启动器使用 layout.json 版本 5，显示只读 screen 基准和 users/system 组件，系统只读，用户块支持 SVG 与多选排布，电视与管理器共用布局；详见[场景规范](docs/launcher-layout.md)。
+
+
+## 客户端统一 Release
+
+从下一次发行起，推送与桌面版本一致的 `desktop-vX.Y.Z` 标签会同时构建 Windows、macOS、Linux 和安卓手机客户端。安卓版本直接读取 `desktop/package.json`，使用固定发布证书，安装包与桌面端放在同一个 Release：`PlayLink-X.Y.Z-android.apk`。这不改变电视启动器与电视应用的独立资源目录。
+
+发布工作流等待桌面构建/电视离线部署检查、安卓构建/签名及发布规则回归全部成功，核验所有文件后上传草稿，再下载校验，最后公开。`SHA256SUMS.txt` 覆盖全部客户端安装包及 `android-build-info.json`。无需单独启动安卓发布流程；历史安卓0.1.x下载链接保留。
+
+发布规则回归：`python -m unittest discover -s tools/tests -p 'test_client_release*.py'`（工作区根目录，需 PyYAML）。本次工作流调整从下一次 Release 生效，不覆盖已发布的安装包。
