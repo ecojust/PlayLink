@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the phone's small, offline-browsable catalog from the shared library."""
+"""Generate the phone catalog with complete manifests for offline game downloads."""
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 
@@ -15,14 +16,13 @@ def phone_catalog(catalog, retired):
         if game['id'] in retired:
             continue
         entry = f"web/{game['id']}/tv.html"
-        files = [asset for asset in game['files'] if asset['path'] == entry and asset['bytes'] > 0]
-        if not files:
+        if not any(asset['path'] == entry and asset['bytes'] > 0 for asset in game['files']):
             continue
-        games.append({**{key: game[key] for key in
-                        ('id', 'zh', 'en', 'author', 'category', 'kind', 'controls') if key in game},
-                      'files': files})
-    return {'version': 1, 'gameLanguage': catalog.get('gameLanguage', 'zh-CN'),
-            'groups': catalog['groups'], 'retiredIds': retired, 'games': games}
+        # Keep every asset's path, size and digest, including metadata such as
+        # upstream attribution. A tv.html-only manifest cannot support offline play.
+        games.append(deepcopy(game))
+    return {**deepcopy(catalog), 'gameLanguage': catalog.get('gameLanguage', 'zh-CN'),
+            'retiredIds': list(retired), 'games': games}
 
 
 def main():

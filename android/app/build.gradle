@@ -8,8 +8,8 @@ android {
         applicationId 'com.ecojust.playlink.mobile'
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 2
+        versionName '0.1.1'
     }
     buildFeatures { buildConfig true }
     compileOptions {
@@ -21,4 +21,8 @@ android {
         release { minifyEnabled false }
     }
 }
-dependencies { testImplementation 'junit:junit:4.13.2' }
+dependencies {
+    implementation 'org.brotli:dec:0.1.2'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://ecojust.github.io; connect-src 'self' https://raw.githubusercontent.com; frame-src https://ecojust.github.io; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://ecojust.github.io https://games.playlink.local; connect-src 'self'; frame-src https://games.playlink.local; object-src 'none'; base-uri 'none'">
   <title>PlayLink</title>
   <link rel="stylesheet" href="styles.css">
   <script src="controls.js" defer></script>
@@ -13,11 +13,12 @@
 <body>
   <main id="library">
     <header class="library-header"><div class="brand">P<span>PlayLink</span></div><span class="platform">安卓游戏库</span></header>
-    <section class="intro"><p class="eyebrow">随时开启一局</p><h1>把游戏装进口袋</h1><p>打开游戏，用屏幕手柄开始游玩。也可连接蓝牙或 USB 手柄。</p></section>
+    <section class="intro"><p class="eyebrow">随时开启一局</p><h1>把游戏装进口袋</h1><p>下载完整游戏后即可离线游玩。支持屏幕手柄，也可连接蓝牙或 USB 手柄。</p></section>
+    <p id="library-controller-status" class="controller-status" role="status">屏幕手柄可用 · 正在检查外接手柄…</p>
     <label class="search"><span>搜索游戏</span><input id="search" type="search" placeholder="游戏名称或作者" autocomplete="off"></label>
     <nav id="categories" aria-label="游戏分类"></nav>
-    <div class="library-summary"><span id="count" role="status">正在加载游戏库…</span><span>游戏需要网络</span></div>
-    <section id="catalog-error" class="empty" hidden><h2>暂时无法读取游戏库</h2><p>请重新打开游戏列表。</p><button id="retry-catalog">重试</button></section>
+    <div class="library-summary"><span id="count" role="status">正在加载游戏库…</span><button id="refresh-catalog">更新游戏库</button></div>
+    <section id="catalog-error" class="catalog-notice" hidden><h2>游戏库暂未更新</h2><p id="catalog-error-detail">请检查网络后重试，已下载的游戏仍可游玩。</p><button id="retry-catalog">重试</button></section>
     <section id="games" aria-label="游戏列表"></section>
     <p id="no-results" class="empty" hidden>没有找到匹配的游戏，试试其他关键词。</p>
     <footer>游戏运行表现取决于手机性能与 Android System WebView 版本。部分游戏可能需要实体手柄。</footer>
@@ -25,8 +26,19 @@
   <section id="player" hidden aria-label="游戏播放器">
     <div id="frame-container"></div>
     <header class="player-toolbar"><button id="exit-game" aria-label="返回游戏库">‹ 游戏库</button><span id="game-title"></span><button id="toggle-controls" aria-pressed="true">隐藏手柄</button><button id="reload-game" aria-label="重新加载游戏">重载</button></header>
-    <div id="loading" class="player-message" role="status"><h2>正在打开游戏…</h2><p>首次加载可能需要一些时间。</p></div>
-    <div id="game-error" class="player-message" hidden><h2>游戏暂未就绪</h2><p>请检查网络后重试，也可以返回选择其他游戏。</p><button id="retry-game">重试</button><button id="return-library">返回游戏库</button></div>
+    <p id="player-controller-status" class="controller-status" role="status"></p>
+    <div id="loading" class="player-message"><div class="message-content">
+      <h2 id="loading-title" role="status">正在检查本地游戏…</h2>
+      <progress id="load-progress" aria-label="游戏下载进度"></progress>
+      <p id="download-progress" hidden></p>
+      <p id="loading-detail">已下载的游戏将从手机直接启动。</p>
+      <p id="loading-elapsed">已等待 0 秒</p>
+      <div class="message-actions"><button id="retry-loading">重新加载</button><button id="cancel-loading">返回游戏库</button></div>
+    </div></div>
+    <div id="game-error" class="player-message" hidden><div class="message-content">
+      <h2 id="game-error-title" role="alert">游戏加载失败</h2><p id="game-error-detail">请检查网络后重试。</p>
+      <div class="message-actions"><button id="retry-game">重试</button><button id="return-library">返回游戏库</button></div>
+    </div></div>
     <div id="touch-controls" aria-label="屏幕手柄">
       <div id="stick" role="group" aria-label="方向摇杆"><span class="stick-arrows">↑<br>←　→<br>↓</span><span id="stick-thumb"></span></div>
       <button class="start-key" data-key="START" aria-label="开始或暂停">START</button>

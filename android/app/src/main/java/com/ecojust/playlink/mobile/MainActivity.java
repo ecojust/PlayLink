@@ -5,6 +5,10 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
+import android.hardware.input.InputManager;
+import android.view.InputDevice;
+import android.webkit.JsPromptResult;
+import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -13,7 +17,9 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -21,17 +27,30 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import org.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONException;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.File;
+import java.io.FileInputStream;
 import java.util.HashMap;
 import java.util.Map;
 
-/** A small phone host for the existing HTTPS game library. No native JS bridge is exposed. */
+/** Offline game host; native commands are restricted to the packaged shell origin. */
 public final class MainActivity extends Activity {
     private FrameLayout root;
     private WebView webView;
     private boolean gameOpen;
     private boolean backPending;
+    private GameLibraryService library;
+    private InputManager inputs;
+    private final InputManager.InputDeviceListener inputListener = new InputManager.InputDeviceListener() {
+        @Override public void onInputDeviceAdded(int id) { publishControllers(); }
+        @Override public void onInputDeviceRemoved(int id) { publishControllers(); }
+        @Override public void onInputDeviceChanged(int id) { publishControllers(); }
+    };
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -53,6 +72,9 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
         }
+        library = new GameLibraryService(this, this::sendNativeEvent);
+        inputs = (InputManager)getSystemService(INPUT_SERVICE);
+        if (inputs != null) inputs.registerInputDeviceListener(inputListener, null);
         createWebView();
     }
 
@@ -73,6 +95,24 @@ public final class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onJsPrompt(WebView view, String url, String message,
+                    String defaultValue, JsPromptResult result) {
+                // Unlike addJavascriptInterface, this checks the calling frame's origin.
+                // Downloaded games run on a separate origin and cannot issue native commands.
+                if (view == webView && NavigationPolicy.isShell(view.getUrl())
+                        && NavigationPolicy.isShell(url) && "playlink-native".equals(defaultValue)
+                        && message != null && message.length() <= 4096) {
+                    try {
+                        JSONObject request = new JSONObject(message);
+                        library.command(request);
+                        result.confirm("ok");
+                        if ("bootstrap".equals(request.optString("op"))) publishControllers();
+                        return true;
+                    } catch (JSONException ignored) { /* Reject malformed requests. */ }
+                }
+                result.cancel();
+                return true;
+            }
             @Override public void onReceivedTitle(WebView view, String title) {
                 if (NavigationPolicy.isShell(view.getUrl())) setGameOpen("PlayLink · game".equals(title));
             }
@@ -80,7 +120,26 @@ public final class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
-                if (!NavigationPolicy.localOrigin(NavigationPolicy.parse(url))) return null;
+                if (NavigationPolicy.gameOrigin(NavigationPolicy.parse(url))) {
+                    if (!"GET".equals(request.getMethod())) return missingAsset();
+                    try {
+                        File file = library.resource(url);
+                        if (file == null) return missingAsset();
+                        Map<String, String> headers = new HashMap<>();
+                        headers.put("Cache-Control", "no-cache");
+                        headers.put("Content-Length", Long.toString(file.length()));
+                        headers.put("X-Content-Type-Options", "nosniff");
+                        return new WebResourceResponse(gameMime(file.getName()), null, 200, "OK",
+                                headers, new FileInputStream(file));
+                    } catch (IOException ignored) { return missingAsset(); }
+                }
+                if (!NavigationPolicy.localOrigin(NavigationPolicy.parse(url))) {
+                    // Library artwork may load remotely; playable documents and assets never do.
+                    if (url.matches("https://ecojust\\.github\\.io/PlayLink/games/[a-z0-9-]+/thumb\\.png")) return null;
+                    // Missing local files must never silently fall back to an online game.
+                    if ("https".equals(request.getUrl().getScheme()) || "http".equals(request.getUrl().getScheme())) return missingAsset();
+                    return null;
+                }
                 String asset = NavigationPolicy.assetPath(url);
                 if (asset == null || !"GET".equals(request.getMethod())) return missingAsset();
                 try {
@@ -92,15 +151,36 @@ public final class MainActivity extends Activity {
                     headers.put("X-Content-Type-Options", "nosniff");
                     headers.put("Permissions-Policy", "fullscreen=(), camera=(), microphone=(), geolocation=()");
                     headers.put("Content-Security-Policy", "default-src 'self'; script-src 'self'; "
-                            + "style-src 'self' 'unsafe-inline'; img-src 'self' https://ecojust.github.io data:; "
-                            + "frame-src https://ecojust.github.io; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; "
+                            + "style-src 'self' 'unsafe-inline'; img-src 'self' https://ecojust.github.io https://games.playlink.local data:; "
+                            + "frame-src https://games.playlink.local; connect-src 'self'; object-src 'none'; "
                             + "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
                     return new WebResourceResponse(mime, "UTF-8", 200, "OK", headers, getAssets().open(asset));
                 } catch (IOException ignored) { return missingAsset(); }
             }
 
+            @Override public void onPageFinished(WebView view, String url) {
+                if (view == webView && NavigationPolicy.isShell(url)) publishControllers();
+            }
+
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return !NavigationPolicy.allowNavigation(request.getUrl().toString(), request.isForMainFrame());
+            }
+
+            @Override public void onReceivedError(WebView view, WebResourceRequest request,
+                    WebResourceError error) {
+                reportGameLoadFailure(view, request.getUrl().toString(), "network", error.getErrorCode());
+            }
+
+            @Override public void onReceivedHttpError(WebView view, WebResourceRequest request,
+                    WebResourceResponse response) {
+                reportGameLoadFailure(view, request.getUrl().toString(), "http", response.getStatusCode());
+            }
+
+            @Override public void onReceivedSslError(WebView view, SslErrorHandler handler,
+                    SslError error) {
+                // Never weaken certificate validation to make a game load.
+                handler.cancel();
+                reportGameLoadFailure(view, error.getUrl(), "tls", error.getPrimaryError());
             }
 
             @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
@@ -120,6 +200,64 @@ public final class MainActivity extends Activity {
         });
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
         webView.loadUrl(NavigationPolicy.HOME);
+    }
+
+    private void sendNativeEvent(JSONObject event) {
+        runOnUiThread(() -> {
+            if (webView == null || !NavigationPolicy.isShell(webView.getUrl())) return;
+            String payload = event.toString().replace("\u2028", "\\u2028").replace("\u2029", "\\u2029");
+            webView.evaluateJavascript("window.PlayLinkMobile && window.PlayLinkMobile.nativeEvent && "
+                    + "window.PlayLinkMobile.nativeEvent(" + payload + ")", null);
+        });
+    }
+
+    private void publishControllers() {
+        JSONArray devices = new JSONArray();
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice device = InputDevice.getDevice(id);
+            if (device == null || device.isVirtual() || !(device.supportsSource(InputDevice.SOURCE_GAMEPAD)
+                    || device.supportsSource(InputDevice.SOURCE_JOYSTICK))) continue;
+            JSONObject value = new JSONObject();
+            try {
+                value.put("id", id);
+                value.put("name", device.getName());
+                devices.put(value);
+            } catch (JSONException ignored) { /* Device observation remains best effort. */ }
+        }
+        sendNativeEvent(GameLibraryService.event("controllers", "devices", devices));
+    }
+
+    private static String gameMime(String name) {
+        String lower = name.toLowerCase(java.util.Locale.ROOT);
+        if (lower.endsWith(".html")) return "text/html";
+        if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "application/javascript";
+        if (lower.endsWith(".css")) return "text/css";
+        if (lower.endsWith(".json") || lower.endsWith(".gltf")) return "application/json";
+        if (lower.endsWith(".wasm")) return "application/wasm";
+        if (lower.endsWith(".svg")) return "image/svg+xml";
+        if (lower.endsWith(".png")) return "image/png";
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+        if (lower.endsWith(".webp")) return "image/webp";
+        if (lower.endsWith(".gif")) return "image/gif";
+        if (lower.endsWith(".mp3")) return "audio/mpeg";
+        if (lower.endsWith(".ogg")) return "audio/ogg";
+        if (lower.endsWith(".wav")) return "audio/wav";
+        if (lower.endsWith(".mp4")) return "video/mp4";
+        if (lower.endsWith(".woff2")) return "font/woff2";
+        if (lower.endsWith(".woff")) return "font/woff";
+        if (lower.endsWith(".ttf")) return "font/ttf";
+        return "application/octet-stream";
+    }
+
+    private void reportGameLoadFailure(WebView source, String url, String kind, int code) {
+        if (source != webView || !NavigationPolicy.isShell(source.getUrl())) return;
+        Map<String, Object> message = GameLoadFailure.message(url, kind, code);
+        if (message == null) return;
+        // JSONObject escapes request-controlled text before it enters the JavaScript expression.
+        String payload = new JSONObject(message).toString()
+                .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029");
+        source.evaluateJavascript("window.PlayLinkMobile && window.PlayLinkMobile.loadError && "
+                + "window.PlayLinkMobile.loadError(" + payload + ")", null);
     }
 
     private static WebResourceResponse missingAsset() {
@@ -165,6 +303,7 @@ public final class MainActivity extends Activity {
         super.onResume();
         if (webView != null) webView.onResume();
         invoke("resume");
+        publishControllers();
     }
 
     @Override public void onBackPressed() { handleBack(); }
@@ -180,6 +319,8 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (inputs != null) inputs.unregisterInputDeviceListener(inputListener);
+        if (library != null) library.close();
         if (webView != null) {
             root.removeView(webView);
             webView.destroy();
