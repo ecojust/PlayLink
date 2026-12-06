@@ -6,7 +6,7 @@ PlayLink runs on your computer and manages Android TV and Google TV devices over
 
 ## Install or upgrade the desktop manager
 
-Download **PlayLink 0.10.9** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9)
+Download **PlayLink 0.11.0** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.11.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)
 
 | Platform | Installation |
 | --- | --- |

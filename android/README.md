@@ -4,7 +4,7 @@
 
 ## 下载与离线游玩
 
-1. 从与桌面端相同的 [0.10.9 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 下载并安装 [PlayLink-0.10.9-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk)。此前独立发行的 [0.1.1 预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 仍可下载。0.1.1 开始使用完整离线游戏包；0.1.0 的在线页面缓存不等同于已下载游戏。
+1. 从与桌面端相同的 [0.11.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0) 下载并安装 [PlayLink-0.11.0-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk)。此前独立发行的 [0.1.1 预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 仍可下载。0.1.1 开始使用完整离线游戏包；0.1.0 的在线页面缓存不等同于已下载游戏。
 2. 游戏卡片显示下载大小。首次点击会按桌面端同一份资源清单下载整款游戏及公共组件，显示实际字节、百分比和文件数量。可以取消、重试或返回。
 3. 下载文件逐个核对大小与 SHA-256，只有完整包校验成功才启动。下载失败不会把半成品标为已安装。已下载游戏置顶并标记「已下载 · 离线游玩」。
 4. 再次打开已下载游戏会检查本机文件并从本机启动，不需要联网；资源损坏需要联网重新补齐。更新游戏目录需联网，目录刷新失败不影响已有目录。

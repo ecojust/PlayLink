@@ -1,12 +1,12 @@
 # PlayLink 电视系统管理器
 
-**PlayLink 0.10.9** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
+**PlayLink 0.11.0** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
 
-下载：[0.10.9 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。同次发布还提供 [安卓手机版 0.10.9](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk)，供手机独立下载和游玩游戏。
+下载：[0.11.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。同次发布还提供 [安卓手机版 0.11.0](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk)，供手机独立下载和游玩游戏。
 
 在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 PlayLink Wi-Fi 手柄。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称，模型上的按键随按下和松开实时高亮与复位。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../playlink-joystick/README.md#网页游戏-sdk)
 
-当前源码新增客户端统一实体手柄输入（尚未包含在上面的 0.10.9 发布包中）。先在 macOS 蓝牙设置中配对手柄，或使用支持数据传输的 USB 线连接，再打开「游戏 → 手柄测试」并按任意键。标准手柄自动接入；显示“需要先设置按键”的设备，点击「设置按键」，松开按键和摇杆后按提示依次设置方向、START、A/B/X/Y。设置保存在本机，USB 和蓝牙若报告不同设备标识需分别设置。非标准设备的这套设置覆盖九键和已学习的方向摇杆，不承诺右摇杆、震动或陀螺仪支持。
+0.11.0 新增客户端统一实体手柄输入。先在 macOS 蓝牙设置中配对手柄，或使用支持数据传输的 USB 线连接，再打开「游戏 → 手柄测试」并按任意键。标准手柄自动接入；显示“需要先设置按键”的设备，点击「设置按键」，松开按键和摇杆后按提示依次设置方向、START、A/B/X/Y。设置保存在本机，USB 和蓝牙若报告不同设备标识需分别设置。非标准设备的这套设置覆盖九键和已学习的方向摇杆，不承诺右摇杆、震动或陀螺仪支持。
 
 客户端把输入送入现有手柄房间，通过原有消息／WebSocket 通道转发游戏；标准手柄的模拟摇杆和扳机保留。拔线、失焦和退出游戏会清除按住状态。下载游戏使用客户端内置的兼容 SDK，不修改下载缓存；导入项目若自带修改过的旧 SDK，应自行更新到 [当前 SDK](../playlink-joystick/playlink-gamepad.js)。前提是 macOS 和客户端 WebView 能读到设备的 Gamepad 输入：测试窗口完全看不到设备时，按键设置不能替代驱动。Hello Kitty／Switch 第三方手柄仍须用具体型号真机验证。
 
@@ -56,14 +56,14 @@
 应用对整个 `.app` 执行 ad-hoc 签名，最低系统版本为 macOS 11。**ad-hoc 签名不是 Developer ID 签名，也不代表通过 Apple 公证**；首次打开仍可能出现来源或开发者验证提示。
 
 - 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 PlayLink 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
-- 提示「已损坏，无法打开」：先从本仓库的 [0.10.9 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
+- 提示「已损坏，无法打开」：先从本仓库的 [0.11.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
 
   ```bash
   cd ~/Downloads
-  shasum -a 256 PlayLink-0.10.9-macos-arm64.dmg
+  shasum -a 256 PlayLink-0.11.0-macos-arm64.dmg
   ```
 
-  Intel Mac 将上述文件名换为 `PlayLink-0.10.9-macos-x64.dmg`。
+  Intel Mac 将上述文件名换为 `PlayLink-0.11.0-macos-x64.dmg`。
 
   将输出的完整 SHA256 与 `SHA256SUMS.txt` 中同名文件的一行比较；不一致时重新下载，不要打开该副本。校验一致后，重新将 DMG 中的应用拖入「应用程序」，覆盖旧版。
 
