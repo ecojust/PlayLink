@@ -21,6 +21,8 @@ class ClientReleaseTest(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.desktop = self.root / 'desktop-artifacts'
         self.android = self.root / 'android-artifacts'
+        self.tv = self.root / 'android-tv-artifacts'
+        self.tv.mkdir()
         self.output = self.root / 'release'
         self.desktop.mkdir()
         self.android.mkdir()
@@ -42,15 +44,22 @@ class ClientReleaseTest(unittest.TestCase):
         self.receipt = dict(self.identity, sourceSha=self.SOURCE, physicalPhoneTested=False)
         self.save_receipt()
         (self.android / 'SHA256SUMS.txt').write_text(f'{self.identity["sha256"]}  {self.apk.name}\n')
+        self.tv_apk = self.tv / f'playlink-android-tv-{self.VERSION}.apk'
+        self.tv_apk.write_bytes(b'fixture signed TV APK: metadata is injected for unit tests')
+        self.tv_identity = dict(self.identity, packageName=client_release.ANDROID_TV_PACKAGE,
+                                bytes=self.tv_apk.stat().st_size, sha256=client_release.sha256(self.tv_apk))
+        self.tv_receipt = dict(self.tv_identity, sourceSha=self.SOURCE, physicalTvTested=False)
+        (self.tv / 'build-info.json').write_text(json.dumps(self.tv_receipt) + '\n')
+        (self.tv / 'SHA256SUMS.txt').write_text(f'{self.tv_identity["sha256"]}  {self.tv_apk.name}\n')
 
     def save_receipt(self):
         (self.android / 'build-info.json').write_text(json.dumps(self.receipt, indent=2) + '\n')
 
     def prepare(self, **kwargs):
-        options = dict(desktop_dir=self.desktop, android_dir=self.android, output=self.output,
+        options = dict(desktop_dir=self.desktop, android_dir=self.android, android_tv_dir=self.tv, output=self.output,
                        version=self.VERSION, source_sha=self.SOURCE, build_tools=self.root / 'build-tools',
                        certificate_file=self.certificate,
-                       apk_reader=lambda path, tools: dict(self.identity))
+                       apk_reader=lambda path, tools: dict(self.tv_identity if path == self.tv_apk else self.identity))
         options.update(kwargs)
         return client_release.prepare_release(**options)
 
@@ -59,11 +68,12 @@ class ClientReleaseTest(unittest.TestCase):
             self.prepare()
         self.assertFalse(self.output.exists(), 'Invalid artifacts must not create a release directory')
 
-    def test_assembles_exact_seven_files_and_complete_combined_checksums(self):
+    def test_assembles_both_clients_and_complete_combined_checksums(self):
         receipt_bytes = (self.android / 'build-info.json').read_bytes()
         verified = self.prepare()
         expected = set().union(*client_release.desktop_names(self.VERSION).values()) | {
-            f'PlayLink-{self.VERSION}-android.apk', 'android-build-info.json'}
+            f'PlayLink-{self.VERSION}-android.apk', 'android-build-info.json',
+            f'PlayLink-{self.VERSION}-android-tv.apk', 'android-tv-build-info.json'}
         self.assertEqual(set(verified), expected)
         self.assertEqual({path.name for path in self.output.iterdir()}, expected | {'SHA256SUMS.txt'})
         self.assertEqual((self.output / 'android-build-info.json').read_bytes(), receipt_bytes)
@@ -80,7 +90,7 @@ class ClientReleaseTest(unittest.TestCase):
             for name in names | {f'SHA256SUMS-{platform}.txt'}:
                 shutil.move(self.desktop / name, directory / name)
         self.output.mkdir()
-        self.assertEqual(len(self.prepare()), 7)
+        self.assertEqual(len(self.prepare()), 9)
 
     def test_rejects_wrong_source_commit(self):
         self.receipt['sourceSha'] = 'c' * 40
@@ -117,6 +127,35 @@ class ClientReleaseTest(unittest.TestCase):
         self.apk.unlink()
         self.rejected('missing Android artifacts')
 
+    def test_rejects_missing_tv_apk(self):
+        self.tv_apk.unlink()
+        self.rejected('missing Android artifacts')
+
+    def test_rejects_phone_apk_substituted_as_tv(self):
+        self.tv_identity['packageName'] = client_release.ANDROID_PACKAGE
+        self.rejected('APK packageName mismatch')
+
+    def test_rejects_wrong_tv_identity_or_receipt(self):
+        for target in (self.tv_identity, self.tv_receipt):
+            for field, wrong in [('versionName', '0.10.0'), ('versionCode', 1),
+                                 ('certificateSha256', '0' * 64), ('sha256', '0' * 64), ('bytes', 1)]:
+                with self.subTest(target='identity' if target is self.tv_identity else 'receipt', field=field):
+                    original = target[field]
+                    target[field] = wrong
+                    (self.tv / 'build-info.json').write_text(json.dumps(self.tv_receipt))
+                    self.rejected(field + ' mismatch')
+                    target[field] = original
+                    (self.tv / 'build-info.json').write_text(json.dumps(self.tv_receipt))
+
+    def test_rejects_tv_built_from_another_commit(self):
+        self.tv_receipt['sourceSha'] = 'c' * 40
+        (self.tv / 'build-info.json').write_text(json.dumps(self.tv_receipt))
+        self.rejected('source SHA mismatch')
+
+    def test_rejects_corrupted_tv_apk(self):
+        self.tv_apk.write_bytes(b'corrupted')
+        self.rejected('Checksum mismatch')
+
     def test_rejects_corrupted_desktop_binary(self):
         next(self.desktop.glob('*.exe')).write_bytes(b'corrupted')
         self.rejected('Checksum mismatch')
@@ -135,7 +174,7 @@ class ClientReleaseTest(unittest.TestCase):
                 self.receipt[field] = original
 
     def test_rejects_extra_desktop_or_android_assets(self):
-        for directory in (self.desktop, self.android):
+        for directory in (self.desktop, self.android, self.tv):
             with self.subTest(directory=directory.name):
                 extra = directory / 'unverified.apk'
                 extra.write_bytes(b'not verified')

@@ -50,6 +50,7 @@ NEW_RELEASE_CERTIFICATE_PACKAGES.update(HOSTED_GAME_PACKAGES.values())
 
 NEW_RELEASE_CERTIFICATE_PACKAGES.update({
     'com.ecojust.playlink.mobile',
+    'com.ecojust.playlink.tv',
     'com.ecojust.hostedgames',
     'com.ecojust.joystick.bloomhop',
     'com.ecojust.joystick.dolmus',

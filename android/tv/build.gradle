@@ -1,0 +1,51 @@
+plugins { id 'com.android.application' }
+
+// Both variants share the downloader, local game host and web UI, but install separately.
+def gameSourceRevision = providers.exec {
+    workingDir rootProject.projectDir
+    commandLine 'git', 'rev-parse', 'HEAD'
+}.standardOutput.asText.get().trim()
+if (!(gameSourceRevision ==~ /[0-9a-f]{40}/)) throw new GradleException('Missing game source revision')
+def releaseVersionParser = new GroovyClassLoader(getClass().classLoader)
+        .parseClass(rootProject.file('gradle/ReleaseVersion.groovy'))
+def desktopPackage = new groovy.json.JsonSlurper().parse(rootProject.file('../desktop/package.json'))
+def unifiedReleaseVersion = releaseVersionParser.parse(desktopPackage.version)
+
+android {
+    namespace 'com.ecojust.playlink.mobile'
+    compileSdk 35
+    buildToolsVersion '34.0.0'
+    defaultConfig {
+        applicationId 'com.ecojust.playlink.tv'
+        minSdk 26
+        targetSdk 35
+        versionCode unifiedReleaseVersion.code
+        versionName unifiedReleaseVersion.name
+        buildConfigField 'String', 'GAME_SOURCE_REVISION', '"' + gameSourceRevision + '"'
+        buildConfigField 'boolean', 'IS_TV', 'true'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildFeatures { buildConfig true }
+    sourceSets {
+        main {
+            java.srcDirs = ['../app/src/main/java']
+            assets.srcDirs = ['../app/src/main/assets']
+            res.srcDirs = ['src/main/res', '../app/src/main/res']
+        }
+        test.java.srcDirs = ['../app/src/test/java']
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}
+dependencies {
+    implementation 'org.brotli:dec:0.1.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'junit:junit:4.13.2'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

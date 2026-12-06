@@ -7,6 +7,8 @@ import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.hardware.input.InputManager;
 import android.view.InputDevice;
+import android.view.KeyEvent;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.JsPromptResult;
 import android.net.http.SslError;
 import android.os.Build;
@@ -54,6 +56,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (BuildConfig.IS_TV) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(16, 19, 35));
         if (Build.VERSION.SDK_INT >= 30) {
@@ -104,6 +107,13 @@ public final class MainActivity extends Activity {
                         && message != null && message.length() <= 4096) {
                     try {
                         JSONObject request = new JSONObject(message);
+                        if ("keyboard".equals(request.optString("op"))) {
+                            if (BuildConfig.IS_TV && !gameOpen) {
+                                result.confirm("ok");
+                                showSearchKeyboard();
+                            } else result.cancel();
+                            return true;
+                        }
                         library.command(request);
                         result.confirm("ok");
                         if ("bootstrap".equals(request.optString("op"))) publishControllers();
@@ -199,7 +209,12 @@ public final class MainActivity extends Activity {
             }
         });
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
-        webView.loadUrl(NavigationPolicy.HOME);
+        if (BuildConfig.IS_TV) {
+            webView.setFocusable(true);
+            webView.setFocusableInTouchMode(true);
+            webView.requestFocus();
+        }
+        webView.loadUrl(NavigationPolicy.HOME + (BuildConfig.IS_TV ? "?tv=1" : ""));
     }
 
     private void sendNativeEvent(JSONObject event) {
@@ -209,6 +224,24 @@ public final class MainActivity extends Activity {
             webView.evaluateJavascript("window.PlayLinkMobile && window.PlayLinkMobile.nativeEvent && "
                     + "window.PlayLinkMobile.nativeEvent(" + payload + ")", null);
         });
+    }
+
+    private void showSearchKeyboard() {
+        if (!BuildConfig.IS_TV || gameOpen || webView == null
+                || !NavigationPolicy.isShell(webView.getUrl())) return;
+        WebView source = webView;
+        // A remote Enter produces a synthetic DOM click. Explicitly request the
+        // real Android IME, but only for the trusted shell's focused search field.
+        source.evaluateJavascript("document.activeElement && document.activeElement.id === 'search'",
+                value -> {
+                    if (!"true".equals(value) || source != webView || gameOpen
+                            || !NavigationPolicy.isShell(source.getUrl())) return;
+                    InputMethodManager keyboard = (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+                    if (keyboard != null) {
+                        source.requestFocus();
+                        keyboard.showSoftInput(source, InputMethodManager.SHOW_IMPLICIT);
+                    }
+                });
     }
 
     private void publishControllers() {
@@ -268,7 +301,8 @@ public final class MainActivity extends Activity {
     private void setGameOpen(boolean open) {
         if (gameOpen == open) return;
         gameOpen = open;
-        setRequestedOrientation(open ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        setRequestedOrientation(BuildConfig.IS_TV ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                : open ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         if (open) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -304,6 +338,27 @@ public final class MainActivity extends Activity {
         if (webView != null) webView.onResume();
         invoke("resume");
         publishControllers();
+    }
+
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        InputDevice device = event.getDevice();
+        boolean gamepad = event.isFromSource(InputDevice.SOURCE_GAMEPAD)
+                || event.isFromSource(InputDevice.SOURCE_JOYSTICK)
+                || (device != null && (device.supportsSource(InputDevice.SOURCE_GAMEPAD)
+                    || device.supportsSource(InputDevice.SOURCE_JOYSTICK)));
+        String key = TvRemoteInput.key(event.getKeyCode(), BuildConfig.IS_TV, gameOpen, gamepad);
+        if (key != null && event.isFromSource(InputDevice.SOURCE_DPAD)
+                && webView != null && NavigationPolicy.isShell(webView.getUrl())) {
+            // Only shell navigation is translated. In-game key events and physical
+            // gamepad events remain untouched for the game/WebView to consume.
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                webView.evaluateJavascript("window.PlayLinkMobile && window.PlayLinkMobile.remoteKey && "
+                        + "window.PlayLinkMobile.remoteKey({key:" + JSONObject.quote(key)
+                        + ",repeat:" + (event.getRepeatCount() > 0) + "})", null);
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     @Override public void onBackPressed() { handleBack(); }

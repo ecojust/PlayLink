@@ -1,4 +1,4 @@
-name: PlayLink Android phone
+name: PlayLink Android phone and TV
 
 on:
   push:
@@ -10,6 +10,9 @@ on:
       - 'desktop/package.json'
       - 'tools/playlink-release-certificate-v2.sha256'
       - '.github/workflows/android-phone.yml'
+      - 'tools/sign_android_client.py'
+      - 'tools/client_release.py'
+      - 'tools/tests/test_client_release*.py'
   pull_request:
     paths:
       - 'android/**'
@@ -17,6 +20,9 @@ on:
       - 'desktop/src/retired-web-games.json'
       - 'desktop/package.json'
       - '.github/workflows/android-phone.yml'
+      - 'tools/sign_android_client.py'
+      - 'tools/client_release.py'
+      - 'tools/tests/test_client_release*.py'
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -87,7 +93,7 @@ jobs:
           python3 -m unittest discover -s android/tests -p 'test_*.py'
       - name: Build and check Android app
         working-directory: android
-        run: ./gradlew --no-daemon :app:verifyUnifiedReleaseVersion :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+        run: ./gradlew --no-daemon :app:verifyUnifiedReleaseVersion :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :tv:testDebugUnitTest :tv:lintDebug :tv:assembleDebug :tv:assembleRelease :tv:assembleDebugAndroidTest
       - name: Verify multi-touch and game transport in Chromium
         env:
           MOBILE_QA_OUTPUT: ${{ runner.temp }}/mobile-qa
@@ -95,6 +101,7 @@ jobs:
           npm ci --prefix desktop --ignore-scripts --no-audit --no-fund
           export CHROMIUM_PATH="$(command -v google-chrome)"
           node android/tests/browser-controls.mjs
+          node android/tests/browser-tv.mjs
           ./android/gradlew --no-daemon -p android :app:offlineDownloadSmoke
           export PLAYLINK_OFFLINE_RECEIPT="$PWD/android/app/build/offline-smoke/receipt.json"
           node android/tests/browser-smoke.mjs
@@ -113,9 +120,71 @@ jobs:
           name: playlink-android-unsigned
           path: android/app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
+      - name: Upload TV debug APK and validation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: playlink-android-tv-debug
+          path: |
+            android/tv/build/outputs/apk/debug/*.apk
+            android/tv/build/reports/
+          if-no-files-found: error
+      - name: Upload unsigned TV release for the signing job
+        uses: actions/upload-artifact@v4
+        with:
+          name: playlink-android-tv-unsigned
+          path: android/tv/build/outputs/apk/release/tv-release-unsigned.apk
+          if-no-files-found: error
+
+  tv-device:
+    name: Android TV installation and remote control
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            android
+            desktop/package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install TV build SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify installed TV launcher and remote navigation
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: android-tv
+          arch: x86_64
+          profile: tv_1080p
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb shell settings put secure show_ime_with_hard_keyboard 1
+            ./android/gradlew --no-daemon -p android :tv:connectedDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playlink-android-tv-device-checks
+          path: |
+            android/tv/build/reports/androidTests/
+            android/tv/build/outputs/androidTest-results/
+          if-no-files-found: warn
 
   sign:
-    needs: build
+    needs: [build, tv-device]
     if: inputs.sign_release == true && github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && startsWith(github.ref, 'refs/tags/desktop-v')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -128,6 +197,8 @@ jobs:
         with:
           sparse-checkout: |
             tools/playlink-release-certificate-v2.sha256
+            tools/sign_android_client.py
+            tools/client_release.py
             desktop/package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
@@ -140,7 +211,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: playlink-android-unsigned
-          path: unsigned
+          path: unsigned/phone
+      - uses: actions/download-artifact@v4
+        with:
+          name: playlink-android-tv-unsigned
+          path: unsigned/tv
       - name: Sign and verify with the existing release certificate
         id: identity
         env:
@@ -149,53 +224,22 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          python3 - <<'PY'
-          import base64, hashlib, json, os, re, subprocess, tempfile
-          from pathlib import Path
-          tools = Path(os.environ['ANDROID_HOME']) / 'build-tools/34.0.0'
-          source = Path('unsigned/app-release-unsigned.apk')
-          expected = Path('tools/playlink-release-certificate-v2.sha256').read_text().strip().lower()
-          assert re.fullmatch(r'[0-9a-f]{64}', expected)
-          badging = subprocess.check_output([str(tools/'aapt'), 'dump', 'badging', str(source)], text=True)
-          package = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging)
-          assert package and package.group(1) == 'com.ecojust.playlink.mobile', 'Unexpected application ID'
-          version = package.group(3)
-          shared_version = json.loads(Path('desktop/package.json').read_text())['version']
-          assert version == shared_version, 'Android version differs from desktop release version'
-          assert os.environ['RELEASE_TAG'] == f'desktop-v{version}', 'Release tag does not match shared version'
-          match = re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', version)
-          assert match, 'Expected stable release semver'
-          major, minor, patch = map(int, match.groups())
-          code = major * 1000000 + minor * 1000 + patch
-          assert minor <= 999 and patch <= 999 and 1 <= code <= 2100000000
-          assert int(package.group(2)) == code, 'Android versionCode differs from shared version mapping'
-          assert re.fullmatch(r'[0-9a-f]{40}', os.environ['SOURCE_SHA']), 'Invalid source revision'
-          output = Path('signed'); output.mkdir()
-          target = output / f'playlink-android-{version}.apk'
-          assert os.environ.get('PLAYLINK_KEYSTORE_BASE64') and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing release signing secrets are required'
-          with tempfile.TemporaryDirectory() as temporary:
-              key = Path(temporary) / 'release.jks'
-              key.write_bytes(base64.b64decode(os.environ['PLAYLINK_KEYSTORE_BASE64'], validate=True))
-              key.chmod(0o600)
-              certificate = subprocess.check_output(['keytool', '-exportcert', '-alias', 'puretv', '-keystore', str(key), '-storepass:env', 'PLAYLINK_KEYSTORE_PASSWORD'])
-              assert hashlib.sha256(certificate).hexdigest() == expected, 'Unexpected release key'
-              aligned = Path(temporary) / 'aligned.apk'
-              subprocess.run([str(tools/'zipalign'), '-p', '-f', '4', str(source), str(aligned)], check=True)
-              subprocess.run([str(tools/'apksigner'), 'sign', '--min-sdk-version', '26', '--ks', str(key), '--ks-key-alias', 'puretv', '--ks-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--key-pass', 'env:PLAYLINK_KEYSTORE_PASSWORD', '--v4-signing-enabled', 'false', '--out', str(target), str(aligned)], check=True)
-          verified = subprocess.check_output([str(tools/'apksigner'), 'verify', '--verbose', '--print-certs', str(target)], text=True)
-          actual = re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)', verified)
-          assert actual and actual.group(1) == expected, 'Signed certificate mismatch'
-          subprocess.run([str(tools/'zipalign'), '-c', '-p', '4', str(target)], check=True)
-          digest = hashlib.sha256(target.read_bytes()).hexdigest()
-          (output/'SHA256SUMS.txt').write_text(f'{digest}  {target.name}\n')
-          (output/'build-info.json').write_text(json.dumps({'sourceSha': os.environ['SOURCE_SHA'], 'packageName': package.group(1), 'versionCode': int(package.group(2)), 'versionName': version, 'certificateSha256': expected, 'sha256': digest, 'bytes': target.stat().st_size, 'physicalPhoneTested': False}, indent=2)+'\n')
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as outputs:
-              outputs.write(f'artifact_name=playlink-android-signed\nversion={version}\n')
-          print(f'Verified {target.name}: {digest}')
-          PY
+          python3 tools/sign_android_client.py --variant android --source unsigned/phone/app-release-unsigned.apk --output signed/phone \
+            --source-sha "$SOURCE_SHA" --release-tag "$RELEASE_TAG" --desktop-package desktop/package.json \
+            --build-tools "$ANDROID_HOME/build-tools/34.0.0" --certificate-file tools/playlink-release-certificate-v2.sha256
+          python3 tools/sign_android_client.py --variant android-tv --source unsigned/tv/tv-release-unsigned.apk --output signed/tv \
+            --source-sha "$SOURCE_SHA" --release-tag "$RELEASE_TAG" --desktop-package desktop/package.json \
+            --build-tools "$ANDROID_HOME/build-tools/34.0.0" --certificate-file tools/playlink-release-certificate-v2.sha256
+          echo "artifact_name=playlink-android-signed" >> "$GITHUB_OUTPUT"
+          echo "version=${RELEASE_TAG#desktop-v}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         id: upload
         with:
           name: playlink-android-signed
-          path: signed/
+          path: signed/phone/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playlink-android-tv-signed
+          path: signed/tv/
           if-no-files-found: error

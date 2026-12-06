@@ -18,6 +18,7 @@ DESKTOP_ARTIFACTS = {
     'playlink-macos-x64', 'playlink-linux-x64',
 }
 SIGNED_ANDROID = 'playlink-android-signed'
+SIGNED_TV = 'playlink-android-tv-signed'
 
 
 def workflow(name):
@@ -96,9 +97,9 @@ class ClientReleaseWorkflowTests(unittest.TestCase):
 
     def test_publisher_downloads_only_named_release_artifacts_into_separate_directories(self):
         downloads = action_steps(self.desktop['jobs']['publish'], 'actions/download-artifact')
-        self.assertEqual(len(downloads), 5)
+        self.assertEqual(len(downloads), 6)
         self.assertEqual({step['with'].get('name') for step in downloads},
-                         DESKTOP_ARTIFACTS | {SIGNED_ANDROID})
+                         DESKTOP_ARTIFACTS | {SIGNED_ANDROID, SIGNED_TV})
         paths = {}
         for step in downloads:
             options = step['with']
@@ -142,7 +143,7 @@ class ClientReleaseWorkflowTests(unittest.TestCase):
         self.assertEqual(len(validators), 1)
         validator_block, validator = validators[0]
         args = string_args(validator)
-        for flag in ('--desktop-dir', '--android-dir', '--output', '--version', '--source-sha',
+        for flag in ('--desktop-dir', '--android-dir', '--android-tv-dir', '--output', '--version', '--source-sha',
                      '--build-tools', '--certificate-file'):
             self.assertIn(flag, args)
         self.assertTrue(any(option.arg == 'check' and isinstance(option.value, ast.Constant)
@@ -200,7 +201,7 @@ class ClientReleaseWorkflowTests(unittest.TestCase):
 
     def test_android_signing_guard_rejects_prs_branches_forks_and_missing_opt_in(self):
         job = self.android['jobs']['sign']
-        self.assertIn('build', dependencies(job))
+        self.assertTrue({'build', 'tv-device'} <= dependencies(job))
         self.assertTrue(condition(job['if']))
         for changed in ({'sign': False}, {'event': 'pull_request'},
                         {'repository': 'someone/PlayLink'}, {'ref': 'refs/heads/master'},
@@ -219,11 +220,39 @@ class ClientReleaseWorkflowTests(unittest.TestCase):
         self.assertNotIn('signed/', debug['path'])
         signing = self.android['jobs']['sign']
         download = action_steps(signing, 'actions/download-artifact')
-        self.assertEqual([step['with']['name'] for step in download], ['playlink-android-unsigned'])
+        self.assertEqual([step['with']['name'] for step in download], ['playlink-android-unsigned', 'playlink-android-tv-unsigned'])
         signed = action_steps(signing, 'actions/upload-artifact')
-        self.assertEqual([step['with']['name'] for step in signed], [SIGNED_ANDROID])
-        self.assertEqual(signed[0]['with']['path'].rstrip('/'), 'signed')
+        self.assertEqual([step['with']['name'] for step in signed], [SIGNED_ANDROID, SIGNED_TV])
+        self.assertEqual(signed[0]['with']['path'].rstrip('/'), 'signed/phone')
+        self.assertEqual(signed[1]['with']['path'].rstrip('/'), 'signed/tv')
         self.assertEqual(signed[0]['with']['if-no-files-found'], 'error')
+
+    def test_tv_device_install_and_navigation_are_required_before_signing(self):
+        job = self.android['jobs']['tv-device']
+        self.assertIn('build', dependencies(job))
+        self.assertNotEqual(job.get('continue-on-error'), 'true')
+        emulator = action_steps(job, 'reactivecircus/android-emulator-runner')
+        self.assertEqual(len(emulator), 1)
+        self.assertEqual(emulator[0]['with']['target'], 'android-tv')
+        self.assertEqual(emulator[0]['with']['api-level'], '36')
+        self.assertEqual(emulator[0]['with']['arch'], 'x86_64')
+        self.assertIn(':tv:connectedDebugAndroidTest', emulator[0]['with']['script'])
+        self.assertIn('tv-device', dependencies(self.android['jobs']['sign']))
+
+    def test_tv_artifacts_remain_isolated(self):
+        downloads = action_steps(self.desktop['jobs']['publish'], 'actions/download-artifact')
+        paths = {step['with']['name']: PurePosixPath(step['with']['path']) for step in downloads}
+        tv_path = paths[SIGNED_TV]
+        for name, path in paths.items():
+            if name != SIGNED_TV:
+                self.assertNotEqual(tv_path, path)
+                self.assertNotIn(tv_path, path.parents)
+                self.assertNotIn(path, tv_path.parents)
+        sign_script = next(step['run'] for step in self.android['jobs']['sign']['steps']
+                           if 'tools/sign_android_client.py' in step.get('run', ''))
+        self.assertIn('--variant android-tv', sign_script)
+        self.assertIn('--variant android ', sign_script)
+        self.assertIn('--certificate-file tools/playlink-release-certificate-v2.sha256', sign_script)
 
     def test_tag_builds_are_not_cancelled_by_branch_or_reusable_workflow_activity(self):
         for name, data in (('desktop', self.desktop), ('android', self.android)):

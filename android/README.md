@@ -1,6 +1,6 @@
-# PlayLink 安卓手机版
+# PlayLink Android 手机与电视客户端
 
-独立的安卓手机游戏客户端，支持 Android 8.0（API 26）及以上，不需要电脑或电视。请保持 Android System WebView 更新。
+提供独立的安卓手机版和 Android TV 电视版，均支持 Android 8.0（API 26）及以上，可直接下载游戏并离线游玩，不需要电脑。请保持 Android System WebView 更新。
 
 ## 下载与离线游玩
 
@@ -14,11 +14,25 @@
 
 游戏包保存在应用私有目录，占用空间以卡片为准（部分游戏超过 300 MB）。存档能力取决于各游戏；清除应用数据或卸载会删除游戏包和存档。0.1.0 使用远程源的旧网页存档不会自动迁移到本地游戏源。尚未逐款完成手机兼容性验收，复杂 3D 游戏性能因机型而异。
 
+## Android TV 电视版
+
+电视版是可独立安装的游戏客户端，包名 `com.ecojust.playlink.tv`；手机版继续使用 `com.ecojust.playlink.mobile`。两者可并存，游戏下载和存档保存在各自应用私有目录，不自动互相迁移。电视版提供 Leanback 电视桌面入口和横屏布局，不需要触摸屏，也不会替换系统默认启动器。
+
+- 游戏库支持遥控器方向键移动焦点、确认键选择、返回键关闭设置或退出游戏。焦点清晰可见，滚动时跟随选中卡片。
+- 游戏库「手柄设置」可分别调整移动和瞄准灵敏度；遥控器、标准手柄均可完成调整、保存、恢复默认及取消。设置在下次打开游戏时生效。
+- 电视版游戏画面隐藏手机触屏手柄，使用蓝牙／USB手柄或各游戏支持的按键操作。遥控器能操作游戏库和设置，不代表其有限按键足以操作所有游戏；射击等复杂游戏需要完整手柄。
+- 下载、取消、校验和离线启动沿用手机版同一实现。系统返回键可退出游戏或取消下载，手柄长按 BACK＋START 可返回游戏库。
+- 电视版与手机版、桌面版同版本发布。电视APK名为 `PlayLink-<版本>-android-tv.apk`，安装后从电视桌面的 PlayLink TV 入口启动。
+
+自动化与CI电视模拟器验证不等于实体电视实测。不同电视WebView版本、手柄映射和性能可能不同；不将部分游戏回归写成全部游戏通关。
+
 ## 与桌面端一起发布
 
-从 0.10.9 起，安卓与 Windows、macOS、Linux 已使用同一 `desktop-v<版本>` 标签和源码提交统一发布。版本名称读取 `desktop/package.json`，无需单独修改安卓版本；`versionCode = major × 1,000,000 + minor × 1,000 + patch`，超过安卓范围或非规范版本会被拒绝。沿用原有包名和证书，可从旧 0.1.1（versionCode 2）覆盖升级。
+从 0.10.9 起，安卓手机版与 Windows、macOS、Linux 已使用同一 `desktop-v<版本>` 标签和源码提交统一发布。版本名称读取 `desktop/package.json`，无需单独修改安卓版本；`versionCode = major × 1,000,000 + minor × 1,000 + patch`，超过安卓范围或非规范版本会被拒绝。沿用原有包名和证书，可从旧 0.1.1（versionCode 2）覆盖升级。
 
 推送与桌面版本一致的标签后，`.github/workflows/desktop.yml` 自动调用安卓构建/回归/签名，等所有平台就绪再统一发布。APK 文件名为 `PlayLink-<版本>-android.apk`，来源记录为 `android-build-info.json`，统一 `SHA256SUMS.txt` 同时覆盖桌面、安卓和来源记录。缺包、签名、版本、源码或哈希校验失败会阻止公开发布。上传后还会重新下载比对。
+
+从0.12.0起，同一流程同时构建并签名电视版，独立生成 `android-tv-build-info.json`。统一清单覆盖两版APK及来源记录，只有电视模拟器安装/遥控操作验收及所有平台检查通过才公开Release。两版沿用同一固定证书。
 
 独立 `publish-android-phone.yml` 已移除；普通安卓 push/PR 流程继续构建和测试，不再独立发行安卓 Release。历史 `android-phone-v0.1.x` Releases 保留。
 
@@ -31,10 +45,13 @@ python3 android/tools/sync-catalog.py --check
 python3 -m unittest discover -s android/tests -p 'test_*.py'
 node --test android/tests/*.test.cjs
 cd android
-./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest lintDebug
+./gradlew --no-daemon :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:lintDebug
+./gradlew --no-daemon :tv:assembleDebug :tv:assembleRelease :tv:testDebugUnitTest :tv:lintDebug
+# 连接Android TV模拟器后，验证实际安装、启动与遥控操作：
+./gradlew --no-daemon :tv:connectedDebugAndroidTest
 ```
 
-包名 `com.ecojust.playlink.mobile`，使用现有固定发布证书签名，不生成新密钥。Debug 和 unsigned release 不能替代正式包升级。
+手机包名 `com.ecojust.playlink.mobile`，电视包名 `com.ecojust.playlink.tv`，使用现有固定发布证书签名，不生成新密钥。Debug 和 unsigned release 不能替代正式包升级。
 
 ## 资源与运行方式
 

@@ -1,31 +1,31 @@
-# PlayLink 0.11.0
+# PlayLink 0.12.0
 
 ## 简体中文
 
-- 桌面客户端统一处理 USB、蓝牙和 PlayLink 手柄输入。标准手柄保留模拟摇杆与扳机；需要映射的设备可在手柄测试中设置九键及方向摇杆，断开或失焦时清除按住状态。
-- 完成当前 61 款游戏的菜单与玩法输入源码审计，补齐 7 款游戏的具体操作缺口。游戏详情显示当前检测到的手柄，移除 Wi-Fi 专属引导；返回游戏列表面板移至左侧，避免触发全屏窗口顶部区域。
-- 《长夜薪火》等 30 款适用游戏接入公共 SDK 的 30 秒自动保存，提供保存／载入中的反馈及失败提示，仅在各游戏允许保存的有效状态触发。各游戏分别保存完整场景、安全地点、永久进度或关卡／波次／生涯检查点；企鹅雪道另对失败的记录写入定时重试。
-- 61 款游戏新增构建时间，桌面与独立网页的左侧返回面板按本地时区显示实际挂载的 PlayLink 游戏包组包时间。现有游戏包的这项元数据从本次发行开始记录；未提供元数据的本地项目显示“未提供”。
-- Windows、macOS、Linux 和 Android 手机继续统一发布。Android 需要 8.0 或以上，沿用原包名和固定证书；桌面配置与已下载游戏保留。从 pureTV Manager 0.10.7 或更早版本升级时，请退出旧程序后手动安装 PlayLink。GitHub Release 与应用内更新服务器同步是独立步骤。
+- 新增独立 Android TV 客户端，提供电视桌面入口、横屏游戏库、大屏焦点和遥控器方向/确认/返回操作。电视版直接下载完整游戏包并离线游玩，不需要电脑；游戏操作能力取决于各游戏，复杂游戏建议使用蓝牙或 USB 手柄。
+- 手机版与电视版使用不同包名，可同时安装，游戏下载和存档分别保存在各自应用中。手机版继续保留触屏手柄；电视版游戏画面不叠加手机触屏控件。
+- 桌面与 Android 游戏库主页新增左右摇杆灵敏度设置，分别调节移动和瞄准（25%–200%，默认100%）。设置支持手柄；手机版还支持触屏。保持键盘、鼠标和数字菜单输入不受灵敏度影响。
+- 补齐运输船、爆裂实验室、铁垒行动、梵高突击的右摇杆模拟瞄准，新增长按 BACK＋START 返回游戏库；修复部分手柄读取异常后的恢复问题。
+- Windows、macOS、Linux、Android 手机和 Android TV 使用同一版本统一发行。Android 两版均需8.0或以上并保持 WebView 更新；沿用固定发布证书，手机版可以覆盖升级。GitHub Release 与应用内更新服务器同步是独立步骤。
 
-验证范围：61 款均完成输入源码审计，自动化和浏览器检查覆盖其中的部分场景；具体手柄型号、实体设备及完整通关尚未逐一验证。详见[逐款覆盖与存档范围](https://github.com/ecojust/PlayLink/blob/desktop-v0.11.0/reference/docs/guide/game-support.md)。
+验证范围与限制：61款游戏完成输入源码复核，动态回归覆盖重点游戏与客户端流程，并不代表61款完整通关或所有手柄型号兼容。浏览器、CI模拟器及实体设备实测分别记录；实体手机、电视及具体手柄型号尚未逐一验收。详见[手柄输入验收](https://github.com/ecojust/PlayLink/blob/desktop-v0.12.0/reference/docs/guide/gamepad-sensitivity/README.md)与[Android说明](https://github.com/ecojust/PlayLink/blob/desktop-v0.12.0/android/README.md)。
 
 ## 繁體中文
 
-- 桌面客戶端統一處理 USB、藍牙與 PlayLink 手把輸入。標準手把保留類比搖桿與扳機；需要映射的裝置可在手把測試中設定九鍵及方向搖桿，斷線或失去焦點時清除按住狀態。
-- 完成目前 61 款遊戲的選單與遊戲操作原始碼審查，補齊 7 款遊戲的具體操作缺口。遊戲詳情顯示目前偵測到的手把，移除 Wi-Fi 專屬引導；返回遊戲庫面板移至左側，避免觸發全螢幕視窗頂端區域。
-- 《長夜薪火》等 30 款適用遊戲接入共用 SDK 的 30 秒自動儲存，提供儲存／載入中的回饋及失敗提示，僅在各遊戲允許儲存的有效狀態觸發。各遊戲分別儲存完整場景、安全地點、永久進度或關卡／波次／生涯檢查點；企鵝雪道另會定時重試失敗的紀錄寫入。
-- 61 款遊戲新增建置時間，桌面與獨立網頁的左側返回面板依本地時區顯示實際掛載的 PlayLink 遊戲套件組包時間。現有遊戲套件的這項中繼資料從本次發行開始記錄；未提供中繼資料的本地專案顯示「未提供」。
-- Windows、macOS、Linux 與 Android 手機繼續統一發行。Android 需要 8.0 或以上，沿用原套件名稱與固定憑證；桌面設定與已下載遊戲會保留。從 pureTV Manager 0.10.7 或更早版本升級，請先結束舊程式再手動安裝 PlayLink。GitHub 發行與應用程式內更新伺服器同步是獨立步驟。
+- 新增獨立 Android TV 客戶端，提供電視桌面入口、橫向遊戲庫、大螢幕焦點及遙控器方向／確認／返回操作。可直接下載完整遊戲並離線遊玩，不需要電腦；複雜遊戲建議使用藍牙或 USB 手把。
+- 手機版與電視版可同時安裝，遊戲與存檔分開儲存。手機版保留觸控手把；電視版遊戲畫面不疊加手機觸控按鈕。
+- 桌面與 Android 首頁新增左右搖桿靈敏度（25%–200%，預設100%），分別調整移動與瞄準；支援手把操作，手機版亦支援觸控，保留鍵鼠與數位選單輸入。
+- 補齊運輸船、爆裂實驗室、鐵壘行動、梵高突擊的右搖桿類比瞄準，支援長按 BACK＋START 返回遊戲庫，修復部分手把讀取異常後的恢復問題。
+- Windows、macOS、Linux、Android 手機與 Android TV 同版發行。Android 需要8.0以上及更新的 WebView，沿用固定簽章；GitHub 發行與更新伺服器同步為獨立步驟。
 
-驗證範圍：61 款均完成輸入原始碼審查，自動化與瀏覽器檢查涵蓋其中的部分場景；特定手把型號、實體裝置及完整通關尚未逐一驗證。詳見[逐款覆蓋與存檔範圍](https://github.com/ecojust/PlayLink/blob/desktop-v0.11.0/reference/docs/guide/game-support.md)。
+驗證限制：61款為輸入原始碼複核，動態回歸只涵蓋部分遊戲與客戶端流程，不代表全部通關或實體裝置驗收。
 
 ## English
 
-- Desktop now unifies USB, Bluetooth and PlayLink controller input. Standard controllers retain analog sticks and triggers. Devices requiring a mapping can learn nine buttons and directional axes in the controller tester; disconnecting or losing focus clears held inputs.
-- Audited menu and gameplay input consumers across all 61 listed games and fixed specific control gaps in seven games. Game details show currently detected controllers instead of Wi-Fi-only instructions. The return-to-library panel moves to the left, away from the top edge of fullscreen windows.
-- Thirty suitable games, including Emberwake, use the shared SDK's 30-second autosave with saving/loading feedback and error reporting. Each game saves only when its state permits. Depending on the game, saves restore a full scene, a safe location, permanent progress, or a level, wave or career checkpoint. Penguintrack separately retries failed record writes.
-- All 61 games now include build-time metadata. Desktop and standalone web return panels display the mounted PlayLink game package's assembly time in the local timezone. This release records that metadata for existing game packages for the first time. Local projects without metadata show that the time is unavailable.
-- Windows, macOS, Linux and Android phones continue to ship together. Android requires 8.0 or later and retains the existing package identity and signing certificate. Desktop settings and downloaded games are retained. To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and manually install PlayLink. GitHub releases and the in-app update server are published separately.
+- Adds a standalone Android TV client with a TV launcher entry, landscape library, visible focus and remote D-pad/confirm/back navigation. Download complete game packages and play offline without a computer. Game controls vary by title; use a Bluetooth or USB controller for complex games.
+- Phone and TV clients have separate package identities and may coexist. Downloads and saves remain separate. Phone touch controls are retained; the TV player does not overlay phone controls.
+- Adds separate movement and aiming stick sensitivity settings to the desktop and Android libraries (25%–200%, default 100%). Settings support controllers and phone touch input without changing keyboard, mouse or digital menu controls.
+- Restores analog right-stick aiming in CF Transport Ship, Clawd Pop, Operation Ironhold and Gogh Strike. Hold BACK + START to return to the library. Includes recovery after certain controller polling failures.
+- Windows, macOS, Linux, Android phones and Android TV ship together. Both Android clients require Android 8.0+ and an updated WebView. The pinned signing certificate is retained; the phone APK supports upgrading the previous phone release. GitHub releases and the update server are published separately.
 
-Validation scope: all 61 games received source-level input audits, with automated and browser checks covering selected scenarios. Individual controller models, physical devices and full playthroughs have not all been tested; see the [per-game coverage and restore scope](https://github.com/ecojust/PlayLink/blob/desktop-v0.11.0/reference/docs/guide/game-support.md).
+Validation limits: all 61 games received source-level input review, with dynamic regression covering selected games and client flows. This is not evidence of full playthroughs or compatibility with every physical device/controller. See the Android guide and input verification records for precise coverage.

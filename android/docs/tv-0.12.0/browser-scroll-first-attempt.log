@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"rect":{"x":64,"y":468.109375,"width":274.5,"height":252.28125,"top":468.109375,"right":338.5,"bottom":720.390625,"left":64},"height":720}
+
+false !== true
+
+    at file:///workspace/PlayLink-source/android/tests/browser-tv.mjs:153:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

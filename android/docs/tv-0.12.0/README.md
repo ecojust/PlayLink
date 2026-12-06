@@ -1,0 +1,24 @@
+# Android TV 0.12.0 界面验证
+
+电视版与手机版共用下载器和网页资产，电视入口为 `index.html?tv=1`。本页记录电视库页/设置的浏览器验证；正式 APK 签名、CI、模拟器安装启动和发布证据由发布记录另行补充。网页资源与执行脚本哈希见[浏览器源文件收据](browser-source-hashes.json)。
+
+## 已执行检查
+
+```sh
+node android/tests/browser-tv.mjs
+node android/tests/browser-controls.mjs
+```
+
+- [电视结果](browser-results.json)：8组通过，包括遥控方向/确认/返回、标准手柄START及灵敏度调整保存、取消不保存、遥控搜索请求原生键盘、分类筛选及重绘焦点、下载取消、下载错误重试、游戏iframe键盘输入与灵敏度传递、手柄断开后不显示触屏控件、全目录末行滚动可达。
+- 既有手机版完整`browser-controls.mjs`通过，覆盖触屏多点、设置、下载、错误处理、输入取消、游戏桥接和BACK+START返回；未将电视模式逻辑应用到手机版入口。
+- 目视检查960×540和1280×720游戏库及设置。焦点清晰；540高布局压缩介绍区以显示首行游戏名称；分类横向滚动、游戏列表纵向滚动，导航会将目标和焦点边框滚入可见区域。设置弹窗完整可见。
+
+截图：[游戏库960](library-960.png)、[游戏库1280](library-1280.png)、[设置960](settings-960.png)、[设置1280](settings-1280.png)。
+
+## 证据边界
+
+`physicalTvTested:false`、`physicalControllerTested:false`。浏览器使用真实客户端网页和本地游戏封面，但原生下载消息通道由`native-fixture.mjs`模拟；游戏内容为明确标注的输入传输测试场景，手柄由标准Gamepad API测试样本提供。这些结果验证界面和输入路由，不等同于Android原生桥、实体电视性能或61款游戏完整游玩验收。
+
+首次脚本在调用`dialog.close()`后立即断言DOM已移除，未等待浏览器异步`close`事件，失败记录见[首次输出](browser-first-attempt.log)，[当时脚本](browser-first-attempt.mjs)保留；脚本修为等待弹窗移除后通过，未据此改产品。归档脚本的相对导入按原`android/tests/`目录解析。
+
+随后末行滚动断言发现卡片底部超出视口0.39px且焦点外框贴边，[失败输出](browser-scroll-first-attempt.log)保留；为电视焦点目标增加12px滚动留白，最终全部通过。
