@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-06-001](2026-12-06-001.md) | in_progress | 安卓游戏加载失败、无进度和触控显示 | 已核对 0.1.0 行为，正在检查并修复加载反馈；待核对用户机型和游戏范围。 |
 | [2026-12-05-003](2026-12-05-003.md) | completed | 激斗四驱车 3D · 车辆模型 | [PR #223](https://github.com/ecojust/PlayLink/pull/223) 已合并；参照 Turbo Kart Rush 的三种新车模 [1.1.0 已上线](https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.1.0)，12 规则/21 输入及宿主检查、分屏和16公开资源通过。 |
 | [2026-12-05-002](2026-12-05-002.md) | blocked | 新增 btoy 手柄游戏库 | [PR #220](https://github.com/ecojust/PlayLink/pull/220) 提供 btoy 来源目录、5,839 个作品及同步工具，19 项回归通过；可玩清单为空，实际收录待平台授权与逐款适配。 |
 | [2026-12-05-001](2026-12-05-001.md) | completed | 提供安卓手机游戏客户端 | [安卓 0.1.0 测试版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.0) 已发布并核验；[PR #217](https://github.com/ecojust/PlayLink/pull/217)、[PR #218](https://github.com/ecojust/PlayLink/pull/218) 已合并。联网游玩与触控已实现，真机与逐款适配待后续验证。 |
