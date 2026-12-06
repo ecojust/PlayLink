@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-12-06-002](2026-12-06-002.md) | in_progress | 安卓与桌面端统一 Release | 正在将安卓构建、签名和上传加入每次客户端发布流程。 |
+| [2026-12-06-002](2026-12-06-002.md) | completed | 安卓与桌面端统一 Release | [PR #227](https://github.com/ecojust/PlayLink/pull/227) 已合并；发布规则与安卓 CI 通过。下次客户端 Release 自动包含同版本安卓 APK 与全部桌面包，本次未另发版本。 |
 | [2026-12-06-001](2026-12-06-001.md) | completed | 安卓完整离线下载、进度与手柄连接提示 | [PR #225](https://github.com/ecojust/PlayLink/pull/225) 已合并；[0.1.1 APK](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 已发布验签，真实下载/禁网复用与手柄回归通过。真机及全部游戏逐款验收待后续。 |
 | [2026-12-05-003](2026-12-05-003.md) | completed | 激斗四驱车 3D · 车辆模型 | [PR #223](https://github.com/ecojust/PlayLink/pull/223) 已合并；参照 Turbo Kart Rush 的三种新车模 [1.1.0 已上线](https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.1.0)，12 规则/21 输入及宿主检查、分屏和16公开资源通过。 |
 | [2026-12-05-002](2026-12-05-002.md) | blocked | 新增 btoy 手柄游戏库 | [PR #220](https://github.com/ecojust/PlayLink/pull/220) 提供 btoy 来源目录、5,839 个作品及同步工具，19 项回归通过；可玩清单为空，实际收录待平台授权与逐款适配。 |
