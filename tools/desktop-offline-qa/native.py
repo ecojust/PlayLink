@@ -21,8 +21,15 @@ out = Path(out)
 game = json.loads(Path(metadata).read_text())
 title, package = game["name"], game["packageName"]
 shared_host = os.environ.get("PLAYLINK_QA_SHARED_HOST") == "1"
+tetris_title = "Tetris"
 if shared_host:
     package = "com.puretv.g" + hashlib.sha256(b"neon-rush").hexdigest()[:10]
+    # The same catalog is seeded into this installation before network isolation.
+    # open_games() selects Chinese, so card labels must use its current zh names.
+    catalog = json.loads((Path(__file__).resolve().parents[2] / "game-library/web/catalog.json").read_text())
+    titles = {entry["id"]: entry["zh"] for entry in catalog["games"]}
+    title, tetris_title = titles["neon-rush"], titles["tetris"]
+    assert all(isinstance(value, str) and value.strip() for value in (title, tetris_title))
 endpoint = "127.0.0.1:15555"
 install_message = "游戏已安装。可前往启动器，将游戏添加到电视主屏幕。"
 report = {"game": title}
@@ -224,7 +231,7 @@ def open_games():
 
 def download_selected_games():
     open_games()
-    for name in ("Tetris", title):
+    for name in (tetris_title, title):
         click(button(name + " · 下载到本地"))
         button(name + " · 已下载", timeout=120)
     (out / "downloaded-games.json").write_text(json.dumps(["tetris", "neon-rush"]))
@@ -272,7 +279,7 @@ def disconnected_and_play(samples):
     click(button("关闭"))
     # The original Tetris implementation draws all menus and pieces inside one canvas.
     # Capture only its actual visible pixels, with the pointer kept off the board.
-    click(button("Tetris"))
+    click(button(tetris_title))
     canvas = wait("Tetris game canvas", lambda: next((n for r, name, _, n in entries()
                   if r == "canvas" and name in ("俄罗斯方块", "Tetris", "TETRIS TV")), None), 75)
     def board(filename):
