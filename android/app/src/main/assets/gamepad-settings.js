@@ -52,8 +52,7 @@ export function openSensitivity(t = text => text) {
   dialog.append(actions, status, hint, exitHint); document.body.append(dialog);
   let frame, previous = {}, nextRepeat = 0;
   const controls = [...inputs, ...actions.querySelectorAll('button')];
-  function poll(time) {
-    if (!dialog.open) return;
+  function readButtons() {
     let pads = [];
     try { pads = Array.from(navigator.getGamepads?.() || []).filter(pad => pad?.connected && pad.mapping === 'standard'); } catch { /* Retry next frame. */ }
     const current = {};
@@ -65,7 +64,11 @@ export function openSensitivity(t = text => text) {
       current.right ||= down(pad, 15) || pad.axes[0] > .6;
       current.ok ||= down(pad, 0); current.back ||= down(pad, 1);
     }
-    if (previous === null) { previous = current; frame = requestAnimationFrame(poll); return; }
+    return current;
+  }
+  function poll(time) {
+    if (!dialog.open) return;
+    const current = readButtons();
     const repeat = name => current[name] && (!previous[name] || time >= nextRepeat);
     const index = Math.max(0, controls.indexOf(document.activeElement));
     if (current.back && !previous.back) dialog.close();
@@ -76,7 +79,7 @@ export function openSensitivity(t = text => text) {
     } else if (current.ok && !previous.ok && document.activeElement?.tagName === 'BUTTON') document.activeElement.click();
     previous = current; frame = requestAnimationFrame(poll);
   }
-  previous = null;
+  previous = readButtons();
   dialog.addEventListener('close', () => { cancelAnimationFrame(frame); dialog.remove(); }, {once: true});
   dialog.showModal(); inputs[0].focus(); frame = requestAnimationFrame(poll);
 }
@@ -86,7 +89,7 @@ export function sensitivityShortcut(canOpen, t, game) {
   let held = true, exitBlocked = true, exitSince;
   function poll(time) {
     const inGame = game?.playing() === true;
-    if (document.hidden || (!canOpen() && !inGame) || (!inGame && document.querySelector('dialog[open]'))) {
+    if (document.hidden || !document.hasFocus() || (!canOpen() && !inGame) || (!inGame && document.querySelector('dialog[open]'))) {
       held = true; exitBlocked = true; exitSince = undefined; requestAnimationFrame(poll); return;
     }
     let pads = [];

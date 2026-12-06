@@ -31,7 +31,13 @@ const controls = PlayLinkGamepad.connect({
 | `onStatus(status)` | 接收 `connecting`、`ready`、`error` 和 `closed`，显示输入服务状态。已连接的设备见 `onPlayers`。 |
 | `controls.close()` | 在同一网页切换或退出游戏时调用，会清理本次订阅。 |
 
-### 原生摇杆驾驶与手柄菜单
+#### 客户端摇杆灵敏度
+
+桌面/Android主页保存左右摇杆响应设置，打开游戏时传入 `playlinkMoveSensitivity` 和 `playlinkAimSensitivity` 查询参数（0.25–2，缺省1）。SDK 的 `getGamepads()` 与原生兼容入口只调整模拟轴响应，不改鼠标、键盘、按钮或扳机；满幅仍保持最大速度。`getSensitivity()` 返回只读 `{move, aim}`。SDK菜单/数字方向读取保留原始阈值。不要在消费者里再次套用曲线。
+
+快照游戏的桥接 `aimX`/`aimY` 保留标准手柄右摇杆，受前后台与重新连接的释放门控约束；共享 `createInputReducer()` 将其带到游戏输入帧，并在取消/无效状态归零。纯数字方向游戏无需假装具备模拟移动。完整验收范围见[设置与输入检查](../reference/docs/guide/gamepad-sensitivity/README.md)。
+
+## 原生摇杆驾驶与手柄菜单
 
 已经直接读取摇杆／扳机的游戏，可以保留原来的驾驶或瞄准输入，用 `createMenuReader()` 补齐菜单操作。每帧把已有宿主输入帧及菜单是否可见传给 `sample(frame, menuVisible)`；菜单中会合并实体手柄的九键边沿，正常游戏时返回原宿主帧。帧中的 `buttons` 和 `pressed` 使用上表的九个按键名，取消输入时设置 `cancelled:true`。
 
