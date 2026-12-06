@@ -36,3 +36,19 @@ cd android
 - 原生下载命令通过检查调用页面来源的消息通道发送；游戏没有 `addJavascriptInterface` 权限。输入沿用 `puretv:controller-state` 协议。
 
 测试与限制见 [验证记录](docs/verification.md)。
+
+## 复跑实际下载与离线检查
+
+以下检查会实际联网下载俄罗斯方块和霓虹飞车，使用正式客户端同一个下载器；普通单元测试不会执行这些网络请求。需要上述 Android 构建工具链。默认文件保存在 `android/app/build/offline-smoke/`，可以反复运行以检查缓存复用；验证首次下载时使用新的存储目录。
+
+```sh
+cd android
+./gradlew --no-daemon :app:offlineDownloadSmoke
+cd ..
+PLAYLINK_OFFLINE_RECEIPT="$PWD/android/app/build/offline-smoke/receipt.json" \
+  node android/tests/browser-smoke.mjs
+```
+
+Java 探针先按目录的大小和 SHA-256 下载完整包，再重新创建下载器并禁止所有网络请求，检查两个游戏仍能从缓存打开。它输出的 `receipt.json` 把游戏标识映射到已验证的版本目录，浏览器脚本据此读取真实下载文件，并拦截远程游戏请求。浏览器脚本需要先在 `desktop/` 执行 `npm ci`，并安装 Chromium（可用 `CHROMIUM_PATH` 指定路径）。这些 JVM 和 Chromium 检查均不代表 Android 真机验收。
+
+可用 `-PofflineSmokeCatalog=/absolute/catalog.json`、`-PofflineSmokeStore=/absolute/store`、`-PofflineSmokeReceipt=/absolute/receipt.json` 指定独立输入和输出。需要代理时可向 Gradle 传入仅主机和端口的 `-Dhttps.proxyHost=… -Dhttps.proxyPort=…`；不在命令或记录中放代理凭据。探针源码为 `tests/OfflineDownloadSmoke.java`，只加入测试源码集，不打入 APK。

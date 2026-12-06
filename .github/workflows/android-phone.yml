@@ -67,6 +67,9 @@ jobs:
           npm ci --prefix desktop --ignore-scripts --no-audit --no-fund
           export CHROMIUM_PATH="$(command -v google-chrome)"
           node android/tests/browser-controls.mjs
+          ./android/gradlew --no-daemon -p android :app:offlineDownloadSmoke
+          export PLAYLINK_OFFLINE_RECEIPT="$PWD/android/app/build/offline-smoke/receipt.json"
+          node android/tests/browser-smoke.mjs
       - name: Upload debug APK and validation reports
         uses: actions/upload-artifact@v4
         with:

@@ -1,5 +1,12 @@
 plugins { id 'com.android.application' }
 
+// Keep bundled file hashes downloadable after master changes, as on desktop.
+def gameSourceRevision = providers.exec {
+    workingDir rootProject.projectDir
+    commandLine 'git', 'rev-parse', 'HEAD'
+}.standardOutput.asText.get().trim()
+if (!(gameSourceRevision ==~ /[0-9a-f]{40}/)) throw new GradleException('Missing game source revision')
+
 android {
     namespace 'com.ecojust.playlink.mobile'
     compileSdk 35
@@ -10,8 +17,11 @@ android {
         targetSdk 35
         versionCode 2
         versionName '0.1.1'
+        buildConfigField 'String', 'GAME_SOURCE_REVISION', '"' + gameSourceRevision + '"'
     }
     buildFeatures { buildConfig true }
+    // The opt-in JVM download probe is test code, never part of the APK.
+    sourceSets { test.java.srcDir '../tests' }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -25,4 +35,27 @@ dependencies {
     implementation 'org.brotli:dec:0.1.2'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'
+}
+
+// Explicit integration probe; regular unit tests never make live download requests.
+tasks.register('offlineDownloadSmoke', JavaExec) {
+    group = 'verification'
+    description = 'Download two real game packages, verify offline reuse and write a browser receipt.'
+    dependsOn 'compileDebugUnitTestJavaWithJavac'
+    mainClass = 'com.ecojust.playlink.mobile.OfflineDownloadSmoke'
+    doFirst {
+        // The core uses ordinary Java + the real org.json test dependency, not Android stubs.
+        classpath = tasks.named('testDebugUnitTest').get().classpath.filter {
+            !it.name.startsWith('mockable-android-')
+        }
+        args = [
+            providers.gradleProperty('offlineSmokeCatalog').getOrElse(file('src/main/assets/catalog.json').absolutePath),
+            providers.gradleProperty('offlineSmokeStore').getOrElse(layout.buildDirectory.dir('offline-smoke/store').get().asFile.absolutePath),
+            providers.gradleProperty('offlineSmokeReceipt').getOrElse(layout.buildDirectory.file('offline-smoke/receipt.json').get().asFile.absolutePath)
+        ]
+        // Optional host/port-only JVM proxy configuration; credentials are never read or logged.
+        ['https.proxyHost', 'https.proxyPort', 'http.proxyHost', 'http.proxyPort', 'http.nonProxyHosts'].each {
+            if (System.getProperty(it) != null) systemProperty it, System.getProperty(it)
+        }
+    }
 }

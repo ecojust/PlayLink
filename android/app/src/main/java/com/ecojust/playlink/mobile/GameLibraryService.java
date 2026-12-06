@@ -74,6 +74,7 @@ final class GameLibraryService implements AutoCloseable {
         if (store != null) return;
         try (InputStream stream = context.getAssets().open("catalog.json")) {
             bundled = new JSONObject(readCatalog(stream));
+            bundled.put("sourceCommit", BuildConfig.GAME_SOURCE_REVISION);
         }
         catalog = bundled;
         File saved = new File(root, "catalog.json");

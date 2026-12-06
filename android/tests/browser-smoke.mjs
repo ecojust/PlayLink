@@ -110,8 +110,9 @@ try {
   const racing=page.frames().find(f=>f.url().includes('/neon-rush/tv.html'));
   await racing.waitForFunction(()=>window.PureGameHost && JSON.parse(PureGameHost.snapshot()).connections===1);
   await page.locator('[data-key="START"]').tap();
+  await racing.locator('#overlay').waitFor({state:'hidden'});
   await page.screenshot({path:output+'/neon-rush-phone.png'});
-  check('native-downloaded Neon Rush starts offline and accepts start touch');
+  check('native-downloaded Neon Rush starts a race offline through the touch controller');
   assert.equal(await page.evaluate(()=>PlayLinkMobile.back()),true);
   assert.equal(await page.evaluate(()=>PlayLinkMobile.back()),false);
   check('Android back callback consumes game exit only');
