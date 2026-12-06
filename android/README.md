@@ -1,38 +1,54 @@
 # PlayLink 安卓手机版
 
-独立的安卓手机游戏客户端，使用仓库现有网页游戏库，不需要电脑或电视运行。支持 Android 8.0（API 26）及以上；请保持 Android System WebView 更新。
+独立的安卓手机游戏客户端，支持 Android 8.0（API 26）及以上，不需要电脑或电视。请保持 Android System WebView 更新。
 
-手机端提供分类、名称／作者搜索、联网更新游戏目录、横屏游玩、屏幕方向摇杆与 A/B/X/Y/START 按键。支持游戏本身的蓝牙／USB 手柄输入，也可手动隐藏屏幕手柄。退出游戏返回列表；切到后台会取消触屏输入并暂停 WebView。
+## 下载与离线游玩
 
-首版是**联网游戏客户端**：APK 内置游戏目录，游戏页面和素材按需在线加载，暂不提供完整离线游戏下载。游戏存档能力取决于各游戏，WebView 数据保留在本机，卸载或清除应用数据会删除存档。并非所有游戏都已逐款通过手机兼容性验收；复杂 3D 游戏的性能、画面和操作适配仍需按机型验证。
+1. 从仓库 Releases 安装 `playlink-android-*.apk`。0.1.1 开始使用完整离线游戏包；0.1.0 的在线页面缓存不等同于已下载游戏。
+2. 游戏卡片显示下载大小。首次点击会按桌面端同一份资源清单下载整款游戏及公共组件，显示实际字节、百分比和文件数量。可以取消、重试或返回。
+3. 下载文件逐个核对大小与 SHA-256，只有完整包校验成功才启动。下载失败不会把半成品标为已安装。已下载游戏置顶并标记「已下载 · 离线游玩」。
+4. 再次打开已下载游戏会检查本机文件并从本机启动，不需要联网；资源损坏需要联网重新补齐。更新游戏目录需联网，目录刷新失败不影响已有目录。
+5. 左侧摇杆控制方向，右侧 A/B/X/Y 执行动作，START 开始或暂停。加载时手柄可见但不可操作，游戏就绪后启用。点击「游戏库」或系统返回键退出。
 
-## 安装与游玩
+首页和游戏界面显示屏幕手柄状态，以及检测到的蓝牙／USB 手柄数量与名称。实体手柄的操作支持仍由各游戏决定；未实现手机端的桌面 Wi-Fi 手柄 TCP 服务。切到后台会取消触屏输入并暂停 WebView。
 
-1. 从仓库 Releases 中下载 `playlink-android-*.apk`，在手机上打开并允许该下载来源安装应用。
-2. 打开 PlayLink，点击游戏封面。首次加载需要联网。
-3. 左侧摇杆控制方向，右侧 A/B/X/Y 执行动作，START 开始或暂停。游戏内说明决定具体键位。
-4. 点击「游戏库」或系统返回键退出游戏。加载失败可以重试或返回列表。
-
-`playlink-android-debug` 工作流产物仅供开发测试；`playlink-android-signed` 产物经仓库固定发布证书签名。不可用 debug 包替代正式包升级。
+游戏包保存在应用私有目录，占用空间以卡片为准（部分游戏超过 300 MB）。存档能力取决于各游戏；清除应用数据或卸载会删除游戏包和存档。0.1.0 使用远程源的旧网页存档不会自动迁移到本地游戏源。尚未逐款完成手机兼容性验收，复杂 3D 游戏性能因机型而异。
 
 ## 本地构建
 
 安装 JDK 17、Android SDK Platform 35、Build Tools 34.0.0，设置 `JAVA_HOME` 和 `ANDROID_HOME`。
 
 ```sh
-python3 android/tools/sync-catalog.py
+python3 android/tools/sync-catalog.py --check
+python3 -m unittest discover -s android/tests -p 'test_*.py'
 node --test android/tests/*.test.cjs
 cd android
 ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest lintDebug
 ```
 
-输出：`app/build/outputs/apk/debug/app-debug.apk` 和 `app/build/outputs/apk/release/app-release-unsigned.apk`。Release 构建不含本地签名密钥；使用 GitHub Actions 的 `android-phone.yml` 和现有 PlayLink 证书签名，不生成新的发布密钥。包名 `com.ecojust.playlink.mobile`，与桌面端、电视商城和单款电视游戏独立。
+包名 `com.ecojust.playlink.mobile`，使用现有固定发布证书签名，不生成新密钥。Debug 和 unsigned release 不能替代正式包升级。
 
-## 游戏库与输入
+## 资源与运行方式
 
-- `tools/sync-catalog.py` 从 `game-library/web/catalog.json` 生成精简内置目录，保留原名、作者、分类和入口信息，并剔除已撤下的游戏。更改共享游戏目录后运行该脚本；CI 使用 `--check` 检查一致性。
-- 本地界面通过 WebView 的 `https://localhost/` 资产拦截加载；游戏在远程 iframe 中运行。界面只允许固定 GitHub Pages 游戏源，通过现有 `puretv:controller-state` 协议发送按键状态、快速按键计数和取消序号。
-- 游戏仍使用已有共享 SDK，不修改每款游戏的源码或桌面运行方式。外部页面没有 Android JavaScript 特权接口。
-- 新游戏可以随远程目录更新出现，但仍需有已发布的 `tv.html` 入口并遵循现有游戏收录约定。
+- 内置目录保留 `game-library/web/catalog.json` 的完整 `shared` 和 `files` 清单，剔除已撤下游戏。目录修改后运行 `android/tools/sync-catalog.py`；CI 使用 `--check` 检查。
+- 下载器复用桌面端镜像、仓库后备源与特殊原作资源来源，流式处理资源和压缩内容，逐文件校验。版本目录和原子提交隔离不完整下载与已安装包。
+- 界面来自 `https://localhost/` 内置资产，已下载游戏由独立 `https://games.playlink.local/` 源拦截读取本机文件。缺失文件返回本地错误，不回退在线游戏页面。
+- 原生下载命令通过检查调用页面来源的消息通道发送；游戏没有 `addJavascriptInterface` 权限。输入沿用 `puretv:controller-state` 协议。
 
-验证结果和未覆盖范围见 [验证记录](docs/verification.md)。
+测试与限制见 [验证记录](docs/verification.md)。
+
+## 复跑实际下载与离线检查
+
+以下检查会实际联网下载俄罗斯方块和霓虹飞车，使用正式客户端同一个下载器；普通单元测试不会执行这些网络请求。需要上述 Android 构建工具链。默认文件保存在 `android/app/build/offline-smoke/`，可以反复运行以检查缓存复用；验证首次下载时使用新的存储目录。
+
+```sh
+cd android
+./gradlew --no-daemon :app:offlineDownloadSmoke
+cd ..
+PLAYLINK_OFFLINE_RECEIPT="$PWD/android/app/build/offline-smoke/receipt.json" \
+  node android/tests/browser-smoke.mjs
+```
+
+Java 探针先按目录的大小和 SHA-256 下载完整包，再重新创建下载器并禁止所有网络请求，检查两个游戏仍能从缓存打开。它输出的 `receipt.json` 把游戏标识映射到已验证的版本目录，浏览器脚本据此读取真实下载文件，并拦截远程游戏请求。浏览器脚本需要先在 `desktop/` 执行 `npm ci`，并安装 Chromium（可用 `CHROMIUM_PATH` 指定路径）。这些 JVM 和 Chromium 检查均不代表 Android 真机验收。
+
+可用 `-PofflineSmokeCatalog=/absolute/catalog.json`、`-PofflineSmokeStore=/absolute/store`、`-PofflineSmokeReceipt=/absolute/receipt.json` 指定独立输入和输出。需要代理时可向 Gradle 传入仅主机和端口的 `-Dhttps.proxyHost=… -Dhttps.proxyPort=…`；不在命令或记录中放代理凭据。探针源码为 `tests/OfflineDownloadSmoke.java`，只加入测试源码集，不打入 APK。

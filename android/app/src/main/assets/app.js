@@ -1,11 +1,12 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const pages = 'https://ecojust.github.io/PlayLink/games/';
-  const gameOrigin = new URL(pages).origin;
-  const remoteCatalog = 'https://raw.githubusercontent.com/ecojust/PlayLink/master/game-library/web/catalog.json';
+  const covers = 'https://ecojust.github.io/PlayLink/games/';
+  const gameOrigin = 'https://games.playlink.local';
   const retired = new Set();
-  let catalog, selectedCategory = '', current, sequence = 0, paused = false, catalogRequest = 0;
+  const installed = new Set();
+  let catalog, selectedCategory = '', current, sequence = 0, paused = false, catalogTimer;
+  let nativeControllers = [];
   let stickPointer = null;
 
   function validCatalog(value) {
@@ -19,6 +20,8 @@
 
   function installCatalog(value) {
     if (!validCatalog(value)) throw new Error('Invalid catalog');
+    retired.clear();
+    for (const id of value.retiredIds || []) if (typeof id === 'string') retired.add(id);
     catalog = {...value, games: value.games.filter(game => !retired.has(game.id) &&
       game.files.some(file => file.path === `web/${game.id}/tv.html` && file.bytes > 0))};
     if (!catalog.groups.some(group => group.id === selectedCategory)) selectedCategory = '';
@@ -27,34 +30,59 @@
     renderGames();
   }
 
-  async function readJson(url, timeout = 12000) {
-    const abort = new AbortController();
-    const timer = setTimeout(() => abort.abort(), timeout);
-    try {
-      const response = await fetch(url, {signal: abort.signal, cache: 'no-cache'});
-      if (!response.ok) throw new Error('Catalog unavailable');
-      return await response.json();
-    } finally { clearTimeout(timer); }
+  function nativeRequest(request) {
+    try { return window.prompt(JSON.stringify(request), 'playlink-native') === 'ok'; }
+    catch { return false; }
   }
 
-  async function loadCatalog() {
-    const request = ++catalogRequest;
+  function catalogError(message) {
+    clearTimeout(catalogTimer);
+    $('refresh-catalog').disabled = false;
+    $('catalog-error').hidden = false;
+    $('catalog-error-detail').textContent = message || '请检查网络后重试；已下载的游戏仍可离线游玩。';
+    if (!catalog) $('count').textContent = '游戏库未加载';
+  }
+
+  function loadCatalog(refresh = false) {
+    clearTimeout(catalogTimer);
     $('catalog-error').hidden = true;
-    $('count').textContent = '正在加载游戏库…';
-    try {
-      const bundled = await readJson('catalog.json');
-      if (request !== catalogRequest) return;
-      for (const id of bundled.retiredIds || []) if (typeof id === 'string') retired.add(id);
-      installCatalog(bundled);
-    } catch {
-      if (request !== catalogRequest) return;
-      $('catalog-error').hidden = false;
-      $('count').textContent = '游戏库未加载';
+    $('refresh-catalog').disabled = true;
+    if (!catalog) $('count').textContent = '正在加载游戏库…';
+    // The native host owns the catalog and downloads, including offline inventory.
+    catalogTimer = setTimeout(() => catalogError('游戏库暂未响应，请重试。'), 20000);
+    if (!nativeRequest({op: refresh ? 'refresh' : 'bootstrap'})) {
+      catalogError('无法连接下载服务，请关闭后重新打开应用。');
     }
-    try {
-      const latest = await readJson(remoteCatalog);
-      if (request === catalogRequest) installCatalog(latest);
-    } catch { /* The packaged catalog remains usable when the update service is offline. */ }
+  }
+
+  function formatBytes(bytes) {
+    const value = Number.isFinite(bytes) ? Math.max(0, bytes) : 0;
+    if (value < 1024) return `${Math.round(value)} B`;
+    if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+    return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function gameBytes(game) {
+    return [...(catalog.shared || []), ...game.files].reduce((sum, file) =>
+      sum + (Number.isFinite(file.bytes) ? Math.max(0, file.bytes) : 0), 0);
+  }
+
+  function browserControllers() {
+    try { return Array.from(navigator.getGamepads?.() || []).filter(pad => pad?.connected); }
+    catch { return []; }
+  }
+
+  function updateControllerStatus() {
+    const pads = browserControllers();
+    const devices = pads.length ? pads.map(pad => String(pad.id || '外接手柄'))
+      : nativeControllers.map(device => String(device.name || '外接手柄'));
+    const external = devices.length
+      ? `已连接 ${devices.length} 个外接手柄：${devices.join('、')}。具体操作以游戏支持为准。`
+      : '未连接外接手柄，可使用屏幕手柄。';
+    $('library-controller-status').textContent = `屏幕手柄可用 · ${external}`;
+    $('player-controller-status').textContent = current
+      ? `${current.touch ? (playable() ? '屏幕手柄已就绪' : '屏幕手柄等待游戏就绪') : '屏幕手柄已隐藏'} · ${external}`
+      : external;
   }
 
   function renderCategories() {
@@ -76,7 +104,8 @@
     if (!catalog) return;
     const term = $('search').value.trim().toLocaleLowerCase();
     const games = catalog.games.filter(game => (!selectedCategory || game.category === selectedCategory) &&
-      [game.zh, game.en, game.author || ''].some(text => text.toLocaleLowerCase().includes(term)));
+      [game.zh, game.en, game.author || ''].some(text => text.toLocaleLowerCase().includes(term)))
+      .sort((a, b) => Number(installed.has(b.id)) - Number(installed.has(a.id)));
     $('count').textContent = `${games.length} 款游戏`;
     $('no-results').hidden = games.length > 0;
     const cards = games.map(game => {
@@ -89,7 +118,8 @@
       fallback.textContent = game.zh.slice(0, 1);
       fallback.setAttribute('aria-hidden', 'true');
       const image = document.createElement('img');
-      image.src = pages + game.id + '/thumb.png';
+      image.src = installed.has(game.id)
+        ? `${gameOrigin}/${game.id}/web/${game.id}/thumb.png` : covers + game.id + '/thumb.png';
       image.alt = '';
       image.loading = 'lazy';
       image.addEventListener('error', () => image.remove(), {once: true});
@@ -100,7 +130,10 @@
       title.textContent = game.zh;
       const author = document.createElement('small');
       author.textContent = game.author || game.en;
-      copy.append(title, author);
+      const status = document.createElement('span');
+      status.className = installed.has(game.id) ? 'download-status installed' : 'download-status';
+      status.textContent = installed.has(game.id) ? '已下载 · 离线游玩' : `下载并游玩 · ${formatBytes(gameBytes(game))}`;
+      copy.append(title, author, status);
       button.append(cover, copy);
       button.addEventListener('click', () => openGame(game));
       return button;
@@ -109,12 +142,12 @@
   }
 
   function sendState() {
-    if (!current?.ready) return;
+    if (!current?.ready || !current.frame) return;
     current.frame.contentWindow.postMessage({type: 'puretv:controller-state', state: current.controls.snapshot()}, gameOrigin);
   }
 
   function sendActivity(active) {
-    if (!current?.ready) return;
+    if (!current?.ready || !current.frame) return;
     current.frame.contentWindow.postMessage({type: 'puretv:game-activity', active}, gameOrigin);
   }
 
@@ -130,32 +163,124 @@
     sendState();
   }
 
+  function playable() {
+    return current?.ready && current.loaded && !current.failed;
+  }
+
+  function updateControls() {
+    const enabled = Boolean(playable() && !paused && !document.hidden);
+    current.controls.setActive(enabled);
+    $('touch-controls').hidden = !current.touch;
+    $('touch-controls').classList.toggle('pending', !enabled);
+    $('touch-controls').setAttribute('aria-disabled', String(!enabled));
+    $('stick').setAttribute('aria-disabled', String(!enabled));
+    document.querySelectorAll('[data-key]').forEach(button => { button.disabled = !enabled; });
+    updateControllerStatus();
+  }
+
   function setTouch(visible) {
     if (!current) return;
     current.touch = visible;
     current.controls.setConnected(visible);
     resetVisuals();
-    $('touch-controls').hidden = !visible;
+    updateControls();
     $('toggle-controls').textContent = visible ? '隐藏手柄' : '显示手柄';
     $('toggle-controls').setAttribute('aria-pressed', String(visible));
-    $('control-hint').hidden = !visible || !current.ready;
+    $('control-hint').hidden = !visible || !playable();
     sendState();
     focusGame();
   }
 
   function focusGame() {
-    if (current && !paused && !document.hidden) {
+    if (playable() && !paused && !document.hidden) {
       current.frame.focus({preventScroll: true});
       current.frame.contentWindow.focus();
     }
   }
 
+  function loadingStatus() {
+    if (!current || current.failed || current.revealed) return;
+    const progress = $('load-progress');
+    progress.removeAttribute('value');
+    $('download-progress').hidden = true;
+    if (current.preparing) {
+      const download = current.download;
+      const phase = download?.phase || 'checking';
+      $('loading-title').textContent = phase === 'downloading' ? '正在下载游戏…'
+        : phase === 'verifying' ? '正在校验游戏文件…' : '正在检查本地游戏…';
+      $('loading-detail').textContent = phase === 'downloading' ? '完整下载后可离线游玩，返回游戏库将取消本次下载。'
+        : phase === 'verifying' ? '下载完成，正在确认文件完整性。' : '已下载的游戏将从手机直接启动。';
+      if (download && Number.isFinite(download.totalBytes) && download.totalBytes > 0 && phase !== 'checking') {
+        const bytes = Math.min(download.totalBytes, Math.max(0, Number(download.downloadedBytes) || 0));
+        progress.max = download.totalBytes;
+        progress.value = bytes;
+        const percent = Math.floor(bytes / download.totalBytes * 100);
+        const files = Number.isInteger(download.totalFiles) && download.totalFiles > 0
+          ? ` · ${Math.min(download.totalFiles, Math.max(0, Number(download.completedFiles) || 0))}/${download.totalFiles} 个文件` : '';
+        $('download-progress').textContent = `${percent}% · ${formatBytes(bytes)} / ${formatBytes(download.totalBytes)}${files}`;
+        $('download-progress').hidden = false;
+      }
+    } else {
+      $('loading-title').textContent = current.loaded ? '正在准备游戏…' : '正在打开已下载游戏…';
+      $('loading-detail').textContent = current.loaded ? '本地页面已载入，正在等待游戏响应。' : '正在从手机读取游戏文件。';
+      if (current.stageElapsed >= 15000) $('loading-detail').textContent += ' 当前启动较慢，可继续等待或重试。';
+    }
+    $('loading-elapsed').textContent = `已等待 ${Math.floor(current.elapsed / 1000)} 秒`;
+    progress.setAttribute('aria-label', $('loading-title').textContent);
+  }
+
+  function failGame(title, detail) {
+    if (!current || current.failed || current.revealed) return;
+    current.failed = true;
+    clearInterval(current.loadingTimer);
+    $('loading').hidden = true;
+    $('game-error').hidden = false;
+    $('game-error-title').textContent = title;
+    $('game-error-detail').textContent = detail;
+    $('control-hint').hidden = true;
+    cancelInput();
+    updateControls();
+    sendState();
+  }
+
+  function loadError(error) {
+    if (!current?.frame || error?.url !== current.url) return;
+    const code = Number.isInteger(error.code) ? error.code : 0;
+    if (error.kind === 'http') {
+      failGame('本地游戏文件无法打开', `资源返回 HTTP ${code}。请重试以重新检查游戏文件。`);
+    } else if (error.kind === 'tls') {
+      failGame('无法建立安全连接', '请检查手机日期和时间，或更换网络后重试。');
+    } else if (error.kind === 'network') {
+      const reason = code === -2 ? '无法解析游戏服务器地址。'
+        : code === -8 ? '连接游戏服务器超时。'
+          : '无法连接游戏服务器。';
+      failGame('游戏加载失败', `${reason}请检查网络，尝试切换 Wi-Fi／移动网络后重试。（错误 ${code}）`);
+    }
+  }
+
+  function tickLoading() {
+    if (!current || current.failed || current.revealed) return;
+    const now = performance.now();
+    const delta = Math.max(0, now - current.lastTick);
+    current.lastTick = now;
+    if (paused || document.hidden) return;
+    current.elapsed += delta;
+    current.stageElapsed += delta;
+    loadingStatus();
+    if (!current.preparing && current.stageElapsed >= (current.loaded ? 45000 : 120000)) {
+      failGame(current.loaded ? '游戏未响应' : '游戏加载超时', current.loaded
+        ? '页面已载入，但游戏未能启动。请重试；若仍失败，请更新 Android System WebView 或尝试其他游戏。'
+        : '本地游戏资源长时间未能载入。请重试以重新检查文件，或尝试其他游戏。');
+    }
+  }
+
   function revealGame() {
-    if (!current?.ready || !current.loaded) return;
-    clearTimeout(current.timeout);
+    if (!playable() || current.revealed) return;
+    current.revealed = true;
+    clearInterval(current.loadingTimer);
     $('loading').hidden = true;
     $('game-error').hidden = true;
-    $('touch-controls').hidden = !current.touch;
+    updateControls();
     $('control-hint').hidden = !current.touch;
     focusGame();
     sendState();
@@ -163,45 +288,92 @@
     current.hintTimeout = setTimeout(() => { $('control-hint').hidden = true; }, 6500);
   }
 
-  function openGame(game) {
-    closeGame();
+  function preparedGame(url) {
+    const expected = `${gameOrigin}/${current.game.id}/web/${current.game.id}/tv.html`;
+    if (url !== expected) {
+      failGame('游戏文件无法打开', '游戏入口不正确，请重试以重新检查文件。');
+      return;
+    }
+    current.preparing = false;
+    current.stageElapsed = 0;
+    current.lastTick = performance.now();
+    installed.add(current.game.id);
+    renderGames();
     const frame = document.createElement('iframe');
-    frame.title = game.zh;
-    // The Activity already fills the display; iframe fullscreen would hide the touch controls.
+    frame.title = current.game.zh;
     frame.allow = "autoplay; gamepad; fullscreen 'none'";
-    // Remote games can run scripts and retain saves, but cannot navigate the app or open popups.
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
-    const controls = MobileControls.create(`phone-${Date.now()}-${++sequence}`);
-    current = {game, frame, controls, ready: false, loaded: false, touch: true};
+    current.frame = frame;
+    current.url = `${url}?lang=zh&playlinkAttempt=${current.requestId}`;
     const active = current;
-    controls.setActive(!paused && !document.hidden);
+    frame.addEventListener('load', () => {
+      if (current !== active || current.failed || current.loaded) return;
+      tickLoading();
+      current.loaded = true;
+      current.stageElapsed = 0;
+      loadingStatus();
+      revealGame();
+    });
+    frame.src = current.url;
+    $('frame-container').append(frame);
+    loadingStatus();
+  }
+
+  function nativeEvent(event) {
+    if (event?.type === 'catalog') {
+      try {
+        if (!validCatalog(event.catalog)) throw new Error('Invalid catalog');
+        installed.clear();
+        for (const id of event.installed || []) if (typeof id === 'string') installed.add(id);
+        installCatalog(event.catalog);
+        clearTimeout(catalogTimer);
+        $('refresh-catalog').disabled = false;
+      } catch { catalogError('游戏目录无法读取，请重试。'); }
+      return;
+    }
+    if (event?.type === 'catalog-error') { catalogError(event.message); return; }
+    if (event?.type === 'controllers') {
+      nativeControllers = Array.isArray(event.devices) ? event.devices.filter(device => device && typeof device.name === 'string') : [];
+      updateControllerStatus();
+      return;
+    }
+    if (!current || current.failed || !current.preparing || event?.id !== current.game.id || event.requestId !== current.requestId) return;
+    if (event.type === 'download' && ['checking', 'downloading', 'verifying'].includes(event.phase)) {
+      current.download = event;
+      loadingStatus();
+    } else if (event.type === 'prepared') {
+      preparedGame(event.url);
+    } else if (event.type === 'download-error') {
+      failGame('游戏下载未完成', `${event.message || '无法完成游戏下载。'} 请检查网络和手机存储空间后重试。`);
+    }
+  }
+
+  function openGame(game) {
+    const touch = current?.touch ?? true;
+    closeGame();
+    const requestId = `${Date.now()}-${++sequence}`;
+    const controls = MobileControls.create(`phone-${requestId}`);
+    current = {game, frame: null, controls, requestId, ready: false, loaded: false, touch,
+      preparing: true, failed: false, revealed: false, elapsed: 0, stageElapsed: 0, lastTick: performance.now()};
+    controls.setConnected(touch);
+    controls.setActive(false);
     $('library').hidden = true;
     $('player').hidden = false;
     $('loading').hidden = false;
     $('game-error').hidden = true;
-    $('touch-controls').hidden = true;
+    updateControls();
     $('control-hint').hidden = true;
     $('game-title').textContent = game.zh;
-    $('toggle-controls').textContent = '隐藏手柄';
-    $('toggle-controls').setAttribute('aria-pressed', 'true');
+    $('toggle-controls').textContent = touch ? '隐藏手柄' : '显示手柄';
+    $('toggle-controls').setAttribute('aria-pressed', String(touch));
     document.body.classList.add('playing');
     document.title = 'PlayLink · game';
-    frame.addEventListener('load', () => {
-      if (current !== active) return;
-      current.loaded = true;
-      revealGame();
-    });
-    frame.src = pages + game.id + '/tv.html?lang=zh';
-    $('frame-container').append(frame);
-    current.timeout = setTimeout(() => {
-      if (current !== active) return;
-      $('loading').hidden = true;
-      $('game-error').hidden = false;
-      cancelInput();
-    }, 30000);
-    try {
-      if (Array.from(navigator.getGamepads?.() || []).some(pad => pad?.connected)) setTouch(false);
-    } catch { /* A connected controller can also hide the overlay with the toolbar. */ }
+    loadingStatus();
+    current.loadingTimer = setInterval(tickLoading, 1000);
+    if (browserControllers().length) setTouch(false);
+    if (!nativeRequest({op: 'prepare', id: game.id, requestId})) {
+      failGame('无法启动下载', '下载服务暂不可用，请关闭后重新打开应用。');
+    }
   }
 
   function closeGame() {
@@ -209,42 +381,48 @@
     current.controls.setActive(false);
     sendState();
     sendActivity(false);
-    clearTimeout(current.timeout);
+    clearInterval(current.loadingTimer);
     clearTimeout(current.hintTimeout);
-    current.frame.remove();
+    if (current.preparing) nativeRequest({op: 'cancel', requestId: current.requestId});
+    current.frame?.remove();
     current = null;
     resetVisuals();
     $('player').hidden = true;
     $('library').hidden = false;
     document.body.classList.remove('playing');
     document.title = 'PlayLink';
+    updateControllerStatus();
     return true;
   }
 
   function setPaused(value) {
     paused = value;
     if (!current) return;
-    current.controls.setActive(!paused && !document.hidden);
+    current.lastTick = performance.now();
+    updateControls();
     resetVisuals();
     sendState();
     sendActivity(!paused && !document.hidden);
     if (!paused) focusGame();
   }
 
-  window.PlayLinkMobile = Object.freeze({pause: () => setPaused(true), resume: () => setPaused(false), back: closeGame});
+  window.PlayLinkMobile = Object.freeze({pause: () => setPaused(true), resume: () => setPaused(false), back: closeGame, loadError, nativeEvent});
   window.addEventListener('message', event => {
-    if (!current || event.source !== current.frame.contentWindow || event.origin !== gameOrigin) return;
+    if (!current?.frame || event.source !== current.frame.contentWindow || event.origin !== gameOrigin) return;
     if (event.data?.type === 'puretv:game-exit') closeGame();
-    else if (event.data?.type === 'puretv:game-ready') {
+    else if (event.data?.type === 'puretv:game-ready' && !current.failed) {
       current.ready = true;
       current.controls.cancel();
+      resetVisuals();
+      loadingStatus();
       sendState(); // Always publish a neutral baseline before the first press.
       revealGame();
     }
   });
   document.addEventListener('visibilitychange', () => {
     if (current) {
-      current.controls.setActive(!paused && !document.hidden);
+      current.lastTick = performance.now();
+      updateControls();
       resetVisuals();
       sendState();
       sendActivity(!paused && !document.hidden);
@@ -252,17 +430,21 @@
     }
   });
   window.addEventListener('pagehide', () => setPaused(true));
-  window.addEventListener('gamepadconnected', () => { if (current) setTouch(false); });
+  window.addEventListener('gamepadconnected', () => {
+    if (current) setTouch(false);
+    updateControllerStatus();
+  });
   window.addEventListener('gamepaddisconnected', () => {
     try {
       if (current && !Array.from(navigator.getGamepads?.() || []).some(pad => pad?.connected)) setTouch(true);
     } catch { /* Manual overlay toggle stays available. */ }
+    updateControllerStatus();
   });
 
   for (const button of document.querySelectorAll('[data-key]')) {
     button.addEventListener('pointerdown', event => {
       event.preventDefault(); // Keep focus inside the game; its SDK cancels input on blur.
-      if (!current?.ready || !current.touch || paused || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      if (!playable() || !current.touch || paused || document.hidden || (event.pointerType === 'mouse' && event.button !== 0)) return;
       button.setPointerCapture(event.pointerId);
       focusGame();
       current.controls.set(`button-${event.pointerId}`, [button.dataset.key]);
@@ -295,7 +477,7 @@
   }
   stick.addEventListener('pointerdown', event => {
     event.preventDefault();
-    if (!current?.ready || !current.touch || paused || stickPointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    if (!playable() || !current.touch || paused || document.hidden || stickPointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
     stickPointer = event.pointerId;
     stick.setPointerCapture(event.pointerId);
     focusGame();
@@ -315,9 +497,11 @@
   stick.addEventListener('contextmenu', event => event.preventDefault());
 
   $('search').addEventListener('input', renderGames);
-  $('retry-catalog').addEventListener('click', loadCatalog);
-  for (const id of ['exit-game', 'return-library']) $(id).addEventListener('click', closeGame);
-  for (const id of ['reload-game', 'retry-game']) $(id).addEventListener('click', () => { if (current) openGame(current.game); });
+  $('retry-catalog').addEventListener('click', () => loadCatalog(Boolean(catalog)));
+  $('refresh-catalog').addEventListener('click', () => loadCatalog(true));
+  for (const id of ['exit-game', 'return-library', 'cancel-loading']) $(id).addEventListener('click', closeGame);
+  for (const id of ['reload-game', 'retry-game', 'retry-loading']) $(id).addEventListener('click', () => { if (current) openGame(current.game); });
   $('toggle-controls').addEventListener('click', () => { if (current) setTouch(!current.touch); });
+  updateControllerStatus();
   loadCatalog();
 })();
