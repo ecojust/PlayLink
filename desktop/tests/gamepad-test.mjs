@@ -16,6 +16,39 @@ async function expectPressed(dialog, label, pressed) {
 }
 
 export async function checkGamepadTest(check, withoutAdb) {
+  await check('gamepad tester recovers from read failures without reopening and cancels retries on close', async page => {
+    await page.evaluate(() => {
+      window.padReadFails = false;
+      window.polls = 0;
+      window.pads = [{index:0, id:'Wireless Controller Extended Gamepad', connected:true, mapping:'standard',
+        buttons:Array.from({length:17}, () => ({pressed:false, value:0})), axes:[0, 0, 0, 0]}];
+      Object.defineProperty(navigator, 'getGamepads', {value:() => {
+        window.polls++;
+        if (window.padReadFails) throw new Error('Temporary controller read failure');
+        return window.pads;
+      }});
+    });
+    await openTester(page);
+    const dialog = tester(page);
+    await dialog.locator('[data-gamepad-hint]').filter({hasText:'已连接 · #1'}).waitFor();
+    await page.evaluate(() => { window.pads[0].buttons[0] = {pressed:true, value:1}; });
+    await expectPressed(dialog, 'A', true);
+    await page.evaluate(() => { window.padReadFails = true; });
+    await dialog.getByText('当前环境无法读取 USB 或蓝牙手柄。').waitFor();
+    await expectPressed(dialog, 'A', false);
+    await page.evaluate(() => { window.padReadFails = false; });
+    await expectPressed(dialog, 'A', true);
+    // A recovered read with no devices restores the ordinary connection hint.
+    await page.evaluate(() => { window.pads = []; });
+    await dialog.getByText('连接 USB 或蓝牙手柄，再按任意键开始测试。').waitFor();
+    await page.evaluate(() => { window.padReadFails = true; });
+    await dialog.getByText('当前环境无法读取 USB 或蓝牙手柄。').waitFor();
+    await dialog.locator('[data-close-gamepad]').click();
+    const polls = await page.evaluate(() => window.polls);
+    await page.waitForTimeout(650);
+    assert.equal(await page.evaluate(() => window.polls), polls, 'Closing cancels the pending retry');
+  }, null);
+
   await check('gamepad tester calibrates an unknown controller and saves only a complete released sequence', async page => {
     await page.evaluate(() => {
       window.pads = [{index:0, id:'Hello Kitty Wireless Controller', connected:true, mapping:'',
