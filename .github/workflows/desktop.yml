@@ -64,6 +64,7 @@ jobs:
             /tools/sign_android_client.py
             /tools/resource_catalog.py
             /tools/tests/test_client_release*.py
+            /android/tests/run-tv-device-checks.sh
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

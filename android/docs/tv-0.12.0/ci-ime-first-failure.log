@@ -1,0 +1,440 @@
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	﻿2026-12-06T17:35:14.6608749Z ##[group]Run reactivecircus/android-emulator-runner@v2
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6609136Z with:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6609395Z   api-level: 36
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6609689Z   target: android-tv
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6610087Z   arch: x86_64
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6610603Z   profile: tv_1080p
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6610919Z   disable-animations: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6611374Z   emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6612058Z   script: adb shell settings put secure show_ime_with_hard_keyboard 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	./android/gradlew --no-daemon -p android :tv:connectedDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6612595Z   cores: 2
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6612868Z   avd-name: test
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6613152Z   force-avd-creation: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6613449Z   emulator-boot-timeout: 600
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6613757Z   emulator-port: 5554
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6614058Z   disable-spellchecker: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6614529Z   disable-linux-hw-accel: auto
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6614933Z   enable-hw-keyboard: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6615241Z   channel: stable
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6615512Z env:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6615847Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6616331Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6616767Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6617121Z   GRADLE_USER_HOME: /home/runner/.gradle
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6617441Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6617783Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6618236Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6618708Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6619050Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6619375Z   ANDROID_HOME: /usr/local/lib/android/sdk
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6619715Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.6620047Z ##[endgroup]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7055995Z ##[group]Configure emulator
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7057611Z API level: 36
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7057984Z System image API level: 36
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7058397Z target: android-tv
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7058843Z CPU architecture: x86_64
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7059305Z Hardware profile: tv_1080p
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7060005Z Cores: 2
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7060466Z RAM size: 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7060807Z Heap size: 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7061168Z SD card path or size: 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7061497Z Disk size: 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7061819Z AVD name: test
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7062180Z force avd creation: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7062540Z Emulator boot timeout: 600
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7062840Z emulator port: 5554
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7063335Z emulator options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7063915Z disable animations: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7064319Z disable spellchecker: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7064716Z disable Linux hardware acceleration: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7065082Z enable hardware keyboard: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7065451Z Channel: 0 (stable)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7065723Z Script:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7066067Z adb shell settings put secure show_ime_with_hard_keyboard 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7066565Z ./android/gradlew --no-daemon -p android :tv:connectedDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7066988Z Pre emulator launch script:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7067502Z ##[endgroup]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7068077Z ##[group]Install Android SDK
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:14.7094628Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:17.9112923Z Installing latest build tools, platform tools, and platform.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:17.9124137Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-36'> /dev/null
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:19.0107768Z Installing latest emulator.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:19.0118844Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:26.0290654Z Installing system images.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:35:26.0301454Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-36;android-tv;x86_64' --channel=0 > /dev/null
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.0496720Z ##[endgroup]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.0499227Z ##[group]Create AVD
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.0499789Z Creating AVD.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.0512308Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-36;android-tv;x86_64' --device 'tv_1080p'
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.5834773Z Loading local repository...                                                     
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.5835881Z [=========                              ] 25% Loading local repository...       
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.5836740Z [=========                              ] 25% Fetch remote repository...        
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.5837494Z [=======================================] 100% Fetch remote repository...       
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:16.8421895Z Auto-selecting single ABI x86_64
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1373450Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1391876Z ##[endgroup]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1393317Z ##[group]Launch Emulator
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1393857Z Starting emulator.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1403265Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none &
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1495029Z INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1495781Z INFO         | Graphics backend: gfxstream
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1496363Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-36/android-tv/x86_64/
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1881478Z INFO         | Saving last run QEMU version for the AVD to 2
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1882285Z INFO         | Guest usage of host flag 'VulkanVirtualQueue' will be ignored.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1883194Z ##############################################################################
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1883749Z ##                        WARNING - ACTION REQUIRED                         ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1884277Z ##  Consider using the '-metrics-collection' flag to help improve the       ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1884818Z ##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1885359Z ##  flag to bypass this warning and turn off the metrics collection.        ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1885885Z ##  In a future release this warning will turn into a one-time blocking     ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1886413Z ##  prompt to ask for explicit user input regarding metrics collection.     ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1886882Z ##                                                                          ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1887364Z ##  Please see '-help-metrics-collection' for more details. You can use     ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1887915Z ##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1888439Z ##  data is being collected by emulator as part of usage statistics.        ##
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1888910Z ##############################################################################
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1889324Z INFO         | Guest GLES Driver: Auto (ext controls)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1889915Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1890617Z INFO         | Checking system compatibility:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1891194Z INFO         |   Checking: hasSufficientDiskSpace
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1891870Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1892518Z INFO         |   Checking: hasSufficientHwGpu
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1893199Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1893843Z INFO         |   Checking: hasSufficientSystem
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1894497Z INFO         |      Ok: System requirements to run avd: `test` are met
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.1895944Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6374667Z ERROR        | Unable to connect to adb daemon on port: 5037
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6398474Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2844
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6399153Z INFO         | Initializing gfxstream backend
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6407816Z INFO         | startOpenglesRendererImpl: gpu info
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6408328Z INFO         | 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6410180Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6411156Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6412478Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6413466Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6414378Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6415110Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6894364Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.6895303Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7357643Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7383081Z INFO         | SharedLibrary::open for [libX11]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7383692Z WARNING      | Could not open libX11.so, try libX11.so.6
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7384305Z INFO         | SharedLibrary::open for [libX11.so.6]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7384830Z INFO         | SharedLibrary::open for [libX11-xcb]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7385358Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7385862Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7401777Z INFO         | queryConfigs: Host EGL config 0x10 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7402279Z INFO         | queryConfigs: Host EGL config 0x11 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7402804Z INFO         | queryConfigs: Host EGL config 0x12 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7403283Z INFO         | queryConfigs: Host EGL config 0x13 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7403786Z INFO         | queryConfigs: Host EGL config 0x14 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7404265Z INFO         | queryConfigs: Host EGL config 0x15 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7404768Z INFO         | queryConfigs: Host EGL config 0x17 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7676140Z INFO         | queryConfigs: Host EGL config 0x18 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7698958Z INFO         | queryConfigs: Host EGL config 0x19 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7699770Z INFO         | queryConfigs: Host EGL config 0x1a was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7700661Z INFO         | queryConfigs: Host EGL config 0x1b was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7701331Z INFO         | queryConfigs: Host EGL config 0x1c was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7702074Z INFO         | queryConfigs: Host EGL config 0x1d was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7702702Z INFO         | queryConfigs: Host EGL config 0x1e was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7703330Z INFO         | queryConfigs: Host EGL config 0x1f was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7703953Z INFO         | queryConfigs: Host EGL config 0x21 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7704572Z INFO         | queryConfigs: Host EGL config 0x22 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7705185Z INFO         | queryConfigs: Host EGL config 0x23 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7705826Z INFO         | queryConfigs: Host EGL config 0x24 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7706645Z INFO         | queryConfigs: Host EGL config 0x25 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7707308Z INFO         | queryConfigs: Host EGL config 0x26 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7707928Z INFO         | queryConfigs: Host EGL config 0x27 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7708651Z INFO         | queryConfigs: Host EGL config 0x28 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7709307Z INFO         | queryConfigs: Host EGL config 0x29 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7709939Z INFO         | queryConfigs: Host EGL config 0x2a was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7710771Z INFO         | queryConfigs: Host EGL config 0x2b was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7711421Z INFO         | queryConfigs: Host EGL config 0x2c was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7712128Z INFO         | queryConfigs: Host EGL config 0x2d was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7712755Z INFO         | queryConfigs: Host EGL config 0x2e was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7713571Z INFO         | queryConfigs: Host EGL config 0x2f was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7714208Z INFO         | queryConfigs: Host EGL config 0x30 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7714826Z INFO         | queryConfigs: Host EGL config 0x31 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7715458Z INFO         | queryConfigs: Host EGL config 0x32 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7716046Z INFO         | queryConfigs: Host EGL config 0x33 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7716660Z INFO         | queryConfigs: Host EGL config 0x35 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7717271Z INFO         | queryConfigs: Host EGL config 0x36 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7717869Z INFO         | queryConfigs: Host EGL config 0x37 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7718486Z INFO         | queryConfigs: Host EGL config 0x38 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7719104Z INFO         | queryConfigs: Host EGL config 0x39 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7719675Z INFO         | queryConfigs: Host EGL config 0x3a was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7720242Z INFO         | queryConfigs: Host EGL config 0x3b was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7721010Z INFO         | queryConfigs: Host EGL config 0x3c was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7721706Z INFO         | queryConfigs: Host EGL config 0x3d was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7722272Z INFO         | queryConfigs: Host EGL config 0x3f was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7722837Z INFO         | queryConfigs: Host EGL config 0x40 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7723465Z INFO         | queryConfigs: Host EGL config 0x41 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7724040Z INFO         | queryConfigs: Host EGL config 0x42 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7724604Z INFO         | queryConfigs: Host EGL config 0x43 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7725135Z INFO         | queryConfigs: Host EGL config 0x44 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7725675Z INFO         | queryConfigs: Host EGL config 0x45 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7726186Z INFO         | queryConfigs: Host EGL config 0x46 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7726705Z INFO         | queryConfigs: Host EGL config 0x47 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7727255Z INFO         | queryConfigs: Host EGL config 0x48 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7727841Z INFO         | queryConfigs: Host EGL config 0x49 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7728359Z INFO         | queryConfigs: Host EGL config 0x4a was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7728894Z INFO         | queryConfigs: Host EGL config 0x4b was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7729468Z INFO         | queryConfigs: Host EGL config 0x1 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7730083Z INFO         | queryConfigs: Host EGL config 0x2 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7730883Z INFO         | queryConfigs: Host EGL config 0x3 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7731405Z INFO         | queryConfigs: Host EGL config 0x5 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7731935Z INFO         | queryConfigs: Host EGL config 0x6 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7732505Z INFO         | queryConfigs: Host EGL config 0x7 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7733093Z INFO         | queryConfigs: Host EGL config 0x8 was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7738375Z INFO         | queryConfigs: Host EGL config 0xa was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7739093Z INFO         | queryConfigs: Host EGL config 0xb was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7739750Z INFO         | queryConfigs: Host EGL config 0xc was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7740604Z INFO         | queryConfigs: Host EGL config 0xd was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7741271Z INFO         | queryConfigs: Host EGL config 0xe was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7741963Z INFO         | queryConfigs: Host EGL config 0xf was not added
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7742521Z INFO         | Initializing VkEmulation features:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7743678Z INFO         |     glInteropSupported: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7744218Z INFO         |     useDeferredCommands: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7744715Z INFO         |     createResourceWithRequirements: true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7745245Z INFO         |     useVulkanComposition: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7745957Z INFO         |     useVulkanNativeSwapchain: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7746456Z INFO         |     enable guestRenderDoc: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7746963Z INFO         |     enable Ycbcr emulation: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7747433Z INFO         |     guestVulkanOnly: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7747871Z INFO         |     useDedicatedAllocations: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7748470Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7749042Z INFO         |     enableProtectedMemoryEmulation: false
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7750499Z INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7751919Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7752499Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7753150Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7755296Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7756978Z INFO         | Graphics Device Extensions N/A
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7757330Z INFO         | Disabling sparse binding feature support
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7760613Z INFO         | Sending adb public key [QAAAAJXUXyNDqQGOy078TDAejjIBunYib/3k7lhH74Lk/hmoPfI5FwdOky5DVEouVbG4G6/NHCwRf0P5aVxH5+zRUerbUwKA7AbzSNOOgImanqqWkkfwPbJ8yBG7GZ8X5Nox1MDQT1pvhYywWo5UVZwc2HpdRskbfbQ7EU/yeevqWEi9F4MnIfL9YkfUJp2GxUF86kri7RfiBaRitTzMEBVn9kybRQDp3fjcX0ZCSOiEX+BRMAYHpBrO9/xy/ZR1x1H+ZRlW6N1oGFQjRAYB/Pb+8pxJQjvUbs0Rqg/fshPTyNIR8MchQ5CD82jjKkRIblrwHD+M0qo8VmHqq2JFD9RcT4x3EhnEDiVKf1fa9wXgeq/pM0OPvKtSld/X68rzprjPp2xqX6fIzoyxzP5KgEqVDtySGg82zVMWz+gTkn7ouCs2J5QKhM74MEQ2iPK8Ozvir91DQceRApwIbE2GaPdRvnrHt0SkIxApqEJKeaY1X9TvSfX+dIYGIWwc47BEHdBWGXJ6JAMMyQdSpzbElH87NJNuOnSmnGUOSfat4FRk7+5As8d93PS9SC5hi/gO1aiIIT13I7pd4pbsS8yL0tHC2kEAtYa2OQqRM+EPu8vUuxblws8o5vqaffKaPiwc8tcZ3OFga7/oLZC0ANcFLBWPSUmWR1GggwXwVJnQ6nlNkye7pJKWdAEAAQA= runner@unknown]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7763058Z INFO         | Userspace boot properties:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7763457Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7763847Z INFO         |   androidboot.dalvik.vm.heapsize=384m
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7764185Z INFO         |   androidboot.debug.hwui.renderer=skiagl
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7764688Z INFO         |   androidboot.debug.sf.nobootanimation=1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7765081Z INFO         |   androidboot.hardware=ranchu
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7765404Z INFO         |   androidboot.hardware.gltransport=pipe
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7765788Z INFO         |   androidboot.hardware.vulkan=ranchu
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7766184Z INFO         |   androidboot.logcat=*:V
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7766586Z INFO         |   androidboot.opengles.version=196608
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7766964Z INFO         |   androidboot.qemu=1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7770594Z INFO         |   androidboot.qemu.adb.pubkey=QAAAAJXUXyNDqQGOy078TDAejjIBunYib/3k7lhH74Lk/hmoPfI5FwdOky5DVEouVbG4G6/NHCwRf0P5aVxH5+zRUerbUwKA7AbzSNOOgImanqqWkkfwPbJ8yBG7GZ8X5Nox1MDQT1pvhYywWo5UVZwc2HpdRskbfbQ7EU/yeevqWEi9F4MnIfL9YkfUJp2GxUF86kri7RfiBaRitTzMEBVn9kybRQDp3fjcX0ZCSOiEX+BRMAYHpBrO9/xy/ZR1x1H+ZRlW6N1oGFQjRAYB/Pb+8pxJQjvUbs0Rqg/fshPTyNIR8MchQ5CD82jjKkRIblrwHD+M0qo8VmHqq2JFD9RcT4x3EhnEDiVKf1fa9wXgeq/pM0OPvKtSld/X68rzprjPp2xqX6fIzoyxzP5KgEqVDtySGg82zVMWz+gTkn7ouCs2J5QKhM74MEQ2iPK8Ozvir91DQceRApwIbE2GaPdRvnrHt0SkIxApqEJKeaY1X9TvSfX+dIYGIWwc47BEHdBWGXJ6JAMMyQdSpzbElH87NJNuOnSmnGUOSfat4FRk7+5As8d93PS9SC5hi/gO1aiIIT13I7pd4pbsS8yL0tHC2kEAtYa2OQqRM+EPu8vUuxblws8o5vqaffKaPiwc8tcZ3OFga7/oLZC0ANcFLBWPSUmWR1GggwXwVJnQ6nlNkye7pJKWdAEAAQA= runner@unknown
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7773693Z INFO         |   androidboot.qemu.avd_name=test
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7774090Z INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7774442Z INFO         |   androidboot.qemu.camera_protocol_ver=1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7774820Z INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7775194Z INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7775590Z INFO         |   androidboot.qemu.gltransport.name=pipe
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7775918Z INFO         |   androidboot.qemu.hwcodec.avcdec=2
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7776283Z INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7776640Z INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7777062Z INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7777423Z INFO         |   androidboot.qemu.skin=1920x1080
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7777760Z INFO         |   androidboot.qemu.virtiowifi=1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7778050Z INFO         |   androidboot.qemu.vsync=60
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7778359Z INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7778863Z INFO         |   androidboot.vbmeta.digest=911f6c6d410dac0830bce6b3a0270b413fd87dde7bca82d8dcf4ce2049c6a8a8
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7779335Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7779626Z INFO         |   androidboot.vbmeta.size=6720
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7779944Z INFO         |   androidboot.veritymode=enforcing
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.7780849Z WARNING: cannnot unmap ptr 0x7ff824a01000 as it is in the protected range from 0x7ff7c4a00000 to 0x7ff824c00000
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:17.8027712Z INFO         | Monitoring duration of emulator setup.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7816801Z INFO         | Activated packet streamer for uwb emulation
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7817471Z INFO         | Activated packet streamer for bluetooth emulation
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7817873Z INFO         | Successfully initialized netsim WiFi
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7856896Z INFO         | Setting display: 0 configuration to: 1920x1080, dpi: 320x320 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7857392Z INFO         | setDisplayActiveConfig: id:0, 1920x1080
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7857778Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7923071Z INFO         | Loading snapshot 'default_boot'...
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.7923964Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.8082387Z WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.8082818Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.8083251Z WARNING      | Failed to load snapshot 'default_boot'
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.8084056Z USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:18.9033238Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:27.1444309Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:27.1471838Z * daemon not running; starting now at tcp:5037
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:27.2302084Z * daemon started successfully
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:27.2305562Z adb: device offline
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:27.2313988Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:29.2344777Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:29.2375793Z adb: device offline
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:29.2381323Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:31.2404093Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:31.2439786Z adb: device offline
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:31.2444254Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:33.2474971Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:33.2500074Z adb: device offline
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:33.2503700Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:35.2556566Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:35.2585964Z adb: device offline
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:35.2588850Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:37.2622850Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:37.2861137Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:39.2911596Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:39.3044352Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:41.3105135Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:41.3283620Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:43.3319811Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:43.3711649Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:45.3754721Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:45.4277487Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:47.4327279Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:47.4551579Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:49.4676308Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:49.5266759Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:50.1608751Z INFO         | Boot completed in 32990 ms
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:50.1621708Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:50.2328046Z WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put system screen_off_timeout 2147483647 ' failed: 'adb: device 'emulator-5554' not found'
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:50.4139631Z WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put system screen_off_timeout 2147483647 ' failed: 'adb: device 'emulator-5554' not found'
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:51.4786981Z ERROR        | Failed to find ColorBuffer: 25
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:51.4851703Z ERROR        | Failed to bind to texture: invalid color buffer.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:51.5289943Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:51.5815166Z 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:51.5884388Z Emulator booted.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:51.5934784Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:54.0277059Z Disabling animations.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:54.0331497Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global window_animation_scale 0.0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:54.3922215Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global transition_animation_scale 0.0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:54.4928203Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global animator_duration_scale 0.0
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:54.5926408Z ##[endgroup]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:54.5947709Z [command]/usr/bin/sh -c adb shell settings put secure show_ime_with_hard_keyboard 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:54.6933363Z [command]/usr/bin/sh -c ./android/gradlew --no-daemon -p android :tv:connectedDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:55.8920258Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:36:58.1912618Z Daemon will be stopped at the end of the build 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:10.8931606Z > Task :tv:preBuild UP-TO-DATE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:10.8961890Z > Task :tv:preDebugBuild UP-TO-DATE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:10.9910726Z > Task :tv:generateDebugBuildConfig
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:11.0941648Z > Task :tv:javaPreCompileDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:11.0981735Z > Task :tv:checkDebugAarMetadata
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:11.0982558Z > Task :tv:generateDebugResValues
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:11.1011613Z > Task :tv:mapDebugSourceSetPaths
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:11.1039607Z > Task :tv:generateDebugResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:11.3906775Z > Task :tv:packageDebugResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:11.3910969Z > Task :tv:mergeDebugResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:12.0914950Z > Task :tv:createDebugCompatibleScreenManifests
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:12.0941327Z > Task :tv:extractDeepLinksDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:12.1952158Z > Task :tv:parseDebugLocalResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:12.1981610Z > Task :tv:processDebugMainManifest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:12.4937103Z > Task :tv:processDebugManifest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:12.4957441Z > Task :tv:preDebugAndroidTestBuild SKIPPED
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.1911229Z > Task :tv:processDebugAndroidTestManifest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.1936312Z > Task :tv:generateDebugAndroidTestBuildConfig
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.1951455Z > Task :tv:javaPreCompileDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.1981782Z > Task :tv:processDebugManifestForPackage
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.2012349Z > Task :tv:checkDebugAndroidTestAarMetadata
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.2934640Z > Task :tv:generateDebugAndroidTestResValues
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.2965476Z > Task :tv:mapDebugAndroidTestSourceSetPaths
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.2992133Z > Task :tv:generateDebugAndroidTestResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.2998862Z > Task :tv:mergeDebugAndroidTestResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.3919274Z > Task :tv:mergeDebugShaders
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.3969144Z > Task :tv:compileDebugShaders NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.3998154Z > Task :tv:generateDebugAssets UP-TO-DATE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.4914660Z > Task :tv:mergeDebugAssets
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.4939776Z > Task :tv:desugarDebugFileDependencies
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.4942575Z > Task :tv:processDebugResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.4943471Z > Task :tv:processDebugAndroidTestResources
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.4945247Z > Task :tv:processDebugJavaRes NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:13.4945735Z > Task :tv:compressDebugAssets
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:15.7921353Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:15.7933008Z > Task :tv:compileDebugJavaWithJavac
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:15.7963424Z Note: /home/runner/work/PlayLink/PlayLink/android/app/src/main/java/com/ecojust/playlink/mobile/MainActivity.java uses or overrides a deprecated API.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:15.7993388Z Note: Recompile with -Xlint:deprecation for details.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:15.9915101Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:16.0002406Z > Task :tv:bundleDebugClassesToCompileJar
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:17.9931855Z > Task :tv:dexBuilderDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.3932086Z > Task :tv:compileDebugAndroidTestJavaWithJavac
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.4944456Z > Task :tv:mergeDebugGlobalSynthetics
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.4977949Z > Task :tv:mergeDebugStartupProfile
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.4981497Z > Task :tv:checkDebugDuplicateClasses
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.5035316Z > Task :tv:mergeDebugJniLibFolders
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.6959250Z > Task :tv:mergeDebugJavaResource
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.6972092Z > Task :tv:mergeLibDexDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.6972700Z > Task :tv:mergeDebugNativeLibs NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.7052005Z > Task :tv:stripDebugDebugSymbols NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.7921691Z > Task :tv:mergeExtDexDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:18.7963386Z > Task :tv:mergeProjectDexDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.7922209Z > Task :tv:validateSigningDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.7924501Z > Task :tv:writeDebugAppMetadata
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.7952003Z > Task :tv:writeDebugSigningConfigVersions
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.8981498Z > Task :tv:mergeDebugAndroidTestShaders
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.9032048Z > Task :tv:compileDebugAndroidTestShaders NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.9131637Z > Task :tv:generateDebugAndroidTestAssets UP-TO-DATE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.9163120Z > Task :tv:mergeDebugAndroidTestAssets
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.9252786Z > Task :tv:compressDebugAndroidTestAssets
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:19.9931864Z > Task :tv:desugarDebugAndroidTestFileDependencies
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.1923675Z > Task :tv:dexBuilderDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.2011399Z > Task :tv:packageDebug
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.2943025Z > Task :tv:mergeDebugAndroidTestGlobalSynthetics
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.3003400Z > Task :tv:createDebugApkListingFileRedirect
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.3015480Z > Task :tv:processDebugAndroidTestJavaRes NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.3060877Z > Task :tv:checkDebugAndroidTestDuplicateClasses
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.3951848Z > Task :tv:mergeDebugAndroidTestJniLibFolders
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.4002292Z > Task :tv:mergeLibDexDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.4970284Z > Task :tv:mergeDebugAndroidTestNativeLibs NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.5001344Z > Task :tv:stripDebugAndroidTestDebugSymbols NO-SOURCE
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.5077287Z > Task :tv:validateSigningDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.5078094Z > Task :tv:mergeProjectDexDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.5101506Z > Task :tv:writeDebugAndroidTestSigningConfigVersions
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:20.6942608Z > Task :tv:mergeDebugAndroidTestJavaResource
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:22.1921865Z > Task :tv:mergeExtDexDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:22.2908195Z > Task :tv:packageDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:22.3906762Z > Task :tv:createDebugAndroidTestApkListingFileRedirect
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:27.3907629Z [EmulatorConsole]: Failed to start Emulator console for 5554
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:36.5961164Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:36.5977264Z > Task :tv:connectedDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:36.5989043Z Starting 1 tests on emulator-5554 - 16
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:37.1953698Z INFO         | Created VkInstance:0x562d9acd4000 for application:'' engine:''.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:37.2712266Z INFO         | Destroyed VkInstance:0x562d9acd4000 for application:'' engine:''.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:46.5905750Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:46.5906613Z emulator-5554 - 16 Tests 0/1 completed. (0 skipped) (0 failed)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:51.9931255Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:51.9932210Z > Task :tv:connectedDebugAndroidTest
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:51.9940933Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:51.9943904Z com.ecojust.playlink.mobile.TvLaunchTest > leanbackLaunchAndRemoteSensitivitySurviveRestart[emulator-5554 - 16] [31mFAILED [0m
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:51.9944997Z 	java.lang.AssertionError: Android TV input method visibility did not become true
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:51.9945632Z 	at org.junit.Assert.fail(Assert.java:89)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:52.0645291Z ERROR        | Failed to find ColorBuffer: 291
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:52.0645731Z ERROR        | Failed to bind to texture: invalid color buffer.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:53.8926397Z Tests on emulator-5554 - 16 failed: There was 1 failure(s).
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:53.9932303Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:53.9933141Z Finished 1 tests on emulator-5554 - 16
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.2922623Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.2961206Z > Task :tv:connectedDebugAndroidTest FAILED
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.2991830Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1796578621606.json
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.3931057Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.3934161Z FAILURE: Build failed with an exception.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.3966867Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.3968232Z * What went wrong:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.3976608Z Execution failed for task ':tv:connectedDebugAndroidTest'.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4021605Z > There were failing tests. See the report at: file:///home/runner/work/PlayLink/PlayLink/android/tv/build/reports/androidTests/connected/debug/index.html
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4022329Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4022478Z * Try:
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4022867Z > Run with --stacktrace option to get the stack trace.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4023405Z > Run with --info or --debug option to get more log output.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4023871Z > Run with --scan to get full insights.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4024831Z > Get more help at https://help.gradle.org.
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4025084Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4025232Z BUILD FAILED in 1m
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.4025549Z 62 actionable tasks: 62 executed
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8428561Z ##[error]The process '/usr/bin/sh' failed with exit code 1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8511421Z ##[group]Terminate Emulator
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8541290Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8542259Z OK: killing emulator, bye bye
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8542683Z OK
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8543253Z ##[endgroup]
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8544132Z INFO         | Wait for emulator (pid 2844) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:55.8544818Z 
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:57.5667546Z INFO         | Saving with gfxstream=1
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:57.6024522Z INFO         | Saving snapshot 'default_boot' took 1730 ms
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:57.8698469Z WARNING      | Emulator client has not yet been configured.. Call configure me first!
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:57.8914251Z INFO         | removeAll
+Android TV installation and remote control	Verify installed TV launcher and remote navigation	2026-12-06T17:37:57.9872083Z WARNING      | Netsim Wifi dns:///localhost:36115 is gone due to CANCELLED

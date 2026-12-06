@@ -236,7 +236,10 @@ class ClientReleaseWorkflowTests(unittest.TestCase):
         self.assertEqual(emulator[0]['with']['target'], 'android-tv')
         self.assertEqual(emulator[0]['with']['api-level'], '36')
         self.assertEqual(emulator[0]['with']['arch'], 'x86_64')
-        self.assertIn(':tv:connectedDebugAndroidTest', emulator[0]['with']['script'])
+        self.assertEqual(emulator[0]['with']['script'], 'bash android/tests/run-tv-device-checks.sh')
+        device_script = (ROOT / 'android/tests/run-tv-device-checks.sh').read_text()
+        self.assertIn(':tv:connectedDebugAndroidTest', device_script)
+        self.assertIn('trap collect_failure EXIT', device_script)
         self.assertIn('tv-device', dependencies(self.android['jobs']['sign']))
 
     def test_tv_artifacts_remain_isolated(self):

@@ -350,6 +350,13 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   }
 
   function nativeEvent(event) {
+    if (event?.type === 'search') {
+      if (!tv || current || typeof event.query !== 'string') return;
+      $('search').value = event.query;
+      renderGames();
+      focusTV($('games').querySelector('.game-card') || $('search'));
+      return;
+    }
     if (event?.type === 'catalog') {
       try {
         if (!validCatalog(event.catalog)) throw new Error('Invalid catalog');
@@ -561,8 +568,8 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
     if (!targets.includes(focused)) { focused = targets[0]; focusTV(focused); }
     if (key === 'Enter' || key === ' ') {
       if (!repeat) {
-        focused.click();
         if (focused === $('search')) nativeRequest({op: 'keyboard'});
+        else focused.click();
       }
       return true;
     }

@@ -11,7 +11,10 @@ import android.view.KeyCharacterMap;
 import android.view.InputDevice;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowInsets;
+import android.accessibilityservice.AccessibilityServiceInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.Rect;
 import android.webkit.WebView;
 
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -71,9 +74,23 @@ public class TvLaunchTest {
             await("document.activeElement.id === 'search'");
             key(KeyEvent.KEYCODE_DPAD_CENTER);
             awaitIme(true);
+            instrumentation.sendStringSync("discard");
+            instrumentation.waitForIdleSync();
             key(KeyEvent.KEYCODE_BACK);
             awaitIme(false);
             assertFalse("Back from the IME must not exit the TV library", activity.isFinishing());
+            key(KeyEvent.KEYCODE_BACK); // Cancel the native editor without changing the query.
+            await("document.activeElement.id === 'search' && document.querySelector('#search').value === ''");
+            assertFalse("Back from the search dialog must not exit the TV library", activity.isFinishing());
+            key(KeyEvent.KEYCODE_DPAD_CENTER);
+            awaitIme(true);
+            instrumentation.sendStringSync("neon");
+            instrumentation.waitForIdleSync();
+            key(KeyEvent.KEYCODE_ENTER); // Native editor's search action submits the actual typed query.
+            await("document.querySelector('#search').value === 'neon'"
+                    + " && !!document.querySelector('#games [data-game=neon-rush]')"
+                    + " && document.activeElement.dataset.game === 'neon-rush'");
+            awaitIme(false);
 
             instrumentation.runOnMainSync(() -> activity.finish());
             instrumentation.waitForIdleSync();
@@ -115,27 +132,46 @@ public class TvLaunchTest {
 
     private void key(int code) {
         long time = SystemClock.uptimeMillis();
+        int source = code == KeyEvent.KEYCODE_ENTER ? InputDevice.SOURCE_KEYBOARD : InputDevice.SOURCE_DPAD;
         instrumentation.sendKeySync(new KeyEvent(time, time, KeyEvent.ACTION_DOWN,
-                code, 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, InputDevice.SOURCE_DPAD));
+                code, 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, source));
         instrumentation.sendKeySync(new KeyEvent(time, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP,
-                code, 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, InputDevice.SOURCE_DPAD));
+                code, 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, source));
         instrumentation.waitForIdleSync();
         // Native dispatch uses evaluateJavascript; wait for its frame, without mutating page state.
         SystemClock.sleep(120);
     }
 
     private void awaitIme(boolean shown) {
+        // TV keyboards may float instead of resizing the Activity. Inspect the
+        // real visible system input-method window, never just an active connection.
+        AccessibilityServiceInfo service = instrumentation.getUiAutomation().getServiceInfo();
+        service.flags |= AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;
+        instrumentation.getUiAutomation().setServiceInfo(service);
         long deadline = SystemClock.uptimeMillis() + 10000;
+        String windows = "";
         while (SystemClock.uptimeMillis() < deadline) {
-            AtomicReference<Boolean> visible = new AtomicReference<>(false);
-            instrumentation.runOnMainSync(() -> {
-                WindowInsets insets = activity.getWindow().getDecorView().getRootWindowInsets();
-                visible.set(insets != null && insets.isVisible(WindowInsets.Type.ime()));
-            });
-            if (visible.get() == shown) return;
+            boolean visible = false;
+            StringBuilder observed = new StringBuilder();
+            for (AccessibilityWindowInfo window : instrumentation.getUiAutomation().getWindows()) {
+                Rect bounds = new Rect();
+                window.getBoundsInScreen(bounds);
+                AccessibilityNodeInfo root = window.getRoot();
+                boolean onScreen = root != null && root.isVisibleToUser() && !bounds.isEmpty();
+                observed.append("type=").append(window.getType()).append(" visible=")
+                        .append(onScreen).append(" bounds=").append(bounds).append(';');
+                if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD && onScreen) visible = true;
+                if (root != null) root.recycle();
+                window.recycle();
+            }
+            windows = observed.toString();
+            if (visible == shown) {
+                System.out.println("Android TV IME visible=" + visible + " " + windows);
+                return;
+            }
             SystemClock.sleep(100);
         }
-        fail("Android TV input method visibility did not become " + shown);
+        fail("Android TV input method visibility did not become " + shown + "; " + windows);
     }
 
     private void await(String expression) throws Exception {

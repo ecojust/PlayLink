@@ -2,4 +2,8 @@
     <string name="app_name">PlayLink</string>
     <string name="renderer_stopped">游戏页面已停止运行，请重新进入游戏。</string>
     <string name="return_to_library">返回游戏库</string>
+    <string name="search_games">搜索游戏</string>
+    <string name="search_games_action">搜索</string>
+    <string name="cancel_search">取消</string>
+    <string name="search_game_hint">输入游戏名称</string>
 </resources>

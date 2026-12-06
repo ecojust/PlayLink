@@ -9,6 +9,9 @@ import android.hardware.input.InputManager;
 import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.EditorInfo;
+import android.text.InputType;
+import android.widget.EditText;
 import android.webkit.JsPromptResult;
 import android.net.http.SslError;
 import android.os.Build;
@@ -48,6 +51,7 @@ public final class MainActivity extends Activity {
     private boolean backPending;
     private GameLibraryService library;
     private InputManager inputs;
+    private AlertDialog searchDialog;
     private final InputManager.InputDeviceListener inputListener = new InputManager.InputDeviceListener() {
         @Override public void onInputDeviceAdded(int id) { publishControllers(); }
         @Override public void onInputDeviceRemoved(int id) { publishControllers(); }
@@ -227,21 +231,72 @@ public final class MainActivity extends Activity {
     }
 
     private void showSearchKeyboard() {
-        if (!BuildConfig.IS_TV || gameOpen || webView == null
+        if (!BuildConfig.IS_TV || gameOpen || searchDialog != null || webView == null
                 || !NavigationPolicy.isShell(webView.getUrl())) return;
         WebView source = webView;
-        // A remote Enter produces a synthetic DOM click. Explicitly request the
-        // real Android IME, but only for the trusted shell's focused search field.
-        source.evaluateJavascript("document.activeElement && document.activeElement.id === 'search'",
-                value -> {
-                    if (!"true".equals(value) || source != webView || gameOpen
-                            || !NavigationPolicy.isShell(source.getUrl())) return;
+        // A remote-confirmed web input may not own an Android InputConnection.
+        // Use a normal native editor for TV search, keeping phone/web keyboard paths unchanged.
+        source.evaluateJavascript("document.activeElement && document.activeElement.id === 'search'"
+                        + " ? document.activeElement.value : null", value -> {
+            if (source != webView || gameOpen || searchDialog != null
+                    || !NavigationPolicy.isShell(source.getUrl())) return;
+            String query;
+            try {
+                Object decoded = new JSONArray("[" + value + "]").get(0);
+                if (!(decoded instanceof String)) return;
+                query = (String)decoded;
+            } catch (JSONException ignored) { return; }
+            EditText editor = new EditText(this);
+            editor.setSingleLine(true);
+            editor.setInputType(InputType.TYPE_CLASS_TEXT);
+            editor.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+            editor.setHint(R.string.search_game_hint);
+            editor.setText(query);
+            editor.setSelection(editor.length());
+            int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+            FrameLayout content = new FrameLayout(this);
+            content.setPadding(padding, padding / 2, padding, 0);
+            content.addView(editor, new FrameLayout.LayoutParams(-1, -2));
+            AlertDialog dialog = new AlertDialog.Builder(this)
+                    .setTitle(R.string.search_games)
+                    .setView(content)
+                    .setPositiveButton(R.string.search_games_action,
+                            (which, button) -> submitSearch(source, editor.getText().toString()))
+                    .setNegativeButton(R.string.cancel_search, null)
+                    .create();
+            searchDialog = dialog;
+            dialog.setOnDismissListener(ignored -> {
+                searchDialog = null;
+                source.requestFocus();
+                invoke("resume");
+            });
+            editor.setOnEditorActionListener((view, action, event) -> {
+                boolean enter = event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER;
+                if (action != EditorInfo.IME_ACTION_SEARCH && !enter) return false;
+                if (!enter || event.getAction() == KeyEvent.ACTION_DOWN) {
+                    submitSearch(source, editor.getText().toString());
+                    dialog.dismiss();
+                }
+                return true;
+            });
+            dialog.setOnShowListener(ignored -> {
+                invoke("pause");
+                editor.requestFocus();
+                dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                        | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+                editor.post(() -> {
                     InputMethodManager keyboard = (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
-                    if (keyboard != null) {
-                        source.requestFocus();
-                        keyboard.showSoftInput(source, InputMethodManager.SHOW_IMPLICIT);
-                    }
+                    if (keyboard != null) keyboard.showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT);
                 });
+            });
+            dialog.show();
+        });
+    }
+
+    private void submitSearch(WebView source, String query) {
+        if (source == webView && !gameOpen && NavigationPolicy.isShell(source.getUrl())) {
+            sendNativeEvent(GameLibraryService.event("search", "query", query));
+        }
     }
 
     private void publishControllers() {
@@ -374,6 +429,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (searchDialog != null) searchDialog.dismiss();
         if (inputs != null) inputs.unregisterInputDeviceListener(inputListener);
         if (library != null) library.close();
         if (webView != null) {

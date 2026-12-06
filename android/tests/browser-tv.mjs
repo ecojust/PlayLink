@@ -74,9 +74,23 @@ try {
   assert.equal((await active()).id,'search');
   await remote('Enter');
   assert.equal(await page.evaluate(()=>NativeFixture.commands.at(-1).op),'keyboard');
+  await page.evaluate(()=>NativeFixture.emit({type:'search',query:'Tetris'}));
+  assert.equal(await page.locator('.game-card').count(),1);
+  assert.equal((await active()).game,'tetris');
+  assert.equal(await page.locator('#search').inputValue(),'Tetris');
+  await page.evaluate(()=>NativeFixture.emit({type:'search',query:'no-such-game-fixture'}));
+  assert.equal(await page.locator('.game-card').count(),0);
+  assert.equal(await page.locator('#no-results').isVisible(),true);
+  assert.equal((await active()).id,'search');
+  // Cancelling native input sends no search event; the prior filter stays intact.
+  await remote('Enter');
+  assert.equal(await page.locator('#search').inputValue(),'no-such-game-fixture');
   await remote('ArrowLeft');
   assert.equal((await active()).id,'stick-settings-open');
-  checks.push('remote search requests native keyboard and directional navigation can leave search');
+  await page.evaluate(()=>NativeFixture.emit({type:'search',query:''}));
+  assert.equal(await page.locator('.game-card').count(),61);
+  await page.locator('#stick-settings-open').focus();
+  checks.push('native search submissions filter cards and focus matches or the empty search field; cancel preserves the prior filter');
 
   await page.evaluate(()=>{window.tvPadConnected=true});
   await page.waitForTimeout(80);

@@ -1,0 +1,192 @@
+build	Build and check Android app	﻿2026-12-06T17:29:37.0615791Z ##[group]Run ./gradlew --no-daemon :app:verifyUnifiedReleaseVersion :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :tv:testDebugUnitTest :tv:lintDebug :tv:assembleDebug :tv:assembleRelease :tv:assembleDebugAndroidTest
+build	Build and check Android app	2026-12-06T17:29:37.0617527Z [36;1m./gradlew --no-daemon :app:verifyUnifiedReleaseVersion :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :tv:testDebugUnitTest :tv:lintDebug :tv:assembleDebug :tv:assembleRelease :tv:assembleDebugAndroidTest[0m
+build	Build and check Android app	2026-12-06T17:29:37.0646150Z shell: /usr/bin/bash -e {0}
+build	Build and check Android app	2026-12-06T17:29:37.0646643Z env:
+build	Build and check Android app	2026-12-06T17:29:37.0647125Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build and check Android app	2026-12-06T17:29:37.0647801Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build and check Android app	2026-12-06T17:29:37.0648351Z   ANDROID_HOME: /usr/local/lib/android/sdk
+build	Build and check Android app	2026-12-06T17:29:37.0648816Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+build	Build and check Android app	2026-12-06T17:29:37.0649294Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+build	Build and check Android app	2026-12-06T17:29:37.0649916Z   GRADLE_USER_HOME: /home/runner/.gradle
+build	Build and check Android app	2026-12-06T17:29:37.0650350Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+build	Build and check Android app	2026-12-06T17:29:37.0650805Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+build	Build and check Android app	2026-12-06T17:29:37.0651402Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+build	Build and check Android app	2026-12-06T17:29:37.0652021Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+build	Build and check Android app	2026-12-06T17:29:37.0652476Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+build	Build and check Android app	2026-12-06T17:29:37.0652897Z ##[endgroup]
+build	Build and check Android app	2026-12-06T17:29:37.8471855Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+build	Build and check Android app	2026-12-06T17:29:38.9448030Z Daemon will be stopped at the end of the build 
+build	Build and check Android app	2026-12-06T17:29:48.3446967Z 
+build	Build and check Android app	2026-12-06T17:29:48.3463106Z > Task :app:verifyUnifiedReleaseVersion
+build	Build and check Android app	2026-12-06T17:29:48.3476761Z Unified release version: 9 valid identities, 19 invalid identities and upgrade boundaries passed
+build	Build and check Android app	2026-12-06T17:29:48.3478334Z 
+build	Build and check Android app	2026-12-06T17:29:48.3478855Z > Task :app:preBuild UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:29:48.3479951Z > Task :app:preDebugBuild UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:29:48.4467300Z > Task :app:generateDebugBuildConfig
+build	Build and check Android app	2026-12-06T17:29:48.4488167Z > Task :app:javaPreCompileDebug
+build	Build and check Android app	2026-12-06T17:29:48.4504437Z > Task :app:checkDebugAarMetadata
+build	Build and check Android app	2026-12-06T17:29:48.4505433Z > Task :app:generateDebugResValues
+build	Build and check Android app	2026-12-06T17:29:48.4515834Z > Task :app:mapDebugSourceSetPaths
+build	Build and check Android app	2026-12-06T17:29:48.5443514Z > Task :app:generateDebugResources
+build	Build and check Android app	2026-12-06T17:29:48.7446002Z > Task :app:packageDebugResources
+build	Build and check Android app	2026-12-06T17:29:48.8441922Z > Task :app:mergeDebugResources
+build	Build and check Android app	2026-12-06T17:29:49.4449413Z > Task :app:createDebugCompatibleScreenManifests
+build	Build and check Android app	2026-12-06T17:29:49.4452500Z > Task :app:extractDeepLinksDebug
+build	Build and check Android app	2026-12-06T17:29:49.5454373Z > Task :app:parseDebugLocalResources
+build	Build and check Android app	2026-12-06T17:29:49.5455449Z > Task :app:processDebugMainManifest
+build	Build and check Android app	2026-12-06T17:29:49.8453874Z > Task :app:processDebugManifest
+build	Build and check Android app	2026-12-06T17:29:49.8467759Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:29:49.8468827Z > Task :app:javaPreCompileDebugUnitTest
+build	Build and check Android app	2026-12-06T17:29:49.8469895Z > Task :app:processDebugJavaRes NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:49.8470855Z > Task :app:processDebugUnitTestJavaRes NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:49.8471770Z > Task :app:preDebugAndroidTestBuild SKIPPED
+build	Build and check Android app	2026-12-06T17:29:49.8472680Z > Task :app:generateDebugAndroidTestResValues
+build	Build and check Android app	2026-12-06T17:29:49.8473556Z > Task :app:extractProguardFiles
+build	Build and check Android app	2026-12-06T17:29:49.8474590Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:49.8475507Z > Task :app:mergeDebugShaders
+build	Build and check Android app	2026-12-06T17:29:49.8476342Z > Task :app:compileDebugShaders NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:49.8477165Z > Task :app:generateDebugAssets UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:29:49.9464831Z > Task :app:mergeDebugAssets
+build	Build and check Android app	2026-12-06T17:29:49.9481791Z > Task :app:processDebugManifestForPackage
+build	Build and check Android app	2026-12-06T17:29:49.9483337Z > Task :app:compressDebugAssets
+build	Build and check Android app	2026-12-06T17:29:49.9486626Z > Task :app:desugarDebugFileDependencies
+build	Build and check Android app	2026-12-06T17:29:50.0489861Z > Task :app:mergeDebugStartupProfile
+build	Build and check Android app	2026-12-06T17:29:50.0505889Z > Task :app:mergeDebugJniLibFolders
+build	Build and check Android app	2026-12-06T17:29:50.0572630Z > Task :app:checkDebugDuplicateClasses
+build	Build and check Android app	2026-12-06T17:29:50.0646336Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:50.1450493Z > Task :app:mergeLibDexDebug
+build	Build and check Android app	2026-12-06T17:29:50.1451870Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:50.1453294Z > Task :app:mergeDebugJavaResource
+build	Build and check Android app	2026-12-06T17:29:50.2476240Z > Task :app:processDebugResources
+build	Build and check Android app	2026-12-06T17:29:50.9442743Z > Task :app:mergeExtDexDebug
+build	Build and check Android app	2026-12-06T17:29:51.0456406Z > Task :app:validateSigningDebug
+build	Build and check Android app	2026-12-06T17:29:53.0469492Z Note: /home/runner/work/PlayLink/PlayLink/android/app/src/main/java/com/ecojust/playlink/mobile/MainActivity.java uses or overrides a deprecated API.
+build	Build and check Android app	2026-12-06T17:29:53.0471007Z 
+build	Build and check Android app	2026-12-06T17:29:53.0485760Z Note: Recompile with -Xlint:deprecation for details.
+build	Build and check Android app	2026-12-06T17:29:53.0486871Z > Task :app:compileDebugJavaWithJavac
+build	Build and check Android app	2026-12-06T17:29:53.2445793Z 
+build	Build and check Android app	2026-12-06T17:29:53.2466672Z > Task :app:bundleDebugClassesToRuntimeJar
+build	Build and check Android app	2026-12-06T17:29:53.2475941Z > Task :app:bundleDebugClassesToCompileJar
+build	Build and check Android app	2026-12-06T17:29:53.7454159Z > Task :app:generateDebugLintReportModel
+build	Build and check Android app	2026-12-06T17:29:54.1443120Z > Task :app:compileDebugUnitTestJavaWithJavac
+build	Build and check Android app	2026-12-06T17:29:55.0460310Z > Task :app:testDebugUnitTest
+build	Build and check Android app	2026-12-06T17:29:55.0505795Z > Task :app:generateDebugAndroidTestLintModel
+build	Build and check Android app	2026-12-06T17:29:55.0527177Z > Task :app:generateDebugUnitTestLintModel
+build	Build and check Android app	2026-12-06T17:29:57.0465920Z > Task :app:dexBuilderDebug
+build	Build and check Android app	2026-12-06T17:29:57.0467618Z > Task :app:mergeDebugGlobalSynthetics
+build	Build and check Android app	2026-12-06T17:29:57.1443784Z > Task :app:mergeProjectDexDebug
+build	Build and check Android app	2026-12-06T17:29:57.1454676Z > Task :app:writeDebugAppMetadata
+build	Build and check Android app	2026-12-06T17:29:57.2445345Z > Task :app:writeDebugSigningConfigVersions
+build	Build and check Android app	2026-12-06T17:29:57.4464697Z > Task :app:packageDebug
+build	Build and check Android app	2026-12-06T17:29:57.4500886Z > Task :app:createDebugApkListingFileRedirect
+build	Build and check Android app	2026-12-06T17:29:57.4541623Z > Task :app:assembleDebug
+build	Build and check Android app	2026-12-06T17:29:57.4575709Z > Task :app:preReleaseBuild UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:29:57.4581705Z > Task :app:generateReleaseBuildConfig
+build	Build and check Android app	2026-12-06T17:29:57.4645508Z > Task :app:javaPreCompileRelease
+build	Build and check Android app	2026-12-06T17:29:57.5188839Z > Task :app:checkReleaseAarMetadata
+build	Build and check Android app	2026-12-06T17:29:57.5245350Z > Task :app:generateReleaseResValues
+build	Build and check Android app	2026-12-06T17:29:57.5305242Z > Task :app:mapReleaseSourceSetPaths
+build	Build and check Android app	2026-12-06T17:29:57.5365327Z > Task :app:generateReleaseResources
+build	Build and check Android app	2026-12-06T17:29:57.5460200Z > Task :app:mergeReleaseResources
+build	Build and check Android app	2026-12-06T17:29:57.5495342Z > Task :app:packageReleaseResources
+build	Build and check Android app	2026-12-06T17:29:57.6445897Z > Task :app:parseReleaseLocalResources
+build	Build and check Android app	2026-12-06T17:29:57.6497210Z > Task :app:createReleaseCompatibleScreenManifests
+build	Build and check Android app	2026-12-06T17:29:57.6498568Z > Task :app:extractDeepLinksRelease
+build	Build and check Android app	2026-12-06T17:29:57.6499416Z > Task :app:processReleaseMainManifest
+build	Build and check Android app	2026-12-06T17:29:57.6505347Z > Task :app:processReleaseManifest
+build	Build and check Android app	2026-12-06T17:29:57.7495978Z > Task :app:processReleaseManifestForPackage
+build	Build and check Android app	2026-12-06T17:29:57.9449386Z > Task :app:processReleaseResources
+build	Build and check Android app	2026-12-06T17:29:58.4456889Z Note: /home/runner/work/PlayLink/PlayLink/android/app/src/main/java/com/ecojust/playlink/mobile/MainActivity.java uses or overrides a deprecated API.
+build	Build and check Android app	2026-12-06T17:29:58.4484896Z 
+build	Build and check Android app	2026-12-06T17:29:58.4525563Z Note: Recompile with -Xlint:deprecation for details.
+build	Build and check Android app	2026-12-06T17:29:58.4526539Z > Task :app:compileReleaseJavaWithJavac
+build	Build and check Android app	2026-12-06T17:29:58.4526906Z 
+build	Build and check Android app	2026-12-06T17:29:58.4527369Z > Task :app:generateReleaseLintVitalReportModel
+build	Build and check Android app	2026-12-06T17:29:58.4528167Z > Task :app:mergeReleaseJniLibFolders
+build	Build and check Android app	2026-12-06T17:29:58.4528870Z > Task :app:mergeReleaseNativeLibs NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:58.4529623Z > Task :app:stripReleaseDebugSymbols NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:58.4530462Z > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:58.4531320Z > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:58.4532034Z > Task :app:checkReleaseDuplicateClasses
+build	Build and check Android app	2026-12-06T17:29:59.6445953Z > Task :app:dexBuilderRelease
+build	Build and check Android app	2026-12-06T17:29:59.6465792Z > Task :app:desugarReleaseFileDependencies
+build	Build and check Android app	2026-12-06T17:29:59.6495728Z > Task :app:mergeReleaseStartupProfile
+build	Build and check Android app	2026-12-06T17:29:59.6525171Z > Task :app:mergeExtDexRelease
+build	Build and check Android app	2026-12-06T17:29:59.8442114Z > Task :app:mergeDexRelease
+build	Build and check Android app	2026-12-06T17:29:59.8451211Z > Task :app:mergeReleaseArtProfile
+build	Build and check Android app	2026-12-06T17:29:59.8452353Z > Task :app:mergeReleaseGlobalSynthetics
+build	Build and check Android app	2026-12-06T17:29:59.8453188Z > Task :app:compileReleaseArtProfile
+build	Build and check Android app	2026-12-06T17:29:59.8453943Z > Task :app:mergeReleaseShaders
+build	Build and check Android app	2026-12-06T17:29:59.8454947Z > Task :app:compileReleaseShaders NO-SOURCE
+build	Build and check Android app	2026-12-06T17:29:59.8455830Z > Task :app:generateReleaseAssets UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:29:59.8456619Z > Task :app:mergeReleaseAssets
+build	Build and check Android app	2026-12-06T17:29:59.9455858Z > Task :app:compressReleaseAssets
+build	Build and check Android app	2026-12-06T17:30:00.0444092Z > Task :app:extractReleaseVersionControlInfo
+build	Build and check Android app	2026-12-06T17:30:00.0465940Z > Task :app:processReleaseJavaRes NO-SOURCE
+build	Build and check Android app	2026-12-06T17:30:00.0491714Z > Task :app:mergeReleaseJavaResource
+build	Build and check Android app	2026-12-06T17:30:00.1455651Z > Task :app:optimizeReleaseResources
+build	Build and check Android app	2026-12-06T17:30:00.1456672Z > Task :app:collectReleaseDependencies
+build	Build and check Android app	2026-12-06T17:30:00.2442442Z > Task :app:sdkReleaseDependencyData
+build	Build and check Android app	2026-12-06T17:30:00.2443055Z > Task :app:writeReleaseAppMetadata
+build	Build and check Android app	2026-12-06T17:30:00.2443535Z > Task :app:writeReleaseSigningConfigVersions
+build	Build and check Android app	2026-12-06T17:30:00.3475790Z > Task :app:packageRelease
+build	Build and check Android app	2026-12-06T17:30:00.3505801Z > Task :app:createReleaseApkListingFileRedirect
+build	Build and check Android app	2026-12-06T17:30:00.3535347Z > Task :tv:preBuild UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:30:00.3536310Z > Task :tv:preDebugBuild UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:30:00.3557428Z > Task :tv:generateDebugBuildConfig
+build	Build and check Android app	2026-12-06T17:30:00.3565014Z > Task :tv:javaPreCompileDebug
+build	Build and check Android app	2026-12-06T17:30:00.3566149Z > Task :tv:checkDebugAarMetadata
+build	Build and check Android app	2026-12-06T17:30:00.3568663Z > Task :tv:generateDebugResValues
+build	Build and check Android app	2026-12-06T17:30:00.3569426Z > Task :tv:mapDebugSourceSetPaths
+build	Build and check Android app	2026-12-06T17:30:00.3570180Z > Task :tv:generateDebugResources
+build	Build and check Android app	2026-12-06T17:30:00.4490061Z > Task :tv:mergeDebugResources
+build	Build and check Android app	2026-12-06T17:30:00.4518232Z > Task :tv:packageDebugResources
+build	Build and check Android app	2026-12-06T17:30:00.4545523Z > Task :tv:parseDebugLocalResources
+build	Build and check Android app	2026-12-06T17:30:00.4552465Z > Task :app:lintAnalyzeDebugAndroidTest
+build	Build and check Android app	2026-12-06T17:30:00.4575909Z > Task :tv:createDebugCompatibleScreenManifests
+build	Build and check Android app	2026-12-06T17:30:00.5443732Z > Task :tv:extractDeepLinksDebug
+build	Build and check Android app	2026-12-06T17:30:00.5445697Z > Task :tv:processDebugMainManifest
+build	Build and check Android app	2026-12-06T17:30:00.5446562Z > Task :tv:processDebugManifest
+build	Build and check Android app	2026-12-06T17:30:00.5447473Z > Task :tv:processDebugManifestForPackage
+build	Build and check Android app	2026-12-06T17:30:00.8465799Z > Task :tv:processDebugResources
+build	Build and check Android app	2026-12-06T17:30:01.7508114Z Note: /home/runner/work/PlayLink/PlayLink/android/app/src/main/java/com/ecojust/playlink/mobile/MainActivity.java uses or overrides a deprecated API.
+build	Build and check Android app	2026-12-06T17:30:01.7509268Z 
+build	Build and check Android app	2026-12-06T17:30:01.7596155Z Note: Recompile with -Xlint:deprecation for details.
+build	Build and check Android app	2026-12-06T17:30:01.7597060Z > Task :tv:compileDebugJavaWithJavac
+build	Build and check Android app	2026-12-06T17:30:01.7624684Z 
+build	Build and check Android app	2026-12-06T17:30:01.7705399Z > Task :tv:bundleDebugClassesToRuntimeJar
+build	Build and check Android app	2026-12-06T17:30:01.8484212Z > Task :tv:bundleDebugClassesToCompileJar
+build	Build and check Android app	2026-12-06T17:30:01.8525960Z > Task :tv:preDebugUnitTestBuild UP-TO-DATE
+build	Build and check Android app	2026-12-06T17:30:01.8527260Z > Task :tv:javaPreCompileDebugUnitTest
+build	Build and check Android app	2026-12-06T17:30:02.3481038Z 
+build	Build and check Android app	2026-12-06T17:30:02.3493765Z /home/runner/work/PlayLink/PlayLink/android/app/src/test/java/com/ecojust/playlink/mobile/OfflineGameStoreTest.java:109: error: cannot find symbol
+build	Build and check Android app	2026-12-06T17:30:02.3525543Z         JSONObject catalog = OfflineDownloadSmoke.readCatalog(catalogFile);
+build	Build and check Android app	2026-12-06T17:30:02.3540073Z > Task :tv:compileDebugUnitTestJavaWithJavac FAILED
+build	Build and check Android app	2026-12-06T17:30:02.3555033Z                              ^
+build	Build and check Android app	2026-12-06T17:30:02.3559579Z   symbol:   variable OfflineDownloadSmoke
+build	Build and check Android app	2026-12-06T17:30:02.3585236Z   location: class OfflineGameStoreTest
+build	Build and check Android app	2026-12-06T17:30:02.3587178Z /home/runner/work/PlayLink/PlayLink/android/app/src/test/java/com/ecojust/playlink/mobile/OfflineGameStoreTest.java:138: error: cannot find symbol
+build	Build and check Android app	2026-12-06T17:30:02.3601669Z         assertEquals(revision, OfflineDownloadSmoke.readCatalog(catalogFile).getString("sourceCommit"));
+build	Build and check Android app	2026-12-06T17:30:02.3620659Z                                ^
+build	Build and check Android app	2026-12-06T17:30:02.3621440Z   symbol:   variable OfflineDownloadSmoke
+build	Build and check Android app	2026-12-06T17:30:02.3622033Z   location: class OfflineGameStoreTest
+build	Build and check Android app	2026-12-06T17:30:02.3622352Z 2 errors
+build	Build and check Android app	2026-12-06T17:30:03.4467242Z 
+build	Build and check Android app	2026-12-06T17:30:03.4496040Z > Task :app:lintVitalAnalyzeRelease
+build	Build and check Android app	2026-12-06T17:30:03.4525703Z > Task :app:lintAnalyzeDebugUnitTest
+build	Build and check Android app	2026-12-06T17:30:04.4465634Z > Task :app:lintAnalyzeDebug
+build	Build and check Android app	2026-12-06T17:30:04.5453931Z 
+build	Build and check Android app	2026-12-06T17:30:04.5455717Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796578181138.json
+build	Build and check Android app	2026-12-06T17:30:04.5457058Z FAILURE: Build failed with an exception.
+build	Build and check Android app	2026-12-06T17:30:04.5466735Z 
+build	Build and check Android app	2026-12-06T17:30:04.5467467Z * What went wrong:
+build	Build and check Android app	2026-12-06T17:30:04.5468676Z Execution failed for task ':tv:compileDebugUnitTestJavaWithJavac'.
+build	Build and check Android app	2026-12-06T17:30:04.5470042Z > Compilation failed; see the compiler error output for details.
+build	Build and check Android app	2026-12-06T17:30:04.5470668Z 
+build	Build and check Android app	2026-12-06T17:30:04.5470983Z * Try:
+build	Build and check Android app	2026-12-06T17:30:04.5471714Z > Run with --info option to get more log output.
+build	Build and check Android app	2026-12-06T17:30:04.5472536Z > Run with --scan to get full insights.
+build	Build and check Android app	2026-12-06T17:30:04.5473001Z 
+build	Build and check Android app	2026-12-06T17:30:04.5473355Z BUILD FAILED in 27s
+build	Build and check Android app	2026-12-06T17:30:04.5474924Z 108 actionable tasks: 108 executed
+build	Build and check Android app	2026-12-06T17:30:04.8012748Z ##[error]Process completed with exit code 1.
