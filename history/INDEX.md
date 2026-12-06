@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-06-006](2026-12-06-006.md) | in_progress | 游戏手柄覆盖、真实设备提示、左侧返回与30秒自动存档 | 开始审计游戏输入/存档，准备公共SDK与游戏接入。 |
 | [2026-12-06-005](2026-12-06-005.md) | completed | 客户端统一读取实体手柄并转发游戏 | [PR #231](https://github.com/ecojust/PlayLink/pull/231) 已合并；224项UI与四平台构建通过，Mac安装/启动验收通过并提供CI测试包；实体手柄待用户实测。 |
 | [2026-12-06-004](2026-12-06-004.md) | completed | 收录真实手柄测试页 | [页面与运行说明](../reference/gamepad-monitor/)，已检查脚本语法。 |
 | [2026-12-06-003](2026-12-06-003.md) | completed | 发布安卓与桌面统一新版 | [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 已正式发布：安卓与五个桌面包同版，九项 CI 任务及八个公开资产下载核验通过。[验收](../desktop/docs/release-0.10.9-evidence/README.md) · [PR #229](https://github.com/ecojust/PlayLink/pull/229) |
