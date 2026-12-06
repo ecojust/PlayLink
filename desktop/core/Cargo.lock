@@ -81,7 +81,7 @@ dependencies = [
 
 [[package]]
 name = "playlink-core"
-version = "0.10.9"
+version = "0.11.0"
 dependencies = [
  "base64",
  "if-addrs",

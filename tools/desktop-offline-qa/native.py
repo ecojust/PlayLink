@@ -342,10 +342,23 @@ def disconnected_and_play(samples):
     record("offlineDesktop", {"game": "Tetris", "input": ["START", "Right", "Pause"],
                               "menuToBoardChangedFraction": round(changed, 4),
                               "boardToPauseChangedFraction": round(changed_again, 4)})
-    # Reveal the fullscreen toolbar using the same top-edge gesture as a player.
-    command("xdotool", "mousemove", str(box.x + box.width // 2), "1")
-    back = wait("player toolbar", lambda: next((n for r, name, _, n in entries()
-                if r in ("button", "push button") and "返回游戏列表" in name), None), 15)
+    # Hover the left-center handle using its actual desktop bounds. The canvas
+    # can be letterboxed, so its left edge is not the fullscreen player's edge.
+    handle = button("显示游戏工具栏").queryComponent().getExtents(at.DESKTOP_COORDS)
+    assert handle.width > 0 and handle.height > 0 and handle.x >= 0 and handle.y >= 0, tuple(handle)
+    command("xdotool", "mousemove", str(handle.x + handle.width // 2), str(handle.y + handle.height // 2))
+
+    def revealed_back():
+        back = next((n for r, name, _, n in entries()
+                     if r in ("button", "push button") and "返回游戏列表" in name), None)
+        if back is not None:
+            bounds = back.queryComponent().getExtents(at.DESKTOP_COORDS)
+            # AT-SPI can expose the offscreen button before the drawer opens.
+            if (bounds.width > 0 and bounds.height > 0 and bounds.x >= 0 and bounds.y >= 0
+                    and bounds.x + bounds.width <= 1500 and bounds.y + bounds.height <= 980):
+                return back
+
+    back = wait("visible left-side player toolbar", revealed_back, 15)
     click(back)
     if samples:
         check_local_cards(samples)
