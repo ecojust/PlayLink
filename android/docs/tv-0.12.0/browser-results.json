@@ -5,7 +5,7 @@
   "checks": [
     "TV keyboard D-pad opens, adjusts and saves settings without pointer input",
     "native remoteKey and Back cancel settings and restore visible focus",
-    "native search submissions filter cards and focus matches or the empty search field; cancel preserves the prior filter",
+    "native search submissions focus matches; cancelling after DOM focus loss restores search and preserves the prior filter",
     "standard gamepad START, D-pad and A operate sensitivity settings",
     "remote filters categories and reaches cards while preserving focus after render",
     "standard pad B cancels download and returns focus to selected card",

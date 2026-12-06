@@ -1,0 +1,10 @@
+{
+  "android/app/src/main/assets/app.js": "ac1208cc8b2cae157c76a6aec7467a949c3a7ad0d17ce5a8a1f3cdf06ac55e41",
+  "android/app/src/main/assets/index.html": "41cf9a2575b4d1a45cc0bd03055d7f4bb983b91b8571065d49de88b61f81b61a",
+  "android/app/src/main/assets/styles.css": "2fd3b72e25e9cc7e87e58855a4713b7f2972ac6752a2267496f836503b9acae8",
+  "android/app/src/main/assets/gamepad-settings.js": "aa4a223d22b248aa59f37167d55848d9ab8bece1828b0dc44ab54737a3892487",
+  "android/app/src/main/assets/gamepad-settings.css": "2d8b925e8217ef20d0a929b6bed9198f6b8b6e56bd4a5b2a6ed57d0cfb1e5853",
+  "android/app/src/main/assets/controls.js": "ae5f4b2209e9dae37d88d1c85c9ac6f1a29253d4c3f48b6625f7285253e2f7a8",
+  "android/tests/browser-tv.mjs": "31cd5951d182dac3d0a67cb5ce78b5c656c676c4ea633cec11ad36c420b399be",
+  "android/tests/native-fixture.mjs": "6ea4081da49fb4891782af02086919109284b11ad63c63c298987257e45d39c2"
+}

@@ -1,6 +1,8 @@
 package com.ecojust.playlink.mobile;
 
 import android.app.Instrumentation;
+import android.app.AlertDialog;
+import android.widget.EditText;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
@@ -79,6 +81,7 @@ public class TvLaunchTest {
             key(KeyEvent.KEYCODE_BACK);
             awaitIme(false);
             assertFalse("Back from the IME must not exit the TV library", activity.isFinishing());
+            assertTrue("First Back must leave the native editor open; " + diagnostics(), searchDialogShowing());
             key(KeyEvent.KEYCODE_BACK); // Cancel the native editor without changing the query.
             await("document.activeElement.id === 'search' && document.querySelector('#search').value === ''");
             assertFalse("Back from the search dialog must not exit the TV library", activity.isFinishing());
@@ -107,6 +110,9 @@ public class TvLaunchTest {
             long deadline = SystemClock.uptimeMillis() + 5000;
             while (!activity.isFinishing() && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(50);
             assertTrue("Back from the library must exit normally", activity.isFinishing());
+        } catch (Exception | AssertionError failure) {
+            System.err.println("TV failure snapshot: " + diagnostics());
+            throw failure;
         } finally {
             if (activity != null && !activity.isFinishing()) instrumentation.runOnMainSync(() -> activity.finish());
         }
@@ -185,6 +191,44 @@ public class TvLaunchTest {
             if ("true".equals(answer.get())) return;
             SystemClock.sleep(100);
         }
-        fail("TV page did not satisfy: " + expression);
+        fail("TV page did not satisfy: " + expression + "; " + diagnostics());
+    }
+
+    private boolean searchDialogShowing() {
+        AtomicReference<Boolean> showing = new AtomicReference<>(false);
+        instrumentation.runOnMainSync(() -> {
+            try {
+                java.lang.reflect.Field field = MainActivity.class.getDeclaredField("searchDialog");
+                field.setAccessible(true);
+                AlertDialog dialog = (AlertDialog)field.get(activity);
+                showing.set(dialog != null && dialog.isShowing());
+            } catch (ReflectiveOperationException failure) { throw new AssertionError(failure); }
+        });
+        return showing.get();
+    }
+
+    private String diagnostics() {
+        if (activity == null || webView == null) return "Activity/WebView not available";
+        StringBuilder nativeState = new StringBuilder("activityFinishing=").append(activity != null && activity.isFinishing());
+        AtomicReference<String> nativeEditor = new AtomicReference<>("unavailable");
+        instrumentation.runOnMainSync(() -> {
+            try {
+                java.lang.reflect.Field field = MainActivity.class.getDeclaredField("searchDialog");
+                field.setAccessible(true);
+                AlertDialog dialog = (AlertDialog)field.get(activity);
+                View focused = dialog == null ? null : dialog.getCurrentFocus();
+                nativeEditor.set("dialogShowing=" + (dialog != null && dialog.isShowing())
+                        + ", nativeFocus=" + (focused == null ? "null" : focused.getClass().getSimpleName())
+                        + ", editorText=" + (focused instanceof EditText ? ((EditText)focused).getText() : "n/a"));
+            } catch (ReflectiveOperationException failure) { nativeEditor.set(failure.toString()); }
+        });
+        AtomicReference<String> dom = new AtomicReference<>("no callback");
+        CountDownLatch done = new CountDownLatch(1);
+        instrumentation.runOnMainSync(() -> webView.evaluateJavascript(
+                "JSON.stringify({focus:document.activeElement?.id,query:document.querySelector('#search')?.value,title:document.title,hasFocus:document.hasFocus()})",
+                value -> { dom.set(value); done.countDown(); }));
+        try { done.await(3, TimeUnit.SECONDS); }
+        catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
+        return nativeState + ", " + nativeEditor.get() + ", DOM=" + dom.get();
     }
 }

@@ -350,6 +350,10 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   }
 
   function nativeEvent(event) {
+    if (event?.type === 'search-cancel') {
+      if (tv && !current) focusTV($('search'));
+      return;
+    }
     if (event?.type === 'search') {
       if (!tv || current || typeof event.query !== 'string') return;
       $('search').value = event.query;

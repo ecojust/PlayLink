@@ -82,15 +82,19 @@ try {
   assert.equal(await page.locator('.game-card').count(),0);
   assert.equal(await page.locator('#no-results').isVisible(),true);
   assert.equal((await active()).id,'search');
-  // Cancelling native input sends no search event; the prior filter stays intact.
+  // A native dialog can lose the WebView's DOM focus. Dismiss explicitly restores it.
   await remote('Enter');
+  await page.evaluate(()=>{PlayLinkMobile.pause();document.activeElement.blur();PlayLinkMobile.resume()});
+  assert.equal((await active()).id,'');
+  await page.evaluate(()=>NativeFixture.emit({type:'search-cancel'}));
+  assert.equal((await active()).id,'search');
   assert.equal(await page.locator('#search').inputValue(),'no-such-game-fixture');
   await remote('ArrowLeft');
   assert.equal((await active()).id,'stick-settings-open');
   await page.evaluate(()=>NativeFixture.emit({type:'search',query:''}));
   assert.equal(await page.locator('.game-card').count(),61);
   await page.locator('#stick-settings-open').focus();
-  checks.push('native search submissions filter cards and focus matches or the empty search field; cancel preserves the prior filter');
+  checks.push('native search submissions focus matches; cancelling after DOM focus loss restores search and preserves the prior filter');
 
   await page.evaluate(()=>{window.tvPadConnected=true});
   await page.waitForTimeout(80);
@@ -143,6 +147,8 @@ try {
   const frame=page.frames().find(x=>x.url().startsWith(gameOrigin));
   assert.equal(new URL(frame.url()).searchParams.get('playlinkMoveSensitivity'),'1.05');
   await frame.waitForFunction(()=>states.length);
+  await page.evaluate(()=>NativeFixture.emit({type:'search-cancel'}));
+  assert.equal(await page.evaluate(()=>document.activeElement.tagName),'IFRAME');
   assert.equal(await frame.evaluate(()=>states.at(-1).players.some(p=>p.connected)),false);
   await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter');
   assert.deepEqual(await frame.evaluate(()=>keys),['ArrowRight','Enter']);

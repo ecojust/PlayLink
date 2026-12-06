@@ -30,3 +30,5 @@ node android/tests/browser-controls.mjs
 首次构建的TV单元测试漏引入共享测试辅助类，见[日志](ci-test-source-first-failure.log)，已补齐测试sourceSets。随后独立构建遇到Maven依赖HTTP429，见[限流日志](ci-maven-rate-limit.log)，同一提交原样重试后编译、单元测试和lint通过。
 
 `9f36c4b` 的Android TV模拟器可启动应用，但搜索的Activity IME可见性断言失败，见[原始日志](ci-ime-first-failure.log)。这不能单独区分WebView输入连接问题与浮动IME的观测差异；现改用原生EditText搜索对话框，检查真实IME窗口、输入提交和分层返回，最终结果待新的原生CI验证。
+
+原生搜索取消后DOM焦点恢复复验：新增`search-cancel`事件仅在TV库页明确聚焦搜索框，保持原查询不变；游戏中忽略该事件。提交/取消都由原生对话框关闭、恢复WebView焦点后再通知网页。浏览器模拟对话框期间DOM失焦再关闭，验证恢复搜索焦点及原查询、提交首个结果焦点、游戏iframe不被取消事件抢焦点；TV8组及手机版完整浏览器回归均通过。修改前的[结果](browser-before-cancel-focus.json)、[脚本](browser-before-cancel-focus.mjs)和[收据](browser-before-cancel-focus-hashes.json)保留；原生IME及返回行为仍以真实模拟器结果为准。

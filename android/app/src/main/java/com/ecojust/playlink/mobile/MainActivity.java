@@ -257,24 +257,30 @@ public final class MainActivity extends Activity {
             FrameLayout content = new FrameLayout(this);
             content.setPadding(padding, padding / 2, padding, 0);
             content.addView(editor, new FrameLayout.LayoutParams(-1, -2));
+            String[] submitted = {null};
             AlertDialog dialog = new AlertDialog.Builder(this)
                     .setTitle(R.string.search_games)
                     .setView(content)
                     .setPositiveButton(R.string.search_games_action,
-                            (which, button) -> submitSearch(source, editor.getText().toString()))
+                            (which, button) -> submitted[0] = editor.getText().toString())
                     .setNegativeButton(R.string.cancel_search, null)
                     .create();
             searchDialog = dialog;
             dialog.setOnDismissListener(ignored -> {
                 searchDialog = null;
+                if (source != webView || isFinishing() || gameOpen
+                        || !NavigationPolicy.isShell(source.getUrl())) return;
                 source.requestFocus();
                 invoke("resume");
+                // Restore DOM focus only after Android has returned focus to the WebView.
+                if (submitted[0] == null) sendNativeEvent(GameLibraryService.event("search-cancel"));
+                else submitSearch(source, submitted[0]);
             });
             editor.setOnEditorActionListener((view, action, event) -> {
                 boolean enter = event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER;
                 if (action != EditorInfo.IME_ACTION_SEARCH && !enter) return false;
                 if (!enter || event.getAction() == KeyEvent.ACTION_DOWN) {
-                    submitSearch(source, editor.getText().toString());
+                    submitted[0] = editor.getText().toString();
                     dialog.dismiss();
                 }
                 return true;
