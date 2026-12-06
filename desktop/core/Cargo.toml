@@ -1,6 +1,6 @@
 [package]
 name = "playlink-core"
-version = "0.10.9"
+version = "0.11.0"
 edition = "2021"
 license = "MIT"
 description = "Bounded ADB operations for PlayLink"

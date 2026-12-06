@@ -1,0 +1,18 @@
+{
+  "checkedAtUtc": "2026-12-06T14:42:55.085597+00:00",
+  "source": "https://dl.google.com/android/repository/build-tools_r34-linux.zip",
+  "metadata": "https://dl.google.com/android/repository/repository2-1.xml",
+  "revision": "34.0.0",
+  "bytes": 61224257,
+  "sha1": "d6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9",
+  "sha256": "e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f",
+  "officialMetadataMatched": true,
+  "previousReleaseToolingSha256Matched": true,
+  "metadataSha256": "141c923d32381b94addc33e4a366d0cbf254a3846fb63967dad510b35e4f665b",
+  "directory": "/tmp/playlink-release-0.11.0-tools/android-14",
+  "archive": "/tmp/playlink-release-0.11.0-tools/build-tools_r34-linux.zip",
+  "aaptVersion": "Android Asset Packaging Tool, v0.2-10229193",
+  "apksignerVersion": "0.9",
+  "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)",
+  "preparationScriptSha256": "73959d0419b156f623296c1309a2c32bd667989bdd2fa7c9ee3f44333401dc4e"
+}
