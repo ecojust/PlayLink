@@ -1,0 +1,195 @@
+{
+  "checkedAtUtc": "2026-12-06T18:40:20.597244+00:00",
+  "releaseUrl": "https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0",
+  "tag": "desktop-v0.12.0",
+  "latestTag": "desktop-v0.12.0",
+  "publishedAt": "2026-12-06T18:39:22Z",
+  "tagCommit": "28bf05f7e59ddc8f32d688a9f5a9417026015b97",
+  "workflowUrl": "https://github.com/ecojust/PlayLink/actions/runs/47684037263",
+  "workflowRunId": 47684037263,
+  "workflowConclusion": "success",
+  "requestAuthentication": "No Authorization header; anonymous HTTPS GET",
+  "assetCount": 10,
+  "manifestEntryCount": 9,
+  "allChecksPassed": true,
+  "manifest": {
+    "name": "SHA256SUMS.txt",
+    "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/SHA256SUMS.txt",
+    "bytes": 875,
+    "sha256": "6d0126ce5717eccdaaa1109d6c92c9aba995710d62e976daa203c25c32170b21",
+    "githubAssetDigest": "sha256:6d0126ce5717eccdaaa1109d6c92c9aba995710d62e976daa203c25c32170b21"
+  },
+  "packages": [
+    {
+      "name": "PlayLink-0.12.0-android-tv.apk",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk",
+      "bytes": 390408,
+      "sha256": "6869e793f9e10346425f1aa13d34d2bd8ec5a70381ae8c2ceb60763201f65f07",
+      "githubAssetDigest": "sha256:6869e793f9e10346425f1aa13d34d2bd8ec5a70381ae8c2ceb60763201f65f07"
+    },
+    {
+      "name": "PlayLink-0.12.0-android.apk",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk",
+      "bytes": 390352,
+      "sha256": "e31f35bb749009d19c92074b069aef401b38b88b780f0352a3d7528b29f02d6d",
+      "githubAssetDigest": "sha256:e31f35bb749009d19c92074b069aef401b38b88b780f0352a3d7528b29f02d6d"
+    },
+    {
+      "name": "PlayLink-0.12.0-linux-x64.deb",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-linux-x64.deb",
+      "bytes": 8806556,
+      "sha256": "adb35092443561d0a2b5333fc898afa70dfc645652f5b35b1e562f2c245c09ba",
+      "githubAssetDigest": "sha256:adb35092443561d0a2b5333fc898afa70dfc645652f5b35b1e562f2c245c09ba"
+    },
+    {
+      "name": "PlayLink-0.12.0-macos-arm64.dmg",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-macos-arm64.dmg",
+      "bytes": 13936262,
+      "sha256": "240a466a78e463e99e378d4e89a9b3391e55ff3860103fc7f3be26010f2314ad",
+      "githubAssetDigest": "sha256:240a466a78e463e99e378d4e89a9b3391e55ff3860103fc7f3be26010f2314ad"
+    },
+    {
+      "name": "PlayLink-0.12.0-macos-x64.dmg",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-macos-x64.dmg",
+      "bytes": 13948193,
+      "sha256": "8488a22f1510ba3ff41fc51ad56b782b465f59cc852e1c36b3e1277271449f06",
+      "githubAssetDigest": "sha256:8488a22f1510ba3ff41fc51ad56b782b465f59cc852e1c36b3e1277271449f06"
+    },
+    {
+      "name": "PlayLink-0.12.0-windows-x64-portable.exe",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-windows-x64-portable.exe",
+      "bytes": 14755328,
+      "sha256": "b48ce55495977d88d622724809744a2eeff7ee39eb3ad35982a9261e1d359e71",
+      "githubAssetDigest": "sha256:b48ce55495977d88d622724809744a2eeff7ee39eb3ad35982a9261e1d359e71"
+    },
+    {
+      "name": "PlayLink-0.12.0-windows-x64-setup.exe",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-windows-x64-setup.exe",
+      "bytes": 6002047,
+      "sha256": "686a1d80f91efea0ff0afee8c7b3958a0d12660994a8e34f9a27633380098c86",
+      "githubAssetDigest": "sha256:686a1d80f91efea0ff0afee8c7b3958a0d12660994a8e34f9a27633380098c86"
+    }
+  ],
+  "totalPackageBytes": 58229146,
+  "android": {
+    "phone": {
+      "buildInfo": {
+        "name": "android-build-info.json",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/android-build-info.json",
+        "bytes": 383,
+        "sha256": "a6258a915c158ebced9c73fcc1857532e6056c776a29c3f4d3d0c2c30f69c896",
+        "githubAssetDigest": "sha256:a6258a915c158ebced9c73fcc1857532e6056c776a29c3f4d3d0c2c30f69c896",
+        "receipt": {
+          "sourceSha": "28bf05f7e59ddc8f32d688a9f5a9417026015b97",
+          "packageName": "com.ecojust.playlink.mobile",
+          "versionCode": 12000,
+          "versionName": "0.12.0",
+          "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+          "sha256": "e31f35bb749009d19c92074b069aef401b38b88b780f0352a3d7528b29f02d6d",
+          "bytes": 390352,
+          "physicalPhoneTested": false
+        }
+      },
+      "identity": {
+        "packageName": "com.ecojust.playlink.mobile",
+        "versionName": "0.12.0",
+        "versionCode": 12000,
+        "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+        "bytes": 390352,
+        "sha256": "e31f35bb749009d19c92074b069aef401b38b88b780f0352a3d7528b29f02d6d",
+        "sourceSha": "28bf05f7e59ddc8f32d688a9f5a9417026015b97",
+        "evidence": {
+          "readFromDownloadedApk": true,
+          "source": "Android Build Tools aapt",
+          "badgingPackageLine": "package: name='com.ecojust.playlink.mobile' versionCode='12000' versionName='0.12.0'"
+        }
+      },
+      "signature": {
+        "verified": true,
+        "signerCount": 1,
+        "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+        "verifiedSchemes": [
+          "v2",
+          "v3"
+        ],
+        "verificationSource": "Android Build Tools apksigner (actual downloaded APK)",
+        "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=pureTV Games, OU=Game Releases, O=ecojust, C=CN\nSigner #1 certificate SHA-256 digest: eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23\nSigner #1 certificate SHA-1 digest: ccb9028ba495c2e1200d7a711af326a711b36fca\nSigner #1 certificate MD5 digest: 1fa73868fabf5a32d95d82736f85c126\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: db6c4739059323ed5302bcdb7cafb642923a22ff604ab1a49bb65fcfb771fc0e\nSigner #1 public key SHA-1 digest: 48496cd3fbacdf65ec2ef23645cce5b300cb5b08\nSigner #1 public key MD5 digest: f5ea1391d062ab215e584b9cce20477b",
+        "stderr": ""
+      },
+      "signingJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47684037263/job/146197794022"
+    },
+    "tv": {
+      "buildInfo": {
+        "name": "android-tv-build-info.json",
+        "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/android-tv-build-info.json",
+        "bytes": 376,
+        "sha256": "76041fde5fa54803381e848bae49262ef807c82507c9e25067717d4ee445990b",
+        "githubAssetDigest": "sha256:76041fde5fa54803381e848bae49262ef807c82507c9e25067717d4ee445990b",
+        "receipt": {
+          "sourceSha": "28bf05f7e59ddc8f32d688a9f5a9417026015b97",
+          "packageName": "com.ecojust.playlink.tv",
+          "versionCode": 12000,
+          "versionName": "0.12.0",
+          "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+          "sha256": "6869e793f9e10346425f1aa13d34d2bd8ec5a70381ae8c2ceb60763201f65f07",
+          "bytes": 390408,
+          "physicalTvTested": false
+        }
+      },
+      "identity": {
+        "packageName": "com.ecojust.playlink.tv",
+        "versionName": "0.12.0",
+        "versionCode": 12000,
+        "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+        "bytes": 390408,
+        "sha256": "6869e793f9e10346425f1aa13d34d2bd8ec5a70381ae8c2ceb60763201f65f07",
+        "sourceSha": "28bf05f7e59ddc8f32d688a9f5a9417026015b97",
+        "evidence": {
+          "readFromDownloadedApk": true,
+          "source": "Android Build Tools aapt",
+          "badgingPackageLine": "package: name='com.ecojust.playlink.tv' versionCode='12000' versionName='0.12.0'",
+          "television": {
+            "leanbackLaunchableActivity": "com.ecojust.playlink.mobile.MainActivity",
+            "leanbackRequired": true,
+            "touchscreenRequired": false,
+            "badgingLeanbackLine": "leanback-launchable-activity: name='com.ecojust.playlink.mobile.MainActivity'  label='' icon='' banner=''",
+            "requiredFeatures": [
+              "android.hardware.screen.landscape",
+              "android.software.leanback"
+            ],
+            "optionalFeatures": [
+              "android.hardware.touchscreen"
+            ]
+          },
+          "manifest": {
+            "readFromDownloadedApk": true,
+            "source": "Android Build Tools aapt dump xmltree",
+            "bannerResource": "@0x7f010001",
+            "mainLeanbackActivity": "com.ecojust.playlink.mobile.MainActivity",
+            "homeCategoryPresent": false
+          }
+        }
+      },
+      "signature": {
+        "verified": true,
+        "signerCount": 1,
+        "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+        "verifiedSchemes": [
+          "v2",
+          "v3"
+        ],
+        "verificationSource": "Android Build Tools apksigner (actual downloaded APK)",
+        "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=pureTV Games, OU=Game Releases, O=ecojust, C=CN\nSigner #1 certificate SHA-256 digest: eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23\nSigner #1 certificate SHA-1 digest: ccb9028ba495c2e1200d7a711af326a711b36fca\nSigner #1 certificate MD5 digest: 1fa73868fabf5a32d95d82736f85c126\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: db6c4739059323ed5302bcdb7cafb642923a22ff604ab1a49bb65fcfb771fc0e\nSigner #1 public key SHA-1 digest: 48496cd3fbacdf65ec2ef23645cce5b300cb5b08\nSigner #1 public key MD5 digest: f5ea1391d062ab215e584b9cce20477b",
+        "stderr": ""
+      },
+      "signingJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47684037263/job/146197794022"
+    }
+  },
+  "sharedAndroidCertificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+  "runtimeTesting": {
+    "physicalPhoneTested": false,
+    "physicalTvTested": false,
+    "desktopInstallersExecutedInThisCheck": false,
+    "note": "This check verifies public distribution and APK identity/signature; runtime results remain in the linked build and validation jobs."
+  }
+}

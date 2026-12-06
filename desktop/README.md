@@ -1,8 +1,8 @@
 # PlayLink 电视系统管理器
 
-**PlayLink 0.11.0** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
+**PlayLink 0.12.0** 是电脑端电视系统管理工具，通过 ADB 管理 Android TV / Google TV 的设备信息、应用和默认启动器，并提供完整 MCP 接口。
 
-下载：[0.11.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。同次发布还提供 [安卓手机版 0.11.0](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk)，供手机独立下载和游玩游戏。
+下载：[0.12.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。同次发布还提供 [安卓手机版 0.12.0](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk) 和 [Android TV 电视版 0.12.0](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)，可分别在手机或电视本机下载完整游戏并离线游玩，无需电脑。两版使用独立应用包，下载和存档分别保存。[Android 客户端说明](../android/README.md)
 
 在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 PlayLink Wi-Fi 手柄。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称，模型上的按键随按下和松开实时高亮与复位。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../playlink-joystick/README.md#网页游戏-sdk)
 
@@ -56,14 +56,14 @@
 应用对整个 `.app` 执行 ad-hoc 签名，最低系统版本为 macOS 11。**ad-hoc 签名不是 Developer ID 签名，也不代表通过 Apple 公证**；首次打开仍可能出现来源或开发者验证提示。
 
 - 提示「无法验证开发者」：尝试打开一次后，进入「系统设置 → 隐私与安全性」，找到 PlayLink 的拦截信息并选择「仍要打开」（Open Anyway）。macOS 11／12 的入口为「系统偏好设置 → 安全性与隐私」。
-- 提示「已损坏，无法打开」：先从本仓库的 [0.11.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
+- 提示「已损坏，无法打开」：先从本仓库的 [0.12.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0) 下载 DMG 和 `SHA256SUMS.txt`，在终端进入下载目录并计算校验值：
 
   ```bash
   cd ~/Downloads
-  shasum -a 256 PlayLink-0.11.0-macos-arm64.dmg
+  shasum -a 256 PlayLink-0.12.0-macos-arm64.dmg
   ```
 
-  Intel Mac 将上述文件名换为 `PlayLink-0.11.0-macos-x64.dmg`。
+  Intel Mac 将上述文件名换为 `PlayLink-0.12.0-macos-x64.dmg`。
 
   将输出的完整 SHA256 与 `SHA256SUMS.txt` 中同名文件的一行比较；不一致时重新下载，不要打开该副本。校验一致后，重新将 DMG 中的应用拖入「应用程序」，覆盖旧版。
 
@@ -245,8 +245,8 @@ xvfb-run -a python scripts/verify-mcp.py --binary src-tauri/target/x86_64-unknow
 
 ## 客户端统一 Release
 
-从 0.10.9 起，Windows、macOS、Linux 和安卓手机客户端已统一发布。推送与桌面版本一致的 `desktop-vX.Y.Z` 标签会同时构建各平台客户端。安卓版本直接读取 `desktop/package.json`，使用固定发布证书，安装包与桌面端放在同一个 Release：`PlayLink-X.Y.Z-android.apk`。这不改变电视启动器与电视应用的独立资源目录。
+从 0.10.9 起，Windows、macOS、Linux 和安卓手机客户端已统一发布；0.12.0 起同时包含独立 Android TV 客户端。推送与桌面版本一致的 `desktop-vX.Y.Z` 标签会同时构建各平台客户端。安卓两版读取同一份 `desktop/package.json` 版本并使用固定发布证书，安装包与桌面端放在同一个 Release：手机版为 `PlayLink-X.Y.Z-android.apk`，电视版为 `PlayLink-X.Y.Z-android-tv.apk`。两版包名不同，下载和存档分别保存。这不改变电视启动器与电视应用的独立资源目录。
 
-发布工作流等待桌面构建/电视离线部署检查、安卓构建/签名及发布规则回归全部成功，核验所有文件后上传草稿，再下载校验，最后公开。`SHA256SUMS.txt` 覆盖全部客户端安装包及 `android-build-info.json`。无需单独启动安卓发布流程；历史安卓0.1.x下载链接保留。
+发布工作流等待桌面构建/电视离线部署检查、安卓两版构建/签名、电视模拟器安装/遥控操作验收及发布规则回归全部成功，核验所有文件后上传草稿，再下载校验，最后公开。`SHA256SUMS.txt` 覆盖全部客户端安装包及手机、电视来源记录 `android-build-info.json`、`android-tv-build-info.json`。无需单独启动安卓发布流程；历史安卓0.1.x下载链接保留。
 
 发布规则回归：`python -m unittest discover -s tools/tests -p 'test_client_release*.py'`（工作区根目录，需 PyYAML）。统一发布流程已用于 `desktop-v0.10.9`；更早版本的安装包保留在各自历史 Release 中。

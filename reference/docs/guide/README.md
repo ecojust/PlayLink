@@ -2,11 +2,11 @@
 
 **简体中文** · [English](README.en.md) · [返回首页](../../../README.md) · [开发指南](development.md)
 
-PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上直接浏览、安装应用或检查更新，可以安装 putrtv 商城。在电脑上玩游戏，可以从管理器的「游戏」栏目进入，也可以直接打开网页版。在电视上游玩时，先安装对应的游戏 APK，再连接手柄。[电视端商城 APK 0.1.3](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [按类型浏览游戏](../../../README.md#games)
+PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上直接浏览、安装应用或检查更新，可以安装 putrtv 商城。在电脑上玩游戏，可以从管理器的「游戏」栏目进入，也可以直接打开网页版。在电视上游玩时，可以安装 [PlayLink 0.12.0 电视客户端](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)，直接下载完整游戏并离线游玩；游戏库和设置支持遥控器，复杂游戏建议连接蓝牙或 USB 手柄。也可沿用逐款安装游戏 APK 的方式。[Android 客户端说明](../../../android/README.md#android-tv-电视版) · [电视端商城 APK 0.1.3](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [按类型浏览游戏](../../../README.md#games)
 
 ## 安装与升级电脑管理器
 
-从 **PlayLink 0.11.0** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.11.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)
+从 **PlayLink 0.12.0** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.12.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0)
 
 | 电脑系统 | 安装方式 |
 | --- | --- |

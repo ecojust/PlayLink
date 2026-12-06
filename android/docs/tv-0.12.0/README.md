@@ -40,3 +40,7 @@ node android/tests/browser-controls.mjs
 真实API36 Android TV模拟器完成Leanback安装启动、方向键设置、可见系统IME、输入discard后两层返回取消、输入neon提交并聚焦结果、灵敏度保存/重启恢复/取消和库页返回退出。此处“真实”指运行Android系统的模拟器及实际原生按键、输入法和APK；没有实体电视/手柄测试。保留[该TV作业原始日志](ci-e088-tv-success.log)。最终正式签名包与发布验证见桌面发布证据。
 
 前一提交的[取消焦点失败注释](ci-search-cancel-annotations.json)及[独立流程完整失败日志](ci-search-cancel-full.log)、模拟器准备阶段[ADB断连日志](ci-emulator-adb-failure.log)保留。Launcher的[首次](ci-launcher-maven-rate-limit.log)和[e088重验](ci-launcher-e088-maven-rate-limit.log)均因Maven HTTP429失败，分别原样重跑失败作业，未据此更换依赖或改产品。
+
+## 正式交付
+
+[0.12.0已公开发布](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0)，手机/电视两APK固定证书签名、公开匿名下载、9条统一校验清单与TV实际manifest核验全部通过。[完整发布证据](../../../desktop/docs/release-0.12.0-evidence/README.md)。原生仪器运行的是同一固定源码的debug构建，公开release APK验证身份与签名；未做实体电视或实体手柄安装测试。
