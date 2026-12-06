@@ -1,0 +1,115 @@
+{
+  "checkedAtUtc": "2026-12-06T05:39:30.801633+00:00",
+  "releaseUrl": "https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9",
+  "tag": "desktop-v0.10.9",
+  "latestTag": "desktop-v0.10.9",
+  "publishedAt": "2026-12-06T05:39:11Z",
+  "tagCommit": "20cb3d518494f6b38c280158d0d70146c6b69c01",
+  "workflowUrl": "https://github.com/ecojust/PlayLink/actions/runs/47612488157",
+  "workflowRunId": 47612488157,
+  "workflowConclusion": "success",
+  "requestAuthentication": "No Authorization header; anonymous HTTPS GET",
+  "assetCount": 8,
+  "manifestEntryCount": 7,
+  "allChecksPassed": true,
+  "manifest": {
+    "name": "SHA256SUMS.txt",
+    "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/SHA256SUMS.txt",
+    "bytes": 685,
+    "sha256": "7f135a0f8a04986c34cf56900a7c882f88d891c7e945ab86eb520432c1e7cc12",
+    "githubAssetDigest": "sha256:7f135a0f8a04986c34cf56900a7c882f88d891c7e945ab86eb520432c1e7cc12"
+  },
+  "packages": [
+    {
+      "name": "PlayLink-0.10.9-android.apk",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk",
+      "bytes": 377845,
+      "sha256": "190a54ac181997e1cca57c8e2659bc9b4f094b74e926e32c389749b0aa53f913",
+      "githubAssetDigest": "sha256:190a54ac181997e1cca57c8e2659bc9b4f094b74e926e32c389749b0aa53f913"
+    },
+    {
+      "name": "PlayLink-0.10.9-linux-x64.deb",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-linux-x64.deb",
+      "bytes": 8767828,
+      "sha256": "15aa5394888e369b949d8067ff3e8f56cf603968b54b0a7a15cbdc739dd9149f",
+      "githubAssetDigest": "sha256:15aa5394888e369b949d8067ff3e8f56cf603968b54b0a7a15cbdc739dd9149f"
+    },
+    {
+      "name": "PlayLink-0.10.9-macos-arm64.dmg",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-macos-arm64.dmg",
+      "bytes": 13898006,
+      "sha256": "650cc718211893afb0f419017eef83a2715f59272b8e17906f06b40722a68b20",
+      "githubAssetDigest": "sha256:650cc718211893afb0f419017eef83a2715f59272b8e17906f06b40722a68b20"
+    },
+    {
+      "name": "PlayLink-0.10.9-macos-x64.dmg",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-macos-x64.dmg",
+      "bytes": 13904707,
+      "sha256": "5f4dece26f5a2585ba4bf4f7d48d22c76f94214d8dad242bd021dc44decc2609",
+      "githubAssetDigest": "sha256:5f4dece26f5a2585ba4bf4f7d48d22c76f94214d8dad242bd021dc44decc2609"
+    },
+    {
+      "name": "PlayLink-0.10.9-windows-x64-portable.exe",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-windows-x64-portable.exe",
+      "bytes": 14659072,
+      "sha256": "4d32789f2aff03f2455ff3edf173272919277463d03628504624710539dd557f",
+      "githubAssetDigest": "sha256:4d32789f2aff03f2455ff3edf173272919277463d03628504624710539dd557f"
+    },
+    {
+      "name": "PlayLink-0.10.9-windows-x64-setup.exe",
+      "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-windows-x64-setup.exe",
+      "bytes": 5968649,
+      "sha256": "41be9a27c2d550e92e837ca6c2baa45a781e86a2d020df4c8a329d3391507d70",
+      "githubAssetDigest": "sha256:41be9a27c2d550e92e837ca6c2baa45a781e86a2d020df4c8a329d3391507d70"
+    }
+  ],
+  "totalPackageBytes": 57576107,
+  "androidBuildInfo": {
+    "name": "android-build-info.json",
+    "url": "https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/android-build-info.json",
+    "bytes": 383,
+    "sha256": "ed5dc77b7cc402272fc269186b91f4cf8ed0db1e66b8f5f874230ed1de34f219",
+    "githubAssetDigest": "sha256:ed5dc77b7cc402272fc269186b91f4cf8ed0db1e66b8f5f874230ed1de34f219",
+    "receipt": {
+      "sourceSha": "20cb3d518494f6b38c280158d0d70146c6b69c01",
+      "packageName": "com.ecojust.playlink.mobile",
+      "versionCode": 10009,
+      "versionName": "0.10.9",
+      "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+      "sha256": "190a54ac181997e1cca57c8e2659bc9b4f094b74e926e32c389749b0aa53f913",
+      "bytes": 377845,
+      "physicalPhoneTested": false
+    }
+  },
+  "androidIdentity": {
+    "packageName": "com.ecojust.playlink.mobile",
+    "versionName": "0.10.9",
+    "versionCode": 10009,
+    "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+    "bytes": 377845,
+    "sha256": "190a54ac181997e1cca57c8e2659bc9b4f094b74e926e32c389749b0aa53f913",
+    "sourceSha": "20cb3d518494f6b38c280158d0d70146c6b69c01",
+    "evidence": {
+      "readFromDownloadedApk": true,
+      "source": "Android Build Tools aapt",
+      "badgingPackageLine": "package: name='com.ecojust.playlink.mobile' versionCode='10009' versionName='0.10.9'"
+    }
+  },
+  "androidSignature": {
+    "verified": true,
+    "signerCount": 1,
+    "certificateSha256": "eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23",
+    "verifiedSchemes": [
+      "v2",
+      "v3"
+    ],
+    "verificationSource": "Android Build Tools apksigner (actual downloaded APK)",
+    "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=pureTV Games, OU=Game Releases, O=ecojust, C=CN\nSigner #1 certificate SHA-256 digest: eb31978a5bd768fe3cedf483530c51df1e901cf00da5c822d3a7e98fc492cf23\nSigner #1 certificate SHA-1 digest: ccb9028ba495c2e1200d7a711af326a711b36fca\nSigner #1 certificate MD5 digest: 1fa73868fabf5a32d95d82736f85c126\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: db6c4739059323ed5302bcdb7cafb642923a22ff604ab1a49bb65fcfb771fc0e\nSigner #1 public key SHA-1 digest: 48496cd3fbacdf65ec2ef23645cce5b300cb5b08\nSigner #1 public key MD5 digest: f5ea1391d062ab215e584b9cce20477b",
+    "stderr": ""
+  },
+  "runtimeTesting": {
+    "physicalPhoneTested": false,
+    "desktopInstallersExecutedInThisCheck": false,
+    "note": "This check verifies public distribution and APK identity/signature; runtime results remain in the linked build and validation jobs."
+  }
+}
