@@ -36,13 +36,13 @@
   "shared": [
     {
       "path": "web/pc-bridge.js",
-      "bytes": 6137,
-      "sha256": "c0e7336f4b3dabdbe7cfb338d78c3f11a711e548053761b75a172db00b499a70"
+      "bytes": 6503,
+      "sha256": "f9ad19c7eeb2c255fc3b9142e8f37ffd3aba9e04530a53ec3014c04823695113"
     },
     {
       "path": "web/playlink-gamepad.js",
-      "bytes": 17102,
-      "sha256": "93ef916fa91eee0b5c5a2439d01ab0af42bb3839ccbb010ca0c1c8239ae0508d"
+      "bytes": 18991,
+      "sha256": "d809d842940423d8615b80541192e15d991dd9023fedc95f6f580d8cb8de0222"
     },
     {
       "path": "web/web-host.css",
