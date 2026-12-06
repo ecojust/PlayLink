@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 import { createTV, menuInput } from '../../../shared/triptych/tv.js';
 // SOLDER & RAIN: entry point. Boots the view, runs the fixed-step simulation, routes input and
 // events, and moves between the title, the shop, the bench and the story.
@@ -40,7 +41,7 @@ const ui = new UI({
 });
 
 let G = freshGame(1);
-let acc = 0, time = 0, last = performance.now(), saveT = 0;
+let acc = 0, time = 0, last = performance.now();
 let guideT = 0, guideJob = 0, bot = null, wasRunning = false, drag = null, statusFlash = 0, lastFree = { kind: 'blaster', tier: 3, seed: 1 };
 const seen = {};             // a count of every sim event drained, for the tests
 
@@ -329,8 +330,6 @@ function frame(now) {
             step(G, {}, STEP);
             acc -= STEP; n++;
         }
-        saveT += dt;
-        if (saveT > 20) { saveT = 0; saveGame(G); }
     } else {
         acc = 0;
         if (bot && G.phase !== 'bench' && G.phase !== 'title') { const r = bot.next(); if (r.done) bot = null; }
@@ -511,3 +510,11 @@ if (DEBUG) {
         toTitle,
     };
 }
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'solder-and-rain',
+    ready: () => !document.hidden && !!(G.phase !== 'title' && G.phase !== 'credits' && !G.story?.free),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

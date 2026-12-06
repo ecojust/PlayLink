@@ -1,3 +1,4 @@
+import { persistAutosave } from './state.js';
 import { attachTV } from './tv.js';
 import { advanceTaleClock, waitInTale } from './tale-clock.js';
 /**
@@ -818,3 +819,11 @@ window.__story = {
     get earned() { return { ...state.earned }; },
     get deaths() { return state.deaths; },
 };
+
+// Never capture an asynchronous interaction or the irreversible finale mid-script.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'story-thief',
+    ready: () => !document.hidden && E.running && !E.busy && !state.flag('finale'),
+    capture: () => JSON.parse(JSON.stringify({ ...state.toJSON(), pos: [player.x, player.y, player.dir] })),
+    persist: persistAutosave,
+});

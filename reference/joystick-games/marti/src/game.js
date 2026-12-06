@@ -307,7 +307,16 @@ const SET = Object.assign({ master: 0.8, music: 0.6, sfx: 0.8, lang: 'zh', quali
 if (LS.get(KEY.best, null) === null && LS.get('marti.highs', null)) LS.set(KEY.best, LS.get('marti.highs', []));
 if (LS.get(KEY.save, null) === null && LS.get('marti.missions', null)) LS.set(KEY.save, LS.get('marti.missions', null));
 // One save record: the daily missions (date, p, done) and what lasts across runs (chick feeds, hints seen, fact index).
-const META = Object.assign({ chick: 0, hints: {}, factIdx: 0, ach: {} }, LS.get(KEY.save, null) || {});
+let playLinkSaveReady = false;
+function playLinkLoadMeta() {
+  try {
+    const raw = localStorage.getItem(KEY.save);
+    const data = raw === null ? {} : JSON.parse(raw);
+    playLinkSaveReady = !!data && typeof data === 'object' && !Array.isArray(data);
+    return data || {};
+  } catch { return {}; }
+}
+const META = Object.assign({ chick: 0, hints: {}, factIdx: 0, ach: {} }, playLinkLoadMeta());
 if (!META.ach || typeof META.ach !== 'object') META.ach = {};
 if (!Object.prototype.hasOwnProperty.call(languageNames, SET.lang)) SET.lang = 'zh'; // a stored unknown language would break I18N[LANG]
 const saveSettings = () => LS.set(KEY.settings, SET);
@@ -2523,6 +2532,21 @@ function missionsFlush() {
   LS.set(KEY.save, META); msDirty = false;
 }
 
+
+/* PlayLink progress autosave: keep the existing save key, schema and event saves. */
+globalThis.window?.PlayLinkGamepad?.createAutosave?.({
+  gameId: 'marti', slot: 'progress', intervalMs: 30_000,
+  ready: () => playLinkSaveReady && !['auto', 'nosave', 'capture'].some(key => new URLSearchParams(location.search).has(key)),
+  capture: () => META,
+  persist: () => {
+    if (MS) Object.assign(META, {date:MS.date, p:MS.p, done:MS.done});
+    // Read the current progress at commit so a newer event save is never replaced.
+    localStorage.setItem(KEY.save, JSON.stringify(META));
+    msDirty = false;
+    return true;
+  },
+});
+/* End PlayLink progress autosave. */
 // ---------- audio (Web Audio: synthesized music and sound effects) ----------
 const AU = { ctx: null, bus: null, mus: null, sfx: null, noise: null, step: 0, next: 0, timer: null, intensity: 0 };
 AU.on = { music: SET.musicOn !== false, sfx: SET.sfxOn !== false };

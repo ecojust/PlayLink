@@ -198,7 +198,9 @@ jobs:
         run: npm run build
       - name: Test game input bridge
         run: |
-          node --test ../tools/pc-games/test_bridge.cjs ../tools/pc-games/test_horizon_engine.cjs ../playlink-joystick/test-gamepad.cjs
+          node --test ../tools/pc-games/test_bridge.cjs ../tools/pc-games/test_horizon_engine.cjs ../tools/pc-games/test_openaero_menu.cjs ../tools/pc-games/test_hybrid_gamepad_menus.cjs ../tools/pc-games/test_harbor_menu.cjs ../tools/pc-games/test_kindle_autosave.cjs ../playlink-joystick/test-gamepad.cjs
+          node --test ../playlink-joystick/test-native-gamepads.cjs ../tools/pc-games/test_campaign_autosave.mjs ../tools/pc-games/test-native-autosave.mjs ../tools/pc-games/test_progress_autosave.mjs ../tools/pc-games/test_micro_wilds_autosave.mjs ../tools/pc-games/test-starfall-session.mjs ../tools/pc-games/test_checkpoint_autosave.mjs ../tools/pc-games/test_wildbrush_autosave.cjs
+          node --test ../reference/joystick-games/dirt-crown/tests/input.test.mjs ../reference/joystick-games/dirt-crown/tests/autosave.test.mjs
           node --experimental-strip-types --test tests/physical-gamepads.mjs
       - name: Test subnet comparison
         run: npm run test:network
@@ -231,6 +233,9 @@ jobs:
       - name: Test repeated Horizon sessions with a wireless controller
         if: runner.os == 'Linux'
         run: node ../tools/pc-games/qa/horizon-reentry.mjs
+      - name: Test shared game navigation and save status
+        if: runner.os == 'Linux'
+        run: node --test ../tools/pc-games/test_web_host.mjs ../tools/pc-games/test_dirt_menu_browser.mjs ../tools/pc-games/test_long_wind_checkpoint_menu.mjs
       - name: Test desktop UI
         if: runner.os == 'Linux'
         run: npm run test:ui

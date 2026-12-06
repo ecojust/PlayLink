@@ -12,3 +12,19 @@ test('background cancellation requires release before repeat action',()=>{const 
 test('edge computation does not merge simultaneous independent buttons',()=>{assert.deepEqual(edges({A:true,B:true,X:true,Y:true},{}),{A:true,B:true,X:true,Y:true});assert.equal(edges({A:true},{A:true}).A,false);});
 
 test('menu confirmation and navigation holds cannot leak throttle/actions into a race',()=>{const gate=createMenuGate();gate(true,{UP:true,A:true,B:true,START:true});const first=gate(false,{UP:true,A:true,B:true,START:true});assert.ok(Object.values(first).every(v=>!v));const held=gate(false,{UP:true,A:true,B:true,START:true,RIGHT:true});assert.equal(held.RIGHT,true);assert.equal(held.A,false);gate(false,{});assert.equal(gate(false,{UP:true}).UP,true);});
+
+test('physical menu reads canonical stick and buttons once without stealing analog driving',async()=>{
+ const {createPhysicalMenuReader}=await import('../src/js/tv-input.js');
+ const read=createPhysicalMenuReader(),pad={id:'Hello Kitty',index:0,connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+ assert.ok(Object.values(read([pad])).every(v=>!v));
+ pad.axes[1]=.7;assert.equal(read([pad]).DOWN,true);assert.equal(read([pad]).DOWN,false);
+ pad.buttons[9]={pressed:true,value:1};assert.equal(read([pad]).START,true);assert.equal(read([pad]).START,false);
+ read([]);assert.equal(read([pad]).START,false); // Held reconnect must release first.
+ pad.buttons[9]={pressed:false,value:0};read([pad]);pad.buttons[9]={pressed:true,value:1};assert.equal(read([pad]).START,true);
+ navigator.getGamepads=()=>[pad];pad.axes=[.37,0];pad.buttons[7]={pressed:true,value:.63};
+ const input=new Input(),events=[];input.on(a=>events.push(a));input.padActionsSuppressed=true;
+ assert.equal(input.poll(.1).steer,.37);assert.equal(input.ctl.throttle,.63);assert.deepEqual(events,[]);
+ input.padActionsSuppressed=false;input.poll(.1);assert.deepEqual(events,[]); // Menu-to-race hold cannot pause twice.
+ pad.buttons[9].pressed=false;input.poll(.1);pad.buttons[9].pressed=true;input.poll(.1);assert.deepEqual(events,['pause']);
+ navigator.getGamepads=()=>[];input.poll(.1);assert.deepEqual(input.padPrev,{});
+});

@@ -1,5 +1,5 @@
 import { translated } from "./localize.js";
-import { ROSTER, BY_ID, ladder, fightOf, load, save, begin, advance, continued, playable, actor, pendingChoice, endingsOf, effectNotes, ENDINGS } from "./campaign.js";
+import { ROSTER, BY_ID, ladder, fightOf, load, save, sanitize, begin, advance, continued, playable, actor, pendingChoice, endingsOf, effectNotes, ENDINGS } from "./campaign.js";
 import { TEXT, PREMISE, banter, DUO, sideLine, sideCheer, sideLose, CHOICE_TEXT, ENDING_TEXT, fillText } from "./story.js";
 import { pixels } from "./storyart.js";
 
@@ -14,12 +14,21 @@ const SECRETS = ENDINGS.slice(1);
 
 // Static screens: timers only run while text is typing and during the 9..1 continue countdown.
 // `coopOk()` says whether a second input source is plausible, `label(source)` names one, `auto` fast-forwards choices (dev flag).
-export function createStoryUI({ root, show, fight, home, reduced, blip = () => {}, sfx = () => {}, coopOk = () => false, label = String, auto = null }) {
+export function createStoryUI({ root, show, fight, home, reduced, blip = () => {}, sfx = () => {}, coopOk = () => false, label = String, auto = null, active = () => false }) {
   let st = load(store), sel = ROSTER[0].id, view = "", tid = 0, cd = 0, typing = null, texts = [], who = [], after = null, humans = [], armed = null;
   const endType = () => { clearInterval(tid); typing = null; };
   const stop = () => { endType(); clearTimeout(cd); };
   const on = () => root.classList.contains("on");
   const co = () => !!st.run?.co;
+  // Native story checkpoints preserve choices and unlocked fighters. A fight is
+  // restarted through the existing Continue flow, never resumed mid-explosion.
+  window.PlayLinkGamepad?.createAutosave({
+    gameId: "kaboom-arena", slot: "story", intervalMs: 30000,
+    ready: () => !document.hidden && !!st.run && (on() || active()),
+    capture: () => sanitize(st),
+    persist: () => { store.setItem("story", JSON.stringify(sanitize(st))); return true; }
+  });
+
 
   function go(v, html, vars = {}) {
     stop();

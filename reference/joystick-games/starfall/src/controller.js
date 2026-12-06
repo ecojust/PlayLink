@@ -1,7 +1,9 @@
 import {createController} from 'playlink-input-bridge';
+import {installSession} from './session.js';
 
 export function createTV(game) {
-  let stage = 'loading';
+  let stage = 'loading', started = false, loadingSave = false;
+  const session = installSession(game, {get started(){return started;}});
   let frames = 0, published = 0;
   let x = innerWidth * 0.5, y = innerHeight * 0.5;
   const menu = document.getElementById('tv-menu');
@@ -21,21 +23,39 @@ export function createTV(game) {
     cursor.hidden = true;
     controller.setPlaying(stage === 'playing');
     heading.textContent = stage === 'paused' ? '指挥已暂停' : '星落舰队';
-    launch.textContent = stage === 'paused' ? '继续指挥' : '开始指挥';
-    restart.hidden = stage !== 'paused';
+    launch.textContent = stage === 'paused' ? '继续指挥' : session.hasSave ? '继续上次战役' : '开始指挥';
+    restart.hidden = stage !== 'paused' && !session.hasSave;
+    restart.textContent = stage === 'menu' ? '开始新战役' : '返回主菜单';
     if (stage === 'playing') viewport.focus({preventScroll:true});
     else if (!menu.hidden) launch.focus({preventScroll:true});
   }
   function pause() {
-    if (stage === 'playing') show('paused');
+    if (stage === 'playing') {show('paused'); void session.save();}
   }
-  function begin() {
-    if (stage !== 'menu' && stage !== 'paused') return;
+  async function begin() {
+    if (loadingSave || stage !== 'menu' && stage !== 'paused') return;
+    if (stage === 'menu' && session.hasSave) {
+      loadingSave = true;
+      const loaded = await session.load();
+      loadingSave = false;
+      if (!loaded) {intro.textContent = '存档无法读取，请重试或开始新战役。'; return;}
+      started = true;
+      show('paused');
+      return;
+    }
+    started = true;
     show('playing');
     void game.audio.start();
   }
   launch.addEventListener('click', begin);
-  restart.addEventListener('click', () => location.reload());
+  restart.addEventListener('click', async () => {
+    if (loadingSave) return;
+    try {
+      if (stage === 'menu') session.discard();
+      else if (started && await session.save() === false) {intro.textContent = '存档未能保存，请稍后重试。'; return;}
+      location.reload();
+    } catch { intro.textContent = '无法更新存档，请稍后重试。'; }
+  });
   window.addEventListener('keydown', event => {
     if (stage === 'playing' && event.code === 'Escape' && !game.menu.isOpen) {
       event.preventDefault(); event.stopImmediatePropagation(); pause();
@@ -111,7 +131,7 @@ export function createTV(game) {
         if (edge.B) pointer(2);
       }
     } else if (stage==='paused' || stage==='menu') {
-      if (stage==='paused' && (edge.UP || edge.DOWN)) (document.activeElement===launch ? restart : launch).focus();
+      if (!restart.hidden && (edge.UP || edge.DOWN)) (document.activeElement===launch ? restart : launch).focus();
       if (edge.START || edge.B && stage==='paused') begin();
       else if (edge.A) (document.activeElement===restart && !restart.hidden ? restart : launch).click();
     }

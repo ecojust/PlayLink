@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 import '../vendor/a11y.js';
 import {createTV, menuInput} from '../../../shared/triptych/tv.js';
 // STARSLING — entry point. Boots the view, runs the fixed-step simulation, routes input and
@@ -39,7 +40,6 @@ let progress = loadProgress();
 let acc = 0;
 let time = 0;
 let last = performance.now();
-let saveT = 0;
 let bot = null;
 let wasRunning = false;
 const seen = {};             // a count of every sim event drained, for the tests
@@ -189,8 +189,6 @@ function frame(now) {
             acc -= STEP;
             n++;
         }
-        saveT += dt;
-        if (saveT > 20) { saveT = 0; saveGame(G); }
     } else acc = 0;
     flushEvents();
     view.frame(G, dt, time);
@@ -241,3 +239,11 @@ function pollTV() {
 requestAnimationFrame((t) => { last = t; frame(t); });
 
 // ------------------------------------------------------------------ debug hooks (?debug=1)
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'starsling',
+    ready: () => !document.hidden && !!(mode === 'play' && G && !G.over),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

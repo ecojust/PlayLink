@@ -14,7 +14,7 @@ html[data-controller-guide] :is(#playlink-controller-panel, #puretv-controller-p
 #playlink-web-notice {
   position: fixed;
   z-index: 2147483647;
-  top: 8px;
+  bottom: 8px;
   right: 8px;
   box-sizing: border-box;
   max-width: calc(100% - 16px);
@@ -26,6 +26,95 @@ html[data-controller-guide] :is(#playlink-controller-panel, #puretv-controller-p
   font: 13px/1.4 system-ui, sans-serif;
   text-align: start;
   pointer-events: none;
+}
+
+#playlink-web-controls {
+  position: fixed;
+  z-index: 2147483647;
+  inset-inline-start: 0;
+  top: 50%;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  padding: 10px 24px 10px 10px;
+  border-radius: 0 10px 10px 0;
+  background: #18232ef2;
+  color: #fff;
+  font: 14px/1.4 system-ui, sans-serif;
+  transform: translate(calc(-100% + 12px), -50%);
+  transition: transform 140ms ease;
+}
+#playlink-web-controls[data-open] { transform: translate(0, -50%); }
+#playlink-web-controls button {
+  appearance: none;
+  box-sizing: border-box;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #6a7a8b;
+  border-radius: 6px;
+  background: #24374b;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+#playlink-web-controls button:focus-visible { outline: 2px solid #9dd8ff; outline-offset: 2px; }
+#playlink-web-controls .playlink-web-reveal {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 12px;
+  min-height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0 10px 10px 0;
+  background: transparent;
+}
+#playlink-web-controllers, #playlink-web-save {
+  position: fixed;
+  z-index: 2147483646;
+  top: max(8px, env(safe-area-inset-top));
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #18232ee8;
+  color: #fff;
+  font: 12px/1.4 system-ui, sans-serif;
+  pointer-events: none;
+}
+#playlink-web-controllers {
+  right: 8px;
+  max-width: min(32vw, 360px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#playlink-web-save { left: 50%; transform: translateX(-50%); }
+#playlink-web-save[data-busy]::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border: 2px solid #ffffff55;
+  border-top-color: #fff;
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: playlink-web-saving 800ms linear infinite;
+}
+#playlink-web-save[data-error] { background: #722c2c; }
+#playlink-web-controllers[hidden], #playlink-web-save[hidden] { display: none !important; }
+@keyframes playlink-web-saving { to { transform: rotate(360deg); } }
+@media (pointer: coarse) {
+  #playlink-web-controls { padding-right: 36px; transform: translate(calc(-100% + 24px), -50%); }
+  #playlink-web-controls[data-open] { transform: translate(0, -50%); }
+  #playlink-web-controls .playlink-web-reveal { width: 24px; }
+}
+@media (max-width: 480px) {
+  #playlink-web-controllers { top: 42px; max-width: calc(100vw - 16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #playlink-web-controls { transition: none; }
+  #playlink-web-save[data-busy]::before { animation: none; }
 }
 
 /* The five NES titles use the same rail. Joined players' cards contain

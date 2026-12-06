@@ -7,7 +7,7 @@ import { isCoreTile } from './game/grid';
 import { Renderer, ViewState } from './render/renderer';
 import { Input } from './ui/input';
 import { TvInput } from './ui/tv-input';
-import { deleteSession, listSessions, loadSession, newSessionId, saveSession } from './ui/sessions';
+import { deleteSession, listSessions, loadSession, newSessionId, saveSession, captureSession, persistSession } from './ui/sessions';
 import { saveBest } from './ui/storage';
 import { applyDocument, onLangChange, setScreenRealm, t } from './i18n';
 import { AppApi, bname, buildKeys, UI } from './ui/ui';
@@ -114,7 +114,6 @@ class App implements AppApi {
   /** Current saved session (null for attract mode and bot/debug runs). */
   private sessionId: string | null = null;
   private sessionCreated = 0;
-  private saveTimer = 0;
   private gfxWarned = false;
   /** Snapshots taken at the start of recent build phases, oldest first (for respawning). */
   private checkpoints: SaveData[] = [];
@@ -178,6 +177,12 @@ class App implements AppApi {
     } else {
       this.startAttract();
     }
+    (window as any).PlayLinkGamepad?.createAutosave({
+      gameId: 'lumenrift',
+      ready: () => !document.hidden && !!(this.game && !this.attract && this.sessionId && !this.game.over),
+      capture: () => captureSession(this.sessionId!, this.game!, this.sessionCreated, this.checkpoints),
+      persist: persistSession,
+    });
     requestAnimationFrame((t) => this.frame(t));
   }
 
@@ -700,14 +705,6 @@ class App implements AppApi {
         wind: W.blizzard > 0 ? 1 : g.season === 'autumn' ? 0.25 + W.windS * 0.25 : 0,
         fire: Math.min(1, W.fireCount / 12),
       });
-      // autosave every few seconds of play
-      if (running && !g.over) {
-        this.saveTimer += dt;
-        if (this.saveTimer > 4) {
-          this.saveTimer = 0;
-          this.saveNow();
-        }
-      }
     }
 
     this.renderer.update(g, simDt);

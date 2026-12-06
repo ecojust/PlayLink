@@ -31,6 +31,8 @@ function clearInput() {
 function show(next) {
   mode=next;
   clearInput();
+  if ($('modes').contains(document.activeElement)) document.activeElement.blur();
+  [$('solo'),$('duo')].forEach(button=>button.removeAttribute('data-gamepad-selected'));
   $('overlay').hidden=next==='play';
   $('pause').disabled=next==='menu'||next==='end';
   $('pause').setAttribute('aria-label',next==='pause'?'继续':'暂停');
@@ -64,6 +66,22 @@ function swap() {
   keyboard.forEach(keys=>keys.clear());
   picks.fill(false); seat=1-seat;
 }
+function menuKey(key) {
+  if (mode==='play') return false;
+  const options=[$('solo'),$('duo')];
+  const focused=options.indexOf(document.activeElement);
+  const current=focused<0?(mode==='pause'||padSeats.length<2?0:1):focused;
+  const direction=key==='LEFT'||key==='UP'?-1:key==='RIGHT'||key==='DOWN'?1:0;
+  if (direction) {
+    const selected=options[(current+direction+options.length)%options.length];
+    options.forEach(button=>button.toggleAttribute('data-gamepad-selected',button===selected));
+    selected.focus();
+    return true;
+  }
+  if (key==='A'||key==='START') { options[current].click(); return true; }
+  if (key==='B'&&mode==='pause') { pause(); return true; }
+  return false;
+}
 function key(event,down) {
   if(event.altKey||event.metaKey||event.ctrlKey) return;
   if(event.code==='Escape' && down && !event.repeat) pause();
@@ -95,9 +113,9 @@ window.PlayLinkGamepad?.connect({
   onInput({id,key,pressed}) {
     const index=padSeats.indexOf(id);
     if(index<0) return;
+    if(pressed&&menuKey(key)) return;
     if(pressed&&key==='START') {
-      if(mode==='menu'||mode==='end') start(padSeats.length<2);
-      else pause();
+      pause();
       return;
     }
     if(mode!=='play') return;

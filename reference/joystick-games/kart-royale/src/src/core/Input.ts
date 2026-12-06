@@ -158,6 +158,7 @@ export class Input implements IInput {
     itemPressed: false, lookBack: false, pausePressed: false, anyPressed: false,
   };
   touch = false;
+  menuGamepadReader: any;
   private tv: any = { buttons: {}, pressed: {} };
   private tvEnabled = false;
   private tvConnected = false;
@@ -423,7 +424,7 @@ export class Input implements IInput {
    * path the art direction's "zero per-frame allocation" rule is about.
    */
   private gamepad(dt: number): Gamepad | null {
-    const get = navigator.getGamepads;
+    const get = (window as any).PlayLinkGamepad?.getGamepads || navigator.getGamepads;
     if (typeof get !== 'function') return null;
     if (this.padIndex >= 0) {
       const g = get.call(navigator)[this.padIndex];
@@ -608,7 +609,8 @@ export class Input implements IInput {
     //   0 A / 1 B / 2 X / 3 Y, 4 LB / 5 RB, 6 LT / 7 RT (both analogue),
     //   8 Back / 9 Start, 10 L3 / 11 R3, 12..15 d-pad up/down/left/right,
     //   axes 0,1 left stick, axes 2,3 right stick.
-    const gp = this.gamepad(dt);
+    const device = this.gamepad(dt);
+    const gp = this.menuGamepadReader?.filterGamepad(device) || device;
     if (gp) {
       const b = gp.buttons;
       const ax = this.stickAxis(gp.axes[0] ?? 0);

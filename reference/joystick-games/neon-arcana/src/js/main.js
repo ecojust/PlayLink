@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 // NEON ARCANA — entry point. Boots the view, routes input to the play controller and the menus,
 // sends commands to the sim, plays its events through the view, the audio and the UI, keeps the
 // Restoration's progress, and moves between the title, play, the end of a reading and the ending.
@@ -285,3 +286,11 @@ window.addEventListener('pagehide', () => { if (mode === 'play') saveGame(G); })
 document.fonts?.ready?.then(() => { view.repaint(); ui.cardArc = -1; ui.repaintDeck = true; });
 
 requestAnimationFrame((t) => { last = t; frame(t); });
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'neon-arcana',
+    ready: () => !document.hidden && !!(mode === 'play' && G && !G.over),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

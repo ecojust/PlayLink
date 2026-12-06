@@ -1,0 +1,3010 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-06",
+  "status": "implemented_verified_subset",
+  "catalog": "game-library/web/catalog.json",
+  "scope": {
+    "static_game_consumer_audit": 61,
+    "complete_rendered_game_playthroughs": 0,
+    "physical_hardware_tested": false,
+    "physicalTvTested": false,
+    "physicalPhoneTested": false,
+    "all_platforms_tested": false,
+    "notes": [
+      "逐项跟踪菜单与游戏消费者，未以加载SDK脚本作为支持证据。",
+      "available_tests_not_executed_by_this_audit仅为现有测试路径；实际执行见executed_evidence。",
+      "浏览器模拟和注入标准化输入不能证明具体手柄硬件或macOS/Windows/Android全平台兼容。"
+    ]
+  },
+  "summary": {
+    "games": 61,
+    "gamepad_suitable": 61,
+    "repaired_game_specific_input_gaps": 7,
+    "shared_native_facade": true,
+    "periodic_save_integrations": 30,
+    "failed_record_retry_integrations": 1,
+    "meaningful_resume_under_review": []
+  },
+  "shared_input_fix": {
+    "paths": [
+      "playlink-joystick/playlink-gamepad.js",
+      "tools/pc-games/pc-bridge.js"
+    ],
+    "description": "可信客户端快照下将原生 Gamepad 调用接入统一标准化数据；独占动作游戏避免重复原生读取，混合游戏菜单隔离按键，模拟轴/扳机保留。",
+    "limitation": "浏览器API不可覆写时 SDK 直接调用仍可用，未经改写的原生消费者不保证获得统一映射。"
+  },
+  "executed_evidence": {
+    "sdk": {
+      "kind": "node_unit",
+      "status": "passed",
+      "command": "node --test playlink-joystick/test-gamepad.cjs playlink-joystick/test-native-gamepads.cjs",
+      "scope": "统一输入、可信来源、焦点、原生兼容入口、模拟扳机、自动存档计时与失败状态；不运行完整游戏画面",
+      "games": "shared"
+    },
+    "bridge": {
+      "kind": "node_unit",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_bridge.cjs",
+      "scope": "实际桥接代码；物理与 Wi-Fi 独立席位、Last Track/Solder 独占路由",
+      "games": [
+        "last-track",
+        "solder-and-rain"
+      ]
+    },
+    "hybrid": {
+      "kind": "shipped_function_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_hybrid_gamepad_menus.cjs",
+      "scope": "从发布包提取实际菜单及输入函数；模拟 DOM；非完整渲染游戏",
+      "games": [
+        "kart-royale",
+        "claude-of-tanks"
+      ]
+    },
+    "dirt": {
+      "kind": "unit_and_adapter_browser",
+      "status": "passed",
+      "command": "node --test reference/joystick-games/dirt-crown/tests/input.test.mjs reference/joystick-games/dirt-crown/tests/autosave.test.mjs",
+      "browser_driver": "tools/pc-games/test_dirt_menu_browser.mjs",
+      "scope": "8 项模型/输入测试与实际 TV 模块浏览器菜单测试；完整游戏仅到标题，软件渲染停滞",
+      "games": [
+        "dirt-crown"
+      ]
+    },
+    "openaero": {
+      "kind": "unit_and_packaged_browser",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_openaero_menu.cjs",
+      "browser_driver": "tools/pc-games/qa/openaero-physical-menu.mjs",
+      "scope": "3 项测试及完整发布页菜单、START、模拟滚转、襟翼；使用注入手柄快照",
+      "games": [
+        "openaero-dfw"
+      ]
+    },
+    "harbor": {
+      "kind": "production_handler_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_harbor_menu.cjs",
+      "scope": "3 项实际模式/暂停处理器测试；无完整渲染或实体设备",
+      "games": [
+        "harbor-kitchen"
+      ]
+    },
+    "native_save": {
+      "kind": "native_serializer_loader_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test-native-autosave.mjs",
+      "scope": "16 项原生保存/继续/存储异常测试；包含 11 个原生存档、4 个生涯和企鹅记录重试；使用受控计时器",
+      "games": [
+        "alchemists-lattice",
+        "solder-and-rain",
+        "oathstones",
+        "neon-arcana",
+        "atlas-of-ink",
+        "starbase-spooky",
+        "sugarplum-drop",
+        "starsling",
+        "story-thief",
+        "emberbrood",
+        "lumenrift",
+        "backroad-rally",
+        "night-racer",
+        "last-track",
+        "dolmus",
+        "penguintrack"
+      ]
+    },
+    "progress_save": {
+      "kind": "production_serializer_loader_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_progress_autosave.mjs",
+      "scope": "18 项；原生事件保存、29.999s/30s边界、原生重载、并发进度与存储失败；不渲染画面",
+      "games": [
+        "glup",
+        "bumble-basket",
+        "bloom-hop",
+        "nova-lancer",
+        "valle-morta",
+        "marti"
+      ]
+    },
+    "campaign_save": {
+      "kind": "production_handler_model_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_campaign_autosave.mjs",
+      "scope": "4 项；真实模拟与 SDK，渲染/音频替身；继续恢复关卡、人数、车型与并发完成关卡保护",
+      "games": [
+        "mini4wd-3d"
+      ]
+    },
+    "kindle_save": {
+      "kind": "codec_and_sdk_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_kindle_autosave.cjs",
+      "scope": "3 项版本化探索编解码与 SDK 测试；实际页面的部分验证另见kindle_browser",
+      "games": [
+        "kindle"
+      ]
+    },
+    "micro_save": {
+      "kind": "codec_and_production_handler_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_micro_wilds_autosave.mjs",
+      "scope": "3 项；实际游戏 Continue，重建驯服引用与相对冷却；渲染替身",
+      "games": [
+        "micro-wilds"
+      ]
+    },
+    "emberwake_save": {
+      "kind": "original_game_browser",
+      "status": "passed",
+      "browser_driver": "reference/docs/guide/emberwake/verify-autosave.mjs",
+      "scope": "原版资源、实际移动、IndexedDB、重复保存、写入失败、重载 Continue 与手动保存；加速调度，不是墙钟等待30秒",
+      "games": [
+        "emberwake"
+      ]
+    },
+    "wildbrush_save": {
+      "kind": "native_hook_and_sdk_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_wildbrush_autosave.cjs",
+      "scope": "5 项；真实SDK30秒边界、原生静默授予/神龛/神殿恢复、腐坏数据原子拒绝、标题键盘/实体模拟/Wi-Fi X、存储失败；不渲染世界",
+      "games": [
+        "wildbrush"
+      ]
+    },
+    "starfall_save": {
+      "kind": "native_model_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test-starfall-session.mjs",
+      "browser_driver": "tools/pc-games/qa/starfall-autosave.cjs",
+      "scope": "3 项原生模型保存/恢复、后续1800步一致、原子验证和SDK失败；实际页面部分结果另见starfall_browser",
+      "games": [
+        "starfall"
+      ]
+    },
+    "starfall_browser": {
+      "kind": "actual_ui_browser",
+      "status": "partial_observed_restore",
+      "browser_driver": "tools/pc-games/qa/starfall-autosave.cjs",
+      "scope": "实际 Enter 新建→SDK30000ms回调保存→重载→标准手柄下/上/A选择Continue，已观察loaded、暂停与最新存档tick/time一致；最终截图超时，整个脚本未通过，恢复模拟后的验证未完成；无页面JS异常",
+      "games": [
+        "starfall"
+      ]
+    },
+    "wave_story_save": {
+      "kind": "production_checkpoint_and_sdk_test",
+      "status": "passed",
+      "command": "node --test tools/pc-games/test_checkpoint_autosave.mjs",
+      "scope": "4 项；Kaboom原生剧情载入、LongWind原生波次重试、标题/损坏数据保护、SDK存储失败；渲染替身",
+      "games": [
+        "kaboom-arena",
+        "long-wind"
+      ]
+    },
+    "kindle_browser": {
+      "kind": "actual_ui_browser",
+      "status": "passed_save_continue_subset",
+      "browser_driver": "tools/pc-games/qa/kindle-autosave.mjs",
+      "scope": "原始标题→实际W移动→真实30秒保存→重载标题不覆盖→Continue：种子、位置、游戏时间、信标逐项一致且暂停；当时无页面JS异常。完整三阶段脚本未完成；Restart未做浏览器验证",
+      "games": [
+        "kindle"
+      ]
+    },
+    "micro_browser": {
+      "kind": "actual_ui_browser",
+      "status": "passed_save_continue_subset",
+      "browser_driver": "tools/pc-games/verify_micro_wilds_browser.mjs",
+      "scope": "实际30秒保存、原生Continue暂停及HUD匹配断言已通过；最终截图失败，不能视为整个浏览器脚本通过",
+      "games": [
+        "micro-wilds"
+      ]
+    },
+    "wildbrush_browser": {
+      "kind": "packaged_entry_boot",
+      "status": "passed_boot_only",
+      "browser_driver": "tools/pc-games/qa/wildbrush-checkpoint.mjs",
+      "scope": "完整资源quality=low实际入口启动、两个原生帧返回，零HTTP/JS错误；GPU受限尝试未到ready/title。New、计时保存、重载和Continue均未验证",
+      "games": [
+        "wildbrush"
+      ]
+    },
+    "long_wind_menu_browser": {
+      "kind": "actual_module_browser_fixture",
+      "status": "passed",
+      "browser_driver": "tools/pc-games/test_long_wind_checkpoint_menu.mjs",
+      "scope": "真实检查点菜单模块，模拟世界；指针、键盘和手柄选择通过。不是完整游戏画面/物理设备验证",
+      "games": [
+        "long-wind"
+      ]
+    },
+    "native_save_browser": {
+      "kind": "actual_ui_browser",
+      "status": "passed_subset",
+      "browser_driver": "tools/pc-games/qa/native-autosave.cjs",
+      "scope": "实际 UI 新建→保存→重载→原生 Continue；手动触发已捕获的SDK30000ms回调，不改游戏模型；Lumenrift 不在通过子集：曾保存并重载，但 Continue 受后续初始化/定位超时阻塞",
+      "games": [
+        "alchemists-lattice",
+        "solder-and-rain",
+        "oathstones",
+        "neon-arcana",
+        "atlas-of-ink",
+        "starbase-spooky",
+        "sugarplum-drop",
+        "starsling",
+        "story-thief",
+        "emberbrood"
+      ]
+    },
+    "desktop_ui": {
+      "kind": "browser_ui",
+      "status": "passed_in_segments",
+      "command": "cd desktop && npm run build && npm run test:ui",
+      "scope": "227个独立场景分段覆盖；两处旧夹具时序问题修复并重跑，断言未放宽；834条文案校验通过；960x540/1280x720截图已目视检查。",
+      "physicalTvTested": false,
+      "physicalPhoneTested": false
+    },
+    "aggregate_node": {
+      "kind": "node_tests",
+      "status": "passed",
+      "tests": 107,
+      "scope": "最终SDK、输入、菜单和30款存档相关回归；Kaboom最终模式门控另过4项定向回归。"
+    }
+  },
+  "games": [
+    {
+      "index": 0,
+      "id": "neon-rush",
+      "title": "霓虹飞车",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "runtime.js inputs()/menu actions; game.js host adapter",
+        "actions": "Steer, gas/brake, action buttons, start/pause; title/settings focus",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/neon-rush/runtime.js:16",
+          "game-library/web/neon-rush/runtime.js:164",
+          "game-library/web/neon-rush/game.js:3686"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "runtime.js:16/164 stores puretv.<id>.best; language only",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最高分与偏好；当前比赛不恢复",
+        "restore_boundary": "最高分与偏好；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/neon-rush/tests/automation.mjs",
+        "reference/joystick-games/neon-rush/tests/wifi-runtime-ui.test.mjs",
+        "reference/joystick-games/neon-rush/tests/native-ui.test.mjs",
+        "reference/joystick-games/neon-rush/tests/runtime-hooks.test.mjs",
+        "reference/joystick-games/neon-rush/tests/browser-smoke.mjs",
+        "reference/joystick-games/neon-rush/tests/tracks.test.mjs",
+        "reference/joystick-games/neon-rush/tests/model.test.mjs",
+        "reference/joystick-games/neon-rush/tests/wifi-wire-smoke.mjs"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "used-car-racing",
+      "title": "极品二手车",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "game.js getInputs()/handle()",
+        "actions": "Two seats, steer/throttle/brake; track/garage choices; start/pause/resume; select reroll/camera",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/used-car-racing/game.js:153",
+          "game-library/web/used-car-racing/game.js:165",
+          "game-library/web/used-car-racing/game.js:174"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "game.js results write used-car-best-times; used-car-muted",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最佳时间与偏好；当前比赛不恢复",
+        "restore_boundary": "最佳时间与偏好；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/used-car-racing/tests/performance.mjs",
+        "reference/joystick-games/used-car-racing/tests/rendering.mjs",
+        "reference/joystick-games/used-car-racing/tests/gallery.mjs",
+        "reference/joystick-games/used-car-racing/tests/model.test.cjs",
+        "reference/joystick-games/used-car-racing/tests/controller.mjs",
+        "reference/joystick-games/used-car-racing/tests/integration.mjs",
+        "reference/joystick-games/used-car-racing/tests/compatibility.mjs",
+        "reference/joystick-games/used-car-racing/tests/secure-controller.mjs"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "backroad-rally",
+      "title": "乡野拉力",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "assets/index-DnCJbUI6.js Fr.poll and Vl.pollPad",
+        "actions": "Analog steer/RT/LT; handbrake, recover, camera, pause; d-pad/stick menus A/B/START",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/backroad-rally/assets/index-DnCJbUI6.js:34",
+          "game-library/web/backroad-rally/assets/index-DnCJbUI6.js:37",
+          "game-library/web/backroad-rally/assets/index-DnCJbUI6.js:43"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "Bundle gi/_i prefixed backroad-rally storage, career.load(t3.career), ghosts/settings",
+        "executed_evidence": [
+          "native_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "生涯关卡与解锁；非赛道中途",
+        "restore_boundary": "生涯关卡与解锁；非赛道中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/backroad-rally"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/backroad-rally/tests/adapter-fixture.ts",
+        "reference/joystick-games/backroad-rally/tests/adapter-fixture.cjs"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "ponpoko-kart",
+      "title": "狸猫卡丁车",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "game.js k1.pollGamepad + menuActions + frame",
+        "actions": "Analog steering and triggers; drift/jump, item, look; full menu directional/confirm/back/start",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/ponpoko-kart/game.js:4600",
+          "game-library/web/ponpoko-kart/game.js:4991"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "game.js ponpoko.prefs: character/course/difficulty",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "角色、赛道、难度偏好；当前比赛不恢复",
+        "restore_boundary": "角色、赛道、难度偏好；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/ponpoko-kart/tests/cancellation.test.mjs",
+        "reference/joystick-games/ponpoko-kart/tests/render-targets.test.mjs",
+        "reference/joystick-games/ponpoko-kart/tests/course-textures.test.mjs",
+        "reference/joystick-games/ponpoko-kart/tests/input.test.mjs"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "night-racer",
+      "title": "夜行赛车 Night Racer",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "tv.html inline Fm.poll/m and Hm drive merge",
+        "actions": "Steer/gas/brake; A drift/B nitro/X reset/Y camera; spatial menus/ranges/text keyboard",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/night-racer/android-entry.html:359",
+          "game-library/web/night-racer/tv.html:359"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "tv.html Yb(localStorage) save adapter; career/garage/records",
+        "executed_evidence": [
+          "native_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "钱包、车库、升级与每日任务；非赛道中途",
+        "restore_boundary": "钱包、车库、升级与每日任务；非赛道中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/night-racer"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/night-racer/tests/menu-quality-layout.mjs",
+        "reference/joystick-games/night-racer/tests/controller.test.mjs",
+        "reference/joystick-games/night-racer/tests/menu-layout.mjs",
+        "reference/joystick-games/night-racer/tests/browser.mjs"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "penguintrack",
+      "title": "企鹅雪道",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "penguintrack.js readPad/assignPads/pollPads; installTV; menuNav._pollPad",
+        "actions": "Analog racing/split-screen; native menu directions and accept/back; TV editor grid/place/rotate",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/penguintrack/penguintrack.js:7444",
+          "game-library/web/penguintrack/penguintrack.js:7521",
+          "game-library/web/penguintrack/penguintrack.js:7541",
+          "game-library/web/penguintrack/penguintrack.js:40563",
+          "game-library/web/penguintrack/penguintrack.js:40831"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "PROFILE_KEY and penguintrack:settings; records/ghosts/editor tracks",
+        "executed_evidence": [
+          "native_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_failed_record_retry",
+        "scope": "既有奖牌、记录、幽灵与自建赛道；失败记录每 30 秒重试",
+        "restore_boundary": "原生奖牌/成绩载入；不会把当前比赛变成可恢复存档",
+        "limitations": [
+          "成功的事件保存不重复写入；周期机制只重试待提交的失败记录。"
+        ],
+        "implementation_paths": [
+          "game-library/web/penguintrack"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/penguintrack/tests/snapshot-contract.test.mjs",
+        "reference/joystick-games/penguintrack/tests/tv-input.test.mjs",
+        "reference/joystick-games/penguintrack/tests/menu-entry-dom.mjs"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "last-track",
+      "title": "末路战车",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "src/playlink.js createPlayLink.frame; src/ui/dom.js attachMenuKeys",
+        "actions": "Directions drive/menu, A fire/confirm, B drift/back, X weapon, Y nitro, START pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/last-track/src/ui/dom.js:143",
+          "game-library/web/last-track/src/core/storage.js:19",
+          "game-library/web/last-track/src/core/storage.js:22",
+          "game-library/web/last-track/src/game/game.js:96",
+          "game-library/web/last-track/src/game/game.js:100"
+        ],
+        "resolved_issues": [
+          {
+            "original": "物理手柄只有菜单可用，战斗未收到输入",
+            "resolution": "独占快照路由将物理按键送入已有游戏消费者，并关闭重复原生菜单读取",
+            "paths": [
+              "tools/pc-games/pc-bridge.js"
+            ]
+          }
+        ],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "bridge"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "src/core/storage.js save adapter; game.save career progress",
+        "executed_evidence": [
+          "native_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "车库与生涯；非战斗中途",
+        "restore_boundary": "车库与生涯；非战斗中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/last-track"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/last-track/tests/menu-layout-fixture.cjs",
+        "reference/joystick-games/last-track/tests/controller-edges.test.mjs",
+        "reference/joystick-games/last-track/tests/visual-spring.test.mjs",
+        "reference/joystick-games/last-track/tests/visual-spring-diagnosis.mjs",
+        "reference/joystick-games/last-track/tests/adapter-fixture.cjs",
+        "reference/joystick-games/last-track/tests/settings-repeat-fixture.cjs",
+        "tools/pc-games/test_bridge.cjs"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "dirt-crown",
+      "title": "尘土王冠",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "js/input.js pollPads; js/tv.js installDirtTV.tick",
+        "actions": "Analog steering/RT/LT; drift/nitro/reset/camera; TV menus/settings/editor",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/dirt-crown/js/input.js:84",
+          "game-library/web/dirt-crown/js/save.js:2",
+          "game-library/web/dirt-crown/js/save.js:15",
+          "game-library/web/dirt-crown/js/save.js:16",
+          "game-library/web/dirt-crown/js/save.js:17"
+        ],
+        "resolved_issues": [
+          {
+            "original": "原生赛车输入缺少菜单方向",
+            "resolution": "只为菜单合并统一物理输入，保留赛车模拟转向与扳机",
+            "paths": [
+              "game-library/web/dirt-crown/js/tv.js",
+              "game-library/web/dirt-crown/js/input.js"
+            ]
+          }
+        ],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "dirt"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "js/save.js loadProfile/saveProfile + loadSettings/saveSettings; dirt-crown.v1.profile/settings",
+        "executed_evidence": [
+          "dirt"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "车库、生涯与已结算赛事；非赛道中途",
+        "restore_boundary": "车库、生涯与已结算赛事；非赛道中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/dirt-crown"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/dirt-crown/tests/run-upstream.mjs",
+        "reference/joystick-games/dirt-crown/tests/autosave.test.mjs",
+        "reference/joystick-games/dirt-crown/tests/upstream-simtest.mjs",
+        "reference/joystick-games/dirt-crown/tests/input.test.mjs",
+        "reference/joystick-games/dirt-crown/tests/content.test.mjs"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "turbo-kart-rush",
+      "title": "涡轮卡丁车冲刺",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "game.js input poll/getPad and menu edge merger",
+        "actions": "Analog drive/brake; drift/item/look; menus confirm/back and directional edges",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/turbo-kart-rush/game.js:4116"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "No localStorage/getItem/setItem or explicit save/restore consumer in active game bundle.",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "按局重开的比赛；尚无跨会话进度保存",
+        "restore_boundary": "按局重开的比赛；尚无跨会话进度保存",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/turbo-kart-rush/tests/run.mjs",
+        "reference/joystick-games/turbo-kart-rush/tests/input.test.mjs"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "kart-rush",
+      "title": "卡丁狂飙",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "tv.js installKartTV; tv-input.js applyDrive",
+        "actions": "Drive, item/alternate item/reset/help/pause; spatial menus, settings, names keyboard",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/kart-rush/main.js:4312",
+          "game-library/web/kart-rush/main.js:5222",
+          "game-library/web/kart-rush/main.js:5580",
+          "game-library/web/kart-rush/main.js:5585",
+          "game-library/web/kart-rush/main.js:5592"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "main.js kartrush.profile is only player name; RECORD_KEY best laps, CUP_KEY best cup placement; selected track/mode/kart and preferences.",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最佳圈速、杯赛名次与偏好；当前杯赛不恢复",
+        "restore_boundary": "最佳圈速、杯赛名次与偏好；当前杯赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/kart-rush/tests/input.test.mjs",
+        "reference/joystick-games/kart-rush/tests/content.test.mjs"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "kart-royale",
+      "title": "海湾卡丁车",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "kart-royale.js installTV.poll; Input.gamepad/update",
+        "actions": "Analog steering/triggers, shoulder drift/item/look; TV menu selection/back",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/kart-royale/kart-royale.js:30887",
+          "game-library/web/kart-royale/kart-royale.js:31946",
+          "game-library/web/kart-royale/kart-royale.js:31974",
+          "game-library/web/kart-royale/kart-royale.js:33587",
+          "game-library/web/kart-royale/kart-royale.js:33768"
+        ],
+        "resolved_issues": [
+          {
+            "original": "原生驾驶输入没有进入 TV 菜单",
+            "resolution": "菜单专用读取与消费按键释放隔离，驾驶继续读模拟轴",
+            "paths": [
+              "game-library/web/kart-royale/kart-royale.js",
+              "reference/joystick-games/kart-royale/src/src/tv-input.ts"
+            ]
+          }
+        ],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "hybrid"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "ControlPrefs.ts load/save uses KEY=kr.controls.v1, storing scheme/hand/autoAccel/haptics/assist/tilt/layout/tutorialSeen. No career or race restore hook found.",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "控制偏好；当前比赛不恢复",
+        "restore_boundary": "控制偏好；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/kart-royale/tests/snapshot-contract.test.mjs",
+        "reference/joystick-games/kart-royale/tests/menu-focus-dom.mjs",
+        "reference/joystick-games/kart-royale/tests/ai-circuit-laps.mjs",
+        "reference/joystick-games/kart-royale/tests/scenery-stream.test.mjs",
+        "reference/joystick-games/kart-royale/tests/menu-plan-dom.mjs",
+        "reference/joystick-games/kart-royale/tests/software-surfaces.test.mjs",
+        "reference/joystick-games/kart-royale/tests/circuits.test.mjs",
+        "reference/joystick-games/kart-royale/tests/controller.test.mjs",
+        "tools/pc-games/test_hybrid_gamepad_menus.cjs"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "qq-speed",
+      "title": "QQ 飞车",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "tv.html inline game.loop -> padMenu + input.frame",
+        "actions": "Drive/drift/nitro/item/reset; title/settings/pause/results selection",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/qq-speed/android-entry.html:4422",
+          "game-library/web/qq-speed/tv.html:4422"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "tv.html settings.load/save under bf key",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "配置偏好；当前比赛不恢复",
+        "restore_boundary": "配置偏好；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/qq-speed/tests/menu-browser.mjs",
+        "reference/joystick-games/qq-speed/tests/controller.test.mjs"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "turbo-kart-rally",
+      "title": "涡轮卡丁拉力赛",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "game.js native input poll + menu poll",
+        "actions": "Steer/gas/brake, drift/item/look, pause; native menu directions/confirm/back",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/turbo-kart-rally/game.js:4046",
+          "game-library/web/turbo-kart-rally/game.js:4087",
+          "game-library/web/turbo-kart-rally/game.js:4172"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "game.js tkr-settings character/difficulty/laps",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "角色、难度、圈数偏好；当前比赛不恢复",
+        "restore_boundary": "角色、难度、圈数偏好；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/turbo-kart-rally/tests/menu.py",
+        "reference/joystick-games/turbo-kart-rally/tests/browser.py",
+        "reference/joystick-games/turbo-kart-rally/tests/input.test.mjs"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "dolmus",
+      "title": "伊斯坦布尔小巴",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_standard_and_host",
+        "consumer": "game.js eg.poll -> US/BS native merge; eE -> jf menu; ev drive",
+        "actions": "Directional drive, door interaction, horn/map/pause; menu/range/route/countdown controls",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/dolmus/android-entry.html:1726",
+          "game-library/web/dolmus/android-entry.html:1728",
+          "game-library/web/dolmus/android-entry.html:1876",
+          "game-library/web/dolmus/android-entry.html:2348",
+          "game-library/web/dolmus/tv.html:1726"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "game.js arena.dolmus.save stores {best,run}; zn=aw(Qo.run) validates checkpoint; ao(true) restores campaign level,total,stars; Zd writes after shift outcomes.",
+        "executed_evidence": [
+          "native_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "已完成班次、下一班起点与成绩；非道路中途",
+        "restore_boundary": "已完成班次、下一班起点与成绩；非道路中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/dolmus"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 14,
+      "id": "horizon-drive",
+      "title": "地平线驾驶",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_analog_and_host",
+        "consumer": "tv-controls.js browserPad/frame/currentMenu/navigate",
+        "actions": "Analog steering and triggers; handbrake/reset/autopilot/camera/pause; all exposed menu controls",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/horizon-drive/tv-controls.js:203",
+          "game-library/web/horizon-drive/horizon-drive.js:9264",
+          "game-library/web/horizon-drive/horizon-drive.js:9272",
+          "game-library/web/horizon-drive/horizon-drive.js:10799",
+          "game-library/web/horizon-drive/horizon-drive.js:10810"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "Audio and control/settings keys; no vehicle-position restore found",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "自由驾驶偏好；车辆位置不恢复",
+        "restore_boundary": "自由驾驶偏好；车辆位置不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 15,
+      "id": "lujiazui-drive",
+      "title": "陆家嘴驾驶",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_analog_and_host",
+        "consumer": "tv-controls.js browserPad/frame/currentMenu/navigate",
+        "actions": "Analog steer/triggers, vehicle/camera actions; city-map/pause controls",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/lujiazui-drive/tv-controls.js:203",
+          "game-library/web/lujiazui-drive/horizon-drive.js:9264",
+          "game-library/web/lujiazui-drive/horizon-drive.js:9272",
+          "game-library/web/lujiazui-drive/horizon-drive.js:10799",
+          "game-library/web/lujiazui-drive/horizon-drive.js:10810"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "Shared Horizon-style settings; no driving-session restore hook",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "自由驾驶偏好；车辆位置不恢复",
+        "restore_boundary": "自由驾驶偏好；车辆位置不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 16,
+      "id": "maad-maxxing",
+      "title": "狂野追逐",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_analog_and_host",
+        "consumer": "assets/index-BxE7969Q.js input.update; playlink-input.js sample",
+        "actions": "Analog steer/pitch; slam/boost/restart/pause and confirm/back/up/down menu actions",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/maad-maxxing/assets/game-B3OLvnbT.js:1",
+          "game-library/web/maad-maxxing/assets/camera-COXT-kVA.js:1",
+          "game-library/web/maad-maxxing/assets/index-BxE7969Q.js:543"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "Reduced-shake/settings and run-record persistence; no active world restore",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "局内记录与偏好；当前追逐不恢复",
+        "restore_boundary": "局内记录与偏好；当前追逐不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 17,
+      "id": "mini4wd-3d",
+      "title": "激斗四驱车",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_events",
+        "consumer": "game.js inputFor/action/PlayLinkGamepad.connect",
+        "actions": "Two seats drive/gas/brake/camera; full select/button menu navigation/start/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/mini4wd-3d/game.js:47"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "game.js validCheckpoint/readSave/campaign/persist/begin(saved): validated stage/models/player count",
+        "executed_evidence": [
+          "campaign_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "合作模式关卡起点、人数与车型；非对战中途",
+        "restore_boundary": "合作模式关卡起点、人数与车型；非对战中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/mini4wd-3d"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 18,
+      "id": "starry-nightrider",
+      "title": "星夜骑行",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_analog_and_host",
+        "consumer": "controls.js sampleInput/ridingPad; standard-gamepad.js",
+        "actions": "Analog riding/camera/shoulders; title/board/portal/finish/pause button navigation",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/starry-nightrider/controls.js:63",
+          "game-library/web/starry-nightrider/scoreboard.js:8",
+          "game-library/web/starry-nightrider/scoreboard.js:22",
+          "game-library/web/starry-nightrider/standard-gamepad.js:60",
+          "game-library/web/starry-nightrider/assets/index-CQrjeIkV.js:6261"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "nightrider-best-world, portals, mute",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最佳成绩、传送门与偏好；当前骑行不恢复",
+        "restore_boundary": "最佳成绩、传送门与偏好；当前骑行不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 19,
+      "id": "tachyon-sprint",
+      "title": "超光速冲刺",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_analog_and_events",
+        "consumer": "controls.js SDK.getGamepads facade + connect action translator; publisher native game input",
+        "actions": "Native analog steering/triggers; menu directional/enter/escape; remote drive action keys",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/tachyon-sprint/controls.js:65"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Driving and menu actions fit directional axes, triggers and buttons; preserve analog fidelity."
+      },
+      "save": {
+        "pre_change_save_evidence": "Publisher game.settings configuration; no active race capture/restore pair traced",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "比赛配置；当前比赛不恢复",
+        "restore_boundary": "比赛配置；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 20,
+      "id": "alien-shooter",
+      "title": "孤胆枪手 TV",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "runtime.js inputs/updateMenus/titleMenu/pauseMenu/shopMenu/endMenu",
+        "actions": "Movement/aim/fire and action buttons; title/shop/pause/results navigation",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/alien-shooter/runtime.js:41",
+          "game-library/web/alien-shooter/runtime.js:467"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "Muted preference; no reliable run restore found",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "偏好；当前敌人、波次与战斗不恢复",
+        "restore_boundary": "偏好；当前敌人、波次与战斗不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/alien-shooter/tests/game-model.test.cjs",
+        "reference/joystick-games/alien-shooter/tests/performance.mjs",
+        "reference/joystick-games/alien-shooter/tests/controller.mjs",
+        "reference/joystick-games/alien-shooter/tests/animation.mjs",
+        "reference/joystick-games/alien-shooter/tests/integration.mjs",
+        "reference/joystick-games/alien-shooter/tests/runtime-performance.mjs"
+      ]
+    },
+    {
+      "index": 21,
+      "id": "cf-transport-ship",
+      "title": "运输船 · 穿越火线 3D",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "tv.html inline TV tick/menu -> jf input mapping",
+        "actions": "Movement/turn/aim/fire/reload/jump/cycle/scope; spatial menus/ranges/loadout/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/cf-transport-ship/android-entry.html:5056",
+          "game-library/web/cf-transport-ship/tv.html:5056"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "cf_ship_opts preferences",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "对局配置；当前比赛不恢复",
+        "restore_boundary": "对局配置；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/cf-transport-ship/tests/controller-map.test.mjs"
+      ]
+    },
+    {
+      "index": 22,
+      "id": "clawd-pop",
+      "title": "爆裂实验室 3D",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "tv.html inline U -> ee gameplay / Q menus",
+        "actions": "Movement/turn, X aim modifier, A fire/B dash/Y sprint; full menu/range/pause/end handling",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/clawd-pop/android-entry.html:4767",
+          "game-library/web/clawd-pop/webgpu.js:333",
+          "game-library/web/clawd-pop/webgl.js:4724",
+          "game-library/web/clawd-pop/tv.html:4767"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "Options/high score/tips storage; no full game state restoration traced",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最高分、选项与提示；当前房间战斗不恢复",
+        "restore_boundary": "最高分、选项与提示；当前房间战斗不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/clawd-pop/tests/specimens.test.mjs",
+        "reference/joystick-games/clawd-pop/tests/browser.py"
+      ]
+    },
+    {
+      "index": 23,
+      "id": "operation-ironhold",
+      "title": "铁垒行动",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "tv-input.js poll -> tv.html attachIronhold.input",
+        "actions": "Movement/aim/fire, B ADS, X jump, Y weapon, START start/pause/redeploy",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/operation-ironhold/tv.html",
+            "consumer": null
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "No established gameplay storage hook",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "按局重开的战斗；当前比赛不恢复",
+        "restore_boundary": "按局重开的战斗；当前比赛不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/operation-ironhold/tests/browser.py"
+      ]
+    },
+    {
+      "index": 24,
+      "id": "kindle",
+      "title": "星球点灯人",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "controls.js kindlePad; tv.html frame/step",
+        "actions": "Move/turn, A jump/B kindle/X call/Y run; START title/pause/end restart",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/kindle/tv.html",
+            "consumer": null
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "No established storage serializer/restore",
+        "executed_evidence": [
+          "kindle_save",
+          "kindle_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "星球种子、位置、移动、镜头与信标",
+        "restore_boundary": "星球种子、位置、移动、镜头与信标",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/kindle"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 25,
+      "id": "nerd-of-duty",
+      "title": "账本保卫战",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_dualstick_and_host",
+        "consumer": "nerd-of-duty.js standard-pad wrapper + _pollGamepad + menu adapter",
+        "actions": "Dual-stick movement/aim and combat bindings; menu buttons/ranges and pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/nerd-of-duty/nerd-of-duty.js:28",
+          "game-library/web/nerd-of-duty/nerd-of-duty.js:3859",
+          "game-library/web/nerd-of-duty/nerd-of-duty.js:11074"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "nod_best and settings key; no current wave/run restore found",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最高分与偏好；当前波次不恢复",
+        "restore_boundary": "最高分与偏好；当前波次不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 26,
+      "id": "gogh-strike",
+      "title": "梵高突击",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_standard_and_host",
+        "consumer": "game.js native fw wrapper -> HS controls and pg menus",
+        "actions": "Directional movement/modifier aiming, fire/jump/reload/weapons/grenades; settings/title/pause menus",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/gogh-strike/game.js:3855",
+          "game-library/web/gogh-strike/game.js:4088",
+          "game-library/web/gogh-strike/game.js:4126"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "vgs-settings",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "对局设置；当前战斗不恢复",
+        "restore_boundary": "对局设置；当前战斗不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/gogh-strike/tests/browser.py",
+        "reference/joystick-games/gogh-strike/tests/match-intro.test.js",
+        "reference/joystick-games/gogh-strike/tests/match.test.js",
+        "reference/joystick-games/gogh-strike/tests/recording.py"
+      ]
+    },
+    {
+      "index": 27,
+      "id": "claude-of-tanks",
+      "title": "克劳德坦克",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_dualstick_and_host",
+        "consumer": "claude-of-tanks.js kY host menu bridge; core w0 native sampling",
+        "actions": "Dual-stick tank drive/turret + native action bindings; TV garage/settings/result menus",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/claude-of-tanks/claude-of-tanks.js:2",
+          "game-library/web/claude-of-tanks/claude-of-tanks.js:5147",
+          "game-library/web/claude-of-tanks/claude-of-tanks.js:5434",
+          "game-library/web/claude-of-tanks/claude-of-tanks.js:9143",
+          "game-library/web/claude-of-tanks/claude-of-tanks.js:9180"
+        ],
+        "resolved_issues": [
+          {
+            "original": "菜单只读快照，原生核心依赖连接事件",
+            "resolution": "菜单专用读取；已连接设备直接轮询；保留双摇杆并隔离菜单按键",
+            "paths": [
+              "game-library/web/claude-of-tanks/claude-of-tanks.js",
+              "reference/joystick-games/claude-of-tanks/input.patch"
+            ]
+          }
+        ],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "hybrid"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "cot.settings.v1, equipment/skins/graphics bindings persistence",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "装备、涂装、绑定与画质；当前战斗不恢复",
+        "restore_boundary": "装备、涂装、绑定与画质；当前战斗不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "tools/pc-games/test_hybrid_gamepad_menus.cjs"
+      ]
+    },
+    {
+      "index": 28,
+      "id": "harbor-kitchen",
+      "title": "码头晚班",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_events",
+        "consumer": "game.js PlayLinkGamepad.connect onInput -> start/step",
+        "actions": "Two chefs directions, A pick/B work/X rush/Y solo chef switch; START start/pause/restart",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/harbor-kitchen/tv.html",
+            "consumer": null
+          }
+        ],
+        "resolved_issues": [
+          {
+            "original": "只能根据手柄数量自动选择人数，无法明确选择单人/双人",
+            "resolution": "方向选择模式并用 A/START 确认；暂停菜单可操作",
+            "paths": [
+              "game-library/web/harbor-kitchen/game.js"
+            ]
+          }
+        ],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "harbor"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "No storage hook; model state is plain data",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "150 秒厨房短局；不保存当前回合",
+        "restore_boundary": "150 秒厨房短局；不保存当前回合",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 29,
+      "id": "long-wind",
+      "title": "长风 · Long Wind",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_analog_and_host",
+        "consumer": "long-wind-controls.js pads/remotePad/chooseMenu -> game native input",
+        "actions": "Both analog sticks preserved; action/chord maps; title/end confirm and pause DOM menu controls",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          "game-library/web/long-wind/assets/hud-DioxLCyf.js:1",
+          "game-library/web/long-wind/assets/input-Ca3U4Mq_.js:1",
+          "game-library/web/long-wind/assets/levels-CVRJG1Og.js:1",
+          "game-library/web/long-wind/assets/quality-CtuRFTEn.js:1",
+          "game-library/web/long-wind/assets/audio-CiObIGxu.js:1"
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "assets/levels-CVRJG1Og.js l()/u() read/write wx.levels completed-level Set; wx.quality and wx.volume are preferences.",
+        "executed_evidence": [
+          "wave_story_save",
+          "long_wind_menu_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "章节与当前波次起点；满血重开当前战斗，继续后暂停",
+        "restore_boundary": "章节与当前波次起点；满血重开当前战斗，继续后暂停",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/long-wind"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 30,
+      "id": "micro-wilds",
+      "title": "露境",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_events",
+        "consumer": "game.js action/simulate/PlayLinkGamepad.connect",
+        "actions": "Movement, A attack/B interact/X craft/Y ride; craft directions/confirm/back; title/pause/restart",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/micro-wilds/tv.html",
+            "consumer": null
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
+      },
+      "save": {
+        "pre_change_save_evidence": "No storage hook; newRun and mutable run/nodes/creatures state",
+        "executed_evidence": [
+          "micro_save",
+          "micro_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "位置、背包、采集点、虫群与驯服关系",
+        "restore_boundary": "位置、背包、采集点、虫群与驯服关系",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/micro-wilds"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 31,
+      "id": "saltline",
+      "title": "盐线",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "saltline-controls.js:sample/navigate -> navigator.getGamepads; saltline.js:me game loop",
+        "actions": "left move/right look; jump/crouch/reload/interact/fire/ADS/melee/sprint; DOM menu focus/confirm/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/saltline/tv.html",
+            "consumer": "saltline-controls.js:sample/navigate -> navigator.getGamepads; saltline.js:me game loop"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "settings-only; no run serializer/restore; timed resume would require new model contract",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "270–400 秒计分突击任务，3 个上行点后撤离；无跨任务成长，按局重开",
+        "restore_boundary": "270–400 秒计分突击任务，3 个上行点后撤离；无跨任务成长，按局重开",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 32,
+      "id": "thread-and-thimble",
+      "title": "针脚小径",
+      "gamepad": {
+        "suitable": true,
+        "route": "sdk_connect",
+        "consumer": "game.js:PlayLinkGamepad.connect -> action/held/frame",
+        "actions": "direction move,A jump,B interact,START pause/start; native and SDK players selected by identity",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/thread-and-thimble/tv.html",
+            "consumer": "game.js:PlayLinkGamepad.connect -> action/held/frame"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "no save hook; short route playable in one run; no ready-made safe restore",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "单次短路线；不保存当前路线",
+        "restore_boundary": "单次短路线；不保存当前路线",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 33,
+      "id": "valle-morta",
+      "title": "死亡山谷",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "gamepad.js -> host/standard-gamepad.js:create; assets/index-CaE-fSPD.js host/gamepad merge",
+        "actions": "movement/aim,shoot,reload,roll/weapon; host standard menu navigation",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/valle-morta/tv.html",
+            "consumer": "gamepad.js -> host/standard-gamepad.js:create; assets/index-CaE-fSPD.js host/gamepad merge"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "operation/shop progression persisted through storage class Ll.save; no mid-combat world serializer",
+        "executed_evidence": [
+          "progress_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "已结算材料、升级、装备与记录；非当前战斗波次",
+        "restore_boundary": "已结算材料、升级、装备与记录；非当前战斗波次",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/valle-morta"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 34,
+      "id": "wildbrush",
+      "title": "荒野之笔",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "assets/index-C-zXCmzN.js input poll state -> player module and ui module",
+        "actions": "two sticks movement/look; actions paint/art/dash/interact and menu navigation",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/wildbrush/tv.html",
+            "consumer": "assets/index-C-zXCmzN.js input poll state -> player module and ui module"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "wildbrush_save"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "cosmetics/settings/learned tips only; no full world serializer found",
+        "executed_evidence": [
+          "wildbrush_save",
+          "wildbrush_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "神龛、永久装备/宝箱、洞窟和已完成神殿；继续回营地，未完成谜题/战斗重开",
+        "restore_boundary": "神龛、永久装备/宝箱、洞窟和已完成神殿；继续回营地，未完成谜题/战斗重开",
+        "limitations": [
+          "恢复到原生安全出生点；敌人、涂色、未完成神殿钥匙/谜题和消耗品重置。永久物品宝箱恢复打开状态，不重复发奖励。"
+        ],
+        "implementation_paths": [
+          "game-library/web/wildbrush"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 35,
+      "id": "openaero-dfw",
+      "title": "达拉斯飞行模拟",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "assets/gamepad-CTiqvJqI.js:pollGamepad; assets/tv-D8oZm-mq.js:pb/os/g2",
+        "actions": "native flight sticks/triggers,flaps/gear/brake/camera/pause; host onboarding focus/start",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/openaero-dfw/tv.html",
+            "consumer": "assets/gamepad-CTiqvJqI.js:pollGamepad; assets/tv-D8oZm-mq.js:pb/os/g2"
+          }
+        ],
+        "resolved_issues": [
+          {
+            "original": "物理飞行输入没有进入开始菜单",
+            "resolution": "菜单/结果页合并统一物理输入，飞行仍用原生模拟轴及动作",
+            "paths": [
+              "game-library/web/openaero-dfw/menu-gamepad.js"
+            ]
+          }
+        ],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "openaero"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "no restorable flight save hook; key mappings/settings only",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "独立飞行任务与偏好；不恢复当前空中飞行",
+        "restore_boundary": "独立飞行任务与偏好；不恢复当前空中飞行",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 36,
+      "id": "nova-lancer",
+      "title": "新星枪骑兵",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "nova-lancer.js:A3 -> Pad* held/edge sets -> gameplay andmenu",
+        "actions": "move,fire,bomb,boost,brake,roll; menu confirm/navigation/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/nova-lancer/tv.html",
+            "consumer": "nova-lancer.js:A3 -> Pad* held/edge sets -> gameplay andmenu"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "us/vl/Rf campaign progress checkpoint and carry; event saves exist; do not claim mid-stage resume",
+        "executed_evidence": [
+          "progress_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "已完成任务与下一关携带状态；非关卡中途",
+        "restore_boundary": "已完成任务与下一关携带状态；非关卡中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/nova-lancer"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/nova-lancer/tests/controller.test.mjs",
+        "reference/joystick-games/nova-lancer/tests/campaign.test.mjs"
+      ]
+    },
+    {
+      "index": 37,
+      "id": "super-mario",
+      "title": "超级马里奥兄弟",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> runtime.js snapshot -> game-model.js",
+        "actions": "direction,jump/run,start/select; title/start/pause via runtime",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/super-mario/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> runtime.js snapshot -> game-model.js"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "highscore/mute only; no run restore",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最高分与偏好；当前闯关不恢复",
+        "restore_boundary": "最高分与偏好；当前闯关不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/super-mario/tests/capture.mjs",
+        "reference/joystick-games/super-mario/tests/renderer.test.cjs",
+        "reference/joystick-games/super-mario/tests/model.test.cjs",
+        "reference/joystick-games/super-mario/tests/controller.mjs",
+        "reference/joystick-games/super-mario/tests/compatibility.mjs"
+      ]
+    },
+    {
+      "index": 38,
+      "id": "jackal",
+      "title": "赤色要塞",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> runtime.js snapshot -> game-model.js",
+        "actions": "direction,shoot/grenade,start/select andtwo players",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/jackal/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> runtime.js snapshot -> game-model.js"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "no full-run save/restore contract",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "按局闯关；当前战斗不恢复",
+        "restore_boundary": "按局闯关；当前战斗不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/jackal/tests/capture.mjs",
+        "reference/joystick-games/jackal/tests/enemies.test.cjs",
+        "reference/joystick-games/jackal/tests/scenes.test.cjs",
+        "reference/joystick-games/jackal/tests/controller.mjs",
+        "reference/joystick-games/jackal/tests/compatibility.mjs",
+        "reference/joystick-games/jackal/tests/game.test.cjs"
+      ]
+    },
+    {
+      "index": 39,
+      "id": "tank",
+      "title": "坦克大战",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> runtime.js snapshot -> game-model.js",
+        "actions": "direction,fire/start/select andtwo players",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/tank/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> runtime.js snapshot -> game-model.js"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "no full-run save/restore contract",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "按局闯关；当前战斗不恢复",
+        "restore_boundary": "按局闯关；当前战斗不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/tank/tests/capture.mjs",
+        "reference/joystick-games/tank/tests/controller.mjs",
+        "reference/joystick-games/tank/tests/compatibility.mjs",
+        "reference/joystick-games/tank/tests/game.test.cjs"
+      ]
+    },
+    {
+      "index": 40,
+      "id": "glup",
+      "title": "沼泽猫鱼",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:Input.pollPad -> next/down/edges -> Game/Input UI",
+        "actions": "move,jump,fish,puff,pause,confirm; levelmap navigation",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/glup/tv.html",
+            "consumer": "tv.html:Input.pollPad -> next/down/edges -> Game/Input UI"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "Save.data +Save.write/load glup.v1: unlocks,powers,collectibles,besttimes event-saved; not full levelstate",
+        "executed_evidence": [
+          "progress_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "解锁关卡、能力、收集物与最佳成绩；非关卡中途",
+        "restore_boundary": "解锁关卡、能力、收集物与最佳成绩；非关卡中途",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/glup"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/glup/tests/layout.mjs",
+        "reference/joystick-games/glup/tests/pause.cjs",
+        "reference/joystick-games/glup/tests/input.cjs",
+        "reference/joystick-games/glup/tests/coarse-layout.mjs",
+        "reference/joystick-games/glup/tests/browser.mjs"
+      ]
+    },
+    {
+      "index": 41,
+      "id": "kaboom-arena",
+      "title": "爆破竞技场",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "arena.js:a1/standard host adapter -> En devices,bomb,start; gl.nav/press",
+        "actions": "move,bomb,action,pause,localjoin andstory menu",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/kaboom-arena/tv.html",
+            "consumer": "arena.js:a1/standard host adapter -> En devices,bomb,start; gl.nav/press"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "settings and story progress; multiplayer/live arena restore inappropriate",
+        "executed_evidence": [
+          "wave_story_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "剧情选择、角色/战斗进度、合作和结局；不恢复短局战斗现场",
+        "restore_boundary": "剧情选择、角色/战斗进度、合作和结局；不恢复短局战斗现场",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/kaboom-arena"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/kaboom-arena/tests/browser.py"
+      ]
+    },
+    {
+      "index": 42,
+      "id": "mechapede",
+      "title": "机甲蜈蚣",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "mechapede.js:standard-gamepad merger poll -> gameplay",
+        "actions": "move shooter,fire andmenu/start/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/mechapede/tv.html",
+            "consumer": "mechapede.js:standard-gamepad merger poll -> gameplay"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "chain-drive.* highscore/settings only",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最高分与偏好；当前回合不恢复",
+        "restore_boundary": "最高分与偏好；当前回合不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/mechapede/tests/cylinder.test.js",
+        "reference/joystick-games/mechapede/tests/trackball-motion.test.js",
+        "reference/joystick-games/mechapede/tests/cylinder-art.test.js",
+        "reference/joystick-games/mechapede/tests/tread-motion.test.js",
+        "reference/joystick-games/mechapede/tests/game.test.js",
+        "reference/joystick-games/mechapede/tests/stress.test.js",
+        "reference/joystick-games/mechapede/tests/browser.mjs",
+        "reference/joystick-games/mechapede/tests/gear-motion.test.js",
+        "reference/joystick-games/mechapede/tests/machinery.test.js"
+      ]
+    },
+    {
+      "index": 43,
+      "id": "marti",
+      "title": "博斯普鲁斯海鸥",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "game.js:standard-gamepad merger -> hostframe gameplay/menu",
+        "actions": "flight direction/action andmenu/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/marti/tv.html",
+            "consumer": "game.js:standard-gamepad merger -> hostframe gameplay/menu"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "persistent progression checkpoints; must preserve existing checkpoints not invent arbitrary flight snapshot",
+        "executed_evidence": [
+          "progress_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "雏鸟成长、成就与每日进度；非当前飞行",
+        "restore_boundary": "雏鸟成长、成就与每日进度；非当前飞行",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/marti"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 44,
+      "id": "emberbrood",
+      "title": "余烬龙裔",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> tv.html:d.poll -> menu/gridselection",
+        "actions": "DOM cardtarget navigation,confirm/back/tabs/actions andpause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/emberbrood/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> tv.html:d.poll -> menu/gridselection"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "Fr/Pr serialize/restore version4 RPG auto/manualslots; Ve(auto); debouncedevent autosaveexists",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "安全地点的 RPG 自动档；不保存当前战斗",
+        "restore_boundary": "安全地点的 RPG 自动档；不保存当前战斗",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/emberbrood"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/emberbrood/tests/coarse-browser.mjs",
+        "reference/joystick-games/emberbrood/tests/browser.mjs"
+      ]
+    },
+    {
+      "index": 45,
+      "id": "lumenrift",
+      "title": "光隙守望",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> lumenrift.js controller.update/menu/clickTile",
+        "actions": "spatialgrid cursor,buildbar/select/place,cancel,wave,pause; menu/input navigation",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/lumenrift/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> lumenrift.js controller.update/menu/clickTile"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "app.saveNow/G0 + game.toSave; F0 restore v2session+checkpoints; existing4s timer",
+        "executed_evidence": [
+          "native_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "原生会话与检查点",
+        "restore_boundary": "原生会话与检查点",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/lumenrift"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/lumenrift/tests/play.mjs",
+        "reference/joystick-games/lumenrift/tests/rules.mjs"
+      ]
+    },
+    {
+      "index": 46,
+      "id": "starfall",
+      "title": "星落舰队",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "starfall.js:S() physicalbuttons +host -> update pointer/actions",
+        "actions": "strategy cursor move,select/order/build/action andmenu/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/starfall/tv.html",
+            "consumer": "starfall.js:S() physicalbuttons +host -> update pointer/actions"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "no storage/serializer/restore found; complex RTS session would need dedicated format",
+        "executed_evidence": [
+          "starfall_save",
+          "starfall_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "原生 RTS 会话：舰队、资源、建造、研究、命令与随机状态；继续后暂停",
+        "restore_boundary": "原生 RTS 会话：舰队、资源、建造、研究、命令与随机状态；继续后暂停",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/starfall"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 47,
+      "id": "emberwake",
+      "title": "长夜薪火",
+      "gamepad": {
+        "suitable": true,
+        "route": "keyboard_mouse_adapter",
+        "consumer": "adapter.user.js:readInput/poll -> keyboard/mouse/menu adapter",
+        "actions": "movement,aim/actions,menu,pause/save via adapter",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/emberwake/tv.html",
+            "consumer": "adapter.user.js:readInput/poll -> keyboard/mouse/menu adapter"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "parent physical_backend owns original save integration; not modified here",
+        "executed_evidence": [
+          "emberwake_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "当前世界、角色、实体与随机状态",
+        "restore_boundary": "当前世界、角色、实体与随机状态",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/emberwake"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 48,
+      "id": "tetris",
+      "title": "俄罗斯方块",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> runtime/game-model",
+        "actions": "move,rotate,drop,pause/start",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/tetris/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> runtime/game-model"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "highscore only; arcade round no existingresume",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最高分；当前方块盘面不恢复",
+        "restore_boundary": "最高分；当前方块盘面不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/tetris/tests/capture.mjs",
+        "reference/joystick-games/tetris/tests/controller.mjs",
+        "reference/joystick-games/tetris/tests/compatibility.mjs",
+        "reference/joystick-games/tetris/tests/game.test.cjs"
+      ]
+    },
+    {
+      "index": 49,
+      "id": "jewel",
+      "title": "钻石方块",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> runtime/game-model",
+        "actions": "move,rotate,drop,pause/start",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/jewel/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> runtime/game-model"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "preferences/highscore only; no fullroundresume",
+        "executed_evidence": [],
+        "period_ms": null,
+        "status": "existing_records_preferences_or_round_restart",
+        "scope": "最高分与偏好；当前盘面不恢复",
+        "restore_boundary": "最高分与偏好；当前盘面不恢复",
+        "limitations": [
+          "本次未新增当前回合的跨会话恢复；最高分或设置不等于游戏进度。"
+        ],
+        "implementation_paths": []
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/jewel/tests/capture.mjs",
+        "reference/joystick-games/jewel/tests/controller.mjs",
+        "reference/joystick-games/jewel/tests/compatibility.mjs",
+        "reference/joystick-games/jewel/tests/game.test.cjs"
+      ]
+    },
+    {
+      "index": 50,
+      "id": "alchemists-lattice",
+      "title": "炼金方阵",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:Oo.pollPad->queue -> St.key and menu; R_ host",
+        "actions": "gridcursor,selecthand,rotate,place,tool,map,dialogue,confirm/back/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/alchemists-lattice/tv.html",
+            "consumer": "tv.html:Oo.pollPad->queue -> St.key and menu; R_ host"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "In(re) stores Cu(re),Bd/Ru restores campaignboard; event saves",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "当前炼金棋盘与章节",
+        "restore_boundary": "当前炼金棋盘与章节",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/alchemists-lattice"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 51,
+      "id": "story-thief",
+      "title": "灰斗篷山的故事大盗",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:physical+host mergedpressed -> a(D) -> spot selector and verbs",
+        "actions": "hotspotnavigation,walk/interact/inventory/verb/menu/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/story-thief/tv.html",
+            "consumer": "tv.html:physical+host mergedpressed -> a(D) -> spot selector and verbs"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "manual/automatic story saves Tt/St, player/storystate; safe event serialization at nonbusy points",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "非演出时的位置、背包与故事",
+        "restore_boundary": "非演出时的位置、背包与故事",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/story-thief"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/story-thief/tests/browser_sdk.py",
+        "reference/joystick-games/story-thief/tests/story.test.mjs"
+      ]
+    },
+    {
+      "index": 52,
+      "id": "bumble-basket",
+      "title": "蜜蜂果篮",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "pc-bridge.js:snapshotGames -> tv.html:Fy/Dy -> Yn/Uy/di",
+        "actions": "gridcursor,chainadd,harvest,hint,itemjar; fullmenu focus",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/bumble-basket/tv.html",
+            "consumer": "pc-bridge.js:snapshotGames -> tv.html:Fy/Dy -> Yn/Uy/di"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "Et/vs persists level/map progress; board K not serialized",
+        "executed_evidence": [
+          "progress_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "星级、地图解锁、相册与野餐进度；非当前棋盘",
+        "restore_boundary": "星级、地图解锁、相册与野餐进度；非当前棋盘",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/bumble-basket"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 53,
+      "id": "starsling",
+      "title": "星际弹弓",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:_pollPad/state -> aim angle/power,edges.act; menuqueue",
+        "actions": "twoaxes angle/power,A fire/inflightability,Bflightability; pause/menu",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/starsling/tv.html",
+            "consumer": "tv.html:_pollPad/state -> aim angle/power,edges.act; menuqueue"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "es(Tt)/aa serializer,Vh/oa restore; current20s timer",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "当前关卡与原生解谜状态",
+        "restore_boundary": "当前关卡与原生解谜状态",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/starsling"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/starsling/tests/audio.mjs",
+        "reference/joystick-games/starsling/tests/browser.mjs"
+      ]
+    },
+    {
+      "index": 54,
+      "id": "solder-and-rain",
+      "title": "雨夜维修铺",
+      "gamepad": {
+        "suitable": true,
+        "route": "snapshot_actions",
+        "consumer": "tv.html:xl._pollPad rawkeys;u1/h1 hostpointer",
+        "actions": "host fullbench spatialcursor,hold/release,Atool,Bcycle,Xtest,Yguide;rawpad onlymenu/up/down",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/solder-and-rain/tv.html",
+            "consumer": "tv.html:xl._pollPad rawkeys;u1/h1 hostpointer"
+          }
+        ],
+        "resolved_issues": [
+          {
+            "original": "原生按键没有维修台空间光标",
+            "resolution": "独占快照路由覆盖维修光标、工具与菜单",
+            "paths": [
+              "tools/pc-games/pc-bridge.js"
+            ]
+          }
+        ],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk",
+          "bridge"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "Zn(ae)/Dp serialize,Bp/Np restore campaign bench;20s timer",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "当前维修台与剧情",
+        "restore_boundary": "当前维修台与剧情",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/solder-and-rain"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 55,
+      "id": "oathstones",
+      "title": "誓约宝石",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:Xa.pollPad -> queue/Yf/wh;host equivalent",
+        "actions": "matchgrid cursor,swap,heroabilities,hint; fullcampmenu",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/oathstones/tv.html",
+            "consumer": "tv.html:Xa.pollPad -> queue/Yf/wh;host equivalent"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "vn(te)/Tf,Uf/Af restore roster+journey+battle; event saves",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "队伍、旅程与原生战斗存档",
+        "restore_boundary": "队伍、旅程与原生战斗存档",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/oathstones"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/oathstones/tests/audio.mjs",
+        "reference/joystick-games/oathstones/tests/browser.mjs"
+      ]
+    },
+    {
+      "index": 56,
+      "id": "neon-arcana",
+      "title": "霓虹秘仪",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:_o.pollPad -> Ui.key/place/target andmenu",
+        "actions": "boardcursor,handcycle,rotate,place,tarotpowers,menu/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/neon-arcana/tv.html",
+            "consumer": "tv.html:_o.pollPad -> Ui.key/place/target andmenu"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "fi(Ae)/eu,_l restore; peraction+exit saves",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "当前牌局与探索",
+        "restore_boundary": "当前牌局与探索",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/neon-arcana"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 57,
+      "id": "atlas-of-ink",
+      "title": "墨绘地图集",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:Ue.pollPad/state -> channelhold/release andmovement",
+        "actions": "analog/dpadmove,Ahold/release drawing/tool,menus/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/atlas-of-ink/tv.html",
+            "consumer": "tv.html:Ue.pollPad/state -> channelhold/release andmovement"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "re(m)/Vt,Gt/jt restore expedition progress;20s timer",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "当前远征",
+        "restore_boundary": "当前远征",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/atlas-of-ink"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 58,
+      "id": "starbase-spooky",
+      "title": "幽灵空间站",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:No->lequeue->Ro;Po/Xt spatialtargetcycle",
+        "actions": "D-pad targetcycle/Aactivate,Bback,Xhint,Ymap,LB/RBactions;menu/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/starbase-spooky/tv.html",
+            "consumer": "tv.html:No->lequeue->Ro;Po/Xt spatialtargetcycle"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "原生消费者使用十字键，未添加左摇杆方向映射；十字键可完成操作。",
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "re(v)/Rt,_t/Wt restore story/inventory/room;event saves",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "房间、背包与剧情",
+        "restore_boundary": "房间、背包与剧情",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/starbase-spooky"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/starbase-spooky/tests/browser-sdk.py",
+        "reference/joystick-games/starbase-spooky/tests/audio.test.mjs"
+      ]
+    },
+    {
+      "index": 59,
+      "id": "sugarplum-drop",
+      "title": "糖梅落落",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "tv.html:we._pollPad/state ->dx/drop;menuqueue",
+        "actions": "horizontalaim/leftstick,A drop,menu confirm/back/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/sugarplum-drop/tv.html",
+            "consumer": "tv.html:we._pollPad/state ->dx/drop;menuqueue"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "x(S)/Ye,ot/Ue restore inprogress mergeboard;15s timer",
+        "executed_evidence": [
+          "native_save",
+          "native_save_browser"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_session_or_native_checkpoint",
+        "scope": "当前合并棋盘",
+        "restore_boundary": "当前合并棋盘",
+        "limitations": [
+          "只恢复列出的原生存档范围，不承诺渲染缓存、瞬时特效或未列出的会话状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/sugarplum-drop"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": []
+    },
+    {
+      "index": 60,
+      "id": "bloom-hop",
+      "title": "莲池跃蛙",
+      "gamepad": {
+        "suitable": true,
+        "route": "native_gamepad_and_host_adapter",
+        "consumer": "bloom-hop.js:standard mergedpoll -> ee/ie actions and menu",
+        "actions": "grid/hopdirection,confirm,power,undo,hint; menu/pause",
+        "coverage": "static_consumer_trace",
+        "source_evidence": [
+          {
+            "entry": "game-library/web/bloom-hop/tv.html",
+            "consumer": "bloom-hop.js:standard mergedpoll -> ee/ie actions and menu"
+          }
+        ],
+        "resolved_issues": [],
+        "remaining_limitations": [
+          "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
+        ],
+        "executed_evidence": [
+          "sdk"
+        ],
+        "suitability_reason": "菜单、移动及列出的动作由游戏内手柄消费者处理；无需新增鼠标专用操作。"
+      },
+      "save": {
+        "pre_change_save_evidence": "E.data/E.write stores cleared/gold/wildNext event progression; currentboard notserialized",
+        "executed_evidence": [
+          "progress_save"
+        ],
+        "period_ms": 30000,
+        "status": "implemented_progress_checkpoint",
+        "scope": "过关、金币与荒野进度；非当前棋盘",
+        "restore_boundary": "过关、金币与荒野进度；非当前棋盘",
+        "limitations": [
+          "不能恢复当前赛道、战斗、飞行或棋盘的逐帧状态。"
+        ],
+        "implementation_paths": [
+          "game-library/web/bloom-hop"
+        ]
+      },
+      "available_tests_not_executed_by_this_audit": [
+        "reference/joystick-games/bloom-hop/tests/rules.mjs",
+        "reference/joystick-games/bloom-hop/tests/browser.mjs"
+      ]
+    }
+  ]
+}

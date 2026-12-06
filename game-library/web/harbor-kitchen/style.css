@@ -6,7 +6,7 @@ header,footer{display:flex;justify-content:space-between;align-items:center;gap:
 header b{font-size:clamp(15px,2.6vw,22px)}
 .route{color:#f4b76a;font-size:.72em;letter-spacing:.16em;font-weight:750}
 button{cursor:pointer;border-radius:9px;border:1px solid #f7c987;background:#e8a953;color:#192a31;font:inherit;font-weight:750;padding:.58em 1em}
-button:focus-visible{outline:3px solid white;outline-offset:3px}
+button:focus-visible,button[data-gamepad-selected]{outline:3px solid white;outline-offset:3px}
 #pause{color:#f4e6cc;background:#203943;border-color:#405c63;padding:.35em .7em}
 #stage{position:relative;overflow:hidden;border:1px solid #44646c;border-radius:14px;box-shadow:0 20px 65px #0008}
 canvas{display:block;width:100%;height:auto}

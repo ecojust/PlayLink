@@ -144,3 +144,6 @@ export function prefs() {
     try { return { sound: true, textSpeed: 2, ...JSON.parse(fetchKey(PREFS_KEY) || '{}') }; } catch { return { sound: true, textSpeed: 2 }; }
 }
 export function savePrefs(p) { store(PREFS_KEY, JSON.stringify(p)); }
+
+// Commit a captured story snapshot without disturbing the manual save slot.
+export function persistAutosave(snapshot) { return store(AUTO_KEY, JSON.stringify(snapshot)); }

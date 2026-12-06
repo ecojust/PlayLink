@@ -68,6 +68,13 @@ def stage_emberwake_page(output):
         shell = (source / 'android-entry.html').read_text(encoding='utf-8')
         room = '<script type="module" src="./host/room.js"></script>'
         shell = ''.join(line for line in shell.splitlines(keepends=True) if line.strip() != room)
+        sdk = '<script src="../playlink-gamepad.js"></script>'
+        if shell.count(sdk) != 1:
+            raise ValueError('Emberwake public entry needs one shared gamepad SDK')
+        # Pages has no Android room or desktop window to show navigation/save state.
+        # Install only the UI shell; the game's adapter retains its own input path.
+        shell = shell.replace(sdk, sdk + '\n<script>const playLinkPCConfig = {alias: null, gameKit: false};</script>'
+                              '\n<script defer src="../web-host.js"></script>', 1)
         for name in ('tv.html', 'index.html'):
             (target / name).write_text(shell, encoding='utf-8')
         originals = original_assets(Path(__file__).with_name('emberwake-original.json'), include_entry=False)

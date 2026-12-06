@@ -6,6 +6,7 @@ import type { Input } from './core/Input';
 export function installTV(ctx: Ctx, input: Input) {
   let previousRoot: Element | null = null, lastPlaying = false;
   const repeat = new Map<string, number>();
+  input.menuGamepadReader = (window as any).PlayLinkGamepad?.createMenuReader();
   function cancel() {
     input.cancelTV();
     (ctx.race.player as any)?.cancelControllerDrift?.();
@@ -36,10 +37,11 @@ export function installTV(ctx: Ctx, input: Input) {
     const done = controls(root).find(e => /title|quit|back/i.test(e.textContent || '')); done?.click();
   }
   function poll(now: number) {
-    const frame = controller.poll();
+    const sourceFrame = controller.poll();
     const root = activeRoot();
     const playing = [RaceState.Racing, RaceState.Countdown].includes(ctx.race.state) && !document.querySelector('.kc-root.on');
-    input.setTV(frame, playing);
+    const frame = input.menuGamepadReader?.sample(sourceFrame, !playing) || sourceFrame;
+    input.setTV(sourceFrame, playing);
     if (playing !== lastPlaying) { controller.setPlaying(playing); lastPlaying = playing; }
     document.documentElement.dataset.tvDriving = String(playing);
     document.documentElement.dataset.tvConnected = String(frame.connected);

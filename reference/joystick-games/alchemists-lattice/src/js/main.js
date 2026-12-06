@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 // Alchemist's Lattice — entry point. Boots the view, the UI and the sound; routes input to the play
 // controller, the map and the menus; sends commands to the sim; plays its events through the view,
 // the audio and the UI; plays the story's scenes; saves after every command; and moves between the
@@ -502,3 +503,11 @@ function pollTV() {
 toTitle();
 requestAnimationFrame((t) => { last = t; frame(t); });
 
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'alchemists-lattice',
+    ready: () => !document.hidden && !!(mode !== 'title' && G && !G.won),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

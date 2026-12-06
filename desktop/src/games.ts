@@ -81,7 +81,8 @@ type GameCard = {
 };
 type GameSource = 'online' | 'local';
 type ControllerSession = {webSocketUrl?:string; session:string; port:number; addresses:string[]; discovery:boolean};
-type ControllerPlayer = {id:number; connected:boolean; controllerId:string; transport?:string; buttons:Record<string, boolean>};
+type ControllerPlayer = {id:number; connected:boolean; controllerId:string; transport?:string;
+  gamepad?:{id?:string; index?:number}; buttons:Record<string, boolean>};
 type ControllerState = {session:string; revision:number; connections:number; players:ControllerPlayer[]};
 type ControllerConnection = {
   controller?:ControllerSession;
@@ -91,6 +92,7 @@ type ControllerConnection = {
   physicalFrame?:number;
   physicalActive?:boolean;
   physicalError?:boolean;
+  detectedPads?:{id:string; index:number}[];
 };
 type ActiveGame = ControllerConnection & {
   id:string;
@@ -101,11 +103,19 @@ type ActiveGame = ControllerConnection & {
   hostSplash:boolean;
   enteredFullscreen?:boolean;
   localMount?:string;
+  saveOperations?:Map<string, 'save' | 'load'>;
+  saveError?:'save' | 'load';
+  statusFrame?:number;
 };
 function gameLanguage() { return locale() === 'en' ? 'en' : 'zh'; }
 function gameName(game:Game) { return gameLanguage() === 'en' ? game.en : game.zh; }
 function gameUrl(base:string, id:string) { return base + encodeURIComponent(id) + '/tv.html?lang=zh'; }
 const escape = (value:string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
+function gameplayInstructions(text = ''):string {
+  return (text.match(/[^。！？.!?\r\n]+[。！？.!?]*\s*/gu) ?? [])
+    .filter(sentence => !/wi[\s-]?fi|\bTCP\b|无线手柄|同一局域网|搜索键|controller.*(?:search|same network)/i.test(sentence))
+    .join('').trim();
+}
 
 type GameLibraryView = {tools:string; content:string};
 
@@ -123,6 +133,7 @@ export class Games {
   private active?:ActiveGame;
   private readyTimeout?:number;
   private resizeTimeout?:number;
+  private saveStatusTimeout?:number;
   private catalog?:Catalog;
   private loading = false;
   private catalogError = '';
@@ -182,6 +193,7 @@ export class Games {
     window.addEventListener('message', event => {
       const active = this.active;
       if (!active || event.origin !== active.origin || event.source !== active.frame.contentWindow) return;
+      if (event.data?.type === 'playlink:save-status') this.receiveSaveStatus(active, event.data);
       if (event.data?.type === 'puretv:game-exit') this.close();
       if (event.data?.type === 'puretv:game-ready') {
         active.ready = true;
@@ -419,6 +431,40 @@ export class Games {
     this.status('[data-frame-status]', '');
   }
 
+  private receiveSaveStatus(active:ActiveGame, data:Record<string, unknown>):void {
+    const {gameId, operation, operationId, status} = data;
+    if (gameId !== active.id || (operation !== 'save' && operation !== 'load') ||
+        typeof operationId !== 'string' || !operationId || operationId.length > 128 || typeof status !== 'string') return;
+    const busy = status === 'saving' && operation === 'save' || status === 'loading' && operation === 'load';
+    if (!busy && !['saved', 'loaded', 'empty', 'error', 'cancelled', 'skipped'].includes(status)) return;
+    if (status === 'saved' && operation !== 'save' || ['loaded', 'empty'].includes(status) && operation !== 'load') return;
+    const operations = active.saveOperations ??= new Map();
+    if (busy) {
+      if (operations.size >= 32 && !operations.has(operationId)) return;
+      if (!operations.size) active.saveError = undefined;
+      operations.set(operationId, operation);
+    } else {
+      if (operations.get(operationId) !== operation) return;
+      operations.delete(operationId);
+      if (status === 'error') active.saveError = operation;
+    }
+    window.clearTimeout(this.saveStatusTimeout);
+    const indicator = this.player.querySelector<HTMLElement>('[data-game-save-status]')!;
+    const pending = operations.values().next().value;
+    indicator.hidden = !pending && !active.saveError && !['saved', 'loaded'].includes(status);
+    indicator.dataset.busy = String(!!pending);
+    indicator.setAttribute('aria-busy', String(!!pending));
+    indicator.dataset.state = active.saveError ? 'error' : status;
+    indicator.textContent = pending ? pending === 'save' ? t('正在保存进度…') : t('正在读取存档…') :
+      active.saveError ? active.saveError === 'save' ? t('保存进度失败') : t('读取存档失败') :
+      status === 'saved' ? t('进度已保存') : status === 'loaded' ? t('存档已读取') : '';
+    if (!indicator.hidden && !pending && !active.saveError) {
+      this.saveStatusTimeout = window.setTimeout(() => {
+        if (this.active === active) indicator.hidden = true;
+      }, 2200);
+    }
+  }
+
   private scheduleWindowSync():void {
     window.clearTimeout(this.resizeTimeout);
     const active = this.active;
@@ -460,8 +506,10 @@ export class Games {
       <div class="game-status" role="status" aria-label="${t('游戏状态')}" tabindex="0">
         <p><span data-frame-status></span> <span data-socket-status></span></p>
       </div>
+      <p class="game-player-instructions" data-game-instructions hidden></p>
     </div>
     <button type="button" class="game-player-handle" data-reveal-game-controls aria-label="${t('显示游戏工具栏')}"></button></div>
+    <div class="game-save-status" data-game-save-status role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <div class="game-download-progress" data-game-download-progress hidden>${gameDownloadMeter()}</div>`;
     const frame = document.createElement('iframe');
     frame.title = title;
@@ -470,12 +518,11 @@ export class Games {
     const active:ActiveGame = {id, source:this.source, frame, ready:false, origin:'', hostSplash};
     this.active = active;
     this.player.toggleAttribute('data-awaiting-game-frame', hostSplash);
-    if (hostSplash) {
-      const stage = document.createElement('div');
-      stage.className = 'game-player-stage';
-      stage.append(frame);
-      content.append(stage);
-    } else content.append(frame);
+    const stage = document.createElement('div');
+    stage.className = 'game-player-stage';
+    // Anchor save feedback to the playfield, below the toolbar in a normal window.
+    stage.append(frame, content.querySelector('[data-game-save-status]')!);
+    content.append(stage);
     this.player.append(content);
     this.status('[data-frame-status]', loading);
     this.status('[data-socket-status]', hint);
@@ -501,7 +548,7 @@ export class Games {
 
   async openLocal(id:string, title = this.localGames.find(entry => entry.id === id)?.title):Promise<void> {
     if (!desktop || !title || this.active || this.source !== 'local') return;
-    const active = this.createPlayer(id, title, t('正在加载游戏…'), t('正在启动无线手柄服务…'));
+    const active = this.createPlayer(id, title, t('正在加载游戏…'), t('正在读取手柄状态…'));
     this.socketWork = this.socketWork.then(async () => {
       if (this.active !== active) return;
       const mount = await invoke<string>('play_local_game', {id});
@@ -519,7 +566,7 @@ export class Games {
         if (active.controller?.webSocketUrl) url.searchParams.set('puretvSocket', active.controller.webSocketUrl);
       } catch {
         if (this.active !== active) return;
-        this.status('[data-socket-status]', t('无线手柄服务不可用，仍可使用键盘游玩。'));
+        this.status('[data-socket-status]', t('手柄状态不可用。'));
       }
       if (this.active !== active) return;
       active.frame.addEventListener('load', () => {
@@ -544,8 +591,12 @@ export class Games {
     const game = this.catalog?.games.find(entry => entry.id === id);
     if (!game || this.active || !hasWebPackage(game)) return;
     const loading = desktop && !game.downloaded ? t('正在准备本地游戏，首次使用需要下载…') : t('正在加载游戏…');
-    const hint = game.controls ? game.controls[gameLanguage()] : desktop ? t('正在启动无线手柄服务…') : t('可使用键盘游玩。');
+    const hint = desktop && game.kind !== 'hosted' ? t('正在读取手柄状态…') : t('手柄状态不可用。');
     const active = this.createPlayer(id, gameName(game), loading, hint, game.versionCode);
+    if (!desktop || game.kind === 'hosted') this.readBrowserControllerStatus(active);
+    const instructions = this.player.querySelector<HTMLElement>('[data-game-instructions]')!;
+    instructions.textContent = gameplayInstructions(game.controls?.[gameLanguage()]);
+    instructions.hidden = !instructions.textContent;
     const navigate = (base:string) => {
       const url = new URL(gameUrl(base, id));
       if (active.hostSplash) url.searchParams.set('hostSplash', '1');
@@ -591,7 +642,7 @@ export class Games {
     }
     if (desktop && game.kind !== 'hosted') {
       this.socketWork = this.socketWork.then(() => this.startControllers(active)).catch(() => {
-        if (this.active === active) this.status('[data-socket-status]', t('无线手柄服务不可用，仍可使用键盘游玩。'));
+        if (this.active === active) this.status('[data-socket-status]', t('手柄状态不可用。'));
       });
     }
   }
@@ -674,7 +725,20 @@ export class Games {
         }).catch(() => {});
         const poll = () => {
           if (!isCurrent() || connection.physical !== reader) return;
-          reader.sample();
+          try {
+            const devices = Array.from(navigator.getGamepads());
+            const detected = devices.filter((pad):pad is Gamepad => !!pad?.connected)
+              .map(pad => ({id:pad.id, index:pad.index}));
+            if (JSON.stringify(detected) !== JSON.stringify(connection.detectedPads)) {
+              connection.detectedPads = detected;
+              changed();
+            }
+            reader.sample(devices);
+          } catch {
+            connection.detectedPads = undefined;
+            // Let the reader release any held inputs and report its existing error state.
+            reader.sample();
+          }
           connection.physicalFrame = requestAnimationFrame(poll);
         };
         poll();
@@ -713,16 +777,34 @@ export class Games {
   }
 
   private controllerStatus(connection:ControllerConnection):string {
-    const info = connection.controller!;
-    const endpoints = info.addresses.map(address => address + ':' + info.port).join(' · ');
     const snapshot = connection.snapshot;
-    let hint = info.discovery ? t('请在同一局域网内按手柄搜索键连接。') : t('手柄自动发现不可用，请按地址连接。');
-    if (snapshot?.connections) {
-      const seats = snapshot.players.filter(player => player.connected)
-        .map(player => [`P${player.id}`, player.controllerId].filter(Boolean).join(' '));
-      hint = [t('已连接无线手柄'), snapshot.connections, ...seats].join(' · ');
+    const connected = snapshot?.players.filter(player => player.connected) ?? [];
+    const names = connected.map(player => `P${player.id} ${player.gamepad?.id || player.controllerId || t('手柄')}`);
+    // Unmapped devices and devices waiting for a player seat are still physically connected.
+    for (const pad of connection.detectedPads ?? []) {
+      if (!connected.some(player => player.gamepad?.index !== undefined ? player.gamepad.index === pad.index : player.gamepad?.id === pad.id)) {
+        names.push(pad.id || t('手柄'));
+      }
     }
-    return `${hint} · ${endpoints || `TCP ${info.port}`}${connection.physicalError ? ' · ' + t('当前环境无法读取 USB 或蓝牙手柄。') : ''}`;
+    if (!names.length && connection.physicalError) return t('实体手柄状态不可用。');
+    if (!snapshot && !names.length) return t('正在读取手柄状态…');
+    const status = names.length ? [t('已连接手柄'), ...names].join(' · ') : t('未连接手柄');
+    return connection.physicalError ? `${status} · ${t('实体手柄状态不可用。')}` : status;
+  }
+
+  private readBrowserControllerStatus(active:ActiveGame):void {
+    const poll = () => {
+      if (this.active !== active) return;
+      try {
+        const names = Array.from(navigator.getGamepads()).filter(pad => pad?.connected)
+          .map(pad => pad!.id || t('手柄'));
+        this.status('[data-socket-status]', names.length ? [t('已连接手柄'), ...names].join(' · ') : t('未连接手柄'));
+      } catch {
+        this.status('[data-socket-status]', t('手柄状态不可用。'));
+      }
+      active.statusFrame = requestAnimationFrame(poll);
+    };
+    poll();
   }
 
   private forward(active:ActiveGame):void {
@@ -743,6 +825,8 @@ export class Games {
     this.active = undefined;
     ++this.focusRevision;
     window.clearTimeout(this.readyTimeout);
+    window.clearTimeout(this.saveStatusTimeout);
+    if (active.statusFrame !== undefined) cancelAnimationFrame(active.statusFrame);
     this.stopControllers(active);
     if (active.localMount) void invoke('release_local_game', {url:active.localMount}).catch(() => {});
     if (desktop) {

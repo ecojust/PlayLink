@@ -108,6 +108,7 @@ export function loadSave(start: StartUnlocks = DEFAULT_START): SaveData {
 }
 
 export function writeSave(s: SaveData): void {
+  watchAutosave(() => s);
   writeSection(SECTION, { ...s, version: SAVE_VERSION });
 }
 
@@ -130,3 +131,13 @@ export function unlockAll(s: SaveData, cars: string[], groups: string[]): void {
   s.unlocks.groups = [...new Set([...s.unlocks.groups, ...groups])];
   s.unlocks.liveries = [...new Set([...s.unlocks.liveries, ...cars])];
 }
+
+// Keep the native career checkpoint live while a stage is running.
+let readAutosave: (() => SaveData) | null = null;
+export function watchAutosave(read: () => SaveData): void { readAutosave = read; }
+(globalThis as any).PlayLinkGamepad?.createAutosave({
+  gameId: 'backroad-rally',
+  ready: () => !document.hidden && !!readAutosave?.().career,
+  capture: () => JSON.parse(JSON.stringify({ ...readAutosave!(), version: SAVE_VERSION })),
+  persist: (snapshot: SaveData) => { localStorage.setItem('backroad-rally.save', JSON.stringify(snapshot)); return true; },
+});

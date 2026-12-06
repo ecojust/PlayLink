@@ -21,6 +21,7 @@
     "wildbrush.wardrobe.v1",
     "wb-combat-tips-v1",
     "wb-flight-tips-v1",
-    "wb-art-tips-v1"
+    "wb-art-tips-v1",
+    "puretv:save:[\"wildbrush\",\"exploration\"]"
   ]
 }

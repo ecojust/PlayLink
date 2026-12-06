@@ -45,14 +45,17 @@ function defaultSave() {
         settings: { sound: true, music: true, fancy: true, gentle: false },
     };
 }
+let playLinkSaveReady = false;
 function loadSave() {
     try {
         const raw = localStorage.getItem(SAVE_KEY);
         if (raw) {
             const s = JSON.parse(raw);
             const d = defaultSave();
+            playLinkSaveReady = s?.v === 1;
             return { ...d, ...s, settings: { ...d.settings, ...(s.settings ?? {}) }, sensesSeen: { ...d.sensesSeen, ...(s.sensesSeen ?? {}) } };
         }
+        playLinkSaveReady = true;
     } catch { /* private mode or bad data */ }
     return defaultSave();
 }
@@ -60,6 +63,19 @@ function persist() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* ignore */ }
 }
 const save = loadSave();
+/* PlayLink progress autosave: keep the existing save key, schema and event saves. */
+globalThis.window?.PlayLinkGamepad?.createAutosave?.({
+  gameId: 'bumble-basket', slot: 'progress', intervalMs: 30_000,
+  ready: () => playLinkSaveReady,
+  capture: () => save,
+  persist: () => {
+    // Read the current progress at commit so a newer event save is never replaced.
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    return true;
+  },
+});
+/* End PlayLink progress autosave. */
+
 
 // ============================================================
 // Boot

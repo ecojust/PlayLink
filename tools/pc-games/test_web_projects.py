@@ -120,8 +120,10 @@ class WebProjectTests(unittest.TestCase):
     def test_public_emberwake_staging_verifies_files_before_publishing_both_entries(self):
         folder = self.web / 'emberwake'
         self.manifest.parent.rename(folder)
-        entry = '<script src="adapter.user.js"></script>'
-        (folder / 'android-entry.html').write_text('  <script type="module" src="./host/room.js"></script>\n' + entry)
+        sdk = '<script src="../playlink-gamepad.js"></script>'
+        entry = '<html><head>' + sdk + '\n<script defer src="adapter.user.js"></script></head></html>'
+        android = '  <script type="module" src="./host/room.js"></script>\n' + entry
+        (folder / 'android-entry.html').write_text(android)
         (folder / 'adapter.user.js').write_text('adapter')
         (folder / 'tv.html').write_text('desktop entry')
         body = b'original module'
@@ -140,8 +142,15 @@ class WebProjectTests(unittest.TestCase):
         self.assertEqual(fetch.call_args.args[0].full_url, 'https://dylanslife.com/games/emberwake/' + script['path'])
         self.assertEqual((output / 'emberwake/original' / script['path']).read_bytes(), body)
         for name in ('index.html', 'tv.html'):
-            self.assertEqual((output / 'emberwake' / name).read_text(), entry)
+            staged = (output / 'emberwake' / name).read_text()
+            self.assertEqual(staged.count(sdk), 1)
+            self.assertLess(staged.index(sdk), staged.index('src="../web-host.js"'))
+            self.assertLess(staged.index('src="../web-host.js"'), staged.index('src="adapter.user.js"'))
+            self.assertIn('const playLinkPCConfig = {alias: null, gameKit: false};', staged)
+            self.assertNotIn('host/room.js', staged)
+            self.assertNotIn('pc-bridge.js', staged)
         self.assertFalse((output / 'emberwake/android-entry.html').exists())
+        self.assertEqual((folder / 'android-entry.html').read_text(), android)
         self.assertEqual((folder / 'tv.html').read_text(), 'desktop entry')
         self.assertFalse((folder / 'original').exists())
 

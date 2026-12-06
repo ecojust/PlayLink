@@ -32,7 +32,7 @@ try {
   await build({
     entryPoints:[join(upstream,'src/main.ts')],outfile:join(dist,'starfall.js'),bundle:true,minify:true,
     logOverride:{'commonjs-variable-in-esm':'silent'},target:'es2020',format:'iife',legalComments:'eof',nodePaths:[join(root,'node_modules')],
-    alias:{'playlink-input-bridge':join(root,'../shared/web/input.js'),'playlink-starfall-controller':join(root,'src/controller.js'),'playlink-starfall-device':join(root,'src/device.js')},
+    alias:{'playlink-input-bridge':join(root,'../shared/web/input.js'),'playlink-starfall-controller':join(root,'src/controller.js'),'playlink-starfall-device':join(root,'src/device.js'),'playlink-starfall-session':join(root,'src/session.js'),'playlink-starfall-simulation-state':join(root,'src/simulation-state.js')},
     define:{'import.meta.env.BASE_URL':'"./"','import.meta.env.DEV':'false','import.meta.env':'{"BASE_URL":"./","DEV":false}'},
     plugins:[{name:'starfall-offline',setup(b){
       b.onLoad({filter:/\.ts$/},({path})=>{
@@ -40,12 +40,21 @@ try {
         const file=relative(upstream,path);
         let code=readFileSync(path,'utf8');
         if(file==='src/main.ts'){
-          code="import {createTV} from 'playlink-starfall-controller';\n"+code;
-          code=replace(code,'const game = new Game();','const game = new Game();\nconst tv = createTV(game);');
+          code="import {createTV} from 'playlink-starfall-controller';\nimport {readSession} from 'playlink-starfall-session';\nimport {createSimulationState} from 'playlink-starfall-simulation-state';\nimport {playLinkOrderState} from './sim/orders';\nimport {playLinkFormationState} from './sim/formations';\nimport {playLinkCombatState} from './sim/combat';\nimport {playLinkEconomyState} from './sim/economy';\n"+code;
+          code=replace(code, '(Math.random() * 0xffffffff) >>> 0', "(!['capture','ship','scenario','nosave'].some(key => params.has(key)) ? readSession()?.world.seed : null) ?? ((Math.random() * 0xffffffff) >>> 0)");
+          code=replace(code,'const game = new Game();','const game = new Game();\n(game as any).sessionState=createSimulationState({attackMove:playLinkOrderState,formation:playLinkFormationState[0],formationValid:playLinkFormationState[1],...playLinkCombatState.buffers},()=>{playLinkCombatState.reset();playLinkEconomyState.reset();},playLinkEconomyState.readNotices,playLinkEconomyState.writeNotices);\nconst tv = createTV(game);');
           code=replace(code,'this.accumulator += dtRaw;','if (tv.playing) this.accumulator += dtRaw;');
           code=replace(code,'this.controls.update(dtRaw);','if (tv.playing) this.controls.update(dtRaw);');
           code=replace(code,'createTextures(this.stage.renderer);','createTextures(this.stage.renderer, this.quality);');
           code=replace(code,'await this.library.preload(', 'if (this.quality.preset > 0) await this.library.preload(');
+        } else if(file==='src/sim/orders.ts'){
+          code+='\nexport const playLinkOrderState = _leg;';
+        } else if(file==='src/sim/formations.ts'){
+          code+='\nexport const playLinkFormationState = [SLOT_POS,SLOT_VALID];';
+        } else if(file==='src/sim/combat.ts'){
+          code+='\nexport const playLinkCombatState={buffers:{burst:BURST_COUNT,beamTarget:BEAM_TARGET,beamHardpoint:BEAM_HARDPOINT,beamWeapon:BEAM_WEAPON,beamDwell:BEAM_DWELL,beamHit:BEAM_HITT,beamAcc:BEAM_ACC},reset(){modWorld=null;MOD_COUNT.fill(-1);}};';
+        } else if(file==='src/sim/economy.ts'){
+          code+='\nexport const playLinkEconomyState={reset(){_modsStamp.fill(-1);_claimsTick=-1;},readNotices:()=>[_lastAttackNotice,_lastExhaustNotice,_lastSupplyNotice],writeNotices:(values:number[])=>{[_lastAttackNotice,_lastExhaustNotice,_lastSupplyNotice]=values}};';
         } else if(file==='src/render/textures.ts'){
           code=replace(code,'createTextures(renderer: THREE.WebGLRenderer)', 'createTextures(renderer: THREE.WebGLRenderer, quality?: QualitySettings)');
           code=replace(code,'new ProceduralTextures(renderer);','new ProceduralTextures(renderer, quality);');

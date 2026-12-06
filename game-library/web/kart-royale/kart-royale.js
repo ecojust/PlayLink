@@ -30767,6 +30767,7 @@ void main() {
   function installTV(ctx, input) {
     let previousRoot = null, lastPlaying = false;
     const repeat = /* @__PURE__ */ new Map();
+    input.menuGamepadReader = window.PlayLinkGamepad?.createMenuReader();
     function cancel() {
       input.cancelTV();
       ctx.race.player?.cancelControllerDrift?.();
@@ -30809,10 +30810,11 @@ void main() {
       done?.click();
     }
     function poll(now) {
-      const frame = controller.poll();
+      const sourceFrame = controller.poll();
       const root = activeRoot();
       const playing = [2 /* Racing */, 1 /* Countdown */].includes(ctx.race.state) && !document.querySelector(".kc-root.on");
-      input.setTV(frame, playing);
+      const frame = input.menuGamepadReader?.sample(sourceFrame, !playing) || sourceFrame;
+      input.setTV(sourceFrame, playing);
       if (playing !== lastPlaying) {
         controller.setPlaying(playing);
         lastPlaying = playing;
@@ -33769,7 +33771,7 @@ html[data-menu][data-touch-preview][data-touch-scheme="buttons"] .tc-pads { disp
          * path the art direction's "zero per-frame allocation" rule is about.
          */
         gamepad(dt) {
-          const get = navigator.getGamepads;
+          const get = window.PlayLinkGamepad?.getGamepads || navigator.getGamepads;
           if (typeof get !== "function") return null;
           if (this.padIndex >= 0) {
             const g = get.call(navigator)[this.padIndex];
@@ -33922,7 +33924,8 @@ html[data-menu][data-touch-preview][data-touch-scheme="buttons"] .tc-pads { disp
             look = look || t.look;
             pause = pause || this.pad.consumePause();
           }
-          const gp = this.gamepad(dt);
+          const device = this.gamepad(dt);
+          const gp = this.menuGamepadReader?.filterGamepad(device) || device;
           if (gp) {
             const b = gp.buttons;
             const ax = this.stickAxis(gp.axes[0] ?? 0);

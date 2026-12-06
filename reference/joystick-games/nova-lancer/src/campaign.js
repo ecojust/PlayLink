@@ -15,12 +15,30 @@ export const CAMP = { mode: 'story', stage: 0, carry: freshCarry() };
 // the story can always be resumed from a password.
 const PROGRESS_KEY = 'novaLancer.progress.v1';
 let P = null;
+let playLinkSaveReady = false;
 
-export function progress() { return P || (P = loadProgress()); }
+export function progress() {
+  if (!P) {
+    P = loadProgress();
+    /* PlayLink progress autosave: keep the existing save key, schema and event saves. */
+    globalThis.window?.PlayLinkGamepad?.createAutosave?.({
+      gameId: 'nova-lancer', slot: 'progress', intervalMs: 30_000,
+      ready: () => playLinkSaveReady && !!P,
+      capture: () => P,
+      persist: () => {
+        // Read the current progress at commit so a newer event save is never replaced.
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(P));
+        return true;
+      },
+    });
+    /* End PlayLink progress autosave. */
+  }
+  return P;
+}
 
 function loadProgress() {
   let p = null;
-  try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null'); } catch (e) { /* storage unavailable */ }
+  try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null'); playLinkSaveReady = p === null || p?.v === 1; } catch (e) { /* storage unavailable */ }
   if (!p || p.v !== 1) {
     p = { v: 1 };
     // Before story mode there was a single best score, which was mission 01's.

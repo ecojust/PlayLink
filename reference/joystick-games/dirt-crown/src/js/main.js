@@ -77,6 +77,7 @@ app.applySettings = () => {
 app.applySettings();
 
 const persist = () => { if (app.profile && !app.profile.guest) save.saveProfile(app.profile); };
+save.installCareerAutosave(app);
 
 // ------------------------------------------------------------------ looks
 function playerLook(p, over = null) {

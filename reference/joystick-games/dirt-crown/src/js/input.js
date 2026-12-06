@@ -28,6 +28,8 @@ export class Input {
         this.touch = false;
         this.pads = [];
         this.padPrev = {};
+        this.padBlocked = new Set();
+        this.padActionsSuppressed = false;
         this.ctl = { throttle: 0, brake: 0, steer: 0, drift: false, nitro: false };
         addEventListener('keydown', (e) => this.key(e, true));
         addEventListener('keyup', (e) => this.key(e, false));
@@ -84,12 +86,19 @@ export class Input {
         const list = navigator.getGamepads ? navigator.getGamepads() : [];
         let pad = null;
         for (const p of list) if (p && p.connected) { pad = p; break; }
-        if (!pad) return null;
-        const b = (i) => !!(pad.buttons[i] && pad.buttons[i].pressed);
+        if (!pad) { this.padPrev = {}; this.padBlocked.clear(); return null; }
+        const raw = (i) => !!(pad.buttons[i] && pad.buttons[i].pressed);
+        // Menu confirmation/navigation belongs to that menu until released.
+        // Leave steering axes and analog triggers intact for the original driving map.
+        for (const i of [0, 1, 2, 3, 9, 12, 13, 14, 15]) {
+            if (!raw(i)) this.padBlocked.delete(i);
+            else if (this.padActionsSuppressed) this.padBlocked.add(i);
+        }
+        const b = (i) => raw(i) && !this.padBlocked.has(i);
         const v = (i) => (pad.buttons[i] ? pad.buttons[i].value : 0);
         const edges = { pause: b(9), reset: b(8), camera: b(3), confirm: b(0), back: b(1) };
         for (const [k, on] of Object.entries(edges)) {
-            if (on && !this.padPrev[k]) this.emit(k, { pad: true });
+            if (on && !this.padPrev[k] && !this.padActionsSuppressed) this.emit(k, { pad: true });
             this.padPrev[k] = on;
         }
         let sx = pad.axes[0] || 0;

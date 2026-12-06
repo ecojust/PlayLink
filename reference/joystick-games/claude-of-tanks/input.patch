@@ -24,3 +24,33 @@
 
    // Sniper-zoom de-fog: at high zoom the exp2 fog + ACES crush distant
    // contrast to haze; scale density down toward 0.35x as FOV drops below 15
+--- a/src/game/input.js
++++ b/src/game/input.js
+@@ -601,7 +601,7 @@
+   window.addEventListener('gamepadconnected', onPadConnected);
+
+   function pollPad() {
+-    if (!padEverConnected) return;
++    if (!padEverConnected && !api.menuGamepadReader) return;
+     const nowMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+     if (padLastPollMs >= 0 && nowMs - padLastPollMs < 4) return;
+     padLastPollMs = nowMs;
+@@ -609,8 +609,8 @@
+     padAim.x = 0; padAim.y = 0;
+     padMove.x = 0; padMove.y = 0;
+     padConnected = false;
+-    const pads = (typeof navigator !== 'undefined' && navigator.getGamepads)
+-      ? navigator.getGamepads() : null;
++    const pads = window.PlayLinkGamepad?.getGamepads?.() ?? ((typeof navigator !== 'undefined' && navigator.getGamepads)
++      ? navigator.getGamepads() : null);
+     let pad = null;
+     if (pads) {
+       for (const p of pads) {
+@@ -621,6 +621,7 @@
+       padPrevPressed.fill(false);
+       return;
+     }
++    pad = api.menuGamepadReader?.filterGamepad(pad) || pad;
+     padConnected = true;
+
+     const ax = pad.axes || [];

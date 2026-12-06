@@ -1,3 +1,4 @@
+import { captureSave, persistSave } from './save.js';
 import '../vendor/a11y.js';
 import {createTV, menuInput} from '../../../shared/triptych/tv.js';
 // Oathstones — entry point. Boots the view, routes input to sim commands, plays the events back,
@@ -481,3 +482,11 @@ function pollTV() {
 requestAnimationFrame((t) => { last = t; frame(t); });
 
 // ------------------------------------------------------------------ debug hooks (?debug=1)
+
+// Periodic saves use the shared lifecycle and visible save status. Event saves stay immediate.
+window.PlayLinkGamepad?.createAutosave({
+    gameId: 'oathstones',
+    ready: () => !document.hidden && !!(mode !== 'title' && G),
+    capture: () => captureSave(G),
+    persist: persistSave,
+});

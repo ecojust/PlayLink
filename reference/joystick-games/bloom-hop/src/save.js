@@ -21,13 +21,27 @@ function clean(d) {
 export class Save {
   constructor() {
     this.data = fresh();
+    this.autosaveReady = false;
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const d = JSON.parse(raw);
-        if (d && d.v === 1) this.data = clean(d);
-      }
+        if (d && d.v === 1) { this.data = clean(d); this.autosaveReady = true; }
+      } else this.autosaveReady = true;
     } catch { /* private mode or broken save: start fresh */ }
+    /* PlayLink progress autosave: keep the existing save key, schema and event saves. */
+    this.autosave = globalThis.window?.PlayLinkGamepad?.createAutosave?.({
+      gameId: 'bloom-hop', slot: 'progress', intervalMs: 30_000,
+      ready: () => this.autosaveReady,
+      capture: () => this.data,
+      persist: () => {
+        // Read the current progress at commit so a newer event save is never replaced.
+        localStorage.setItem(KEY, JSON.stringify(this.data));
+        return true;
+      },
+    });
+    /* End PlayLink progress autosave. */
+
   }
   write() {
     try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch { /* ignore */ }

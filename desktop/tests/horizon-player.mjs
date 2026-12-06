@@ -128,7 +128,7 @@ async function checkPlayer(check, withoutAdb, id, title, versionCode) {
       assert.deepEqual(await bar.locator('button').allTextContents(), ['← 返回游戏列表']);
       if (fullscreen) {
         await page.mouse.move(initial.width / 2, initial.height / 2);
-        await page.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().bottom <= 1);
+        await page.waitForFunction(() => document.querySelector('.game-player-toolbar').getBoundingClientRect().right <= 1);
         assert.deepEqual(initial, {x:0, y:0, ...page.viewportSize()});
       } else {
         assert.equal((await bar.boundingBox()).y, 0);

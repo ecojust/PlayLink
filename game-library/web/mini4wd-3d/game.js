@@ -50,15 +50,32 @@ if (!validCheckpoint(checkpoint)) checkpoint = null;
 function options() {
   return { mode: $('mode').value, players: Number($('players').value), models: [Number($('car-1').value), Number($('car-2').value)] };
 }
-function persist(stage, completed = false) {
-  if (simulation.world.mode !== 'coop') return;
+function campaignCheckpoint(stage, completed = false) {
+  if (simulation.world.mode !== 'coop') return null;
   const models = [0, 1].map(index => simulation.world.cars.find(car => car.id === `player-${index + 1}`)?.model ?? Number($(`car-${index + 1}`).value));
-  const value = { schemaVersion: 1, stage, players: playerCount, models, completed };
+  return { schemaVersion: 1, stage, players: playerCount, models, completed };
+}
+function writeCheckpoint(value) {
+  if (!validCheckpoint(value)) return false;
   if (window.PlayLinkGamepad?.writeSave(GAME_ID, 'campaign', value)) {
     checkpoint = value;
-    saveMessage = completed ? '通关记录已保存在此设备。' : `已保存第 ${stage} 关起点；下次可从车库继续。`;
+    saveMessage = value.completed ? '通关记录已保存在此设备。' : `已保存第 ${value.stage} 关起点；下次可从车库继续。`;
+    return true;
   } else saveMessage = '此设备暂时无法保存进度；比赛仍可继续。';
+  return false;
 }
+function persist(stage, completed = false) {
+  return writeCheckpoint(campaignCheckpoint(stage, completed));
+}
+// Keep the existing stage-start format. A timer must never replace the next-stage
+// or completed checkpoint after finishRound has advanced the campaign.
+window.PlayLinkGamepad?.createAutosave?.({
+  gameId: GAME_ID, slot: 'campaign',
+  ready: () => screen === 'play' && simulation.world.mode === 'coop' &&
+    simulation.world.phase === 'playing' && !unavailable(),
+  capture: () => campaignCheckpoint(simulation.world.stage),
+  persist: writeCheckpoint,
+});
 function unlockAudio() {
   if (!sound || audioReady) return;
   audioReady = true;

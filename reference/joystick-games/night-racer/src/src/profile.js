@@ -47,6 +47,11 @@ export function createProfile(store) {
   const fresh = () => ({ coins: 300, sel: 'gt', cars: { gt: { upg: { engine: 0, tires: 0, nitro: 0 }, paint: 0xc8102e, glow: 0 } }, paints: [0xc8102e, 0xe8e6e0, 0x16161a], glows: [0, 5], streak: { day: 0, n: 0 }, daily: { day: 0, tasks: [] } });
   let P = Object.assign(fresh(), store.get('nr-profile') || {});
   const save = () => store.set('nr-profile', P);
+  globalThis.PlayLinkGamepad?.createAutosave({
+    gameId: 'night-racer', ready: () => !document.hidden,
+    capture: () => JSON.parse(JSON.stringify(P)),
+    persist: snapshot => store.set('nr-profile', snapshot) === true,
+  });
   const listeners = [];
   const changed = () => { save(); listeners.forEach(f => f(P)); };
 

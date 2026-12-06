@@ -1,5 +1,6 @@
 import {craft,extent,goods,landmarks,move,newRun,objectives,recipes} from './rules.js';
 import {gait,height,insect,makeWorld,person,random,resource,shadow} from './scene.js';
+import {captureProgress,parseProgress,restoreProgress} from './save-state.js';
 const $=id=>document.getElementById(id);
 let rendered;
 try { rendered=makeWorld($('world')); }
@@ -10,6 +11,43 @@ const keys=new Set(), pad=new Set(), native=new Set();
 const code={ArrowLeft:'LEFT',ArrowRight:'RIGHT',ArrowUp:'UP',ArrowDown:'DOWN',KeyA:'LEFT',KeyD:'RIGHT',KeyW:'UP',KeyS:'DOWN',Enter:'A',Space:'A',KeyE:'B',KeyC:'X',KeyR:'Y',KeyQ:'SELECT',Escape:'START'};
 let run=newRun(), nodes=[], creatures=[], mode='menu', selected=0, roomInfo, player;
 let status='',statusUntil=0, attackUntil=0, last=0;
+const GAME_ID='micro-wilds', SAVE_SLOT='journey';
+let savedProgress=parseProgress(window.PlayLinkGamepad?.readSave(GAME_ID,SAVE_SLOT)), loadingSave=false;
+const continueButton=document.createElement('button');
+continueButton.id='continue-save';continueButton.textContent='继续上次搜救';
+$('start').before(continueButton);
+function syncContinue(){
+  continueButton.hidden=!autosave||!savedProgress||!['menu','lost'].includes(mode);
+  continueButton.disabled=loadingSave;
+  if(mode==='menu')$('start').textContent=savedProgress?'重新开始':'进入温室';
+}
+const autosave=window.PlayLinkGamepad?.createAutosave?.({
+  gameId:GAME_ID,slot:SAVE_SLOT,
+  ready:()=>mode==='play'&&!loadingSave&&run.health>0&&run.stage<4,
+  capture:()=>captureProgress(run,nodes,creatures,performance.now()),
+  persist:value=>{
+    if(!window.PlayLinkGamepad.writeSave(GAME_ID,SAVE_SLOT,value))return false;
+    savedProgress=value;syncContinue();return true;
+  },
+  restore:value=>{
+    const saved=parseProgress(value);if(!saved)return false;
+    populate();
+    const restored=restoreProgress(saved,nodes,creatures,performance.now());
+    if(!restored){run=newRun();show('menu');return false;}
+    run=restored;keys.clear();pad.clear();native.clear();attackUntil=0;statusUntil=0;
+    savedProgress=saved;show('pause');say('存档已恢复。按 A / START 或选择继续，准备好后再出发。');
+    return true;
+  },
+});
+async function continueSaved(){
+  if(loadingSave||!autosave)return;
+  loadingSave=true;syncContinue();$('start').disabled=true;
+  const loaded=await autosave.load();
+  loadingSave=false;syncContinue();$('start').disabled=false;
+  if(loaded!==true)say('无法读取这份进度，请重新开始。');
+  $('start').focus();
+}
+continueButton.onclick=continueSaved;
 const say=message=>{status=message;$('hint').textContent=message;statusUntil=performance.now()+4800;};
 const distance=(a,b=run)=>Math.hypot(a.x-b.x,a.z-b.z);
 const resourceTemplates=goods.slice(0,3).map((_,type)=>resource(type));
@@ -111,6 +149,7 @@ function show(next){
     $('start').textContent='重新开始';
   }
   if(next==='craft')paintCraft();
+  syncContinue();
   paintRoom();
 }
 function paintCraft(){
@@ -120,6 +159,7 @@ function paintCraft(){
   $('start').textContent=recipe?recipe.name+' · '+recipe.cost.map((n,i)=>n?goods[i]+' '+run.stock[i]+'/'+n:'').filter(Boolean).join('　'):'使用树脂药膏 · '+(run.items.salve||0)+' 份';
 }
 function action(key){
+  if(loadingSave)return;
   const now=performance.now();
   if(mode==='craft'){
     if(key==='UP'||key==='DOWN'){const count=recipes.length+1;selected=(selected+count+(key==='DOWN'?1:-1))%count;paintCraft();}
@@ -128,8 +168,12 @@ function action(key){
     return;
   }
   if(mode!=='play'){
+    if(!continueButton.hidden&&['UP','DOWN'].includes(key)){
+      (document.activeElement===continueButton?$('start'):continueButton).focus();return;
+    }
     if(key!=='A'&&key!=='START')return;
-    if(mode!=='pause'){run=newRun();populate();attackUntil=0;statusUntil=0;}
+    if(!continueButton.hidden&&document.activeElement===continueButton){void continueSaved();return;}
+    if(mode!=='pause'){keys.clear();pad.clear();native.clear();run=newRun();populate();attackUntil=0;statusUntil=0;}
     show('play');return;
   }
   if(key==='START')show('pause');
@@ -144,7 +188,7 @@ function heal(){
   else say(run.health===100?'生命已满':'没有药膏');
 }
 function suspend(){keys.clear();pad.clear();native.clear();if(mode==='play'||mode==='craft')show('pause');}
-$('start').onclick=()=>action('A');
+$('start').onclick=()=>{$('start').focus();action('A');};
 $('pause').onclick=()=>action('START');
 window.addEventListener('keydown',event=>{
   const key=code[event.code];if(!key)return;
@@ -285,4 +329,6 @@ function frame(now){
   paintMap();
   requestAnimationFrame(frame);
 }
-$('start').disabled=false;requestAnimationFrame(frame);
+$('start').disabled=false;syncContinue();
+if(savedProgress)continueButton.focus();
+requestAnimationFrame(frame);
