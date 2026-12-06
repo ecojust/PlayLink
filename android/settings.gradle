@@ -1,4 +1,16 @@
 pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        // Central rate-limits this small decoder on some hosted runners.
+        // Google's Central mirror serves the same fixed artifact and parent POM.
+        maven {
+            url 'https://maven-central.storage-download.googleapis.com/maven2/'
+            content { includeGroup 'org.brotli' }
+        }
+        mavenCentral()
+    }
+}
 rootProject.name = 'PlayLinkAndroid'
 include ':app'
