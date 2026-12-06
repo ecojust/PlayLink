@@ -7,6 +7,11 @@ import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.hardware.input.InputManager;
 import android.view.InputDevice;
+import android.view.KeyEvent;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.EditorInfo;
+import android.text.InputType;
+import android.widget.EditText;
 import android.webkit.JsPromptResult;
 import android.net.http.SslError;
 import android.os.Build;
@@ -46,6 +51,7 @@ public final class MainActivity extends Activity {
     private boolean backPending;
     private GameLibraryService library;
     private InputManager inputs;
+    private AlertDialog searchDialog;
     private final InputManager.InputDeviceListener inputListener = new InputManager.InputDeviceListener() {
         @Override public void onInputDeviceAdded(int id) { publishControllers(); }
         @Override public void onInputDeviceRemoved(int id) { publishControllers(); }
@@ -54,6 +60,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (BuildConfig.IS_TV) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(16, 19, 35));
         if (Build.VERSION.SDK_INT >= 30) {
@@ -104,6 +111,13 @@ public final class MainActivity extends Activity {
                         && message != null && message.length() <= 4096) {
                     try {
                         JSONObject request = new JSONObject(message);
+                        if ("keyboard".equals(request.optString("op"))) {
+                            if (BuildConfig.IS_TV && !gameOpen) {
+                                result.confirm("ok");
+                                showSearchKeyboard();
+                            } else result.cancel();
+                            return true;
+                        }
                         library.command(request);
                         result.confirm("ok");
                         if ("bootstrap".equals(request.optString("op"))) publishControllers();
@@ -199,7 +213,12 @@ public final class MainActivity extends Activity {
             }
         });
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
-        webView.loadUrl(NavigationPolicy.HOME);
+        if (BuildConfig.IS_TV) {
+            webView.setFocusable(true);
+            webView.setFocusableInTouchMode(true);
+            webView.requestFocus();
+        }
+        webView.loadUrl(NavigationPolicy.HOME + (BuildConfig.IS_TV ? "?tv=1" : ""));
     }
 
     private void sendNativeEvent(JSONObject event) {
@@ -209,6 +228,81 @@ public final class MainActivity extends Activity {
             webView.evaluateJavascript("window.PlayLinkMobile && window.PlayLinkMobile.nativeEvent && "
                     + "window.PlayLinkMobile.nativeEvent(" + payload + ")", null);
         });
+    }
+
+    private void showSearchKeyboard() {
+        if (!BuildConfig.IS_TV || gameOpen || searchDialog != null || webView == null
+                || !NavigationPolicy.isShell(webView.getUrl())) return;
+        WebView source = webView;
+        // A remote-confirmed web input may not own an Android InputConnection.
+        // Use a normal native editor for TV search, keeping phone/web keyboard paths unchanged.
+        source.evaluateJavascript("document.activeElement && document.activeElement.id === 'search'"
+                        + " ? document.activeElement.value : null", value -> {
+            if (source != webView || gameOpen || searchDialog != null
+                    || !NavigationPolicy.isShell(source.getUrl())) return;
+            String query;
+            try {
+                Object decoded = new JSONArray("[" + value + "]").get(0);
+                if (!(decoded instanceof String)) return;
+                query = (String)decoded;
+            } catch (JSONException ignored) { return; }
+            EditText editor = new EditText(this);
+            editor.setSingleLine(true);
+            editor.setInputType(InputType.TYPE_CLASS_TEXT);
+            editor.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+            editor.setHint(R.string.search_game_hint);
+            editor.setText(query);
+            editor.setSelection(editor.length());
+            int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+            FrameLayout content = new FrameLayout(this);
+            content.setPadding(padding, padding / 2, padding, 0);
+            content.addView(editor, new FrameLayout.LayoutParams(-1, -2));
+            String[] submitted = {null};
+            AlertDialog dialog = new AlertDialog.Builder(this)
+                    .setTitle(R.string.search_games)
+                    .setView(content)
+                    .setPositiveButton(R.string.search_games_action,
+                            (which, button) -> submitted[0] = editor.getText().toString())
+                    .setNegativeButton(R.string.cancel_search, null)
+                    .create();
+            searchDialog = dialog;
+            dialog.setOnDismissListener(ignored -> {
+                searchDialog = null;
+                if (source != webView || isFinishing() || gameOpen
+                        || !NavigationPolicy.isShell(source.getUrl())) return;
+                source.requestFocus();
+                invoke("resume");
+                // Restore DOM focus only after Android has returned focus to the WebView.
+                if (submitted[0] == null) sendNativeEvent(GameLibraryService.event("search-cancel"));
+                else submitSearch(source, submitted[0]);
+            });
+            editor.setOnEditorActionListener((view, action, event) -> {
+                boolean enter = event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER;
+                if (action != EditorInfo.IME_ACTION_SEARCH && !enter) return false;
+                if (!enter || event.getAction() == KeyEvent.ACTION_DOWN) {
+                    submitted[0] = editor.getText().toString();
+                    dialog.dismiss();
+                }
+                return true;
+            });
+            dialog.setOnShowListener(ignored -> {
+                invoke("pause");
+                editor.requestFocus();
+                dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                        | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+                editor.post(() -> {
+                    InputMethodManager keyboard = (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+                    if (keyboard != null) keyboard.showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT);
+                });
+            });
+            dialog.show();
+        });
+    }
+
+    private void submitSearch(WebView source, String query) {
+        if (source == webView && !gameOpen && NavigationPolicy.isShell(source.getUrl())) {
+            sendNativeEvent(GameLibraryService.event("search", "query", query));
+        }
     }
 
     private void publishControllers() {
@@ -268,7 +362,8 @@ public final class MainActivity extends Activity {
     private void setGameOpen(boolean open) {
         if (gameOpen == open) return;
         gameOpen = open;
-        setRequestedOrientation(open ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        setRequestedOrientation(BuildConfig.IS_TV ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                : open ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         if (open) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -306,6 +401,27 @@ public final class MainActivity extends Activity {
         publishControllers();
     }
 
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        InputDevice device = event.getDevice();
+        boolean gamepad = event.isFromSource(InputDevice.SOURCE_GAMEPAD)
+                || event.isFromSource(InputDevice.SOURCE_JOYSTICK)
+                || (device != null && (device.supportsSource(InputDevice.SOURCE_GAMEPAD)
+                    || device.supportsSource(InputDevice.SOURCE_JOYSTICK)));
+        String key = TvRemoteInput.key(event.getKeyCode(), BuildConfig.IS_TV, gameOpen, gamepad);
+        if (key != null && event.isFromSource(InputDevice.SOURCE_DPAD)
+                && webView != null && NavigationPolicy.isShell(webView.getUrl())) {
+            // Only shell navigation is translated. In-game key events and physical
+            // gamepad events remain untouched for the game/WebView to consume.
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                webView.evaluateJavascript("window.PlayLinkMobile && window.PlayLinkMobile.remoteKey && "
+                        + "window.PlayLinkMobile.remoteKey({key:" + JSONObject.quote(key)
+                        + ",repeat:" + (event.getRepeatCount() > 0) + "})", null);
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
     @Override public void onBackPressed() { handleBack(); }
 
     private void handleBack() {
@@ -319,6 +435,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (searchDialog != null) searchDialog.dismiss();
         if (inputs != null) inputs.unregisterInputDeviceListener(inputListener);
         if (library != null) library.close();
         if (webView != null) {

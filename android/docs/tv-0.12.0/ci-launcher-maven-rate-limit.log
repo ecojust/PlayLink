@@ -1,0 +1,205 @@
+build (aster)	Build, test, lint and capture native launcher UI	﻿2026-12-06T17:44:50.0901280Z ##[group]Run set -o pipefail
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0901685Z [36;1mset -o pipefail[0m
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0902291Z [36;1m./gradlew --no-daemon --continue :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:lintDebug 2>&1 | tee "$RUNNER_TEMP/launcher-build.log"[0m
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0930039Z shell: /usr/bin/bash -e {0}
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0930382Z env:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0930692Z   LAUNCHER: aster
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0931074Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0931570Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0932003Z   ANDROID_HOME: /usr/local/lib/android/sdk
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0932395Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0932758Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0933113Z   GRADLE_USER_HOME: /home/runner/.gradle
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0933445Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0933908Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0934338Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0934824Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0935188Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0935744Z   JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0936309Z   CLEAN_UI_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0936899Z   NOVA_UI_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0937453Z   LAUNCHER_UI_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0937907Z   ADD_TO_HOME_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.0938256Z ##[endgroup]
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.1046616Z Picked up JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:50.7740956Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:51.7722436Z Daemon will be stopped at the end of the build 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.2759318Z > Task :app:preBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.2760426Z > Task :app:preDebugBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.2761302Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.3740380Z > Task :app:javaPreCompileDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.5720177Z > Task :app:generateDebugResValues
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.5730118Z > Task :app:checkDebugAarMetadata
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.5730879Z > Task :app:mapDebugSourceSetPaths
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:58.5731404Z > Task :app:generateDebugResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:59.1725320Z > Task :app:packageDebugResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:44:59.3719040Z > Task :app:mergeDebugResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.0735841Z > Task :app:createDebugCompatibleScreenManifests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.0759703Z > Task :app:extractDeepLinksDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.1719237Z > Task :app:parseDebugLocalResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.1720180Z > Task :app:processDebugMainManifest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.3719809Z > Task :app:processDebugManifest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.3728320Z > Task :app:mergeDebugShaders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.3729361Z > Task :app:compileDebugShaders NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.3730204Z > Task :app:generateDebugAssets UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.3730841Z > Task :app:mergeDebugAssets
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.3731541Z > Task :app:processDebugManifestForPackage
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.4717620Z > Task :app:compressDebugAssets
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.4723700Z > Task :app:desugarDebugFileDependencies
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.4724498Z > Task :app:processDebugJavaRes NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.6740068Z > Task :app:mergeDebugStartupProfile
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.6746325Z > Task :app:checkDebugDuplicateClasses
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.7717664Z > Task :app:mergeDebugJniLibFolders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.7720446Z > Task :app:processDebugResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:01.8730114Z > Task :app:mergeDebugJavaResource
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:04.1720519Z > Task :app:mergeExtDexDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:04.8742202Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:04.8770136Z > Task :app:compileDebugJavaWithJavac
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:04.8799574Z Note: Some input files use or override a deprecated API.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:04.8800613Z Note: Recompile with -Xlint:deprecation for details.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:06.4720044Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:06.4730163Z > Task :app:dexBuilderDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:06.5736474Z > Task :app:mergeDebugGlobalSynthetics
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:06.5737482Z > Task :app:mergeLibDexDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:06.5737955Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:06.6717968Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:06.6718982Z > Task :app:mergeProjectDexDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.2724759Z > Task :app:validateSigningDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.2752875Z > Task :app:writeDebugAppMetadata
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.2760903Z > Task :app:writeDebugSigningConfigVersions
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.3742127Z > Task :app:preReleaseBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.3769929Z > Task :app:javaPreCompileRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.3799565Z > Task :app:checkReleaseAarMetadata
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.3829703Z > Task :app:generateReleaseResValues
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.3830562Z > Task :app:mapReleaseSourceSetPaths
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.3859821Z > Task :app:generateReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7730483Z > Task :app:packageReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7751058Z > Task :app:packageDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7779945Z > Task :app:createDebugApkListingFileRedirect
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7789864Z > Task :app:assembleDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7810024Z > Task :app:createReleaseCompatibleScreenManifests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7822552Z > Task :app:extractDeepLinksRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7823389Z > Task :app:parseReleaseLocalResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.7824373Z > Task :app:mergeReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.8749972Z > Task :app:processReleaseMainManifest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.8799658Z > Task :app:processReleaseManifest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.8879674Z > Task :app:extractProguardFiles
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.8939738Z > Task :app:mergeReleaseJniLibFolders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.8955516Z > Task :app:mergeReleaseNativeLibs NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.8969514Z > Task :app:stripReleaseDebugSymbols NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.8999571Z > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9029488Z > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9054990Z > Task :app:checkReleaseDuplicateClasses
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9079422Z > Task :app:processReleaseManifestForPackage
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9109373Z > Task :app:mergeReleaseArtProfile
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9110008Z > Task :app:processReleaseJavaRes NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9110639Z > Task :app:mergeReleaseStartupProfile
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9739347Z > Task :app:mergeReleaseShaders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9740258Z > Task :app:compileReleaseShaders NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9769679Z > Task :app:generateReleaseAssets UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9799607Z > Task :app:mergeReleaseAssets
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9829330Z > Task :app:compressReleaseAssets
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:07.9830167Z > Task :app:mergeReleaseJavaResource
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.0729312Z > Task :app:extractReleaseVersionControlInfo
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.0730550Z > Task :app:processApplicationManifestReleaseForBundle
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.0731277Z > Task :app:collectReleaseDependencies
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.0735659Z > Task :app:processReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.1739848Z > Task :app:sdkReleaseDependencyData
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.7717520Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.7727916Z > Task :app:compileReleaseJavaWithJavac
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.7729190Z Note: Some input files use or override a deprecated API.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:08.7730171Z Note: Recompile with -Xlint:deprecation for details.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.1722203Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.1740977Z > Task :app:generateReleaseLintVitalReportModel
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.2743469Z > Task :app:mergeReleaseGeneratedProguardFiles
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.2819973Z > Task :app:writeReleaseAppMetadata
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.2843931Z > Task :app:writeReleaseSigningConfigVersions
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.2859307Z > Task :app:bundleDebugClassesToRuntimeJar
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.2919506Z > Task :app:bundleDebugClassesToCompileJar
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.2969478Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.2999525Z > Task :app:javaPreCompileDebugUnitTest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.3725720Z > Task :app:expandReleaseArtProfileWildcards
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:09.4733823Z > Task :app:bundleReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:10.7722254Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:10.7727820Z > Task :app:compileDebugUnitTestJavaWithJavac
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:10.7729102Z Note: Some input files use or override a deprecated API.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:10.7729892Z Note: Recompile with -Xlint:deprecation for details.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:10.9719131Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:10.9740284Z > Task :app:packageDebugUnitTestForUnitTest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:10.9769584Z > Task :app:generateDebugUnitTestConfig
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:11.0719122Z > Task :app:processDebugUnitTestJavaRes
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:14.1720359Z > Task :app:testDebugUnitTest FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:14.1769899Z > Task :app:preDebugAndroidTestBuild SKIPPED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:14.2750208Z > Task :app:generateDebugAndroidTestResValues
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:14.2779728Z > Task :app:generateDebugAndroidTestLintModel
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:14.2810528Z > Task :app:generateDebugLintReportModel
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:14.3757452Z > Task :app:generateDebugUnitTestLintModel FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:16.8764884Z > Task :app:lintVitalAnalyzeRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:17.0740146Z > Task :app:lintVitalReportRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:17.0769632Z > Task :app:lintVitalRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:17.0770342Z > Task :app:lintAnalyzeDebugUnitTest FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:17.5740474Z > Task :app:lintAnalyzeDebugAndroidTest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:26.2722093Z > Task :app:lintAnalyzeDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:27.7719199Z > Task :app:minifyReleaseWithR8
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:27.8740449Z > Task :app:compileReleaseArtProfile
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.0726610Z > Task :app:shrinkReleaseRes
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.1718266Z > Task :app:optimizeReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.1719741Z > Task :app:packageRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.1720321Z > Task :app:createReleaseApkListingFileRedirect
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.1720912Z > Task :app:assembleRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.1721787Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796579093411.json
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2725065Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2770581Z FAILURE: Build completed with 3 failures.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2779053Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2787927Z 1: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2789115Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2792377Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2793078Z Execution failed for task ':app:testDebugUnitTest'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2793960Z > Could not resolve all files for configuration ':app:debugUnitTestRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2795823Z    > Failed to transform nativeruntime-dist-compat-1.0.16.jar (org.robolectric:nativeruntime-dist-compat:1.0.16) to match attributes {artifactType=android-classes-jar, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2802218Z       > Could not download nativeruntime-dist-compat-1.0.16.jar (org.robolectric:nativeruntime-dist-compat:1.0.16)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2803804Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2805605Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2806886Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2807155Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2807737Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2808493Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2809701Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2810701Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2811411Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2811848Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2812170Z 2: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2812685Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2813262Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2813912Z Execution failed for task ':app:generateDebugUnitTestLintModel'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2814879Z > Could not resolve all files for configuration ':app:debugUnitTestRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2815990Z    > Could not download nativeruntime-dist-compat-1.0.16.jar (org.robolectric:nativeruntime-dist-compat:1.0.16)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2817500Z       > Could not get resource 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2819641Z          > Could not GET 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2820799Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2821068Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2821624Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2822513Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2823151Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2823825Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2824717Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2825179Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2825471Z 3: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2825949Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2826448Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2827070Z Execution failed for task ':app:lintAnalyzeDebugUnitTest'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2827995Z > Could not resolve all files for configuration ':app:debugUnitTestRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2830087Z    > Could not download nativeruntime-dist-compat-1.0.16.jar (org.robolectric:nativeruntime-dist-compat:1.0.16)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2831653Z       > Could not get resource 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2833528Z          > Could not GET 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2834557Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2834722Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2835262Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2835935Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2836529Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2837092Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2837744Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2838096Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2838313Z BUILD FAILED in 38s
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.2839045Z 91 actionable tasks: 91 executed
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:45:28.5077931Z ##[error]Process completed with exit code 1.

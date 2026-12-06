@@ -23,6 +23,7 @@ android {
         targetSdk 35
         versionCode unifiedReleaseVersion.code
         versionName unifiedReleaseVersion.name
+        buildConfigField 'boolean', 'IS_TV', 'false'
         buildConfigField 'String', 'GAME_SOURCE_REVISION', '"' + gameSourceRevision + '"'
     }
     buildFeatures { buildConfig true }

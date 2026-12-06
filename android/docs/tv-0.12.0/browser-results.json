@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "physicalTvTested": false,
+  "physicalControllerTested": false,
+  "checks": [
+    "TV keyboard D-pad opens, adjusts and saves settings without pointer input",
+    "native remoteKey and Back cancel settings and restore visible focus",
+    "native search submissions focus matches; cancelling after DOM focus loss restores search and preserves the prior filter",
+    "standard gamepad START, D-pad and A operate sensitivity settings",
+    "remote filters categories and reaches cards while preserving focus after render",
+    "standard pad B cancels download and returns focus to selected card",
+    "retry starts focused game, preserves keyboard input, applies sensitivity and never enables TV touch overlay",
+    "960x540 and 1280x720 layouts fit; remote reaches and scrolls to final catalog row"
+  ]
+}

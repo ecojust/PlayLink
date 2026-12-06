@@ -4,11 +4,23 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   const $ = id => document.getElementById(id);
   const covers = 'https://ecojust.github.io/PlayLink/games/';
   const gameOrigin = 'https://games.playlink.local';
+  const tv = new URLSearchParams(location.search).get('tv') === '1';
   const retired = new Set();
   const installed = new Set();
   let catalog, selectedCategory = '', current, sequence = 0, paused = false, catalogTimer;
   let nativeControllers = [];
   let stickPointer = null;
+  let returnGameId;
+  if (tv) {
+    document.body.classList.add('tv-mode');
+    document.querySelector('.platform').textContent = 'Android TV 游戏库';
+    document.querySelector('.intro .eyebrow').textContent = '大屏游戏，即刻开场';
+    document.querySelector('.intro h1').textContent = '客厅里的游戏时光';
+    document.querySelector('.intro > p:last-child').textContent = '方向键选择，确定键打开。游戏内使用蓝牙或 USB 手柄，返回键回到游戏库。';
+    document.querySelector('footer').textContent = '游戏表现取决于电视性能与 Android System WebView 版本。游戏内请连接手柄；长按 BACK + START 返回游戏库。';
+    $('toggle-controls').hidden = true;
+  }
+
 
   sensitivityShortcut(() => !current, undefined, {playing:() => !!current, exit:closeGame});
   $('stick-settings-open').addEventListener('click', () => openSensitivity());
@@ -82,18 +94,20 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
       : nativeControllers.map(device => String(device.name || '外接手柄'));
     const external = devices.length
       ? `已连接 ${devices.length} 个外接手柄：${devices.join('、')}。具体操作以游戏支持为准。`
-      : '未连接外接手柄，可使用屏幕手柄。';
-    $('library-controller-status').textContent = `屏幕手柄可用 · ${external}`;
+      : tv ? '未连接外接手柄。可用遥控器浏览游戏库，游玩时请连接蓝牙或 USB 手柄。' : '未连接外接手柄，可使用屏幕手柄。';
+    $('library-controller-status').textContent = tv ? external : `屏幕手柄可用 · ${external}`;
     $('player-controller-status').textContent = current
-      ? `${current.touch ? (playable() ? '屏幕手柄已就绪' : '屏幕手柄等待游戏就绪') : '屏幕手柄已隐藏'} · ${external}`
+      ? tv ? external : `${current.touch ? (playable() ? '屏幕手柄已就绪' : '屏幕手柄等待游戏就绪') : '屏幕手柄已隐藏'} · ${external}`
       : external;
   }
 
   function renderCategories() {
+    const focused = document.activeElement?.dataset.category;
     $('categories').replaceChildren();
     for (const group of [{id: '', zh: '全部游戏'}, ...catalog.groups]) {
       const button = document.createElement('button');
       button.textContent = group.zh;
+      button.dataset.category = group.id;
       button.setAttribute('aria-pressed', String(selectedCategory === group.id));
       button.addEventListener('click', () => {
         selectedCategory = group.id;
@@ -101,11 +115,13 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
         renderGames();
       });
       $('categories').append(button);
+      if (tv && focused === group.id) focusTV(button);
     }
   }
 
   function renderGames() {
     if (!catalog) return;
+    const focused = document.activeElement?.dataset.game;
     const term = $('search').value.trim().toLocaleLowerCase();
     const games = catalog.games.filter(game => (!selectedCategory || game.category === selectedCategory) &&
       [game.zh, game.en, game.author || ''].some(text => text.toLocaleLowerCase().includes(term)))
@@ -115,6 +131,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
     const cards = games.map(game => {
       const button = document.createElement('button');
       button.className = 'game-card';
+      button.dataset.game = game.id;
       button.setAttribute('aria-label', `游玩 ${game.zh}`);
       const cover = document.createElement('div');
       cover.className = 'cover';
@@ -143,6 +160,11 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
       return button;
     });
     $('games').replaceChildren(...cards);
+    if (tv && !current && !document.querySelector('dialog[open]')) {
+      const target = focused && cards.find(card => card.dataset.game === focused);
+      if (target) focusTV(target);
+      else if (document.activeElement === document.body) focusTV($('stick-settings-open'));
+    }
   }
 
   function sendState() {
@@ -184,6 +206,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
 
   function setTouch(visible) {
     if (!current) return;
+    visible = visible && !tv;
     current.touch = visible;
     current.controls.setConnected(visible);
     resetVisuals();
@@ -213,7 +236,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
       $('loading-title').textContent = phase === 'downloading' ? '正在下载游戏…'
         : phase === 'verifying' ? '正在校验游戏文件…' : '正在检查本地游戏…';
       $('loading-detail').textContent = phase === 'downloading' ? '完整下载后可离线游玩，返回游戏库将取消本次下载。'
-        : phase === 'verifying' ? '下载完成，正在确认文件完整性。' : '已下载的游戏将从手机直接启动。';
+        : phase === 'verifying' ? '下载完成，正在确认文件完整性。' : (tv ? '已下载的游戏将从电视直接启动。' : '已下载的游戏将从手机直接启动。');
       if (download && Number.isFinite(download.totalBytes) && download.totalBytes > 0 && phase !== 'checking') {
         const bytes = Math.min(download.totalBytes, Math.max(0, Number(download.downloadedBytes) || 0));
         progress.max = download.totalBytes;
@@ -226,7 +249,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
       }
     } else {
       $('loading-title').textContent = current.loaded ? '正在准备游戏…' : '正在打开已下载游戏…';
-      $('loading-detail').textContent = current.loaded ? '本地页面已载入，正在等待游戏响应。' : '正在从手机读取游戏文件。';
+      $('loading-detail').textContent = current.loaded ? '本地页面已载入，正在等待游戏响应。' : (tv ? '正在从电视读取游戏文件。' : '正在从手机读取游戏文件。');
       if (current.stageElapsed >= 15000) $('loading-detail').textContent += ' 当前启动较慢，可继续等待或重试。';
     }
     $('loading-elapsed').textContent = `已等待 ${Math.floor(current.elapsed / 1000)} 秒`;
@@ -236,6 +259,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   function failGame(title, detail) {
     if (!current || current.failed || current.revealed) return;
     current.failed = true;
+    if (tv) document.title = 'PlayLink · error';
     clearInterval(current.loadingTimer);
     $('loading').hidden = true;
     $('game-error').hidden = false;
@@ -245,6 +269,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
     cancelInput();
     updateControls();
     sendState();
+    if (tv) focusTV($('retry-game'));
   }
 
   function loadError(error) {
@@ -281,6 +306,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   function revealGame() {
     if (!playable() || current.revealed) return;
     current.revealed = true;
+    if (tv) document.title = 'PlayLink · game';
     clearInterval(current.loadingTimer);
     $('loading').hidden = true;
     $('game-error').hidden = true;
@@ -324,6 +350,17 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   }
 
   function nativeEvent(event) {
+    if (event?.type === 'search-cancel') {
+      if (tv && !current) focusTV($('search'));
+      return;
+    }
+    if (event?.type === 'search') {
+      if (!tv || current || typeof event.query !== 'string') return;
+      $('search').value = event.query;
+      renderGames();
+      focusTV($('games').querySelector('.game-card') || $('search'));
+      return;
+    }
     if (event?.type === 'catalog') {
       try {
         if (!validCatalog(event.catalog)) throw new Error('Invalid catalog');
@@ -353,8 +390,9 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   }
 
   function openGame(game) {
-    const touch = current?.touch ?? true;
+    const touch = !tv && (current?.touch ?? true);
     closeGame();
+    returnGameId = game.id;
     const requestId = `${Date.now()}-${++sequence}`;
     const controls = MobileControls.create(`phone-${requestId}`);
     current = {game, frame: null, controls, requestId, ready: false, loaded: false, touch,
@@ -371,7 +409,8 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
     $('toggle-controls').textContent = touch ? '隐藏手柄' : '显示手柄';
     $('toggle-controls').setAttribute('aria-pressed', String(touch));
     document.body.classList.add('playing');
-    document.title = 'PlayLink · game';
+    document.title = tv ? 'PlayLink · loading' : 'PlayLink · game';
+    if (tv) focusTV($('cancel-loading'));
     loadingStatus();
     current.loadingTimer = setInterval(tickLoading, 1000);
     if (browserControllers().length) setTouch(false);
@@ -396,6 +435,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
     document.body.classList.remove('playing');
     document.title = 'PlayLink';
     updateControllerStatus();
+    if (tv) focusTV(Array.from($('games').children).find(card => card.dataset.game === returnGameId) || $('stick-settings-open'));
     return true;
   }
 
@@ -410,7 +450,7 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
     if (!paused) focusGame();
   }
 
-  window.PlayLinkMobile = Object.freeze({pause: () => setPaused(true), resume: () => setPaused(false), back: closeGame, loadError, nativeEvent});
+  window.PlayLinkMobile = Object.freeze({pause: () => setPaused(true), resume: () => setPaused(false), back, remoteKey, loadError, nativeEvent});
   window.addEventListener('message', event => {
     if (!current?.frame || event.source !== current.frame.contentWindow || event.origin !== gameOrigin) return;
     if (event.data?.type === 'puretv:game-exit') closeGame();
@@ -499,6 +539,112 @@ import {openSensitivity, sensitivityURL, sensitivityShortcut} from './gamepad-se
   stick.addEventListener('pointercancel', releaseStick);
   stick.addEventListener('lostpointercapture', releaseStick);
   stick.addEventListener('contextmenu', event => event.preventDefault());
+
+  // TV navigation stays in the host only while a host screen owns interaction.
+  // Once a game is ready its iframe receives ordinary keyboard/gamepad input.
+  function focusTV(element) {
+    if (!element) return;
+    element.focus({preventScroll: true});
+    element.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  }
+
+  function back() {
+    const dialog = document.querySelector('#stick-settings[open]');
+    if (dialog) { dialog.close(); if (tv) focusTV($('stick-settings-open')); return true; }
+    return closeGame();
+  }
+
+  function tvTargets() {
+    const dialog = document.querySelector('#stick-settings[open]');
+    const root = dialog || (current ? $(current.failed ? 'game-error' : 'loading') : $('library'));
+    return Array.from(root.querySelectorAll('button:not(:disabled), input:not(:disabled)'))
+      .filter(element => !element.closest('[hidden]') && element.getClientRects().length);
+  }
+
+  function remoteKey(event = {}) {
+    const {key, repeat = false} = event;
+    if (!tv || paused || document.hidden) return false;
+    if (key === 'Escape' || key === 'BrowserBack') return back();
+    if (current?.revealed && !current.failed) return false;
+    const targets = tvTargets();
+    if (!targets.length) return false;
+    let focused = document.activeElement;
+    if (!targets.includes(focused)) { focused = targets[0]; focusTV(focused); }
+    if (key === 'Enter' || key === ' ') {
+      if (!repeat) {
+        if (focused === $('search')) nativeRequest({op: 'keyboard'});
+        else focused.click();
+      }
+      return true;
+    }
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) return false;
+    const dialog = document.querySelector('#stick-settings[open]');
+    if (dialog) {
+      if (key === 'ArrowUp' || key === 'ArrowDown') {
+        focusTV(targets[(targets.indexOf(focused) + (key === 'ArrowDown' ? 1 : -1) + targets.length) % targets.length]);
+      } else if (focused.matches('input[type=range]')) {
+        key === 'ArrowRight' ? focused.stepUp() : focused.stepDown();
+        focused.dispatchEvent(new Event('input', {bubbles: true}));
+      }
+      return true;
+    }
+    // Preserve text caret editing; up/down still leaves the search field.
+    if (focused === $('search') && event instanceof KeyboardEvent && (key === 'ArrowLeft' || key === 'ArrowRight')) return false;
+    const vertical = key === 'ArrowUp' || key === 'ArrowDown';
+    const sign = key === 'ArrowUp' || key === 'ArrowLeft' ? -1 : 1;
+    const source = focused.getBoundingClientRect();
+    const axis = vertical ? ['top', 'bottom', 'left', 'right'] : ['left', 'right', 'top', 'bottom'];
+    const [start, end, crossStart, crossEnd] = axis;
+    const center = (source[start] + source[end]) / 2;
+    const crossCenter = (source[crossStart] + source[crossEnd]) / 2;
+    const ranked = targets.filter(target => target !== focused).map(target => {
+      const rect = target.getBoundingClientRect();
+      const distance = ((rect[start] + rect[end]) / 2 - center) * sign;
+      const offset = Math.abs((rect[crossStart] + rect[crossEnd]) / 2 - crossCenter);
+      const aligned = rect[crossEnd] > source[crossStart] + 1 && rect[crossStart] < source[crossEnd] - 1;
+      return {target, distance, score: distance + offset * 2 + (aligned ? 0 : 1000)};
+    }).filter(item => item.distance > 1).sort((a, b) => a.score - b.score);
+    if (ranked.length) focusTV(ranked[0].target);
+    return true;
+  }
+
+  if (tv) {
+    document.addEventListener('keydown', event => {
+      if (remoteKey(event)) event.preventDefault();
+    });
+    let lastPads = '', previous = {}, repeatAt = Infinity;
+    const readNav = () => {
+      const pads = browserControllers().filter(pad => pad.mapping === 'standard');
+      const down = (pad, index) => pad.buttons[index]?.pressed || pad.buttons[index]?.value > .5;
+      const state = {};
+      for (const pad of pads) {
+        state.ArrowUp ||= down(pad, 12) || pad.axes[1] < -.6;
+        state.ArrowDown ||= down(pad, 13) || pad.axes[1] > .6;
+        state.ArrowLeft ||= down(pad, 14) || pad.axes[0] < -.6;
+        state.ArrowRight ||= down(pad, 15) || pad.axes[0] > .6;
+        state.Enter ||= down(pad, 0); state.Escape ||= down(pad, 1);
+      }
+      return {state, identity: pads.map(pad => `${pad.index}:${pad.id}`).join('|')};
+    };
+    function pollTV(time) {
+      const {state, identity} = readNav();
+      const blocked = paused || document.hidden || !document.hasFocus() || document.querySelector('dialog[open]') || current?.revealed;
+      if (blocked || identity !== lastPads) { previous = state; lastPads = identity; repeatAt = Infinity; }
+      else {
+        for (const key of ['Escape', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']) {
+          const arrow = key.startsWith('Arrow');
+          if (state[key] && (!previous[key] || arrow && time >= repeatAt)) {
+            remoteKey({key, repeat: Boolean(previous[key])});
+            repeatAt = time + (previous[key] ? 140 : 380);
+            break;
+          }
+        }
+        previous = state;
+      }
+      requestAnimationFrame(pollTV);
+    }
+    requestAnimationFrame(pollTV);
+  }
 
   $('search').addEventListener('input', renderGames);
   $('retry-catalog').addEventListener('click', () => loadCatalog(Boolean(catalog)));

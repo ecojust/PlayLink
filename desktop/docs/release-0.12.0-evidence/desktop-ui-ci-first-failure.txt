@@ -1,0 +1,187 @@
+linux-x64	Test desktop UI	﻿2026-12-06T17:58:42.3595210Z ##[group]Run npm run test:ui
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3595514Z [36;1mnpm run test:ui[0m
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3638498Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3638796Z env:
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3638975Z   BUILD_PLATFORM: linux-x64
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3639214Z   BUILD_TARGET: x86_64-unknown-linux-gnu
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3639424Z   BUNDLE_FORMAT: deb
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3639603Z   CARGO_TERM_COLOR: always
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3639791Z   OPENSSL_NO_ASM: 1
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3639955Z   PYTHONUTF8: 1
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3640133Z   MACOSX_DEPLOYMENT_TARGET: 11.0
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3640381Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3640702Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3641031Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3641317Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3641610Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3641933Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3642201Z   CARGO_HOME: /home/runner/.cargo
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3642405Z   CARGO_INCREMENTAL: 0
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3642579Z   CACHE_ON_FAILURE: false
+linux-x64	Test desktop UI	2026-12-06T17:58:42.3642755Z ##[endgroup]
+linux-x64	Test desktop UI	2026-12-06T17:58:42.4350854Z 
+linux-x64	Test desktop UI	2026-12-06T17:58:42.4351323Z > playlink-desktop@0.12.0 test:ui
+linux-x64	Test desktop UI	2026-12-06T17:58:42.4351615Z > node tests/ui.mjs
+linux-x64	Test desktop UI	2026-12-06T17:58:42.4351729Z 
+linux-x64	Test desktop UI	2026-12-06T17:58:43.2206939Z PASS 1: browser preview never pretends to connect
+linux-x64	Test desktop UI	2026-12-06T17:58:43.4476913Z PASS 2: browser preview filters withdrawn games from an older mirror
+linux-x64	Test desktop UI	2026-12-06T17:58:43.7453820Z PASS 3: browser preview fills missing official releases and prefers the mirror for existing games
+linux-x64	Test desktop UI	2026-12-06T17:58:44.0109889Z PASS 4: English manager launches the Chinese edition from Pages while the mirror is stale
+linux-x64	Test desktop UI	2026-12-06T17:58:44.2035521Z PASS 5: browser restores original game titles and credits from a stale mirror
+linux-x64	Test desktop UI	2026-12-06T17:58:44.4114433Z PASS 6: browser opens the TV apps repository from the install page
+linux-x64	Test desktop UI	2026-12-06T17:58:45.6863566Z PASS 7: games sidebar opens the player fullscreen, routes the active socket session and returns to the card
+linux-x64	Test desktop UI	2026-12-06T17:58:46.1179324Z PASS 8: device and game MCP panels copy their own configurations to the clipboard
+linux-x64	Test desktop UI	2026-12-06T17:58:46.4635799Z PASS 9: MCP loading and errors stay in the device panel
+linux-x64	Test desktop UI	2026-12-06T17:58:46.7886495Z PASS 10: MCP loading and errors stay in the game panel
+linux-x64	Test desktop UI	2026-12-06T17:58:47.2222055Z PASS 11: local game registration displays the native validation error and lets the user repair the folder
+linux-x64	Test desktop UI	2026-12-06T17:58:47.5446923Z PASS 12: an existing local game with invalid metadata keeps desktop play and explains the disabled TV action
+linux-x64	Test desktop UI	2026-12-06T17:58:47.9324276Z PASS 13: local game deployment asks for an authorized TV before packaging
+linux-x64	Test desktop UI	2026-12-06T17:58:48.3800153Z PASS 14: local game deployment retries its local package and reports the TV install result
+linux-x64	Test desktop UI	2026-12-06T17:58:48.8601120Z PASS 15: local game installation retries a missing confirmation with the local packager
+linux-x64	Test desktop UI	2026-12-06T17:58:49.6092132Z PASS 16: local game deployment after visiting Launchers waits for its background read: continue
+linux-x64	Test desktop UI	2026-12-06T17:58:50.2559762Z PASS 17: local game deployment after visiting Launchers waits for its background read: change TV user
+linux-x64	Test desktop UI	2026-12-06T17:58:50.8997361Z PASS 18: local game deployment after visiting Launchers waits for its background read: cancel
+linux-x64	Test desktop UI	2026-12-06T17:58:51.4784036Z PASS 19: local game deployment waits for an automatic market catalog lookup
+linux-x64	Test desktop UI	2026-12-06T17:58:52.5380747Z PASS 20: local games import a web folder, show MCP setup and launch with the controller socket
+linux-x64	Test desktop UI	2026-12-06T17:58:52.7305025Z PASS 21: local games open a pending cold-start request once without a notification
+linux-x64	Test desktop UI	2026-12-06T17:58:52.9090952Z PASS 22: local games open a pending cold-start request once with a simultaneous notification
+linux-x64	Test desktop UI	2026-12-06T17:58:53.1989549Z PASS 23: game library retries a failed catalog and displays the entries returned by the server
+linux-x64	Test desktop UI	2026-12-06T17:58:54.1113100Z PASS 24: game cards show download progress, recover after failure and reuse the downloaded package
+linux-x64	Test desktop UI	2026-12-06T17:58:55.6408925Z PASS 25: game player exits with a held controller chord without reopening settings
+linux-x64	Test desktop UI	2026-12-06T17:58:55.9942901Z PASS 26: game player reports only connected controller names and updates physical and socket devices live
+linux-x64	Test desktop UI	2026-12-06T17:58:56.3714494Z PASS 27: game player lists uncalibrated physical devices without inventing a playable seat
+linux-x64	Test desktop UI	2026-12-06T17:58:57.0982476Z PASS 28: game save indicator follows pending operations, reports failures and ignores stale frames
+linux-x64	Test desktop UI	2026-12-06T17:58:57.5264043Z PASS 29: game download progress from a closed player cannot overwrite a new session
+linux-x64	Test desktop UI	2026-12-06T17:58:57.8675621Z PASS 30: games show connection state without network instructions when discovery is unavailable
+linux-x64	Test desktop UI	2026-12-06T17:58:58.2553515Z PASS 31: games show unavailable controller state without connection instructions if the listener fails
+linux-x64	Test desktop UI	2026-12-06T17:58:59.2513376Z PASS 32: games with online Android APKs download the web package and play locally with wireless controllers
+linux-x64	Test desktop UI	2026-12-06T17:58:59.5545419Z PASS 33: game covers without a published web entry are disabled and keep the TV action
+linux-x64	Test desktop UI	2026-12-06T17:59:00.3936382Z PASS 34: hosted games with a published web entry omit legacy connection instructions
+linux-x64	Test desktop UI	2026-12-06T17:59:00.8543907Z PASS 35: game deployment can retry failed APK preparation and install the requested title
+linux-x64	Test desktop UI	2026-12-06T17:59:01.6809696Z PASS 36: games cancel only the deployment requested by the closed dialog
+linux-x64	Test desktop UI	2026-12-06T17:59:03.2743718Z PASS 37: stick sensitivity opens and saves entirely with gamepad and retains keyboard controls
+linux-x64	Test desktop UI	2026-12-06T17:59:05.3681090Z PASS 38: gamepad tester recovers from read failures without reopening and cancels retries on close
+linux-x64	Test desktop UI	2026-12-06T17:59:08.2521333Z PASS 39: gamepad tester calibrates an unknown controller and saves only a complete released sequence
+linux-x64	Test desktop UI	2026-12-06T17:59:09.0836436Z PASS 40: gamepad tester cancels partial calibration when a selected controller disconnects
+linux-x64	Test desktop UI	2026-12-06T17:59:09.9506950Z PASS 41: gamepad tester follows live buttons, axes and disconnection on the games page
+linux-x64	Test desktop UI	2026-12-06T17:59:10.4505286Z PASS 42: gamepad tester shows Wi-Fi input without the browser Gamepad API and releases its session
+linux-x64	Test desktop UI	2026-12-06T17:59:10.8527996Z PASS 43: game deployment without an authorized TV explains the connection before preparing a package
+linux-x64	Test desktop UI	2026-12-06T17:59:11.3108227Z PASS 44: game deployment installs the prepared path once for the authorized user and offers Launchers on confirmation
+linux-x64	Test desktop UI	2026-12-06T17:59:11.6802684Z PASS 45: game deployment fetches an official online APK and keeps its verified installation result
+linux-x64	Test desktop UI	2026-12-06T17:59:12.1583607Z PASS 46: game deployment retries an unconfirmed APK without suggesting a launcher first
+linux-x64	Test desktop UI	2026-12-06T17:59:12.6241842Z PASS 47: game deployment cancellation during ADB preserves the reported result and never offers a second install
+linux-x64	Test desktop UI	2026-12-06T17:59:13.0304532Z PASS 48: game deployment stops before installation when preparing: cancel
+linux-x64	Test desktop UI	2026-12-06T17:59:13.4164141Z PASS 49: game deployment stops before installation when preparing: user
+linux-x64	Test desktop UI	2026-12-06T17:59:17.3044490Z PASS 50: Horizon reopens with fresh wireless sessions, a stable first frame and the existing window mode
+linux-x64	Test desktop UI	2026-12-06T17:59:17.6446164Z PASS 51: Horizon browser preview respects the current window mode and reveals game startup errors
+linux-x64	Test desktop UI	2026-12-06T17:59:21.5372717Z PASS 52: Lujiazui reopens with fresh wireless sessions, a stable first frame and the existing window mode
+linux-x64	Test desktop UI	2026-12-06T17:59:21.8956652Z PASS 53: Lujiazui browser preview respects the current window mode and reveals game startup errors
+linux-x64	Test desktop UI	2026-12-06T17:59:22.3427198Z PASS 54: Horizon cached packages without a first-frame signal still open and accept controllers
+linux-x64	Test desktop UI	2026-12-06T17:59:22.9954006Z PASS 55: game build time uses the launched package and local timezone in zh-CN
+linux-x64	Test desktop UI	2026-12-06T17:59:23.6415259Z PASS 56: game build time uses the launched package and local timezone in en
+linux-x64	Test desktop UI	2026-12-06T17:59:24.3110393Z PASS 57: game build time uses the launched package and local timezone in zh-TW
+linux-x64	Test desktop UI	2026-12-06T17:59:27.6613172Z PASS 58: game build time clears previous values and rejects missing or invalid launch metadata
+linux-x64	Test desktop UI	2026-12-06T17:59:28.3248335Z PASS 59: local game build time comes from the opened folder and does not retain a previous build
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6058350Z file:///home/runner/work/PlayLink/PlayLink/desktop/tests/ui.mjs:84
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6059238Z   } catch (e) { await shot(p, `failed-${passed+1}`); throw new Error(`${name}: ${e.message}`, {cause:e}); }
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6059932Z                                                            ^
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6060406Z 
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6061369Z Error: browser game build time preserves older mirror metadata and leaves absent metadata unknown: locator.click: Timeout 30000ms exceeded.
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6062107Z Call log:
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6062552Z   - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6063546Z     - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6063969Z   - attempting click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6064425Z     2 × waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6064789Z       - element is not stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6065259Z     - retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6065491Z     - waiting 20ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6065787Z     - waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6066050Z     - element is not stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6066274Z   2 × retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6066469Z       - waiting 100ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6066708Z       - waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6066994Z       - element is visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6067243Z       - scrolling into view if needed
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6067460Z       - done scrolling
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6067668Z       - element is outside of the viewport
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6067939Z   55 × retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6068138Z        - waiting 500ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6068375Z        - waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6068656Z        - element is visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6068901Z        - scrolling into view if needed
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6069111Z        - done scrolling
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6069312Z        - element is outside of the viewport
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6069536Z   - retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6069716Z     - waiting 500ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6069823Z 
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6070040Z     at check (file:///home/runner/work/PlayLink/PlayLink/desktop/tests/ui.mjs:84:60)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6070411Z     at runNextTicks (node:internal/process/task_queues:65:5)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6070735Z     at process.processImmediate (node:internal/timers:541:9)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6071189Z     at async checkGameBuildTime (file:///home/runner/work/PlayLink/PlayLink/desktop/tests/game-build-time.mjs:92:3)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6071703Z     at async file:///home/runner/work/PlayLink/PlayLink/desktop/tests/ui.mjs:801:3 {
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6072049Z   [cause]: locator.click: Timeout 30000ms exceeded.
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6072278Z   Call log:
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6072556Z     - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6073086Z       - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6073398Z     - attempting click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6073710Z       2 × waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6073976Z         - element is not stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6074187Z       - retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6074378Z       - waiting 20ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6074608Z       - waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6075021Z       - element is not stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6075287Z     2 × retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6075771Z         - waiting 100ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6076111Z         - waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6076402Z         - element is visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6076647Z         - scrolling into view if needed
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6076863Z         - done scrolling
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6077076Z         - element is outside of the viewport
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6077347Z     55 × retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6077541Z          - waiting 500ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6077794Z          - waiting for element to be visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6078081Z          - element is visible, enabled and stable
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6078327Z          - scrolling into view if needed
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6078536Z          - done scrolling
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6078740Z          - element is outside of the viewport
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6078969Z     - retrying click action
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6079154Z       - waiting 500ms
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6079324Z   
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6079659Z       at close (/home/runner/work/PlayLink/PlayLink/desktop/tests/game-build-time.mjs:11:45)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6080200Z       at async check.gameCatalog (/home/runner/work/PlayLink/PlayLink/desktop/tests/game-build-time.mjs:97:5)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6080682Z       at async check (/home/runner/work/PlayLink/PlayLink/desktop/tests/ui.mjs:81:5)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6081185Z       at async checkGameBuildTime (/home/runner/work/PlayLink/PlayLink/desktop/tests/game-build-time.mjs:92:3)
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6081679Z       at async file:///home/runner/work/PlayLink/PlayLink/desktop/tests/ui.mjs:801:3 {
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6081983Z     log: [
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6082271Z       "  - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')",
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6082765Z       '    - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6083087Z       '  - attempting click action',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6083416Z       '    2 × waiting for element to be visible, enabled and stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6083699Z       '      - element is not stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6083924Z       '    - retrying click action',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6084126Z       '    - waiting 20ms',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6084387Z       '    - waiting for element to be visible, enabled and stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6084656Z       '    - element is not stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6085164Z       '  2 × retrying click action',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6085441Z       '      - waiting 100ms',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6085772Z       '      - waiting for element to be visible, enabled and stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6086190Z       '      - element is visible, enabled and stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6086470Z       '      - scrolling into view if needed',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6086708Z       '      - done scrolling',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6086968Z       '      - element is outside of the viewport',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6087257Z       '  55 × retrying click action',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6087485Z       '       - waiting 500ms',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6087852Z       '       - waiting for element to be visible, enabled and stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6088157Z       '       - element is visible, enabled and stable',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6088429Z       '       - scrolling into view if needed',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6088666Z       '       - done scrolling',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6088910Z       '       - element is outside of the viewport',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6089152Z       '  - retrying click action',
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6089363Z       '    - waiting 500ms'
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6089539Z     ],
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6089701Z     name: 'TimeoutError'
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6089880Z   }
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6090018Z }
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6090097Z 
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6090170Z Node.js v24.22.3
+linux-x64	Test desktop UI	2026-12-06T17:59:58.6319894Z ##[error]Process completed with exit code 1.

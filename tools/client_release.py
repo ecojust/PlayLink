@@ -12,6 +12,7 @@ import tempfile
 
 PLATFORMS = ('windows-x64', 'macos-arm64', 'macos-x64', 'linux-x64')
 ANDROID_PACKAGE = 'com.ecojust.playlink.mobile'
+ANDROID_TV_PACKAGE = 'com.ecojust.playlink.tv'
 
 
 def require(condition, message):
@@ -97,7 +98,36 @@ def unique_json_object(pairs):
     return result
 
 
-def prepare_release(desktop_dir, android_dir, output, version, source_sha,
+def verify_android(directory, variant, package_name, version, code, source_sha,
+                   build_tools, expected_certificate, apk_reader):
+    android = inventory(directory)
+    original_apk = f'playlink-{variant}-{version}.apk'
+    require(set(android) == {original_apk, 'build-info.json', 'SHA256SUMS.txt'},
+            'Unexpected or missing Android artifacts')
+    android_hashes = verify_manifest(android['SHA256SUMS.txt'], {original_apk}, android)
+    receipt = json.loads(android['build-info.json'].read_text(encoding='utf-8'),
+                         object_pairs_hook=unique_json_object)
+    require(isinstance(receipt, dict), 'Android build receipt must be an object')
+    require(receipt.get('sourceSha') == source_sha, 'Android source SHA mismatch')
+    identity = apk_reader(android[original_apk], Path(build_tools))
+    expected = {
+        'packageName': package_name,
+        'versionName': version,
+        'versionCode': code,
+        'certificateSha256': expected_certificate,
+        'bytes': android[original_apk].stat().st_size,
+        'sha256': android_hashes[original_apk],
+    }
+    for field, value in expected.items():
+        require(type(identity.get(field)) is type(value) and identity[field] == value,
+                f'Android APK {field} mismatch')
+        require(type(receipt.get(field)) is type(value) and receipt[field] == value,
+                f'Android receipt {field} mismatch')
+
+    return android, original_apk, android_hashes
+
+
+def prepare_release(desktop_dir, android_dir, android_tv_dir, output, version, source_sha,
                     build_tools, certificate_file, apk_reader=None):
     """Validate all artifacts before atomically assembling a new, exact release directory."""
     code = version_code(version)
@@ -116,43 +146,30 @@ def prepare_release(desktop_dir, android_dir, output, version, source_sha,
     for platform, names in platforms.items():
         verified.update(verify_manifest(desktop[f'SHA256SUMS-{platform}.txt'], names, desktop))
 
-    android = inventory(android_dir)
-    original_apk = f'playlink-android-{version}.apk'
-    require(set(android) == {original_apk, 'build-info.json', 'SHA256SUMS.txt'},
-            'Unexpected or missing Android artifacts')
-    android_hashes = verify_manifest(android['SHA256SUMS.txt'], {original_apk}, android)
-    receipt = json.loads(android['build-info.json'].read_text(encoding='utf-8'),
-                         object_pairs_hook=unique_json_object)
-    require(isinstance(receipt, dict), 'Android build receipt must be an object')
-    require(receipt.get('sourceSha') == source_sha, 'Android source SHA mismatch')
     if apk_reader is None:
         from resource_catalog import apk_info
         apk_reader = apk_info
-    identity = apk_reader(android[original_apk], Path(build_tools))
-    expected = {
-        'packageName': ANDROID_PACKAGE,
-        'versionName': version,
-        'versionCode': code,
-        'certificateSha256': expected_certificate,
-        'bytes': android[original_apk].stat().st_size,
-        'sha256': android_hashes[original_apk],
-    }
-    for field, value in expected.items():
-        require(type(identity.get(field)) is type(value) and identity[field] == value,
-                f'Android APK {field} mismatch')
-        require(type(receipt.get(field)) is type(value) and receipt[field] == value,
-                f'Android receipt {field} mismatch')
+    android_clients = []
+    for directory, variant, package in (
+            (android_dir, 'android', ANDROID_PACKAGE),
+            (android_tv_dir, 'android-tv', ANDROID_TV_PACKAGE)):
+        android, original_apk, hashes = verify_android(
+            directory, variant, package, version, code, source_sha,
+            build_tools, expected_certificate, apk_reader)
+        android_clients.append((variant, android, original_apk, hashes))
 
     output = Path(output)
     require(not output.is_symlink(), 'Output directory must not be a symlink')
     require(not output.exists() or output.is_dir() and not any(output.iterdir()),
             'Output directory must be absent or empty')
     sources = {name: desktop[name] for name in desktop_binaries}
-    public_apk = f'PlayLink-{version}-android.apk'
-    sources[public_apk] = android[original_apk]
-    sources['android-build-info.json'] = android['build-info.json']
-    verified[public_apk] = android_hashes[original_apk]
-    verified['android-build-info.json'] = sha256(android['build-info.json'])
+    for variant, android, original_apk, hashes in android_clients:
+        public_apk = f'PlayLink-{version}-{variant}.apk'
+        public_receipt = f'{variant}-build-info.json'
+        sources[public_apk] = android[original_apk]
+        sources[public_receipt] = android['build-info.json']
+        verified[public_apk] = hashes[original_apk]
+        verified[public_receipt] = sha256(android['build-info.json'])
 
     output.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=f'.{output.name}-', dir=output.parent))
@@ -172,11 +189,11 @@ def prepare_release(desktop_dir, android_dir, output, version, source_sha,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for argument in ('desktop-dir', 'android-dir', 'output', 'version', 'source-sha',
+    for argument in ('desktop-dir', 'android-dir', 'android-tv-dir', 'output', 'version', 'source-sha',
                      'build-tools', 'certificate-file'):
         parser.add_argument('--' + argument, required=True)
     args = parser.parse_args()
-    verified = prepare_release(args.desktop_dir, args.android_dir, args.output, args.version,
+    verified = prepare_release(args.desktop_dir, args.android_dir, args.android_tv_dir, args.output, args.version,
                                args.source_sha, args.build_tools, args.certificate_file)
     print(f'Verified {len(verified)} release assets for PlayLink {args.version} at {args.source_sha}')
     for name in sorted(verified):

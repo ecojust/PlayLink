@@ -72,6 +72,8 @@ public class NavigationPolicyTest {
 
     @Test public void shellCannotBeFramedOrLaunchExternalApps() {
         assertTrue(NavigationPolicy.allowNavigation(NavigationPolicy.HOME, true));
+        assertTrue(NavigationPolicy.isShell(NavigationPolicy.HOME + "?tv=1"));
+        assertEquals("index.html", NavigationPolicy.assetPath(NavigationPolicy.HOME + "?tv=1"));
         assertFalse(NavigationPolicy.allowNavigation(NavigationPolicy.HOME, false));
         assertFalse(NavigationPolicy.allowNavigation("intent://test", false));
         assertFalse(NavigationPolicy.allowNavigation("https://games.playlink.local:444/tetris/web/tetris/tv.html", false));

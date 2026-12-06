@@ -17,6 +17,7 @@ on:
       - '.github/workflows/desktop.yml'
       - '.github/workflows/android-phone.yml'
       - 'tools/client_release.py'
+      - 'tools/sign_android_client.py'
       - 'tools/tests/test_client_release*.py'
       - '.github/workflows/desktop-offline-tv.yml'
       - 'tools/desktop-offline-qa/**'
@@ -35,6 +36,7 @@ on:
       - '.github/workflows/desktop.yml'
       - '.github/workflows/android-phone.yml'
       - 'tools/client_release.py'
+      - 'tools/sign_android_client.py'
       - 'tools/tests/test_client_release*.py'
       - '.github/workflows/desktop-offline-tv.yml'
       - 'tools/desktop-offline-qa/**'
@@ -59,8 +61,10 @@ jobs:
           sparse-checkout: |
             /.github/workflows/
             /tools/client_release.py
+            /tools/sign_android_client.py
             /tools/resource_catalog.py
             /tools/tests/test_client_release*.py
+            /android/tests/run-tv-device-checks.sh
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -326,6 +330,7 @@ jobs:
             /desktop/src-tauri/tauri.conf.json
             /desktop/docs/release-notes.md
             /tools/client_release.py
+            /tools/sign_android_client.py
             /tools/resource_catalog.py
             /tools/playlink-release-certificate-v2.sha256
       - uses: actions/download-artifact@v4
@@ -348,6 +353,10 @@ jobs:
         with:
           name: playlink-android-signed
           path: android-artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: playlink-android-tv-signed
+          path: android-tv-artifacts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -371,12 +380,14 @@ jobs:
           assert tag_sha == os.environ['SOURCE_SHA'], 'Release tag moved after the build started'
           subprocess.run(['python', 'tools/client_release.py',
               '--desktop-dir', 'desktop-artifacts', '--android-dir', 'android-artifacts',
+              '--android-tv-dir', 'android-tv-artifacts',
               '--output', 'release', '--version', version, '--source-sha', os.environ['SOURCE_SHA'],
               '--build-tools', str(Path(os.environ['ANDROID_HOME']) / 'build-tools/34.0.0'),
               '--certificate-file', 'tools/playlink-release-certificate-v2.sha256'], check=True)
           notes = Path('desktop/docs/release-notes.md')
           body = notes.read_text() if notes.exists() else f'PlayLink {version}: Windows, macOS, Linux and Android.'
           body += f"\n\n## Android 手机 / Android phones\n\n`PlayLink-{version}-android.apk`：Android 8.0+，完整下载游戏后可离线游玩，提供屏幕及蓝牙／USB 手柄连接提示。沿用固定发布证书，可覆盖升级。\n\nAndroid 8.0+: download complete games for offline play with on-screen and Bluetooth/USB controller status. Signed with the existing PlayLink release certificate.\n\n所有安装包的校验值见 `SHA256SUMS.txt`；安卓来源与签名信息见 `android-build-info.json`。\n"
+          body += f"\n\n## Android TV / Google TV\n\n`PlayLink-{version}-android-tv.apk`：电视专用版本，独立包名，可通过电视桌面启动；支持遥控器、蓝牙／USB 手柄、游戏离线下载与摇杆灵敏度设置。来源与签名信息见 `android-tv-build-info.json`。\n\nDedicated TV client with Leanback launcher, D-pad navigation, controllers, offline games and stick sensitivity settings.\n"
           Path('release-notes.txt').write_text(body)
           PYTHON
           if gh release view "$RELEASE_TAG" --json isDraft >/dev/null 2>&1; then

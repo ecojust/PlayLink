@@ -21,3 +21,42 @@
 #frame-container,#touch-controls{top:78px}.player-message{top:78px}#control-hint{top:82px}
 #download-progress{font-variant-numeric:tabular-nums;color:#7ee7c4;font-size:12px;margin:0}
 @media(max-height:420px){.player-message{padding-top:8px;padding-bottom:40px}.message-content{gap:6px}.player-message button{min-height:36px;padding:7px 12px}#download-progress{font-size:11px}}
+
+/* TV keeps the same library and download flow with remote-sized focus targets. */
+.tv-mode #library{max-width:1600px;padding:24px 5vw 32px}
+.tv-mode .platform{font-size:14px}
+.tv-mode .intro{padding:14px 0 10px}
+.tv-mode .intro .eyebrow{margin:0;font-size:12px}
+.tv-mode .intro h1{font-size:30px;margin:5px 0}
+.tv-mode .intro>p:last-child{font-size:15px;line-height:1.5;max-width:none;margin:6px 0}
+.tv-mode #library-controller-status{font-size:14px;padding:8px 12px;margin-bottom:14px}
+.tv-mode .library-tools{display:flex;gap:20px;align-items:center}
+.tv-mode .library-tools>button{min-height:48px;flex:none}
+.tv-mode .search{display:flex;align-items:center;gap:12px;flex:1;max-width:660px}
+.tv-mode .search span{white-space:nowrap;margin:0;font-size:15px}
+.tv-mode .search input{min-width:0}
+.tv-mode #categories{padding:14px 4px;gap:12px}
+.tv-mode #categories button{font-size:15px;min-height:44px}
+.tv-mode .library-summary{font-size:14px;margin:0 0 14px}
+.tv-mode .library-summary button{font-size:14px;min-height:40px}
+.tv-mode #games{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tv-mode .cover{aspect-ratio:16/9}
+.tv-mode .card-copy{padding:10px 12px;gap:4px}
+.tv-mode .card-copy strong{font-size:16px}
+.tv-mode .card-copy small,.tv-mode .download-status{font-size:12px}
+.tv-mode button,.tv-mode input{scroll-margin:12px}
+.tv-mode button:focus,.tv-mode input:focus{outline:4px solid #8affd6;outline-offset:3px;box-shadow:0 0 0 7px #091c22}
+.tv-mode .game-card:focus{border-color:#8affd6;background:#1d3540}
+.tv-mode #touch-controls,.tv-mode #control-hint,.tv-mode #toggle-controls{display:none!important}
+.tv-mode .player-toolbar{height:58px;padding:6px 3vw;gap:16px}
+.tv-mode .player-toolbar button,.tv-mode .player-toolbar #game-title{font-size:16px}
+.tv-mode #player-controller-status{top:58px;padding:4px 3vw;font-size:12px;line-height:20px}
+.tv-mode #frame-container,.tv-mode .player-message{top:86px}
+.tv-mode .player-message{padding:28px 6vw}
+.tv-mode .player-message h2{font-size:28px}
+.tv-mode .player-message p{font-size:17px}
+.tv-mode .player-message button{font-size:17px;min-height:48px}
+.tv-mode #stick-settings{font-size:17px;max-height:90vh;width:min(680px,90vw)}
+.tv-mode #stick-settings button{font-size:17px;min-height:48px}
+@media(min-width:1200px){.tv-mode .intro{padding:22px 0 16px}.tv-mode .intro h1{font-size:38px}.tv-mode .intro>p:last-child{font-size:17px}.tv-mode #library{padding-top:30px}.tv-mode .card-copy strong{font-size:18px}.tv-mode .card-copy small,.tv-mode .download-status{font-size:14px}}
+@media(max-height:600px){.tv-mode #library{padding-top:16px}.tv-mode .intro{padding:10px 0 8px}.tv-mode .intro .eyebrow{display:none}.tv-mode .intro h1{font-size:26px;margin:3px 0}.tv-mode .intro>p:last-child{font-size:14px;margin:4px 0}.tv-mode #library-controller-status{padding:6px 12px;margin-bottom:10px}.tv-mode .library-tools>button,.tv-mode .search input{min-height:44px}.tv-mode #categories{padding:10px 4px}.tv-mode #categories button{min-height:40px}.tv-mode .library-summary{margin-bottom:10px}.tv-mode .library-summary button{min-height:36px}}
