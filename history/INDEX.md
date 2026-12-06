@@ -6,7 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
-| [2026-12-06-005](2026-12-06-005.md) | in_progress | 客户端统一读取实体手柄并转发游戏 | [PR #231](https://github.com/ecojust/PlayLink/pull/231) 实现统一输入与九键映射；224项桌面UI及输入分层回归通过；Mac构建/最终CI进行中，实体手柄待测。 |
+| [2026-12-06-005](2026-12-06-005.md) | completed | 客户端统一读取实体手柄并转发游戏 | [PR #231](https://github.com/ecojust/PlayLink/pull/231) 已合并；224项UI与四平台构建通过，Mac安装/启动验收通过并提供CI测试包；实体手柄待用户实测。 |
 | [2026-12-06-004](2026-12-06-004.md) | completed | 收录真实手柄测试页 | [页面与运行说明](../reference/gamepad-monitor/)，已检查脚本语法。 |
 | [2026-12-06-003](2026-12-06-003.md) | completed | 发布安卓与桌面统一新版 | [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 已正式发布：安卓与五个桌面包同版，九项 CI 任务及八个公开资产下载核验通过。[验收](../desktop/docs/release-0.10.9-evidence/README.md) · [PR #229](https://github.com/ecojust/PlayLink/pull/229) |
 | [2026-12-06-002](2026-12-06-002.md) | completed | 安卓与桌面端统一 Release | [PR #227](https://github.com/ecojust/PlayLink/pull/227) 已合并；发布规则与安卓 CI 通过。下次客户端 Release 自动包含同版本安卓 APK 与全部桌面包，本次未另发版本。 |
