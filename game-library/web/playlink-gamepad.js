@@ -432,12 +432,18 @@ SOFTWARE.
   });
   function shapeGamepad(pad) {
     if (!pad || (sensitivity.move === 1 && sensitivity.aim === 1)) return pad;
+    const axes = Array.from(pad.axes);
+    for (const [index, gain] of [[0, sensitivity.move], [2, sensitivity.aim]]) {
+      if (gain === 1 || index >= axes.length) continue;
+      const length = Math.hypot(axes[index] || 0, axes[index + 1] || 0);
+      // Shape travel radially so absolute-aim games retain the stick's direction.
+      // Diagonal full travel stays at its original maximum, including square gates.
+      const scale = length > 0 && length < 1 ? Math.pow(length, 1 / gain) / length : 1;
+      axes[index] *= scale;
+      if (index + 1 < axes.length) axes[index + 1] *= scale;
+    }
     return {id: pad.id, index: pad.index, mapping: pad.mapping, connected: pad.connected,
-      timestamp: pad.timestamp, buttons: pad.buttons, vibrationActuator: pad.vibrationActuator,
-      axes: Array.from(pad.axes, (value, index) => {
-        const gain = index < 2 ? sensitivity.move : index < 4 ? sensitivity.aim : 1;
-        return gain === 1 ? value : Math.sign(value) * Math.pow(Math.min(1, Math.abs(value)), 1 / gain);
-      })};
+      timestamp: pad.timestamp, buttons: pad.buttons, vibrationActuator: pad.vibrationActuator, axes};
   }
   function getSensitivity() { return sensitivity; }
   function getGamepads(raw = false) {

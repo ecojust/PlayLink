@@ -42,3 +42,17 @@ test('reconnecting while Start is held requires releasing it first', () => {
   merge(host, readStandardPad([pad(0,0)]));
   assert.ok(merge(host, held).pressed.START);
 });
+
+test('right stick remains analog and waits for neutral across reconnect and cancellation', () => {
+  const merge = mergeGamepadFrames();
+  const read = (x,y) => readStandardPad([{...pad(0,0),axes:[0,0,x,y]}]);
+  assert.equal(merge(host,read(.5,0)).aimX,0);
+  merge(host,read(0,0));
+  assert.equal(merge(host,read(.125,-.4)).aimX,.125);
+  assert.equal(merge(host,null).aimY,0);
+  assert.equal(merge(host,read(.5,0)).aimX,0);
+  merge(host,read(0,0));
+  assert.equal(merge(host,read(.5,0)).aimX,.5);
+  assert.equal(merge({...host,cancelled:true},read(.5,0)).aimX,0);
+  assert.equal(merge(host,read(.5,0)).aimX,0);
+});

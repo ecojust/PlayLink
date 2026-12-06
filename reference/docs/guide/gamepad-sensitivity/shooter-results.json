@@ -37,5 +37,18 @@
     ],
     "physicalHardware": false,
     "renderingTested": false
+  },
+  {
+    "id": "gogh-strike",
+    "status": "passed",
+    "checks": [
+      "start with controller",
+      "scaled right-stick yaw",
+      "pause/resume with controller",
+      "keyboard movement with idle controller",
+      "disconnect"
+    ],
+    "physicalHardware": false,
+    "renderingTested": false
   }
 ]

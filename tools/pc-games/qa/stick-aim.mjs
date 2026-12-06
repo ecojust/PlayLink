@@ -9,9 +9,10 @@ const results = [];
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',
   args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 try {
- for (const id of process.env.GAME_ID ? [process.env.GAME_ID] : ['cf-transport-ship','clawd-pop','operation-ironhold']) {
+ for (const id of process.env.GAME_ID ? [process.env.GAME_ID] : ['cf-transport-ship','clawd-pop','operation-ironhold','gogh-strike']) {
   const page = await browser.newPage({viewport:{width:960,height:540}});
   const errors = []; page.on('pageerror', err => errors.push(err.message));
+  page.on('console', message => { if(message.type()==='error') console.log(id, message.text().slice(0,1000)); });
   await page.addInitScript(() => {
     window.testPad = {id:'Analog test',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
     Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[testPad]});
@@ -29,14 +30,16 @@ try {
     try { await route.fulfill({body:await readFile(path),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'})[extname(path)] || 'application/octet-stream'}); }
     catch { await route.fulfill({status:404,body:''}); }
   });
-  const wait = async fn => {for(let i=0;i<240;i++){if(await page.evaluate(fn)) return; await page.waitForTimeout(250);} throw Error('Timeout: '+await page.evaluate(()=>JSON.stringify(window.JoystickGameQA?.snapshot())));};
+  const wait = async fn => {for(let i=0;i<240;i++){if(await page.evaluate(fn)) return; const fatal=await page.evaluate(()=>document.querySelector('#fatal-error:not([hidden])')?.innerText); if(fatal) throw Error(fatal); await page.waitForTimeout(250);} throw Error('Timeout: '+await page.evaluate(()=>JSON.stringify(window.JoystickGameQA?.snapshot())));};
   const state = () => page.evaluate(()=>{const s=window.JoystickGameQA.snapshot();return {...s, gameplay:s.gameplay || s.player};});
-  const press = async index => {await page.evaluate(i=>{testPad.buttons[i]={pressed:true,value:1};},index);await page.waitForTimeout(200);await page.evaluate(i=>{testPad.buttons[i]={pressed:false,value:0};},index);await page.waitForTimeout(200);};
+  const press = async index => {await page.evaluate(i=>{testPad.buttons[i]={pressed:true,value:1};},index);await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));await page.evaluate(i=>{testPad.buttons[i]={pressed:false,value:0};},index);await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));};
   try {
     await page.goto(`${origin}/${id}/tv.html?playlinkAimSensitivity=.5`,{waitUntil:'domcontentloaded'});
     await wait(()=>window.JoystickGameQA?.snapshot().stage === 'menu');
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
     await press(9);
     await wait(()=>window.JoystickGameQA?.snapshot().stage === 'playing');
+    if (id === 'gogh-strike') await wait(()=>window.JoystickGameQA?.snapshot().gameplay.ready);
     const before = await state();
     await page.evaluate(()=>{testPad.axes[2]=.6;});
     await page.waitForTimeout(800);

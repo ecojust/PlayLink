@@ -593,19 +593,19 @@
       "id": "gogh-strike",
       "title": "梵高突击",
       "route": "native_standard_and_host",
-      "existing_control_trace": "Directional movement/modifier aiming, fire/jump/reload/weapons/grenades; settings/title/pause menus",
+      "existing_control_trace": "Directional movement/modifier aiming, fire/jump/reload/weapons/grenades; settings/title/pause menus; right analog stick now reaches yaw/pitch with neutral gating",
       "current_source_receipts": [
         {
           "path": "game-library/web/gogh-strike/game.js",
-          "sha256": "f2c39a8106069be0b67107bdb61aa3961778653d129208646c2f3e3cc9296f07"
+          "sha256": "4912a0055f959adac2ac37ef9cf3769d16d5b95e89372eac42b136d0128d427c"
         },
         {
           "path": "game-library/web/gogh-strike/game.js",
-          "sha256": "f2c39a8106069be0b67107bdb61aa3961778653d129208646c2f3e3cc9296f07"
+          "sha256": "4912a0055f959adac2ac37ef9cf3769d16d5b95e89372eac42b136d0128d427c"
         },
         {
           "path": "game-library/web/gogh-strike/game.js",
-          "sha256": "f2c39a8106069be0b67107bdb61aa3961778653d129208646c2f3e3cc9296f07"
+          "sha256": "4912a0055f959adac2ac37ef9cf3769d16d5b95e89372eac42b136d0128d427c"
         }
       ],
       "verification": "current_entry_and_source_integrity_with_existing_static_consumer_trace",

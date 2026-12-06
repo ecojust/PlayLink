@@ -12,17 +12,19 @@ export function readStandardPad(pads) {
   buttons.RIGHT ||= x > 0.4;
   buttons.UP ||= y < -0.4;
   buttons.DOWN ||= y > 0.4;
-  return { identity: JSON.stringify([pad.index, pad.id]), buttons };
+  const axis = index => Number.isFinite(pad.axes[index]) ? Math.max(-1, Math.min(1, pad.axes[index])) : 0;
+  return { identity: JSON.stringify([pad.index, pad.id]), buttons, aimX:axis(2), aimY:axis(3) };
 }
 
 export function mergeGamepadFrames(onCancel) {
   const reducer = createInputReducer();
-  let previousPad = '', hasUsedPad = false;
+  let previousPad = '', hasUsedPad = false, aimBlocked = true;
   return (frame, pad) => {
     const selected = frame.connected ? null : pad;
     const identity = selected?.identity || '';
     const lostPad = !!previousPad && previousPad !== identity;
     const reconnected = !!identity && identity !== previousPad && hasUsedPad;
+    if (identity !== previousPad || frame.cancelled) aimBlocked = true;
     previousPad = identity;
     if (identity) hasUsedPad = true;
     if (lostPad || reconnected || frame.cancelled) reducer.cancel();
@@ -30,7 +32,9 @@ export function mergeGamepadFrames(onCancel) {
     const buttons = { ...frame.buttons };
     if (selected) for (const key of BUTTONS) buttons[key] ||= selected.buttons[key];
     const edges = reducer.read({}, buttons);
-    return { ...frame, buttons: edges.buttons, pressed: edges.pressed, released: edges.released,
+    if (selected && Math.hypot(selected.aimX || 0, selected.aimY || 0) < .15) aimBlocked = false;
+    const aim = key => edges.cancelled ? 0 : selected ? (aimBlocked ? 0 : selected[key] || 0) : frame[key] || 0;
+    return { ...frame, aimX:aim('aimX'), aimY:aim('aimY'), buttons: edges.buttons, pressed: edges.pressed, released: edges.released,
       cancelled: edges.cancelled, connected: frame.connected || !!selected,
       transport: frame.transport || (selected ? 'gamepad' : null), inputAvailable: frame.inputAvailable || !!selected };
   };

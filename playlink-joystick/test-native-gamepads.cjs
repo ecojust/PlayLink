@@ -91,18 +91,18 @@ test('hybrid menu filtering preserves shoulder buttons and analog trigger travel
 
 test('sensitivity shapes analog input once without changing menu thresholds, buttons or source samples', () => {
   const g = game({search: '?playlinkMoveSensitivity=.5&playlinkAimSensitivity=2'});
-  g.pads[0] = {id: 'standard', index: 0, connected: true, mapping: 'standard', axes: [.6, -1, .25, 0], buttons: []};
+  g.pads[0] = {id: 'standard', index: 0, connected: true, mapping: 'standard', axes: [.6, 0, .25, 0], buttons: []};
   const raw = g.pads[0];
   const pad = g.navigator.getGamepads()[0];
-  assert.deepEqual(Array.from(pad.axes), [.36, -1, .5, 0]);
+  assert.deepEqual(Array.from(pad.axes), [.36, 0, .5, 0]);
   assert.equal(pad.buttons, raw.buttons);
-  assert.deepEqual(raw.axes, [.6, -1, .25, 0]);
+  assert.deepEqual(raw.axes, [.6, 0, .25, 0]);
   const reader = g.api.createMenuReader();
   assert.equal(reader.sample({buttons: {}, pressed: {}}, true).pressed.RIGHT, true);
   g.send([physical], {systemGamepads: true});
-  assert.equal(g.api.getGamepads()[0].axes[0], .0625);
-  assert.equal(g.api.getGamepads()[0].axes[2], Math.sqrt(.6));
-  assert.equal(g.navigator.getGamepads()[0].axes[2], Math.sqrt(.6));
+  assert.equal(g.api.getGamepads()[0].axes[0], .25 * Math.hypot(.25, -.35));
+  assert.equal(g.api.getGamepads()[0].axes[2], .6);
+  assert.equal(g.navigator.getGamepads()[0].axes[2], .6);
 });
 
 test('sensitivity bounds invalid settings and preserves default input identity', () => {
@@ -110,4 +110,17 @@ test('sensitivity bounds invalid settings and preserves default input identity',
   assert.equal(g.api.getSensitivity().move, 1);
   assert.equal(g.api.getSensitivity().aim, 1);
   assert.equal(g.api.getGamepads()[0], g.pads[0]);
+});
+
+
+test('radial sensitivity preserves diagonal aim direction, neutral and full travel', () => {
+  const g = game({search:'?playlinkAimSensitivity=.5'});
+  g.pads[0].axes = [0,0,.3,.4];
+  const axes = g.api.getGamepads()[0].axes;
+  assert.equal(axes[2], .15);
+  assert.equal(axes[3], .2);
+  g.pads[0].axes = [0,0,1,1];
+  assert.deepEqual(Array.from(g.api.getGamepads()[0].axes),[0,0,1,1]);
+  g.pads[0].axes = [0,0,0,0];
+  assert.deepEqual(Array.from(g.api.getGamepads()[0].axes),[0,0,0,0]);
 });
