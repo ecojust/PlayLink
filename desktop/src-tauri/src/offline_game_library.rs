@@ -262,7 +262,13 @@ impl Catalog {
                     !mirror_has_sdk
                         || !mirror_has_localization
                         || (official && !entry.covers_release(&game))
-                        || (game.has_build_metadata() && !entry.has_build_metadata())
+                        || (game.has_build_metadata()
+                            && !entry.has_build_metadata()
+                            && match (entry.version_code, game.version_code) {
+                                (Some(mirror), Some(release)) => mirror <= release,
+                                (Some(_), None) => false,
+                                _ => true,
+                            })
                 }
                 None => official,
             };
@@ -871,6 +877,46 @@ mod tests {
                     assert_eq!(game.files[0].sha256, "b".repeat(64));
                     assert!(game.release_shared.is_none());
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn missing_build_metadata_never_downgrades_a_newer_versioned_mirror() {
+        for (release_version, mirror_version) in [(Some(5), 6), (None, 1)] {
+            let mut release = Catalog::parse(ORIGINAL_INDEX).unwrap();
+            release.games.retain(|game| game.id == "tetris");
+            let game = &mut release.games[0];
+            game.version_code = release_version;
+            game.built_at = Some("2026-12-06T14:15:16Z".into());
+            game.files
+                .retain(|file| !file.path.ends_with("/build-info.json"));
+            game.files.push(Asset {
+                path: "web/tetris/build-info.json".into(),
+                bytes: 120,
+                sha256: "a".repeat(64),
+            });
+            let release_bytes = serde_json::to_vec(&release).unwrap();
+            let mut mirror = Catalog::parse(&release_bytes).unwrap();
+            let game = &mut mirror.games[0];
+            game.version_code = Some(mirror_version);
+            game.built_at = None;
+            game.files
+                .retain(|file| !file.path.ends_with("/build-info.json"));
+            game.files[0].sha256 = "b".repeat(64);
+            let mirror_bytes = serde_json::to_vec(&mirror).unwrap();
+            for source in [mirror, Catalog::parse(&mirror_bytes).unwrap()] {
+                let index = source.with_release(Catalog::parse(&release_bytes).unwrap());
+                let game = &index.games[0];
+                assert_eq!(game.version_code, Some(mirror_version));
+                assert_eq!(game.files[0].sha256, "b".repeat(64));
+                assert!(game.built_at.is_none());
+                assert!(game.release_base.is_none());
+                assert!(game.release_shared.is_none());
+                assert!(!game
+                    .files
+                    .iter()
+                    .any(|file| file.path.ends_with("/build-info.json")));
             }
         }
     }
