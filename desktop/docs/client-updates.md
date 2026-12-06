@@ -1,14 +1,16 @@
 # PlayLink 客户端更新
 
-**从 pureTV Manager 0.10.7 或更早版本升级，请先退出旧客户端，手动安装一次 PlayLink 0.11.0。** 旧版更新器只查找原品牌的文件，Windows 和 macOS 还会核验包内的产品身份。PlayLink 会继续使用原有配置、下载的游戏和 MCP 会话目录。如果 MCP 配置指向旧的可执行文件，请在 PlayLink 中重新复制配置。[下载 PlayLink 0.11.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)
+**从 pureTV Manager 0.10.7 或更早版本升级，请先退出旧客户端，手动安装一次 PlayLink 0.12.0。** 旧版更新器只查找原品牌的文件，Windows 和 macOS 还会核验包内的产品身份。PlayLink 会继续使用原有配置、下载的游戏和 MCP 会话目录。如果 MCP 配置指向旧的可执行文件，请在 PlayLink 中重新复制配置。[下载 PlayLink 0.12.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0)
 
 | 平台 | 首次升级 |
 | --- | --- |
-| Windows x64 | 安装版运行 `PlayLink-0.11.0-windows-x64-setup.exe`，安装程序会沿用原安装目录。使用便携版可直接改用 `PlayLink-0.11.0-windows-x64-portable.exe`。 |
+| Windows x64 | 安装版运行 `PlayLink-0.12.0-windows-x64-setup.exe`，安装程序会沿用原安装目录。使用便携版可直接改用 `PlayLink-0.12.0-windows-x64-portable.exe`。 |
 | macOS 11 及以上 | 按芯片选择 Apple Silicon 或 Intel DMG，将 `PlayLink.app` 拖入「应用程序」并启动。确认配置正常后可移除旧的 `pureTV Manager.app`。 |
-| Linux x64 | 使用系统包管理器安装 `PlayLink-0.11.0-linux-x64.deb`，继续沿用 `pure-tv-manager` 软件包。 |
+| Linux x64 | 使用系统包管理器安装 `PlayLink-0.12.0-linux-x64.deb`，继续沿用 `pure-tv-manager` 软件包。 |
 
-从 [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 起，安卓与 Windows、macOS、Linux 安装包在同一次 GitHub Release 发布，使用同一版本号。安卓用户请在手机上下载 [PlayLink-0.11.0-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk) 并覆盖安装，沿用原包名和发布证书，可从独立 0.1.1 预览版升级。
+从 [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 起，安卓手机版与 Windows、macOS、Linux 安装包在同一次 GitHub Release 发布，使用同一版本号。安卓用户请在手机上下载 [PlayLink-0.12.0-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk) 并覆盖安装，沿用原包名和发布证书，可从独立 0.1.1 预览版升级。
+
+0.12.0 起，同次发行还包含 [Android TV 电视版 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)。电视版包名为 `com.ecojust.playlink.tv`，与手机版 `com.ecojust.playlink.mobile` 独立，可同时安装；它不会覆盖手机版，游戏下载和存档也不会自动互相迁移。安装后从电视桌面的 PlayLink TV 入口启动。[电视版说明](../../android/README.md#android-tv-电视版)
 
 桌面端 PlayLink 启动后会检查一次更新，也可点击侧栏版本旁的「检查更新」。检查和下载使用固定的 [client 目录](https://apps.b14f.com/client/)。
 
@@ -45,11 +47,13 @@ Windows 通过 NSIS 安装版更新，安装前会核对安装程序的产品名
 
 ## Update behavior (English)
 
-**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The older updater looks for the previous product name. Its Windows and macOS installers also check the identity inside the package. PlayLink uses your existing settings and downloaded games. If your MCP configuration points to the old executable, copy the command path from PlayLink. [Download PlayLink 0.11.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)
+**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The older updater looks for the previous product name. Its Windows and macOS installers also check the identity inside the package. PlayLink uses your existing settings and downloaded games. If your MCP configuration points to the old executable, copy the command path from PlayLink. [Download PlayLink 0.12.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0)
 
 On Windows, run the setup EXE to upgrade in the existing install directory, or switch to the new portable EXE. On macOS, choose the DMG for your chip, drag `PlayLink.app` to Applications and launch it. Once you have confirmed your settings, you can remove the old `pureTV Manager.app`. On Linux, install the DEB with your package manager. Its package name is still `pure-tv-manager`.
 
-Starting with [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9), Android and all desktop packages share one GitHub Release and version number. On your Android phone, download [PlayLink-0.11.0-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk) and install it over the existing app. The package ID and signing certificate are unchanged, allowing upgrades from the standalone 0.1.1 preview.
+Starting with [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9), the Android phone APK and all desktop packages share one GitHub Release and version number. On your Android phone, download [PlayLink-0.12.0-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk) and install it over the existing app. The package ID and signing certificate are unchanged, allowing upgrades from the standalone 0.1.1 preview.
+
+Starting with 0.12.0, the same release also includes the [Android TV APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk). Its package ID is `com.ecojust.playlink.tv`, separate from the phone app `com.ecojust.playlink.mobile`; both can be installed together. Installing the TV app does not replace the phone app or automatically transfer downloads and saves. Launch PlayLink TV from the TV launcher. [TV client guide](../../android/README.md#android-tv-电视版)
 
 On desktop, PlayLink checks the update directory at startup and when you choose **Check for updates** in the sidebar. Select **Download and install** to fetch a matching update. PlayLink chooses the highest stable version for your platform and prefers packages named `PlayLink-` over legacy `pureTV-Manager-` names at the same version. GitHub Releases and the update directory are published separately. [Update directory](https://apps.b14f.com/client/)
 

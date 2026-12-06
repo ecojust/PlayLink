@@ -1,0 +1,338 @@
+{
+  "note": "Product source e0887da; desktop UI failure subsequently fixed only in test helper and verified locally in 238 full UI scenarios. Final tag workflow is the publication gate.",
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 47681859284,
+      "headSha": "e0887da4815ea7e6a08f672e7580e7ad5df41313",
+      "jobs": [
+        {
+          "completedAt": "2026-12-06T17:55:46Z",
+          "conclusion": "success",
+          "databaseId": 146184517429,
+          "name": "build",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859284/job/146184517429"
+        },
+        {
+          "completedAt": "2026-12-06T17:59:14Z",
+          "conclusion": "success",
+          "databaseId": 146185207095,
+          "name": "Android TV installation and remote control",
+          "startedAt": "2026-12-06T17:55:50Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859284/job/146185207095"
+        },
+        {
+          "completedAt": "2026-12-06T17:59:14Z",
+          "conclusion": "skipped",
+          "databaseId": 146186275256,
+          "name": "sign",
+          "startedAt": "2026-12-06T17:59:14Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859284/job/146186275256"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859284"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 47681859323,
+      "headSha": "e0887da4815ea7e6a08f672e7580e7ad5df41313",
+      "jobs": [
+        {
+          "completedAt": "2026-12-06T18:01:41Z",
+          "conclusion": "success",
+          "databaseId": 146184522317,
+          "name": "windows-x64",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146184522317"
+        },
+        {
+          "completedAt": "2026-12-06T18:00:01Z",
+          "conclusion": "failure",
+          "databaseId": 146184522516,
+          "name": "linux-x64",
+          "startedAt": "2026-12-06T17:53:41Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146184522516"
+        },
+        {
+          "completedAt": "2026-12-06T18:08:41Z",
+          "conclusion": "success",
+          "databaseId": 146184522625,
+          "name": "macos-x64",
+          "startedAt": "2026-12-06T17:53:40Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146184522625"
+        },
+        {
+          "completedAt": "2026-12-06T17:55:31Z",
+          "conclusion": "success",
+          "databaseId": 146184522635,
+          "name": "Android phone / build",
+          "startedAt": "2026-12-06T17:53:40Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146184522635"
+        },
+        {
+          "completedAt": "2026-12-06T17:53:49Z",
+          "conclusion": "success",
+          "databaseId": 146184522638,
+          "name": "Verify unified release contract",
+          "startedAt": "2026-12-06T17:53:40Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146184522638"
+        },
+        {
+          "completedAt": "2026-12-06T17:59:21Z",
+          "conclusion": "success",
+          "databaseId": 146184522642,
+          "name": "macos-arm64",
+          "startedAt": "2026-12-06T17:53:41Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146184522642"
+        },
+        {
+          "completedAt": "2026-12-06T17:59:20Z",
+          "conclusion": "success",
+          "databaseId": 146185129823,
+          "name": "Android phone / Android TV installation and remote control",
+          "startedAt": "2026-12-06T17:55:34Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146185129823"
+        },
+        {
+          "completedAt": "2026-12-06T17:59:20Z",
+          "conclusion": "skipped",
+          "databaseId": 146186307164,
+          "name": "Android phone / sign",
+          "startedAt": "2026-12-06T17:59:20Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146186307164"
+        },
+        {
+          "completedAt": "2026-12-06T18:08:41Z",
+          "conclusion": "skipped",
+          "databaseId": 146189419833,
+          "name": "Publish complete client release",
+          "startedAt": "2026-12-06T18:08:42Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146189419833"
+        },
+        {
+          "completedAt": "2026-12-06T18:08:41Z",
+          "conclusion": "skipped",
+          "databaseId": 146189419988,
+          "name": "offline-tv",
+          "startedAt": "2026-12-06T18:08:42Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323/job/146189419988"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859323"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47681859244,
+      "headSha": "e0887da4815ea7e6a08f672e7580e7ad5df41313",
+      "jobs": [
+        {
+          "completedAt": "2026-12-06T18:11:51Z",
+          "conclusion": "success",
+          "databaseId": 146184603981,
+          "name": "build",
+          "startedAt": "2026-12-06T17:53:55Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859244/job/146184603981"
+        },
+        {
+          "completedAt": "2026-12-06T18:15:18Z",
+          "conclusion": "success",
+          "databaseId": 146190467583,
+          "name": "Local HTTPS with Android 26 Keystore",
+          "startedAt": "2026-12-06T18:11:54Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859244/job/146190467583"
+        },
+        {
+          "completedAt": "2026-12-06T18:15:42Z",
+          "conclusion": "success",
+          "databaseId": 146190467600,
+          "name": "Local HTTPS with Android 35 Keystore",
+          "startedAt": "2026-12-06T18:11:54Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859244/job/146190467600"
+        },
+        {
+          "completedAt": "2026-12-06T18:15:42Z",
+          "conclusion": "skipped",
+          "databaseId": 146191746961,
+          "name": "Stage verified launcher and app resource inputs",
+          "startedAt": "2026-12-06T18:15:43Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859244/job/146191746961"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859244"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47681859241,
+      "headSha": "e0887da4815ea7e6a08f672e7580e7ad5df41313",
+      "jobs": [
+        {
+          "completedAt": "2026-12-06T18:02:24Z",
+          "conclusion": "success",
+          "databaseId": 146186189027,
+          "name": "build (aster)",
+          "startedAt": "2026-12-06T17:59:00Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186189027"
+        },
+        {
+          "completedAt": "2026-12-06T17:56:49Z",
+          "conclusion": "success",
+          "databaseId": 146186189177,
+          "name": "build (puretv)",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186189177"
+        },
+        {
+          "completedAt": "2026-12-06T17:57:27Z",
+          "conclusion": "success",
+          "databaseId": 146186190017,
+          "name": "build (forma)",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186190017"
+        },
+        {
+          "completedAt": "2026-12-06T17:56:56Z",
+          "conclusion": "success",
+          "databaseId": 146186190113,
+          "name": "build (drift)",
+          "startedAt": "2026-12-06T17:53:38Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186190113"
+        },
+        {
+          "completedAt": "2026-12-06T17:57:14Z",
+          "conclusion": "success",
+          "databaseId": 146186190157,
+          "name": "build (circuit)",
+          "startedAt": "2026-12-06T17:53:38Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186190157"
+        },
+        {
+          "completedAt": "2026-12-06T17:57:02Z",
+          "conclusion": "success",
+          "databaseId": 146186190210,
+          "name": "build (mono)",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186190210"
+        },
+        {
+          "completedAt": "2026-12-06T17:57:01Z",
+          "conclusion": "success",
+          "databaseId": 146186191385,
+          "name": "build (pixel)",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186191385"
+        },
+        {
+          "completedAt": "2026-12-06T17:56:54Z",
+          "conclusion": "success",
+          "databaseId": 146186215074,
+          "name": "build (nova)",
+          "startedAt": "2026-12-06T17:53:40Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186215074"
+        },
+        {
+          "completedAt": "2026-12-06T17:57:26Z",
+          "conclusion": "success",
+          "databaseId": 146186226906,
+          "name": "build (moss)",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186226906"
+        },
+        {
+          "completedAt": "2026-12-06T17:58:26Z",
+          "conclusion": "success",
+          "databaseId": 146186227799,
+          "name": "build (sol)",
+          "startedAt": "2026-12-06T17:53:40Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146186227799"
+        },
+        {
+          "completedAt": "2026-12-06T18:02:24Z",
+          "conclusion": "skipped",
+          "databaseId": 146187328934,
+          "name": "sign",
+          "startedAt": "2026-12-06T18:02:25Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146187328934"
+        },
+        {
+          "completedAt": "2026-12-06T18:02:24Z",
+          "conclusion": "skipped",
+          "databaseId": 146187329025,
+          "name": "export",
+          "startedAt": "2026-12-06T18:02:25Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241/job/146187329025"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859241"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47681859408,
+      "headSha": "e0887da4815ea7e6a08f672e7580e7ad5df41313",
+      "jobs": [
+        {
+          "completedAt": "2026-12-06T17:57:03Z",
+          "conclusion": "success",
+          "databaseId": 146184517790,
+          "name": "build",
+          "startedAt": "2026-12-06T17:53:39Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859408/job/146184517790"
+        },
+        {
+          "completedAt": "2026-12-06T17:57:03Z",
+          "conclusion": "skipped",
+          "databaseId": 146185611254,
+          "name": "sign",
+          "startedAt": "2026-12-06T17:57:04Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859408/job/146185611254"
+        },
+        {
+          "completedAt": "2026-12-06T17:57:03Z",
+          "conclusion": "skipped",
+          "databaseId": 146185611603,
+          "name": "export",
+          "startedAt": "2026-12-06T17:57:04Z",
+          "status": "completed",
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859408/job/146185611603"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47681859408"
+    }
+  ]
+}

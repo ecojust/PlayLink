@@ -1,0 +1,99 @@
+﻿2026-12-06T18:31:59.7706195Z ##[group]Run set -euo pipefail
+2026-12-06T18:31:59.7706514Z [36;1mset -euo pipefail[0m
+2026-12-06T18:31:59.7706774Z [36;1mpkg=$(dpkg-deb -f "$RUNNER_TEMP"/installer/*.deb Package)[0m
+2026-12-06T18:31:59.7707120Z [36;1mif dpkg --compare-versions "$VERSION" ge 0.10.8; then[0m
+2026-12-06T18:31:59.7707408Z [36;1m  test "$pkg" = pure-tv-manager[0m
+2026-12-06T18:31:59.7707767Z [36;1m  desktop_entry=$(dpkg-query -L "$pkg" | awk '/^\/usr\/share\/applications\/[^/]+\.desktop$/')[0m
+2026-12-06T18:31:59.7708155Z [36;1m  grep -Fxq 'Name=PlayLink' "$desktop_entry"[0m
+2026-12-06T18:31:59.7708392Z [36;1mfi[0m
+2026-12-06T18:31:59.7708617Z [36;1mexe=$(dpkg-query -L "$pkg" | awk '/^\/usr\/bin\/[^/]+$/')[0m
+2026-12-06T18:31:59.7708888Z [36;1mtest -x "$exe"[0m
+2026-12-06T18:31:59.7709077Z [36;1mruntime=$(mktemp -d)[0m
+2026-12-06T18:31:59.7709396Z [36;1m# Exercise first use over HTTPS. The next launch uses the same data directory[0m
+2026-12-06T18:31:59.7709795Z [36;1m# with loopback only, so it must reuse both the catalog and the two games.[0m
+2026-12-06T18:31:59.7710166Z [36;1mif dpkg --compare-versions "$VERSION" ge 0.8.3; then[0m
+2026-12-06T18:31:59.7710620Z [36;1m  python3 tools/desktop-offline-qa/seed-game-cache.py game-library "$runtime/data/com.ecojust.puretv.manager"[0m
+2026-12-06T18:31:59.7711204Z [36;1m  export PLAYLINK_QA_SHARED_HOST=1[0m
+2026-12-06T18:31:59.7711485Z [36;1melif dpkg --compare-versions "$VERSION" ge 0.8.2; then[0m
+2026-12-06T18:31:59.7711812Z [36;1m  env XDG_RUNTIME_DIR="$runtime" PLAYLINK_QA_DOWNLOAD_GAMES=1 \[0m
+2026-12-06T18:31:59.7712263Z [36;1m    LANG=zh_CN.UTF-8 LANGUAGE=zh_CN LC_MESSAGES=C.UTF-8 GDK_BACKEND=x11 GTK_MODULES=atk-bridge NO_AT_BRIDGE=0 \[0m
+2026-12-06T18:31:59.7712779Z [36;1m    WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \[0m
+2026-12-06T18:31:59.7713225Z [36;1m    xvfb-run -a -s "-screen 0 1500x980x24 -nolisten tcp" dbus-run-session -- \[0m
+2026-12-06T18:31:59.7713664Z [36;1m    bash tools/desktop-offline-qa/session.sh "$exe" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/evidence"[0m
+2026-12-06T18:31:59.7714003Z [36;1mfi[0m
+2026-12-06T18:31:59.7714182Z [36;1msudo unshare --net -- bash -eu -c '[0m
+2026-12-06T18:31:59.7714415Z [36;1m  ip link set lo up[0m
+2026-12-06T18:31:59.7714960Z [36;1m  exec sudo -u "$1" -- env PLAYLINK_QA_SHARED_HOST="$9" PLAYLINK_QA_LOCAL_GAMES="${10}" HOME="$2" ANDROID_AVD_HOME="$8" ANDROID_EMULATOR_HOME="$2/.android" ANDROID_HOME="$3" ANDROID_SDK_ROOT="$3" \[0m
+2026-12-06T18:31:59.7715637Z [36;1m    PATH="$3/platform-tools:$3/emulator:/usr/sbin:/usr/bin:/sbin:/bin" XDG_RUNTIME_DIR="$4" \[0m
+2026-12-06T18:31:59.7716430Z [36;1m    LANG=zh_CN.UTF-8 LANGUAGE=zh_CN LC_MESSAGES=C.UTF-8 GDK_BACKEND=x11 GTK_MODULES=atk-bridge \[0m
+2026-12-06T18:31:59.7716955Z [36;1m    NO_AT_BRIDGE=0 WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \[0m
+2026-12-06T18:31:59.7717431Z [36;1m    xvfb-run -a -s "-screen 0 1500x980x24 -nolisten tcp" dbus-run-session -- \[0m
+2026-12-06T18:31:59.7717806Z [36;1m    bash "$5/tools/desktop-offline-qa/session.sh" "$6" "$5" "$7"[0m
+2026-12-06T18:31:59.7718399Z [36;1m' -- "$(id -un)" "$HOME" "$ANDROID_HOME" "$runtime" "$GITHUB_WORKSPACE" "$exe" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/manager-avds" "${PLAYLINK_QA_SHARED_HOST:-0}" "$TEST_LOCAL_GAMES"[0m
+2026-12-06T18:31:59.7759162Z shell: /usr/bin/bash -e {0}
+2026-12-06T18:31:59.7759376Z env:
+2026-12-06T18:31:59.7759532Z   VERSION: 0.12.0
+2026-12-06T18:31:59.7759716Z   BUILD_RUN: 47684037263
+2026-12-06T18:31:59.7759900Z   TEST_LOCAL_GAMES: true
+2026-12-06T18:31:59.7760075Z ##[endgroup]
+2026-12-06T18:32:00.5783497Z PLAYLINK_OFFLINE_TV {"offlineHost": {"interfaces": ["lo"], "publicTcp": "ENETUNREACH", "managerInSameNamespace": true}}
+2026-12-06T18:32:00.6763500Z dbus-daemon[4464]: [session uid=1001 pid=4464] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=1001 pid=4467 comm="/usr/bin/puretv-desktop" label="unconfined")
+2026-12-06T18:32:00.6814726Z dbus-daemon[4464]: [session uid=1001 pid=4464] Successfully activated service 'org.a11y.Bus'
+2026-12-06T18:32:00.6921756Z dbus-daemon[4464]: [session uid=1001 pid=4464] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1001 pid=4467 comm="/usr/bin/puretv-desktop" label="unconfined")
+2026-12-06T18:32:00.6977375Z dbus-daemon[4464]: [session uid=1001 pid=4464] Activating service name='org.freedesktop.portal.Documents' requested by ':1.3' (uid=1001 pid=4486 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+2026-12-06T18:32:00.7017010Z dbus-daemon[4464]: [session uid=1001 pid=4464] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.4' (uid=1001 pid=4492 comm="/usr/libexec/xdg-document-portal" label="unconfined")
+2026-12-06T18:32:00.7046957Z dbus-daemon[4464]: [session uid=1001 pid=4464] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+2026-12-06T18:32:00.7056476Z dbus-daemon[4464]: [session uid=1001 pid=4464] Successfully activated service 'org.freedesktop.portal.Documents'
+2026-12-06T18:32:00.7206462Z Ignoring invalid max threads value 4294967295 > max (100000).
+2026-12-06T18:32:00.7222294Z 
+2026-12-06T18:32:00.7223429Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.722: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+2026-12-06T18:32:00.7224258Z 
+2026-12-06T18:32:00.7225087Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.722: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+2026-12-06T18:32:00.7228336Z dbus-daemon[4464]: [session uid=1001 pid=4464] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.3' (uid=1001 pid=4486 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+2026-12-06T18:32:00.7356127Z dbus-daemon[4481]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1001 pid=4509 comm="/usr/libexec/xdg-desktop-portal-gtk" label="unconfined")
+2026-12-06T18:32:00.7395304Z dbus-daemon[4481]: Successfully activated service 'org.a11y.atspi.Registry'
+2026-12-06T18:32:00.7396418Z SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+2026-12-06T18:32:00.7452944Z dbus-daemon[4464]: [session uid=1001 pid=4464] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+2026-12-06T18:32:00.7557961Z 
+2026-12-06T18:32:00.7560144Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.755: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+2026-12-06T18:32:00.7562014Z 
+2026-12-06T18:32:00.7563261Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.755: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+2026-12-06T18:32:00.7564517Z 
+2026-12-06T18:32:00.7565329Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.756: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+2026-12-06T18:32:00.7566593Z 
+2026-12-06T18:32:00.7567076Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.756: No skeleton to export
+2026-12-06T18:32:00.7567681Z 
+2026-12-06T18:32:00.7568404Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.756: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+2026-12-06T18:32:00.7569963Z 
+2026-12-06T18:32:00.7570778Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.756: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+2026-12-06T18:32:00.7576802Z 
+2026-12-06T18:32:00.7578321Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.757: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+2026-12-06T18:32:00.7583267Z 
+2026-12-06T18:32:00.7584652Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.758: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+2026-12-06T18:32:00.7590927Z 
+2026-12-06T18:32:00.7592055Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.758: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+2026-12-06T18:32:00.7596921Z 
+2026-12-06T18:32:00.7597731Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.759: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+2026-12-06T18:32:00.7616469Z [W][00267.348669] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+2026-12-06T18:32:00.7617433Z [E][00267.348721] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+2026-12-06T18:32:00.7618225Z 
+2026-12-06T18:32:00.7618635Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.761: Failed connect to PipeWire: Couldn't create PipeWire context
+2026-12-06T18:32:00.7619036Z 
+2026-12-06T18:32:00.7619436Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.761: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+2026-12-06T18:32:00.7622725Z 
+2026-12-06T18:32:00.7623200Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.762: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+2026-12-06T18:32:00.7629470Z 
+2026-12-06T18:32:00.7629971Z (/usr/libexec/xdg-desktop-portal:4486): xdg-desktop-portal-WARNING **: 18:32:00.762: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+2026-12-06T18:32:00.7639883Z dbus-daemon[4464]: [session uid=1001 pid=4464] Successfully activated service 'org.freedesktop.portal.Desktop'
+2026-12-06T18:32:03.8108523Z PLAYLINK_OFFLINE_TV {"noDevice": {"adbDevices": [], "guidance": "请先连接电视并完成 ADB 授权，再部署游戏。", "installSuccessVisible": false}}
+2026-12-06T18:32:29.5586348Z PLAYLINK_OFFLINE_TV {"tetrisError": {"activeWindow": "PlayLink", "canvas": [490, 366, 256, 240], "visibleText": ["main", "xdg-desktop-portal-gtk", "puretv-desktop", "PlayLink", "PlayLink", "俄罗斯方块", "← 返回游戏列表", "俄罗斯方块", "游戏状态", "未连接手柄", "构建时间：2026年12月6日 UTC 16:38:59", "2026-12-06T16:38:59Z", "显示游戏工具栏", "俄罗斯方块", "俄罗斯方块", "俄罗斯方块"]}}
+2026-12-06T18:32:29.6896612Z Traceback (most recent call last):
+2026-12-06T18:32:29.6897124Z   File "/home/runner/work/PlayLink/PlayLink/tools/desktop-offline-qa/native.py", line 578, in <module>
+2026-12-06T18:32:29.6897769Z     disconnected_and_play(samples)
+2026-12-06T18:32:29.6898194Z   File "/home/runner/work/PlayLink/PlayLink/tools/desktop-offline-qa/native.py", line 328, in disconnected_and_play
+2026-12-06T18:32:29.6898828Z     menu, box = wait("visible Tetris title", title_screen, 25)
+2026-12-06T18:32:29.6899253Z                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06T18:32:29.6899765Z   File "/home/runner/work/PlayLink/PlayLink/tools/desktop-offline-qa/native.py", line 60, in wait
+2026-12-06T18:32:29.6900233Z     raise RuntimeError("Timed out waiting for " + label)
+2026-12-06T18:32:29.6900523Z RuntimeError: Timed out waiting for visible Tetris title
+2026-12-06T18:32:29.7276858Z ##[error]Process completed with exit code 1.

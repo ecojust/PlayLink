@@ -16,9 +16,11 @@
 **PlayLink 连接网页应用、手柄、电脑与电视。** 让网页应用接入手柄控制，在电脑客户端游玩，并将支持的应用部署到 Android TV / Google TV；同时提供 ADB 应用管理、启动器切换和桌面布局定制。
 
 
-**安卓手机端**：[下载 0.11.0 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk)（Android 8.0+）。独立的 [PlayLink 安卓客户端](android/README.md)，提供完整游戏下载、真实下载进度和屏幕／蓝牙／USB 手柄连接提示，下载后可以离线游玩，不需要电脑或电视。安装与构建方式、兼容性范围见客户端说明。
+**安卓手机端**：[下载 0.12.0 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk)（Android 8.0+）。独立的 [PlayLink 安卓客户端](android/README.md)，提供完整游戏下载、真实下载进度和屏幕／蓝牙／USB 手柄连接提示，下载后可以离线游玩，不需要电脑或电视。安装与构建方式、兼容性范围见客户端说明。
 
-从 [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 起，安卓 APK 与 Windows、macOS、Linux 安装包已统一在同一次 Release 发布，使用同一版本号。[0.1.1 独立预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 保留供历史查阅。
+**Android TV 电视端**：[下载 0.12.0 电视 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)（Android 8.0+）。安装后从电视桌面的 PlayLink TV 入口打开，可用遥控器操作游戏库和设置，下载完整游戏后离线游玩，无需电脑。复杂游戏建议连接蓝牙或 USB 手柄。电视版与手机版独立安装，下载和存档分别保存。[电视版说明](android/README.md#android-tv-电视版)
+
+从 [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 起，安卓手机 APK 与 Windows、macOS、Linux 安装包已统一在同一次 Release 发布，使用同一版本号；0.12.0 起同时包含 Android TV APK。[0.1.1 独立预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 保留供历史查阅。
 
 <a id="管理工具"></a>
 <a id="应用-工具1"></a>
@@ -29,7 +31,7 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>PlayLink</a><br>网页应用接入手柄，电脑游玩与电视部署<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0">下载 0.11.0</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>PlayLink</a><br>网页应用接入手柄，电脑游玩与电视部署<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0">下载 0.12.0</a></td>
     <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="tv-apps/apps/putrtv-store/thumb.png" width="180" alt=""><br>PlayLink 商城</a><br>直接在电视上浏览、安装应用和检查更新<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">下载 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>

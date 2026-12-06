@@ -1,0 +1,264 @@
+﻿2026-12-06T18:18:51.3744426Z ##[group]Run npm run test:ui
+2026-12-06T18:18:51.3744631Z [36;1mnpm run test:ui[0m
+2026-12-06T18:18:51.3784338Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T18:18:51.3784546Z env:
+2026-12-06T18:18:51.3784676Z   BUILD_PLATFORM: linux-x64
+2026-12-06T18:18:51.3784834Z   BUILD_TARGET: x86_64-unknown-linux-gnu
+2026-12-06T18:18:51.3784997Z   BUNDLE_FORMAT: deb
+2026-12-06T18:18:51.3785336Z   CARGO_TERM_COLOR: always
+2026-12-06T18:18:51.3785482Z   OPENSSL_NO_ASM: 1
+2026-12-06T18:18:51.3785612Z   PYTHONUTF8: 1
+2026-12-06T18:18:51.3785745Z   MACOSX_DEPLOYMENT_TARGET: 11.0
+2026-12-06T18:18:51.3785948Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T18:18:51.3786196Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-06T18:18:51.3786447Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T18:18:51.3786669Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T18:18:51.3786895Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T18:18:51.3787160Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-06T18:18:51.3787360Z   CARGO_HOME: /home/runner/.cargo
+2026-12-06T18:18:51.3787513Z   CARGO_INCREMENTAL: 0
+2026-12-06T18:18:51.3787648Z   CACHE_ON_FAILURE: false
+2026-12-06T18:18:51.3787791Z ##[endgroup]
+2026-12-06T18:18:51.4508569Z 
+2026-12-06T18:18:51.4509188Z > playlink-desktop@0.12.0 test:ui
+2026-12-06T18:18:51.4509451Z > node tests/ui.mjs
+2026-12-06T18:18:51.4509535Z 
+2026-12-06T18:18:52.2312266Z PASS 1: browser preview never pretends to connect
+2026-12-06T18:18:52.4717194Z PASS 2: browser preview filters withdrawn games from an older mirror
+2026-12-06T18:18:52.7768517Z PASS 3: browser preview fills missing official releases and prefers the mirror for existing games
+2026-12-06T18:18:53.0400710Z PASS 4: English manager launches the Chinese edition from Pages while the mirror is stale
+2026-12-06T18:18:53.2479505Z PASS 5: browser restores original game titles and credits from a stale mirror
+2026-12-06T18:18:53.4700719Z PASS 6: browser opens the TV apps repository from the install page
+2026-12-06T18:18:54.7113949Z PASS 7: games sidebar opens the player fullscreen, routes the active socket session and returns to the card
+2026-12-06T18:18:55.1439194Z PASS 8: device and game MCP panels copy their own configurations to the clipboard
+2026-12-06T18:18:55.5376244Z PASS 9: MCP loading and errors stay in the device panel
+2026-12-06T18:18:55.8812624Z PASS 10: MCP loading and errors stay in the game panel
+2026-12-06T18:18:56.3294565Z PASS 11: local game registration displays the native validation error and lets the user repair the folder
+2026-12-06T18:18:56.6718314Z PASS 12: an existing local game with invalid metadata keeps desktop play and explains the disabled TV action
+2026-12-06T18:18:57.0786209Z PASS 13: local game deployment asks for an authorized TV before packaging
+2026-12-06T18:18:57.5403657Z PASS 14: local game deployment retries its local package and reports the TV install result
+2026-12-06T18:18:58.0137812Z PASS 15: local game installation retries a missing confirmation with the local packager
+2026-12-06T18:18:58.8038984Z PASS 16: local game deployment after visiting Launchers waits for its background read: continue
+2026-12-06T18:18:59.5082072Z PASS 17: local game deployment after visiting Launchers waits for its background read: change TV user
+2026-12-06T18:19:00.1544985Z PASS 18: local game deployment after visiting Launchers waits for its background read: cancel
+2026-12-06T18:19:00.7258879Z PASS 19: local game deployment waits for an automatic market catalog lookup
+2026-12-06T18:19:01.7972731Z PASS 20: local games import a web folder, show MCP setup and launch with the controller socket
+2026-12-06T18:19:01.9907468Z PASS 21: local games open a pending cold-start request once without a notification
+2026-12-06T18:19:02.1729704Z PASS 22: local games open a pending cold-start request once with a simultaneous notification
+2026-12-06T18:19:02.4578356Z PASS 23: game library retries a failed catalog and displays the entries returned by the server
+2026-12-06T18:19:03.3413062Z PASS 24: game cards show download progress, recover after failure and reuse the downloaded package
+2026-12-06T18:19:04.8815529Z PASS 25: game player exits with a held controller chord without reopening settings
+2026-12-06T18:19:05.2315868Z PASS 26: game player reports only connected controller names and updates physical and socket devices live
+2026-12-06T18:19:05.6282914Z PASS 27: game player lists uncalibrated physical devices without inventing a playable seat
+2026-12-06T18:19:06.3421888Z PASS 28: game save indicator follows pending operations, reports failures and ignores stale frames
+2026-12-06T18:19:06.7718934Z PASS 29: game download progress from a closed player cannot overwrite a new session
+2026-12-06T18:19:07.1320721Z PASS 30: games show connection state without network instructions when discovery is unavailable
+2026-12-06T18:19:07.5192249Z PASS 31: games show unavailable controller state without connection instructions if the listener fails
+2026-12-06T18:19:08.5097849Z PASS 32: games with online Android APKs download the web package and play locally with wireless controllers
+2026-12-06T18:19:08.8171930Z PASS 33: game covers without a published web entry are disabled and keep the TV action
+2026-12-06T18:19:09.6638369Z PASS 34: hosted games with a published web entry omit legacy connection instructions
+2026-12-06T18:19:10.1281184Z PASS 35: game deployment can retry failed APK preparation and install the requested title
+2026-12-06T18:19:11.0028679Z PASS 36: games cancel only the deployment requested by the closed dialog
+2026-12-06T18:19:12.6075475Z PASS 37: stick sensitivity opens and saves entirely with gamepad and retains keyboard controls
+2026-12-06T18:19:14.6658046Z PASS 38: gamepad tester recovers from read failures without reopening and cancels retries on close
+2026-12-06T18:19:17.8962016Z PASS 39: gamepad tester calibrates an unknown controller and saves only a complete released sequence
+2026-12-06T18:19:18.8627581Z PASS 40: gamepad tester cancels partial calibration when a selected controller disconnects
+2026-12-06T18:19:19.6927561Z PASS 41: gamepad tester follows live buttons, axes and disconnection on the games page
+2026-12-06T18:19:20.1737271Z PASS 42: gamepad tester shows Wi-Fi input without the browser Gamepad API and releases its session
+2026-12-06T18:19:20.6113980Z PASS 43: game deployment without an authorized TV explains the connection before preparing a package
+2026-12-06T18:19:21.0701059Z PASS 44: game deployment installs the prepared path once for the authorized user and offers Launchers on confirmation
+2026-12-06T18:19:21.4636672Z PASS 45: game deployment fetches an official online APK and keeps its verified installation result
+2026-12-06T18:19:21.9620416Z PASS 46: game deployment retries an unconfirmed APK without suggesting a launcher first
+2026-12-06T18:19:22.4447359Z PASS 47: game deployment cancellation during ADB preserves the reported result and never offers a second install
+2026-12-06T18:19:22.8722471Z PASS 48: game deployment stops before installation when preparing: cancel
+2026-12-06T18:19:23.2602885Z PASS 49: game deployment stops before installation when preparing: user
+2026-12-06T18:19:27.1952516Z PASS 50: Horizon reopens with fresh wireless sessions, a stable first frame and the existing window mode
+2026-12-06T18:19:27.6042752Z PASS 51: Horizon browser preview respects the current window mode and reveals game startup errors
+2026-12-06T18:19:31.4933617Z PASS 52: Lujiazui reopens with fresh wireless sessions, a stable first frame and the existing window mode
+2026-12-06T18:19:31.8366822Z PASS 53: Lujiazui browser preview respects the current window mode and reveals game startup errors
+2026-12-06T18:19:32.2679840Z PASS 54: Horizon cached packages without a first-frame signal still open and accept controllers
+2026-12-06T18:19:32.9082586Z PASS 55: game build time uses the launched package and local timezone in zh-CN
+2026-12-06T18:19:33.5607495Z PASS 56: game build time uses the launched package and local timezone in en
+2026-12-06T18:19:34.1919681Z PASS 57: game build time uses the launched package and local timezone in zh-TW
+2026-12-06T18:19:37.5358190Z PASS 58: game build time clears previous values and rejects missing or invalid launch metadata
+2026-12-06T18:19:38.1827773Z PASS 59: local game build time comes from the opened folder and does not retain a previous build
+2026-12-06T18:19:38.7781538Z PASS 60: browser game build time preserves older mirror metadata and leaves absent metadata unknown
+2026-12-06T18:19:39.3843278Z PASS 61: browser game build time trusts only its active Pages frame and clears unavailable build info
+2026-12-06T18:19:39.6578382Z PASS 62: browser game build time follows Emberwake to Pages even with a Chinese mirror
+2026-12-06T18:19:40.3009821Z PASS 63: games open fullscreen in the same browser tab and exit from the game
+2026-12-06T18:19:41.6231639Z PASS 64: game controls track native fullscreen changes and preserve an already-fullscreen window
+2026-12-06T18:19:41.9232668Z PASS 65: games remain playable in-page when fullscreen is denied and loading is slow
+2026-12-06T18:19:42.2887237Z PASS 66: local computer IPs are labeled independently from TV, refresh before ADB, and stay on home
+2026-12-06T18:19:42.4605431Z PASS 67: missing local network addresses are explicit and never replaced with sample data
+2026-12-06T18:19:42.8058921Z PASS 68: language and skins switch at runtime without translating app data
+2026-12-06T18:19:43.0409674Z PASS 69: English diagnostics translate formatted counts and retain package data
+2026-12-06T18:19:43.2463258Z PASS 70: MCP configuration and agent operations synchronize with the window
+2026-12-06T18:19:44.3184677Z PASS 71: finishing a GUI request does not clear the next agent busy state
+2026-12-06T18:19:44.5387174Z PASS 72: user APK sizes are explicit and missing sizes are not invented
+2026-12-06T18:19:44.8826390Z PASS 73: package info: keyboard icon queries the exact package, shows purpose and risk without changing selection or TV
+2026-12-06T18:19:45.2848439Z PASS 74: package info: protected system apps and current HOME override community low risk
+2026-12-06T18:19:45.5291508Z PASS 75: package info: a user app absent from the source remains unknown rather than safe
+2026-12-06T18:19:45.8560118Z PASS 76: package info: pending lookup is visible and network failure can be retried explicitly
+2026-12-06T18:19:46.0821500Z PASS 77: package info: cached guidance remains available with an explicit stale notice
+2026-12-06T18:19:46.6045419Z PASS 78: package info: an old response cannot replace another package or reopen a closed dialog
+2026-12-06T18:19:46.8731596Z PASS 79: package info: switching the selected TV invalidates pending package guidance
+2026-12-06T18:19:47.1862493Z PASS 80: package info: remote descriptions are rendered as text and long guidance scrolls in a small window
+2026-12-06T18:19:47.6607820Z PASS 81: package info: Chinese, English and Traditional Chinese retain package data and accessible controls
+2026-12-06T18:19:48.5188274Z PASS 82: client update: startup checks once in the background without downloading or opening a modal
+2026-12-06T18:19:49.3839395Z PASS 83: client update: completing a background check preserves the current input and caret
+2026-12-06T18:19:50.7040789Z PASS 84: client update: ordinary browser preview is disabled and demo never downloads or exits
+2026-12-06T18:19:52.1337147Z PASS 85: client update: manual lookup shows the exact platform package and hides the source URL
+2026-12-06T18:19:53.1630919Z PASS 86: client update: explicit install pins version and revision and handoff never claims completed installation
+2026-12-06T18:19:54.1086414Z PASS 87: client update: a current device operation blocks install without cancelling or replacing it
+2026-12-06T18:19:55.2389210Z PASS 88: client update: cancelling a held download waits for cleanup and leaves the current client usable
+2026-12-06T18:19:56.3560105Z PASS 89: client update: changed catalog rejection preserves the client and retry requires a fresh selection
+2026-12-06T18:19:57.3414954Z PASS 90: client update: a background network failure stays non-modal and never reports up to date
+2026-12-06T18:19:58.2416302Z PASS 91: client update: missing platform never offers an incorrect package or downgrade
+2026-12-06T18:19:59.1415825Z PASS 92: client update: unsupported platform never offers an incorrect package or downgrade
+2026-12-06T18:20:00.0421059Z PASS 93: client update: older repository version never offers an incorrect package or downgrade
+2026-12-06T18:20:01.1890744Z PASS 94: client update: closing and reopening a pending check reuses it and late results never reopen a closed dialog
+2026-12-06T18:20:02.0948771Z PASS 95: client update: previous installer failure is visible and untrusted diagnostic text remains plain text
+2026-12-06T18:20:03.4509475Z PASS 96: client update: localized update details stay usable in a compact window and all themes
+2026-12-06T18:20:06.0427353Z PASS 97: all long lists scroll internally while top actions and surrounding content stay fixed
+2026-12-06T18:20:06.5008389Z PASS 98: unsupported launcher has no layout button or screenshot controls
+2026-12-06T18:20:08.9233050Z PASS 99: current launcher opens a global canvas with independent home and apps layouts
+2026-12-06T18:20:09.7537834Z PASS 100: canvas drag reorders cards and cancel never writes to TV
+2026-12-06T18:20:10.2356062Z PASS 101: system information is visible at home and connection controls stay only there
+2026-12-06T18:20:10.3996998Z PASS 102: removed live view and pairing are absent
+2026-12-06T18:20:11.3615285Z PASS 103: launcher APK installs on the same page and sidecar previews remain read-only
+2026-12-06T18:20:11.8519373Z PASS 104: one pending APK installs independently and leaves the other rows
+2026-12-06T18:20:12.6907350Z PASS 105: pending APKs install inside app management and new apps become layout choices
+2026-12-06T18:20:13.2195987Z PASS 106: partial installation removes only successful paths and retains failures
+2026-12-06T18:20:13.5062266Z PASS 107: connecting stays at home and immediately presents system information
+2026-12-06T18:20:15.0660505Z PASS 108: official ADB setup requires explicit license consent and configures automatically
+2026-12-06T18:20:16.1847669Z PASS 109: ADB download failure stays unconfigured and can be retried
+2026-12-06T18:20:17.5060875Z PASS 110: ADB download cancellation retains setup controls and does not show success
+2026-12-06T18:20:17.7867076Z PASS 111: ADB ready status prevents redundant setup and connected TVs prevent switching
+2026-12-06T18:20:18.4362154Z PASS 112: missing ADB offers download while a verified cache is reused offline
+2026-12-06T18:20:19.8002826Z PASS 113: ready ADB can be forcibly re-downloaded with consent and fresh download progress
+2026-12-06T18:20:20.8676079Z PASS 114: failed forced download retains current ADB and allows a retry
+2026-12-06T18:20:22.2051256Z PASS 115: cancelled forced download keeps ready ADB and the original path
+2026-12-06T18:20:22.3763690Z PASS 116: unsupported online setup keeps manual ADB selection available
+2026-12-06T18:20:23.1175820Z PASS 117: installed/enabled/recoverable filters, search and protected components
+2026-12-06T18:20:23.7025627Z PASS 118: cancel confirmation sends no mutation; confirmed disable sends exact target
+2026-12-06T18:20:24.4027166Z PASS 119: external APK picker appends/deduplicates; installs only selected paths after confirmation
+2026-12-06T18:20:25.7308596Z PASS 120: launcher selection and original HOME recovery
+2026-12-06T18:20:26.1856763Z PASS 121: failed mutation shows error and retains actual package state
+2026-12-06T18:20:26.6017529Z PASS 122: partial batch failure is not reported as success
+2026-12-06T18:20:26.8274674Z PASS 123: host validation and no browser persistence
+2026-12-06T18:20:27.1977317Z PASS 124: native remembered address prefills without connecting and failures retain edits with localized guidance
+2026-12-06T18:20:27.6510956Z PASS 125: different subnets warn before connecting and cancellation sends no ADB request
+2026-12-06T18:20:27.9172462Z PASS 126: a matching second adapter or a wider subnet connects without a warning
+2026-12-06T18:20:28.1845341Z PASS 127: unavailable subnet information does not prevent an otherwise valid connection
+2026-12-06T18:20:28.9047860Z PASS 128: selecting a layout tile reveals its real app independently of its custom name and icon
+2026-12-06T18:20:31.1540537Z PASS 129: scene JSON positions every control and tile, supports geometry, visibility, background and drag
+2026-12-06T18:20:32.4346848Z PASS 130: v4 uses editable users and immutable system nodes with a top toolbar and raw JSON viewer
+2026-12-06T18:20:35.2242707Z PASS 131: v4 marquee selects only user blocks and batch alignment/distribution changes only their frames
+2026-12-06T18:20:36.6583952Z PASS 132: v4 backgrounds are independent and never tile on hover; navigation comes from JSON
+2026-12-06T18:20:37.8052273Z PASS 133: top toolbar adds a v4 app block without modern UUID APIs and preserves its package action
+2026-12-06T18:20:39.1000505Z PASS 134: layout validation: MossTV reopens with the current generated layout instead of a stale closed draft
+2026-12-06T18:20:40.4318213Z PASS 135: layout validation: preflight discovers externally installed CCTV Live and preserves the edited MossTV draft
+2026-12-06T18:20:42.3780907Z PASS 136: layout validation: an unrelated hidden Apps entry identifies its package and can be removed before applying CCTV Live
+2026-12-06T18:20:43.5906110Z PASS 137: layout validation: refreshed provider choices never admit system disabled uninstalled or non-launchable entries
+2026-12-06T18:20:45.1583643Z PASS 138: layout validation: a failed refresh cannot confirm or apply a cached CCTV Live draft
+2026-12-06T18:20:46.5495598Z PASS 139: layout validation: explicit refresh updates application choices without replacing an edited MossTV draft
+2026-12-06T18:20:48.6051748Z PASS 140: layout validation: changing the television user or launcher during confirmation prevents every layout write
+2026-12-06T18:20:49.4781519Z PASS 141: layout preflight: checking is modal before the first read and continues through snapshot reconciliation
+2026-12-06T18:20:50.5957829Z PASS 142: layout preflight: cancelling a slow check keeps edits and never opens confirmation or writes
+2026-12-06T18:20:52.4252838Z PASS 143: layout preflight: failed layout or snapshot reads show an error and preserve the draft for retry
+2026-12-06T18:20:54.0846755Z PASS 144: saved app logo: adding a block uses sanitized downloaded SVG and applies it to the TV
+2026-12-06T18:20:56.7347265Z PASS 145: saved app logo: selection and refresh preserve edits; changing action resets the name logo and white text
+2026-12-06T18:20:57.9554236Z PASS 146: saved app logo: unsafe artwork falls back and changing action clears an abandoned invalid icon draft
+2026-12-06T18:20:59.7639774Z PASS 147: saved app logo: long and empty names remain valid when adding and changing an application
+2026-12-06T18:21:01.3234439Z PASS 148: SVG icon: the supplied CCTV artwork strips accessibility metadata and preserves every drawing command
+2026-12-06T18:21:02.4949794Z PASS 149: SVG icon: pasting and immediately applying does not consume the first click
+2026-12-06T18:21:03.8731245Z PASS 150: SVG icon: invalid input survives page changes and blocks apply until explicitly discarded
+2026-12-06T18:21:05.2091726Z PASS 151: SVG icon: an invalid icon alone preserves its application identity during a catalogue refresh
+2026-12-06T18:21:06.0636458Z PASS 152: SVG icon: unsupported drawing features and active content are rejected without changing the last valid artwork
+2026-12-06T18:21:07.3186962Z PASS 153: SVG icon: a valid small icon cannot silently bypass the total layout size limit
+2026-12-06T18:21:11.0501813Z PASS 154: layout switch: visibility keeps a circular thumb in every theme without changing ordinary checkboxes
+2026-12-06T18:21:12.5397469Z PASS 155: feedback: applying v5 layout blocks the whole window and returns to the saved editor
+2026-12-06T18:21:14.5082469Z PASS 156: feedback: a failed layout write preserves the draft and a retry can succeed
+2026-12-06T18:21:15.6687562Z PASS 157: feedback: an unverified layout response never reports success or discards the edited draft
+2026-12-06T18:21:16.3009188Z PASS 158: feedback: installing one app shows English loading and success without removing other APKs
+2026-12-06T18:21:16.8359487Z PASS 159: feedback: mixed installation reports failures and skipped files in English without claiming success
+2026-12-06T18:21:17.5066789Z PASS 160: feedback: cancellation keeps skipped APKs and never reports all files installed
+2026-12-06T18:21:18.0214924Z PASS 161: feedback: missing installation results are incomplete even without a local cancel request
+2026-12-06T18:21:18.6980986Z PASS 162: feedback: an install exception cannot consume stale success results from an earlier operation
+2026-12-06T18:21:19.9491649Z PASS 163: feedback: launcher install and activation each show progress and a persistent success result
+2026-12-06T18:21:20.6807465Z PASS 164: feedback: a rejected launcher switch reports failure and retains the active launcher
+2026-12-06T18:21:21.3479277Z PASS 165: feedback: ADB download progress preserves keyboard focus on its cancel control
+2026-12-06T18:21:21.7897669Z PASS 166: feedback: a user-cancelled scan reports cancellation instead of failure
+2026-12-06T18:21:22.1555057Z PASS 167: feedback: a concurrent agent event cannot replace a failed local operation result
+2026-12-06T18:21:22.6876108Z PASS 168: feedback: dismissing a result stays closed across immediate renders and cannot clear the next operation
+2026-12-06T18:21:23.7670618Z PASS 169: feedback: explicit scans show results while navigation and automatic reads stay silent
+2026-12-06T18:21:25.0126624Z PASS 170: v5 has independent SVG and text colors, transparent systems and compact read-only baseline
+2026-12-06T18:21:26.6586417Z PASS 171: Nova v5 keeps its background and geometry and applies user edits to the current Nova desktop
+2026-12-06T18:21:28.4540646Z PASS 172: aster v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:30.1342966Z PASS 173: sol v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:31.8853121Z PASS 174: moss v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:33.5844097Z PASS 175: forma v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:35.3481998Z PASS 176: mono v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:37.1664612Z PASS 177: drift v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:38.9338363Z PASS 178: circuit v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:40.7054471Z PASS 179: pixel v5 collection layout renders both pages and preserves system components on apply
+2026-12-06T18:21:41.1673697Z PASS 180: launcher cards read every Home and ignore old local covers without any cover controls or writes
+2026-12-06T18:21:43.3327701Z PASS 181: Home image removal and reset update cards; only editor apply and reset write layouts
+2026-12-06T18:21:44.4005557Z PASS 182: list entry and scan refresh inactive Home backgrounds without activating the desktop
+2026-12-06T18:21:45.1838114Z PASS 183: a HOME switched on the television reconciles the snapshot before rendering its layout
+2026-12-06T18:21:45.9475235Z PASS 184: MCP layout changes refresh cards once and background results never create a read loop
+2026-12-06T18:21:46.4432267Z PASS 185: temporary provider failure preserves confirmed Home but invalid or unsupported layouts clear cached previews
+2026-12-06T18:21:47.7786338Z PASS 186: background responses are scoped to the device and Android user during in-flight reads
+2026-12-06T18:21:48.3344788Z PASS 187: pending APK cards use embedded Home image or color before sidecar fallback
+2026-12-06T18:21:48.9953914Z PASS 188: documented v5 file and Home/Apps previews use identical configuration
+2026-12-06T18:21:49.4381611Z PASS 189: scan disables competing actions and exposes cancellation
+2026-12-06T18:21:49.6569871Z PASS 190: device and application metadata render as text
+2026-12-06T18:21:50.0349492Z PASS 191: market server covers load only from the exact HTTPS host and application directories
+2026-12-06T18:21:50.3171177Z PASS 192: games show the website list directly with only play and deploy on each card
+2026-12-06T18:21:50.8842621Z PASS 193: TV application market keeps media and launchers when a stale catalog still lists games
+2026-12-06T18:21:51.8207000Z PASS 194: market updates first visit builds a small persistent baseline and only real reentry checks the network
+2026-12-06T18:21:53.3198117Z PASS 195: market updates prioritize new apps and numeric upgrades throughout one visit without changing selected APKs
+2026-12-06T18:21:53.7520538Z PASS 196: market updates distinguish equal names in different folders filename stems and categories
+2026-12-06T18:21:54.6546718Z PASS 197: market updates ignore old-version backfills and same-version blob or cover changes
+2026-12-06T18:21:55.8315640Z PASS 198: market updates keep the baseline on stale catalogs failures and failed refreshes
+2026-12-06T18:21:56.3945523Z PASS 199: market updates do not consume results that arrive after leaving the market
+2026-12-06T18:21:56.8793646Z PASS 200: market updates check the current visit after leaving and reentering during an earlier request
+2026-12-06T18:21:57.4611209Z PASS 201: market updates cancellation leaves the stored baseline available for a later retry
+2026-12-06T18:21:57.8619443Z PASS 202: market updates do not consume background MCP catalog results before a visible visit
+2026-12-06T18:21:58.8702722Z PASS 203: market updates preserve unread changes when saving the local baseline fails
+2026-12-06T18:21:59.3058098Z PASS 204: market versions group each app separately and offer the latest five in numeric order
+2026-12-06T18:22:00.2186775Z PASS 205: market versions switch metadata and download the selected APK while preserving the choice
+2026-12-06T18:22:00.9891861Z PASS 206: market versions install the chosen older version after confirming its exact filename
+2026-12-06T18:22:02.4976868Z PASS 207: market versions refresh preserves an available selection and falls back when it leaves the latest five
+2026-12-06T18:22:02.9204036Z PASS 208: market search finds PlayLink products under their released APK names
+2026-12-06T18:22:03.3510451Z PASS 209: market discovers categorized APKs without ADB and escapes repository metadata
+2026-12-06T18:22:04.4484034Z PASS 210: market offline download uses displayed revision and joins the pending app list once
+2026-12-06T18:22:05.1322914Z PASS 211: market launcher download carries APK Home background into the launcher queue
+2026-12-06T18:22:06.9031051Z PASS 212: TV Apps installs a launcher, then lets the user enable and customize it
+2026-12-06T18:22:07.6509640Z PASS 213: market installation failure explains signature migration and keeps the APK zh-CN
+2026-12-06T18:22:08.3849274Z PASS 214: market installation failure explains signature migration and keeps the APK zh-TW
+2026-12-06T18:22:09.1166470Z PASS 215: market installation failure explains signature migration and keeps the APK en
+2026-12-06T18:22:10.0980172Z PASS 216: market cancellation and failed verification never add a partial APK
+2026-12-06T18:22:11.8750293Z PASS 217: market refresh replaces a stale catalog and preserves localized controls
+2026-12-06T18:22:12.4325466Z PASS 218: market initial network failure shows an empty error state and can be retried
+2026-12-06T18:22:13.3200599Z PASS 219: market long catalogs scroll internally in compact windows and all themes
+2026-12-06T18:22:14.2630922Z PASS 220: market updates preserve scroll within a visit and show new cards at the top after reentry
+2026-12-06T18:22:14.8959027Z PASS 221: market MCP results synchronize catalog and download/install queues with the window
+2026-12-06T18:22:15.6622532Z PASS 222: market install confirmation rejects a changed television or Android user
+2026-12-06T18:22:17.3766319Z PASS 223: market pending queues follow verified generic MCP installs and ignore failed or older results
+2026-12-06T18:22:17.8939471Z PASS 224: forum: navigation follows Games and browsing never requires ADB or reserves device operations
+2026-12-06T18:22:18.1800990Z PASS 225: forum: network failure remains distinct from an empty repository and can be retried
+2026-12-06T18:22:18.5482481Z PASS 226: forum: stale posts remain readable and composer/reply opener failures are reported without claiming success
+2026-12-06T18:22:19.4302463Z PASS 227: forum: demo posts cannot be replied to, while the real Gitee composer remains accessible
+2026-12-06T18:22:19.9377609Z PASS 228: forum: late responses cannot replace a new visit or navigate away from the selected page
+2026-12-06T18:22:20.2167669Z PASS 229: forum: pending or failed pagination preserves the last successful page and allows a retry
+2026-12-06T18:22:20.4598178Z PASS 230: forum: untrusted post data stays text and English/Traditional Chinese work in compact themes
+2026-12-06T18:22:20.9630093Z PASS 231: forum detail: titles open inside Manager, replies paginate, refresh reads fresh data and back keeps the list page
+2026-12-06T18:22:21.3800044Z PASS 232: forum detail: post and reply failures stay separate from empty content and cached data remains explicit
+2026-12-06T18:22:21.6991989Z PASS 233: forum detail: a failed next reply page keeps the successful page and can be retried
+2026-12-06T18:22:22.2464769Z PASS 234: forum detail: responses from a previous post cannot replace another post or reopen a page after leaving
+2026-12-06T18:22:22.5032217Z PASS 235: forum detail: untrusted post and reply text never creates HTML or executable links
+2026-12-06T18:22:23.3107475Z PASS 236: info: offline command reference preserves commands across languages and stays readable in compact themes
+2026-12-06T18:22:23.5384981Z PASS 237: info: browser preview reads the complete reference without requiring the desktop or a television
+2026-12-06T18:22:24.8885670Z PASS 238: independent pages: market, forum, activity and info hide device status and ADB hints while preserving their own errors
+2026-12-06T18:22:24.8926586Z 238 UI scenarios passed

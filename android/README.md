@@ -4,7 +4,7 @@
 
 ## 下载与离线游玩
 
-1. 从与桌面端相同的 [0.11.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0) 下载并安装 [PlayLink-0.11.0-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk)。此前独立发行的 [0.1.1 预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 仍可下载。0.1.1 开始使用完整离线游戏包；0.1.0 的在线页面缓存不等同于已下载游戏。
+1. 从与桌面端相同的 [0.12.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0) 选择对应安装包：手机安装 [PlayLink-0.12.0-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk)，电视安装 [PlayLink-0.12.0-android-tv.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)。两版均需要 Android 8.0+，使用独立包名，可同时安装；游戏下载和存档分别保存，不会自动互相迁移。此前独立发行的 [0.1.1 预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 仍可下载。0.1.1 开始使用完整离线游戏包；0.1.0 的在线页面缓存不等同于已下载游戏。
 2. 游戏卡片显示下载大小。首次点击会按桌面端同一份资源清单下载整款游戏及公共组件，显示实际字节、百分比和文件数量。可以取消、重试或返回。
 3. 下载文件逐个核对大小与 SHA-256，只有完整包校验成功才启动。下载失败不会把半成品标为已安装。已下载游戏置顶并标记「已下载 · 离线游玩」。
 4. 再次打开已下载游戏会检查本机文件并从本机启动，不需要联网；资源损坏需要联网重新补齐。更新游戏目录需联网，目录刷新失败不影响已有目录。
@@ -22,7 +22,7 @@
 - 游戏库「手柄设置」可分别调整移动和瞄准灵敏度；遥控器、标准手柄均可完成调整、保存、恢复默认及取消。设置在下次打开游戏时生效。
 - 电视版游戏画面隐藏手机触屏手柄，使用蓝牙／USB手柄或各游戏支持的按键操作。遥控器能操作游戏库和设置，不代表其有限按键足以操作所有游戏；射击等复杂游戏需要完整手柄。
 - 下载、取消、校验和离线启动沿用手机版同一实现。系统返回键可退出游戏或取消下载，手柄长按 BACK＋START 可返回游戏库。
-- 电视版与手机版、桌面版同版本发布。电视APK名为 `PlayLink-<版本>-android-tv.apk`，安装后从电视桌面的 PlayLink TV 入口启动。
+- 电视版与手机版、桌面版同版本发布。当前电视安装包为 [PlayLink-0.12.0-android-tv.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)，安装后从电视桌面的 PlayLink TV 入口启动。
 
 自动化与CI电视模拟器验证不等于实体电视实测。不同电视WebView版本、手柄映射和性能可能不同；不将部分游戏回归写成全部游戏通关。
 

@@ -2,11 +2,11 @@
 
 [简体中文](README.md) · **English** · [Home](../../../README.en.md) · [Developer guide](development.en.md)
 
-PlayLink runs on your computer and manages Android TV and Google TV devices over ADB. To browse, install or check for apps directly on your TV, install putrtv Store. On your computer, open **Games** in the manager or play directly in a browser. On a TV, install the game and connect the controller. [putrtv Store 0.1.3 APK](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [Browse games by genre](../../../README.en.md#games)
+PlayLink runs on your computer and manages Android TV and Google TV devices over ADB. To browse, install or check for apps directly on your TV, install putrtv Store. On your computer, open **Games** in the manager or play directly in a browser. On a TV, install the [PlayLink 0.12.0 TV client](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk) to download complete games for offline play. Navigate the library and settings with your remote; use a Bluetooth or USB controller for complex games. You can also continue installing individual game APKs. [Android client guide](../../../android/README.md#android-tv-电视版) · [putrtv Store 0.1.3 APK](../../../tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1) · [Browse games by genre](../../../README.en.md#games)
 
 ## Install or upgrade the desktop manager
 
-Download **PlayLink 0.11.0** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.11.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)
+Download **PlayLink 0.12.0** for your computer. The release lists file sizes and SHA256 checksums. [Download 0.12.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0)
 
 | Platform | Installation |
 | --- | --- |
