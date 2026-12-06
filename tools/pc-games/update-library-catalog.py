@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from web_projects import original_assets, web_projects
+from game_build_info import read_info, stamp_catalog
 
 
 TOOLS = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ def receipt(root, path):
     return {'path': path.relative_to(root).as_posix(), 'bytes': path.stat().st_size, 'sha256': digest}
 
 
-def build(root):
+def build(root, *, check=False):
     catalog = {game['id']: game for game in read_json(TOOLS / 'catalog.json')}
     credits = read_json(TOOLS / 'game-credits.json')
     # These games use their original signed APK for TV deployment.
@@ -78,6 +79,16 @@ def build(root):
             games.append(entry)
     if sorted(game['id'] for game in games) != sorted(set(catalog) | {p['id'] for p in projects}):
         raise ValueError('Every game must appear in exactly one category')
+    result = {'version': 1, 'gameLanguage': 'zh-CN', 'groups': groups, 'shared': shared, 'games': games}
+    if check:
+        # This catalog is being reconstructed, so read its timestamp from the
+        # package record. stamp_catalog validates that record against the actual
+        # assets; the final byte comparison also checks the published catalog.
+        for game in games:
+            info = read_info(root / 'web' / game['id'] / 'build-info.json')
+            if info:
+                game['builtAt'] = info['builtAt']
+    stamp_catalog(root, result, check=check)
     expected = {path.relative_to(root).as_posix() for path in (root / 'web').rglob('*')
                 if path.is_file() and path != root / 'web' / 'catalog.json'}
     if upstream_paths & expected:
@@ -87,7 +98,7 @@ def build(root):
     indexed.update(item['path'] for game in games for item in game['files'])
     if indexed != expected:
         raise ValueError(f'Unindexed game resources: {sorted(expected - indexed)}')
-    return {'version': 1, 'gameLanguage': 'zh-CN', 'groups': groups, 'shared': shared, 'games': games}
+    return result
 
 
 if __name__ == '__main__':
@@ -103,7 +114,7 @@ if __name__ == '__main__':
             parser.exit(1, 'Web library SDK differs from playlink-joystick/playlink-gamepad.js\n')
     else:
         sdk_path.write_bytes(sdk)
-    data = (json.dumps(build(args.library), indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+    data = (json.dumps(build(args.library, check=args.check), indent=2, ensure_ascii=False) + '\n').encode('utf-8')
     if args.check:
         if catalog_path.read_bytes() != data:
             parser.exit(1, 'Catalog differs from game files and metadata\n')

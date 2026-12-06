@@ -154,6 +154,7 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
     window.__gameCommands = [];
     window.__gameLibraryRequests = [];
     window.__gameCatalog = options.gameCatalog ?? defaultGameLibrary;
+    window.__gameLaunchBuiltAt = options.localGameBuiltAt;
     window.__gameApkRequests = [];
     window.__gameApkError = options.gameApkError || null;
     window.__windowFullscreen = false;
@@ -216,7 +217,10 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
         }
         if (command === 'list_local_games') return structuredClone(window.__localGames);
         if (command === 'release_local_game') { window.__releasedGame = args.url; return; }
-        if (command === 'play_local_game') return 'http://127.0.0.1:48735/games/' + 'a'.repeat(32) + '/index.html';
+        if (command === 'play_local_game') return {
+          url:'http://127.0.0.1:48735/games/' + 'a'.repeat(32) + '/index.html',
+          builtAt:window.__gameLaunchBuiltAt !== undefined ? window.__gameLaunchBuiltAt : window.__localGames.find(game => game.id === args.id)?.builtAt,
+        };
         if (command === 'game_library_catalog') {
           window.__gameLibraryRequests.push({command});
           await holdOperation(command);
@@ -235,7 +239,10 @@ export async function mockBridge(page, initial = snapshot(), options = {}) {
           const entry = window.__gameCatalog.games.find(game => game.id === args.gameId);
           if (!entry?.files.some(file => file.path === `web/${entry.id}/tv.html` && file.bytes > 0)) throw new Error('游戏不可下载');
           entry.downloaded = true;
-          if (command === 'local_game_base') return options.localGameBase || 'http://127.0.0.1:48731/games/';
+          if (command === 'local_game_base') return {
+            url:options.localGameBase || 'http://127.0.0.1:48731/games/',
+            builtAt:window.__gameLaunchBuiltAt !== undefined ? window.__gameLaunchBuiltAt : entry.builtAt,
+          };
           return;
         }
         if (['start_game_controllers', 'game_controller_state', 'stop_game_controllers', 'update_system_gamepads'].includes(command)) {

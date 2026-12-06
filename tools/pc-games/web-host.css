@@ -58,6 +58,15 @@ html[data-controller-guide] :is(#playlink-controller-panel, #puretv-controller-p
   cursor: pointer;
 }
 #playlink-web-controls button:focus-visible { outline: 2px solid #9dd8ff; outline-offset: 2px; }
+#playlink-web-build {
+  max-width: 260px;
+  margin: 8px 2px 0;
+  color: #c8d3df;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
 #playlink-web-controls .playlink-web-reveal {
   position: absolute;
   inset: 0 0 0 auto;

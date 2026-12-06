@@ -20,6 +20,8 @@ struct Manifest {
     name: Option<String>,
     #[serde(default)]
     author: serde_json::Value,
+    #[serde(default, rename = "builtAt")]
+    built_at: serde_json::Value,
     cover: Option<String>,
 }
 
@@ -83,6 +85,14 @@ pub(super) fn author(root: &Path) -> Option<String> {
     let manifest = manifest(root).ok()??;
     let author = manifest.author.as_str()?.trim();
     (!author.is_empty()).then(|| author.to_owned())
+}
+
+pub(super) fn built_at(root: &Path) -> Option<String> {
+    let manifest = manifest(root).ok()??;
+    manifest
+        .built_at
+        .as_str()
+        .and_then(crate::offline_game_library::build_time)
 }
 
 pub(super) fn metadata(

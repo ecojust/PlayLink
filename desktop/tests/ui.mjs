@@ -7,6 +7,7 @@ import { checkGameDeployment } from './game-deployment.mjs';
 import { verifyGameApkCancellation } from './game-apk-cancel.mjs';
 import { checkGamepadTest } from './gamepad-test.mjs';
 import { checkHorizonPlayer } from './horizon-player.mjs';
+import { checkGameBuildTime } from './game-build-time.mjs';
 import { mockBridge, snapshot, gameLibrary, marketCatalog, packageInsight, clientUpdate, forumPage, forumDetail, forumReplies } from './fixtures.mjs';
 
 const directory = fileURLToPath(new URL('..', import.meta.url));
@@ -63,7 +64,7 @@ const captureDir = process.env.PLAYLINK_CAPTURE_DIR;
 async function shot(p, name) { if (captureDir) { await mkdir(captureDir, { recursive: true }); await p.screenshot({path:`${captureDir}/${name}.png`, fullPage:true}); } }
 async function check(name, run, state = snapshot(), options = {}) {
   if(testMatch&&!testMatch.test(name))return;
-  const context = await browser.newContext({ locale:'zh-CN', hasTouch:options.hasTouch ?? false, viewport: { width: 1440, height: 1000 } });
+  const context = await browser.newContext({ locale:'zh-CN', timezoneId:options.timezoneId, hasTouch:options.hasTouch ?? false, viewport: { width: 1440, height: 1000 } });
   const p = await context.newPage(), errors = [];
   p.on('pageerror', e => errors.push(e.message));
   try {
@@ -775,6 +776,7 @@ try {
   await checkGamepadTest(check, withoutAdb);
   await checkGameDeployment(check, snapshot, withoutAdb);
   await checkHorizonPlayer(check, withoutAdb);
+  await checkGameBuildTime(check, withoutAdb, gameLibrary);
   await check('games open fullscreen in the same browser tab and exit from the game', async p => {
     await p.route(browserGamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');

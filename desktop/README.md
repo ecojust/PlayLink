@@ -146,7 +146,7 @@
 
 在侧栏「游戏」选择「线上游戏」，点击封面即可在电脑上游玩。连接电视后，点击卡片上的「部署到电视」可准备游戏 APK 并安装到当前电视。
 
-已发布的 0.10.0 可从「本地游戏」添加含 `index.html` 的自制游戏，在电脑上游玩并用 MCP 检验手柄。使用 0.10.3 时，选择含 `index.html`、`game.json` 和封面图片的网页发布目录。清单提供名称 `title` 和相对封面路径 `cover`。可在 `game.json` 中用 `author` 填写原作者名称，客户端会将其显示在游戏卡片上。校验通过后，点击封面可在电脑上游玩。连接并授权电视后，可从同一卡片选择「部署到电视」，将本地文件打包并安装。两端都通过 `puretvSocket` 接收手柄输入。[清单示例和手柄协议](docs/mcp.md#接入自制网页游戏)
+已发布的 0.10.0 可从「本地游戏」添加含 `index.html` 的自制游戏，在电脑上游玩并用 MCP 检验手柄。使用 0.10.3 时，选择含 `index.html`、`game.json` 和封面图片的网页发布目录。清单提供名称 `title` 和相对封面路径 `cover`。可在 `game.json` 中用 `author` 填写原作者名称，客户端会将其显示在游戏卡片上。可选的 `builtAt` 使用 UTC 格式，例如 `"2026-12-06T12:30:00Z"`，由项目构建流程写入；游戏内的返回面板会显示它。未提供或格式无效时显示“未提供”，不会使用导入时间代替。校验通过后，点击封面可在电脑上游玩。连接并授权电视后，可从同一卡片选择「部署到电视」，将本地文件打包并安装。两端都通过 `puretvSocket` 接收手柄输入。[清单示例和手柄协议](docs/mcp.md#接入自制网页游戏)
 
 0.8.3、0.8.4 和 0.9.0 的安装包使用旧仓库地址获取《Kart Rush》和《CF 运输船》的电视 APK。游戏项目迁入 `reference/` 后，这两个按钮首次下载或修复损坏缓存时会失败，已校验的 APK 缓存仍可部署。可以下载对应 APK，在「应用管理 → 待安装应用 → 添加安装包」中选中它，连接电视后点击「安装所选」。升级到 0.10.0 后，可直接从游戏卡片下载。[Kart Rush 0.1.3](../reference/joystick-games/kart-rush/kart-rush-0.1.3.apk?raw=1) · [CF 运输船 0.1.3](../reference/joystick-games/cf-transport-ship/cf-transport-ship-0.1.3.apk?raw=1)
 
@@ -205,6 +205,10 @@ python3 -m http.server --directory /tmp/playlink-site 8080
 已上架游戏的菜单、提示和手柄页面使用简体中文。管理器可以独立选择界面语言。游戏目录用 `gameLanguage: "zh-CN"` 标记中文资源；镜像尚未同步时，当前管理器源码会使用随版本固定的游戏资源，浏览器预览使用 GitHub Pages 上的中文游戏。
 
 游戏库位于仓库根目录的 `game-library/web/`。直接收录的网页工程在自己的 `game-config.json` 中填写目录名 `id`、中英文名称 `name` 和 `nameEn`、现有分类 `category`，移植游戏还要填写上游仓库地址 `upstream`。发布包含新资源的项目版本时，递增 `versionCode`，以便管理器识别镜像上的旧版。目录中提供电脑入口 `tv.html`、电视入口 `android-entry.html` 和游玩截图 `thumb.png`。运行 `python3 tools/pc-games/update-library-catalog.py`（Python 3.11+）更新清单。同步整个 `web/` 到站点的 `/game-library/web/`，最后发布该目录下的 `catalog.json`。[游戏库](https://apps.b14f.com/game-library/web/)
+
+游戏打包流程为每款游戏生成 `build-info.json`，使用 `schemaVersion: 1`、`gameId`、`builtAt` 和 `assetsSha256` 记录当前网页包的组包时间及游戏资源与共享运行时的清单摘要。`builtAt` 是该 PlayLink 游戏包生成时的 UTC 时间，不是客户端构建时间、下载时间或上游原作的编译时间。相同资源重新生成目录时保留已有时间，资源变化后更新。GitHub Pages 的入口适配完成后单独生成对应产物的元数据。已有游戏首次接入此功能时记录首次生成这份包装元数据的时间，不推测历史构建日期。
+
+桌面游戏内页和独立网页的左侧返回面板使用本地时区显示构建时间，完整 UTC 值保留在时间文字的提示中。桌面端从实际挂载的游戏包读取时间；旧镜像未提供构建元数据时，完整使用客户端固定的游戏包，避免把新日期套在旧资源上。
 
 客户端内置一份已编译的 Android 宿主。生成的 APK 支持 Android 8.0 及以上，并使用本机应用数据目录下的 `game-apk-signing.pem` 签名。同一安装的管理器可更新以前生成的 APK。生成的包使用独立包名，可和原正式版并存。保留签名文件可在迁移管理器时继续为已有生成包签名。[骨架来源与维护方式](web-game-templates/README.md)
 

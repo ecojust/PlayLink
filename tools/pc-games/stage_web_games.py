@@ -17,6 +17,7 @@ from package import REPOSITORY_RAW
 from prepare_standalone import ROOT, tracked_file, write_notices
 from web_projects import stage_web_projects, web_projects
 from web_titles import restore_player_branding
+from game_build_info import stage_build_info
 
 sys.path.insert(0, str(ROOT / 'tools'))
 
@@ -59,7 +60,7 @@ def stage_localized_player(source, target, apk_sha256):
                 or relative.name == 'assets-index.json' or (relative.name == 'android-entry.html' and not android)):
             continue
         destination = target / relative
-        if not destination.is_file():
+        if not destination.is_file() and relative.name != 'build-info.json':
             added.append(relative.as_posix())
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, destination)
@@ -161,6 +162,10 @@ def main():
 
     selected = [p for p in projects if not args.game or args.game == p['id']]
     stage_web_projects(args.output, selected, public_pages=True)
+    # Pages variants may rewrite entries or stream publisher assets. Stamp their
+    # final output, not the canonical library's different package identity.
+    ids = [game['id'] for game in games if not args.game or args.game == game['id']]
+    stage_build_info(args.output, ids + [game['id'] for game in selected])
 
 
 if __name__ == '__main__':

@@ -21,21 +21,28 @@ before(async () => {
 });
 after(async () => { await browser?.close(); });
 
-async function pageAt(viewport = {width:1280,height:720}, embedded = false) {
-  const context = await browser.newContext({viewport,reducedMotion:'reduce'});
+async function pageAt(viewport = {width:1280,height:720}, embedded = false, metadata = {status:404}) {
+  const context = await browser.newContext({viewport,reducedMotion:'reduce',timezoneId:'Asia/Shanghai'});
   const page = await context.newPage();
+  const metadataRequests = [];
   page.setDefaultTimeout(5000);
   page.on('pageerror', error => console.error('Shell page error:', error.message));
   await page.route(origin + '/**', route => {
     const path = new URL(route.request().url()).pathname;
     if (path.endsWith('/web-host.js')) return route.fulfill({contentType:'application/javascript',body:script});
     if (path.endsWith('/web-host.css')) return route.fulfill({contentType:'text/css',body:css});
+    if (path.endsWith('/build-info.json')) {
+      metadataRequests.push(route.request().url());
+      if (metadata.networkError) return route.abort();
+      return route.fulfill({status:metadata.status || 200,contentType:'application/json',
+        body:metadata.raw ?? JSON.stringify(metadata.body ?? {})});
+    }
     if (path.endsWith('/tv.html')) return route.fulfill({contentType:'text/html',body:html});
     if (path === '/embed') return route.fulfill({contentType:'text/html',body:`<script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script><iframe src="${entry}"></iframe>`});
     return route.fulfill({contentType:'text/html',body:'<title>Game list</title>Game list'});
   });
   await page.goto(embedded ? origin + '/embed' : entry);
-  return {page,context};
+  return {page,context,metadataRequests};
 }
 
 const status = (frame, value) => frame.evaluate(detail => {
@@ -115,15 +122,94 @@ test('standalone status uses actual devices and save lifecycle, keeping overlapp
 });
 
 test('embedded games forward save UI state without duplicate controls or saved/error payloads', async () => {
-  const {page,context} = await pageAt(undefined, true);
+  const {page,context,metadataRequests} = await pageAt(undefined, true);
   try {
     const frame = page.frames().find(frame => frame.url() === entry);
     await frame.waitForFunction(() => !!window.hostHooks);
     await frame.evaluate(origin => hostHooks.onState({players:[]}, origin), origin);
-    assert.equal(await frame.locator('#playlink-web-controls, #playlink-web-save, #playlink-web-controllers').count(), 0);
+    assert.equal(await frame.locator('#playlink-web-controls, #playlink-web-save, #playlink-web-controllers, #playlink-web-build').count(), 0);
+    assert.equal(metadataRequests.length, 1, 'Embedded games read their own staged build information');
     await status(frame, {status:'error',error:'private diagnostic',data:{secret:'save payload'}});
-    await page.waitForFunction(() => messages.length === 1);
-    const [message] = await page.evaluate(() => messages);
+    await page.waitForFunction(() => messages.some(message => message.type === 'playlink:save-status'));
+    const [message] = await page.evaluate(() => messages.filter(message => message.type === 'playlink:save-status'));
     assert.deepEqual(message, {type:'playlink:save-status',gameId:'emberwake',slot:'auto',operation:'save',operationId:'one',status:'error',reason:'timer'});
   } finally { await context.close(); }
+});
+
+test('embedded entry reports its own build time or unknown without extra metadata or duplicate UI', async () => {
+  const builtAt = '2026-12-06T14:18:43Z';
+  const valid = {schemaVersion:1,gameId:'emberwake',builtAt,assetsSha256:'private-extra-field'};
+  for (const [metadata,expected] of [
+    [{body:valid},builtAt],
+    [{body:{...valid,gameId:'another-game'}},null],
+    [{networkError:true},null],
+    [{status:404},null]
+  ]) {
+    const {page,context,metadataRequests} = await pageAt(undefined,true,metadata);
+    try {
+      await page.waitForFunction(() => messages.some(message => message.type === 'playlink:build-info'));
+      const reports = await page.evaluate(() => messages.filter(message => message.type === 'playlink:build-info'));
+      assert.deepEqual(reports, [{type:'playlink:build-info',gameId:'emberwake',builtAt:expected}]);
+      assert.equal(metadataRequests.length, 1);
+      const frame = page.frames().find(frame => frame.url() === entry);
+      assert.equal(await frame.locator('#playlink-web-build, #playlink-web-controls').count(), 0);
+    } finally { await context.close(); }
+  }
+});
+
+test('standalone return panel displays this game build time in local time with its timezone', async () => {
+  const builtAt = '2026-12-06T14:18:43Z';
+  const {page,context,metadataRequests} = await pageAt({width:360,height:640}, false, {
+    body:{schemaVersion:1,gameId:'emberwake',builtAt,assetsSha256:'a'.repeat(64)}
+  });
+  try {
+    const nav = page.locator('#playlink-web-controls');
+    const time = nav.locator('#playlink-web-build time');
+    await time.waitFor({state:'attached'});
+    assert.equal(await time.getAttribute('datetime'), builtAt);
+    assert.match(await time.textContent(), /2026\/12\/06/);
+    assert.match(await time.textContent(), /22:18:43/);
+    assert.match(await time.textContent(), /GMT\+8/);
+    assert.equal(await time.getAttribute('title'), '2026-12-06 14:18:43 UTC');
+    assert.deepEqual(metadataRequests, [origin + '/PlayLink/games/emberwake/build-info.json']);
+    await page.keyboard.press('Tab');
+    await page.waitForFunction(() => document.querySelector('#playlink-web-controls').hasAttribute('data-open'));
+    const [navBox,buildBox,backBox,canvasBox] = await Promise.all([
+      nav.boundingBox(),nav.locator('#playlink-web-build').boundingBox(),
+      nav.locator('#playlink-web-return').boundingBox(),page.locator('canvas').boundingBox()
+    ]);
+    assert.ok(buildBox.y >= backBox.y + backBox.height, 'Build time stays below the return button');
+    assert.ok(navBox.x >= 0 && navBox.x + navBox.width <= 360, 'Return panel fits a compact viewport');
+    assert.deepEqual(canvasBox, {x:0,y:0,width:360,height:640});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),360);
+    if (process.env.PLAYLINK_BUILD_CAPTURE) await page.screenshot({path:process.env.PLAYLINK_BUILD_CAPTURE});
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'playlink-web-return');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(origin + '/PlayLink/');
+  } finally { await context.close(); }
+});
+
+test('missing, invalid or unrelated build metadata never substitutes download, client or current time', async () => {
+  const valid = {schemaVersion:1,gameId:'emberwake',builtAt:'2026-12-06T14:18:43Z'};
+  const cases = [
+    {status:404}, {networkError:true}, {raw:'{broken'},
+    {body:{...valid,gameId:'another-game'}}, {body:{...valid,schemaVersion:2}},
+    {body:{...valid,builtAt:'2026-02-30T14:18:43Z'}},
+    {body:{...valid,builtAt:'2026-12-06T14:18:43'}},
+    {body:{...valid,builtAt:'2026-12-06T14:18:43.000Z'}},
+    {body:{...valid,builtAt:'2026-12-06T14:18:43+00:00'}},
+    {body:{...valid,builtAt:'0000-12-06T14:18:43Z'}},
+    {body:{...valid,builtAt:'<img src=x onerror=alert(1)>'}},
+    {body:{schemaVersion:1,gameId:'emberwake',downloadedAt:valid.builtAt,clientBuiltAt:valid.builtAt}}
+  ];
+  for (const metadata of cases) {
+    const {page,context,metadataRequests} = await pageAt(undefined,false,metadata);
+    try {
+      await page.waitForLoadState('networkidle');
+      assert.equal(await page.locator('#playlink-web-build').textContent(), '构建时间：未提供');
+      assert.equal(await page.locator('#playlink-web-build time, #playlink-web-build img').count(), 0);
+      assert.equal(metadataRequests.length, 1);
+    } finally { await context.close(); }
+  }
 });

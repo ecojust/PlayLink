@@ -12,6 +12,7 @@ on:
       - 'tools/pc-games/hosted-games.json'
       - 'tools/pc-games/*bridge*'
       - 'tools/pc-games/web-host.*'
+      - 'tools/pc-games/*build_info.py'
       - 'tools/readme-app-games.json'
       - '.github/workflows/desktop.yml'
       - '.github/workflows/android-phone.yml'
@@ -29,6 +30,7 @@ on:
       - 'tools/pc-games/hosted-games.json'
       - 'tools/pc-games/*bridge*'
       - 'tools/pc-games/web-host.*'
+      - 'tools/pc-games/*build_info.py'
       - 'tools/readme-app-games.json'
       - '.github/workflows/desktop.yml'
       - '.github/workflows/android-phone.yml'
@@ -196,6 +198,8 @@ jobs:
         run: npm ci
       - name: Check and build frontend
         run: npm run build
+      - name: Test game build metadata
+        run: python -m unittest discover -s ../tools/pc-games -p 'test_game_build_info.py' -v
       - name: Test game input bridge
         run: |
           node --test ../tools/pc-games/test_bridge.cjs ../tools/pc-games/test_horizon_engine.cjs ../tools/pc-games/test_openaero_menu.cjs ../tools/pc-games/test_hybrid_gamepad_menus.cjs ../tools/pc-games/test_harbor_menu.cjs ../tools/pc-games/test_kindle_autosave.cjs ../playlink-joystick/test-gamepad.cjs
