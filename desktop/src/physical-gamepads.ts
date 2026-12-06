@@ -76,7 +76,9 @@ export function makeGamepadProfile(pad:GamepadLike, bindings:Partial<Record<Game
 function distinctBindings(bindings:Record<GamepadKey, GamepadBinding>):boolean {
   const sources = GAMEPAD_KEYS.map(key => {
     const binding = bindings[key];
-    return JSON.stringify([binding.kind, binding.index, binding.kind === 'button' ? null : binding.target]);
+    const direction = binding.kind === 'button' ? null : binding.kind === 'hat' ?
+      Math.round((binding.target + 1) * 3.5) : Math.sign(binding.target - binding.neutral);
+    return JSON.stringify([binding.kind, binding.index, direction]);
   });
   return new Set(sources).size === GAMEPAD_KEYS.length;
 }
@@ -178,7 +180,8 @@ export function createPhysicalGamepadReader(options:ReaderOptions) {
       }
     } finally {
       sending = false;
-      for (const done of waiters.splice(0)) done();
+      if (pending.length) void flush();
+      else for (const done of waiters.splice(0)) done();
     }
   }
 

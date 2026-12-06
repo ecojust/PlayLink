@@ -253,7 +253,16 @@ impl Room {
                 self.revision += 1;
             }
         }
-        for pad in pads {
+        // Returning devices keep their previous seat even when browser enumeration
+        // puts a newly attached controller first after a focus pause or reconnect.
+        let (returning, newcomers): (Vec<_>, Vec<_>) = pads.into_iter().partition(|pad| {
+            self.seats.iter().any(|seat| {
+                seat.system
+                    .as_ref()
+                    .is_some_and(|input| input.pad.index == pad.index && input.pad.id == pad.id)
+            })
+        });
+        for pad in returning.into_iter().chain(newcomers) {
             let existing = self.seats.iter().position(|seat| {
                 seat.system
                     .as_ref()
@@ -967,6 +976,26 @@ mod tests {
         room.update_system_gamepads(vec![system_pad(0), system_pad(1)])
             .unwrap();
         assert_eq!(room.snapshot()["players"][1]["controllerId"], "gamepad-1");
+    }
+
+    #[test]
+    fn returning_physical_players_keep_seats_when_new_devices_enumerate_first() {
+        let mut room = room(2);
+        room.update_system_gamepads(vec![system_pad(4), system_pad(5)])
+            .unwrap();
+        room.update_system_gamepads(vec![]).unwrap();
+        // Browser indexes are sparse; a new index 0 can precede both returning pads.
+        room.update_system_gamepads(vec![system_pad(0), system_pad(5), system_pad(4)])
+            .unwrap();
+        let state = room.snapshot();
+        assert_eq!(state["connections"], 2);
+        assert_eq!(state["players"][0]["controllerId"], "gamepad-4");
+        assert_eq!(state["players"][1]["controllerId"], "gamepad-5");
+        room.update_system_gamepads(vec![system_pad(0), system_pad(5)])
+            .unwrap();
+        let state = room.snapshot();
+        assert_eq!(state["players"][0]["controllerId"], "gamepad-0");
+        assert_eq!(state["players"][1]["controllerId"], "gamepad-5");
     }
 
     #[test]

@@ -68,7 +68,7 @@ export class GamepadTest {
       if (mappingStatus.textContent !== text) mappingStatus.textContent = text;
     };
     function renderMapping() {
-      const devices = rawPads.filter(pad => pad.mapping !== 'standard');
+      const devices = rawPads.filter(pad => pad.mapping !== 'standard' || loadGamepadProfile(pad));
       if (calibration && !devices.some(pad => identity(pad) === calibration!.device)) {
         calibration = undefined;
         notice = t('手柄已断开，未保存本次设置。');
@@ -122,7 +122,9 @@ export class GamepadTest {
       if (!binding) return;
       const duplicate = Object.values(calibration.bindings).some(previous => previous.kind === binding.kind &&
         previous.index === binding.index && (previous.kind === 'button' || binding.kind === 'button' ||
-          Math.abs(previous.target - binding.target) < .2));
+          (previous.kind === 'axis' && binding.kind === 'axis'
+            ? Math.sign(previous.target - previous.neutral) === Math.sign(binding.target - binding.neutral)
+            : Math.abs(previous.target - binding.target) < .2)));
       if (duplicate) {
         setMappingStatus(t('这个输入已用于其他按键，请换一个。'));
         return;

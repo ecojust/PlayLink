@@ -13,7 +13,6 @@ import retiredWebGames from './retired-web-games.json';
 import gameCredits from '../../tools/pc-games/game-credits.json';
 
 const localOrigins = new Set([48731, 48732, 48733, 48734].map(port => 'http://127.0.0.1:' + port));
-const twoPlayerGames = new Set(['tank', 'super-mario', 'jackal', 'tetris', 'jewel', 'used-car-racing']);
 const firstFrameVersions = new Map([['horizon-drive', 4], ['lujiazui-drive', 1]]);
 const pagesWeb = 'https://ecojust.github.io/PlayLink/games/';
 const libraryWeb = 'https://apps.b14f.com/game-library/web/';
@@ -622,7 +621,8 @@ export class Games {
   }
 
   private startControllers(active:ActiveGame, gameOrigin?:string):Promise<void> {
-    const options = gameOrigin ? {players:2, gameOrigin, localGameId:active.id} : {players:twoPlayerGames.has(active.id) ? 2 : 1};
+    // Physical pads now share these seats too; leave both available for games with local co-op.
+    const options = gameOrigin ? {players:2, gameOrigin, localGameId:active.id} : {players:2};
     return this.connectControllers(active, options, () => this.active === active, () => {
       this.forward(active);
       this.status('[data-socket-status]', this.controllerStatus(active));
@@ -652,7 +652,7 @@ export class Games {
         const reader = createPhysicalGamepadReader({
           send:async pads => {
             await invoke('update_system_gamepads', {session:controller.session, pads});
-            if (connection.physicalError) {
+            if (pads.length && connection.physicalError) {
               connection.physicalError = false;
               if (isCurrent()) changed();
             }

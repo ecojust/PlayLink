@@ -65,6 +65,7 @@ test('calibrated nonstandard devices use canonical nine keys and learned stick a
   assert.equal(makeGamepadProfile(raw, {A:{kind:'button', index:0}}), null);
   assert.equal(makeGamepadProfile(raw, {...bindings, A:{kind:'button', index:999}}), null);
   assert.equal(makeGamepadProfile(raw, {...bindings, B:bindings.A}), null);
+  assert.equal(makeGamepadProfile(raw, {...bindings, DOWN:{kind:'axis', index:0, neutral:0, target:.9}}), null);
 });
 
 test('8-way HID hat neutral and diagonals map without stuck directions', () => {
@@ -180,4 +181,18 @@ test('unplugging and replacing a device at the same index resets neutral gating 
   reader.sample([unknown]); await tick();
   assert.deepEqual(sent.at(-1), []);
   await reader.close();
+});
+
+test('a stalled host cannot build an unbounded queue or leave queued button presses after overflow', async () => {
+  const sent = [], releases = [], errors = [];
+  const reader = createPhysicalGamepadReader({getProfile:() => null, onError:error => errors.push(error),
+    send:pads => { sent.push(pads); return new Promise(resolve => releases.push(resolve)); }});
+  reader.sample([pad()]);
+  for (let i = 0; i < 70; i++) reader.sample([pad({buttons:[i % 2 ? 0 : 1]})]);
+  assert.equal(errors.length, 1);
+  releases.shift()(); await tick();
+  assert.deepEqual(sent.at(-1), []);
+  releases.shift()(); await tick();
+  assert.equal(sent.length, 2);
+  const closed = reader.close(); releases.shift()(); await closed;
 });
