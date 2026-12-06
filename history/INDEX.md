@@ -6,6 +6,7 @@
 
 | 记录 | 状态 | 用户目标 | 当前结果与下一步 |
 | --- | --- | --- | --- |
+| [2026-12-06-003](2026-12-06-003.md) | in_progress | 发布安卓与桌面统一新版 | 已登记发布授权，准备版本、统一构建与公开下载核验。 |
 | [2026-12-06-002](2026-12-06-002.md) | completed | 安卓与桌面端统一 Release | [PR #227](https://github.com/ecojust/PlayLink/pull/227) 已合并；发布规则与安卓 CI 通过。下次客户端 Release 自动包含同版本安卓 APK 与全部桌面包，本次未另发版本。 |
 | [2026-12-06-001](2026-12-06-001.md) | completed | 安卓完整离线下载、进度与手柄连接提示 | [PR #225](https://github.com/ecojust/PlayLink/pull/225) 已合并；[0.1.1 APK](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 已发布验签，真实下载/禁网复用与手柄回归通过。真机及全部游戏逐款验收待后续。 |
 | [2026-12-05-003](2026-12-05-003.md) | completed | 激斗四驱车 3D · 车辆模型 | [PR #223](https://github.com/ecojust/PlayLink/pull/223) 已合并；参照 Turbo Kart Rush 的三种新车模 [1.1.0 已上线](https://ecojust.github.io/PlayLink/games/mini4wd-3d/tv.html?v=1.1.0)，12 规则/21 输入及宿主检查、分屏和16公开资源通过。 |
