@@ -1,0 +1,507 @@
+build (aster)	Build, test, lint and capture native launcher UI	﻿2026-12-06T17:55:39.3778302Z ##[group]Run set -o pipefail
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3778738Z [36;1mset -o pipefail[0m
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3779367Z [36;1m./gradlew --no-daemon --continue :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:lintDebug 2>&1 | tee "$RUNNER_TEMP/launcher-build.log"[0m
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3809287Z shell: /usr/bin/bash -e {0}
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3809664Z env:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3810123Z   LAUNCHER: aster
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3810514Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3811013Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3811461Z   ANDROID_HOME: /usr/local/lib/android/sdk
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3811810Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3812185Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3812527Z   GRADLE_USER_HOME: /home/runner/.gradle
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3812883Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3813334Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3813775Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3814266Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3814636Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3815187Z   JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3815781Z   CLEAN_UI_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3816245Z   NOVA_UI_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3816676Z   LAUNCHER_UI_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3817120Z   ADD_TO_HOME_CAPTURE_DIR: /home/runner/work/_temp/launcher-previews
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3817455Z ##[endgroup]
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:39.3934266Z Picked up JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:40.0820254Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:41.1806125Z Daemon will be stopped at the end of the build 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:47.8822512Z > Task :app:preBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:47.8823782Z > Task :app:preDebugBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:47.8827418Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:47.9812717Z > Task :app:javaPreCompileDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:51.0812033Z > Task :app:checkDebugAarMetadata FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:51.0813239Z > Task :app:generateDebugResValues
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:51.0814143Z > Task :app:mapDebugSourceSetPaths FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:51.0814904Z > Task :app:generateDebugResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:51.1831665Z > Task :app:mergeDebugResources FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:51.3807653Z > Task :app:packageDebugResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.3828171Z > Task :app:createDebugCompatibleScreenManifests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.3851790Z > Task :app:extractDeepLinksDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.3881285Z > Task :app:processDebugMainManifest FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.3911358Z > Task :app:mergeDebugShaders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.4804999Z > Task :app:compileDebugShaders NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.4809704Z > Task :app:generateDebugAssets UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.4810974Z > Task :app:mergeDebugAssets FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.4811832Z > Task :app:desugarDebugFileDependencies
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.4812561Z > Task :app:processDebugJavaRes NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:52.4813302Z > Task :app:parseDebugLocalResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:55.4820017Z > Task :app:mergeDebugJavaResource FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:55.5804710Z > Task :app:checkDebugDuplicateClasses FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:55.5806435Z > Task :app:mergeDebugStartupProfile
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:55.5806947Z > Task :app:mergeDebugJniLibFolders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:55.5807438Z > Task :app:mergeDebugNativeLibs FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0832017Z > Task :app:validateSigningDebug
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0841287Z > Task :app:writeDebugAppMetadata
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0842311Z > Task :app:writeDebugSigningConfigVersions
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0843168Z > Task :app:preReleaseBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0843924Z > Task :app:javaPreCompileRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0844595Z > Task :app:checkReleaseAarMetadata FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0845337Z > Task :app:generateReleaseResValues
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0846080Z > Task :app:mapReleaseSourceSetPaths FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0846839Z > Task :app:generateReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.0847496Z > Task :app:mergeReleaseResources FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.1851747Z > Task :app:packageReleaseResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.1880422Z > Task :app:createReleaseCompatibleScreenManifests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.1931088Z > Task :app:extractDeepLinksRelease
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.1933148Z > Task :app:processReleaseMainManifest FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.1934024Z > Task :app:extractProguardFiles
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2809244Z > Task :app:mergeReleaseJniLibFolders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2833025Z > Task :app:mergeReleaseNativeLibs FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2844185Z > Task :app:checkReleaseDuplicateClasses FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2848016Z > Task :app:mergeReleaseArtProfile FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2854084Z > Task :app:parseReleaseLocalResources
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2854697Z > Task :app:processReleaseJavaRes NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2855286Z > Task :app:mergeReleaseJavaResource FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2855812Z > Task :app:mergeReleaseStartupProfile
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2856344Z > Task :app:mergeReleaseShaders
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2856829Z > Task :app:compileReleaseShaders NO-SOURCE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2857375Z > Task :app:generateReleaseAssets UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.2857879Z > Task :app:mergeReleaseAssets FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.3927439Z > Task :app:extractReleaseVersionControlInfo
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.3981314Z > Task :app:collectReleaseDependencies FAILED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4011562Z > Task :app:writeReleaseAppMetadata
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4030107Z > Task :app:writeReleaseSigningConfigVersions
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4061069Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4070568Z > Task :app:javaPreCompileDebugUnitTest
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4091193Z > Task :app:processDebugUnitTestJavaRes
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4092039Z > Task :app:preDebugAndroidTestBuild SKIPPED
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4092828Z > Task :app:generateDebugAndroidTestResValues
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4093846Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796579743049.json
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4094530Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4094899Z FAILURE: Build completed with 18 failures.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4095340Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4095673Z 1: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4096253Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4096758Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4097427Z Execution failed for task ':app:checkDebugAarMetadata'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4098307Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4100377Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-aar-metadata, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4102172Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4103472Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4105111Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4106054Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4106316Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4106879Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4107663Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4108533Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4109346Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4110125Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4110443Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4110683Z 2: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4111123Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4111473Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4111962Z Execution failed for task ':app:mapDebugSourceSetPaths'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4112507Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4113766Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4114758Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4115487Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4116464Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4116968Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4117094Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4117434Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4117889Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4118306Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4118690Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4119110Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4119332Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4119518Z 3: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4119826Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4120313Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4120786Z Execution failed for task ':app:mergeDebugResources'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4121696Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4123181Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4124634Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4130640Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4132216Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4133007Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4133172Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4133679Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4134331Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4134952Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4135484Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4136077Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4136402Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4136846Z 4: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4137328Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4137714Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4138263Z Execution failed for task ':app:processDebugMainManifest'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4139059Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4161178Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-manifest, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4163172Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4164351Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4165739Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4166574Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4166728Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4167172Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4167850Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4168539Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4169072Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4169643Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4170236Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4170477Z 5: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4170839Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4171212Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4171614Z Execution failed for task ':app:mergeDebugAssets'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4172287Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4173603Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-assets, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4174845Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4175752Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4177327Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4178301Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4178453Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4178963Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4179608Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4180686Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4181249Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4181908Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4182226Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4182459Z 6: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4182888Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4183226Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4190354Z Execution failed for task ':app:mergeDebugJavaResource'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4191207Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4192982Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4194430Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4195490Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4196701Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4198570Z    > Failed to transform kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4200475Z       > Could not download kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4201642Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4203043Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4205041Z    > Failed to transform listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4206943Z       > Could not download listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4207762Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4208818Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4809691Z    > Failed to transform kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4815299Z       > Could not download kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4881514Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4901986Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4981117Z    > Failed to transform annotations-13.0.jar (org.jetbrains:annotations:13.0) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4983027Z       > Could not download annotations-13.0.jar (org.jetbrains:annotations:13.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.4991208Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5009740Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5010935Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5011204Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5011891Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5012650Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5013330Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5013962Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5014666Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5015066Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5015381Z 7: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5015917Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5016456Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5017114Z Execution failed for task ':app:checkDebugDuplicateClasses'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5017932Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5020025Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5022015Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5023222Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5024764Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5027049Z    > Failed to transform kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5028705Z       > Could not download kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5030165Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5031664Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5033956Z    > Failed to transform listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5035664Z       > Could not download listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5036912Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5038523Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5041193Z    > Failed to transform kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5043120Z       > Could not download kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5044530Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5046510Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5048730Z    > Failed to transform annotations-13.0.jar (org.jetbrains:annotations:13.0) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5050305Z       > Could not download annotations-13.0.jar (org.jetbrains:annotations:13.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5051350Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5052885Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5053827Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5054060Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5054651Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5055517Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5056237Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5057017Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5057686Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5058054Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5058356Z 8: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5058811Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5059246Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5059799Z Execution failed for task ':app:mergeDebugNativeLibs'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5060809Z > Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5062432Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5063936Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5065061Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5066575Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5068783Z    > Failed to transform kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5070799Z       > Could not download kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5072024Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5073624Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5075857Z    > Failed to transform listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5077621Z       > Could not download listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5078973Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5080860Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5083432Z    > Failed to transform kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5085202Z       > Could not download kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5086627Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5088377Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5091485Z    > Failed to transform annotations-13.0.jar (org.jetbrains:annotations:13.0) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5093163Z       > Could not download annotations-13.0.jar (org.jetbrains:annotations:13.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5094469Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5097416Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5098307Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5098545Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5099150Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5099824Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5100775Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5101394Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5102082Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5102477Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5102780Z 9: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5103299Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5103741Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5104356Z Execution failed for task ':app:checkReleaseAarMetadata'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5105182Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5107000Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-aar-metadata, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5108591Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5109733Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5111348Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5112265Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5112501Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5113045Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5113969Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5114597Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5115228Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5115920Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5116359Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5116656Z 10: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5117139Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5117625Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5118233Z Execution failed for task ':app:mapReleaseSourceSetPaths'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5119093Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5120923Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5122783Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5123936Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5125505Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5126377Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5126612Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5127182Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5127922Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5128621Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5129242Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5130071Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5130654Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5130979Z 11: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5131497Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5131962Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5132603Z Execution failed for task ':app:mergeReleaseResources'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5133438Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5135231Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5136862Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5138095Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5139680Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5140769Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5141008Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5141624Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5142379Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5143033Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5143644Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5144354Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5144763Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5145072Z 12: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5145599Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5146057Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5146718Z Execution failed for task ':app:processReleaseMainManifest'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5147565Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5149349Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-manifest, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5151712Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5152886Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5154426Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5155370Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5155599Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5156134Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5156858Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5157480Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5158100Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5158790Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5159233Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5159547Z 13: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5160223Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5160717Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5372875Z Execution failed for task ':app:mergeReleaseNativeLibs'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5374100Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5375849Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5377205Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5378500Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5380229Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5382291Z    > Failed to transform kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5383955Z       > Could not download kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5385343Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5386856Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5388542Z    > Failed to transform listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5389847Z       > Could not download listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5418126Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5419737Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5421858Z    > Failed to transform kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5423811Z       > Could not download kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5425045Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5434660Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5442977Z    > Failed to transform annotations-13.0.jar (org.jetbrains:annotations:13.0) to match attributes {artifactType=android-jni, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5448307Z       > Could not download annotations-13.0.jar (org.jetbrains:annotations:13.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5449306Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5454085Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5454948Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5455137Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5455570Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5456187Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5456698Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5457181Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5457728Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5458080Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5458335Z 14: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5458961Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5459321Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5459845Z Execution failed for task ':app:checkReleaseDuplicateClasses'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5460831Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5462602Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5464213Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5465288Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5466760Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5468931Z    > Failed to transform kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5470681Z       > Could not download kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5471874Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5473476Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5475642Z    > Failed to transform listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5477415Z       > Could not download listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5478549Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5480220Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5482489Z    > Failed to transform kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5484258Z       > Could not download kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5485640Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5487512Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5491796Z    > Failed to transform annotations-13.0.jar (org.jetbrains:annotations:13.0) to match attributes {artifactType=enumerated-runtime-classes, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5493291Z       > Could not download annotations-13.0.jar (org.jetbrains:annotations:13.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5494237Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5495694Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5496307Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5496406Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5496740Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5497206Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5497616Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5497976Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5498428Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5498707Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5498880Z 15: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5499182Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5499439Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5500065Z Execution failed for task ':app:mergeReleaseArtProfile'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5500750Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5502423Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-art-profile, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5503952Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5504939Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5506393Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5507172Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5507282Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5507682Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5508250Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5508988Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5509480Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5510136Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5510434Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5510631Z 16: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5510972Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5511271Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5511735Z Execution failed for task ':app:mergeReleaseJavaResource'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5512403Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5513976Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5515321Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5516262Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5517636Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5519613Z    > Failed to transform kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5546339Z       > Could not download kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5547484Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5549204Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5551211Z    > Failed to transform listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5552553Z       > Could not download listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5553549Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5554918Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5556968Z    > Failed to transform kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5558588Z       > Could not download kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5559769Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5591830Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5593901Z    > Failed to transform annotations-13.0.jar (org.jetbrains:annotations:13.0) to match attributes {artifactType=android-java-res, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5595488Z       > Could not download annotations-13.0.jar (org.jetbrains:annotations:13.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5596402Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5597710Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5598421Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5598526Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5598896Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5599428Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5600346Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5600786Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5601278Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5601567Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5601747Z 17: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5602057Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5602326Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5602711Z Execution failed for task ':app:mergeReleaseAssets'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5603348Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5604861Z    > Failed to transform androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4) to match attributes {artifactType=android-assets, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5606353Z       > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5607319Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5608676Z             > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5609632Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5609731Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5610328Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5610871Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5611313Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5611758Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5612291Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5612585Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5612775Z 18: Task failed with an exception.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5613099Z -----------
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5613360Z * What went wrong:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5613793Z Execution failed for task ':app:collectReleaseDependencies'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5614495Z > Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5615241Z    > Could not download androidsvg-aar-1.4.aar (com.caverock:androidsvg-aar:1.4)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5616155Z       > Could not get resource 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5617474Z          > Could not HEAD 'https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.aar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5618584Z    > Could not download kotlin-stdlib-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5619715Z       > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5621507Z          > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.6.21/kotlin-stdlib-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5622805Z    > Could not download listenablefuture-1.0.jar (com.google.guava:listenablefuture:1.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5624070Z       > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5625626Z          > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5626963Z    > Could not download kotlin-stdlib-common-1.6.21.jar (org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5628176Z       > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5629803Z          > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.6.21/kotlin-stdlib-common-1.6.21.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5661410Z    > Could not download annotations-13.0.jar (org.jetbrains:annotations:13.0)
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5662307Z       > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5663399Z          > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar'. Received status code 429 from server: Too Many Requests
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5664157Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5664284Z * Try:
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5664662Z > Run with --stacktrace option to get the stack trace.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5665137Z > Run with --info or --debug option to get more log output.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5665599Z > Run with --scan to get full insights.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5666020Z > Get more help at https://help.gradle.org.
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5666510Z ==============================================================================
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5666779Z 
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5666919Z BUILD FAILED in 16s
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.5667534Z 49 actionable tasks: 49 executed
+build (aster)	Build, test, lint and capture native launcher UI	2026-12-06T17:55:56.8367088Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,165 @@
+
+> playlink-desktop@0.12.0 test:ui
+> node tests/ui.mjs
+
+PASS 1: browser preview never pretends to connect
+PASS 2: browser preview filters withdrawn games from an older mirror
+PASS 3: browser preview fills missing official releases and prefers the mirror for existing games
+PASS 4: English manager launches the Chinese edition from Pages while the mirror is stale
+PASS 5: browser restores original game titles and credits from a stale mirror
+PASS 6: browser opens the TV apps repository from the install page
+PASS 7: games sidebar opens the player fullscreen, routes the active socket session and returns to the card
+PASS 8: device and game MCP panels copy their own configurations to the clipboard
+PASS 9: MCP loading and errors stay in the device panel
+PASS 10: MCP loading and errors stay in the game panel
+PASS 11: local game registration displays the native validation error and lets the user repair the folder
+PASS 12: an existing local game with invalid metadata keeps desktop play and explains the disabled TV action
+PASS 13: local game deployment asks for an authorized TV before packaging
+PASS 14: local game deployment retries its local package and reports the TV install result
+PASS 15: local game installation retries a missing confirmation with the local packager
+PASS 16: local game deployment after visiting Launchers waits for its background read: continue
+PASS 17: local game deployment after visiting Launchers waits for its background read: change TV user
+PASS 18: local game deployment after visiting Launchers waits for its background read: cancel
+PASS 19: local game deployment waits for an automatic market catalog lookup
+PASS 20: local games import a web folder, show MCP setup and launch with the controller socket
+PASS 21: local games open a pending cold-start request once without a notification
+PASS 22: local games open a pending cold-start request once with a simultaneous notification
+PASS 23: game library retries a failed catalog and displays the entries returned by the server
+PASS 24: game cards show download progress, recover after failure and reuse the downloaded package
+PASS 25: game player exits with a held controller chord without reopening settings
+PASS 26: game player reports only connected controller names and updates physical and socket devices live
+PASS 27: game player lists uncalibrated physical devices without inventing a playable seat
+PASS 28: game save indicator follows pending operations, reports failures and ignores stale frames
+PASS 29: game download progress from a closed player cannot overwrite a new session
+PASS 30: games show connection state without network instructions when discovery is unavailable
+PASS 31: games show unavailable controller state without connection instructions if the listener fails
+PASS 32: games with online Android APKs download the web package and play locally with wireless controllers
+PASS 33: game covers without a published web entry are disabled and keep the TV action
+PASS 34: hosted games with a published web entry omit legacy connection instructions
+PASS 35: game deployment can retry failed APK preparation and install the requested title
+PASS 36: games cancel only the deployment requested by the closed dialog
+PASS 37: stick sensitivity opens and saves entirely with gamepad and retains keyboard controls
+PASS 38: gamepad tester recovers from read failures without reopening and cancels retries on close
+PASS 39: gamepad tester calibrates an unknown controller and saves only a complete released sequence
+PASS 40: gamepad tester cancels partial calibration when a selected controller disconnects
+PASS 41: gamepad tester follows live buttons, axes and disconnection on the games page
+PASS 42: gamepad tester shows Wi-Fi input without the browser Gamepad API and releases its session
+PASS 43: game deployment without an authorized TV explains the connection before preparing a package
+PASS 44: game deployment installs the prepared path once for the authorized user and offers Launchers on confirmation
+PASS 45: game deployment fetches an official online APK and keeps its verified installation result
+PASS 46: game deployment retries an unconfirmed APK without suggesting a launcher first
+PASS 47: game deployment cancellation during ADB preserves the reported result and never offers a second install
+PASS 48: game deployment stops before installation when preparing: cancel
+PASS 49: game deployment stops before installation when preparing: user
+PASS 50: Horizon reopens with fresh wireless sessions, a stable first frame and the existing window mode
+PASS 51: Horizon browser preview respects the current window mode and reveals game startup errors
+PASS 52: Lujiazui reopens with fresh wireless sessions, a stable first frame and the existing window mode
+PASS 53: Lujiazui browser preview respects the current window mode and reveals game startup errors
+PASS 54: Horizon cached packages without a first-frame signal still open and accept controllers
+PASS 55: game build time uses the launched package and local timezone in zh-CN
+PASS 56: game build time uses the launched package and local timezone in en
+PASS 57: game build time uses the launched package and local timezone in zh-TW
+PASS 58: game build time clears previous values and rejects missing or invalid launch metadata
+PASS 59: local game build time comes from the opened folder and does not retain a previous build
+file:///workspace/PlayLink-source/desktop/tests/ui.mjs:84
+  } catch (e) { await shot(p, `failed-${passed+1}`); throw new Error(`${name}: ${e.message}`, {cause:e}); }
+                                                           ^
+
+Error: browser game build time preserves older mirror metadata and leaves absent metadata unknown: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')[22m
+[2m    - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not stable[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is not stable[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - element is outside of the viewport[22m
+[2m  55 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - element is outside of the viewport[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at check (file:///workspace/PlayLink-source/desktop/tests/ui.mjs:84:60)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async checkGameBuildTime (file:///workspace/PlayLink-source/desktop/tests/game-build-time.mjs:94:3)
+    at async file:///workspace/PlayLink-source/desktop/tests/ui.mjs:801:3 {
+  [cause]: locator.click: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')[22m
+  [2m    - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>[22m
+  [2m  - attempting click action[22m
+  [2m    2 × waiting for element to be visible, enabled and stable[22m
+  [2m      - element is not stable[22m
+  [2m    - retrying click action[22m
+  [2m    - waiting 20ms[22m
+  [2m    - waiting for element to be visible, enabled and stable[22m
+  [2m    - element is not stable[22m
+  [2m  2 × retrying click action[22m
+  [2m      - waiting 100ms[22m
+  [2m      - waiting for element to be visible, enabled and stable[22m
+  [2m      - element is visible, enabled and stable[22m
+  [2m      - scrolling into view if needed[22m
+  [2m      - done scrolling[22m
+  [2m      - element is outside of the viewport[22m
+  [2m  55 × retrying click action[22m
+  [2m       - waiting 500ms[22m
+  [2m       - waiting for element to be visible, enabled and stable[22m
+  [2m       - element is visible, enabled and stable[22m
+  [2m       - scrolling into view if needed[22m
+  [2m       - done scrolling[22m
+  [2m       - element is outside of the viewport[22m
+  [2m  - retrying click action[22m
+  [2m    - waiting 500ms[22m
+  
+      at close (/workspace/PlayLink-source/desktop/tests/game-build-time.mjs:13:45)
+      at async check.gameCatalog (/workspace/PlayLink-source/desktop/tests/game-build-time.mjs:99:5)
+      at async check (/workspace/PlayLink-source/desktop/tests/ui.mjs:81:5)
+      at async checkGameBuildTime (/workspace/PlayLink-source/desktop/tests/game-build-time.mjs:94:3)
+      at async file:///workspace/PlayLink-source/desktop/tests/ui.mjs:801:3 {
+    log: [
+      "  - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')",
+      '    - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>',
+      '  - attempting click action',
+      '    2 × waiting for element to be visible, enabled and stable',
+      '      - element is not stable',
+      '    - retrying click action',
+      '    - waiting 20ms',
+      '    - waiting for element to be visible, enabled and stable',
+      '    - element is not stable',
+      '  2 × retrying click action',
+      '      - waiting 100ms',
+      '      - waiting for element to be visible, enabled and stable',
+      '      - element is visible, enabled and stable',
+      '      - scrolling into view if needed',
+      '      - done scrolling',
+      '      - element is outside of the viewport',
+      '  55 × retrying click action',
+      '       - waiting 500ms',
+      '       - waiting for element to be visible, enabled and stable',
+      '       - element is visible, enabled and stable',
+      '       - scrolling into view if needed',
+      '       - done scrolling',
+      '       - element is outside of the viewport',
+      '  - retrying click action',
+      '    - waiting 500ms'
+    ],
+    name: 'TimeoutError'
+  }
+}
+
+Node.js v24.22.3

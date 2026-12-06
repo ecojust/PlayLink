@@ -1,0 +1,107 @@
+
+> playlink-desktop@0.12.0 test:ui
+> node tests/ui.mjs
+
+BEFORE_HANDLE {"active":"<iframe title=\"俄罗斯方块\" allow=\"gamepad; fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin allow-pointer-lock\" src=\"https://apps.b14f.com/game-library/web/tetris/tv.html?lang=zh\"></iframe>","focused":true,"dialog":{"html":"<dialog class=\"game-player\" aria-labelledby=\"game-player-title\" open=\"\" data-game-ready=\"\"><div class=\"game-player-content\"><div class=\"game-player-controls\"><div class=\"game-player-toolbar\">\n      <button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>\n      <h2 id=\"game-player-title\">俄罗斯方块</h2>\n      <div class=\"game-status\" role=\"status\" aria-label=\"游戏状态\" tabindex=\"0\">\n        <p><span data-frame-status=\"\"></span> <span data-socket-status=\"\">未连接手柄</span></p>\n      </div>\n      <p class=\"game-build-time\" data-game-build-time=\"\">构建时间：<time datetime=\"2025-01-02T03:04:05Z\" title=\"2025-01-02T03:04:05Z\">2025年1月2日 GMT+8 11:04:05</time></p>\n      <p class=\"game-player-instructions\" data-game-instructions=\"\" hidden=\"\"></p>\n    </div>\n    <button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button></div>\n    \n    <div class=\"game-download-progress\" data-game-download-progress=\"\" hidden=\"\"><progress aria-label=\"下载进度\"></progress><span></span></div><div class=\"game-player-stage\"><iframe title=\"俄罗斯方块\" allow=\"gamepad; fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin allow-pointer-lock\" src=\"https://apps.b14f.com/game-library/web/tetris/tv.html?lang=zh\"></iframe><div class=\"game-save-status\" data-game-save-status=\"\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" hidden=\"\"></div></div></div></dialog>","rect":{"x":0,"y":0,"width":1440,"height":1000,"top":0,"right":1440,"bottom":1000,"left":0},"display":"block"},"handle":{"html":"<button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button>","rect":{"x":0,"y":0,"width":0,"height":0,"top":0,"right":0,"bottom":0,"left":0},"display":"none"},"toolbar":{"html":"<div class=\"game-player-toolbar\">\n      <button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>\n      <h2 id=\"game-player-title\">俄罗斯方块</h2>\n      <div class=\"game-status\" role=\"status\" aria-label=\"游戏状态\" tabindex=\"0\">\n        <p><span data-frame-status=\"\"></span> <span data-socket-status=\"\">未连接手柄</span></p>\n      </div>\n      <p class=\"game-build-time\" data-game-build-time=\"\">构建时间：<time datetime=\"2025-01-02T03:04:05Z\" title=\"2025-01-02T03:04:05Z\">2025年1月2日 GMT+8 11:04:05</time></p>\n      <p class=\"game-player-instructions\" data-game-instructions=\"\" hidden=\"\"></p>\n    </div>","rect":{"x":0,"y":0,"width":1440,"height":75.296875,"top":0,"right":1440,"bottom":75.296875,"left":0},"display":"grid"}}
+AFTER_HANDLE {"active":"<iframe title=\"俄罗斯方块\" allow=\"gamepad; fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin allow-pointer-lock\" src=\"https://apps.b14f.com/game-library/web/tetris/tv.html?lang=zh\"></iframe>","focused":true,"dialog":{"html":"<dialog class=\"game-player\" aria-labelledby=\"game-player-title\" open=\"\" data-game-ready=\"\"><div class=\"game-player-content\"><div class=\"game-player-controls\"><div class=\"game-player-toolbar\">\n      <button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>\n      <h2 id=\"game-player-title\">俄罗斯方块</h2>\n      <div class=\"game-status\" role=\"status\" aria-label=\"游戏状态\" tabindex=\"0\">\n        <p><span data-frame-status=\"\"></span> <span data-socket-status=\"\">未连接手柄</span></p>\n      </div>\n      <p class=\"game-build-time\" data-game-build-time=\"\">构建时间：<time datetime=\"2025-01-02T03:04:05Z\" title=\"2025-01-02T03:04:05Z\">2025年1月2日 GMT+8 11:04:05</time></p>\n      <p class=\"game-player-instructions\" data-game-instructions=\"\" hidden=\"\"></p>\n    </div>\n    <button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button></div>\n    \n    <div class=\"game-download-progress\" data-game-download-progress=\"\" hidden=\"\"><progress aria-label=\"下载进度\"></progress><span></span></div><div class=\"game-player-stage\"><iframe title=\"俄罗斯方块\" allow=\"gamepad; fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin allow-pointer-lock\" src=\"https://apps.b14f.com/game-library/web/tetris/tv.html?lang=zh\"></iframe><div class=\"game-save-status\" data-game-save-status=\"\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" hidden=\"\"></div></div></div></dialog>","rect":{"x":0,"y":0,"width":1440,"height":1000,"top":0,"right":1440,"bottom":1000,"left":0},"display":"block"},"handle":{"html":"<button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button>","rect":{"x":0,"y":0,"width":0,"height":0,"top":0,"right":0,"bottom":0,"left":0},"display":"none"},"toolbar":{"html":"<div class=\"game-player-toolbar\">\n      <button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>\n      <h2 id=\"game-player-title\">俄罗斯方块</h2>\n      <div class=\"game-status\" role=\"status\" aria-label=\"游戏状态\" tabindex=\"0\">\n        <p><span data-frame-status=\"\"></span> <span data-socket-status=\"\">未连接手柄</span></p>\n      </div>\n      <p class=\"game-build-time\" data-game-build-time=\"\">构建时间：<time datetime=\"2025-01-02T03:04:05Z\" title=\"2025-01-02T03:04:05Z\">2025年1月2日 GMT+8 11:04:05</time></p>\n      <p class=\"game-player-instructions\" data-game-instructions=\"\" hidden=\"\"></p>\n    </div>","rect":{"x":0,"y":0,"width":1440,"height":75.296875,"top":0,"right":1440,"bottom":75.296875,"left":0},"display":"grid"}}
+FAILED_CLICK {"active":"<iframe title=\"俄罗斯方块\" allow=\"gamepad; fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin allow-pointer-lock\" src=\"https://apps.b14f.com/game-library/web/tetris/tv.html?lang=zh\"></iframe>","focused":true,"fullscreen":"game-player-content","dialog":{"html":"<dialog class=\"game-player\" aria-labelledby=\"game-player-title\" open=\"\" data-game-ready=\"\" data-browser-fullscreen=\"\"><div class=\"game-player-content\"><div class=\"game-player-controls\"><div class=\"game-player-toolbar\">\n      <button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>\n      <h2 id=\"game-player-title\">俄罗斯方块</h2>\n      <div class=\"game-status\" role=\"status\" aria-label=\"游戏状态\" tabindex=\"0\">\n        <p><span data-frame-status=\"\"></span> <span data-socket-status=\"\">未连接手柄</span></p>\n      </div>\n      <p class=\"game-build-time\" data-game-build-time=\"\">构建时间：<time datetime=\"2025-01-02T03:04:05Z\" title=\"2025-01-02T03:04:05Z\">2025年1月2日 GMT+8 11:04:05</time></p>\n      <p class=\"game-player-instructions\" data-game-instructions=\"\" hidden=\"\"></p>\n    </div>\n    <button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button></div>\n    \n    <div class=\"game-download-progress\" data-game-download-progress=\"\" hidden=\"\"><progress aria-label=\"下载进度\"></progress><span></span></div><div class=\"game-player-stage\"><iframe title=\"俄罗斯方块\" allow=\"gamepad; fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin allow-pointer-lock\" src=\"https://apps.b14f.com/game-library/web/tetris/tv.html?lang=zh\"></iframe><div class=\"game-save-status\" data-game-save-status=\"\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" hidden=\"\"></div></div></div></dialog>","rect":{"x":0,"y":0,"width":1440,"height":1000,"top":0,"right":1440,"bottom":1000,"left":0},"display":"block"},"handle":{"html":"<button type=\"button\" class=\"game-player-handle\" data-reveal-game-controls=\"\" aria-label=\"显示游戏工具栏\"></button>","rect":{"x":0,"y":466,"width":12,"height":68,"top":466,"right":12,"bottom":534,"left":0},"display":"grid"},"toolbar":{"html":"<div class=\"game-player-toolbar\">\n      <button type=\"button\" data-close-game=\"\">← 返回游戏列表</button>\n      <h2 id=\"game-player-title\">俄罗斯方块</h2>\n      <div class=\"game-status\" role=\"status\" aria-label=\"游戏状态\" tabindex=\"0\">\n        <p><span data-frame-status=\"\"></span> <span data-socket-status=\"\">未连接手柄</span></p>\n      </div>\n      <p class=\"game-build-time\" data-game-build-time=\"\">构建时间：<time datetime=\"2025-01-02T03:04:05Z\" title=\"2025-01-02T03:04:05Z\">2025年1月2日 GMT+8 11:04:05</time></p>\n      <p class=\"game-player-instructions\" data-game-instructions=\"\" hidden=\"\"></p>\n    </div>","rect":{"x":-360,"y":424.5625,"width":360,"height":150.875,"top":424.5625,"right":0,"bottom":575.4375,"left":-360},"display":"grid"}}
+file:///workspace/PlayLink-source/desktop/tests/ui.mjs:84
+  } catch (e) { await shot(p, `failed-${passed+1}`); throw new Error(`${name}: ${e.message}`, {cause:e}); }
+                                                           ^
+
+Error: browser game build time preserves older mirror metadata and leaves absent metadata unknown: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')[22m
+[2m    - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not stable[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is not stable[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - element is outside of the viewport[22m
+[2m  55 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - element is outside of the viewport[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at check (file:///workspace/PlayLink-source/desktop/tests/ui.mjs:84:60)
+    at async checkGameBuildTime (file:///workspace/PlayLink-source/desktop/tests/game-build-time.mjs:101:3)
+    at async file:///workspace/PlayLink-source/desktop/tests/ui.mjs:801:3 {
+  [cause]: locator.click: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')[22m
+  [2m    - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>[22m
+  [2m  - attempting click action[22m
+  [2m    2 × waiting for element to be visible, enabled and stable[22m
+  [2m      - element is not stable[22m
+  [2m    - retrying click action[22m
+  [2m    - waiting 20ms[22m
+  [2m    - waiting for element to be visible, enabled and stable[22m
+  [2m    - element is not stable[22m
+  [2m  2 × retrying click action[22m
+  [2m      - waiting 100ms[22m
+  [2m      - waiting for element to be visible, enabled and stable[22m
+  [2m      - element is visible, enabled and stable[22m
+  [2m      - scrolling into view if needed[22m
+  [2m      - done scrolling[22m
+  [2m      - element is outside of the viewport[22m
+  [2m  55 × retrying click action[22m
+  [2m       - waiting 500ms[22m
+  [2m       - waiting for element to be visible, enabled and stable[22m
+  [2m       - element is visible, enabled and stable[22m
+  [2m       - scrolling into view if needed[22m
+  [2m       - done scrolling[22m
+  [2m       - element is outside of the viewport[22m
+  [2m  - retrying click action[22m
+  [2m    - waiting 500ms[22m
+  
+      at close (/workspace/PlayLink-source/desktop/tests/game-build-time.mjs:19:50)
+      at async check.gameCatalog (/workspace/PlayLink-source/desktop/tests/game-build-time.mjs:106:5)
+      at async check (/workspace/PlayLink-source/desktop/tests/ui.mjs:81:5)
+      at async checkGameBuildTime (/workspace/PlayLink-source/desktop/tests/game-build-time.mjs:101:3)
+      at async file:///workspace/PlayLink-source/desktop/tests/ui.mjs:801:3 {
+    log: [
+      "  - waiting for locator('dialog.game-player[open]').locator('[data-close-game]')",
+      '    - locator resolved to <button type="button" data-close-game="">← 返回游戏列表</button>',
+      '  - attempting click action',
+      '    2 × waiting for element to be visible, enabled and stable',
+      '      - element is not stable',
+      '    - retrying click action',
+      '    - waiting 20ms',
+      '    - waiting for element to be visible, enabled and stable',
+      '    - element is not stable',
+      '  2 × retrying click action',
+      '      - waiting 100ms',
+      '      - waiting for element to be visible, enabled and stable',
+      '      - element is visible, enabled and stable',
+      '      - scrolling into view if needed',
+      '      - done scrolling',
+      '      - element is outside of the viewport',
+      '  55 × retrying click action',
+      '       - waiting 500ms',
+      '       - waiting for element to be visible, enabled and stable',
+      '       - element is visible, enabled and stable',
+      '       - scrolling into view if needed',
+      '       - done scrolling',
+      '       - element is outside of the viewport',
+      '  - retrying click action',
+      '    - waiting 500ms'
+    ],
+    name: 'TimeoutError'
+  }
+}
+
+Node.js v24.22.3

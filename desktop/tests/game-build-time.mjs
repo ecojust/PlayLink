@@ -6,8 +6,12 @@ const previousBuild = '2025-01-02T03:04:05Z';
 const frameHtml = '<!doctype html><title>Game</title><script>parent.postMessage({type:"puretv:game-ready"}, "*")</script>';
 const panel = p => p.locator('dialog.game-player[open]');
 async function close(p) {
+  // Metadata can render before the frame takes focus and the fullscreen toolbar settles.
+  await p.locator('dialog.game-player[open][data-game-ready]').waitFor();
   const dialog = panel(p), handle = dialog.locator('[data-reveal-game-controls]');
-  if (await handle.isVisible()) await handle.focus();
+  // Fullscreen can settle after game-ready; every scenario using this helper opens fullscreen.
+  await handle.waitFor({state:'visible'});
+  await handle.focus();
   await dialog.locator('[data-close-game]').click();
 }
 async function assertTime(p, value, language = 'zh-CN') {

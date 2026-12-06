@@ -1,0 +1,152 @@
+
+> playlink-desktop@0.12.0 test:ui
+> node tests/ui.mjs
+
+PASS 1: browser preview never pretends to connect
+PASS 2: browser preview filters withdrawn games from an older mirror
+PASS 3: browser preview fills missing official releases and prefers the mirror for existing games
+PASS 4: English manager launches the Chinese edition from Pages while the mirror is stale
+PASS 5: browser restores original game titles and credits from a stale mirror
+PASS 6: browser opens the TV apps repository from the install page
+PASS 7: games sidebar opens the player fullscreen, routes the active socket session and returns to the card
+PASS 8: device and game MCP panels copy their own configurations to the clipboard
+PASS 9: MCP loading and errors stay in the device panel
+PASS 10: MCP loading and errors stay in the game panel
+PASS 11: local game registration displays the native validation error and lets the user repair the folder
+PASS 12: an existing local game with invalid metadata keeps desktop play and explains the disabled TV action
+PASS 13: local game deployment asks for an authorized TV before packaging
+PASS 14: local game deployment retries its local package and reports the TV install result
+PASS 15: local game installation retries a missing confirmation with the local packager
+PASS 16: local game deployment after visiting Launchers waits for its background read: continue
+PASS 17: local game deployment after visiting Launchers waits for its background read: change TV user
+PASS 18: local game deployment after visiting Launchers waits for its background read: cancel
+PASS 19: local game deployment waits for an automatic market catalog lookup
+PASS 20: local games import a web folder, show MCP setup and launch with the controller socket
+PASS 21: local games open a pending cold-start request once without a notification
+PASS 22: local games open a pending cold-start request once with a simultaneous notification
+PASS 23: game library retries a failed catalog and displays the entries returned by the server
+PASS 24: game cards show download progress, recover after failure and reuse the downloaded package
+PASS 25: game player exits with a held controller chord without reopening settings
+PASS 26: game player reports only connected controller names and updates physical and socket devices live
+PASS 27: game player lists uncalibrated physical devices without inventing a playable seat
+PASS 28: game save indicator follows pending operations, reports failures and ignores stale frames
+PASS 29: game download progress from a closed player cannot overwrite a new session
+PASS 30: games show connection state without network instructions when discovery is unavailable
+PASS 31: games show unavailable controller state without connection instructions if the listener fails
+PASS 32: games with online Android APKs download the web package and play locally with wireless controllers
+PASS 33: game covers without a published web entry are disabled and keep the TV action
+PASS 34: hosted games with a published web entry omit legacy connection instructions
+PASS 35: game deployment can retry failed APK preparation and install the requested title
+PASS 36: games cancel only the deployment requested by the closed dialog
+PASS 37: stick sensitivity opens and saves entirely with gamepad and retains keyboard controls
+PASS 38: gamepad tester recovers from read failures without reopening and cancels retries on close
+PASS 39: gamepad tester calibrates an unknown controller and saves only a complete released sequence
+PASS 40: gamepad tester cancels partial calibration when a selected controller disconnects
+PASS 41: gamepad tester follows live buttons, axes and disconnection on the games page
+PASS 42: gamepad tester shows Wi-Fi input without the browser Gamepad API and releases its session
+PASS 43: game deployment without an authorized TV explains the connection before preparing a package
+PASS 44: game deployment installs the prepared path once for the authorized user and offers Launchers on confirmation
+PASS 45: game deployment fetches an official online APK and keeps its verified installation result
+PASS 46: game deployment retries an unconfirmed APK without suggesting a launcher first
+PASS 47: game deployment cancellation during ADB preserves the reported result and never offers a second install
+PASS 48: game deployment stops before installation when preparing: cancel
+PASS 49: game deployment stops before installation when preparing: user
+PASS 50: Horizon reopens with fresh wireless sessions, a stable first frame and the existing window mode
+PASS 51: Horizon browser preview respects the current window mode and reveals game startup errors
+PASS 52: Lujiazui reopens with fresh wireless sessions, a stable first frame and the existing window mode
+PASS 53: Lujiazui browser preview respects the current window mode and reveals game startup errors
+PASS 54: Horizon cached packages without a first-frame signal still open and accept controllers
+PASS 55: game build time uses the launched package and local timezone in zh-CN
+PASS 56: game build time uses the launched package and local timezone in en
+PASS 57: game build time uses the launched package and local timezone in zh-TW
+PASS 58: game build time clears previous values and rejects missing or invalid launch metadata
+PASS 59: local game build time comes from the opened folder and does not retain a previous build
+PASS 60: browser game build time preserves older mirror metadata and leaves absent metadata unknown
+PASS 61: browser game build time trusts only its active Pages frame and clears unavailable build info
+PASS 62: browser game build time follows Emberwake to Pages even with a Chinese mirror
+PASS 63: games open fullscreen in the same browser tab and exit from the game
+PASS 64: game controls track native fullscreen changes and preserve an already-fullscreen window
+PASS 65: games remain playable in-page when fullscreen is denied and loading is slow
+PASS 66: local computer IPs are labeled independently from TV, refresh before ADB, and stay on home
+PASS 67: missing local network addresses are explicit and never replaced with sample data
+PASS 68: language and skins switch at runtime without translating app data
+PASS 69: English diagnostics translate formatted counts and retain package data
+PASS 70: MCP configuration and agent operations synchronize with the window
+PASS 71: finishing a GUI request does not clear the next agent busy state
+PASS 72: user APK sizes are explicit and missing sizes are not invented
+PASS 73: package info: keyboard icon queries the exact package, shows purpose and risk without changing selection or TV
+PASS 74: package info: protected system apps and current HOME override community low risk
+PASS 75: package info: a user app absent from the source remains unknown rather than safe
+PASS 76: package info: pending lookup is visible and network failure can be retried explicitly
+PASS 77: package info: cached guidance remains available with an explicit stale notice
+PASS 78: package info: an old response cannot replace another package or reopen a closed dialog
+PASS 79: package info: switching the selected TV invalidates pending package guidance
+PASS 80: package info: remote descriptions are rendered as text and long guidance scrolls in a small window
+PASS 81: package info: Chinese, English and Traditional Chinese retain package data and accessible controls
+PASS 82: client update: startup checks once in the background without downloading or opening a modal
+PASS 83: client update: completing a background check preserves the current input and caret
+PASS 84: client update: ordinary browser preview is disabled and demo never downloads or exits
+PASS 85: client update: manual lookup shows the exact platform package and hides the source URL
+PASS 86: client update: explicit install pins version and revision and handoff never claims completed installation
+PASS 87: client update: a current device operation blocks install without cancelling or replacing it
+PASS 88: client update: cancelling a held download waits for cleanup and leaves the current client usable
+PASS 89: client update: changed catalog rejection preserves the client and retry requires a fresh selection
+PASS 90: client update: a background network failure stays non-modal and never reports up to date
+PASS 91: client update: missing platform never offers an incorrect package or downgrade
+PASS 92: client update: unsupported platform never offers an incorrect package or downgrade
+PASS 93: client update: older repository version never offers an incorrect package or downgrade
+PASS 94: client update: closing and reopening a pending check reuses it and late results never reopen a closed dialog
+PASS 95: client update: previous installer failure is visible and untrusted diagnostic text remains plain text
+PASS 96: client update: localized update details stay usable in a compact window and all themes
+PASS 97: all long lists scroll internally while top actions and surrounding content stay fixed
+PASS 98: unsupported launcher has no layout button or screenshot controls
+PASS 99: current launcher opens a global canvas with independent home and apps layouts
+PASS 100: canvas drag reorders cards and cancel never writes to TV
+PASS 101: system information is visible at home and connection controls stay only there
+PASS 102: removed live view and pairing are absent
+PASS 103: launcher APK installs on the same page and sidecar previews remain read-only
+PASS 104: one pending APK installs independently and leaves the other rows
+PASS 105: pending APKs install inside app management and new apps become layout choices
+PASS 106: partial installation removes only successful paths and retains failures
+PASS 107: connecting stays at home and immediately presents system information
+PASS 108: official ADB setup requires explicit license consent and configures automatically
+PASS 109: ADB download failure stays unconfigured and can be retried
+PASS 110: ADB download cancellation retains setup controls and does not show success
+PASS 111: ADB ready status prevents redundant setup and connected TVs prevent switching
+PASS 112: missing ADB offers download while a verified cache is reused offline
+PASS 113: ready ADB can be forcibly re-downloaded with consent and fresh download progress
+PASS 114: failed forced download retains current ADB and allows a retry
+PASS 115: cancelled forced download keeps ready ADB and the original path
+PASS 116: unsupported online setup keeps manual ADB selection available
+PASS 117: installed/enabled/recoverable filters, search and protected components
+PASS 118: cancel confirmation sends no mutation; confirmed disable sends exact target
+PASS 119: external APK picker appends/deduplicates; installs only selected paths after confirmation
+PASS 120: launcher selection and original HOME recovery
+PASS 121: failed mutation shows error and retains actual package state
+PASS 122: partial batch failure is not reported as success
+PASS 123: host validation and no browser persistence
+PASS 124: native remembered address prefills without connecting and failures retain edits with localized guidance
+PASS 125: different subnets warn before connecting and cancellation sends no ADB request
+PASS 126: a matching second adapter or a wider subnet connects without a warning
+PASS 127: unavailable subnet information does not prevent an otherwise valid connection
+PASS 128: selecting a layout tile reveals its real app independently of its custom name and icon
+PASS 129: scene JSON positions every control and tile, supports geometry, visibility, background and drag
+PASS 130: v4 uses editable users and immutable system nodes with a top toolbar and raw JSON viewer
+PASS 131: v4 marquee selects only user blocks and batch alignment/distribution changes only their frames
+PASS 132: v4 backgrounds are independent and never tile on hover; navigation comes from JSON
+PASS 133: top toolbar adds a v4 app block without modern UUID APIs and preserves its package action
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/workspace/PlayLink-source/tv-apps/launcher/puretv/layout.example.json'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async file:///workspace/PlayLink-source/desktop/tests/ui.mjs:1672:33 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/PlayLink-source/tv-apps/launcher/puretv/layout.example.json'
+}
+
+Node.js v24.22.3

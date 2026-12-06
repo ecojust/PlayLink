@@ -32,3 +32,11 @@ node android/tests/browser-controls.mjs
 `9f36c4b` 的Android TV模拟器可启动应用，但搜索的Activity IME可见性断言失败，见[原始日志](ci-ime-first-failure.log)。这不能单独区分WebView输入连接问题与浮动IME的观测差异；现改用原生EditText搜索对话框，检查真实IME窗口、输入提交和分层返回，最终结果待新的原生CI验证。
 
 原生搜索取消后DOM焦点恢复复验：新增`search-cancel`事件仅在TV库页明确聚焦搜索框，保持原查询不变；游戏中忽略该事件。提交/取消都由原生对话框关闭、恢复WebView焦点后再通知网页。浏览器模拟对话框期间DOM失焦再关闭，验证恢复搜索焦点及原查询、提交首个结果焦点、游戏iframe不被取消事件抢焦点；TV8组及手机版完整浏览器回归均通过。修改前的[结果](browser-before-cancel-focus.json)、[脚本](browser-before-cancel-focus.mjs)和[收据](browser-before-cancel-focus-hashes.json)保留；原生IME及返回行为仍以真实模拟器结果为准。
+
+## 原生搜索最终复验
+
+`e0887da4815ea7e6a08f672e7580e7ad5df41313`两路Android TV仪器测试均通过：[独立流程47681859284](https://github.com/ecojust/PlayLink/actions/runs/47681859284) job146185207095、[统一流程47681859323](https://github.com/ecojust/PlayLink/actions/runs/47681859323) job146185129823。手机/电视编译、单元测试、lint及浏览器回归也通过。
+
+真实API36 Android TV模拟器完成Leanback安装启动、方向键设置、可见系统IME、输入discard后两层返回取消、输入neon提交并聚焦结果、灵敏度保存/重启恢复/取消和库页返回退出。此处“真实”指运行Android系统的模拟器及实际原生按键、输入法和APK；没有实体电视/手柄测试。保留[该TV作业原始日志](ci-e088-tv-success.log)。最终正式签名包与发布验证见桌面发布证据。
+
+前一提交的[取消焦点失败注释](ci-search-cancel-annotations.json)及[独立流程完整失败日志](ci-search-cancel-full.log)、模拟器准备阶段[ADB断连日志](ci-emulator-adb-failure.log)保留。Launcher的[首次](ci-launcher-maven-rate-limit.log)和[e088重验](ci-launcher-e088-maven-rate-limit.log)均因Maven HTTP429失败，分别原样重跑失败作业，未据此更换依赖或改产品。
