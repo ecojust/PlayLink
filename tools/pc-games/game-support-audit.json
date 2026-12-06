@@ -269,6 +269,31 @@
       "status": "passed",
       "tests": 107,
       "scope": "最终SDK、输入、菜单和30款存档相关回归；Kaboom最终模式门控另过4项定向回归。"
+    },
+    "long_wind_packaged_browser": {
+      "kind": "packaged_browser_with_stepped_frames",
+      "status": "passed",
+      "browser_driver": "tools/pc-games/qa/long-wind-checkpoint.mjs",
+      "scope": "实际完整资源入口：Enter开始，触发SDK30秒定时回调保存，重载后键盘选择新章节、模拟手柄LEFT/A选择继续，原生同一波次以暂停状态恢复；无JS或缺失资源错误。原生rAF分步执行，未测试真实帧率或实体手柄。",
+      "games": [
+        "long-wind"
+      ],
+      "physicalControllerTested": false,
+      "temporary_evidence": "/tmp/playlink-long-wind-checkpoint-stepped/evidence.json"
+    },
+    "client_ci": {
+      "kind": "github_actions",
+      "status": "platform_jobs_passed",
+      "run_url": "https://github.com/ecojust/PlayLink/actions/runs/47658671972",
+      "source_commit": "996ea18d2c76b8e8b6e747588a82065c5d77aba4",
+      "platforms": [
+        "linux-x64",
+        "windows-x64",
+        "macos-x64",
+        "macos-arm64"
+      ],
+      "scope": "四平台输入/存档回归及客户端安装包作业通过；Linux完整UI/MCP通过，两种Mac升级安装、DMG签名与安装后启动通过。工作流的后续offline-TV作业单独运行，不计为实体手柄验证。",
+      "physicalControllerTested": false
     }
   },
   "games": [
@@ -1583,7 +1608,8 @@
           "真实 Hello Kitty / Switch 手柄及各平台设备映射未在本环境验证。"
         ],
         "executed_evidence": [
-          "sdk"
+          "sdk",
+          "long_wind_packaged_browser"
         ],
         "suitability_reason": "Movement, action and menu navigation can be expressed with sticks, buttons and explicit menu focus."
       },
@@ -1591,7 +1617,8 @@
         "pre_change_save_evidence": "assets/levels-CVRJG1Og.js l()/u() read/write wx.levels completed-level Set; wx.quality and wx.volume are preferences.",
         "executed_evidence": [
           "wave_story_save",
-          "long_wind_menu_browser"
+          "long_wind_menu_browser",
+          "long_wind_packaged_browser"
         ],
         "period_ms": 30000,
         "status": "implemented_progress_checkpoint",
