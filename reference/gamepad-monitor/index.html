@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手柄输入监控</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#182742;background:#eef2f9}*{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:auto;padding:32px 20px}header,section{background:white;padding:20px 24px;border-radius:16px;margin:0 0 14px}h1{margin:0;font-size:clamp(25px,5vw,40px)}h2{margin:0 0 16px;font-size:19px}header{border-top:5px solid #455ba8}p{margin:12px 0 0;color:#43516c}select,button{font:inherit;max-width:100%;padding:6px 10px}select{margin-top:12px}#buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.key{display:grid;gap:5px;border:1px solid #ccd4e4;border-bottom-width:4px;border-radius:9px;padding:9px;background:#f6f8fd}.key.on{background:#334797;color:white;border-color:#243678;transform:translateY(2px)}.key b{font:700 20px ui-monospace,monospace}.key small{font-variant-numeric:tabular-nums}.axis{display:grid;grid-template-columns:65px 1fr 65px;gap:14px;align-items:center;margin:12px 0}.rail{height:10px;background:linear-gradient(90deg,#dce3f4 49.7%,#8391aa 50%,#dce3f4 50.3%);position:relative;border-radius:5px}.dot{position:absolute;top:-3px;width:7px;height:16px;background:#4358ab;border-radius:3px;transform:translateX(-50%)}output{font:15px ui-monospace,monospace}.bar{display:flex;align-items:center;justify-content:space-between}.bar h2{margin:0}ol{padding-left:0;list-style:none;margin-bottom:0}li{padding:6px 0;border-bottom:1px solid #e2e7f0;font-variant-numeric:tabular-nums}button{border:1px solid #ccd4e4;border-radius:7px;background:white;color:inherit}section[hidden],select[hidden]{display:none}
+</style>
+<main><header><h1>手柄输入监控</h1><p id="status" role="status">请让窗口保持在前台，然后按一下手柄上的实体键。</p><select hidden id="pick" aria-label="选择手柄"></select></header>
+<section hidden id="panel"><h2>按键</h2><div id="buttons"></div></section>
+<section hidden id="analog"><h2>摇杆与模拟轴</h2><div id="axes"></div></section>
+<section><div class="bar"><h2>按键记录</h2><button id="clear">清空记录</button></div><ol id="log"></ol></section></main>
+<script>
+const $=id=>document.getElementById(id);
+const names=['下脸键','右脸键','左脸键','上脸键','左肩键','右肩键','左扳机','右扳机','左菜单键','右菜单键','左摇杆按键','右摇杆按键','方向上','方向下','方向左','方向右','主菜单'];
+const create=(tag,parent,txt='')=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};
+let signature='',device='',keys=[],axes=[];
+function note(txt){
+ const row=document.createElement('li');row.textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false})+'　'+txt;
+ $('log').prepend(row);while($('log').children.length>60)$('log').lastChild.remove();
+}
+$('clear').onclick=()=>$('log').replaceChildren();
+function setup(p){
+ keys=[];axes=[];$('buttons').replaceChildren();$('axes').replaceChildren();
+ $('panel').hidden=!p;$('analog').hidden=!p?.axes.length;
+ if(!p){$('status').textContent='等待手柄。请让窗口保持在前台，按一下实体键。';return}
+ $('status').textContent=p.id+' · '+(p.mapping==='standard'?'标准布局':'原始编号')+' · '+p.buttons.length+' 个按钮';
+ p.buttons.forEach((b,i)=>{
+  const tile=create('div',$('buttons'));tile.className='key';create('b',tile,'B'+i);
+  create('span',tile,p.mapping==='standard'&&names[i]?names[i]:'按钮 '+i);
+  keys.push({tile,info:create('small',tile),down:false,count:0,start:null});
+ });
+ p.axes.forEach((_,i)=>{
+  const row=create('div',$('axes'));row.className='axis';create('span',row,'轴 '+i);
+  const rail=create('div',row);rail.className='rail';const dot=create('i',rail);dot.className='dot';
+  axes.push({dot,out:create('output',row)});
+ });
+}
+function frame(now){
+ let pads;
+ try{pads=Array.from(navigator.getGamepads()).filter(p=>p&&p.connected)}catch{
+  $('status').textContent='浏览器无法读取手柄。请在 Chrome 中直接打开这个本地页面。';return}
+ const list=JSON.stringify(pads.map(p=>[p.index,p.id]));
+ if(list!==signature){
+  signature=list;const previous=$('pick').value;$('pick').replaceChildren();
+  for(const p of pads){const opt=create('option',$('pick'),p.id+' (#'+p.index+')');opt.value=p.index}
+  if(pads.some(p=>String(p.index)===previous))$('pick').value=previous;
+  $('pick').hidden=pads.length<2;
+ }
+ const p=pads.find(p=>String(p.index)===$('pick').value);
+ const id=p?JSON.stringify([p.index,p.id,p.buttons.length,p.axes.length]):'-';
+ if(id!==device){if(device&&device!=='-')note('结束上一手柄监控');device=id;setup(p)}
+ if(p){
+  p.buttons.forEach((b,i)=>{
+   const k=keys[i];
+   if(b.pressed!==k.down){
+    k.down=b.pressed;k.tile.classList.toggle('on',k.down);
+    if(k.down){k.count++;k.start=now;note('B'+i+'　按下')}
+    else{note('B'+i+'　松开 · '+Math.round(now-k.start)+' ms')}
+   }
+   const label=(k.down?'按下':'松开')+' · '+k.count+' 次 · '+b.value.toFixed(2);
+   if(k.info.textContent!==label)k.info.textContent=label;
+  });
+  p.axes.forEach((v,i)=>{const a=axes[i],value=v.toFixed(3);if(a.out.textContent!==value){a.out.textContent=value;a.dot.style.left=((1+v)*50)+'%'}});
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></html>
