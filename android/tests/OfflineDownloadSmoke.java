@@ -10,12 +10,21 @@ import java.nio.file.Files;
 public final class OfflineDownloadSmoke {
     private OfflineDownloadSmoke() { }
 
+    static JSONObject readCatalog(File file) throws java.io.IOException {
+        JSONObject catalog = new JSONObject(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+        // Match GameLibraryService's bundled catalog: a PR's new hashes may not
+        // exist on the mirror or master yet. Keep explicitly pinned custom inputs.
+        if (catalog.optString("sourceCommit", "").isEmpty()) {
+            catalog.put("sourceCommit", BuildConfig.GAME_SOURCE_REVISION);
+        }
+        return catalog;
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length != 3) {
             throw new IllegalArgumentException("Expected catalog.json, store directory and receipt.json paths");
         }
-        JSONObject catalog = new JSONObject(new String(
-                Files.readAllBytes(new File(args[0]).toPath()), StandardCharsets.UTF_8));
+        JSONObject catalog = readCatalog(new File(args[0]));
         File storeRoot = new File(args[1]);
         File receiptFile = new File(args[2]).getAbsoluteFile();
         Files.createDirectories(receiptFile.getParentFile().toPath());

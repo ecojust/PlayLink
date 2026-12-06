@@ -102,6 +102,42 @@ public class OfflineGameStoreTest {
         assertArrayEquals(fixture.files.get("web/demo/tv.html"), Files.readAllBytes(new File(installed, "web/demo/tv.html").toPath()));
     }
 
+    @Test public void liveProbeUsesBuildRevisionWhenPublishedSourcesAreStale() throws Exception {
+        Fixture fixture = new Fixture("entry from the current branch");
+        File catalogFile = temporary.newFile("catalog.json");
+        Files.writeString(catalogFile.toPath(), fixture.catalog.toString(), StandardCharsets.UTF_8);
+        JSONObject catalog = OfflineDownloadSmoke.readCatalog(catalogFile);
+        List<String> urls = new ArrayList<>();
+        OfflineGameStore.Source good = fixture.source(new AtomicInteger());
+        String pinned = "https://raw.githubusercontent.com/ecojust/PlayLink/"
+                + BuildConfig.GAME_SOURCE_REVISION + "/game-library/";
+        File root = temporary.newFolder();
+        OfflineGameStore store = new OfflineGameStore(root, catalog, url -> {
+            urls.add(url);
+            if (url.startsWith(pinned)) return good.open(url);
+            return new ByteArrayInputStream(new byte[]{0}); // mirror/master still have an older release
+        });
+        File installed = store.prepare("demo", () -> false, null);
+        assertEquals(6, urls.size());
+        assertEquals(3, urls.stream().filter(url -> url.startsWith(pinned)).count());
+        for (Map.Entry<String, byte[]> file : fixture.files.entrySet()) {
+            assertArrayEquals(file.getValue(), Files.readAllBytes(new File(installed, file.getKey()).toPath()));
+        }
+        OfflineGameStore offline = new OfflineGameStore(root, catalog, url -> {
+            throw new AssertionError("Pinned download cache attempted network access");
+        });
+        assertEquals(installed, offline.prepare("demo", () -> false, null));
+    }
+
+    @Test public void liveProbePreservesExplicitCustomCatalogRevision() throws Exception {
+        Fixture fixture = new Fixture("custom entry");
+        String revision = "0123456789abcdef0123456789abcdef01234567";
+        fixture.catalog.put("sourceCommit", revision);
+        File catalogFile = temporary.newFile("custom-catalog.json");
+        Files.writeString(catalogFile.toPath(), fixture.catalog.toString(), StandardCharsets.UTF_8);
+        assertEquals(revision, OfflineDownloadSmoke.readCatalog(catalogFile).getString("sourceCommit"));
+    }
+
     @Test public void wrongSameLengthHashNeverBecomesInstalled() throws Exception {
         Fixture fixture = new Fixture("entry");
         File root = temporary.newFolder();

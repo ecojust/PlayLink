@@ -118,6 +118,13 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: git config --global core.longpaths true
       - uses: actions/checkout@v4
+        with:
+          # Archived QA reports are large and are not build inputs; keep all sources and test fixtures.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/reference/docs/
+            !/reference/joystick-games/*/docs/
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
