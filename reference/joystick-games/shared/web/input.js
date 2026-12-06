@@ -52,7 +52,8 @@ export function createInputReducer() {
       }
       previous = buttons; source = nextSource; epoch = nextEpoch; resetPending = false;
       if (player) hasSeenController = true;
-      return { buttons, pressed, released, connected: !!player, transport: player?.transport || null, cancelled, players: copy(players), source };
+      const aim = value => !quarantine && active && Number.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 0;
+      return { aimX: aim(player?.aimX), aimY: aim(player?.aimY), buttons, pressed, released, connected: !!player, transport: player?.transport || null, cancelled, players: copy(players), source };
     }
   };
 }

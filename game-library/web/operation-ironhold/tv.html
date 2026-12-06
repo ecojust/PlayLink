@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><script src="../playlink-gamepad.js"></script><script>const playLinkPCConfig={"alias": null, "gameKit": false};</script><script src="../web-host.js"></script><script src="../pc-bridge.js"></script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>铁垒行动</title>
@@ -4922,7 +4923,7 @@ let mouseDX=0, mouseDY=0;
 const SENS = 0.0022;
 let sensScale = 1;              // shrinks with ADS zoom so aim stays 1:1 on screen
 
-let mouseFiring = false, keyFiring = false, pad = {};
+let mouseFiring = false, keyFiring = false, pad = {}, padAim = {x:0, y:0};
 function trigger() {
   const held = mouseFiring || keyFiring || !!pad.A;
   if (held && !player.triggerHeld) player.clickBuf = 0.12;
@@ -4932,7 +4933,7 @@ function trigger() {
 function clearControls() {
   for (const code of Object.keys(keys)) delete keys[code];
   mouseDX = mouseDY = 0;
-  pad = {}; keyFiring = mouseFiring = false;
+  pad = {}; padAim = {x:0, y:0}; keyFiring = mouseFiring = false;
   player.triggerHeld = false; player.triggerReleased = true;
   player.clickBuf = 0; player.spaceEdge = false;
 }
@@ -6634,8 +6635,8 @@ function frame(now){
   if (G.running) {
     const turn = Number(!!(keys.ArrowRight || pad.RIGHT)) - Number(!!(keys.ArrowLeft || pad.LEFT));
     const tilt = Number(!!(keys.ArrowDown || (pad.B && pad.DOWN))) - Number(!!(keys.ArrowUp || (pad.B && pad.UP)));
-    mouseDX += turn * dt * 1.85 / SENS;
-    mouseDY += tilt * dt * 1.35 / SENS;
+    mouseDX += (turn + padAim.x) * dt * 1.85 / SENS;
+    mouseDY += (tilt + padAim.y) * dt * 1.35 / SENS;
   }
   const mdx = mouseDX, mdy = mouseDY;
 
@@ -6739,7 +6740,7 @@ function frame(now){
 window.attachIronhold({
   cancel: pauseGame,
   playing: () => G.running,
-  input({buttons, pressed, cancelled}) {
+  input({buttons, pressed, cancelled, aimX = 0, aimY = 0}) {
     if (cancelled) return;
     if (pressed.START) { menuAction(); return; }
     if (!G.running) return;
@@ -6747,6 +6748,7 @@ window.attachIronhold({
     if (pressed.X) player.spaceEdge = true;
     if (pressed.Y) switchWeapon((player.weapon + 1) % WEAPONS.length);
     pad = buttons;
+    padAim = {x: Math.abs(aimX) > .04 ? aimX : 0, y: Math.abs(aimY) > .04 ? aimY : 0};
     trigger();
   },
   observe() {

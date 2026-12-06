@@ -65,9 +65,12 @@
   }
 
   function mappedPlayer(player, buttons, cancelSeq) {
+    const pad = player.gamepad && PlayLinkGamepad.getGamepads()[player.gamepad.index];
+    const aim = axis => foreground && player.inputActive !== false && player.connected
+      ? Math.max(-1, Math.min(1, Number(pad ? pad.axes[axis] : player[axis === 2 ? 'aimX' : 'aimY']) || 0)) : 0;
     return {...player, buttons, inputActive: foreground, cancelSeq,
       x: Number(buttons.RIGHT) - Number(buttons.LEFT),
-      y: Number(buttons.DOWN) - Number(buttons.UP), aimX: 0, aimY: 0,
+      y: Number(buttons.DOWN) - Number(buttons.UP), aimX: aim(2), aimY: aim(3),
       a: buttons.A || ((!!alias || gameKit) && buttons.X),
       b: buttons.B || (gameKit && buttons.Y), start: buttons.START, select: !gameKit && buttons.Y};
   }

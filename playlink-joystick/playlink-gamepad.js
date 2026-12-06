@@ -418,7 +418,41 @@ SOFTWARE.
         inputActive: state.inputEnabled !== false && p.inputActive !== false})) : [];
   }
 
-  function getGamepads() {
+  // Only analog game input is shaped. Menu/action readers use the original axes,
+  // and mouse/keyboard events never pass through this transform.
+  const sensitivityParams = typeof URLSearchParams !== 'undefined' && typeof location !== 'undefined'
+    ? new URLSearchParams(location.search) : {get: () => null};
+  const sensitivityValue = key => {
+    const value = Number(sensitivityParams.get(key) || 1);
+    return Number.isFinite(value) ? Math.max(.25, Math.min(2, value)) : 1;
+  };
+  const sensitivity = Object.freeze({
+    move: sensitivityValue('playlinkMoveSensitivity'),
+    aim: sensitivityValue('playlinkAimSensitivity'),
+  });
+  function shapeGamepad(pad) {
+    if (!pad || (sensitivity.move === 1 && sensitivity.aim === 1)) return pad;
+    const axes = Array.from(pad.axes);
+    for (const [index, gain] of [[0, sensitivity.move], [2, sensitivity.aim]]) {
+      if (gain === 1 || index >= axes.length) continue;
+      const length = Math.hypot(axes[index] || 0, axes[index + 1] || 0);
+      // Do not amplify small resting-stick noise when increasing sensitivity.
+      if (length <= .15) {
+        axes[index] = 0;
+        if (index + 1 < axes.length) axes[index + 1] = 0;
+        continue;
+      }
+      // Shape travel radially so absolute-aim games retain the stick's direction.
+      // Diagonal full travel stays at its original maximum, including square gates.
+      const scale = length > 0 && length < 1 ? Math.pow(length, 1 / gain) / length : 1;
+      axes[index] *= scale;
+      if (index + 1 < axes.length) axes[index + 1] *= scale;
+    }
+    return {id: pad.id, index: pad.index, mapping: pad.mapping, connected: pad.connected,
+      timestamp: pad.timestamp, buttons: pad.buttons, vibrationActuator: pad.vibrationActuator, axes};
+  }
+  function getSensitivity() { return sensitivity; }
+  function getGamepads(raw = false) {
     if (managedGamepads) {
       const pads = [];
       const active = rawFocused && managerInputActive !== false && !(typeof document !== 'undefined' && document.hidden);
@@ -429,11 +463,13 @@ SOFTWARE.
             pressed: enabled && button.pressed === true, touched: enabled && button.touched === true,
             value: enabled ? button.value : 0}))};
       }
-      return Array.from(pads, pad => pad || null);
+      return Array.from(pads, pad => pad ? (raw ? pad : shapeGamepad(pad)) : null);
     }
-    try { return nativePads ? Array.from(nativePads()) : []; }
+    try { return nativePads ? Array.from(nativePads(), pad => raw ? pad : shapeGamepad(pad)) : []; }
     catch { return []; }
   }
+
+  if (sensitivity.move !== 1 || sensitivity.aim !== 1) installNativeGamepadFacade();
 
   // Hybrid ports keep their analog driving/aiming map and use this only for menus.
   // Sample every frame, including gameplay, so a held pause/confirm never becomes
@@ -444,7 +480,7 @@ SOFTWARE.
     const menuButtons = new Set(Object.values(indexes));
     const identity = pad => JSON.stringify([pad.index, pad.id]);
     function sample(frame, menu) {
-      const pads = getGamepads().filter(pad => pad?.connected && pad.mapping === 'standard');
+      const pads = getGamepads(true).filter(pad => pad?.connected && pad.mapping === 'standard');
       const currentIdentities = pads.map(identity).join('|');
       if (currentIdentities !== identities) { previous = {}; blocked.clear(); identities = currentIdentities; }
       const buttons = Object.fromEntries(keys.map(key => [key, false]));
@@ -488,7 +524,7 @@ SOFTWARE.
     let session = 0;
     return function sample(reserved, active) {
       if (managedGamepads) { seats.clear(); return []; }
-      const devices = getGamepads().filter(p => p && p.connected && p.mapping === 'standard');
+      const devices = getGamepads(true).filter(p => p && p.connected && p.mapping === 'standard');
       for (const [index, seat] of seats) {
         if (reserved.has(seat.id) || !devices.some(d => d.index === index && d.id === seat.controllerId)) {
           seats.delete(index);
@@ -502,7 +538,7 @@ SOFTWARE.
           let id = 1;
           while (taken.has(id)) id++;
           taken.add(id);
-          seat = {id, controllerId: device.id, session: 'system-' + (++session), blocked: new Set()};
+          seat = {id, controllerId: device.id, session: 'system-' + (++session), blocked: new Set(), aimBlocked: true};
           seats.set(device.index, seat);
         }
         const buttons = {};
@@ -517,7 +553,12 @@ SOFTWARE.
           else if (!active || baseline) seat.blocked.add(key);
           buttons[key] = active && buttons[key] && !seat.blocked.has(key);
         }
-        return {id: seat.id, controllerId: seat.controllerId, session: seat.session, index: device.index,
+        const shaped = shapeGamepad(device);
+        if (Math.hypot(device.axes[2] || 0, device.axes[3] || 0) < .15) seat.aimBlocked = false;
+        if (!active) seat.aimBlocked = true;
+        const aimEnabled = active && !seat.aimBlocked;
+        return {aimX: aimEnabled ? (shaped.axes[2] || 0) : 0, aimY: aimEnabled ? (shaped.axes[3] || 0) : 0,
+          id: seat.id, controllerId: seat.controllerId, session: seat.session, index: device.index,
           connected: true, transport: 'gamepad', buttons};
       });
     };
@@ -782,6 +823,6 @@ SOFTWARE.
     }};
   }
 
-  window.PlayLinkGamepad = Object.freeze({keys, connect, getGamepads, createMenuReader, createSystemReader, subscribeHost, readSave, writeSave, createAutosave});
+  window.PlayLinkGamepad = Object.freeze({keys, connect, getSensitivity, getGamepads, createMenuReader, createSystemReader, subscribeHost, readSave, writeSave, createAutosave});
   window.PureTVGamepad = window.PlayLinkGamepad; // Games built with earlier SDK releases.
 })();

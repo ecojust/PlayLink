@@ -207,6 +207,8 @@ function updatePlayer(dt){
  if(keys.has('ArrowLeft'))player.yaw+=dt*1.65;if(keys.has('ArrowRight'))player.yaw-=dt*1.65;
  const steer=pad.B?0:Number(pad.LEFT)-Number(pad.RIGHT);
  player.yaw+=steer*dt*(pad.X ? .82 : 1.95)*settings.sensitivity;
+ player.yaw-=padAim.x*dt*1.95*settings.sensitivity;
+ player.pitch=clamp(player.pitch-padAim.y*dt*.94*settings.sensitivity,-1.48,1.48);
  if(pad.X&&!pad.B)player.pitch=clamp(player.pitch+dt*(Number(pad.UP)-Number(pad.DOWN))*.94*settings.sensitivity,-1.48,1.48);
  const crouchInput=keys.has('ControlLeft')||keys.has('ControlRight')||keys.has('KeyC')||(pad.B&&pad.DOWN),shift=keys.has('ShiftLeft')||keys.has('ShiftRight');
  // Releasing the key under a low ceiling still leaves a crouched body. Use
@@ -371,7 +373,7 @@ window.addEventListener('resize',()=>{backgroundDirty=true;camera.aspect=innerWi
 function diagnosticState(){return{version:'8.1.1',intro:intro.state,ready:ui.isReady,phase,paused,locked,awaitingLock,inputSuspended:input.suspended,mode:config.mode,time,scores:rules?.scores,rulePhase:rules?.phase,round:rules?.round,timeRemaining:rules?.timeRemaining,fps:Math.round(fps),player:player&&{id:player.id,position:player.position.toArray(),health:player.health,maxHealth:player.maxHealth,standingHeight:player.standingHeight,height:player.height,armor:player.armor,stamina:player.stamina,alive:player.alive,ammo:player.ammo,reserve:player.reserve,weapon:player.weaponId,fireMode:player.fireMode,credits:player.credits,utility:player.utility,kills:player.kills,deaths:player.deaths,grounded:player.grounded,crouched:player.crouched,taunting:isTaunting(player,time),taunt:getArtistTaunt(player).name,tauntReadyIn:Math.max(0,(player.nextTauntAt||0)-time)},actors:actors.map(a=>({id:a.id,name:a.name,role:a.role,team:a.team,position:a.position.toArray(),health:a.health,maxHealth:a.maxHealth,standingHeight:a.standingHeight,artistName:a.artistName,armor:a.armor,alive:a.alive,kills:a.kills,deaths:a.deaths,ammo:a.ammo,taunting:isTaunting(a,time),taunt:a.tauntId,bot:a.botState})),objectives:objectives.map(o=>({id:o.id,owner:o.owner,progress:o.progress,contested:o.contested})),utility:utility.getState(),sprays:sprays.getState(),shotCount,hitCount,respawnCount,...renderedMetrics};}
 window.vanGoghStrike={get state(){return diagnosticState();}};
 
-const pad = {};
+const pad = {}, padAim = {x:0,y:0};
 const blocked = new Set();
 let reloadTap=false;
 const host = createController({keyboard:true,width:168,onCancel:pauseForFocusLoss,onSuspend:pauseForFocusLoss});
@@ -380,6 +382,7 @@ const webglVersion = gl.getParameter(gl.VERSION);
 let lastPublish = -Infinity;
 
 function blockHeld() {
+ padAim.x=padAim.y=0;
  reloadTap=false;
  for (const [key, down] of Object.entries(host.peek().buttons)) {
   if (down) blocked.add(key);
@@ -402,6 +405,9 @@ window.JoystickGameQA=Object.freeze({snapshot});
 function pollController(now) {
  if(document.getElementById('fatal-error').hidden===false)return;
  const frame=host.poll(), {buttons,pressed}=frame;
+ const aiming=controlsReady()&&!frame.cancelled&&!document.hidden;
+ padAim.x=aiming&&Math.abs(frame.aimX||0)>.04?frame.aimX:0;
+ padAim.y=aiming&&Math.abs(frame.aimY||0)>.04?frame.aimY:0;
  for(const [key,down] of Object.entries(buttons)) {
   if(!down)blocked.delete(key);
   pad[key]=down&&!blocked.has(key);

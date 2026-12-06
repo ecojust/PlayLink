@@ -210,3 +210,23 @@ test('last-track driving and solder-and-rain cursor receive exclusive mapped hos
     assert.equal(pc.gamepads()[0].id, 'Mapped pad');
   }
 });
+
+test('snapshot shooters retain analog aim for local and managed pads and clear it on focus loss', () => {
+  const raw = {id:'Dual stick', index:0, mapping:'standard', connected:true, axes:[0,0,0,0],
+    buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
+  const pc = desktop('standalone', 'cf-transport-ship', [raw]);
+  pc.snapshot();
+  raw.axes[2] = .37; raw.axes[3] = -.24;
+  assert.equal(pc.snapshot().players[0].aimX, .37);
+  pc.listeners.blur();
+  assert.equal(pc.snapshot().players[0].aimX, 0);
+  pc.listeners.focus();
+  assert.equal(pc.snapshot().players[0].aimX, 0, 'Held axis stays blocked after focus returns');
+  raw.axes[2] = raw.axes[3] = 0; pc.snapshot();
+  raw.axes[2] = .37;
+  assert.equal(pc.snapshot().players[0].aimX, .37);
+  pc.event(0, [{...player(1), transport:'gamepad', gamepad:raw}], {systemGamepads:true});
+  assert.equal(pc.snapshot().players[0].aimX, .37);
+  pc.event(1, [{...player(1), transport:'gamepad', inputActive:false, gamepad:raw}], {systemGamepads:true});
+  assert.equal(pc.snapshot().players[0].aimX, 0);
+});

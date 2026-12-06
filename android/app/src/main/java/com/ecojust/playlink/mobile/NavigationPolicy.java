@@ -14,7 +14,8 @@ final class NavigationPolicy {
     static final String GAME_ORIGIN = "https://games.playlink.local";
     private static final Pattern GAME_ID = Pattern.compile("[a-z0-9]+(?:-[a-z0-9]+)*");
     private static final Set<String> ASSETS = new HashSet<>(Arrays.asList(
-            "/index.html", "/app.js", "/controls.js", "/styles.css", "/catalog.json"));
+            "/index.html", "/app.js", "/controls.js", "/styles.css", "/catalog.json",
+            "/gamepad-settings.js", "/gamepad-settings.css"));
     private static final Set<String> SHARED_GAME_ASSETS = new HashSet<>(Arrays.asList(
             "pc-bridge.js", "playlink-gamepad.js", "web-host.css", "web-host.js"));
 

@@ -1,3 +1,4 @@
+import {checkSensitivity} from './sensitivity-ui.mjs';
 // Simulated game transport tests. Real hosted-game checks live in browser-smoke.mjs.
 import {chromium} from '../../desktop/node_modules/playwright/index.mjs';
 import {createServer} from 'node:http';
@@ -12,7 +13,7 @@ await mkdir(output, {recursive:true});
 const server = createServer(async (req, res) => {
   try {
     const name = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html';
-    if (!['index.html', 'app.js', 'controls.js', 'styles.css', 'catalog.json'].includes(name)) throw Error();
+    if (!['index.html', 'app.js', 'controls.js', 'styles.css', 'catalog.json', 'gamepad-settings.js', 'gamepad-settings.css'].includes(name)) throw Error();
     res.setHeader('Content-Type', name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : name.endsWith('.json') ? 'application/json' : 'text/html');
     res.end(await readFile(new URL(name, assets)));
   } catch { res.writeHead(404); res.end(); }
@@ -56,7 +57,7 @@ async function nativeError(kind, code, url) {
 }
 try {
   await installNativeFixture(page, catalog);
-  await page.clock.install();
+
   await page.route('https://raw.githubusercontent.com/**', route => route.abort());
   await page.route('https://ecojust.github.io/**', route => route.abort());
   await page.route(`${gameOrigin}/**`, route => {
@@ -65,10 +66,25 @@ try {
     return fulfillGame(route);
   });
   await page.goto(`http://localhost:${server.address().port}`);
+  await checkSensitivity(page, '#stick-settings-open');
+  checks.push('settings open, adjust, save and cancel via gamepad; keyboard preserved');
+  await page.locator('#stick-settings-open').tap();
+  await page.screenshot({path:output + '/stick-settings-landscape.png'});
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:output + '/stick-settings-portrait.png'});
+  await page.setViewportSize({width:915,height:412});
+  const range = page.locator('#stick-settings [data-stick=aim]');
+  await range.tap({position:{x:40,y:22}});
+  const touchValue = await range.inputValue();
+  assert.notEqual(touchValue, '1');
+  await page.locator('#stick-settings').getByRole('button', {name:'保存', exact:true}).tap();
+  checks.push('touch adjusts and saves sensitivity');
+  await page.clock.install();
   await page.locator('#search').fill('Tetris');
   await page.locator('.game-card').click();
   await page.waitForFunction(() => document.querySelector('#loading').hidden);
   let frame = page.frames().find(frame => frame.url().includes('/tetris/tv.html'));
+  assert.equal(new URL(frame.url()).searchParams.get('playlinkAimSensitivity'), touchValue);
   await frame.waitForFunction(() => window.latest?.players.length === 1);
   assert.ok(await frame.evaluate(() => Object.values(samples[0].state.players[0].buttons).every(value => !value)));
   checks.push('simulated handshake receives neutral initial state');
@@ -295,6 +311,20 @@ try {
   assert.equal(await page.locator('#touch-controls').isVisible(), true);
   await page.locator('#exit-game').click();
   checks.push('native and standard controller connection status updates in the library and player without removing the manual touch toggle');
+  await page.locator('.game-card').click();
+  await page.waitForFunction(() => document.querySelector('#loading').hidden);
+  await page.evaluate(() => {
+    window.exitPad = {id:'Exit pad', connected:true, mapping:'standard', axes:[0,0,0,0], buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
+    Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[exitPad]});
+  });
+  await page.clock.runFor(100);
+  await page.evaluate(() => { exitPad.buttons[8].pressed = exitPad.buttons[9].pressed = true; });
+  await page.clock.runFor(400);
+  assert.equal(await page.locator('#player').isVisible(), true, 'A short chord must not exit');
+  await page.clock.runFor(400);
+  assert.equal(await page.locator('#library').isVisible(), true, 'Holding BACK+START exits without touch');
+  assert.equal(await page.locator('#stick-settings').count(),0, 'Held START cannot reopen settings on exit');
+  checks.push('held BACK+START returns to library without touch and does not reopen settings');
   assert.deepEqual(errors, []);
   await writeFile(output + '/browser-controls-report.json', JSON.stringify({simulatedTransport:true, physicalPhoneTested:false, checks, errors}, null, 2) + '\n');
   console.log(JSON.stringify({simulatedTransport:true, checks, errors}, null, 2));

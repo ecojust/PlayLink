@@ -1,3 +1,4 @@
+import {sensitivityURL} from '../../android/app/src/main/assets/gamepad-settings.js';
 import './game-player.css';
 import {Channel, invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
@@ -594,7 +595,7 @@ export class Games {
         this.forward(active);
         active.frame.focus();
       }, {once:true});
-      active.frame.src = url.href;
+      active.frame.src = sensitivityURL(url.href);
     }).catch(error => {
       if (this.active === active) {
         this.status('[data-frame-status]', message(String(error)));
@@ -624,7 +625,7 @@ export class Games {
         this.player.removeAttribute('data-awaiting-game-frame');
         this.status('[data-frame-status]', t('游戏加载较慢，请检查网络。'));
       }, 25000);
-      active.frame.src = url.href;
+      active.frame.src = sensitivityURL(url.href);
     };
     if (desktop) {
       const revision = packageRevision(this.catalog!, game);

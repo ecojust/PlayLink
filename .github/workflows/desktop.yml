@@ -224,7 +224,10 @@ jobs:
               path=Path(os.environ['RUNNER_TEMP'])/name
               if path.exists():
                   message=path.read_text(errors='replace')[-14000:]
-                  print('::error::'+message.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+                  # GitHub truncates a single annotation; keep the failure tail visible.
+                  for offset in range(0, len(message), 3000):
+                      chunk=message[offset:offset+3000]
+                      print('::error::'+chunk.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
           PYTHON
       - name: Verify official Platform Tools download and offline reuse
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml official_download_and_offline_reuse -- --ignored --nocapture

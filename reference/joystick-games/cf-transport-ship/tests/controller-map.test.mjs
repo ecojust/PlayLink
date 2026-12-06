@@ -31,3 +31,13 @@ test('strafe mode retains B turn and crouch supports crouch jump', () => {
 test('turn delta is capped on a stalled frame', () => {
   assert.equal(mapController(frame({RIGHT:true}),5).yawDelta,mapController(frame({RIGHT:true}),.1).yawDelta);
 });
+
+test('right stick aims without modifier while movement and keyboard mapping remain independent', () => {
+  const output = mapController(frame({UP:true},{},{aimX:.25,aimY:-.5}), .05);
+  assert.equal(output.forward, 1);
+  assert.ok(output.yawDelta < 0);
+  assert.ok(output.pitchDelta > 0);
+  assert.equal(output.fire, false);
+  assert.equal(mapController(frame({},{},{aimX:.01}),.05).yawDelta, 0);
+  assert.deepEqual(mapController(frame({},{},{aimX:.5,cancelled:true}),.05),neutral());
+});

@@ -1,3 +1,4 @@
+import {checkSensitivity} from '../../android/tests/sensitivity-ui.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -533,6 +534,23 @@ try {
       Array.from({length:3}, () => ({command:'local_game_base', gameId:'tetris'})));
     assert.deepEqual(await p.evaluate(() => window.__gameApkRequests), []);
   }, withoutAdb());
+  await check('game player exits with a held controller chord without reopening settings', async p => {
+    await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
+    await nav(p, 'games');
+    await p.evaluate(() => {
+      window.exitPad = {id:'Exit pad', index:0, mapping:'standard', connected:true, axes:[0,0,0,0], buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
+      Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[exitPad]});
+    });
+    await p.locator('[data-play-game="tetris"]').click();
+    const player = p.locator('dialog.game-player[open]');
+    await player.locator('iframe').waitFor();
+    await p.waitForTimeout(100);
+    await p.evaluate(() => {exitPad.buttons[8].pressed = exitPad.buttons[9].pressed = true;});
+    await p.waitForTimeout(300);
+    assert.equal(await player.count(),1);
+    await player.waitFor({state:'hidden'});
+    assert.equal(await p.locator('#stick-settings').count(),0);
+  }, withoutAdb());
   await check('game player reports only connected controller names and updates physical and socket devices live', async p => {
     await p.route(gamePage + '*', route => route.fulfill({contentType:'text/html', body:gameFrameHtml}));
     await nav(p, 'games');
@@ -773,6 +791,10 @@ try {
     assert.deepEqual((await requests(p)).filter(r => r.action === 'install').map(r => r.paths), [['/cache/games/tetris-0.1.0.apk']]);
   }, snapshot(), {gameApkError:'下载失败'});
   await check('games cancel only the deployment requested by the closed dialog', verifyGameApkCancellation, snapshot(), {gameCatalog:legacyCatalog});
+  await check('stick sensitivity opens and saves entirely with gamepad and retains keyboard controls', async p => {
+    await p.locator('[data-page="games"]').click();
+    await checkSensitivity(p, '[data-stick-settings]');
+  }, withoutAdb());
   await checkGamepadTest(check, withoutAdb);
   await checkGameDeployment(check, snapshot, withoutAdb);
   await checkHorizonPlayer(check, withoutAdb);

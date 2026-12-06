@@ -142,6 +142,7 @@
       container.hidden = rows.length === 0;
     }
     root.PlayLinkControllerAdapter = { create, renderClients };
+    root.PureTVControllerAdapter = root.PlayLinkControllerAdapter;
     if (typeof module !== "undefined" && module.exports) module.exports = root.PlayLinkControllerAdapter;
   })(typeof window !== "undefined" ? window : globalThis);
 
@@ -221,7 +222,8 @@
         epoch = nextEpoch;
         resetPending = false;
         if (player) hasSeenController = true;
-        return { buttons, pressed, released, connected: !!player, transport: player?.transport || null, cancelled, players: copy(players), source };
+        const aim = (value) => !quarantine && active && Number.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 0;
+        return { aimX: aim(player?.aimX), aimY: aim(player?.aimY), buttons, pressed, released, connected: !!player, transport: player?.transport || null, cancelled, players: copy(players), source };
       }
     };
   }
