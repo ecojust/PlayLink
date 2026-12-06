@@ -8,7 +8,7 @@
 
 **验证范围：** 61 款均完成源码消费者审计；已执行的单元、实际函数、模型和浏览器测试见 [机器可读记录](../../../tools/pc-games/game-support-audit.json)。未进行 61 款完整通关或真实 Hello Kitty / Switch 手柄硬件测试；实体 TV 与手机测试均未进行（physicalTvTested=false、physicalPhoneTested=false）。部分浏览器存档测试触发真实 SDK 定时回调，配合实际 UI 与原生 Continue；不等同于等待 30 秒墙钟时间。
 
-**验证边界：** Kindle 与 Micro Wilds 的真实 30 秒保存及 Continue 核对已通过；Kindle 未验证 Restart，Micro Wilds 最终截图失败。Starfall 的实际手柄 Continue、暂停和存档时间断言已通过，但截图及恢复运行后的 UI 验证未完成。Wildbrush 仅完成无 HTTP/JS 错误的完整资源启动，后续画面受 GPU 限制；Long Wind 通过实际菜单模块测试，完整画面 Continue 未验证。Lumenrift 原生载入测试已过，完整页面 Continue 受初始化/定位超时阻塞。盐线是独立的 270–400 秒计分任务，未新增战斗中途恢复。
+**验证边界：** Kindle 与 Micro Wilds 的真实 30 秒保存及 Continue 核对已通过；Kindle 未验证 Restart，Micro Wilds 最终截图失败。Starfall 的实际手柄 Continue、暂停和存档时间断言已通过，但截图及恢复运行后的 UI 验证未完成。Wildbrush 仅完成无 HTTP/JS 错误的完整资源启动，后续画面受 GPU 限制；Long Wind 已通过完整资源入口的保存、重载与手柄继续，使用分步原生渲染和加速定时回调，未测真实帧率。Lumenrift 原生载入测试已过，完整页面 Continue 受初始化/定位超时阻塞。盐线是独立的 270–400 秒计分任务，未新增战斗中途恢复。
 
 | 游戏 | 手柄输入 | 存档范围 |
 | --- | --- | --- |
@@ -79,3 +79,5 @@
 “原有”行表示本次没有新增当前回合恢复。短局、计分或竞速游戏保留原生事件记录；自由驾驶保存偏好不代表车辆位置可恢复。对具有持续探索、剧情或经营进度的游戏，未覆盖部分明确列为限制，不能理解为已经实现通用自动存档。
 
 报告更新时间：2026-12-06。实现已完成；验证覆盖已执行的子集，具体范围见机器可读记录。
+
+实现已合并至 [PR #234](https://github.com/ecojust/PlayLink/pull/234)。[客户端CI](https://github.com/ecojust/PlayLink/actions/runs/47658671972)的Linux、Windows、Intel Mac及Apple芯片Mac作业均通过；两种Mac均通过DMG、升级安装和启动检查。这不等同于具体Hello Kitty手柄的硬件兼容验证。
