@@ -10,7 +10,7 @@ import java.nio.file.Files;
 public final class OfflineDownloadSmoke {
     private OfflineDownloadSmoke() { }
 
-    static JSONObject readCatalog(File file) throws java.io.IOException {
+    static JSONObject readCatalog(File file) throws java.io.IOException, org.json.JSONException {
         JSONObject catalog = new JSONObject(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
         // Match GameLibraryService's bundled catalog: a PR's new hashes may not
         // exist on the mirror or master yet. Keep explicitly pinned custom inputs.
