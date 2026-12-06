@@ -16,7 +16,7 @@
 **PlayLink 连接网页应用、手柄、电脑与电视。** 让网页应用接入手柄控制，在电脑客户端游玩，并将支持的应用部署到 Android TV / Google TV；同时提供 ADB 应用管理、启动器切换和桌面布局定制。
 
 
-**安卓手机端**：[下载 0.10.9 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk)（Android 8.0+）。独立的 [PlayLink 安卓客户端](android/README.md)，提供完整游戏下载、真实下载进度和屏幕／蓝牙／USB 手柄连接提示，下载后可以离线游玩，不需要电脑或电视。安装与构建方式、兼容性范围见客户端说明。
+**安卓手机端**：[下载 0.11.0 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk)（Android 8.0+）。独立的 [PlayLink 安卓客户端](android/README.md)，提供完整游戏下载、真实下载进度和屏幕／蓝牙／USB 手柄连接提示，下载后可以离线游玩，不需要电脑或电视。安装与构建方式、兼容性范围见客户端说明。
 
 从 [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 起，安卓 APK 与 Windows、macOS、Linux 安装包已统一在同一次 Release 发布，使用同一版本号。[0.1.1 独立预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 保留供历史查阅。
 
@@ -29,7 +29,7 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>PlayLink</a><br>网页应用接入手柄，电脑游玩与电视部署<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9">下载 0.10.9</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.md#安装与升级电脑管理器"><img src="reference/docs/previews/manager-zh.png" width="180" alt=""><br>PlayLink</a><br>网页应用接入手柄，电脑游玩与电视部署<br>Windows、macOS、Linux<br><a href="https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0">下载 0.11.0</a></td>
     <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="tv-apps/apps/putrtv-store/thumb.png" width="180" alt=""><br>PlayLink 商城</a><br>直接在电视上浏览、安装应用和检查更新<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">下载 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>

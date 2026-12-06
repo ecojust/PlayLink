@@ -1,0 +1,1433 @@
+{
+  "workflowUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049",
+  "sourceSha": "533b18f909a1fabaf369f502ede49695503a61e7",
+  "conclusion": "success",
+  "finalAttempt": 2,
+  "checkedAtUtc": "2026-12-06T15:15:24.447443+00:00",
+  "jobs": [
+    {
+      "name": "macos-arm64",
+      "id": 146131327629,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131327629",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T14:47:12Z",
+      "completedAt": "2026-12-06T14:55:29Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:12Z",
+          "completedAt": "2026-12-06T14:47:15Z"
+        },
+        {
+          "name": "Enable long repository paths on Windows",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:47:15Z",
+          "completedAt": "2026-12-06T14:47:15Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:15Z",
+          "completedAt": "2026-12-06T14:49:40Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:40Z",
+          "completedAt": "2026-12-06T14:49:43Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:43Z",
+          "completedAt": "2026-12-06T14:49:43Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:43Z",
+          "completedAt": "2026-12-06T14:49:45Z"
+        },
+        {
+          "name": "Select native Perl for Windows OpenSSL",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:49:45Z",
+          "completedAt": "2026-12-06T14:49:45Z"
+        },
+        {
+          "name": "Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:45Z",
+          "completedAt": "2026-12-06T14:50:11Z"
+        },
+        {
+          "name": "Install Linux desktop libraries",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:50:11Z",
+          "completedAt": "2026-12-06T14:50:11Z"
+        },
+        {
+          "name": "Verify version metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:11Z",
+          "completedAt": "2026-12-06T14:50:11Z"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:11Z",
+          "completedAt": "2026-12-06T14:50:15Z"
+        },
+        {
+          "name": "Check and build frontend",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:15Z",
+          "completedAt": "2026-12-06T14:50:20Z"
+        },
+        {
+          "name": "Test game build metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:20Z",
+          "completedAt": "2026-12-06T14:50:20Z"
+        },
+        {
+          "name": "Test game input bridge",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:20Z",
+          "completedAt": "2026-12-06T14:50:25Z"
+        },
+        {
+          "name": "Test subnet comparison",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:25Z",
+          "completedAt": "2026-12-06T14:50:25Z"
+        },
+        {
+          "name": "Test read-only TV compatibility probe",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:25Z",
+          "completedAt": "2026-12-06T14:50:27Z"
+        },
+        {
+          "name": "Test ADB core",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:27Z",
+          "completedAt": "2026-12-06T14:50:39Z"
+        },
+        {
+          "name": "Test Platform Tools installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:39Z",
+          "completedAt": "2026-12-06T14:51:10Z"
+        },
+        {
+          "name": "Report native test failures",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:51:10Z",
+          "completedAt": "2026-12-06T14:51:10Z"
+        },
+        {
+          "name": "Verify official Platform Tools download and offline reuse",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:10Z",
+          "completedAt": "2026-12-06T14:51:19Z"
+        },
+        {
+          "name": "Verify Tencent mirror download and ADB",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:19Z",
+          "completedAt": "2026-12-06T14:51:25Z"
+        },
+        {
+          "name": "Install UI test browser",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:51:25Z",
+          "completedAt": "2026-12-06T14:51:25Z"
+        },
+        {
+          "name": "Test repeated Horizon sessions with a wireless controller",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:51:25Z",
+          "completedAt": "2026-12-06T14:51:25Z"
+        },
+        {
+          "name": "Test shared game navigation and save status",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:51:25Z",
+          "completedAt": "2026-12-06T14:51:25Z"
+        },
+        {
+          "name": "Test desktop UI",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:51:25Z",
+          "completedAt": "2026-12-06T14:51:25Z"
+        },
+        {
+          "name": "Test SVG normalization",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:51:25Z",
+          "completedAt": "2026-12-06T14:51:25Z"
+        },
+        {
+          "name": "Build native desktop and installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:25Z",
+          "completedAt": "2026-12-06T14:54:35Z"
+        },
+        {
+          "name": "Verify actual client update installation",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:54:35Z",
+          "completedAt": "2026-12-06T14:55:10Z"
+        },
+        {
+          "name": "Verify MCP against the running desktop",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:55:10Z",
+          "completedAt": "2026-12-06T14:55:10Z"
+        },
+        {
+          "name": "Verify macOS DMG, bundle signature and installed startup",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:10Z",
+          "completedAt": "2026-12-06T14:55:19Z"
+        },
+        {
+          "name": "Collect release files",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:19Z",
+          "completedAt": "2026-12-06T14:55:19Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:19Z",
+          "completedAt": "2026-12-06T14:55:22Z"
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:22Z",
+          "completedAt": "2026-12-06T14:55:22Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:22Z",
+          "completedAt": "2026-12-06T14:55:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:23Z",
+          "completedAt": "2026-12-06T14:55:24Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:24Z",
+          "completedAt": "2026-12-06T14:55:25Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:55:25Z",
+          "completedAt": "2026-12-06T14:55:27Z"
+        }
+      ],
+      "executedInAttempt": 1,
+      "originalJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146124286337",
+      "originalJobId": 146124286337
+    },
+    {
+      "name": "offline-tv / offline",
+      "id": 146131327792,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131327792",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T15:09:22Z",
+      "completedAt": "2026-12-06T15:13:36Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:09:23Z",
+          "completedAt": "2026-12-06T15:09:24Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:09:24Z",
+          "completedAt": "2026-12-06T15:09:31Z"
+        },
+        {
+          "name": "Retrieve the existing Linux installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:09:31Z",
+          "completedAt": "2026-12-06T15:09:38Z"
+        },
+        {
+          "name": "Install UI tools, KVM and an Android TV image before disconnecting",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:09:38Z",
+          "completedAt": "2026-12-06T15:11:37Z"
+        },
+        {
+          "name": "Start the installed desktop app and TV emulator with loopback as their only network",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:11:37Z",
+          "completedAt": "2026-12-06T15:13:31Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:31Z",
+          "completedAt": "2026-12-06T15:13:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:33Z",
+          "completedAt": "2026-12-06T15:13:33Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:33Z",
+          "completedAt": "2026-12-06T15:13:33Z"
+        }
+      ],
+      "executedInAttempt": 2
+    },
+    {
+      "name": "Verify unified release contract",
+      "id": 146131327974,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131327974",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T14:47:12Z",
+      "completedAt": "2026-12-06T14:47:18Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:12Z",
+          "completedAt": "2026-12-06T14:47:13Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:13Z",
+          "completedAt": "2026-12-06T14:47:15Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:15Z",
+          "completedAt": "2026-12-06T14:47:15Z"
+        },
+        {
+          "name": "Test complete platform assembly and workflow gates",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:15Z",
+          "completedAt": "2026-12-06T14:47:16Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:16Z",
+          "completedAt": "2026-12-06T14:47:16Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:16Z",
+          "completedAt": "2026-12-06T14:47:17Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:17Z",
+          "completedAt": "2026-12-06T14:47:17Z"
+        }
+      ],
+      "executedInAttempt": 1,
+      "originalJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146124286051",
+      "originalJobId": 146124286051
+    },
+    {
+      "name": "linux-x64",
+      "id": 146131328367,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131328367",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T14:47:12Z",
+      "completedAt": "2026-12-06T14:57:04Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:13Z",
+          "completedAt": "2026-12-06T14:47:16Z"
+        },
+        {
+          "name": "Enable long repository paths on Windows",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:47:16Z",
+          "completedAt": "2026-12-06T14:47:16Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:16Z",
+          "completedAt": "2026-12-06T14:48:47Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:48:47Z",
+          "completedAt": "2026-12-06T14:48:48Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:48:48Z",
+          "completedAt": "2026-12-06T14:48:48Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:48:48Z",
+          "completedAt": "2026-12-06T14:48:50Z"
+        },
+        {
+          "name": "Select native Perl for Windows OpenSSL",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:48:50Z",
+          "completedAt": "2026-12-06T14:48:50Z"
+        },
+        {
+          "name": "Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:48:50Z",
+          "completedAt": "2026-12-06T14:49:20Z"
+        },
+        {
+          "name": "Install Linux desktop libraries",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:20Z",
+          "completedAt": "2026-12-06T14:49:50Z"
+        },
+        {
+          "name": "Verify version metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:50Z",
+          "completedAt": "2026-12-06T14:49:50Z"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:50Z",
+          "completedAt": "2026-12-06T14:49:53Z"
+        },
+        {
+          "name": "Check and build frontend",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:53Z",
+          "completedAt": "2026-12-06T14:49:57Z"
+        },
+        {
+          "name": "Test game build metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:57Z",
+          "completedAt": "2026-12-06T14:49:57Z"
+        },
+        {
+          "name": "Test game input bridge",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:57Z",
+          "completedAt": "2026-12-06T14:50:01Z"
+        },
+        {
+          "name": "Test subnet comparison",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:01Z",
+          "completedAt": "2026-12-06T14:50:01Z"
+        },
+        {
+          "name": "Test read-only TV compatibility probe",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:01Z",
+          "completedAt": "2026-12-06T14:50:03Z"
+        },
+        {
+          "name": "Test ADB core",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:03Z",
+          "completedAt": "2026-12-06T14:50:09Z"
+        },
+        {
+          "name": "Test Platform Tools installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:09Z",
+          "completedAt": "2026-12-06T14:50:26Z"
+        },
+        {
+          "name": "Report native test failures",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:50:26Z",
+          "completedAt": "2026-12-06T14:50:26Z"
+        },
+        {
+          "name": "Verify official Platform Tools download and offline reuse",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:26Z",
+          "completedAt": "2026-12-06T14:50:28Z"
+        },
+        {
+          "name": "Verify Tencent mirror download and ADB",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:28Z",
+          "completedAt": "2026-12-06T14:50:30Z"
+        },
+        {
+          "name": "Install UI test browser",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:30Z",
+          "completedAt": "2026-12-06T14:50:46Z"
+        },
+        {
+          "name": "Test repeated Horizon sessions with a wireless controller",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:46Z",
+          "completedAt": "2026-12-06T14:50:48Z"
+        },
+        {
+          "name": "Test shared game navigation and save status",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:48Z",
+          "completedAt": "2026-12-06T14:50:59Z"
+        },
+        {
+          "name": "Test desktop UI",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:59Z",
+          "completedAt": "2026-12-06T14:54:53Z"
+        },
+        {
+          "name": "Test SVG normalization",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:54:53Z",
+          "completedAt": "2026-12-06T14:54:54Z"
+        },
+        {
+          "name": "Build native desktop and installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:54:54Z",
+          "completedAt": "2026-12-06T14:56:28Z"
+        },
+        {
+          "name": "Verify actual client update installation",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:28Z",
+          "completedAt": "2026-12-06T14:56:29Z"
+        },
+        {
+          "name": "Verify MCP against the running desktop",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:29Z",
+          "completedAt": "2026-12-06T14:56:56Z"
+        },
+        {
+          "name": "Verify macOS DMG, bundle signature and installed startup",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:56:56Z",
+          "completedAt": "2026-12-06T14:56:56Z"
+        },
+        {
+          "name": "Collect release files",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:56Z",
+          "completedAt": "2026-12-06T14:56:56Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:56Z",
+          "completedAt": "2026-12-06T14:56:59Z"
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:59Z",
+          "completedAt": "2026-12-06T14:56:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:59Z",
+          "completedAt": "2026-12-06T14:56:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:59Z",
+          "completedAt": "2026-12-06T14:57:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:57:01Z",
+          "completedAt": "2026-12-06T14:57:01Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:57:01Z",
+          "completedAt": "2026-12-06T14:57:01Z"
+        }
+      ],
+      "executedInAttempt": 1,
+      "originalJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146124286376",
+      "originalJobId": 146124286376
+    },
+    {
+      "name": "Android phone / sign",
+      "id": 146131328519,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131328519",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T14:49:19Z",
+      "completedAt": "2026-12-06T14:49:46Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:20Z",
+          "completedAt": "2026-12-06T14:49:24Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:24Z",
+          "completedAt": "2026-12-06T14:49:27Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:27Z",
+          "completedAt": "2026-12-06T14:49:27Z"
+        },
+        {
+          "name": "Run android-actions/setup-android@v3",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:27Z",
+          "completedAt": "2026-12-06T14:49:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:39Z",
+          "completedAt": "2026-12-06T14:49:40Z"
+        },
+        {
+          "name": "Sign and verify with the existing release certificate",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:40Z",
+          "completedAt": "2026-12-06T14:49:41Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:41Z",
+          "completedAt": "2026-12-06T14:49:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:43Z",
+          "completedAt": "2026-12-06T14:49:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:43Z",
+          "completedAt": "2026-12-06T14:49:44Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:44Z",
+          "completedAt": "2026-12-06T14:49:44Z"
+        }
+      ],
+      "executedInAttempt": 1,
+      "originalJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146124943770",
+      "originalJobId": 146124943770
+    },
+    {
+      "name": "macos-x64",
+      "id": 146131358122,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131358122",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T14:47:13Z",
+      "completedAt": "2026-12-06T15:00:27Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:15Z",
+          "completedAt": "2026-12-06T14:47:22Z"
+        },
+        {
+          "name": "Enable long repository paths on Windows",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:47:22Z",
+          "completedAt": "2026-12-06T14:47:22Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:22Z",
+          "completedAt": "2026-12-06T14:51:53Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:53Z",
+          "completedAt": "2026-12-06T14:51:57Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:57Z",
+          "completedAt": "2026-12-06T14:51:58Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:58Z",
+          "completedAt": "2026-12-06T14:52:20Z"
+        },
+        {
+          "name": "Select native Perl for Windows OpenSSL",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:52:20Z",
+          "completedAt": "2026-12-06T14:52:20Z"
+        },
+        {
+          "name": "Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:52:20Z",
+          "completedAt": "2026-12-06T14:52:56Z"
+        },
+        {
+          "name": "Install Linux desktop libraries",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:52:56Z",
+          "completedAt": "2026-12-06T14:52:56Z"
+        },
+        {
+          "name": "Verify version metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:52:56Z",
+          "completedAt": "2026-12-06T14:52:57Z"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:52:57Z",
+          "completedAt": "2026-12-06T14:53:01Z"
+        },
+        {
+          "name": "Check and build frontend",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:01Z",
+          "completedAt": "2026-12-06T14:53:08Z"
+        },
+        {
+          "name": "Test game build metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:08Z",
+          "completedAt": "2026-12-06T14:53:09Z"
+        },
+        {
+          "name": "Test game input bridge",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:09Z",
+          "completedAt": "2026-12-06T14:53:18Z"
+        },
+        {
+          "name": "Test subnet comparison",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:18Z",
+          "completedAt": "2026-12-06T14:53:19Z"
+        },
+        {
+          "name": "Test read-only TV compatibility probe",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:19Z",
+          "completedAt": "2026-12-06T14:53:21Z"
+        },
+        {
+          "name": "Test ADB core",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:21Z",
+          "completedAt": "2026-12-06T14:53:40Z"
+        },
+        {
+          "name": "Test Platform Tools installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:40Z",
+          "completedAt": "2026-12-06T14:54:33Z"
+        },
+        {
+          "name": "Report native test failures",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:54:33Z",
+          "completedAt": "2026-12-06T14:54:33Z"
+        },
+        {
+          "name": "Verify official Platform Tools download and offline reuse",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:54:33Z",
+          "completedAt": "2026-12-06T14:54:46Z"
+        },
+        {
+          "name": "Verify Tencent mirror download and ADB",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:54:47Z",
+          "completedAt": "2026-12-06T14:54:53Z"
+        },
+        {
+          "name": "Install UI test browser",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:54:53Z",
+          "completedAt": "2026-12-06T14:54:53Z"
+        },
+        {
+          "name": "Test repeated Horizon sessions with a wireless controller",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:54:53Z",
+          "completedAt": "2026-12-06T14:54:53Z"
+        },
+        {
+          "name": "Test shared game navigation and save status",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:54:53Z",
+          "completedAt": "2026-12-06T14:54:53Z"
+        },
+        {
+          "name": "Test desktop UI",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:54:53Z",
+          "completedAt": "2026-12-06T14:54:53Z"
+        },
+        {
+          "name": "Test SVG normalization",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:54:53Z",
+          "completedAt": "2026-12-06T14:54:53Z"
+        },
+        {
+          "name": "Build native desktop and installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:54:53Z",
+          "completedAt": "2026-12-06T14:59:36Z"
+        },
+        {
+          "name": "Verify actual client update installation",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:59:36Z",
+          "completedAt": "2026-12-06T15:00:09Z"
+        },
+        {
+          "name": "Verify MCP against the running desktop",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T15:00:09Z",
+          "completedAt": "2026-12-06T15:00:09Z"
+        },
+        {
+          "name": "Verify macOS DMG, bundle signature and installed startup",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:09Z",
+          "completedAt": "2026-12-06T15:00:21Z"
+        },
+        {
+          "name": "Collect release files",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:21Z",
+          "completedAt": "2026-12-06T15:00:21Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:21Z",
+          "completedAt": "2026-12-06T15:00:23Z"
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:23Z",
+          "completedAt": "2026-12-06T15:00:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:23Z",
+          "completedAt": "2026-12-06T15:00:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:23Z",
+          "completedAt": "2026-12-06T15:00:24Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:24Z",
+          "completedAt": "2026-12-06T15:00:25Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:00:25Z",
+          "completedAt": "2026-12-06T15:00:25Z"
+        }
+      ],
+      "executedInAttempt": 1,
+      "originalJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146124286283",
+      "originalJobId": 146124286283
+    },
+    {
+      "name": "Android phone / build",
+      "id": 146131370873,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131370873",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T14:47:12Z",
+      "completedAt": "2026-12-06T14:49:16Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:13Z",
+          "completedAt": "2026-12-06T14:47:17Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:17Z",
+          "completedAt": "2026-12-06T14:47:27Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:27Z",
+          "completedAt": "2026-12-06T14:47:27Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:27Z",
+          "completedAt": "2026-12-06T14:47:28Z"
+        },
+        {
+          "name": "Run android-actions/setup-android@v3",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:28Z",
+          "completedAt": "2026-12-06T14:47:37Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:37Z",
+          "completedAt": "2026-12-06T14:47:43Z"
+        },
+        {
+          "name": "Install SDK",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:43Z",
+          "completedAt": "2026-12-06T14:47:45Z"
+        },
+        {
+          "name": "Verify catalog and touch protocol",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:45Z",
+          "completedAt": "2026-12-06T14:47:45Z"
+        },
+        {
+          "name": "Build and check Android app",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:45Z",
+          "completedAt": "2026-12-06T14:48:13Z"
+        },
+        {
+          "name": "Verify multi-touch and game transport in Chromium",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:48:13Z",
+          "completedAt": "2026-12-06T14:49:08Z"
+        },
+        {
+          "name": "Upload debug APK and validation reports",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:08Z",
+          "completedAt": "2026-12-06T14:49:10Z"
+        },
+        {
+          "name": "Upload unsigned release for the signing job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:10Z",
+          "completedAt": "2026-12-06T14:49:12Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:12Z",
+          "completedAt": "2026-12-06T14:49:12Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:12Z",
+          "completedAt": "2026-12-06T14:49:12Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:12Z",
+          "completedAt": "2026-12-06T14:49:12Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:12Z",
+          "completedAt": "2026-12-06T14:49:12Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:49:12Z",
+          "completedAt": "2026-12-06T14:49:13Z"
+        }
+      ],
+      "executedInAttempt": 1,
+      "originalJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146124286706",
+      "originalJobId": 146124286706
+    },
+    {
+      "name": "windows-x64",
+      "id": 146131371902,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146131371902",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T14:47:11Z",
+      "completedAt": "2026-12-06T14:56:47Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:12Z",
+          "completedAt": "2026-12-06T14:47:15Z"
+        },
+        {
+          "name": "Enable long repository paths on Windows",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:15Z",
+          "completedAt": "2026-12-06T14:47:16Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:47:16Z",
+          "completedAt": "2026-12-06T14:50:44Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:44Z",
+          "completedAt": "2026-12-06T14:50:51Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:51Z",
+          "completedAt": "2026-12-06T14:50:51Z"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:51Z",
+          "completedAt": "2026-12-06T14:50:58Z"
+        },
+        {
+          "name": "Select native Perl for Windows OpenSSL",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:58Z",
+          "completedAt": "2026-12-06T14:50:58Z"
+        },
+        {
+          "name": "Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:50:58Z",
+          "completedAt": "2026-12-06T14:51:38Z"
+        },
+        {
+          "name": "Install Linux desktop libraries",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:51:38Z",
+          "completedAt": "2026-12-06T14:51:38Z"
+        },
+        {
+          "name": "Verify version metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:38Z",
+          "completedAt": "2026-12-06T14:51:40Z"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:40Z",
+          "completedAt": "2026-12-06T14:51:47Z"
+        },
+        {
+          "name": "Check and build frontend",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:47Z",
+          "completedAt": "2026-12-06T14:51:52Z"
+        },
+        {
+          "name": "Test game build metadata",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:52Z",
+          "completedAt": "2026-12-06T14:51:54Z"
+        },
+        {
+          "name": "Test game input bridge",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:54Z",
+          "completedAt": "2026-12-06T14:51:58Z"
+        },
+        {
+          "name": "Test subnet comparison",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:58Z",
+          "completedAt": "2026-12-06T14:51:59Z"
+        },
+        {
+          "name": "Test read-only TV compatibility probe",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:51:59Z",
+          "completedAt": "2026-12-06T14:52:01Z"
+        },
+        {
+          "name": "Test ADB core",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:52:01Z",
+          "completedAt": "2026-12-06T14:52:27Z"
+        },
+        {
+          "name": "Test Platform Tools installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:52:27Z",
+          "completedAt": "2026-12-06T14:53:07Z"
+        },
+        {
+          "name": "Report native test failures",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:53:07Z",
+          "completedAt": "2026-12-06T14:53:07Z"
+        },
+        {
+          "name": "Verify official Platform Tools download and offline reuse",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:07Z",
+          "completedAt": "2026-12-06T14:53:10Z"
+        },
+        {
+          "name": "Verify Tencent mirror download and ADB",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:10Z",
+          "completedAt": "2026-12-06T14:53:12Z"
+        },
+        {
+          "name": "Install UI test browser",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:53:12Z",
+          "completedAt": "2026-12-06T14:53:12Z"
+        },
+        {
+          "name": "Test repeated Horizon sessions with a wireless controller",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:53:12Z",
+          "completedAt": "2026-12-06T14:53:12Z"
+        },
+        {
+          "name": "Test shared game navigation and save status",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:53:12Z",
+          "completedAt": "2026-12-06T14:53:12Z"
+        },
+        {
+          "name": "Test desktop UI",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:53:12Z",
+          "completedAt": "2026-12-06T14:53:12Z"
+        },
+        {
+          "name": "Test SVG normalization",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:53:12Z",
+          "completedAt": "2026-12-06T14:53:12Z"
+        },
+        {
+          "name": "Build native desktop and installer",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:53:12Z",
+          "completedAt": "2026-12-06T14:56:17Z"
+        },
+        {
+          "name": "Verify actual client update installation",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:17Z",
+          "completedAt": "2026-12-06T14:56:37Z"
+        },
+        {
+          "name": "Verify MCP against the running desktop",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:56:37Z",
+          "completedAt": "2026-12-06T14:56:37Z"
+        },
+        {
+          "name": "Verify macOS DMG, bundle signature and installed startup",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T14:56:37Z",
+          "completedAt": "2026-12-06T14:56:37Z"
+        },
+        {
+          "name": "Collect release files",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:37Z",
+          "completedAt": "2026-12-06T14:56:37Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:37Z",
+          "completedAt": "2026-12-06T14:56:40Z"
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:40Z",
+          "completedAt": "2026-12-06T14:56:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:40Z",
+          "completedAt": "2026-12-06T14:56:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:40Z",
+          "completedAt": "2026-12-06T14:56:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:43Z",
+          "completedAt": "2026-12-06T14:56:45Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T14:56:45Z",
+          "completedAt": "2026-12-06T14:56:45Z"
+        }
+      ],
+      "executedInAttempt": 1,
+      "originalJobUrl": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146124286448",
+      "originalJobId": 146124286448
+    },
+    {
+      "name": "Publish complete client release",
+      "id": 146132727274,
+      "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146132727274",
+      "conclusion": "success",
+      "startedAt": "2026-12-06T15:13:39Z",
+      "completedAt": "2026-12-06T15:14:15Z",
+      "checks": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:40Z",
+          "completedAt": "2026-12-06T15:13:43Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:43Z",
+          "completedAt": "2026-12-06T15:13:45Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:45Z",
+          "completedAt": "2026-12-06T15:13:46Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:46Z",
+          "completedAt": "2026-12-06T15:13:48Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:48Z",
+          "completedAt": "2026-12-06T15:13:50Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:50Z",
+          "completedAt": "2026-12-06T15:13:51Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:51Z",
+          "completedAt": "2026-12-06T15:13:52Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:52Z",
+          "completedAt": "2026-12-06T15:13:53Z"
+        },
+        {
+          "name": "Run android-actions/setup-android@v3",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:13:53Z",
+          "completedAt": "2026-12-06T15:14:02Z"
+        },
+        {
+          "name": "Verify complete artifact set and publish",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:14:02Z",
+          "completedAt": "2026-12-06T15:14:12Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:14:12Z",
+          "completedAt": "2026-12-06T15:14:12Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:14:12Z",
+          "completedAt": "2026-12-06T15:14:13Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-06T15:14:13Z",
+          "completedAt": "2026-12-06T15:14:13Z"
+        }
+      ],
+      "executedInAttempt": 2
+    }
+  ],
+  "previousAttempts": [
+    {
+      "attempt": 1,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "name": "offline-tv / offline",
+          "id": 146128413388,
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146128413388",
+          "conclusion": "failure",
+          "startedAt": "2026-12-06T15:00:30Z",
+          "completedAt": "2026-12-06T15:03:01Z",
+          "checks": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "startedAt": "2026-12-06T15:00:31Z",
+              "completedAt": "2026-12-06T15:00:32Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success",
+              "startedAt": "2026-12-06T15:00:32Z",
+              "completedAt": "2026-12-06T15:00:38Z"
+            },
+            {
+              "name": "Retrieve the existing Linux installer",
+              "conclusion": "success",
+              "startedAt": "2026-12-06T15:00:38Z",
+              "completedAt": "2026-12-06T15:00:42Z"
+            },
+            {
+              "name": "Install UI tools, KVM and an Android TV image before disconnecting",
+              "conclusion": "success",
+              "startedAt": "2026-12-06T15:00:42Z",
+              "completedAt": "2026-12-06T15:02:27Z"
+            },
+            {
+              "name": "Start the installed desktop app and TV emulator with loopback as their only network",
+              "conclusion": "failure",
+              "startedAt": "2026-12-06T15:02:27Z",
+              "completedAt": "2026-12-06T15:02:59Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success",
+              "startedAt": "2026-12-06T15:02:59Z",
+              "completedAt": "2026-12-06T15:03:00Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success",
+              "startedAt": "2026-12-06T15:03:00Z",
+              "completedAt": "2026-12-06T15:03:00Z"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "startedAt": "2026-12-06T15:03:00Z",
+              "completedAt": "2026-12-06T15:03:00Z"
+            }
+          ]
+        },
+        {
+          "name": "Publish complete client release",
+          "id": 146129259626,
+          "url": "https://github.com/ecojust/PlayLink/actions/runs/47662912049/job/146129259626",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-06T15:03:02Z",
+          "completedAt": "2026-12-06T15:03:01Z",
+          "checks": []
+        }
+      ]
+    }
+  ],
+  "retry": {
+    "command": "gh run rerun 47662912049 --failed --debug",
+    "unchangedTagAndSource": true,
+    "unchangedInstallers": true,
+    "unchangedAssertionsAndPublishGates": true,
+    "reexecutedJobs": [
+      "offline-tv / offline",
+      "Publish complete client release"
+    ],
+    "reusedSuccessfulJobs": 7,
+    "firstFailureCause": "Undetermined: detailed job logs and artifact download hosts were inaccessible in the verification environment (proxy CONNECT 403). The unchanged offline gate passed on attempt 2; no assertion was removed."
+  },
+  "limitations": {
+    "physicalPhoneTested": false,
+    "physicalTvTested": false,
+    "helloKittyControllerTested": false,
+    "detailedActionsArtifactsDownloadedLocally": false
+  }
+}

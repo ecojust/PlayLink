@@ -6,7 +6,7 @@ PlayLink 在电脑上通过 ADB 管理 Android TV / Google TV。要在电视上�
 
 ## 安装与升级电脑管理器
 
-从 **PlayLink 0.10.9** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9)
+从 **PlayLink 0.11.0** 发布页下载与电脑匹配的文件。发布页提供文件大小及 SHA256 校验清单。[下载 0.11.0](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0)
 
 | 电脑系统 | 安装方式 |
 | --- | --- |

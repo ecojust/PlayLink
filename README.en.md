@@ -16,7 +16,7 @@
 **PlayLink connects web apps, controllers, computers and TVs.** Play web apps on your computer with controller support and deploy supported apps to Android TV / Google TV. It also provides ADB tools for managing TV apps, launchers and desktop layouts.
 
 
-**Android phones**: [download the 0.10.9 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk) (Android 8.0+). The standalone [PlayLink Android client](android/README.md) downloads complete game packages for offline play, with download progress and on-screen/Bluetooth/USB controller status. Play directly on your phone without a computer or TV. See the client guide for installation, builds, and compatibility limits.
+**Android phones**: [download the 0.11.0 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.11.0/PlayLink-0.11.0-android.apk) (Android 8.0+). The standalone [PlayLink Android client](android/README.md) downloads complete game packages for offline play, with download progress and on-screen/Bluetooth/USB controller status. Play directly on your phone without a computer or TV. See the client guide for installation, builds, and compatibility limits.
 
 Starting with [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9), Android, Windows, macOS and Linux ship together in one release with the same version. The [standalone 0.1.1 preview](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) remains available in the release history.
 
@@ -29,7 +29,7 @@ Starting with [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-
 
 <table>
   <tr>
-    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>PlayLink</a><br>Play web apps with controllers and deploy to TV<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9">Download 0.10.9</a></td>
+    <td align="center" valign="top" width="207"><a href="reference/docs/guide/README.en.md#install-or-upgrade-the-desktop-manager"><img src="reference/docs/previews/manager-en.png" width="180" alt=""><br>PlayLink</a><br>Play web apps with controllers and deploy to TV<br>Windows, macOS, Linux<br><a href="https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.11.0">Download 0.11.0</a></td>
     <td align="center" valign="top" width="207"><a href="tv-apps/apps/putrtv-store/"><img src="reference/docs/previews/en/app-putrtv-store.png" width="180" alt=""><br>PlayLink Store</a><br>Browse, install and check TV app updates directly on your television<br>Android TV<br><a href="tv-apps/apps/putrtv-store/putrtv-store-0.1.3.apk?raw=1">Download 0.1.3 APK</a></td>
     <td align="center" valign="top" width="207"></td>
     <td align="center" valign="top" width="207"></td>
