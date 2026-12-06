@@ -1,14 +1,16 @@
 # PlayLink 客户端更新
 
-**从 pureTV Manager 0.10.7 或更早版本升级，请先退出旧客户端，手动安装一次 PlayLink 0.10.8。** 旧版更新器只查找原品牌的文件，Windows 和 macOS 还会核验包内的产品身份。PlayLink 会继续使用原有配置、下载的游戏和 MCP 会话目录。如果 MCP 配置指向旧的可执行文件，请在 PlayLink 中重新复制配置。[下载 PlayLink 0.10.8](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8)
+**从 pureTV Manager 0.10.7 或更早版本升级，请先退出旧客户端，手动安装一次 PlayLink 0.10.9。** 旧版更新器只查找原品牌的文件，Windows 和 macOS 还会核验包内的产品身份。PlayLink 会继续使用原有配置、下载的游戏和 MCP 会话目录。如果 MCP 配置指向旧的可执行文件，请在 PlayLink 中重新复制配置。[下载 PlayLink 0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9)
 
 | 平台 | 首次升级 |
 | --- | --- |
-| Windows x64 | 安装版运行 `PlayLink-0.10.8-windows-x64-setup.exe`，安装程序会沿用原安装目录。使用便携版可直接改用 `PlayLink-0.10.8-windows-x64-portable.exe`。 |
+| Windows x64 | 安装版运行 `PlayLink-0.10.9-windows-x64-setup.exe`，安装程序会沿用原安装目录。使用便携版可直接改用 `PlayLink-0.10.9-windows-x64-portable.exe`。 |
 | macOS 11 及以上 | 按芯片选择 Apple Silicon 或 Intel DMG，将 `PlayLink.app` 拖入「应用程序」并启动。确认配置正常后可移除旧的 `pureTV Manager.app`。 |
-| Linux x64 | 使用系统包管理器安装 `PlayLink-0.10.8-linux-x64.deb`，继续沿用 `pure-tv-manager` 软件包。 |
+| Linux x64 | 使用系统包管理器安装 `PlayLink-0.10.9-linux-x64.deb`，继续沿用 `pure-tv-manager` 软件包。 |
 
-PlayLink 启动后会检查一次更新，也可点击侧栏版本旁的「检查更新」。检查和下载使用固定的 [client 目录](https://apps.b14f.com/client/)。
+从 [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 起，安卓与 Windows、macOS、Linux 安装包在同一次 GitHub Release 发布，使用同一版本号。安卓用户请在手机上下载 [PlayLink-0.10.9-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk) 并覆盖安装，沿用原包名和发布证书，可从独立 0.1.1 预览版升级。
+
+桌面端 PlayLink 启动后会检查一次更新，也可点击侧栏版本旁的「检查更新」。检查和下载使用固定的 [client 目录](https://apps.b14f.com/client/)。
 
 ## 使用流程
 
@@ -35,7 +37,7 @@ Windows 通过 NSIS 安装版更新，安装前会核对安装程序的产品名
 - `PlayLink-X.Y.Z-macos-x64.dmg`
 - `PlayLink-X.Y.Z-linux-x64.deb`
 
-`X.Y.Z` 使用稳定的数字版本，例如 `0.10.8`。PlayLink 同时识别原有 `pureTV-Manager-` 文件名前缀，分别为每个平台选择高于当前版本的最高版本。版本相同时优先选择 `PlayLink-` 包。Windows portable EXE 不作为安装器候选。目录须公开支持 HTTPS 浏览、HEAD 和文件下载，不需要 Token 或额外更新服务。发布者仍须把对应平台的正式安装包上传到该目录；GitHub Release 发布成功不会自动同步此服务器。
+`X.Y.Z` 使用稳定的数字版本，例如 `0.10.9`。PlayLink 同时识别原有 `pureTV-Manager-` 文件名前缀，分别为每个平台选择高于当前版本的最高版本。版本相同时优先选择 `PlayLink-` 包。Windows portable EXE 不作为安装器候选。目录须公开支持 HTTPS 浏览、HEAD 和文件下载，不需要 Token 或额外更新服务。发布者仍须把对应平台的正式安装包上传到该目录；GitHub Release 发布成功不会自动同步此服务器。
 
 目录采用 Nginx HTML 自动索引，页面显示的 `9M` 等大小是近似值，不能作为校验依据。管理器选择当前平台的最高版本后，通过 HEAD 获取精确字节数和 ETag／Last-Modified，将文件路径与这些元数据形成快照。下载绑定用户看到的版本及快照，使用条件请求并复核响应元数据、实际字节数；若检测到服务器文件变化，需要重新检查更新。校验失败、取消和下载错误不会进入安装，失败或取消会清理临时文件。
 
@@ -43,11 +45,13 @@ Windows 通过 NSIS 安装版更新，安装前会核对安装程序的产品名
 
 ## Update behavior (English)
 
-**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The older updater looks for the previous product name. Its Windows and macOS installers also check the identity inside the package. PlayLink uses your existing settings and downloaded games. If your MCP configuration points to the old executable, copy the command path from PlayLink. [Download PlayLink 0.10.8](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.8)
+**To upgrade from pureTV Manager 0.10.7 or earlier, quit the old app and install PlayLink manually once.** The older updater looks for the previous product name. Its Windows and macOS installers also check the identity inside the package. PlayLink uses your existing settings and downloaded games. If your MCP configuration points to the old executable, copy the command path from PlayLink. [Download PlayLink 0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9)
 
 On Windows, run the setup EXE to upgrade in the existing install directory, or switch to the new portable EXE. On macOS, choose the DMG for your chip, drag `PlayLink.app` to Applications and launch it. Once you have confirmed your settings, you can remove the old `pureTV Manager.app`. On Linux, install the DEB with your package manager. Its package name is still `pure-tv-manager`.
 
-PlayLink checks the update directory at startup and when you choose **Check for updates** in the sidebar. Select **Download and install** to fetch a matching update. PlayLink chooses the highest stable version for your platform and prefers packages named `PlayLink-` over legacy `pureTV-Manager-` names at the same version. GitHub Releases and the update directory are published separately. [Update directory](https://apps.b14f.com/client/)
+Starting with [0.10.9](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9), Android and all desktop packages share one GitHub Release and version number. On your Android phone, download [PlayLink-0.10.9-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk) and install it over the existing app. The package ID and signing certificate are unchanged, allowing upgrades from the standalone 0.1.1 preview.
+
+On desktop, PlayLink checks the update directory at startup and when you choose **Check for updates** in the sidebar. Select **Download and install** to fetch a matching update. PlayLink chooses the highest stable version for your platform and prefers packages named `PlayLink-` over legacy `pureTV-Manager-` names at the same version. GitHub Releases and the update directory are published separately. [Update directory](https://apps.b14f.com/client/)
 
 The HTML listing has rounded sizes, so the selected file is checked with HEAD. Conditional downloads and response metadata checks reject detected changes. The `client/` directory currently supplies no publisher content hash. SHA256 calculated during the complete download is saved in a local receipt and checked again before cache reuse and installation; this is local integrity verification. Checksums published for individual APKs do not cover client installers. Old Gitee download caches are isolated from the new source. Uploading a GitHub Release does not automatically upload packages to this server.
 

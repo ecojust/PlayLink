@@ -1,0 +1,13 @@
+{
+  "source": "https://dl.google.com/android/repository/build-tools_r34-linux.zip",
+  "metadata": "https://dl.google.com/android/repository/repository2-1.xml",
+  "revision": "34.0.0",
+  "bytes": 61224257,
+  "sha1": "d6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9",
+  "sha256": "e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f",
+  "officialMetadataMatched": true,
+  "directory": "/workspace/scratch/release-0.10.9/tools/build-tools/android-14",
+  "aaptVersion": "Android Asset Packaging Tool, v0.2-10229193",
+  "apksignerVersion": "0.9",
+  "java": "OpenJDK 21.0.13"
+}

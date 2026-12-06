@@ -4,7 +4,7 @@
 
 ## 下载与离线游玩
 
-1. 后续版本从与桌面端相同的 Release 安装 `PlayLink-<版本>-android.apk`。已发布的独立 0.1.1 预览包仍可下载。0.1.1 开始使用完整离线游戏包；0.1.0 的在线页面缓存不等同于已下载游戏。
+1. 从与桌面端相同的 [0.10.9 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.10.9) 下载并安装 [PlayLink-0.10.9-android.apk](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.10.9/PlayLink-0.10.9-android.apk)。此前独立发行的 [0.1.1 预览版](https://github.com/ecojust/PlayLink/releases/tag/android-phone-v0.1.1) 仍可下载。0.1.1 开始使用完整离线游戏包；0.1.0 的在线页面缓存不等同于已下载游戏。
 2. 游戏卡片显示下载大小。首次点击会按桌面端同一份资源清单下载整款游戏及公共组件，显示实际字节、百分比和文件数量。可以取消、重试或返回。
 3. 下载文件逐个核对大小与 SHA-256，只有完整包校验成功才启动。下载失败不会把半成品标为已安装。已下载游戏置顶并标记「已下载 · 离线游玩」。
 4. 再次打开已下载游戏会检查本机文件并从本机启动，不需要联网；资源损坏需要联网重新补齐。更新游戏目录需联网，目录刷新失败不影响已有目录。
@@ -16,7 +16,7 @@
 
 ## 与桌面端一起发布
 
-从下一次客户端 Release 起，安卓与 Windows、macOS、Linux 使用同一 `desktop-v<版本>` 标签和源码提交。版本名称读取 `desktop/package.json`，无需单独修改安卓版本；`versionCode = major × 1,000,000 + minor × 1,000 + patch`，超过安卓范围或非规范版本会被拒绝。沿用原有包名和证书，可从旧 0.1.1（versionCode 2）覆盖升级。
+从 0.10.9 起，安卓与 Windows、macOS、Linux 已使用同一 `desktop-v<版本>` 标签和源码提交统一发布。版本名称读取 `desktop/package.json`，无需单独修改安卓版本；`versionCode = major × 1,000,000 + minor × 1,000 + patch`，超过安卓范围或非规范版本会被拒绝。沿用原有包名和证书，可从旧 0.1.1（versionCode 2）覆盖升级。
 
 推送与桌面版本一致的标签后，`.github/workflows/desktop.yml` 自动调用安卓构建/回归/签名，等所有平台就绪再统一发布。APK 文件名为 `PlayLink-<版本>-android.apk`，来源记录为 `android-build-info.json`，统一 `SHA256SUMS.txt` 同时覆盖桌面、安卓和来源记录。缺包、签名、版本、源码或哈希校验失败会阻止公开发布。上传后还会重新下载比对。
 
