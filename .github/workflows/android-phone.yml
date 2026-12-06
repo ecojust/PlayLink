@@ -7,6 +7,7 @@ on:
       - 'android/**'
       - 'game-library/web/catalog.json'
       - 'desktop/src/retired-web-games.json'
+      - 'desktop/package.json'
       - 'tools/playlink-release-certificate-v2.sha256'
       - '.github/workflows/android-phone.yml'
   pull_request:
@@ -14,15 +15,42 @@ on:
       - 'android/**'
       - 'game-library/web/catalog.json'
       - 'desktop/src/retired-web-games.json'
+      - 'desktop/package.json'
       - '.github/workflows/android-phone.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      sign_release:
+        description: Sign the APK for a matching desktop release tag
+        required: false
+        default: false
+        type: boolean
+    secrets:
+      PLAYLINK_KEYSTORE_BASE64:
+        required: false
+      PLAYLINK_KEYSTORE_PASSWORD:
+        required: false
+      PURETV_KEYSTORE_BASE64:
+        required: false
+      PURETV_KEYSTORE_PASSWORD:
+        required: false
+    outputs:
+      signed_artifact_name:
+        description: Signed Android artifact for the unified release publisher
+        value: ${{ jobs.sign.outputs.artifact_name }}
+      signed_artifact_id:
+        description: Signed Android artifact ID
+        value: ${{ jobs.sign.outputs.artifact_id }}
+      version:
+        description: Verified shared desktop and Android release version
+        value: ${{ jobs.sign.outputs.version }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: android-phone-${{ github.ref }}
-  cancel-in-progress: true
+  group: android-phone-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   build:
@@ -59,7 +87,7 @@ jobs:
           python3 -m unittest discover -s android/tests -p 'test_*.py'
       - name: Build and check Android app
         working-directory: android
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+        run: ./gradlew --no-daemon :app:verifyUnifiedReleaseVersion :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
       - name: Verify multi-touch and game transport in Chromium
         env:
           MOBILE_QA_OUTPUT: ${{ runner.temp }}/mobile-qa
@@ -88,13 +116,19 @@ jobs:
 
   sign:
     needs: build
-    if: github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && github.ref == 'refs/heads/master'
+    if: inputs.sign_release == true && github.event_name != 'pull_request' && github.repository == 'ecojust/PlayLink' && startsWith(github.ref, 'refs/tags/desktop-v')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      artifact_name: ${{ steps.identity.outputs.artifact_name }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      version: ${{ steps.identity.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/playlink-release-certificate-v2.sha256
+          sparse-checkout: |
+            tools/playlink-release-certificate-v2.sha256
+            desktop/package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
         with:
@@ -108,10 +142,12 @@ jobs:
           name: playlink-android-unsigned
           path: unsigned
       - name: Sign and verify with the existing release certificate
+        id: identity
         env:
           PLAYLINK_KEYSTORE_BASE64: ${{ secrets.PLAYLINK_KEYSTORE_BASE64 || secrets.PURETV_KEYSTORE_BASE64 }}
           PLAYLINK_KEYSTORE_PASSWORD: ${{ secrets.PLAYLINK_KEYSTORE_PASSWORD || secrets.PURETV_KEYSTORE_PASSWORD }}
           SOURCE_SHA: ${{ github.sha }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
           python3 - <<'PY'
           import base64, hashlib, json, os, re, subprocess, tempfile
@@ -124,7 +160,16 @@ jobs:
           package = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging)
           assert package and package.group(1) == 'com.ecojust.playlink.mobile', 'Unexpected application ID'
           version = package.group(3)
-          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version)
+          shared_version = json.loads(Path('desktop/package.json').read_text())['version']
+          assert version == shared_version, 'Android version differs from desktop release version'
+          assert os.environ['RELEASE_TAG'] == f'desktop-v{version}', 'Release tag does not match shared version'
+          match = re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', version)
+          assert match, 'Expected stable release semver'
+          major, minor, patch = map(int, match.groups())
+          code = major * 1000000 + minor * 1000 + patch
+          assert minor <= 999 and patch <= 999 and 1 <= code <= 2100000000
+          assert int(package.group(2)) == code, 'Android versionCode differs from shared version mapping'
+          assert re.fullmatch(r'[0-9a-f]{40}', os.environ['SOURCE_SHA']), 'Invalid source revision'
           output = Path('signed'); output.mkdir()
           target = output / f'playlink-android-{version}.apk'
           assert os.environ.get('PLAYLINK_KEYSTORE_BASE64') and os.environ.get('PLAYLINK_KEYSTORE_PASSWORD'), 'Existing release signing secrets are required'
@@ -144,9 +189,12 @@ jobs:
           digest = hashlib.sha256(target.read_bytes()).hexdigest()
           (output/'SHA256SUMS.txt').write_text(f'{digest}  {target.name}\n')
           (output/'build-info.json').write_text(json.dumps({'sourceSha': os.environ['SOURCE_SHA'], 'packageName': package.group(1), 'versionCode': int(package.group(2)), 'versionName': version, 'certificateSha256': expected, 'sha256': digest, 'bytes': target.stat().st_size, 'physicalPhoneTested': False}, indent=2)+'\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as outputs:
+              outputs.write(f'artifact_name=playlink-android-signed\nversion={version}\n')
           print(f'Verified {target.name}: {digest}')
           PY
       - uses: actions/upload-artifact@v4
+        id: upload
         with:
           name: playlink-android-signed
           path: signed/

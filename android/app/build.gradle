@@ -7,6 +7,12 @@ def gameSourceRevision = providers.exec {
 }.standardOutput.asText.get().trim()
 if (!(gameSourceRevision ==~ /[0-9a-f]{40}/)) throw new GradleException('Missing game source revision')
 
+// Android and desktop packages in a release share one version source.
+def releaseVersionParser = new GroovyClassLoader(getClass().classLoader)
+        .parseClass(rootProject.file('gradle/ReleaseVersion.groovy'))
+def desktopPackage = new groovy.json.JsonSlurper().parse(rootProject.file('../desktop/package.json'))
+def unifiedReleaseVersion = releaseVersionParser.parse(desktopPackage.version)
+
 android {
     namespace 'com.ecojust.playlink.mobile'
     compileSdk 35
@@ -15,8 +21,8 @@ android {
         applicationId 'com.ecojust.playlink.mobile'
         minSdk 26
         targetSdk 35
-        versionCode 2
-        versionName '0.1.1'
+        versionCode unifiedReleaseVersion.code
+        versionName unifiedReleaseVersion.name
         buildConfigField 'String', 'GAME_SOURCE_REVISION', '"' + gameSourceRevision + '"'
     }
     buildFeatures { buildConfig true }
@@ -57,5 +63,15 @@ tasks.register('offlineDownloadSmoke', JavaExec) {
         ['https.proxyHost', 'https.proxyPort', 'http.proxyHost', 'http.proxyPort', 'http.nonProxyHosts'].each {
             if (System.getProperty(it) != null) systemProperty it, System.getProperty(it)
         }
+    }
+}
+
+// Pure Groovy version validation can run without building or starting the Android app.
+tasks.register('verifyUnifiedReleaseVersion') {
+    group = 'verification'
+    description = 'Check shared release version parsing and Android upgrade boundaries.'
+    doLast {
+        def variables = new Binding([releaseVersionParser: releaseVersionParser])
+        new GroovyShell(getClass().classLoader, variables).evaluate(rootProject.file('tests/release-version.groovy'))
     }
 }

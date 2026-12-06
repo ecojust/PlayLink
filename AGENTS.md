@@ -74,6 +74,8 @@
 
 ## 构建、签名与资源同步
 
+PlayLink 客户端每次 Release 由 `.github/workflows/desktop.yml` 统一构建并发布 Windows、macOS、Linux 与安卓手机 APK，使用同一 `desktop-v<版本>` 标签和版本号。安卓由可复用 `android-phone.yml` 构建签名；发布必须包含全部客户端产物及统一校验清单。操作见 [安卓统一发布说明](android/README.md#与桌面端一起发布)。历史独立安卓 Releases 保留，不再新增独立安卓发布流程。
+
 单独发行 Game Kit 原生 APK 时，以 `reference/game-kit/BUILD.md` 为准。Game Kit 使用 JDK 17、Android Platform 35、Build Tools 34.0.0、固定哈希的 ZXing 3.5.3。工具链放仓库外，构建输出也不得写入游戏源码或公共组件目录。
 
 ```bash
