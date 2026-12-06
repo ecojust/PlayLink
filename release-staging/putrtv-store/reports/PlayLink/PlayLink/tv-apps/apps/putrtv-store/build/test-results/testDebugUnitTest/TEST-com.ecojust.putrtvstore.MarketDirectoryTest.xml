@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ecojust.putrtvstore.MarketDirectoryTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-06T18:18:06" hostname="ip-10-0-131-249" time="2.151">
+  <properties/>
+  <testcase name="numericallyEqualVersionsUseDesktopFilenameTieOrder[19]" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="1.02"/>
+  <testcase name="numericallyEqualVersionsUseDesktopFilenameTieOrder" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.861"/>
+  <testcase name="manifestFailureKeepsApplicationsAndRequiredIndexFailureRejectsPartialResult[19]" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.033"/>
+  <testcase name="manifestFailureKeepsApplicationsAndRequiredIndexFailureRejectsPartialResult" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.028"/>
+  <testcase name="cancelledReadDoesNotReturnAnEmptyCatalog[19]" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.017"/>
+  <testcase name="cancelledReadDoesNotReturnAnEmptyCatalog" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.022"/>
+  <testcase name="groupsVersionsAndUsesTrustedDirectoryPathsAndOptionalMetadata[19]" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.018"/>
+  <testcase name="groupsVersionsAndUsesTrustedDirectoryPathsAndOptionalMetadata" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.026"/>
+  <testcase name="refreshTracksAdditionsRemovalsAndAnEmptyServer[19]" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.019"/>
+  <testcase name="refreshTracksAdditionsRemovalsAndAnEmptyServer" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.036"/>
+  <testcase name="validatesOneLogoPerFolderAndKeepsAppsWhenArtworkIsUnavailable[19]" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.035"/>
+  <testcase name="validatesOneLogoPerFolderAndKeepsAppsWhenArtworkIsUnavailable" classname="com.ecojust.putrtvstore.MarketDirectoryTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
