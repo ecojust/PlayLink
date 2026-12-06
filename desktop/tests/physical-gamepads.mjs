@@ -142,10 +142,10 @@ test('reader gates held controls on attach/resume, releases on suspend/unplug an
   await reader.close();
 });
 
-test('reader fails closed on a rejected host write and does not keep sending held inputs', async () => {
+test('reader releases a rejected host write and retries with neutral gating after a cooldown', async () => {
   const sent = [], errors = [];
-  let reject = false;
-  const reader = createPhysicalGamepadReader({getProfile:() => null, onError:error => errors.push(error),
+  let reject = false, time = 0;
+  const reader = createPhysicalGamepadReader({getProfile:() => null, now:() => time, onError:error => errors.push(error),
     send:async pads => { sent.push(pads); if (reject) { reject = false; throw new Error('session closed'); } }});
   reader.sample([pad()]); await tick();
   reject = true;
@@ -153,9 +153,103 @@ test('reader fails closed on a rejected host write and does not keep sending hel
   assert.equal(errors.length, 1);
   assert.deepEqual(sent.at(-1), []);
   const count = sent.length;
+  time = 499;
   reader.sample([pad({buttons:[1]})]); await tick();
   assert.equal(sent.length, count);
+  time = 500;
+  reader.sample([pad({buttons:[1], axes:[1, 0, 0, 0]})]); await tick();
+  assert.equal(sent.at(-1)[0].buttons[0], 0, 'Recovery must not replay a held action');
+  assert.equal(sent.at(-1)[0].axes[0], 0);
+  reader.sample([pad()]); await tick();
+  reader.sample([pad({buttons:[1], axes:[.75, 0, 0, 0]})]); await tick();
+  assert.equal(sent.at(-1)[0].buttons[0], 1);
+  assert.equal(sent.at(-1)[0].axes[0], .75);
   await reader.close();
+});
+
+test('a temporary Gamepad API failure recovers after reconnect without a window focus change', async () => {
+  const sent = [], errors = [];
+  let time = 0, unavailable = false, devices = [pad()];
+  const reader = createPhysicalGamepadReader({getProfile:() => null, now:() => time,
+    getGamepads:() => { if (unavailable) throw new Error('temporary read failure'); return devices; },
+    onError:error => errors.push(error), send:async pads => { sent.push(structuredClone(pads)); }});
+  reader.sample(); await tick();
+  devices = [pad({buttons:[1]})];
+  reader.sample(); await tick();
+  unavailable = true;
+  reader.sample(); await tick();
+  assert.equal(errors.length, 1);
+  assert.deepEqual(sent.at(-1), []);
+  time = 500;
+  unavailable = false;
+  devices = [];
+  reader.sample(); await tick();
+  devices = [pad({index:2, buttons:[1]})];
+  reader.sample(); await tick();
+  assert.equal(sent.at(-1)[0].index, 2);
+  assert.equal(sent.at(-1)[0].buttons[0], 0);
+  devices = [pad({index:2})];
+  reader.sample(); await tick();
+  devices = [pad({index:2, buttons:[1]})];
+  reader.sample(); await tick();
+  assert.equal(sent.at(-1)[0].buttons[0], 1);
+  await reader.close();
+});
+
+test('fault retries remain bounded and cannot resume an explicitly suspended or closed reader', async () => {
+  const sent = [], errors = [];
+  let time = 0, reads = 0, unavailable = true;
+  const reader = createPhysicalGamepadReader({getProfile:() => null, now:() => time,
+    getGamepads:() => { reads++; if (unavailable) throw new Error('unavailable'); return [pad()]; },
+    onError:error => errors.push(error), send:async pads => { sent.push(structuredClone(pads)); }});
+  reader.sample(); await tick();
+  for (time = 1; time < 500; time++) reader.sample();
+  assert.equal(reads, 1);
+  reader.sample(); await tick();
+  assert.equal(reads, 2);
+  assert.equal(errors.length, 2);
+  reader.suspend(); await tick();
+  unavailable = false;
+  time = 1500;
+  const count = sent.length;
+  reader.sample(); await tick();
+  assert.equal(sent.length, count);
+  assert.equal(reads, 2);
+  reader.resume(); reader.sample(); await tick();
+  assert.equal(sent.at(-1)[0].buttons[0], 0);
+  await reader.close();
+  const closedCount = sent.length;
+  time = 2000;
+  reader.resume(); reader.sample(); await tick();
+  assert.equal(sent.length, closedCount);
+});
+
+test('a late rejected write cannot undo a focus suspension or close', async () => {
+  for (const action of ['suspend', 'close']) {
+    const sent = [];
+    let time = 0, rejectHeld;
+    const reader = createPhysicalGamepadReader({getProfile:() => null, now:() => time,
+      send:pads => {
+        sent.push(structuredClone(pads));
+        if (pads[0]?.buttons[0] === 1) return new Promise((_, reject) => { rejectHeld = reject; });
+        return Promise.resolve();
+      }});
+    reader.sample([pad()]); await tick();
+    reader.sample([pad({buttons:[1]})]);
+    const stopped = reader[action]();
+    rejectHeld(new Error('late host failure'));
+    await stopped; await tick();
+    assert.deepEqual(sent.at(-1), []);
+    const count = sent.length;
+    time = 1000;
+    reader.sample([pad({buttons:[1]})]); await tick();
+    assert.equal(sent.length, count, `${action} must remain effective after the retry deadline`);
+    if (action === 'suspend') {
+      reader.resume(); reader.sample([pad({buttons:[1]})]); await tick();
+      assert.equal(sent.at(-1)[0].buttons[0], 0);
+    }
+    await reader.close();
+  }
 });
 
 test('unplugging and replacing a device at the same index resets neutral gating and profile lookup', async () => {
@@ -185,14 +279,23 @@ test('unplugging and replacing a device at the same index resets neutral gating 
 
 test('a stalled host cannot build an unbounded queue or leave queued button presses after overflow', async () => {
   const sent = [], releases = [], errors = [];
-  const reader = createPhysicalGamepadReader({getProfile:() => null, onError:error => errors.push(error),
+  let time = 0;
+  const reader = createPhysicalGamepadReader({getProfile:() => null, now:() => time, onError:error => errors.push(error),
     send:pads => { sent.push(pads); return new Promise(resolve => releases.push(resolve)); }});
   reader.sample([pad()]);
   for (let i = 0; i < 70; i++) reader.sample([pad({buttons:[i % 2 ? 0 : 1]})]);
   assert.equal(errors.length, 1);
+  time = 500;
+  for (let i = 0; i < 70; i++) reader.sample([pad({buttons:[i % 2 ? 0 : 1]})]);
+  assert.equal(errors.length, 1, 'Do not queue retries behind a stalled write');
   releases.shift()(); await tick();
   assert.deepEqual(sent.at(-1), []);
+  reader.sample([pad({buttons:[1]})]);
+  assert.equal(sent.length, 2, 'Recovery must wait for the release write as well');
   releases.shift()(); await tick();
   assert.equal(sent.length, 2);
+  reader.sample([pad({buttons:[1]})]);
+  assert.equal(sent.at(-1)[0].buttons[0], 0);
+  releases.shift()(); await tick();
   const closed = reader.close(); releases.shift()(); await closed;
 });

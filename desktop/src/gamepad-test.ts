@@ -183,16 +183,20 @@ export class GamepadTest {
       render();
     });
     let frame = 0;
+    let retry:number | undefined;
     function poll() {
       try {
         rawPads = Array.from(navigator.getGamepads()).filter((pad):pad is Gamepad => !!pad?.connected);
         systemPads = rawPads.map(readGamepad);
+        idleHint = t('连接 USB 或蓝牙手柄，再按任意键开始测试。');
       } catch {
         rawPads = [];
         systemPads = [];
         idleHint = t('当前环境无法读取 USB 或蓝牙手柄。');
         renderMapping();
         render();
+        // A transient WebView/device error must not permanently stop the tester.
+        retry = window.setTimeout(poll, 500);
         return;
       }
       renderMapping();
@@ -205,6 +209,7 @@ export class GamepadTest {
     const dismiss = () => {
       this.dismiss = undefined;
       cancelAnimationFrame(frame);
+      clearTimeout(retry);
       stopControllers();
       dialog.close();
       dialog.remove();

@@ -156,9 +156,20 @@ export function createPhysicalGamepadReader(options:ReaderOptions) {
   const now = options.now ?? Date.now;
   const gates = new Map<string, Gate>();
   let closed = false, suspended = false, sending = false;
+  let faulted = false, retryAt = 0;
   let last = '', lastSent = -Infinity;
   let pending:PhysicalGamepad[][] = [];
   const waiters:(() => void)[] = [];
+
+  function fault(error:unknown):void {
+    // A transient API/host failure must not become an explicit focus suspension.
+    // Wait for any in-flight release before retrying, then gate held controls again.
+    faulted = true;
+    retryAt = now() + 500;
+    gates.clear();
+    last = '';
+    options.onError?.(error);
+  }
 
   async function flush():Promise<void> {
     if (sending) return;
@@ -168,11 +179,8 @@ export function createPhysicalGamepadReader(options:ReaderOptions) {
         const pads = pending.shift()!;
         try { await options.send(pads); }
         catch (error) {
-          suspended = true;
-          gates.clear();
           pending = [];
-          last = '';
-          options.onError?.(error);
+          fault(error);
           // A failed write may have left a previously held control at the host.
           try { await options.send([]); } catch { /* The host also expires stale input. */ }
           break;
@@ -195,17 +203,18 @@ export function createPhysicalGamepadReader(options:ReaderOptions) {
     if (tail && digitalSignature(tail) === digitalSignature(pads)) pending[pending.length - 1] = pads;
     else pending.push(pads);
     if (pending.length > 64) {
-      suspended = true;
-      gates.clear();
       pending = [[]];
-      last = '';
-      options.onError?.(new Error('Physical controller input queue is full'));
+      fault(new Error('Physical controller input queue is full'));
     }
     void flush();
   }
 
   function sample(raw?:readonly (GamepadLike | null)[]):void {
     if (closed || suspended) return;
+    if (faulted) {
+      if (now() < retryAt || sending) return;
+      faulted = false;
+    }
     const pads:PhysicalGamepad[] = [], connected = new Set<string>();
     try {
       for (const device of raw ?? read()) {
@@ -237,10 +246,8 @@ export function createPhysicalGamepadReader(options:ReaderOptions) {
       for (const key of gates.keys()) if (!connected.has(key)) gates.delete(key);
       queue(pads);
     } catch (error) {
-      suspended = true;
-      gates.clear();
+      fault(error);
       queue([], true);
-      options.onError?.(error);
     }
   }
 

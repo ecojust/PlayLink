@@ -721,6 +721,21 @@ export class Games {
         await invoke('update_system_gamepads', {session:controller.session, pads:[]});
         if (!isCurrent()) return;
         const reader = createPhysicalGamepadReader({
+          getGamepads:() => {
+            try {
+              const devices = Array.from(navigator.getGamepads());
+              const detected = devices.filter((pad):pad is Gamepad => !!pad?.connected)
+                .map(pad => ({id:pad.id, index:pad.index}));
+              if (JSON.stringify(detected) !== JSON.stringify(connection.detectedPads)) {
+                connection.detectedPads = detected;
+                changed();
+              }
+              return devices;
+            } catch (error) {
+              connection.detectedPads = undefined;
+              throw error;
+            }
+          },
           send:async pads => {
             await invoke('update_system_gamepads', {session:controller.session, pads});
             if (pads.length && connection.physicalError) {
@@ -745,20 +760,8 @@ export class Games {
         }).catch(() => {});
         const poll = () => {
           if (!isCurrent() || connection.physical !== reader) return;
-          try {
-            const devices = Array.from(navigator.getGamepads());
-            const detected = devices.filter((pad):pad is Gamepad => !!pad?.connected)
-              .map(pad => ({id:pad.id, index:pad.index}));
-            if (JSON.stringify(detected) !== JSON.stringify(connection.detectedPads)) {
-              connection.detectedPads = detected;
-              changed();
-            }
-            reader.sample(devices);
-          } catch {
-            connection.detectedPads = undefined;
-            // Let the reader release any held inputs and report its existing error state.
-            reader.sample();
-          }
+          // The reader owns reads and retries, including releasing inputs on a failed read.
+          reader.sample();
           connection.physicalFrame = requestAnimationFrame(poll);
         };
         poll();
