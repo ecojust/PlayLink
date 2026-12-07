@@ -736,53 +736,60 @@ dialog::backdrop {
   margin-top: 20px;
   padding-top: 18px;
 }
+body.playing {
+  overflow: hidden;
+}
 .player {
   position: fixed;
   inset: 0;
   background: #0d1713;
   z-index: 10;
-  display: flex;
-  flex-direction: column;
-}
-.player-bar {
-  min-height: 46px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 8px 16px;
-  color: #e3ece5;
-  font-size: 12px;
-}
-.player-bar button {
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.player-bar svg {
-  width: 18px;
-  height: 18px;
-}
-.player-hint {
-  margin-left: auto;
-  color: #92a79b;
-  font-size: 10px;
 }
 #game-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
-  flex: 1;
+  height: 100%;
   border: 0;
   background: #111;
 }
-#loading-game {
-  color: white;
-  font-size: 12px;
+.game-exit {
   position: absolute;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff45;
+  border-radius: 20px;
+  color: white;
+  background: #16251dd9;
+  font-size: 11px;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+.game-exit:hover,
+.game-exit:focus-visible {
+  opacity: 1;
+}
+.game-exit svg {
+  width: 16px;
+  height: 16px;
+}
+#loading-game {
+  position: absolute;
+  z-index: 2;
   top: 55px;
   left: 20px;
-  background: #183127;
   padding: 10px;
   border-radius: 5px;
+  background: #183127;
+  color: white;
+  font-size: 12px;
+  pointer-events: none;
 }
 .toast {
   position: fixed;
@@ -1010,18 +1017,6 @@ dialog::backdrop {
   }
   .input-hints {
     gap: 17px;
-  }
-  .player-bar {
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .player-hint {
-    font-size: 9px;
-    order: 3;
-    width: 100%;
-  }
-  #game-fullscreen {
-    margin-left: auto;
   }
   .controls-guide {
     grid-template-columns: 1fr;

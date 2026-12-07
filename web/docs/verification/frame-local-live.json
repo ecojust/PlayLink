@@ -1,0 +1,16 @@
+{
+  "url": "http://localhost:5174/",
+  "actualGame": "neon-rush",
+  "frameBounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720
+  },
+  "bridgeLoaded": true,
+  "frameRemoved": true,
+  "keyboardNavigationRestored": true,
+  "childOnlySyntheticHomeReturned": true,
+  "errors": [],
+  "physicalGamepadTested": false
+}

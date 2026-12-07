@@ -1,0 +1,124 @@
+{
+  "syntheticGamepad": true,
+  "fixtureGameFrames": true,
+  "physicalGamepadTested": false,
+  "physicalTvTested": false,
+  "physicalPhoneTested": false,
+  "tests": [
+    {
+      "name": "keyboard-and-mouse",
+      "status": "passed"
+    },
+    {
+      "name": "keyboard-player-return",
+      "status": "passed",
+      "details": {
+        "layout": {
+          "scrollHeight": 720,
+          "height": 720,
+          "scrollWidth": 1280,
+          "width": 1280
+        }
+      }
+    },
+    {
+      "name": "same-origin-game-exit",
+      "status": "passed",
+      "details": {
+        "layout": {
+          "scrollHeight": 540,
+          "height": 540,
+          "scrollWidth": 960,
+          "width": 960
+        },
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 960,
+          "height": 540
+        },
+        "viewport": {
+          "width": 960,
+          "height": 540
+        },
+        "readyInitHandshake": true,
+        "validatedExitMessageSource": true,
+        "validatedExitMessageOrigin": true,
+        "validatedExitMessageSession": true
+      }
+    },
+    {
+      "name": "frame-input-ownership",
+      "status": "passed",
+      "details": {
+        "parentGameInputSuppressed": true,
+        "exitProducedByChild": true,
+        "menuInputRestored": true
+      }
+    },
+    {
+      "name": "held-input-resume",
+      "status": "passed"
+    },
+    {
+      "name": "stale-frame-messages",
+      "status": "passed"
+    },
+    {
+      "name": "bridge-load-recovery",
+      "status": "passed"
+    },
+    {
+      "name": "bridge-timeout-recovery",
+      "status": "passed"
+    },
+    {
+      "name": "game-load-recovery",
+      "status": "passed"
+    },
+    {
+      "name": "frame-reload",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-launch-and-return",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-reconnect",
+      "status": "passed"
+    },
+    {
+      "name": "nonstandard-gamepad",
+      "status": "passed"
+    },
+    {
+      "name": "search-and-empty-state",
+      "status": "passed"
+    },
+    {
+      "name": "favorites-and-recent",
+      "status": "passed"
+    },
+    {
+      "name": "controller-settings",
+      "status": "passed"
+    },
+    {
+      "name": "mobile-layout",
+      "status": "passed",
+      "details": {
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    }
+  ]
+}

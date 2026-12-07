@@ -147,3 +147,113 @@ test('browser adapter preserves text entry and Tab, resets on focus loss, and di
     }
   }
 });
+
+function withBrowserInput(options, callback) {
+  const originals = Object.fromEntries(['window', 'document', 'navigator'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  const listeners = new Map();
+  let nextFrame;
+  let gamepads = [];
+  const window = {
+    addEventListener: (type, listener) => listeners.set(type, listener),
+    removeEventListener: type => listeners.delete(type),
+    requestAnimationFrame: listener => { nextFrame = listener; return 1; },
+    cancelAnimationFrame: () => { nextFrame = null; },
+  };
+  const document = { hidden: false, hasFocus: () => true,
+    addEventListener: window.addEventListener, removeEventListener: window.removeEventListener };
+  const navigator = { getGamepads: () => gamepads };
+  for (const [name, value] of Object.entries({ window, document, navigator })) {
+    Object.defineProperty(globalThis, name, { value, configurable: true });
+  }
+  const dispose = createInput(options);
+  try {
+    callback({
+      tick(time, pads) { if (pads) gamepads = pads; nextFrame(time); },
+      key(type, key, options = {}) {
+        let prevented = false;
+        listeners.get(type)({ key, preventDefault() { prevented = true; }, ...options });
+        return prevented;
+      },
+    });
+  } finally {
+    dispose();
+    for (const [name, descriptor] of Object.entries(originals)) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+  }
+}
+
+test('disabled input reports connections but never emits or consumes keyboard/gamepad actions', () => {
+  let enabled = false;
+  const actions = [], modes = [], connections = [];
+  withBrowserInput({ isEnabled: () => enabled, onAction: action => actions.push(action),
+    onMode: mode => modes.push(mode), onConnection: pads => connections.push(pads) }, ({ tick, key }) => {
+    tick(0, []);
+    tick(1, [pad()]);
+    tick(2, [pad({ held: [0, 16], axes: [1, 0] })]);
+    assert.equal(key('keydown', 'Enter'), false);
+    assert.equal(key('keydown', 'Escape', { shiftKey: true }), false);
+    assert.equal(key('keydown', 'ArrowRight'), false);
+    assert.deepEqual(actions, []);
+    assert.deepEqual(modes, []);
+    assert.deepEqual(connections.map(pads => pads.length), [0, 1]);
+    enabled = true;
+    tick(3); // All inputs are still held when control returns to the homepage.
+    tick(4000);
+    assert.deepEqual(actions, []);
+    tick(4001, [pad({ held: [0], axes: [1, 0] })]);
+    assert.deepEqual(actions, []); // Releasing only Home must not leak A/stick.
+    tick(4002, [pad()]);
+    tick(4003, [pad({ held: [0], axes: [1, 0] })]);
+    assert.deepEqual(actions, ['confirm', 'right']);
+    enabled = false;
+    tick(4004, []);
+    assert.deepEqual(connections.at(-1), []);
+  });
+});
+
+test('launch handoff stops the current action batch and suppresses holds after an immediate return', () => {
+  let enabled = true;
+  const actions = [];
+  withBrowserInput({ isEnabled: () => enabled, onAction(action) {
+    actions.push(action);
+    if (action === 'confirm') enabled = false;
+  } }, ({ tick }) => {
+    tick(0, [pad(), pad({ index: 1 })]);
+    tick(1, [pad({ held: [0, 5], axes: [1, 0] }), pad({ index: 1, held: [0] })]);
+    assert.deepEqual(actions, ['confirm']); // Neither shoulder, stick, nor P2 leaks.
+    // The game exits before even one disabled animation frame has run.
+    enabled = true;
+    tick(2);
+    tick(2000);
+    assert.deepEqual(actions, ['confirm']);
+    tick(2001, [pad(), pad({ index: 1 })]);
+    tick(2002, [pad({ held: [5], axes: [1, 0] }), pad({ index: 1 })]);
+    assert.deepEqual(actions, ['confirm', 'nextTab', 'right']);
+  });
+});
+
+test('keyboard handoff discards held repeats and resumes only with a new press', () => {
+  let enabled = true;
+  const actions = [];
+  withBrowserInput({ isEnabled: () => enabled, onAction(action) {
+    actions.push(action);
+    if (action === 'confirm') enabled = false;
+  } }, ({ key }) => {
+    key('keydown', 'ArrowRight');
+    key('keydown', 'ArrowRight', { repeat: true });
+    assert.deepEqual(actions, ['right', 'right']);
+    key('keydown', 'Enter'); // Launch disables input synchronously.
+    assert.equal(key('keydown', 'ArrowRight', { repeat: true }), false);
+    enabled = true; // No gamepad polling is needed to notice the handoff.
+    key('keydown', 'ArrowRight', { repeat: true });
+    key('keydown', 'Enter', { repeat: true });
+    key('keydown', 'Escape', { shiftKey: true, repeat: true });
+    assert.deepEqual(actions, ['right', 'right', 'confirm']);
+    key('keyup', 'ArrowRight');
+    key('keydown', 'ArrowRight');
+    key('keydown', 'ArrowRight', { repeat: true });
+    assert.deepEqual(actions, ['right', 'right', 'confirm', 'right', 'right']);
+  });
+});
