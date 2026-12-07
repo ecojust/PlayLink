@@ -1,0 +1,38 @@
+{
+  "syntheticGamepad": true,
+  "fixtureGameFrames": true,
+  "physicalGamepadTested": false,
+  "physicalTvTested": false,
+  "tests": [
+    {
+      "name": "keyboard-and-mouse",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-launch-and-return",
+      "status": "failed",
+      "error": "Locator expected to be hidden\nActual value: visible \nCall log:\n  - Expect \"to_be_hidden\" with timeout 5000ms\n  - waiting for locator(\"#player\")\n    14 × locator resolved to <section id=\"player\" class=\"player\" aria-label=\"游戏窗口\">…</section>\n       - unexpected value \"visible\"\n\nAria snapshot:\n- region \"游戏窗口\":\n  - button \"返回游戏库\"\n  - text: 极品二手车 Home / Select + Start · Shift + Esc 返回\n  - button \"游戏全屏\"\n  - iframe",
+      "browserErrors": []
+    },
+    {
+      "name": "gamepad-reconnect",
+      "status": "passed"
+    },
+    {
+      "name": "search-and-empty-state",
+      "status": "passed"
+    },
+    {
+      "name": "favorites-and-recent",
+      "status": "passed"
+    },
+    {
+      "name": "controller-settings",
+      "status": "passed"
+    },
+    {
+      "name": "mobile-layout",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "syntheticGamepad": true,
+  "fixtureGameFrames": true,
+  "physicalGamepadTested": false,
+  "physicalTvTested": false,
+  "tests": [
+    {
+      "name": "keyboard-and-mouse",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-launch-and-return",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-reconnect",
+      "status": "passed"
+    },
+    {
+      "name": "nonstandard-gamepad",
+      "status": "passed"
+    },
+    {
+      "name": "search-and-empty-state",
+      "status": "passed"
+    },
+    {
+      "name": "favorites-and-recent",
+      "status": "passed"
+    },
+    {
+      "name": "controller-settings",
+      "status": "passed"
+    },
+    {
+      "name": "mobile-layout",
+      "status": "passed"
+    }
+  ]
+}

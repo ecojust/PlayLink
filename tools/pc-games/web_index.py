@@ -29,8 +29,10 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),
 a{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #384752;
 border-radius:.6rem;overflow:hidden;background:#202e38;padding-bottom:.65rem}
 a:hover,a:focus-visible{outline:3px solid #7ddcc5}img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.console-link{display:inline-flex;flex-direction:row;padding:.8rem 1.2rem;margin:0 0 1.5rem;gap:.65rem;background:#234b43;border-color:#7ddcc5}
 strong,span{padding:0 .8rem}strong{margin-top:.5rem}span{color:#c3d0d5;font-size:.85rem}
 </style><h1>PlayLink 游戏 <small lang="en">Games</small></h1>
+<a class="console-link" href="web/">进入主机主页 · 支持手柄操作 →</a>
 <main>""" + "\n".join(links) + "</main></html>\n", encoding="utf-8")
     (output / ".nojekyll").touch()
 
