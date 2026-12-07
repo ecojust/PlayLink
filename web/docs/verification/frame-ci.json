@@ -1,0 +1,84 @@
+{
+  "workflow": "https://github.com/ecojust/PlayLink/actions/runs/47791060271",
+  "source": "2a6b97ee3ab7f87b5d8b2733e9df2840e7cd13c0",
+  "evidence": "Passing test lines extracted from successful CI job log; artifact download unavailable in this environment",
+  "browserTests": [
+    {
+      "name": "keyboard-and-mouse",
+      "status": "passed"
+    },
+    {
+      "name": "keyboard-player-return",
+      "status": "passed"
+    },
+    {
+      "name": "same-origin-game-exit",
+      "status": "passed"
+    },
+    {
+      "name": "frame-input-ownership",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-return-parent-control-focus",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-ignore-outside-app",
+      "status": "passed"
+    },
+    {
+      "name": "held-input-resume",
+      "status": "passed"
+    },
+    {
+      "name": "stale-frame-messages",
+      "status": "passed"
+    },
+    {
+      "name": "bridge-load-recovery",
+      "status": "passed"
+    },
+    {
+      "name": "bridge-timeout-recovery",
+      "status": "passed"
+    },
+    {
+      "name": "game-load-recovery",
+      "status": "passed"
+    },
+    {
+      "name": "frame-reload",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-launch-and-return",
+      "status": "passed"
+    },
+    {
+      "name": "gamepad-reconnect",
+      "status": "passed"
+    },
+    {
+      "name": "nonstandard-gamepad",
+      "status": "passed"
+    },
+    {
+      "name": "search-and-empty-state",
+      "status": "passed"
+    },
+    {
+      "name": "favorites-and-recent",
+      "status": "passed"
+    },
+    {
+      "name": "controller-settings",
+      "status": "passed"
+    },
+    {
+      "name": "mobile-layout",
+      "status": "passed"
+    }
+  ],
+  "physicalGamepadTested": false
+}
