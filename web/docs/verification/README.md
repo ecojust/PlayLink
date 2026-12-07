@@ -10,3 +10,11 @@
 - `physicalTvTested:false`、`physicalPhoneTested:false`、`physicalGamepadTested:false`。模拟输入结果不能替代真机手柄验收。
 
 源码回归可按 `web/README.md` 重建。截图位于本次临时环境 `/workspace/scratch/playlink-web/`，不作为跨环境唯一证据。
+
+## 公开部署核验
+
+主页：https://ecojust.github.io/PlayLink/web/ 。功能 PR #249，源提交 `e123864`；Pages 提交 `e5c7acc`，工作流 [47787105474](https://github.com/ecojust/PlayLink/actions/runs/47787105474) 成功。
+
+`online-assets.json` 记录 5 个静态文件与生产构建的 SHA256 比对；`live-smoke.json` 记录线上 61 款卡片、实际霓虹飞车 canvas、键盘启动输入、同源 Shift+Esc 返回和旧首页 61 个链接检查。无页面 JavaScript 异常。此项仍不等同于实体手柄或全部游戏玩法验收。
+
+Web CI [47786867690](https://github.com/ecojust/PlayLink/actions/runs/47786867690) 与游戏目录 CI [47786867339](https://github.com/ecojust/PlayLink/actions/runs/47786867339) 通过；首次 Web CI [47786679957](https://github.com/ecojust/PlayLink/actions/runs/47786679957) 的失败来自测试使用失效的跨进程 Frame 对象，改为重新导航 iframe 后通过。
