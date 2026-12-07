@@ -17,6 +17,7 @@ function fixture() {
   document.hidden = false;
   document.hasFocus = () => document.focused;
   document.focused = true;
+  parent.document = { hasFocus: () => parent.focused ?? document.focused };
   let pads = [];
   const navigator = { getGamepads: () => pads };
   vm.runInNewContext(source, { window, document, navigator, location: { origin: 'https://example.test' }, URL });
@@ -25,7 +26,7 @@ function fixture() {
     data: { session: 'launch-123', ...data }, origin: 'https://example.test', source: parent, ...extra,
   }));
   return {
-    window, document, sent, frames, event, message,
+    window, document, parent, sent, frames, event, message,
     init: () => message({ type: 'playlink:frame-init' }),
     step() { const pending = [...frames.values()]; frames.clear(); for (const callback of pending) callback(); },
     pads: value => { pads = value; },
@@ -125,4 +126,54 @@ test('games can explicitly request a return through the message-only API', () =>
   const f = fixture(); f.init();
   assert.equal(f.window.PlayLinkFrame.requestExit('game-menu'), true);
   assert.equal(f.exits()[0].message.reason, 'game-menu');
+});
+
+
+for (const held of [[16], [8, 9]]) {
+  test(`child exit remains active while a parent control is focused (${held.join('+')})`, () => {
+    const f = fixture(); f.pads([pad()]); f.init(); f.step();
+    f.document.focused = false;
+    f.parent.focused = true;
+    f.window.dispatchEvent(f.event('blur'));
+    f.step();
+    f.pads([pad(held)]); f.step();
+    assert.equal(f.exits().length, 1);
+    assert.equal(f.exits()[0].message.reason, 'home');
+  });
+}
+
+test('losing application focus blocks exit until a fresh press after focus returns', () => {
+  const f = fixture(); f.pads([pad()]); f.init(); f.step();
+  f.document.focused = false;
+  f.parent.focused = false;
+  f.window.dispatchEvent(f.event('blur'));
+  f.pads([pad([16])]); f.step(); f.step();
+  assert.equal(f.exits().length, 0);
+  f.parent.focused = true; f.step();
+  assert.equal(f.exits().length, 0);
+  f.pads([pad()]); f.step();
+  f.pads([pad([16])]); f.step();
+  assert.equal(f.exits().length, 1);
+});
+
+test('inaccessible parent focus falls back to the game document', () => {
+  const f = fixture();
+  Object.defineProperty(f.parent, 'document', { get() { throw new Error('Access denied'); } });
+  f.pads([pad()]); f.init(); f.step();
+  f.document.focused = false; f.pads([pad([16])]); f.step();
+  assert.equal(f.exits().length, 0);
+  f.document.focused = true; f.step();
+  assert.equal(f.exits().length, 0);
+  f.pads([pad()]); f.step(); f.pads([pad([16])]); f.step();
+  assert.equal(f.exits().length, 1);
+});
+
+
+test('moving focus to a parent control preserves an immediate Home edge', () => {
+  const f = fixture(); f.pads([pad()]); f.init(); f.step();
+  f.document.focused = false;
+  f.parent.focused = true;
+  f.window.dispatchEvent(f.event('blur'));
+  f.pads([pad([16])]); f.step();
+  assert.equal(f.exits().length, 1);
 });

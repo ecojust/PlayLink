@@ -169,6 +169,8 @@ def main():
             run("keyboard-player-return", keyboard_player_return)
             run("same-origin-game-exit", same_origin_game_exit, {"width": 960, "height": 540})
             run("frame-input-ownership", frame_input_ownership)
+            run("gamepad-return-parent-control-focus", gamepad_return_parent_control_focus)
+            run("gamepad-ignore-outside-app", gamepad_ignore_outside_app)
             run("held-input-resume", held_input_resume)
             run("stale-frame-messages", stale_frame_messages)
             run("bridge-load-recovery", bridge_load_recovery)
@@ -300,6 +302,58 @@ def frame_input_ownership(page):
     press_pad(page, 15, scope="parent")
     expect(page.locator("#detail-title")).not_to_have_text(title)
     return {"parentGameInputSuppressed": True, "exitProducedByChild": True, "menuInputRestored": True}
+
+
+
+def gamepad_return_parent_control_focus(page):
+    for home_buttons in [(16,), (8, 9)]:
+        page.locator("#play").click()
+        ready_game(page)
+        set_pad(page, scope="child")
+        # Change DOM focus and press Home in one task. Clearing the child's input
+        # baseline on an in-app blur would swallow this legitimate new press.
+        focus_state = page.evaluate("""buttons => {
+          document.querySelector('#exit-game').focus();
+          const game = document.querySelector('#game-frame').contentWindow;
+          for (const index of buttons) game.__testPads[0].buttons[index] = {pressed: true, value: 1};
+          return {parent: document.hasFocus(), child: game.document.hasFocus(),
+            active: document.activeElement.id};
+        }""", list(home_buttons))
+        assert focus_state == {"parent": True, "child": False, "active": "exit-game"}
+        assert_closed(page)
+    return {"childHomeWithParentFocused": True, "childSelectStartWithParentFocused": True,
+            "focusAndHomeInSameTask": True}
+
+
+def gamepad_ignore_outside_app(page):
+    page.locator("#play").click()
+    frame = ready_game(page)
+    set_pad(page, scope="child")
+    # Headless Chromium keeps hasFocus true for several tabs. Model losing OS
+    # focus in both documents explicitly; do not claim a physical focus test.
+    lose_focus = """() => {
+      Object.defineProperty(document, 'hasFocus', {configurable: true, value: () => false});
+      window.dispatchEvent(new Event('blur'));
+    }"""
+    page.evaluate(lose_focus)
+    frame.evaluate(lose_focus)
+    set_pad(page, held=(16,), scope="child")
+    page.wait_for_timeout(200)
+    expect(page.locator("#player")).to_be_visible()
+    restore_focus = """() => {
+      delete document.hasFocus;
+      window.dispatchEvent(new Event('focus'));
+    }"""
+    page.evaluate(restore_focus)
+    frame.evaluate(restore_focus)
+    page.wait_for_timeout(200)
+    # Restored focus cannot turn an already held Home into a new press.
+    expect(page.locator("#player")).to_be_visible()
+    set_pad(page, scope="child")
+    press_pad(page, 16, scope="child")
+    assert_closed(page)
+    return {"simulatedAppFocus": True, "backgroundHomeIgnored": True,
+            "heldHomeAfterFocusRestoreIgnored": True}
 
 
 def held_input_resume(page):
