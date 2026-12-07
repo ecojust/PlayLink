@@ -203,7 +203,11 @@ def same_origin_game_exit(page):
     page.wait_for_timeout(100)
     expect(page.locator("#player")).to_be_visible()
 
-    frame.goto(game_url)
+    # Restore via the iframe element: Chromium may replace the automation Frame
+    # object when crossing an out-of-process iframe boundary.
+    page.locator("#game-frame").evaluate("(element, url) => element.src = url", game_url)
+    page.wait_for_function("document.querySelector('#game-frame').contentDocument?.URL.includes('/games/')")
+    frame = page.locator("#game-frame").element_handle().content_frame()
     frame.evaluate("parent.postMessage({type: 'puretv:game-exit'}, location.origin)")
     expect(page.locator("#player")).to_be_hidden()
     return {"layout": layout, "validatedExitMessageSource": True, "validatedExitMessageOrigin": True}

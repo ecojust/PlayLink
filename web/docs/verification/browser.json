@@ -9,6 +9,32 @@
       "status": "passed"
     },
     {
+      "name": "keyboard-player-toolbar",
+      "status": "passed",
+      "details": {
+        "layout": {
+          "scrollHeight": 720,
+          "height": 720,
+          "scrollWidth": 1280,
+          "width": 1280
+        }
+      }
+    },
+    {
+      "name": "same-origin-game-exit",
+      "status": "passed",
+      "details": {
+        "layout": {
+          "scrollHeight": 540,
+          "height": 540,
+          "scrollWidth": 960,
+          "width": 960
+        },
+        "validatedExitMessageSource": true,
+        "validatedExitMessageOrigin": true
+      }
+    },
+    {
       "name": "gamepad-launch-and-return",
       "status": "passed"
     },
