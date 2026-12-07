@@ -1,13 +1,119 @@
-#stick-settings{box-sizing:border-box;width:min(540px,94vw);max-height:90vh;overflow:auto;border:1px solid #657c91;border-radius:16px;padding:24px;background:#152331;color:#f4f8ff;font:16px/1.5 system-ui}
-#stick-settings::backdrop{background:#0009}
-#stick-settings h2{margin:0 0 12px;font-size:22px}
-#stick-settings p{font-size:14px}
-#stick-settings label{display:grid;grid-template-columns:1fr 60px;gap:8px;margin:20px 0}
-#stick-settings label span{grid-column:1/-1}
-#stick-settings input{width:100%;min-height:44px;accent-color:#67d9bb;touch-action:pan-y}
-#stick-settings output{align-self:center;text-align:right}
-.stick-settings-actions{display:flex;gap:10px;flex-wrap:wrap}
-#stick-settings button{min-height:44px;padding:8px 16px;border:1px solid #9fb3c8;border-radius:8px;background:#263f50;color:#fff;font:inherit;cursor:pointer}
-#stick-settings :focus{outline:3px solid #67d9bb;outline-offset:3px}
-
-#stick-settings input,#stick-settings button,#stick-settings-open{-webkit-tap-highlight-color:transparent}
+#stick-settings {
+  --surface: #192a3a;
+  --surface-muted: #203447;
+  --text: #f0f6ff;
+  --text-strong: #fff;
+  --muted: #afc2d4;
+  --line: #3a5268;
+  --input-border: #526e84;
+  --green: #74dfc1;
+  --green-soft: #233f43;
+  --focus-ring: #74dfc1;
+  --action-fill: #74dfc1;
+  --action-ink: #102e28;
+  --good: #a5eed5;
+  box-sizing: border-box;
+  width: min(540px, calc(100vw - 24px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 80px #0005;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+#stick-settings::backdrop { background: #08121dc2; backdrop-filter: blur(8px); }
+.stick-settings-panel { min-width: 0; color: var(--text); }
+.stick-settings-panel .stick-settings-title { margin: 0; color: var(--text-strong); font-size: 17px; line-height: 1.4; }
+#stick-settings .stick-settings-title { font-size: 22px; }
+.stick-settings-panel .stick-settings-help { margin: 8px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.65; text-align: left; }
+.stick-settings-panel .stick-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  margin: 12px 0;
+  padding: 14px 16px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.stick-setting-caption { color: var(--text-strong); font-size: 13px; font-weight: 600; }
+.stick-setting output {
+  min-width: 56px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.stick-settings-panel input[type=range] {
+  grid-column: 1 / -1;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--green) var(--stick-progress), var(--input-border) var(--stick-progress)) center / 100% 5px no-repeat;
+  accent-color: var(--green);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.stick-settings-panel input[type=range]::-webkit-slider-runnable-track { height: 5px; border: 0; background: transparent; }
+.stick-settings-panel input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  margin-top: -7px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 1px var(--green), 0 2px 5px #15233026;
+}
+.stick-settings-panel input[type=range]::-moz-range-track { height: 5px; border: 0; background: transparent; }
+.stick-settings-panel input[type=range]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 1px var(--green), 0 2px 5px #15233026;
+}
+.stick-setting-scale { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.stick-settings-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.stick-settings-panel button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.stick-settings-panel button:hover { border-color: var(--green); }
+.stick-settings-panel .stick-settings-reset { margin-right: auto; }
+.stick-settings-panel .stick-settings-save { border-color: transparent; background: var(--action-fill); color: var(--action-ink); font-weight: 600; }
+.stick-settings-panel .stick-settings-save:hover { background: var(--action-hover, var(--action-fill)); border-color: transparent; }
+.stick-settings-panel :is(input, button):focus { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.stick-settings-panel .stick-settings-status { min-height: 20px; margin: 10px 0 0; color: var(--good); font-size: 12px; line-height: 1.6; text-align: left; }
+.stick-settings-hints { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.stick-settings-panel .stick-settings-hints p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: left; }
+.stick-settings-panel input, .stick-settings-panel button, #stick-settings-open { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 400px) {
+  #stick-settings { padding: 20px 16px; }
+  .stick-settings-panel .stick-setting { padding-right: 12px; padding-left: 12px; }
+  .stick-settings-panel button { padding-right: 11px; padding-left: 11px; }
+}

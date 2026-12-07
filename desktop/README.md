@@ -4,7 +4,7 @@
 
 下载：[0.12.0 发布页](https://github.com/ecojust/PlayLink/releases/tag/desktop-v0.12.0)。提供 Windows x64 安装版／便携版、macOS Apple Silicon ARM64／Intel x86_64 DMG（macOS 11+）和 Linux x64 DEB。文件大小与 SHA256 校验清单见发布页。管理器安装在电脑，电视开启并授权 ADB 后，可使用系统支持的管理功能。同次发布还提供 [安卓手机版 0.12.0](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk) 和 [Android TV 电视版 0.12.0](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)，可分别在手机或电视本机下载完整游戏并离线游玩，无需电脑。两版使用独立应用包，下载和存档分别保存。[Android 客户端说明](../android/README.md)
 
-在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 PlayLink Wi-Fi 手柄。弹窗始终显示一个 3D 手柄，下方列出已连接的手柄名称，模型上的按键随按下和松开实时高亮与复位。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../playlink-joystick/README.md#网页游戏-sdk)
+在「游戏」页，点击右上角的手柄图标可测试 USB、蓝牙或 PlayLink Wi-Fi 手柄。弹窗左侧显示实时 3D 手柄与连接状态，右侧可直接调整左摇杆移动、右摇杆瞄准灵敏度（25%–200%），保存后下次进入游戏生效。按 START 也会打开同一弹窗并选中灵敏度调节。鼠标打开时先进入按键测试，模型上的按键随按下和松开实时高亮与复位；聚焦右侧设置后可用手柄上下选择、左右调整、A 确认、B 取消。线上游戏列表只展示卡片，已下载的游戏排在当前分类最前面，封面带有荧光绿色的「已下载」标签。网页游戏可通过单文件 JavaScript SDK 接入手柄。[SDK 接入说明](../playlink-joystick/README.md#网页游戏-sdk)
 
 0.11.0 新增客户端统一实体手柄输入。先在 macOS 蓝牙设置中配对手柄，或使用支持数据传输的 USB 线连接，再打开「游戏 → 手柄测试」并按任意键。标准手柄自动接入；显示“需要先设置按键”的设备，点击「设置按键」，松开按键和摇杆后按提示依次设置方向、START、A/B/X/Y。设置保存在本机，USB 和蓝牙若报告不同设备标识需分别设置。非标准设备的这套设置覆盖九键和已学习的方向摇杆，不承诺右摇杆、震动或陀螺仪支持。
 

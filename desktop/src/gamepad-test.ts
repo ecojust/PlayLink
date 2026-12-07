@@ -1,3 +1,4 @@
+import {mountSensitivity} from '../../android/app/src/main/assets/gamepad-settings.js';
 import {t} from './i18n';
 import {createGamepadModel, standardButtons, type TestedGamepad} from './gamepad-model';
 import {GAMEPAD_KEYS, captureGamepad, deleteGamepadProfile, detectGamepadBinding, isGamepadNeutral,
@@ -25,14 +26,17 @@ function readGamepad(pad:Gamepad):TestedGamepad {
 export class GamepadTest {
   private dismiss?:() => void;
 
-  open(icon:(name:string) => string, startControllers:StartControllers):void {
+  open(icon:(name:string) => string, startControllers:StartControllers, focusSettings = false):void {
     if (this.dismiss) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'modal gamepad-test';
     dialog.setAttribute('aria-labelledby', 'gamepad-test-title');
-    dialog.innerHTML = `<header class="modal-heading"><h2 id="gamepad-test-title">${t('手柄测试')}</h2>
+    dialog.innerHTML = `<header class="modal-heading"><div class="gamepad-heading"><span class="gamepad-heading-icon" aria-hidden="true">${icon('gamepad')}</span>
+      <div><h2 id="gamepad-test-title">${t('手柄测试')}</h2><p>${t('测试按键，调整手感。')}</p></div></div>
       <button type="button" class="icon-button" data-close-gamepad aria-label="${t('关闭')}">${icon('close')}</button></header>
-      <div class="gamepad-test-body"><p data-gamepad-hint role="status"></p>
+      <div class="gamepad-test-body"><section class="gamepad-live-panel" aria-label="${t('实时输入')}">
+      <div class="gamepad-panel-heading"><h3>${t('实时输入')}</h3><span class="gamepad-connection" data-gamepad-connection>${t('等待连接')}</span></div>
+      <p data-gamepad-hint role="status"></p>
       <p data-wifi-status role="status" hidden></p>
       <section class="gamepad-mapping" data-gamepad-mapping hidden>
         <select data-mapping-device aria-label="${t('选择手柄')}" hidden></select>
@@ -43,13 +47,14 @@ export class GamepadTest {
           <button type="button" data-mapping-cancel hidden>${t('取消')}</button>
           <button type="button" data-mapping-reset hidden>${t('清除按键设置')}</button>
         </div>
-      </section></div>`;
+      </section></section><div data-gamepad-settings></div></div>`;
     document.body.append(dialog);
     dialog.showModal();
 
     const hint = dialog.querySelector<HTMLElement>('[data-gamepad-hint]')!;
     const model = createGamepadModel(t('手柄'));
     hint.before(model.scene);
+    const connection = dialog.querySelector<HTMLElement>('[data-gamepad-connection]')!;
     const wifiStatus = dialog.querySelector<HTMLElement>('[data-wifi-status]')!;
     const mapping = dialog.querySelector<HTMLElement>('[data-gamepad-mapping]')!;
     const mappingStatus = dialog.querySelector<HTMLElement>('[data-mapping-status]')!;
@@ -170,6 +175,8 @@ export class GamepadTest {
     function render() {
       const pads = [...systemPads, ...wifiPads];
       model.update(pads);
+      connection.textContent = pads.length ? t('已连接') : t('等待连接');
+      connection.dataset.connected = String(pads.length > 0);
       const status = pads.length ? `${t('已连接 ·')} ${pads.map(pad => pad.name).join(' · ')}` : idleHint;
       if (hint.textContent !== status) hint.textContent = status;
       const hideWifiStatus = pads.length > 0 || !wifiStatus.textContent;
@@ -208,6 +215,7 @@ export class GamepadTest {
 
     const dismiss = () => {
       this.dismiss = undefined;
+      sensitivity.destroy();
       cancelAnimationFrame(frame);
       clearTimeout(retry);
       stopControllers();
@@ -215,6 +223,10 @@ export class GamepadTest {
       dialog.remove();
       document.querySelector<HTMLButtonElement>('[data-test-gamepad]')?.focus({preventScroll:true});
     };
+    const sensitivity = mountSensitivity(dialog.querySelector<HTMLElement>('[data-gamepad-settings]')!, t, {
+      onCancel:dismiss, isActive:() => !calibration && dialog.open && document.hasFocus() && !document.hidden
+    });
+    if (focusSettings) dialog.querySelector<HTMLInputElement>('[data-stick=move]')?.focus();
     dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
     dialog.querySelector('[data-close-gamepad]')!.addEventListener('click', dismiss);
     this.dismiss = dismiss;
