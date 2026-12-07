@@ -17,7 +17,7 @@ test('publication links resolve from /PlayLink/web/ to the existing game library
   assert.equal(result.games[0].files, undefined);
 });
 
-test('remote development uses the same IDs and original metadata', () => {
+test('absolute game bases preserve the same IDs and original metadata', () => {
   const result = homepageCatalog(catalog, 'https://ecojust.github.io/PlayLink/games');
   assert.equal(result.games[0].url, 'https://ecojust.github.io/PlayLink/games/neon-rush/tv.html');
   assert.equal(result.games[0].zh, '霓虹飞车');

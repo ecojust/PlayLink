@@ -93,14 +93,26 @@ export function createGamepadSampler() {
 /**
  * Start homepage input. onConnection receives [{index, id, mapping}].
  * onAction receives left/right/up/down/confirm/back/previousTab/nextTab/home.
+ * isEnabled can hand control to a child game while connection reporting continues.
  * Returns a function that releases listeners and the animation frame.
  */
-export function createInput({ onAction = () => {}, onConnection = () => {}, onMode = () => {} } = {}) {
+export function createInput({ onAction = () => {}, onConnection = () => {}, onMode = () => {}, isEnabled = () => true } = {}) {
   const sampler = createGamepadSampler();
+  const keyboardDown = new Set();
   let disposed = false;
   let frame = 0;
   let connectionKey = null;
   let active = false;
+  let enabled = Boolean(isEnabled());
+
+  function inputEnabled() {
+    const next = Boolean(isEnabled());
+    if (next !== enabled) {
+      enabled = next;
+      reset();
+    }
+    return next;
+  }
 
   function emit(action, mode) {
     onMode(mode);
@@ -108,6 +120,7 @@ export function createInput({ onAction = () => {}, onConnection = () => {}, onMo
   }
 
   function keydown(event) {
+    if (disposed || !inputEnabled() || document.hidden || !document.hasFocus()) return;
     if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
     const typing = event.target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
     if (typing && event.key !== 'Escape') return;
@@ -117,12 +130,21 @@ export function createInput({ onAction = () => {}, onConnection = () => {}, onMo
     })[event.key];
     if (!action) return;
     event.preventDefault();
-    if (event.repeat && !DIRECTIONS.has(action)) return;
+    const key = event.code || event.key;
+    // Repeats from a key held in the child game must not navigate the homepage.
+    if (event.repeat && (!DIRECTIONS.has(action) || !keyboardDown.has(key))) return;
+    keyboardDown.add(key);
     emit(action, 'keyboard');
+    inputEnabled();
+  }
+
+  function keyup(event) {
+    keyboardDown.delete(event.code || event.key);
   }
 
   function reset() {
     sampler.reset();
+    keyboardDown.clear();
     active = false;
   }
 
@@ -136,8 +158,9 @@ export function createInput({ onAction = () => {}, onConnection = () => {}, onMo
     if (disposed) return;
     let pads = [];
     try { pads = navigator.getGamepads?.() || []; } catch { /* Unsupported or blocked by browser policy. */ }
-    // hasFocus remains true for a focused child iframe. Keep Home available in games.
-    const canRead = !document.hidden && document.hasFocus();
+    // A focused child iframe still makes hasFocus() true. The explicit handoff
+    // gate prevents the parent from consuming the child's Home/exit shortcut.
+    const canRead = inputEnabled() && !document.hidden && document.hasFocus();
     if (!canRead || !active) sampler.reset();
     const { actions, connections } = sampler.sample(pads, now);
     const nextConnectionKey = JSON.stringify(connections);
@@ -146,11 +169,18 @@ export function createInput({ onAction = () => {}, onConnection = () => {}, onMo
       onConnection(connections);
     }
     active = canRead;
-    if (canRead) for (const action of actions) emit(action, 'gamepad');
+    if (canRead) for (const action of actions) {
+      if (!inputEnabled()) break;
+      emit(action, 'gamepad');
+      // Confirm may synchronously launch a game. Discard all other sampled
+      // actions, even when the game exits again before the next animation frame.
+      if (!inputEnabled()) break;
+    }
     frame = window.requestAnimationFrame(poll);
   }
 
   window.addEventListener('keydown', keydown);
+  window.addEventListener('keyup', keyup);
   window.addEventListener('blur', blur);
   document.addEventListener('visibilitychange', reset);
   frame = window.requestAnimationFrame(poll);
@@ -159,8 +189,9 @@ export function createInput({ onAction = () => {}, onConnection = () => {}, onMo
     disposed = true;
     window.cancelAnimationFrame(frame);
     window.removeEventListener('keydown', keydown);
+    window.removeEventListener('keyup', keyup);
     window.removeEventListener('blur', blur);
     document.removeEventListener('visibilitychange', reset);
-    sampler.reset();
+    reset();
   };
 }

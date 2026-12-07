@@ -20,6 +20,16 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[2]
 GAMEPAD_SCRIPT = """
 window.__testPads = [];
+try {
+  if (window.parent !== window) window.__testPads = structuredClone(parent.__testPads || []);
+} catch { /* Cross-origin guard fixture. */ }
+window.__frameMessages = [];
+window.addEventListener('message', event => {
+  if (event.data && typeof event.data.type === 'string') {
+    window.__frameMessages.push({type: event.data.type, session: event.data.session,
+      reason: event.data.reason, origin: event.origin});
+  }
+});
 Object.defineProperty(navigator, 'getGamepads', {
   configurable: true, value: () => window.__testPads,
 });
@@ -31,16 +41,62 @@ IMAGE = """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320">
 </svg>"""
 
 
-def set_pad(page, held=(), axes=(0, 0), connected=True, identity="Synthetic standard gamepad", mapping="standard"):
+def set_pad(page, held=(), axes=(0, 0), connected=True, identity="Synthetic standard gamepad", mapping="standard", scope="all"):
+    """Synthetic physical state; isolate parent/child to prove input ownership."""
     pad = {"index": 0, "id": identity, "mapping": mapping, "connected": True,
            "axes": list(axes), "buttons": [{"pressed": i in held, "value": int(i in held)} for i in range(17)]}
-    page.evaluate("pads => window.__testPads = pads", [pad] if connected else [])
-    page.wait_for_timeout(65)
+    pads = [pad] if connected else []
+    if scope in ("all", "parent"):
+        page.evaluate("pads => window.__testPads = pads", pads)
+    if scope in ("all", "child"):
+        for frame in page.frames:
+            if frame == page.main_frame or frame.is_detached():
+                continue
+            try:
+                frame.evaluate("pads => window.__testPads = pads", pads)
+            except Exception:
+                if not frame.is_detached():
+                    raise
+    page.wait_for_timeout(85)
 
 
-def press_pad(page, *buttons):
-    set_pad(page, held=buttons)
-    set_pad(page)
+def press_pad(page, *buttons, scope="all"):
+    set_pad(page, held=buttons, scope=scope)
+    set_pad(page, scope=scope)
+
+
+def game_frame(page):
+    expect(page.locator("#game-frame")).to_have_count(1)
+    return page.locator("#game-frame").element_handle().content_frame()
+
+
+def ready_game(page):
+    expect(page.locator("#player")).to_be_visible()
+    expect(page.frame_locator("#game-frame").locator("#fixture-button")).to_be_visible()
+    frame = game_frame(page)
+    frame.wait_for_function("window.__frameMessages.some(message => message.type === 'playlink:frame-init')")
+    page.frame_locator("#game-frame").locator("#fixture-button").click()
+    return frame
+
+
+def frame_session(frame):
+    return frame.evaluate("window.__frameMessages.find(message => message.type === 'playlink:frame-init').session")
+
+
+def assert_closed(page):
+    expect(page.locator("#player")).to_be_hidden()
+    expect(page.locator("#game-frame")).to_have_count(0)
+    assert not page.locator(".shell").evaluate("node => node.inert")
+
+
+def full_viewport_frame(page):
+    box = page.locator("#game-frame").bounding_box()
+    viewport = page.evaluate("({width: innerWidth, height: innerHeight})")
+    assert box is not None
+    assert abs(box["x"]) < 1 and abs(box["y"]) < 1, box
+    assert abs(box["width"] - viewport["width"]) < 1, (box, viewport)
+    assert abs(box["height"] - viewport["height"]) < 1, (box, viewport)
+    return {"frame": box, "viewport": viewport}
 
 
 def main():
@@ -77,21 +133,20 @@ def main():
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=args.chromium, headless=True, args=["--no-sandbox"])
 
-            def run(name, callback, viewport=None, same_origin=False):
+            def run(name, callback, viewport=None):
                 context = browser.new_context(viewport=viewport or {"width": 1280, "height": 720})
                 context.add_init_script(GAMEPAD_SCRIPT)
                 context.route("**/games/*/tv.html*", lambda route: route.fulfill(content_type="text/html", body=FIXTURE))
                 context.route("**/games/*/thumb.png*", lambda route: route.fulfill(content_type="image/svg+xml", body=IMAGE))
-                if same_origin:
-                    def local_catalog(route):
-                        response = route.fetch()
-                        catalog = response.json()
-                        for game in catalog["games"]:
-                            game["url"] = f"/games/{game['id']}/tv.html"
-                            game["cover"] = f"/games/{game['id']}/thumb.png"
-                        route.fulfill(response=response, json=catalog)
-                    context.route("**/catalog.json", local_catalog)
-                    context.route("https://untrusted.invalid/fixture.html", lambda route: route.fulfill(content_type="text/html", body=FIXTURE))
+                # All frame tests exercise the production same-origin topology.
+                def local_catalog(route):
+                    response = route.fetch()
+                    catalog = response.json()
+                    for game in catalog["games"]:
+                        game["url"] = f"/games/{game['id']}/tv.html"
+                        game["cover"] = f"/games/{game['id']}/thumb.png"
+                    route.fulfill(response=response, json=catalog)
+                context.route("**/catalog.json", local_catalog)
                 page = context.new_page()
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -111,8 +166,15 @@ def main():
                     context.close()
 
             run("keyboard-and-mouse", keyboard_and_mouse)
-            run("keyboard-player-toolbar", keyboard_player_toolbar)
-            run("same-origin-game-exit", same_origin_game_exit, {"width": 960, "height": 540}, same_origin=True)
+            run("keyboard-player-return", keyboard_player_return)
+            run("same-origin-game-exit", same_origin_game_exit, {"width": 960, "height": 540})
+            run("frame-input-ownership", frame_input_ownership)
+            run("held-input-resume", held_input_resume)
+            run("stale-frame-messages", stale_frame_messages)
+            run("bridge-load-recovery", bridge_load_recovery)
+            run("bridge-timeout-recovery", bridge_timeout_recovery)
+            run("game-load-recovery", game_load_recovery)
+            run("frame-reload", frame_reload)
             run("gamepad-launch-and-return", gamepad_launch_and_return)
             run("gamepad-reconnect", gamepad_reconnect)
             run("nonstandard-gamepad", nonstandard_gamepad)
@@ -131,7 +193,7 @@ def main():
                 server.wait()
         (output / "results.json").write_text(json.dumps({
             "syntheticGamepad": True, "fixtureGameFrames": True,
-            "physicalGamepadTested": False, "physicalTvTested": False,
+            "physicalGamepadTested": False, "physicalTvTested": False, "physicalPhoneTested": False,
             "tests": results,
         }, ensure_ascii=False, indent=2) + "\n")
     if any(result["status"] != "passed" for result in results):
@@ -164,13 +226,13 @@ def desktop_fit(page):
     return dimensions
 
 
-def keyboard_player_toolbar(page):
+def keyboard_player_return(page):
     layout = desktop_fit(page)
     page.locator(".game-card").first.focus()
     page.keyboard.press("Enter")
     expect(page.locator("#player")).to_be_visible()
     expect(page.frame_locator("#game-frame").locator("#fixture-button")).to_be_visible()
-    # The toolbar remains ordinary keyboard-accessible UI while the game runs.
+    # The floating return button retains native keyboard activation while menu input is off.
     page.locator("#exit-game").focus()
     expect(page.locator("#exit-game")).to_be_focused()
     page.keyboard.press("Enter")
@@ -182,35 +244,167 @@ def keyboard_player_toolbar(page):
 def same_origin_game_exit(page):
     layout = desktop_fit(page)
     page.locator("#play").click()
-    fixture = page.frame_locator("#game-frame").locator("#fixture-button")
-    fixture.click()
+    frame = ready_game(page)
+    bounds = full_viewport_frame(page)
+    session = frame_session(frame)
+    assert isinstance(session, str) and session
+    # Genuine child ready/init messages prove the actual bridge is running.
+    assert page.evaluate("session => window.__frameMessages.some(m => m.type === 'playlink:frame-ready' && m.session === session)", session)
     page.keyboard.press("Shift+Escape")
-    expect(page.locator("#player")).to_be_hidden()
+    assert_closed(page)
+    assert page.evaluate("session => window.__frameMessages.some(m => m.type === 'puretv:game-exit' && m.session === session)", session)
 
     page.locator("#play").click()
-    expect(fixture).to_be_visible()
-    # A valid type and origin are insufficient when the sender is not the game.
-    page.evaluate("window.postMessage({type: 'puretv:game-exit'}, location.origin)")
+    frame = ready_game(page)
+    session = frame_session(frame)
+    # A correct type, origin and session are insufficient if source is not game.
+    page.evaluate("session => window.postMessage({type: 'puretv:game-exit', session}, location.origin)", session)
     page.wait_for_timeout(100)
     expect(page.locator("#player")).to_be_visible()
-
-    frame = page.locator("#game-frame").element_handle().content_frame()
-    game_url = frame.url
-    # A game frame navigating itself keeps its WindowProxy and its src attribute.
-    # Its new origin must not be accepted as the configured game's origin.
-    frame.goto("https://untrusted.invalid/fixture.html")
-    frame.evaluate("parent.postMessage({type: 'puretv:game-exit'}, '*')")
+    frame.evaluate("parent.postMessage({type: 'puretv:game-exit', session: 'incorrect-session'}, location.origin)")
     page.wait_for_timeout(100)
     expect(page.locator("#player")).to_be_visible()
+    # Synthetic protocol guard test: genuine WindowProxy, incorrect origin.
+    page.evaluate("""session => window.dispatchEvent(new MessageEvent('message', {
+      source: document.querySelector('#game-frame').contentWindow,
+      origin: 'https://untrusted.invalid', data: {type: 'puretv:game-exit', session}
+    }))""", session)
+    expect(page.locator("#player")).to_be_visible()
+    frame.evaluate("window.PlayLinkFrame.requestExit()")
+    assert_closed(page)
+    return {"layout": layout, **bounds, "readyInitHandshake": True,
+            "validatedExitMessageSource": True, "validatedExitMessageOrigin": True,
+            "validatedExitMessageSession": True}
 
-    # Restore via the iframe element: Chromium may replace the automation Frame
-    # object when crossing an out-of-process iframe boundary.
-    page.locator("#game-frame").evaluate("(element, url) => element.src = url", game_url)
-    page.wait_for_function("document.querySelector('#game-frame').contentDocument?.URL.includes('/games/')")
-    frame = page.locator("#game-frame").element_handle().content_frame()
-    frame.evaluate("parent.postMessage({type: 'puretv:game-exit'}, location.origin)")
+
+def frame_input_ownership(page):
+    page.locator(".game-card").nth(1).focus()
+    title = page.locator("#detail-title").inner_text()
+    set_pad(page)
+    press_pad(page, 0)
+    frame = ready_game(page)
+    session = frame_session(frame)
+    # Only the parent sees these inputs. It must not close or navigate underneath.
+    set_pad(page, held=(0, 5, 16), axes=(1, 0), scope="parent")
+    page.wait_for_timeout(450)
+    expect(page.locator("#player")).to_be_visible()
+    expect(page.locator("#detail-title")).to_have_text(title)
+    expect(page.locator('[data-category="all"]')).to_have_attribute("aria-pressed", "true")
+    assert page.locator(".shell").evaluate("node => node.inert")
+    set_pad(page, scope="parent")
+    set_pad(page, scope="child")
+    press_pad(page, 8, 9, scope="child")
+    assert_closed(page)
+    assert page.evaluate("session => window.__frameMessages.some(m => m.type === 'puretv:game-exit' && m.session === session)", session)
+    expect(page.locator(".game-card").nth(1)).to_be_focused()
+    press_pad(page, 15, scope="parent")
+    expect(page.locator("#detail-title")).not_to_have_text(title)
+    return {"parentGameInputSuppressed": True, "exitProducedByChild": True, "menuInputRestored": True}
+
+
+def held_input_resume(page):
+    page.locator(".game-card").nth(1).focus()
+    title = page.locator("#detail-title").inner_text()
+    set_pad(page)
+    press_pad(page, 0)
+    ready_game(page)
+    set_pad(page, held=(0,), axes=(1, 0), scope="parent")
+    set_pad(page, scope="child")
+    set_pad(page, held=(0, 8, 9), axes=(1, 0), scope="child")
+    assert_closed(page)
+    page.wait_for_timeout(500)
     expect(page.locator("#player")).to_be_hidden()
-    return {"layout": layout, "validatedExitMessageSource": True, "validatedExitMessageOrigin": True}
+    expect(page.locator("#detail-title")).to_have_text(title)
+    expect(page.locator(".game-card").nth(1)).to_be_focused()
+    set_pad(page)
+    press_pad(page, 15)
+    expect(page.locator("#detail-title")).not_to_have_text(title)
+    press_pad(page, 0)
+    ready_game(page)
+    press_pad(page, 16, scope="child")
+    assert_closed(page)
+
+
+def stale_frame_messages(page):
+    page.locator("#play").click()
+    old_frame = ready_game(page)
+    old_session = frame_session(old_frame)
+    page.evaluate("window.__oldGameWindow = document.querySelector('#game-frame').contentWindow")
+    old_frame.evaluate("window.PlayLinkFrame.requestExit()")
+    assert_closed(page)
+    page.locator("#play").click()
+    current = ready_game(page)
+    current_session = frame_session(current)
+    assert old_session != current_session
+    assert page.evaluate("window.__oldGameWindow !== document.querySelector('#game-frame').contentWindow")
+    page.evaluate("""session => window.dispatchEvent(new MessageEvent('message', {
+      source: window.__oldGameWindow, origin: location.origin,
+      data: {type: 'puretv:game-exit', session}
+    }))""", current_session)
+    expect(page.locator("#player")).to_be_visible()
+    current.evaluate("session => parent.postMessage({type: 'puretv:game-exit', session}, location.origin)", old_session)
+    page.wait_for_timeout(100)
+    expect(page.locator("#player")).to_be_visible()
+    # Existing game SDK exit messages without a session remain compatible.
+    current.evaluate("parent.postMessage({type: 'puretv:game-exit'}, location.origin)")
+    assert_closed(page)
+
+
+def bridge_load_recovery(page):
+    route_pattern = "**/frame-bridge.js*"
+    page.route(route_pattern, lambda route: route.abort())
+    page.locator("#play").click()
+    assert_closed(page)
+    expect(page.locator("#toast")).to_contain_text("已回到游戏库")
+    page.unroute(route_pattern)
+    initial = page.locator("#detail-title").inner_text()
+    set_pad(page)
+    press_pad(page, 15)
+    expect(page.locator("#detail-title")).not_to_have_text(initial)
+    press_pad(page, 0)
+    ready_game(page)
+    press_pad(page, 16, scope="child")
+    assert_closed(page)
+
+
+
+def bridge_timeout_recovery(page):
+    route_pattern = "**/frame-bridge.js*"
+    page.route(route_pattern, lambda route: route.fulfill(content_type="text/javascript", body="/* No ready handshake. */"))
+    page.locator("#play").click()
+    expect(page.locator("#player")).to_be_visible()
+    expect(page.locator("#player")).to_be_hidden(timeout=8000)
+    assert_closed(page)
+    expect(page.locator("#toast")).to_contain_text("已回到游戏库")
+    page.unroute(route_pattern)
+    page.keyboard.press("ArrowRight")
+    expect(page.locator(".game-card").nth(1)).to_be_focused()
+
+
+def game_load_recovery(page):
+    route_pattern = "**/games/*/tv.html*"
+    page.route(route_pattern, lambda route: route.abort())
+    page.locator("#play").click()
+    assert_closed(page)
+    expect(page.locator("#toast")).to_contain_text("已回到游戏库")
+    page.unroute(route_pattern)
+    page.keyboard.press("Enter")
+    ready_game(page)
+    page.keyboard.press("Shift+Escape")
+    assert_closed(page)
+
+
+def frame_reload(page):
+    page.locator("#play").click()
+    frame = ready_game(page)
+    session = frame_session(frame)
+    frame.evaluate("location.reload()")
+    page.wait_for_timeout(150)
+    frame = ready_game(page)
+    assert frame_session(frame) == session
+    set_pad(page, scope="child")
+    press_pad(page, 8, 9, scope="child")
+    assert_closed(page)
 
 
 def gamepad_launch_and_return(page):
@@ -221,14 +415,13 @@ def gamepad_launch_and_return(page):
     set_pad(page)
     expect(page.locator("#detail-title")).not_to_have_text(initial)
     press_pad(page, 0)
-    expect(page.locator("#player")).to_be_visible()
-    page.frame_locator("#game-frame").locator("#fixture-button").click()
+    ready_game(page)
     press_pad(page, 16)
-    expect(page.locator("#player")).to_be_hidden()
+    assert_closed(page)
     press_pad(page, 0)
-    expect(page.locator("#player")).to_be_visible()
+    ready_game(page)
     press_pad(page, 8, 9)
-    expect(page.locator("#player")).to_be_hidden()
+    assert_closed(page)
 
 
 def gamepad_reconnect(page):
@@ -237,8 +430,9 @@ def gamepad_reconnect(page):
     expect(page.locator("#player")).to_be_hidden()
     set_pad(page)
     press_pad(page, 0)
-    expect(page.locator("#player")).to_be_visible()
+    ready_game(page)
     press_pad(page, 16)
+    assert_closed(page)
     set_pad(page, connected=False)
     expect(page.locator("#connection-text")).to_contain_text("连接手柄")
     set_pad(page, held=(0,), identity="Reconnected controller")
@@ -337,8 +531,12 @@ def mobile_layout(page):
     expect(page.locator("#modal")).to_be_visible()
     page.locator("#modal-close").click()
     page.locator("#play").click()
+    ready_game(page)
+    bounds = full_viewport_frame(page)
     expect(page.locator("#exit-game")).to_be_in_viewport()
     page.locator("#exit-game").click()
+    assert_closed(page)
+    return bounds
 
 
 if __name__ == "__main__":

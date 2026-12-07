@@ -13,9 +13,9 @@ cd web
 npm run dev
 ```
 
-打开 `http://localhost:5173/`。可以用 `PORT=8080 npm run dev` 修改端口。开发服务器启动时构建页面，游戏和封面从已发布的 PlayLink 游戏站加载，因此需要联网；修改源码后重启服务器以重新构建。
+打开 `http://localhost:5173/`。可以用 `PORT=8080 npm run dev` 修改端口。开发服务器启动时构建页面，游戏和封面由本地服务器从已发布的 PlayLink 游戏站代理加载，因此需要联网；修改源码后重启服务器以重新构建。若网络要求使用 `HTTP_PROXY` / `HTTPS_PROXY` 等环境代理，建议使用支持系统代理配置的近期 Node.js 24；启动脚本会在该 API 可用时启用环境代理，不输出代理配置。旧版 Node.js 保持直接联网行为，无法直连公开游戏站时请升级 Node.js 或调整网络。上游连接失败返回 HTTP 502，超时返回 504。
 
-游戏在独立 iframe 中运行。开发服务器与公开游戏站属于不同来源，测试时不能用宿主页脚本访问游戏内部；可使用页面上方的「返回游戏库」、手柄 Home 或 Select + Start 返回。正式 `/web/` 与 `/games/` 同源部署时，游戏内也可使用 Shift + Esc 返回。
+游戏在填满网页视口的独立 iframe 中运行，不为顶部工具栏预留空间；浏览器全屏可在主页设置中另行开启。开发服务器把 `/games/` 固定代理到公开 PlayLink 游戏目录，使本地预览与正式站点一样保持主页、游戏和返回桥接脚本同源。游戏中可通过 Home、Select + Start、Shift + Esc 或悬浮「返回游戏库」按钮退出。
 
 ## 操作
 
@@ -28,7 +28,7 @@ npm run dev
 | 手柄右侧按钮（标准映射 B） | 返回或取消 |
 | L / R 肩键 | 切换游戏分类 |
 | Home，或同时按 Select + Start | 从游戏返回主页；部分系统会拦截 Home，请使用组合键 |
-| Shift + Esc | 返回主页；游戏获得焦点时仅同源部署可用 |
+| Shift + Esc | 游戏子页面发送返回请求，退出游戏并恢复主页 |
 
 按键采用浏览器 Gamepad API 的 **standard 物理布局**。Nintendo、Xbox、PlayStation 等手柄的印刷字符可能不同，请以下方「确认」和右侧「返回」的位置为准。连接蓝牙或 USB 手柄后，先按一下按键，让浏览器识别设备。建议使用支持 Gamepad API 的近期浏览器，并通过 HTTPS 或 localhost 访问；非标准映射设备需切换兼容模式。本网页直接读取浏览器手柄，未提供 Wi-Fi 手柄配对或 TCP 服务。
 
@@ -50,15 +50,19 @@ npm run build
 
 产物位于 `web/dist/`，只包含静态页面、脚本、样式和精简游戏清单。默认清单中的相对链接是 `../games/<id>/tv.html`，因此应把产物放在站点的 **`web/` 子目录**，并保留原来的 `games/` 目录。
 
-需要独立托管预览且复用公开游戏时：
-
-```bash
-node build.mjs --game-base=https://ecojust.github.io/PlayLink/games/ --output=dist
-```
+需要本地预览时使用上述 `npm run dev`，其 `/games/` 代理只支持 GET / HEAD，不转发浏览器 Cookie 或 Authorization，也不能代理任意站点。独立部署必须让游戏资源与主页同源；主页不会启动指向其他来源的游戏，以免无法安装子页面返回桥接。`--game-base` 可用于指定同源游戏资源路径，例如 `/games/`。
 
 `--catalog=PATH` 可指定目录输入文件；默认使用仓库内的游戏清单。构建会拒绝重复或不安全的游戏 ID、缺少名称／作者、未知分类等异常条目。新增游戏或修改目录后须重新构建主页，公开清单不会在运行时自动从 GitHub 更新。
 
 当前 GitHub Pages 从 `gh-pages` 分支根目录发布。`.github/workflows/web-home.yml` 在相关 PR、主干更新或手动触发时验证并上传 `playlink-web-home` 产物，**不会自动覆盖发布分支**。发布时将已验证的 `web/dist/` 内容更新到 `gh-pages:web/`，保留游戏资源和其他现有页面，并核对线上页面、清单和资源。旧根首页通过 `tools/pc-games/web_index.py` 生成，含通往主机主页的入口；原游戏卡片链接继续可用。
+
+## 游戏子页面通信
+
+启动游戏时创建新的 iframe，并暂停主页菜单的键盘／手柄采样。游戏完成加载后，主页向同源子页面加载外部 `frame-bridge.js`；该方式兼容游戏已有的 `script-src 'self'` 内容安全策略，不修改游戏包或玩法。
+
+桥接脚本发送 `playlink:frame-ready`，主页校验来源窗口、来源 origin 和本次启动的 session 后回复 `playlink:frame-init`。初始化之后由子页面检测标准手柄 Home / Select + Start 与 Shift + Esc，并通过 `puretv:game-exit` 消息请求返回；游戏也可调用 `window.PlayLinkFrame.requestExit('game-menu')`。主页收到有效请求后移除 iframe，停止该浏览上下文中的游戏、音频与计时器，恢复游戏库和菜单焦点。
+
+首次接管、手柄重连、页面重新获得焦点或从浏览器缓存恢复后，桥接会以当前按键状态建立基准，避免把之前一直按住的返回键当作新请求。`playlink:frame-stop` 会清理子页面桥接。桥接只处理退出快捷键，其他键盘输入和游戏本身的手柄玩法不变；旧游戏 SDK 发出的返回消息仍按来源窗口和 origin 校验后兼容处理。
 
 ## 验证边界
 
