@@ -551,71 +551,143 @@ async function toggleFullscreen() {
     toast("当前浏览器暂不支持全屏，请使用浏览器的全屏功能");
   }
 }
-$("#game-fullscreen").onclick = toggleFullscreen;
+// The homepage owns the frame lifecycle; the child owns in-game input.
+let gameSession = null;
+const bridgeURL = new URL("./frame-bridge.js", import.meta.url).href;
 function launch(game) {
   if (!game || state.playing) return;
+  const url = new URL(game.url, location.href);
+  if (url.origin !== location.origin) {
+    toast("请通过同源游戏站打开游戏，以使用子页面手柄通信");
+    return;
+  }
   state.playing = game;
-  state.returnFocus = document.activeElement;
+  const frame = document.createElement("iframe");
+  frame.id = "game-frame";
+  frame.title = game.zh;
+  frame.allow = "autoplay; fullscreen; gamepad";
+  frame.allowFullscreen = true;
+  const session = (gameSession = {
+    id: Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) =>
+      n.toString(16),
+    ).join("-"),
+    frame,
+    origin: url.origin,
+    ready: false,
+    scrollLeft: $("#game-rail").scrollLeft,
+  });
   recent = [game.id, ...recent.filter((id) => id !== game.id)].slice(0, 30);
   save("playlink.web.recent", recent);
-  const url = new URL(game.url, location.href);
   for (const [name, value] of [
     ["playlinkMoveSensitivity", sessionSensitivity.move],
     ["playlinkAimSensitivity", sessionSensitivity.aim],
   ])
     if (value !== 1) url.searchParams.set(name, String(value));
-  $("#playing-title").textContent = game.zh;
   $("#player").hidden = false;
   $(".shell").inert = true;
+  document.body.classList.add("playing");
   $("#loading-game").hidden = false;
-  $("#game-frame").src = url.href;
-  $("#game-frame").focus();
-  clearTimeout(launch.timer);
-  launch.timer = setTimeout(() => {
-    if (state.playing && !$("#loading-game").hidden)
+  $("#loading-game").textContent = "正在加载游戏…";
+  frame.addEventListener("load", () => connectGame(session));
+  frame.src = url.href;
+  $("#player").append(frame);
+  frame.focus();
+  session.loadingTimer = setTimeout(() => {
+    if (gameSession === session && !session.ready)
       $("#loading-game").textContent =
         "游戏仍在加载，请检查网络；可随时返回游戏库。";
   }, 15000);
 }
-$("#game-frame").addEventListener("load", () => {
-  if (!state.playing) return;
-  clearTimeout(launch.timer);
-  $("#loading-game").hidden = true;
+function failGame(session) {
+  if (gameSession !== session) return;
+  exitGame();
+  toast("游戏返回控制连接失败，已回到游戏库，请重新打开");
+}
+function connectGame(session) {
+  if (gameSession !== session) return;
+  clearTimeout(session.bridgeTimer);
+  session.ready = false;
   try {
-    $("#game-frame").contentDocument.addEventListener(
-      "keydown",
-      (e) => {
-        if (e.shiftKey && e.key === "Escape") {
-          e.preventDefault();
-          exitGame();
-        }
-      },
-      true,
-    );
+    const doc = session.frame.contentDocument;
+    if (!doc || doc.location.origin !== session.origin) {
+      failGame(session);
+      return;
+    }
+    // External, same-origin script works with the games' script-src 'self' CSP.
+    const script = doc.createElement("script");
+    script.src = bridgeURL;
+    script.dataset.session = session.id;
+    script.dataset.parentOrigin = location.origin;
+    script.onerror = () => failGame(session);
+    session.bridgeTimer = setTimeout(() => failGame(session), 5000);
+    (doc.head || doc.documentElement).append(script);
   } catch {
-    /* Remote preview: use Home or the return button. */
+    failGame(session);
   }
-});
+}
 function exitGame() {
-  if (!state.playing) return;
-  clearTimeout(launch.timer);
-  state.playing = null;
-  $("#game-frame").src = "about:blank";
+  const session = gameSession;
+  if (!session) return;
+  gameSession = null;
+  clearTimeout(session.loadingTimer);
+  clearTimeout(session.bridgeTimer);
+  session.frame.contentWindow?.postMessage(
+    {
+      type: "playlink:frame-stop",
+      session: session.id,
+    },
+    session.origin,
+  );
+  // Removing the browsing context also stops the game's audio, timers and input.
+  session.frame.remove();
   $("#player").hidden = true;
   $(".shell").inert = false;
-  $("#loading-game").textContent = "正在加载游戏…";
+  document.body.classList.remove("playing");
+  state.playing = null;
   render();
+  $("#game-rail").scrollLeft = session.scrollLeft;
   focusCard();
 }
 $("#exit-game").onclick = exitGame;
-window.addEventListener("message", (e) => {
+window.addEventListener("message", (event) => {
+  const session = gameSession;
   if (
-    state.playing &&
-    e.source === $("#game-frame").contentWindow &&
-    e.origin === new URL($("#game-frame").src).origin &&
-    e.data?.type === "puretv:game-exit"
+    !session ||
+    event.source !== session.frame.contentWindow ||
+    event.origin !== session.origin
   )
+    return;
+  const message = event.data;
+  if (
+    message?.type === "playlink:frame-ready" &&
+    message.session === session.id
+  ) {
+    session.frame.contentWindow.postMessage(
+      {
+        type: "playlink:frame-init",
+        session: session.id,
+      },
+      session.origin,
+    );
+    session.ready = true;
+    clearTimeout(session.loadingTimer);
+    clearTimeout(session.bridgeTimer);
+    $("#loading-game").hidden = true;
+  } else if (
+    message?.type === "puretv:game-exit" &&
+    (message.session === undefined || message.session === session.id)
+  ) {
+    // Retain the existing game SDK's source/origin-validated exit message.
     exitGame();
+  }
+});
+// The parent keyboard shortcut is only for its floating return control.
+// When the game owns focus, frame-bridge handles this and sends an exit message.
+window.addEventListener("keydown", (event) => {
+  if (state.playing && event.shiftKey && event.key === "Escape") {
+    event.preventDefault();
+    exitGame();
+  }
 });
 function navigate(direction) {
   const active = document.activeElement;
@@ -659,16 +731,7 @@ function navigate(direction) {
   if (Number.isFinite(scored[0]?.score)) focus(scored[0].node);
 }
 function onAction(action) {
-  if (state.playing) {
-    if (action === "home") exitGame();
-    else if (
-      action === "confirm" &&
-      document.activeElement?.closest(".player-bar") &&
-      document.activeElement.tagName === "BUTTON"
-    )
-      document.activeElement.click();
-    return;
-  }
+  if (state.playing) return;
   if (action === "home") {
     if (state.modal) closeModal();
     resetLibrary();
@@ -700,6 +763,7 @@ function onAction(action) {
   navigate(action);
 }
 const disposeInput = createInput({
+  isEnabled: () => !state.playing,
   onAction,
   onMode(mode) {
     $("#input-mode").textContent =

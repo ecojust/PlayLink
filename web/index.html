@@ -151,22 +151,14 @@
       <div id="modal-body"></div>
     </dialog>
     <section class="player" id="player" hidden aria-label="游戏窗口">
-      <div class="player-bar">
-        <button id="exit-game"><span data-icon="left"></span>返回游戏库</button
-        ><span id="playing-title"></span
-        ><span class="player-hint"
-          >Home / Select + Start · Shift + Esc 返回</span
-        ><button id="game-fullscreen" aria-label="游戏全屏">
-          <span data-icon="fullscreen"></span>
-        </button>
-      </div>
+      <button
+        id="exit-game"
+        class="game-exit"
+        title="返回游戏库（Home / Select + Start / Shift + Esc）"
+      >
+        <span data-icon="left"></span>返回游戏库
+      </button>
       <p id="loading-game" role="status">正在加载游戏…</p>
-      <iframe
-        id="game-frame"
-        title="游戏"
-        allow="autoplay; fullscreen; gamepad"
-        allowfullscreen
-      ></iframe>
     </section>
     <div class="toast" id="toast" role="status"></div>
     <noscript>请启用 JavaScript 以浏览游戏库和使用手柄。</noscript>
