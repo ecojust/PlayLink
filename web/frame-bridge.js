@@ -22,6 +22,18 @@
 
   function reset() { priorButtons.clear(); }
 
+  function applicationHasFocus() {
+    // The child still owns exit input when a floating parent control has focus.
+    // The same-origin parent reports focus for its own controls and descendants.
+    try { return window.parent.document.hasFocus(); }
+    catch { return document.hasFocus(); }
+  }
+
+  function focusChanged() {
+    // Moving between the game and parent controls is not an application blur.
+    if (!applicationHasFocus()) reset();
+  }
+
   function requestExit(reason = 'game') {
     if (!initialized || stopped) return false;
     send({ type: 'puretv:game-exit', reason: typeof reason === 'string' ? reason.slice(0, 40) : 'game' });
@@ -31,7 +43,7 @@
 
   function poll() {
     if (stopped || !initialized || paused) return;
-    if (document.hidden || !document.hasFocus()) reset();
+    if (document.hidden || !applicationHasFocus()) reset();
     else {
       let pads = [];
       try { pads = Array.from(readPads?.() || []); } catch { reset(); }
@@ -91,8 +103,8 @@
     window.cancelAnimationFrame(frame);
     window.removeEventListener('message', receive);
     window.removeEventListener('keydown', keydown, true);
-    window.removeEventListener('focus', reset);
-    window.removeEventListener('blur', reset);
+    window.removeEventListener('focus', focusChanged);
+    window.removeEventListener('blur', focusChanged);
     document.removeEventListener('visibilitychange', reset);
     window.removeEventListener('pagehide', pagehide);
     window.removeEventListener('pageshow', pageshow);
@@ -104,8 +116,8 @@
   window.PlayLinkFrame = api;
   window.addEventListener('message', receive);
   window.addEventListener('keydown', keydown, true);
-  window.addEventListener('focus', reset);
-  window.addEventListener('blur', reset);
+  window.addEventListener('focus', focusChanged);
+  window.addEventListener('blur', focusChanged);
   document.addEventListener('visibilitychange', reset);
   window.addEventListener('pagehide', pagehide);
   window.addEventListener('pageshow', pageshow);
