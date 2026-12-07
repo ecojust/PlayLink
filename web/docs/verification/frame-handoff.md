@@ -10,3 +10,9 @@
 - 初次代理联网失败来自 Node 未启用环境网络代理，已在支持的 Node 中调用 `http.setGlobalProxyFromEnv?.()`；首次实际游戏的桥接重新注入测试按键早于握手完成，改为等待 init 与空闲输入帧后通过，未据此改动生产输入逻辑。
 
 手柄为模拟 Gamepad API，未进行实体手柄、实体电视、手机或全部游戏逐款验收。此次没有修改游戏包、APK 或游戏玩法。
+
+## 应用内部焦点交接补修
+
+追加检查发现焦点停在父页面返回控件时，子页面不再读取 Home。桥接改为使用同源父文档的应用焦点，内部焦点移动保留输入基准；真实应用失焦仍重置。`frame-focus-before.json` 和 `frame-focus-same-task-before.json` 保留失败重现；`frame-focus-final.json` 验证同一任务内转移焦点并按 Home／Select+Start 能退出。
+
+补修通过 32 项 Node 检查、19 项浏览器普通流程和强化的同任务焦点测试。浏览器的整页失焦条件为模拟 document.hasFocus，实体设备未测；专项 CI 将运行最终版本的全部 19 项浏览器检查。

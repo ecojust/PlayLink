@@ -1,0 +1,9 @@
+{
+  "name": "gamepad-return-parent-control-focus",
+  "status": "passed",
+  "details": {
+    "childHomeWithParentFocused": true,
+    "childSelectStartWithParentFocused": true,
+    "focusAndHomeInSameTask": true
+  }
+}
