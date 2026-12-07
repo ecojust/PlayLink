@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "racing",
+      "zh": "竞速与体育",
+      "en": "Racing and sports"
+    },
+    {
+      "id": "action",
+      "zh": "动作、角色扮演与探索",
+      "en": "Action, RPGs and exploration"
+    },
+    {
+      "id": "flight",
+      "zh": "飞行模拟",
+      "en": "Flight simulation"
+    },
+    {
+      "id": "arcade",
+      "zh": "平台、弹幕与街机",
+      "en": "Platformers, bullet hell and arcade"
+    },
+    {
+      "id": "strategy",
+      "zh": "策略、塔防与卡牌",
+      "en": "Strategy, tower defense and card games"
+    },
+    {
+      "id": "puzzle",
+      "zh": "解谜与益智",
+      "en": "Puzzles and brainteasers"
+    }
+  ],
+  "games": [
+    {
+      "id": "neon-rush",
+      "zh": "霓虹飞车",
+      "en": "Neon Rush TV",
+      "author": "ecojust / 桔子桑",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/neon-rush/tv.html",
+      "cover": "../games/neon-rush/thumb.png"
+    },
+    {
+      "id": "used-car-racing",
+      "zh": "极品二手车",
+      "en": "Used Car Racing TV",
+      "author": "ecojust / 桔子桑",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/used-car-racing/tv.html",
+      "cover": "../games/used-car-racing/thumb.png"
+    },
+    {
+      "id": "backroad-rally",
+      "zh": "乡野拉力",
+      "en": "backroad rally",
+      "author": "jason-c-dev",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/backroad-rally/tv.html",
+      "cover": "../games/backroad-rally/thumb.png"
+    },
+    {
+      "id": "ponpoko-kart",
+      "zh": "狸猫卡丁车",
+      "en": "ぽんぽこカート",
+      "author": "たぬ",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/ponpoko-kart/tv.html",
+      "cover": "../games/ponpoko-kart/thumb.png"
+    },
+    {
+      "id": "night-racer",
+      "zh": "夜行赛车 Night Racer",
+      "en": "夜行赛车 Night Racer",
+      "author": "zhuqipaopao",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/night-racer/tv.html",
+      "cover": "../games/night-racer/thumb.png"
+    },
+    {
+      "id": "penguintrack",
+      "zh": "企鹅雪道",
+      "en": "Penguintrack",
+      "author": "SilverNinja71",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/penguintrack/tv.html",
+      "cover": "../games/penguintrack/thumb.png"
+    },
+    {
+      "id": "last-track",
+      "zh": "末路战车",
+      "en": "Last Track",
+      "author": "Alexander Uspenskiy",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/last-track/tv.html",
+      "cover": "../games/last-track/thumb.png"
+    },
+    {
+      "id": "dirt-crown",
+      "zh": "尘土王冠",
+      "en": "Dirt Crown",
+      "author": "Andrew Wooldridge",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/dirt-crown/tv.html",
+      "cover": "../games/dirt-crown/thumb.png"
+    },
+    {
+      "id": "turbo-kart-rush",
+      "zh": "涡轮卡丁车冲刺",
+      "en": "Turbo Kart Rush",
+      "author": "BridgeMind",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/turbo-kart-rush/tv.html",
+      "cover": "../games/turbo-kart-rush/thumb.png"
+    },
+    {
+      "id": "kart-rush",
+      "zh": "卡丁狂飙",
+      "en": "Kart Rush",
+      "author": "stevkazt",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/kart-rush/tv.html",
+      "cover": "../games/kart-rush/thumb.png"
+    },
+    {
+      "id": "kart-royale",
+      "zh": "海湾卡丁车",
+      "en": "Kart Royale",
+      "author": "Ryan Campbell",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/kart-royale/tv.html",
+      "cover": "../games/kart-royale/thumb.png"
+    },
+    {
+      "id": "qq-speed",
+      "zh": "QQ 飞车",
+      "en": "QQ 飞车",
+      "author": "riba2534",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/qq-speed/tv.html",
+      "cover": "../games/qq-speed/thumb.png"
+    },
+    {
+      "id": "turbo-kart-rally",
+      "zh": "涡轮卡丁拉力赛",
+      "en": "Turbo Kart Rally",
+      "author": "BridgeMind",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/turbo-kart-rally/tv.html",
+      "cover": "../games/turbo-kart-rally/thumb.png"
+    },
+    {
+      "id": "dolmus",
+      "zh": "伊斯坦布尔小巴",
+      "en": "Dolmuş",
+      "author": "Furkiozknn",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/dolmus/tv.html",
+      "cover": "../games/dolmus/thumb.png"
+    },
+    {
+      "id": "horizon-drive",
+      "zh": "地平线驾驶",
+      "en": "Horizon Drive",
+      "author": "vuyp",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/horizon-drive/tv.html",
+      "cover": "../games/horizon-drive/thumb.png"
+    },
+    {
+      "id": "lujiazui-drive",
+      "zh": "陆家嘴驾驶",
+      "en": "Lujiazui Drive",
+      "author": "vuyp / PlayLink",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/lujiazui-drive/tv.html",
+      "cover": "../games/lujiazui-drive/thumb.png"
+    },
+    {
+      "id": "maad-maxxing",
+      "zh": "狂野追逐",
+      "en": "MAAD MAXXING",
+      "author": "Andrew Blumson",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/maad-maxxing/tv.html",
+      "cover": "../games/maad-maxxing/thumb.png"
+    },
+    {
+      "id": "mini4wd-3d",
+      "zh": "激斗四驱车",
+      "en": "Mini 4WD Battle 3D",
+      "author": "桔子桑",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/mini4wd-3d/tv.html",
+      "cover": "../games/mini4wd-3d/thumb.png"
+    },
+    {
+      "id": "starry-nightrider",
+      "zh": "星夜骑行",
+      "en": "Starry Nightrider",
+      "author": "@ebbyamir",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/starry-nightrider/tv.html",
+      "cover": "../games/starry-nightrider/thumb.png"
+    },
+    {
+      "id": "tachyon-sprint",
+      "zh": "超光速冲刺",
+      "en": "Tachyon Sprint",
+      "author": "Satyam Kumar (@_satyam_ai)",
+      "category": "racing",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/tachyon-sprint/tv.html",
+      "cover": "../games/tachyon-sprint/thumb.png"
+    },
+    {
+      "id": "alien-shooter",
+      "zh": "孤胆枪手 TV",
+      "en": "Alien Shooter TV",
+      "author": "ecojust / 桔子桑",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/alien-shooter/tv.html",
+      "cover": "../games/alien-shooter/thumb.png"
+    },
+    {
+      "id": "cf-transport-ship",
+      "zh": "运输船 · 穿越火线 3D",
+      "en": "运输船 · 穿越火线 3D",
+      "author": "riba2534",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/cf-transport-ship/tv.html",
+      "cover": "../games/cf-transport-ship/thumb.png"
+    },
+    {
+      "id": "clawd-pop",
+      "zh": "爆裂实验室 3D",
+      "en": "Clawd Pop 3D",
+      "author": "VibezZzCoder / Clawd Pop 3D contributors",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/clawd-pop/tv.html",
+      "cover": "../games/clawd-pop/thumb.png"
+    },
+    {
+      "id": "operation-ironhold",
+      "zh": "铁垒行动",
+      "en": "Operation Ironhold",
+      "author": "StarKnightt",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/operation-ironhold/tv.html",
+      "cover": "../games/operation-ironhold/thumb.png"
+    },
+    {
+      "id": "kindle",
+      "zh": "星球点灯人",
+      "en": "KINDLE",
+      "author": "Tony Downey",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/kindle/tv.html",
+      "cover": "../games/kindle/thumb.png"
+    },
+    {
+      "id": "nerd-of-duty",
+      "zh": "账本保卫战",
+      "en": "NERD OF DUTY",
+      "author": "Fintech NerdCon / Matt Shumer",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/nerd-of-duty/tv.html",
+      "cover": "../games/nerd-of-duty/thumb.png"
+    },
+    {
+      "id": "gogh-strike",
+      "zh": "梵高突击",
+      "en": "Gogh Strike",
+      "author": "Peter and Gogh Strike contributors",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/gogh-strike/tv.html",
+      "cover": "../games/gogh-strike/thumb.png"
+    },
+    {
+      "id": "claude-of-tanks",
+      "zh": "克劳德坦克",
+      "en": "Claude of Tanks",
+      "author": "Kevin B. Liu",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/claude-of-tanks/tv.html",
+      "cover": "../games/claude-of-tanks/thumb.png"
+    },
+    {
+      "id": "harbor-kitchen",
+      "zh": "码头晚班",
+      "en": "Harbor Kitchen",
+      "author": "PlayLink",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/harbor-kitchen/tv.html",
+      "cover": "../games/harbor-kitchen/thumb.png"
+    },
+    {
+      "id": "long-wind",
+      "zh": "长风 · Long Wind",
+      "en": "长风 · Long Wind",
+      "author": "jbang2004",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/long-wind/tv.html",
+      "cover": "../games/long-wind/thumb.png"
+    },
+    {
+      "id": "micro-wilds",
+      "zh": "露境",
+      "en": "Underleaf",
+      "author": "PlayLink",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/micro-wilds/tv.html",
+      "cover": "../games/micro-wilds/thumb.png"
+    },
+    {
+      "id": "saltline",
+      "zh": "盐线",
+      "en": "Saltline",
+      "author": "Claude Fable 5.2 / Felix Rieseberg",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/saltline/tv.html",
+      "cover": "../games/saltline/thumb.png"
+    },
+    {
+      "id": "thread-and-thimble",
+      "zh": "针脚小径",
+      "en": "Thread & Thimble",
+      "author": "PlayLink",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/thread-and-thimble/tv.html",
+      "cover": "../games/thread-and-thimble/thumb.png"
+    },
+    {
+      "id": "valle-morta",
+      "zh": "死亡山谷",
+      "en": "Valle Morta",
+      "author": "Leonxlnx / Valle Morta contributors",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/valle-morta/tv.html",
+      "cover": "../games/valle-morta/thumb.png"
+    },
+    {
+      "id": "wildbrush",
+      "zh": "荒野之笔",
+      "en": "Wildbrush",
+      "author": "Orb",
+      "category": "action",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/wildbrush/tv.html",
+      "cover": "../games/wildbrush/thumb.png"
+    },
+    {
+      "id": "openaero-dfw",
+      "zh": "达拉斯飞行模拟",
+      "en": "OpenAero DFW",
+      "author": "Mutaaf Aziz",
+      "category": "flight",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/openaero-dfw/tv.html",
+      "cover": "../games/openaero-dfw/thumb.png"
+    },
+    {
+      "id": "nova-lancer",
+      "zh": "新星枪骑兵",
+      "en": "NOVA LANCER",
+      "author": "たぬ",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/nova-lancer/tv.html",
+      "cover": "../games/nova-lancer/thumb.png"
+    },
+    {
+      "id": "super-mario",
+      "zh": "超级马里奥兄弟",
+      "en": "Super Mario Bros.",
+      "author": "Nintendo",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/super-mario/tv.html",
+      "cover": "../games/super-mario/thumb.png"
+    },
+    {
+      "id": "jackal",
+      "zh": "赤色要塞",
+      "en": "Jackal",
+      "author": "Konami",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/jackal/tv.html",
+      "cover": "../games/jackal/thumb.png"
+    },
+    {
+      "id": "tank",
+      "zh": "坦克大战",
+      "en": "Battle City",
+      "author": "Namco",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/tank/tv.html",
+      "cover": "../games/tank/thumb.png"
+    },
+    {
+      "id": "glup",
+      "zh": "沼泽猫鱼",
+      "en": "GLUP — Nila y el pez gato",
+      "author": "gavilanbe",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/glup/tv.html",
+      "cover": "../games/glup/thumb.png"
+    },
+    {
+      "id": "kaboom-arena",
+      "zh": "爆破竞技场",
+      "en": "Kaboom Arena",
+      "author": "Jan Roudaut",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/kaboom-arena/tv.html",
+      "cover": "../games/kaboom-arena/thumb.png"
+    },
+    {
+      "id": "mechapede",
+      "zh": "机甲蜈蚣",
+      "en": "Mechapede",
+      "author": "David Bachman",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/mechapede/tv.html",
+      "cover": "../games/mechapede/thumb.png"
+    },
+    {
+      "id": "marti",
+      "zh": "博斯普鲁斯海鸥",
+      "en": "Martı · Seagull Run",
+      "author": "Furkiozknn",
+      "category": "arcade",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/marti/tv.html",
+      "cover": "../games/marti/thumb.png"
+    },
+    {
+      "id": "emberbrood",
+      "zh": "余烬龙裔",
+      "en": "Emberbrood",
+      "author": "Andrew Wooldridge",
+      "category": "strategy",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/emberbrood/tv.html",
+      "cover": "../games/emberbrood/thumb.png"
+    },
+    {
+      "id": "lumenrift",
+      "zh": "光隙守望",
+      "en": "LUMENRIFT",
+      "author": "WhiteBlackGoose / Claude",
+      "category": "strategy",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/lumenrift/tv.html",
+      "cover": "../games/lumenrift/thumb.png"
+    },
+    {
+      "id": "starfall",
+      "zh": "星落舰队",
+      "en": "Starfall",
+      "author": "Mike Luan",
+      "category": "strategy",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/starfall/tv.html",
+      "cover": "../games/starfall/thumb.png"
+    },
+    {
+      "id": "emberwake",
+      "zh": "长夜薪火",
+      "en": "Emberwake",
+      "author": "Dylan",
+      "category": "strategy",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/emberwake/tv.html",
+      "cover": "../games/emberwake/thumb.png"
+    },
+    {
+      "id": "tetris",
+      "zh": "俄罗斯方块",
+      "en": "Tetris",
+      "author": "Alexey Pajitnov",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/tetris/tv.html",
+      "cover": "../games/tetris/thumb.png"
+    },
+    {
+      "id": "jewel",
+      "zh": "钻石方块",
+      "en": "Magic Jewelry",
+      "author": "Hwang Shinwei",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/jewel/tv.html",
+      "cover": "../games/jewel/thumb.png"
+    },
+    {
+      "id": "alchemists-lattice",
+      "zh": "炼金方阵",
+      "en": "Alchemist's Lattice",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/alchemists-lattice/tv.html",
+      "cover": "../games/alchemists-lattice/thumb.png"
+    },
+    {
+      "id": "story-thief",
+      "zh": "灰斗篷山的故事大盗",
+      "en": "The Story Thief of Greymantle",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/story-thief/tv.html",
+      "cover": "../games/story-thief/thumb.png"
+    },
+    {
+      "id": "bumble-basket",
+      "zh": "蜜蜂果篮",
+      "en": "Bumble Basket",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/bumble-basket/tv.html",
+      "cover": "../games/bumble-basket/thumb.png"
+    },
+    {
+      "id": "starsling",
+      "zh": "星际弹弓",
+      "en": "STARSLING",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/starsling/tv.html",
+      "cover": "../games/starsling/thumb.png"
+    },
+    {
+      "id": "solder-and-rain",
+      "zh": "雨夜维修铺",
+      "en": "Solder & Rain",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/solder-and-rain/tv.html",
+      "cover": "../games/solder-and-rain/thumb.png"
+    },
+    {
+      "id": "oathstones",
+      "zh": "誓约宝石",
+      "en": "Oathstones",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/oathstones/tv.html",
+      "cover": "../games/oathstones/thumb.png"
+    },
+    {
+      "id": "neon-arcana",
+      "zh": "霓虹秘仪",
+      "en": "NEON ARCANA",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/neon-arcana/tv.html",
+      "cover": "../games/neon-arcana/thumb.png"
+    },
+    {
+      "id": "atlas-of-ink",
+      "zh": "墨绘地图集",
+      "en": "Atlas of Ink",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/atlas-of-ink/tv.html",
+      "cover": "../games/atlas-of-ink/thumb.png"
+    },
+    {
+      "id": "starbase-spooky",
+      "zh": "幽灵空间站",
+      "en": "Starbase Spooky",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/starbase-spooky/tv.html",
+      "cover": "../games/starbase-spooky/thumb.png"
+    },
+    {
+      "id": "sugarplum-drop",
+      "zh": "糖梅落落",
+      "en": "Sugarplum Drop",
+      "author": "Andrew Wooldridge",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/sugarplum-drop/tv.html",
+      "cover": "../games/sugarplum-drop/thumb.png"
+    },
+    {
+      "id": "bloom-hop",
+      "zh": "莲池跃蛙",
+      "en": "Bloom Hop",
+      "author": "zeveck",
+      "category": "puzzle",
+      "builtAt": "2026-12-06T16:38:59Z",
+      "url": "../games/bloom-hop/tv.html",
+      "cover": "../games/bloom-hop/thumb.png"
+    }
+  ]
+}
