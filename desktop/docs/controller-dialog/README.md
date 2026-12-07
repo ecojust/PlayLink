@@ -15,7 +15,8 @@
 ## 验证
 
 - `npm --prefix desktop run build`：TypeScript、841 条界面文案和 Vite 构建通过。
-- `CHROMIUM_PATH=/usr/bin/chromium PLAYLINK_TEST_MATCH='gamepad tester|stick sensitivity' npm --prefix desktop run test:ui`：覆盖合并入口、保存/取消、实时输入、校准、重连、Wi-Fi 会话释放和窗口尺寸。
+- `CHROMIUM_PATH=/usr/bin/chromium PLAYLINK_TEST_MATCH='gamepad tester|stick sensitivity' npm --prefix desktop run test:ui`：7 项通过，覆盖合并入口、保存/取消、实时输入、校准、重连、Wi-Fi 会话释放和窗口尺寸。
+- `PLAYLINK_TEST_MATCH='game player exits with a held controller chord'`：1 项通过，返回库后不误开设置。
 - `node android/tests/browser-controls.mjs`：20 项浏览器模拟输入检查通过，包含手柄与触屏设置、多触点和返回游戏库。
 - `node android/tests/browser-tv.mjs`：8 项浏览器模拟电视检查通过，包含遥控器/手柄设置、取消与焦点恢复。
 - 中英文 1280×720、960×540 和 600×720 截图目视检查；Android 横竖屏沿用内容滚动与焦点自动滚入视野。
