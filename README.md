@@ -16,6 +16,8 @@
 **PlayLink 连接网页应用、手柄、电脑与电视。** 让网页应用接入手柄控制，在电脑客户端游玩，并将支持的应用部署到 Android TV / Google TV；同时提供 ADB 应用管理、启动器切换和桌面布局定制。
 
 
+**[打开 Web 游戏主页](https://ecojust.github.io/PlayLink/web/)**：主机风格游戏库，支持鼠标、键盘与标准手柄导航，提供分类、收藏、最近游玩及摇杆灵敏度设置。[本地运行与操作说明](web/README.md)
+
 **安卓手机端**：[下载 0.12.0 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk)（Android 8.0+）。独立的 [PlayLink 安卓客户端](android/README.md)，提供完整游戏下载、真实下载进度和屏幕／蓝牙／USB 手柄连接提示，下载后可以离线游玩，不需要电脑或电视。安装与构建方式、兼容性范围见客户端说明。
 
 **Android TV 电视端**：[下载 0.12.0 电视 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk)（Android 8.0+）。安装后从电视桌面的 PlayLink TV 入口打开，可用遥控器操作游戏库和设置，下载完整游戏后离线游玩，无需电脑。复杂游戏建议连接蓝牙或 USB 手柄。电视版与手机版独立安装，下载和存档分别保存。[电视版说明](android/README.md#android-tv-电视版)

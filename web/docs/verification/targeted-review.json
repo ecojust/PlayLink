@@ -1,0 +1,10 @@
+{
+  "passed": [
+    "toolbar-keyboard-return",
+    "same-origin-iframe-shift-escape",
+    "synthetic-persisted-pagehide-input"
+  ],
+  "syntheticGamepad": true,
+  "fixtureGame": true,
+  "physicalGamepadTested": false
+}

@@ -25,7 +25,8 @@ class WebIndexTests(unittest.TestCase):
 
         self.assertEqual(html.count("Solder &amp; Rain"), 1)
         self.assertIn('<strong>竞速</strong><span lang="en">Race</span>', html)
-        self.assertEqual(re.findall(r'href="([^"]+)"', html), [
+        self.assertIn('href="web/"', html)
+        self.assertEqual(re.findall(r'href="(games/[^"]+)"', html), [
             f'games/{game["id"]}/tv.html' for game in games
         ])
 

@@ -1,0 +1,72 @@
+name: Web console homepage
+
+on:
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'game-library/web/catalog.json'
+      - 'tools/pc-games/web_index.py'
+      - 'tools/pc-games/test_web_index.py'
+      - '.github/workflows/web-home.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'web/**'
+      - 'game-library/web/catalog.json'
+      - 'tools/pc-games/web_index.py'
+      - 'tools/pc-games/test_web_index.py'
+      - '.github/workflows/web-home.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /web/
+            /game-library/web/catalog.json
+            /tools/pc-games/web_index.py
+            /tools/pc-games/test_web_index.py
+            /tools/pc-games/web_projects.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check input, catalog and static build
+        working-directory: web
+        run: |
+          npm test
+          npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Check browser and simulated controller flows
+        run: |
+          chromium_path=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          python web/tests/browser.py --chromium="$chromium_path" --output=web/browser-results
+      - name: Preserve browser verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-browser-results
+          path: web/browser-results/
+      - name: Check original library links
+        run: python3 tools/pc-games/test_web_index.py
+      - name: Build production paths after browser preview tests
+        run: npm --prefix web run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playlink-web-home
+          path: web/dist/
+          include-hidden-files: true
+          if-no-files-found: error

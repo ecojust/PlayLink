@@ -16,6 +16,8 @@
 **PlayLink connects web apps, controllers, computers and TVs.** Play web apps on your computer with controller support and deploy supported apps to Android TV / Google TV. It also provides ADB tools for managing TV apps, launchers and desktop layouts.
 
 
+**[Open the Web game home](https://ecojust.github.io/PlayLink/web/)**: a console-style library with mouse, keyboard and standard gamepad navigation, categories, favorites, recent games and stick sensitivity settings. [Run locally and controls](web/README.md).
+
 **Android phones**: [download the 0.12.0 APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android.apk) (Android 8.0+). The standalone [PlayLink Android client](android/README.md) downloads complete game packages for offline play, with download progress and on-screen/Bluetooth/USB controller status. Play directly on your phone without a computer or TV. See the client guide for installation, builds, and compatibility limits.
 
 **Android TV**: [download the 0.12.0 TV APK](https://github.com/ecojust/PlayLink/releases/download/desktop-v0.12.0/PlayLink-0.12.0-android-tv.apk) (Android 8.0+). Open PlayLink TV from the TV launcher, navigate the library and settings with your remote, and download complete games for offline play without a computer. Use a Bluetooth or USB controller for complex games. The phone and TV apps install independently and keep separate downloads and saves. [TV client guide](android/README.md#android-tv-电视版)
