@@ -16,6 +16,85 @@ async function expectPressed(dialog, label, pressed) {
 }
 
 export async function checkGamepadTest(check, withoutAdb) {
+  await check('stick sensitivity shares the tester and saves with gamepad without interrupting live input', async page => {
+    await page.locator('[data-page="games"]').click();
+    await page.evaluate(() => {
+      window.settingsPad = {id:'Settings test pad', index:0, mapping:'standard', connected:true,
+        axes:[0,0,0,0], buttons:Array.from({length:17}, () => ({pressed:false, value:0}))};
+      Object.defineProperty(navigator, 'getGamepads', {configurable:true, value:() => [window.settingsPad]});
+    });
+    async function press(index) {
+      await page.evaluate(index => { window.settingsPad.buttons[index] = {pressed:true, value:1}; }, index);
+      await page.waitForTimeout(70);
+      await page.evaluate(index => { window.settingsPad.buttons[index] = {pressed:false, value:0}; }, index);
+      await page.waitForTimeout(70);
+    }
+    await page.waitForTimeout(80);
+    await press(9);
+    const dialog = tester(page), panel = dialog.locator('[data-gamepad-settings]');
+    await dialog.waitFor();
+    assert.equal(await page.locator('dialog[open]').count(), 1, 'START opens the same single controller dialog');
+    assert.equal(await page.locator('[data-stick-settings], #stick-settings').count(), 0, 'No separate desktop settings entry or modal');
+    assert.equal(await panel.locator('[data-stick=move]').evaluate(el => el === document.activeElement), true);
+    await press(13);
+    await press(14);
+    assert.equal(await panel.locator('[data-stick=aim]').inputValue(), '0.95');
+    // The tester remains live while the sensitivity form owns focus.
+    await page.evaluate(() => { window.settingsPad.axes[2] = .4; });
+    await page.waitForFunction(() => document.querySelector('[data-control="R3"]').style.getPropertyValue('--stick-x') === '8%');
+    await page.evaluate(() => { window.settingsPad.axes[2] = 0; });
+    await press(13); // restore defaults
+    await press(13); // save
+    await press(0);
+    assert.equal(await dialog.isVisible(), true, 'Saving leaves live input visible');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('playlink.stick-sensitivity.v1')).aim), .95);
+    await panel.getByRole('status').filter({hasText:/已保存/}).waitFor();
+    await press(1); // close without changing the saved value
+    await dialog.waitFor({state:'detached'});
+    await trigger(page).click();
+    assert.equal(await panel.locator('[data-stick=aim]').inputValue(), '0.95');
+    assert.equal(await dialog.locator('[data-close-gamepad]').evaluate(el => el === document.activeElement), true);
+    await press(1); // B in live testing must not close the dialog
+    assert.equal(await dialog.isVisible(), true);
+    await panel.locator('[data-stick=aim]').focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await panel.locator('[data-stick=aim]').inputValue(), '0.9');
+    await press(1);
+    await dialog.waitFor({state:'detached'});
+    await trigger(page).click();
+    assert.equal(await panel.locator('[data-stick=aim]').inputValue(), '0.95', 'B discards only the unsaved draft');
+    await panel.getByRole('button', {name:'恢复默认', exact:true}).click();
+    assert.equal(await panel.locator('[data-stick=aim]').inputValue(), '1');
+    await page.keyboard.press('Escape');
+    await trigger(page).click();
+    assert.equal(await panel.locator('[data-stick=aim]').inputValue(), '0.95', 'Escape also discards unsaved reset');
+    await panel.getByRole('button', {name:'恢复默认', exact:true}).click();
+    await panel.getByRole('button', {name:'保存', exact:true}).click();
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('playlink.stick-sensitivity.v1'))), {move:1, aim:1});
+    await dialog.locator('[data-close-gamepad]').click();
+    await trigger(page).click();
+    assert.equal(await panel.locator('[data-stick=aim]').inputValue(), '1');
+  }, withoutAdb());
+
+  await check('gamepad tester and sensitivity fit compact windows with reachable actions', async page => {
+    for (const viewport of [{width:1280,height:720}, {width:960,height:540}, {width:600,height:720}]) {
+      await page.setViewportSize(viewport);
+      await openTester(page);
+      const dialog = tester(page);
+      const geometry = await dialog.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        const body = el.querySelector('.gamepad-test-body');
+        return {left:rect.left, right:rect.right, top:rect.top, bottom:rect.bottom,
+          overflowX:body.scrollWidth - body.clientWidth};
+      });
+      assert.ok(geometry.left >= 0 && geometry.right <= viewport.width, 'Dialog fits viewport width');
+      assert.ok(geometry.top >= 0 && geometry.bottom <= viewport.height, 'Dialog fits viewport height');
+      assert.ok(geometry.overflowX <= 1, 'Panel has no horizontal overflow');
+      await dialog.locator('[data-gamepad-settings]').getByRole('button', {name:'保存',exact:true}).click();
+      await dialog.locator('[data-close-gamepad]').click();
+    }
+  }, withoutAdb());
+
   await check('gamepad tester recovers from read failures without reopening and cancels retries on close', async page => {
     await page.evaluate(() => {
       window.padReadFails = false;
@@ -149,7 +228,7 @@ export async function checkGamepadTest(check, withoutAdb) {
     const dialog = tester(page);
     const hint = dialog.getByText('连接 USB 或蓝牙手柄，再按任意键开始测试。');
     await hint.waitFor();
-    await dialog.locator('.gamepad-test-body > .gamepad-scene').waitFor();
+    await dialog.locator('.gamepad-live-panel > .gamepad-scene').waitFor();
     await page.evaluate(() => {
       window.pads[1] = {
         index:1, id:'USB Dual Stick', connected:true, mapping:'standard',
@@ -172,7 +251,8 @@ export async function checkGamepadTest(check, withoutAdb) {
     assert.equal(await dialog.locator('[data-control="L3"]').evaluate(el => el.style.getPropertyValue('--stick-x')), '-10%');
     assert.equal(await dialog.locator('.gamepad-scene:visible').count(), 1);
     assert.equal(await dialog.locator('dl, .gamepad-button, .gamepad-axis').count(), 0);
-    assert.equal(await dialog.getByRole('button').count(), 1);
+    assert.equal(await dialog.locator('[data-close-gamepad]').count(), 1);
+    assert.equal(await dialog.locator('[data-gamepad-settings] input[type=range]').count(), 2);
     await page.evaluate(() => { window.pads[1].buttons[0] = {pressed:false, touched:false, value:0}; });
     await expectPressed(dialog, 'A', false);
     await expectPressed(dialog, 'B', true);
@@ -192,7 +272,7 @@ export async function checkGamepadTest(check, withoutAdb) {
     await expectPressed(dialog, 'A', false);
     await expectPressed(dialog, 'B', false);
     assert.equal(await dialog.locator('[data-control="L3"]').evaluate(el => el.style.getPropertyValue('--stick-x')), '0%');
-    assert.equal(await dialog.locator('.gamepad-test-body > .gamepad-scene').count(), 1);
+    assert.equal(await dialog.locator('.gamepad-live-panel > .gamepad-scene').count(), 1);
 
     await page.keyboard.press('Escape');
     await dialog.waitFor({state:'hidden'});

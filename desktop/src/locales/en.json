@@ -1599,5 +1599,13 @@
   "右摇杆（瞄准）": "Right stick (aiming)",
   "已临时应用；无法保存到本机，重启后需重新设置。": "Applied for this session; storage is unavailable. Set again after restarting.",
   "手柄：上下选择，左右调整，A 确认，B 取消。": "Controller: up/down to select, left/right to adjust, A to confirm, B to cancel.",
-  "游戏中按住 BACK + START 返回游戏库。": "Hold BACK + START during a game to return to the library."
+  "游戏中按住 BACK + START 返回游戏库。": "Hold BACK + START during a game to return to the library.",
+  "手柄测试与设置": "Controller test & settings",
+  "手柄测试与设置（START）": "Controller test & settings (START)",
+  "测试按键，调整手感。": "Test your controls. Fine-tune your feel.",
+  "实时输入": "Live input",
+  "等待连接": "Waiting for a controller",
+  "已保存到本机，下次进入游戏生效。": "Saved on this device. Applies the next time you open a game.",
+  "已连接": "Connected",
+  "保存": "Save"
 }
