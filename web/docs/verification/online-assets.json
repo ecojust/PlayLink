@@ -1,0 +1,31 @@
+{
+  "url": "https://ecojust.github.io/PlayLink/web/",
+  "commit": "e5c7acc",
+  "checks": [
+    {
+      "file": "style.css",
+      "sha256": "83c22f404958353b8f0463dcf7fc9cbe5ae0d032519d7c796147ff19adef9eed",
+      "matches": true
+    },
+    {
+      "file": "index.html",
+      "sha256": "800a5790c41548bf375b1f58e6125c7eb46ae739abb200af2b119905173641f1",
+      "matches": true
+    },
+    {
+      "file": "app.js",
+      "sha256": "ab7bcd8499cf92cec7af916ac92828a1a5704df380bfb518bc65e6f70c9afe67",
+      "matches": true
+    },
+    {
+      "file": "input.js",
+      "sha256": "c606e372cd04d42b92ae6abc39753a416dcfa9b779779f203e7e2dfd90a6897f",
+      "matches": true
+    },
+    {
+      "file": "catalog.json",
+      "sha256": "364aa12e0e6eec15b7a3ae82f389450def1e93e81997615750f8bed94710819d",
+      "matches": true
+    }
+  ]
+}

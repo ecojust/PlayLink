@@ -1,0 +1,12 @@
+{
+  "url": "https://ecojust.github.io/PlayLink/web/",
+  "games": 61,
+  "realGame": "neon-rush",
+  "canvasLoaded": true,
+  "keyboardStartSent": true,
+  "shiftEscapeReturned": true,
+  "rootEntryPresent": true,
+  "originalLinks": 61,
+  "pageErrors": [],
+  "physicalGamepadTested": false
+}
