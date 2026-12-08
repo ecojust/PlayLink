@@ -8,6 +8,12 @@
 
 本目录为独立第三方归档，尚未接入Gitee APK市场或电视商城。原APK未改签；运行检查情况见各应用的兼容性说明，没有记录的应用尚未执行验证。包签名验证只证明完整性，不代表原开发者身份或内容安全。戏曲多多两版签名不同，详见对应目录。
 
+## 外部推荐（非归档，不计入上方统计）
+
+以下为社区推荐的同类开源 TV 应用，APK 由原作者托管，**不在本目录归档**，不计入上方「N款 / N个APK」统计：
+
+- **猫窝 Meow（v1.5.6）**：开源跨端影视客户端宿主（GPL-3.0），手机/电脑/电视/NAS 同源同进度，支持弹幕、直播与片库；TV 端可导入 FongMi/TVBox/CatVod 源包与 JS/PY 扩展源，站点由用户自行导入。项目主页：https://github.com/upchr/meow ；APK：https://github.com/upchr/meow/releases/latest ；SHA256：`2ffa6d2f9132a53ca747039821f229965c4df1ceb8f35b8a993adfef95a15ed0`
+
 ## 影音 / media（13款 / 22个APK）
 
 <table>
