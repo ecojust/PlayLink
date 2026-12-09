@@ -1,0 +1,28 @@
+{
+  "kind": "app",
+  "name": "猫窝 Meow",
+  "author": "upchr",
+  "description": "开源跨端影视客户端宿主（GPL-3.0），TV 端可导入 TVBox/FongMi/CatVod 源包与 JS/PY 扩展源",
+  "version": "1.5.6",
+  "packageName": "com.meow.tv",
+  "versionCode": 1506,
+  "apk": "MeowTV_02_tv_1.5.6.apk",
+  "apkBytes": 26950279,
+  "sha256": "2ffa6d2f9132a53ca747039821f229965c4df1ceb8f35b8a993adfef95a15ed0",
+  "certificateSha256": "add72e8d0662dcbbead69b7bb70405d3cafa6d512d449e1dde950a951e8ecc83",
+  "supportsLayoutJson": false,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "cover": "thumb.png",
+  "coverSource": "Android TV home screen captured on MuMu TV emulator, 1280x720; reused from youhunwl/TVAPP Meow entry",
+  "license": "GPL-3.0-only",
+  "releaseChannel": "stable",
+  "verification": {
+    "signatureVerified": true,
+    "sourceAssetsMatchApk": true,
+    "checkedSourceAssetFiles": 0,
+    "physicalTvTested": false
+  }
+}
