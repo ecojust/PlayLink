@@ -12,6 +12,7 @@
     "launcher/sol"
   ],
   "media": [
+    "apps/meow",
     "apps/shortvideo",
     "apps/webtv",
     "apps/hifini",

@@ -27,7 +27,7 @@
   </tr>
 </table>
 
-### 应用-影音（6）
+### 应用-影音（7）
 
 <table>
   <tr>
@@ -39,7 +39,7 @@
   <tr>
     <td align="center" valign="top" width="207"><a href="apps/webtv/"><img src="apps/webtv/thumb.png" width="180" alt="WebTV 界面"><br>WebTV</a></td>
     <td align="center" valign="top" width="207"><a href="apps/shortvideo/"><img src="apps/shortvideo/thumb.png" width="180" alt="ShortVideo TV 界面"><br>ShortVideo TV</a></td>
-    <td align="center" valign="top" width="207"></td>
+    <td align="center" valign="top" width="207"><a href="apps/meow/"><img src="apps/meow/thumb.png" width="180" alt="猫窝 Meow 界面"><br>猫窝 Meow</a></td>
     <td align="center" valign="top" width="207"></td>
   </tr>
 </table>
